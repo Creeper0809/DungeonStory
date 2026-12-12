@@ -60,6 +60,15 @@ namespace DungeonStory.World.Quests.Integration
         internal string RequireIssuer(QuestBinding binding) => QuestBindingChecks.RequiredOwner(HasResident, binding.IssuerKey, "의뢰인");
         internal ContentRelations Relations;
         internal HashSet<QuestTargetSlotSO> RegisteredSlots;
+        internal IReadOnlyDictionary<string, QuestDefinitionSO> RegisteredQuests;
+        internal string RequireQuest(QuestDefinitionSO quest)
+        {
+            if (!quest) throw new ArgumentException("Missing prerequisite quest.");
+            string key = quest.Id;
+            if (RegisteredQuests == null || !RegisteredQuests.TryGetValue(key, out var registered) || registered != quest)
+                throw new ArgumentException($"Unregistered prerequisite quest: {key} ({quest.name}).");
+            return key;
+        }
         internal readonly HashSet<QuestConditionSO> ActiveConditions = new();
         internal string RequireSlot(QuestTargetSlotSO slot, QuestTargetKind? kind)
         {
@@ -193,18 +202,36 @@ namespace DungeonStory.World.Quests.Integration
         public void Configure(QuestCatalogSO content, ContentRelations relations = null)
         {
             if (catalog != null || definitions.Count != 0) throw new InvalidOperationException("Quest content already configured.");
-            catalog = content;
             if (!content) return;
+            var sources = content.Definitions;
+            var registered = new Dictionary<string, QuestDefinitionSO>(sources.Count, StringComparer.Ordinal);
+            foreach (var source in sources)
+            {
+                if (!source) throw new ArgumentException("Missing quest in catalog " + content.name);
+                if (!registered.TryAdd(source.Id, source)) throw new ArgumentException("Duplicate quest: " + source.Id);
+            }
+            compilation.RegisteredQuests = registered;
             compilation.Relations = relations;
             try
             {
-            foreach (var source in content.Definitions)
+                foreach (var source in sources)
+                {
+                    var definition = source.Compile(compilation);
+                    definitions.Add(definition.Key, definition);
+                }
+                catalog = content;
+            }
+            catch
             {
-                var definition = source.Compile(compilation);
-                if (!definitions.TryAdd(definition.Key, definition)) throw new ArgumentException("Duplicate quest: " + definition.Key);
+                definitions.Clear();
+                compilation.Arrangements.Clear();
+                throw;
             }
+            finally
+            {
+                compilation.RegisteredQuests = null;
+                compilation.Relations = null;
             }
-            finally { compilation.Relations = null; }
         }
         public IReadOnlyList<QuestDefinitionSO> Definitions => catalog ? catalog.Definitions : Array.Empty<QuestDefinitionSO>();
         public bool TryOffer(string definition, string instance, string issuer, string target, out string reason)

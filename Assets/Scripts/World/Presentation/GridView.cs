@@ -51,7 +51,7 @@ namespace DungeonStory.World.Presentation
         private GameObject terrainRoot;
         private long stairsRevision;
         private bool mapToolsVisible;
-        private readonly HashSet<BoundaryCoord> changedTerrain = new();
+        private readonly Dictionary<BoundaryCoord, CellBoundary> changedTerrain = new();
         private readonly HashSet<CellCoord> changedCells = new();
         private GridWorld world;
         private Action<GridChange> changeObserver;
@@ -241,6 +241,8 @@ namespace DungeonStory.World.Presentation
 
         private void MarkChange(GridChange change)
         {
+            explorationView?.MarkChange(change);
+            scenery?.MarkChange(change);
             if (change.Kind == GridChangeKind.Boundary || change.Kind == GridChangeKind.Cells) lighting?.InvalidateTerrain(change);
             if (change.Kind == GridChangeKind.Boundary) MarkBoundaries(change.Boundaries);
             else if (change.Kind == GridChangeKind.Cells)
@@ -267,7 +269,8 @@ namespace DungeonStory.World.Presentation
             for (int i = 0; i < deltas.Count; i++)
             {
                 var delta = deltas[i];
-                changedTerrain.Add(delta.Edge);
+                // Keep the state last drawn even when several edits arrive before LateUpdate.
+                changedTerrain.TryAdd(delta.Edge, delta.Before);
                 if (chunks != null && delta.Before.IsSolid != delta.After.IsSolid) SetSolidEdge(delta.Edge, delta.After.IsSolid);
             }
         }
@@ -301,10 +304,19 @@ namespace DungeonStory.World.Presentation
 
         private void LateUpdate()
         {
-            explorationView?.Refresh();
+#if DUNGEONSTORY_GRID_RENDERED_QA
+            using var late = new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.GridLateUpdate);
+            using (new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.ExplorationView))
+#endif
+                explorationView?.Refresh();
             if (SelectedCell.HasValue && !CanInspect(SelectedCell.Value)) ShowSelection(null);
-            scenery?.Refresh();
-            undergroundScenery?.Refresh();
+#if DUNGEONSTORY_GRID_RENDERED_QA
+            using (new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.Scenery))
+#endif
+            {
+                scenery?.Refresh();
+                undergroundScenery?.Refresh();
+            }
             Particles?.Tick(weatherHost!=null && weatherHost.HomePresentationVisible);
             if (terrain != null)
             {

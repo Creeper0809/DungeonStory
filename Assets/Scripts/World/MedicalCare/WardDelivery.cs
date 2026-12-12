@@ -209,7 +209,7 @@ namespace DungeonStory.World.Runtime
                     }
                     if (string.IsNullOrEmpty(stop.patient) || string.IsNullOrEmpty(stop.item) ||
                         patient == null || (patient is Rescue rescue ? !rescue.Admitted : !CanTakeIntake(patient)) || !CanCareFor(patient, row.caregiver) ||
-                        patient.Traveler != null || patient.Delivery != null || stop.patient == row.caregiver)
+                        patient.SupplyTrip != null || patient.Traveler != null || patient.Delivery != null || stop.patient == row.caregiver)
                         throw new ArgumentException("Invalid or duplicate ward delivery recipient: " + stop.patient);
                     required.TryGetValue(stop.item, out int previous);
                     if (!worker.HasCarriedCareUnits(stop.item, previous + 1))

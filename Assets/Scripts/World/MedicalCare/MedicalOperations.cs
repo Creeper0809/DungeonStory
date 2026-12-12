@@ -174,6 +174,10 @@ namespace DungeonStory.World.Runtime
         }
 
         public bool HasRequest(string patient) => patient != null && byPatient.TryGetValue(patient, out var row) && row.RequestedProcedure != null;
+        private static bool MatchesRequest(Rescue request, string procedure, string slot, int stage) =>
+            request.RequestedProcedure != null && request.RequestedProcedure.Id == procedure &&
+            request.RequestedSlot == slot && request.Stage == stage;
+
         public bool CanRequest(string procedure, string patient, string slot, out string reason,
             IReadOnlyList<MedicalTissueSelection> tissues = null)
         {
@@ -248,7 +252,8 @@ namespace DungeonStory.World.Runtime
             if (!AcceptsStart(out reason)) return false;
             if (!CheckStart(procedureId, clinicianId, patientId, slotId, supplyId, null, false, null, out reason)) return false;
             if (prepareHands?.Invoke(clinicianId) == true)
-                return HasRequest(patientId) || TryRequest(procedureId, patientId, slotId, out reason);
+                return byPatient.TryGetValue(patientId, out var request) && MatchesRequest(request, procedureId, slotId, 0) ||
+                    TryRequest(procedureId, patientId, slotId, out reason);
             changing = true;
             try { return Start(procedureId, clinicianId, patientId, slotId, supplyId, null, out reason); }
             finally { changing = false; }
@@ -286,13 +291,16 @@ namespace DungeonStory.World.Runtime
             { reason = "등록된 의료 처치가 없습니다."; return false; }
             if (stage < 0 || stage >= rule.StageCount) { reason = "수술 단계가 잘못되었습니다."; return false; }
             var step = rule.GetStage(stage);
-            if (rule.StageCount > 1 && restore == null && !byPatient.TryGetValue(patientId, out _))
-            { reason = "단계별 수술은 병상 처치를 요청해 진행합니다."; return false; }
             if (fromBag && step.RequiredItemId == null || clinicianId == patientId || !actors.TryFind(clinicianId, out var clinician) || !actors.TryFind(patientId, out var patient) ||
                 Occupies(clinicianId) || Occupies(patientId) || !workforce.TryGet(clinicianId, out var worker) ||
                 !(restore != null ? worker.CanResumeClinicalWork(fromBag ? step.RequiredItemId : null, step.RequiredItemCount) :
                     fromBag ? worker.CanAttendWithFieldMaterial(step.RequiredItemId, step.RequiredItemCount) : worker.CanAttendBedside))
             { reason = "다른 일을 맡지 않은 집도의와 별도의 환자가 필요합니다."; return false; }
+            bool requested = byPatient.TryGetValue(patientId, out var request) && request.RequestedProcedure != null;
+            if (requested && !MatchesRequest(request, procedureId, slotId, stage))
+            { reason = "요청한 처치와 시술 종류, 부위 또는 단계가 다릅니다."; return false; }
+            if (!requested && rule.StageCount > 1)
+            { reason = "단계별 수술은 병상 처치를 요청해 진행합니다."; return false; }
             bool captive = captiveAvailable(patientId);
             IMedicalWorker patientWorker = null;
             if (captive ? restore != null && !restore.captive :
@@ -310,8 +318,7 @@ namespace DungeonStory.World.Runtime
             if (order != null && !rule.TryPrepare(actors, clinicianId, patientId, slotId, restore?.work ?? 0,
                     restore?.clinicianInjury ?? clinician.InjuryRevision, restore?.patientInjury ?? patient.InjuryRevision, out treatment, stage, tissue))
             { reason = "저장된 수술의 진행도 또는 부상 기록이 잘못되었습니다."; return false; }
-            if (fromBag && !(rule.FieldAid || rule.BedsideCare || byPatient.TryGetValue(patientId, out var requested) &&
-                requested.RequestedProcedure == rule && requested.RequestedSlot == slotId))
+            if (fromBag && !(rule.FieldAid || rule.BedsideCare || requested))
             { reason = "담당자가 운반한 처치 재료를 확보할 수 없습니다."; return false; }
             IMedicalSupply stock = null;
             if (!fromBag && step.RequiredItemId != null && (!workforce.TryGetSupply(supplyId, out stock) ||
@@ -337,7 +344,7 @@ namespace DungeonStory.World.Runtime
             changing = true;
             try
             {
-                if (order != null) End(order, "취소");
+                if (order != null) End(order, TreatmentResult.Interrupted, "취소");
                 else ClearRequestedCare(byPatient[patientId], "취소");
                 return true;
             }
@@ -359,7 +366,7 @@ namespace DungeonStory.World.Runtime
                     if (!available(treatment.ClinicianId) || !AtBedside(order.Operator, treatment.PatientCell) ||
                         (order.PatientWorker == null ? !captiveAvailable(treatment.PatientId) : !PatientAvailable(treatment.PatientId)) ||
                         order.Stock != null && !order.Stock.Area.CanInteract(workforce.Navigation, order.Operator.Policy, order.Operator.Cell))
-                    { End(order, "중단"); continue; }
+                    { End(order, TreatmentResult.Interrupted); continue; }
                     var result = treatment.Advance(seconds, rate, ref randomState, order.Material.StockClaim);
                     if (result == TreatmentResult.InProgress) continue;
                     if (result == TreatmentResult.Completed)
@@ -367,13 +374,13 @@ namespace DungeonStory.World.Runtime
                         treatmentContact?.Invoke(treatment.ClinicianId, treatment.PatientId);
                         credit(treatment.ClinicianId, treatment.Procedure.Speed, 1);
                     }
-                    End(order, result == TreatmentResult.Completed ? "완료" : result == TreatmentResult.Failed ? "실패" : "중단");
+                    End(order, result);
                 }
             }
             finally { changing = false; }
         }
 
-        private void End(Order order, string result)
+        private void End(Order order, TreatmentResult result, string interruption = null)
         {
             var treatment = order.Treatment;
             // Completed/expired stock already settled its claim. A held claim must really release.
@@ -383,17 +390,25 @@ namespace DungeonStory.World.Runtime
             order.Operator.HoldForMedicine(false); order.PatientWorker?.HoldForMedicine(false);
             if (order.FromBag) order.Operator.ReturnRemainingCargo();
             if (order.Tissue != null) ReturnTissue(treatment.ClinicianId, order.Tissue);
-            if (byPatient.TryGetValue(treatment.PatientId, out var request) && request.RequestedProcedure?.Id == treatment.Procedure.Id)
+            if (byPatient.TryGetValue(treatment.PatientId, out var request) &&
+                MatchesRequest(request, treatment.Procedure.Id, treatment.Slot, treatment.Stage))
             {
-                if (result == "완료" && treatment.Stage + 1 < treatment.Procedure.StageCount)
+                if (result == TreatmentResult.Completed && treatment.Stage + 1 < treatment.Procedure.StageCount)
                 { request.Stage = treatment.Stage + 1; request.Retry = 0; }
                 else ClearRequestedCare(request, null);
             }
+            string outcome = result switch
+            {
+                TreatmentResult.Completed => "완료",
+                TreatmentResult.Failed => "실패",
+                TreatmentResult.Interrupted => interruption ?? "중단",
+                _ => throw new ArgumentOutOfRangeException(nameof(result))
+            };
             string completedLabel = treatment.Procedure.StageCount == 1 ? treatment.Procedure.Label : treatment.Procedure.Label + " · " + treatment.StageDefinition.Label;
             string partLabel = actors.Bodies.TryReadPart(treatment.PatientId, treatment.Slot, out var treatedPart) ? treatedPart.Label : null;
             string patientName = actors.ReadDisplayName(treatment.PatientId);
-            record(treatment.PatientId, completedLabel + " " + result + (partLabel == null ? "" : " · " + partLabel), treatment.PatientCell);
-            record(treatment.ClinicianId, (patientName == null ? "" : patientName + " · ") + completedLabel + " " + result, treatment.ClinicianCell);
+            record(treatment.PatientId, completedLabel + " " + outcome + (partLabel == null ? "" : " · " + partLabel), treatment.PatientCell);
+            record(treatment.ClinicianId, (patientName == null ? "" : patientName + " · ") + completedLabel + " " + outcome, treatment.ClinicianCell);
         }
 
         internal MedicalCheckpoint Capture()
@@ -410,7 +425,7 @@ namespace DungeonStory.World.Runtime
         {
             for (int i = orders.Count - 1; i >= 0; i--)
                 if (orders[i].Treatment.RequiredItemId != null && !orders[i].Material.IsUsable || orders[i].Tissue?.IsUsable == false)
-                    End(orders[i], "재료 부패로 중단");
+                    End(orders[i], TreatmentResult.Interrupted, "재료 부패로 중단");
             foreach (var row in patients)
             {
                 if (row.SupplyTrip != null && !row.SupplyTrip.HasUsableSupply(workforce, row.Helper)) DropJourney(row);
@@ -420,7 +435,7 @@ namespace DungeonStory.World.Runtime
                         row.Patient.Id, row.RequestedSlot, choice.Instance, out _))
                     {
                         if (occupied.TryGetValue(row.Patient.Id, out var order) && order.Treatment.PatientId == row.Patient.Id)
-                            End(order, "선택한 장기를 사용할 수 없어 중단");
+                            End(order, TreatmentResult.Interrupted, "선택한 장기를 사용할 수 없어 중단");
                         ClearRequestedCare(row, "선택한 장기를 사용할 수 없어 중단"); break;
                     }
             }
@@ -452,7 +467,7 @@ namespace DungeonStory.World.Runtime
                 return true;
             }
             for (int i = orders.Count - 1; i >= 0; i--)
-                if (MustRelease(orders[i].Treatment.ClinicianId, ResidentAutonomy.Work)) End(orders[i], "중단");
+                if (MustRelease(orders[i].Treatment.ClinicianId, ResidentAutonomy.Work)) End(orders[i], TreatmentResult.Interrupted);
             foreach (var row in patients)
                 if ((row.SelfWalking && MustRelease(row.Patient.Id, ResidentAutonomy.Move)) ||
                     (row.Helper != null && MustRelease(row.Helper, caregiver))) DropJourney(row);
@@ -478,7 +493,7 @@ namespace DungeonStory.World.Runtime
             {
                 if (row == null) throw new ArgumentException("Missing medical order.");
                 if (byPatient.TryGetValue(row.patient, out var request) && request.RequestedProcedure != null &&
-                    (request.RequestedProcedure.Id != row.procedure || request.RequestedSlot != row.slot || request.Stage != row.stage))
+                    !MatchesRequest(request, row.procedure, row.slot, row.stage))
                     throw new ArgumentException("Saved treatment disagrees with the patient's request.");
                 if (request != null && SelectedTissue(request, row.stage) is string chosen && chosen != row.tissue)
                     throw new ArgumentException("Saved treatment differs from the selected organ.");

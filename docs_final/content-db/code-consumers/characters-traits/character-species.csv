@@ -10,7 +10,7 @@ CharacterSpeciesSO,content-type,,type-reference,world,content-loading,structural
 CharacterSpeciesSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Presentation/CharacterVisualStyleSO.cs
 CharacterSpeciesSO,content-type,,type-reference; save-restore-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Presentation/DemoScenarioSO.cs
 CharacterSpeciesSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Residents/Content/CharacterSpeciesSO.cs
-CharacterSpeciesSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
+CharacterSpeciesSO,content-type,,type-reference; save-restore-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
 CharacterSpeciesSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Species/Core/CharacterSpeciesCatalog.cs
 CharacterSpeciesSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterSpawner.cs
 CharacterSpeciesSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterSpeciesWorkAptitudeRules.cs

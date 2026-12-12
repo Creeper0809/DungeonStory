@@ -22,6 +22,10 @@ namespace DungeonStory.Tests.WorldContracts
         public static void Verify()
         {
             ProcedureConsumesItsExactMaterialReservationOnce();
+            DirectCareWaitsForCleanHandsAndHonorsTheOriginalRequest();
+            RequestedPreparationAdvancesOnlyOnSuccess(false, false);
+            RequestedPreparationAdvancesOnlyOnSuccess(true, false);
+            RequestedPreparationAdvancesOnlyOnSuccess(false, true);
             BedsideImplantReservesOnePhysicalComponentAcrossReload();
             NewTraumaAndCancellationReleaseBothParticipantsAndStock();
             FailedCompletedAttemptConsumesOnlyItsOwnComponent();
@@ -178,7 +182,7 @@ namespace DungeonStory.Tests.WorldContracts
             }
             void AdmitLongStay(string id, int x)
             {
-                Assert.That(world.Facilities.TryPlaceForSetup("bed-" + id, "medical-bed", At(x), 0, out var why), Is.True, why);
+                PlaceDeliveryBed(world, id, x);
                 Assert.That(world.Construction.Workforce.TryAdd(id, At(x), 2), Is.True);
                 Assert.That(world.Residents.TryEnroll(id), Is.True);
                 foreach (string leg in new[] { "leg:left", "leg:right" })
@@ -187,6 +191,13 @@ namespace DungeonStory.Tests.WorldContracts
                     Assert.That(world.Bodies.TrySever(id, leg), Is.True);
                 }
             }
+        }
+
+        private static void PlaceDeliveryBed(GridWorld world, string patient, int patientX)
+        {
+            // A quarter turn puts the 3x2 bed's patient cell at its lower right, two steps from the next bed.
+            Assert.That(world.Facilities.TryPlaceForSetup("bed-" + patient, "medical-bed", At(patientX - 1), 1,
+                out var reason), Is.True, reason);
         }
 
         private static GridWorld WeightedWardWorld()
@@ -202,7 +213,7 @@ namespace DungeonStory.Tests.WorldContracts
                 Add(water, HeavyWater, WaterGrams);
                 Add(food, LightFood, FoodGrams);
                 settings.ApplyModifiedPropertiesWithoutUndo();
-                return catalog.CreateWorld(60, 1, new CellData(TerrainKind.Ground, CellArea.Interior));
+                return catalog.CreateWorld(60, 3, new CellData(TerrainKind.Ground, CellArea.Interior));
 
                 void Add(WorldItemSO item, string id, int grams)
                 {
@@ -248,7 +259,7 @@ namespace DungeonStory.Tests.WorldContracts
             const int supplyX = 3, firstX = 14;
             int secondX = route == WardRoute.Distant ? 5 : 16;
             var catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/SandboxContent/WorldCatalog.asset");
-            var world = catalog.CreateWorld(20, 1, new CellData(TerrainKind.Ground, CellArea.Interior));
+            var world = catalog.CreateWorld(20, 3, new CellData(TerrainKind.Ground, CellArea.Interior));
             Assert.That(world.Construction.Workforce.TryAdd(Doctor, At(firstX - 1), capacity), Is.True);
             Assert.That(world.Residents.TryEnroll(Doctor), Is.True);
             Admit(Patient, firstX);
@@ -291,13 +302,24 @@ namespace DungeonStory.Tests.WorldContracts
                     var transit = GridWorldPersistence.CaptureForSceneReload(world);
                     if (route == WardRoute.Nearby && capacity == 2)
                     {
-                        var oldRoute = transit.medical.wardDeliveries.Single();
+                        var legacy = GridWorldPersistence.CaptureForSceneReload(world);
+                        var oldRoute = legacy.medical.wardDeliveries.Single();
                         Assert.That(oldRoute.stops.Length, Is.EqualTo(2));
                         Assert.That(oldRoute.stops.All(s => s.item == water), Is.True);
                         oldRoute.item = water;
                         oldRoute.patients = oldRoute.stops.Select(s => s.patient).ToArray();
                         oldRoute.stops = null;
-                        transit.version = 36;
+                        legacy.version = 36;
+                        Assert.That(GridWorldPersistence.TryRestoreForSceneReload(legacy, world, out var refused, out var failure), Is.False);
+                        Assert.That(refused, Is.Null);
+                        Assert.That(failure, Does.Contain("version"));
+                        Assert.That(Worker(Doctor).Bag.Count(water), Is.EqualTo(units));
+
+                        Assert.That(transit.version, Is.EqualTo(GridWorldPersistence.CurrentVersion));
+                        transit = UnityEngine.JsonUtility.FromJson<GridWorldSaveData>(UnityEngine.JsonUtility.ToJson(transit));
+                        var stops = transit.medical.wardDeliveries.Single().stops;
+                        Assert.That(stops.Select(s => s.patient), Is.EquivalentTo(new[] { Patient, second }));
+                        Assert.That(stops.All(s => s.item == water), Is.True);
                     }
                     world = Reload(world, transit);
                     Assert.That(Worker(Doctor).Bag.Count(water), Is.EqualTo(units));
@@ -346,7 +368,7 @@ namespace DungeonStory.Tests.WorldContracts
 
             void Admit(string id, int x)
             {
-                Assert.That(world.Facilities.TryPlaceForSetup("bed-" + id, "medical-bed", At(x), 0, out var error), Is.True, error);
+                PlaceDeliveryBed(world, id, x);
                 Assert.That(world.Construction.Workforce.TryAdd(id, At(x), 2), Is.True);
                 Assert.That(world.Residents.TryEnroll(id), Is.True);
                 foreach (var leg in new[] { "leg:left", "leg:right" })
@@ -384,7 +406,7 @@ namespace DungeonStory.Tests.WorldContracts
             bool interrupted = scenario == WardScenario.DischargeBeforePickup || scenario == WardScenario.DischargeWithWater;
             string recipient = cannotDrink ? Patient : urgent;
             string waiting = cannotDrink ? urgent : Patient;
-            var world = World();
+            var world = World(16, height: 3);
             Assert.That(world.Construction.Workforce.TryAdd(urgent, At(6), 4), Is.True);
             foreach (var id in new[] { Doctor, Patient, urgent }) Assert.That(world.Residents.TryEnroll(id), Is.True, id);
             Assert.That(world.Facilities.TryPlaceForSetup("ward-one", "medical-bed", At(9), 0, out string error), Is.True, error);
@@ -568,8 +590,7 @@ namespace DungeonStory.Tests.WorldContracts
         [Test]
         public static void RescueRestoresInTransitAndAtBedThenReleasesSeatOnRecovery()
         {
-            // The authored bed occupies three cells, including x=14 at this position.
-            var world = World(16);
+            var world = World(16, height: 3);
             const string bed = "ward";
             Assert.That(world.Facilities.TryPlaceForSetup(bed, "medical-bed", At(12), 0, out string why), Is.True, why);
             Assert.That(world.Bodies.TryInjure(Patient, "leg:left", 100), Is.True);
@@ -620,7 +641,7 @@ namespace DungeonStory.Tests.WorldContracts
                 AssetDatabase.CreateAsset(profile, path); created = true;
                 settings.FindProperty("preservation").objectReferenceValue = profile;
                 settings.ApplyModifiedPropertiesWithoutUndo();
-                var world = World();
+                var world = World(16, height: 3);
                 foreach (var id in new[] { Doctor, Patient }) Assert.That(world.Residents.TryEnroll(id), Is.True);
                 Assert.That(world.Facilities.TryPlaceForSetup("ward", "medical-bed", At(12), 0, out var reason), Is.True, reason);
                 foreach (var leg in new[] { "leg:left", "leg:right" })
@@ -677,10 +698,10 @@ namespace DungeonStory.Tests.WorldContracts
             }
         }
 
-        private static GridWorld World(int width = 14)
+        private static GridWorld World(int width = 14, WorldContentCatalogSO catalog = null, int height = 1)
         {
-            var catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/SandboxContent/WorldCatalog.asset");
-            var world = catalog.CreateWorld(width, 1, new CellData(TerrainKind.Ground,CellArea.Interior));
+            catalog ??= AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/SandboxContent/WorldCatalog.asset");
+            var world = catalog.CreateWorld(width, height, new CellData(TerrainKind.Ground,CellArea.Interior));
             Assert.That(world.Construction.Workforce.TryAdd(Doctor, At(4), 4), Is.True);
             Assert.That(world.Construction.Workforce.TryAdd(Patient, At(5), 4), Is.True);
             Assert.That(world.Construction.TryAddSupply(Store,At(3),8,out string reason), Is.True,reason);
@@ -693,6 +714,160 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save ?? GridWorldPersistence.CaptureForSceneReload(world),
                 world, out var restored, out string error), Is.True,error);
             return restored;
+        }
+
+        [Test]
+        public static void DirectCareWaitsForCleanHandsAndHonorsTheOriginalRequest()
+        {
+            const string other = "hand:right", basin = "medical-wash";
+            var world = World();
+            Assert.That(world.Residents.TryEnroll(Doctor), Is.True);
+            Assert.That(world.Facilities.TryPlaceForSetup(basin, "wash-tub", At(5), 0, out var reason), Is.True, reason);
+            Assert.That(world.Facilities.TryDepositItem(basin, "drinking-water", 2), Is.True);
+            Assert.That(world.Construction.TryDepositSupply(Store, Assist, 1), Is.True);
+            var save = GridWorldPersistence.CaptureForSceneReload(world);
+            save.residents.actors.Single(r => r.id == Doctor).hygiene.hands = true;
+            save.medical.randomState = 1u;
+            world = Reload(world, save);
+            Assert.That(world.Bodies.TryInjure(Patient, Hand, 4), Is.True);
+            Assert.That(world.Bodies.TryInjure(Patient, other, 4), Is.True);
+            Assert.That(world.Medicine.CanStart(Repair, Doctor, Patient, other, null, out reason), Is.True, reason);
+            Assert.That(world.Medicine.CanStart(Augment, Doctor, Patient, Hand, Store, out reason), Is.True, reason);
+            Assert.That(world.Medicine.TryRequest(Repair, Patient, Hand, out reason), Is.True, reason);
+            Reject(Repair, other, null);
+            Reject(Augment, Hand, Store);
+            Assert.That(world.Residents.TryRead(Doctor, out var idle), Is.True);
+            Assert.That(idle.ActivityId, Is.Not.EqualTo("activity:handwash"));
+            Assert.That(world.Medicine.TryStart(Repair, Doctor, Patient, Hand, null, out reason), Is.True, reason);
+            Assert.That(world.Medicine.TryRead(Patient, out _), Is.False);
+            for (int i = 0; i < 50 && !(world.Residents.TryRead(Doctor, out var state) && state.UsingFacility); i++)
+                world.Tick(.1, Ambient);
+            Assert.That(world.Residents.TryRead(Doctor, out var washing) && washing.ActivityId == "activity:handwash" && washing.UsingFacility, Is.True);
+            world = Reload(world);
+            for (int i = 0; i < 100 && !world.Medicine.CanStart(Repair, Doctor, Patient, Hand, null, out _); i++)
+                world.Tick(.1, Ambient);
+            Assert.That(world.Residents.TryReadHygiene(Doctor, out var clean) && !clean.DirtyHands, Is.True);
+            Assert.That(world.Facilities.TryGetSnapshot(basin, out var tub) && tub.Inventory.Count("drinking-water") == 1, Is.True);
+            Reject(Repair, other, null);
+            Assert.That(world.Medicine.TryStart(Repair, Doctor, Patient, Hand, null, out reason), Is.True, reason);
+            world = Reload(world);
+            for (int i = 0; i < 200 && world.Medicine.HasRequest(Patient); i++) world.Tick(.1, Ambient);
+            Assert.That(world.Medicine.HasRequest(Patient), Is.False);
+            Assert.That(world.Bodies.TryReadPart(Patient, Hand, out var left) && left.Closed, Is.True);
+            Assert.That(world.Bodies.TryReadPart(Patient, other, out var right) && !right.Closed, Is.True);
+            Assert.That(world.Residents.GetRecentActivity(Doctor).Where(e => e.Description.Contains("상처 봉합 완료")).Sum(e => e.Count), Is.EqualTo(1));
+            Assert.That(world.Construction.TryWithdrawSupply(Store, Assist, 1), Is.True);
+
+            void Reject(string procedure, string slot, string supply)
+            {
+                Assert.That(world.Medicine.CanStart(procedure, Doctor, Patient, slot, supply, out var why), Is.False);
+                Assert.That(world.Medicine.TryStart(procedure, Doctor, Patient, slot, supply, out var rejected), Is.False);
+                Assert.That(rejected, Is.EqualTo(why).And.Not.Empty);
+                Assert.That(world.Medicine.HasRequest(Patient), Is.True);
+                Assert.That(world.Medicine.TryRead(Patient, out _), Is.False);
+            }
+        }
+
+        private const string Staged = "contract:staged-wound-repair", Dressing = "item:wound-dressing";
+
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        public static void RequestedPreparationAdvancesOnlyOnSuccess(bool fail, bool interrupt)
+        {
+            var world = StagedSurgeryWorld();
+            Assert.That(world.Bodies.TryInjure(Patient, Hand, 4), Is.True);
+            Assert.That(world.Construction.TryDepositSupply(Store, Dressing, 2), Is.True);
+            Assert.That(world.Medicine.TryRequest(Staged, Patient, Hand, out var reason), Is.True, reason);
+            Assert.That(world.Medicine.TryStart(Staged, Doctor, Patient, Hand, Store, out reason), Is.True, reason);
+            var save = GridWorldPersistence.CaptureForSceneReload(world);
+            if (!fail && !interrupt)
+            {
+                var request = save.medical.rescues.Single(r => r.patient == Patient);
+                request.requestedSlot = "hand:right";
+                RejectRestore();
+                request.requestedSlot = Hand;
+                request.requestedProcedure = Repair;
+                RejectRestore();
+                request.requestedProcedure = Staged;
+                request.stage = 1;
+                RejectRestore();
+                request.stage = 0;
+            }
+            save.medical.randomState = fail ? 15872u : 1u;
+            world = Reload(world, save);
+            if (interrupt) Assert.That(world.Bodies.TryInjure(Doctor, "arm:right", 1), Is.True);
+            world.Tick(4, Ambient);
+            Assert.That(world.Medicine.TryRead(Patient, out _), Is.False);
+            Assert.That(Stock(world, Dressing), Is.EqualTo(interrupt ? 2 : 1));
+            Assert.That(world.Bodies.TryReadPart(Patient, Hand, out var hand) && !hand.Closed, Is.True);
+            Assert.That(world.Medicine.HasRequest(Patient), Is.EqualTo(!fail && !interrupt));
+            if (fail || interrupt)
+            {
+                Assert.That(world.Construction.TryWithdrawSupply(Store, Dressing, interrupt ? 2 : 1), Is.True);
+                return;
+            }
+
+            world = Reload(world);
+            var next = GridWorldPersistence.CaptureForSceneReload(world).medical.rescues.Single(r => r.patient == Patient);
+            Assert.That(next.stage, Is.EqualTo(1));
+            Assert.That(world.Medicine.CanStart(Staged, Doctor, Patient, Hand, Store, out reason), Is.False);
+            Assert.That(world.Medicine.TryStart(Staged, Doctor, Patient, Hand, Store, out var rejected), Is.False);
+            Assert.That(rejected, Is.EqualTo(reason).And.Not.Empty);
+            Assert.That(world.Medicine.TryCancel(Patient), Is.True);
+            Assert.That(world.Medicine.TryStart(Staged, Doctor, Patient, Hand, Store, out _), Is.False,
+                "A rescue entry alone cannot authorize a new staged operation.");
+            Assert.That(world.Construction.TryWithdrawSupply(Store, Dressing, 1), Is.True);
+
+            void RejectRestore()
+            {
+                Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out _, out var error), Is.False);
+                Assert.That(error, Is.Not.Null.And.Not.Empty);
+                Assert.That(world.Medicine.TryRead(Patient, out _), Is.True);
+            }
+        }
+
+        private static GridWorld StagedSurgeryWorld()
+        {
+            const string folder = "Assets/Settings/World/SandboxContent/";
+            var catalog = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>(folder + "WorldCatalog.asset"));
+            var preparation = UnityEngine.ScriptableObject.CreateInstance<SurgicalPreparationEffectSO>();
+            var repair = UnityEngine.ScriptableObject.CreateInstance<WoundRepairEffectSO>();
+            var operation = UnityEngine.ScriptableObject.CreateInstance<SurgerySO>();
+            try
+            {
+                using var effect = new SerializedObject(preparation);
+                effect.FindProperty("dressing").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WorldItemSO>(folder + "Wound dressing.asset");
+                effect.ApplyModifiedPropertiesWithoutUndo();
+                using var data = new SerializedObject(operation);
+                data.FindProperty("id").stringValue = Staged;
+                data.FindProperty("displayName").stringValue = "Staged repair";
+                var stages = data.FindProperty("stages");
+                stages.arraySize = 2;
+                for (int i = 0; i < 2; i++)
+                {
+                    var stage = stages.GetArrayElementAtIndex(i);
+                    stage.FindPropertyRelative("label").stringValue = i == 0 ? "Preparation" : "Repair";
+                    stage.FindPropertyRelative("effect").objectReferenceValue = i == 0 ? preparation : repair;
+                    stage.FindPropertyRelative("workSeconds").doubleValue = 3;
+                    stage.FindPropertyRelative("requiredItemCount").intValue = 1;
+                    stage.FindPropertyRelative("baseSuccess").doubleValue = .9;
+                }
+                data.ApplyModifiedPropertiesWithoutUndo();
+                using var settings = new SerializedObject(catalog);
+                var surgeries = settings.FindProperty("surgeries");
+                int index = surgeries.arraySize++;
+                surgeries.GetArrayElementAtIndex(index).objectReferenceValue = operation;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+                return World(catalog: catalog);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(catalog);
+                UnityEngine.Object.DestroyImmediate(operation);
+                UnityEngine.Object.DestroyImmediate(repair);
+                UnityEngine.Object.DestroyImmediate(preparation);
+            }
         }
 
         [Test]
@@ -791,13 +966,14 @@ namespace DungeonStory.Tests.WorldContracts
         [Test]
         public static void CaptiveReceivesCareAndKeepsTheOperationRecord()
         {
-            var world = CharacterRecruitmentTests.ArrivingRaider();
+            var world = ResidentNeedTests.World(s => ResidentNeedTests.HoldNeedsAtFraction(s), height: 3);
+            Assert.That(world.Construction.Workforce.SetPaused(ResidentNeedTests.Person, true), Is.True);
+            CaptiveMedicalRequestContractTests.PlacePrisonAndSendRaider(world, "medical-jail");
             string patient = world.Defense.ReadInvader(0).CharacterId;
-            Assert.That(world.Facilities.TryPlaceForSetup("medical-jail","prison-workshop",At(5),0,out string why),Is.True,why);
-            Assert.That(world.TryCaptureInvader(patient,"medical-jail",out why),Is.True,why);
+            Assert.That(world.TryCaptureInvader(patient,"medical-jail",out string why),Is.True,why);
             Assert.That(world.Captivity.TryRead(patient,out var captive),Is.True);
             Assert.That(captive.InTransit,Is.False);
-            Assert.That(world.Construction.Workforce.TryAdd(Doctor,At(4),4),Is.True);
+            Assert.That(world.Construction.Workforce.TryAdd(Doctor,At(1),4),Is.True);
             Assert.That(world.Bodies.TryInjure(patient,Hand,4),Is.True);
             Assert.That(world.Bodies.TryReadPart(patient,Hand,out var before),Is.True);
             Assert.That(world.Medicine.TryStart(Repair,Doctor,patient,Hand,null,out why),Is.True,why);

@@ -9,7 +9,7 @@ namespace DungeonStory.World.Industry
     {
         private IRaidBoundaryAccess boundaries;
         private readonly Dictionary<(InvaderDefinition kind,bool walls),BoundaryCosts> breachQueries=new();
-        internal bool IntersectsBoundary(BoundaryCoord edge)
+        internal bool IntersectsBoundaries(in BoundaryBodyQuery query)
         {
             foreach(var actor in incoming)
             {
@@ -17,13 +17,13 @@ namespace DungeonStory.World.Industry
                 if(actor.Motion.Active)
                 {
                     var motion=actor.Motion.View;
-                    if(edge.IntersectsBody(motion.X,motion.Y,actor.Kind.Traversal.StandingHeightCells))return true;
+                    if(query.IntersectsBody(motion.X,motion.Y,actor.Kind.Traversal.StandingHeightCells))return true;
                     continue;
                 }
                 if(actor.Fraction>0 && actor.Path!=null && actor.Step<actor.Path.Steps.Count &&
-                    edge.IntersectsBodyMovement(actor.Cell,actor.Path.Steps[actor.Step].To,actor.Kind.Traversal.StandingHeightCells))return true;
+                    query.IntersectsBodyMovement(actor.Cell,actor.Path.Steps[actor.Step].To,actor.Kind.Traversal.StandingHeightCells))return true;
                 actor.Position(out float x,out float y);
-                if(edge.IntersectsBody(x,y,actor.Kind.Traversal.StandingHeightCells))return true;
+                if(query.IntersectsBody(x,y,actor.Kind.Traversal.StandingHeightCells))return true;
             }
             return false;
         }

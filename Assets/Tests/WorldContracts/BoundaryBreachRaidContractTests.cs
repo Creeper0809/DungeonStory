@@ -176,6 +176,58 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public void ClosingSeveralEdgesWaitsForTheInvaderAndCommitsTheWholeBatchOnceClear()
+        {
+            var scene = new Scene(Layout.OpeningInvader);
+            scene.Enter();
+            var door = scene.Door.Value;
+            scene.Until(() => scene.World.Grid.GetBoundary(door).Kind == BoundaryKind.OpenDoor &&
+                scene.Current.X > door.X - .8f && scene.Current.X < door.X - .2f);
+            var opened = scene.World.Grid.GetBoundary(door);
+            var floor = new BoundaryCoord(2, 3, BoundaryAxis.Horizontal);
+            var wall = new BoundaryCoord(1, 0, BoundaryAxis.Vertical);
+            var edits = new[]
+            {
+                new BoundaryEdit(floor, new CellBoundary(BoundaryKind.Floor)),
+                new BoundaryEdit(door, opened.WithDoorOpen(false)),
+                new BoundaryEdit(wall, new CellBoundary(BoundaryKind.Wall))
+            };
+
+            Assert.That(scene.World.TryChangeBoundaries(edits, out _, out var failure), Is.False);
+            Assert.That(failure, Is.EqualTo(GridFailure.Occupied));
+            Assert.That(scene.World.Grid.GetBoundary(floor).Kind, Is.EqualTo(BoundaryKind.Open));
+            Assert.That(scene.World.Grid.GetBoundary(wall).Kind, Is.EqualTo(BoundaryKind.Open));
+            Assert.That(scene.World.Grid.GetBoundary(door).Equals(opened), Is.True);
+
+            scene.Until(() => scene.Current.X >= door.X + 1);
+            Assert.That(scene.World.Grid.GetBoundary(door).Equals(opened), Is.True);
+            Assert.That(scene.World.TryChangeBoundaries(edits, out _, out failure), Is.True, failure.ToString());
+            foreach (var edit in edits)
+                Assert.That(scene.World.Grid.GetBoundary(edit.Edge).Equals(edit.Value), Is.True);
+            Assert.That(new BoundaryBodyQuery(scene.World.Grid, edits).IsEmpty, Is.True);
+        }
+
+        [Test]
+        public void ClosingEdgesPreserveFractionalOverlapHeightAndTheFullMovingBody()
+        {
+            var grid = new WorldGridSimulation(12, 5, new CellData(TerrainKind.Ground, CellArea.Interior),
+                Array.Empty<GasDefinition>()).Grid;
+            var edits = new[]
+            {
+                new BoundaryEdit(new BoundaryCoord(10, 0, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)),
+                new BoundaryEdit(new BoundaryCoord(7, 2, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)),
+                new BoundaryEdit(new BoundaryCoord(3, 2, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Floor))
+            };
+            var query = new BoundaryBodyQuery(grid, edits);
+            Assert.That(query.IntersectsBody(3.75, .25, 2), Is.True);
+            Assert.That(query.IntersectsBody(4, .25, 2), Is.False);
+            Assert.That(query.IntersectsBody(6.5, 0, 2), Is.False);
+            Assert.That(query.IntersectsBody(6.5, 0, 3), Is.True);
+            Assert.That(query.IntersectsBodyMovement(new CellCoord(8, 1), new CellCoord(5, 1), 2), Is.True);
+            Assert.That(query.IntersectsBodyMovement(new CellCoord(8, 1), new CellCoord(7, 1), 2), Is.False);
+        }
+
+        [Test]
         public void CommittingAClosedDoorOrWallAcrossATravellingBodyRejectsUntilThatSameInvaderClearsIt()
         {
             var scene=new Scene(Layout.OpeningInvader);

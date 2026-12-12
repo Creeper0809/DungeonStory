@@ -55,6 +55,7 @@ namespace DungeonStory.World.Exploration
         public bool TryReadRememberedBoundary(BoundaryCoord edge, out RememberedBoundary value) => knowledge.TryReadBoundary(edge, out value);
         public bool IsWorkAllowed(CellCoord cell) => knowledge.IsWorkAllowed(cell);
         public long ReadChunkRevision(int chunkX, int chunkY) => knowledge.ReadChunkRevision(chunkX, chunkY);
+        public long ReadVisibilityChunkRevision(int chunkX, int chunkY) => knowledge.ReadVisibilityChunkRevision(chunkX, chunkY);
         public void CopyRememberedFacilities(CellCoord cell, List<RememberedFacility> destination) => knowledge.CopyFacilities(cell, destination);
         public void CopyVisibleCells(List<CellCoord> destination) => knowledge.CopyVisibleCells(destination);
         public void BindObservedCellDetails(IObservedCellDetails source) => knowledge.BindDetails(source);

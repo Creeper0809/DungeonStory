@@ -9,19 +9,19 @@ using UnityEngine.Rendering;
 
 namespace DungeonStory.World.Presentation
 {
-    // Opaque base masks live terrain; the following art pages contain observed static values only.
+    // Only exterior air can expose the backdrop. Memory and visibility are sampled by the mask.
     internal sealed class LocalExplorationView : IDisposable
     {
-        private const int ChunkSize=16;
+        private const int ChunkSize = LocalExploration.ChunkSize;
         private readonly GridWorld world;
         private readonly GridCoordinates coordinates;
         private readonly WorldSiteArtSO art;
         private readonly GameObject root;
-        private readonly Chunk[] chunks;
-        private readonly int columns;
+        private readonly Page[] pages;
+        private readonly bool[] opaque;
+        private readonly ChunkUpdates updates;
         private readonly LocalExplorationMask mask;
         private readonly LocalExcavationPlanView plans;
-        private long revision=-1, topologyRevision=-1;
         private sealed class Page : IDisposable
         {
             internal readonly GameObject Root;
@@ -31,32 +31,99 @@ namespace DungeonStory.World.Presentation
             internal readonly List<Vector2> Uvs=new();
             internal readonly List<Color32> Colors=new();
             internal readonly List<int> Indices=new();
-            internal Page(Transform parent,Texture texture,int layer)
+            internal Page(Transform parent)
             {
-                Root=new GameObject(layer==0 ? "Opaque knowledge mask" : "Remembered terrain art");
+                Root=new GameObject("Opaque knowledge mask");
                 Root.layer=parent.gameObject.layer; Root.transform.SetParent(parent,false);
                 Mesh=new Mesh { name="Local knowledge chunk" }; Mesh.MarkDynamic();
                 Root.AddComponent<MeshFilter>().sharedMesh=Mesh;
-                Material=new Material(Resources.Load<Shader>("LocalExploration")) { mainTexture=texture };
-                Material.renderQueue=4900+layer;
-                Material.SetFloat("_RememberedArt",layer==3 ? 1 : 0);
+                Material=new Material(Resources.Load<Shader>("LocalExploration")) { mainTexture=Texture2D.whiteTexture };
+                Material.renderQueue=4900;
+                Material.SetFloat("_RememberedArt",0);
                 var renderer=Root.AddComponent<MeshRenderer>(); renderer.sharedMaterial=Material;
-                renderer.sortingOrder=32750+layer;
+                renderer.sortingOrder=32750;
                 renderer.shadowCastingMode=ShadowCastingMode.Off; renderer.receiveShadows=false;
             }
             internal void Clear() { Vertices.Clear(); Uvs.Clear(); Colors.Clear(); Indices.Clear(); }
             internal void Upload() { Mesh.Clear(); Mesh.SetVertices(Vertices); Mesh.SetUVs(0,Uvs); Mesh.SetColors(Colors); Mesh.SetTriangles(Indices,0); Mesh.RecalculateBounds(); }
             public void Dispose() { UnityEngine.Object.Destroy(Root); UnityEngine.Object.Destroy(Mesh); UnityEngine.Object.Destroy(Material); }
         }
-        private sealed class Chunk
+        // Track live terrain inputs separately from remembered facts. Neither a wall edit
+        // nor a placement changes the exterior silhouette or the depth of a floor lip.
+        internal sealed class ChunkUpdates
         {
-            internal readonly Dictionary<(Texture Texture,int Layer),Page> Pages=new();
-            internal readonly CellKnowledge[] States=new CellKnowledge[ChunkSize*ChunkSize];
-            internal readonly CellData[] Data=new CellData[ChunkSize*ChunkSize];
-            internal readonly BoundaryKind[] Edges=new BoundaryKind[ChunkSize*ChunkSize*4];
-            internal bool Initialized;
-            internal long Revision=-1;
+            private readonly int width, height;
+            private readonly long[] revisions, visibilityRevisions;
+            private readonly int[] pending;
+            private long topology = -1, knowledgeRevision = -1;
+            internal int Columns { get; }
+            internal int Count => revisions.Length;
+
+            internal ChunkUpdates(int width, int height)
+            {
+                this.width = width;
+                this.height = height;
+                Columns = (width + ChunkSize - 1) / ChunkSize;
+                revisions = new long[Columns * ((height + ChunkSize - 1) / ChunkSize)];
+                visibilityRevisions = new long[revisions.Length];
+                pending = new int[revisions.Length];
+            }
+
+            internal void MarkChange(GridChange change)
+            {
+                if (change.Revision != topology + 1) return; // Collect detects a gap and rebuilds from the grid.
+                topology = change.Revision;
+                for (int i = 0; i < change.Cells.Count; i++)
+                {
+                    var cell = change.Cells[i].Cell;
+                    Mark(cell.X, cell.Y);
+                    Mark(cell.X, cell.Y + 1); // SurfaceDepth also reads the terrain below the rendered cell.
+                }
+                for (int i = 0; i < change.Boundaries.Count; i++)
+                {
+                    var delta = change.Boundaries[i];
+                    if (delta.Edge.Axis == BoundaryAxis.Horizontal &&
+                        (delta.Before.Kind == BoundaryKind.Floor) != (delta.After.Kind == BoundaryKind.Floor))
+                        Mark(delta.Edge.X, delta.Edge.Y);
+                }
+            }
+
+            private void Mark(int x, int y)
+            {
+                if ((uint)x >= width || (uint)y >= height) return;
+                int index = y / ChunkSize * Columns + x / ChunkSize;
+                revisions[index] = visibilityRevisions[index] = -1;
+                knowledgeRevision = -1;
+            }
+
+            // Boundary and inventory memories can change without affecting the visibility mask.
+            internal bool NeedsMaskUpdate(LocalExploration knowledge, int index)
+            {
+                long current = knowledge.ReadVisibilityChunkRevision(index % Columns, index / Columns);
+                if (visibilityRevisions[index] == current) return false;
+                visibilityRevisions[index] = current;
+                return true;
+            }
+
+            internal ReadOnlySpan<int> Collect(ILocalKnowledgeQuery knowledge, long gridRevision)
+            {
+                bool all = topology != gridRevision;
+                if (!all && knowledgeRevision == knowledge.Revision) return ReadOnlySpan<int>.Empty;
+                if (all) Array.Fill(visibilityRevisions, -1L);
+                topology = gridRevision;
+                knowledgeRevision = knowledge.Revision;
+                int count = 0;
+                for (int i = 0; i < revisions.Length; i++)
+                {
+                    long current = knowledge.ReadChunkRevision(i % Columns, i / Columns);
+                    if (!all && revisions[i] == current) continue;
+                    revisions[i] = current;
+                    pending[count++] = i;
+                }
+                return pending.AsSpan(0, count);
+            }
         }
+
         internal LocalExplorationView(Transform parent,GridWorld world,GridCoordinates coordinates,WorldSiteArtSO palette,GridWorldBehaviour host,Action<CommandBuffer,Camera> bindTerrain)
         {
             this.world=world; this.coordinates=coordinates; art=WorldSiteArtSO.Resolve(palette);
@@ -64,95 +131,75 @@ namespace DungeonStory.World.Presentation
             root=new GameObject("Local exploration memory") { layer=parent.gameObject.layer };
             root.transform.SetParent(parent,false);
             plans=new LocalExcavationPlanView(root.transform,world.Construction.Ground,coordinates);
-            columns=(world.Grid.Width+ChunkSize-1)/ChunkSize;
-            chunks=new Chunk[columns*((world.Grid.Height+ChunkSize-1)/ChunkSize)];
-            for(int i=0;i<chunks.Length;i++) chunks[i]=new Chunk();
+            if (world.Exploration == null)
+            {
+                pages = Array.Empty<Page>();
+                root.SetActive(false);
+                return;
+            }
+            updates = new ChunkUpdates(world.Grid.Width, world.Grid.Height);
+            pages = new Page[updates.Count];
+            opaque = new bool[world.Grid.CellCount];
             Refresh();
         }
+
+        internal void MarkChange(GridChange change) => updates?.MarkChange(change);
+
         internal void Refresh()
         {
             plans.Refresh();
-            var knowledge=world.Exploration;
-            if(knowledge==null) { root.SetActive(false); return; }
-            root.SetActive(true);
-            bool topologyChanged=topologyRevision!=world.Grid.Revision;
-            if(revision==knowledge.Revision && !topologyChanged) return;
-            topologyRevision=world.Grid.Revision;
-            revision=knowledge.Revision;
-            for(int index=0;index<chunks.Length;index++)
+            if (updates == null) return;
+            var knowledge = world.Exploration;
+            var changed = updates.Collect(knowledge, world.Grid.Revision);
+            if (changed.IsEmpty) return;
+            var mapping = root.transform.worldToLocalMatrix * coordinates.CellToWorld;
+            foreach (int index in changed)
             {
-                var chunk=chunks[index]; int x0=index%columns*ChunkSize,y0=index/columns*ChunkSize;
-                long changedAt=knowledge.ReadChunkRevision(index%columns,index/columns);
-                if(chunk.Initialized && chunk.Revision==changedAt && !topologyChanged) continue;
-                chunk.Revision=changedAt;
-                mask?.UpdateChunk(x0,y0);
-                for(int row=0;row<ChunkSize && y0+row<world.Grid.Height;row++)
-                for(int col=0;col<ChunkSize && x0+col<world.Grid.Width;col++)
+                if (!updates.NeedsMaskUpdate(knowledge, index)) continue;
+                int x0 = index % updates.Columns * ChunkSize, y0 = index / updates.Columns * ChunkSize;
+                bool depthChanged = mask != null && mask.DepthChanged(index);
+                bool pixelsChanged = false, geometryChanged = false;
+                for (int y = y0; y < y0 + ChunkSize && y < world.Grid.Height; y++)
+                for (int x = x0; x < x0 + ChunkSize && x < world.Grid.Width; x++)
                 {
-                    int slot=row*ChunkSize+col; var cell=new CellCoord(x0+col,y0+row);
-                    var state=knowledge.Read(cell);
-                    knowledge.TryReadRemembered(cell,out var memory);
-                    chunk.States[slot]=state; chunk.Data[slot]=memory.Data;
-                    for(int side=0;side<4;side++)
-                    {
-                        var edge=Boundary(cell,side);
-                        var kind=knowledge.TryReadRememberedBoundary(edge,out var remembered) ? remembered.Boundary.Kind : BoundaryKind.Open;
-                        chunk.Edges[slot*4+side]=kind;
-                    }
+                    var cell = new CellCoord(x, y);
+                    // The only live value used for an unknown cell is its exterior silhouette.
+                    bool known = knowledge.TryReadRemembered(cell, out var memory);
+                    bool sky = known ? memory.Data.Area == CellArea.Exterior
+                        : world.Grid.TryGetCell(cell, out var data) && data.Area == CellArea.Exterior;
+                    int slot = y * world.Grid.Width + x;
+                    if (mask != null)
+                        pixelsChanged |= mask.UpdatePixel(cell, slot, (y - y0) * ChunkSize + x - x0, known, sky, depthChanged);
+                    if (opaque[slot] == !sky) continue;
+                    opaque[slot] = !sky;
+                    geometryChanged = true;
                 }
-                chunk.Initialized=true;
-                foreach(var page in chunk.Pages.Values) page.Clear();
-                for(int row=0;row<ChunkSize && y0+row<world.Grid.Height;row++)
-                for(int col=0;col<ChunkSize && x0+col<world.Grid.Width;col++)
+                mask?.SubmitChunk(index, x0, y0, pixelsChanged);
+                if (!geometryChanged) continue;
+                var page = pages[index];
+                page?.Clear();
+                for (int y = y0; y < y0 + ChunkSize && y < world.Grid.Height; y++)
+                for (int x = x0; x < x0 + ChunkSize && x < world.Grid.Width; x++)
                 {
-                    int slot=row*ChunkSize+col,x=x0+col,y=y0+row;
-                    var cell=new CellCoord(x,y);
-                    // A global horizon cuts holes below raised ground. Only actual exterior air
-                    // can expose the distant backdrop; hidden solid and cave cells stay opaque.
-                    bool sky=chunk.States[slot]==CellKnowledge.Unknown ?
-                        world.Grid.TryGetCell(cell,out var data) && data.Area==CellArea.Exterior :
-                        chunk.Data[slot].Area==CellArea.Exterior;
-                    if(!sky) Quad(chunk,null,x,y,x+1,y+1,new Color32(0,0,0,255));
-
+                    if (!opaque[y * world.Grid.Width + x]) continue;
+                    page ??= pages[index] = new Page(root.transform);
+                    Quad(page, mapping, x, y);
                 }
-                foreach(var page in chunk.Pages.Values) page.Upload();
+                page?.Upload();
             }
         }
-        private static BoundaryCoord Boundary(CellCoord cell,int side) => side<2 ?
-            new BoundaryCoord(cell.X,cell.Y+side,BoundaryAxis.Horizontal) : new BoundaryCoord(cell.X+side-2,cell.Y,BoundaryAxis.Vertical);
-        private void Quad(Chunk chunk,Sprite sprite,float x0,float y0,float x1,float y1,Color32 color,Rect? clip=null,int layer=-1)
+
+        private static void Quad(Page page, Matrix4x4 mapping, int x, int y)
         {
-            float originalX0=x0,originalY0=y0,originalX1=x1,originalY1=y1;
-            if(clip.HasValue)
-            {
-                var bounds=clip.Value;
-                x0=Mathf.Max(x0,bounds.xMin); y0=Mathf.Max(y0,bounds.yMin);
-                x1=Mathf.Min(x1,bounds.xMax); y1=Mathf.Min(y1,bounds.yMax);
-                if(x0>=x1 || y0>=y1) return;
-            }
-            Texture texture=sprite ? sprite.texture : Texture2D.whiteTexture;
-            if(layer<0) layer=sprite ? 1 : 0;
-            var pageKey=(texture,layer);
-            if(!chunk.Pages.TryGetValue(pageKey,out var page))
-            {
-                page=new Page(root.transform,texture,layer);
-                chunk.Pages.Add(pageKey,page);
-            }
-            int start=page.Vertices.Count; var mapping=root.transform.worldToLocalMatrix*coordinates.CellToWorld;
-            page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x0,y0,0))); page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x1,y0,0)));
-            page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x1,y1,0))); page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x0,y1,0)));
-            var rect=sprite ? sprite.textureRect : new Rect(0,0,1,1);
-            float u0=rect.xMin/texture.width,u1=rect.xMax/texture.width,v0=rect.yMin/texture.height,v1=rect.yMax/texture.height;
-            if(clip.HasValue)
-            {
-                float du=u1-u0,dv=v1-v0;
-                u1=u0+du*(x1-originalX0)/(originalX1-originalX0); u0+=du*(x0-originalX0)/(originalX1-originalX0);
-                v1=v0+dv*(y1-originalY0)/(originalY1-originalY0); v0+=dv*(y0-originalY0)/(originalY1-originalY0);
-            }
-            page.Uvs.Add(new Vector2(u0,v0)); page.Uvs.Add(new Vector2(u1,v0)); page.Uvs.Add(new Vector2(u1,v1)); page.Uvs.Add(new Vector2(u0,v1));
-            for(int i=0;i<4;i++) page.Colors.Add(color);
+            int start = page.Vertices.Count;
+            page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x, y, 0)));
+            page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x + 1, y, 0)));
+            page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x + 1, y + 1, 0)));
+            page.Vertices.Add(mapping.MultiplyPoint3x4(new Vector3(x, y + 1, 0)));
+            page.Uvs.Add(Vector2.zero); page.Uvs.Add(Vector2.right); page.Uvs.Add(Vector2.one); page.Uvs.Add(Vector2.up);
+            for (int i = 0; i < 4; i++) page.Colors.Add(new Color32(0, 0, 0, 255));
             page.Indices.Add(start); page.Indices.Add(start+1); page.Indices.Add(start+2); page.Indices.Add(start); page.Indices.Add(start+2); page.Indices.Add(start+3);
         }
-        public void Dispose() { plans.Dispose(); mask?.Dispose(); foreach(var chunk in chunks) foreach(var page in chunk.Pages.Values) page.Dispose(); UnityEngine.Object.Destroy(root); }
+        public void Dispose() { plans.Dispose(); mask?.Dispose(); foreach(var page in pages) page?.Dispose(); UnityEngine.Object.Destroy(root); }
     }
 }

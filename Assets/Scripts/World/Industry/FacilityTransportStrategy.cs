@@ -6,20 +6,32 @@ namespace DungeonStory.World.Industry
     internal abstract class FacilityTransportStrategy
     {
         private static readonly FacilityTransportStrategy Passive = new Stationary(false), Store = new Stationary(true);
-        private static readonly FacilityTransportStrategy Belt = new Conveyor(null, 0, null);
-        private static readonly FacilityTransportStrategy Pipe = new FluidTransfer(null, 0, null);
+        // Named reservoirs share the pipe rate but distribute flow through their own ports in FacilityNode.
+        private static readonly FacilityTransportStrategy ReservoirFlow = new FluidTransfer(null, 0, null);
         private static readonly FacilityTransportStrategy Ejector = new Ejection(null), Processor = new ProductDispatch();
 
-        internal static FacilityTransportStrategy For(TransportRole role) => role switch
+        internal static FacilityTransportStrategy For(TransportRole role, string facility, int beltOut, int fluidOut,
+            bool usesNamedReservoirs) => role switch
         {
             TransportRole.None or TransportRole.FluidSink => Passive,
             TransportRole.Storage => Store,
-            TransportRole.Belt => Belt,
-            TransportRole.FluidSource or TransportRole.Pipe => Pipe,
+            TransportRole.Belt => new Conveyor(null, SingleOutputSide(facility, nameof(beltOut), beltOut), null),
+            TransportRole.FluidSource or TransportRole.Pipe => usesNamedReservoirs
+                ? ReservoirFlow
+                : new FluidTransfer(null, SingleOutputSide(facility, nameof(fluidOut), fluidOut), null),
             TransportRole.BeltSorter or TransportRole.PipeSorter => throw new ArgumentException("A sorter requires an explicitly authored filter and outputs."),
             TransportRole.Ejector => Ejector,
             TransportRole.Processor => Processor,
             _ => throw new ArgumentOutOfRangeException(nameof(role), role, "Unknown facility transport role.")
+        };
+
+        private static int SingleOutputSide(string facility, string field, int mask) => mask switch
+        {
+            1 => 0,
+            2 => 1,
+            4 => 2,
+            8 => 3,
+            _ => throw new ArgumentException($"Expected exactly one output side for {field} on {facility}, got mask {mask}.")
         };
 
         internal static FacilityTransportStrategy Eject(string initialItem) => new Ejection(initialItem);

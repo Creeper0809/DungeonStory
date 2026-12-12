@@ -86,20 +86,29 @@ namespace DungeonStory.Tests.WorldContracts
                     Assert.That(dressing, Is.Not.Null);
                     Edit(preparation, s => s.FindProperty("dressing").objectReferenceValue = dressing);
                     var surgeries = catalog.FindProperty("surgeries"); int count = surgeries.arraySize; surgeries.arraySize = count + 1; surgeries.GetArrayElementAtIndex(count).objectReferenceValue = operation;
-                });
+                }, height: 3);
                 Assert.That(world.Construction.Workforce.SetPaused(ResidentNeedTests.Person, true), Is.True);
                 Assert.That(world.Construction.Workforce.TryAdd(Doctor, new CellCoord(9, 0), 4), Is.True);
                 Assert.That(world.Residents.TryEnroll(Doctor), Is.True);
-                Assert.That(world.Facilities.TryPlaceForSetup(Store, "warehouse", new CellCoord(18, 0), 0, out var reason), Is.True, reason);
-                Assert.That(world.Facilities.TryDepositItem(Store, "wood", 2), Is.True);
+                PlacePrisonAndSendRaider(world, Prison);
                 Assert.That(world.Facilities.TryDepositItem(Store, Dressing, 2), Is.True);
-                Assert.That(world.Facilities.TryPlaceForSetup(Prison, "prison-workshop", new CellCoord(5, 0), 0, out reason), Is.True, reason);
-                Assert.That(world.Defense.TryAnnounceRaid("warehouse-raid", Store, out var notice), Is.True);
-                Assert.That(world.Defense.TrySendRaider(notice, "invader:scout", new CellCoord(5, 0)), Is.True);
                 return world;
             }
             finally { foreach (var asset in assets) Object.DestroyImmediate(asset); }
         }
+        internal static void PlacePrisonAndSendRaider(GridWorld world, string prison)
+        {
+            // A raid resolves its entry on the map edge. The captive must already be inside the workshop.
+            var intake = new CellCoord(0, 0);
+            Assert.That(world.Facilities.TryPlaceForSetup(Store, "warehouse", new CellCoord(18, 0), 0, out var reason), Is.True, reason);
+            Assert.That(world.Facilities.TryDepositItem(Store, "wood", 2), Is.True);
+            Assert.That(world.Facilities.TryPlaceForSetup(prison, "prison-workshop", intake, 0, out reason), Is.True, reason);
+            Assert.That(world.Defense.TryAnnounceRaid("warehouse-raid", Store, out var notice), Is.True);
+            Assert.That(world.Defense.TrySendRaider(notice, "invader:scout", intake), Is.True);
+            Assert.That(world.TryReadActorCell(world.Defense.ReadInvader(0).CharacterId, out var entered), Is.True);
+            Assert.That(entered, Is.EqualTo(intake));
+        }
+
         private static int TotalDressings(GridWorld world) => world.Construction.SupplySnapshots.Sum(s => s.Inventory.Count(Dressing)) + world.Construction.Workforce.WorkerSnapshots.Sum(w => w.Bag.Count(Dressing)) + world.Construction.Ground.PileSnapshots.Sum(p => p.Inventory.Count(Dressing));
         private static GridWorld Reload(GridWorld world) { var data = JsonUtility.FromJson<GridWorldSaveData>(JsonUtility.ToJson(world.CaptureCheckpoint(true))); Assert.That(GridWorld.TryRecreate(data, world, null, out var restored, out var reason), Is.True, reason); return restored; }
         private static void Until(GridWorld world, Func<bool> reached, string message) { for (int i = 0; i < 3000 && !reached(); i++) world.Tick(.1, Air); Assert.That(reached(), Is.True, message); }

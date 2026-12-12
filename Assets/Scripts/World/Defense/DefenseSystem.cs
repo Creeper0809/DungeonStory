@@ -393,15 +393,21 @@ namespace DungeonStory.World.Industry
             policy = null; return false;
         }
 
-        private TraversalPolicy InvaderPolicy(Invader actor)
+        private TraversalPolicy InvaderPolicy(Invader actor, bool forRoute = false)
         {
-            var policy = actor.Kind.Traversal.ForMobility(characters.Walking(actor.CharacterId));
-            if(actor.Risk!=null)policy=actor.Risk.Bind(policy);
-            if (ReferenceEquals(actor.MovementPolicy, policy)) return policy;
-            actor.MovementPolicy = policy;
-            actor.Breach=null;actor.BreachSeconds=0;
-            InvalidateRoute(actor);
-            actor.BlockedGrid = actor.BlockedLinks = actor.ApproachCheckedAt = -1;
+            var mobility = actor.Kind.Traversal.ForMobility(characters.Walking(actor.CharacterId));
+            var policy = actor.Risk?.Bind(mobility) ?? mobility;
+            if (!ReferenceEquals(actor.MovementPolicy, policy))
+            {
+                actor.MovementPolicy = policy;
+                actor.Breach=null;actor.BreachSeconds=0;
+                InvalidateRoute(actor);
+                actor.BlockedGrid = actor.BlockedLinks = actor.ApproachCheckedAt = -1;
+            }
+            // Keep the live personal policy for movement and blocked-state revisions.
+            // Only the route query can share a mobility policy with identical entry costs.
+            if (forRoute && actor.Risk != null && actor.Risk.IsEmpty && mobility.AdditionalCost == null)
+                return mobility;
             return policy;
         }
 
@@ -422,7 +428,7 @@ namespace DungeonStory.World.Industry
                         actor.BlockedGrid=grid.Revision; actor.BlockedLinks=navigation.GetTraversalRevision(InvaderPolicy(actor));
                         return;
                     }
-                    (actor.Path, actor.Step) = Route(actor.Cell, destination, InvaderPolicy(actor));
+                    (actor.Path, actor.Step) = Route(actor.Cell, destination, InvaderPolicy(actor, forRoute: true));
                     actor.Fraction = 0;
                     if (actor.Path.Status != PathStatus.Success)
                     {

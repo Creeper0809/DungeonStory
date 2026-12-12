@@ -11,6 +11,7 @@ namespace DungeonStory.World.Content
         [SerializeField] private ResourceSiteDefinitionSO site;
         [SerializeField] private FacilityRecipeSO recipe;
         [SerializeField] private Vector2Int sourceOffset;
+        internal override bool ProvidesProductionRecipe(FacilityRecipeSO candidate) => recipe == candidate;
         internal override void ValidateAssembly(System.Collections.Generic.ISet<FacilityFeatureSO> features) => recipe.ValidateAssembly(features);
         internal override void Apply(FacilityFeatures f,ContentRelations relations)
         {

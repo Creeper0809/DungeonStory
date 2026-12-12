@@ -52,22 +52,30 @@ namespace DungeonStory.World.Residents
         public bool TryHitRemote(string id, uint seed, double fraction) =>
             TryFindRemote(id, out var actor) && Bodies.TryApplyParticipantHit(actor.Body, seed, fraction, out _);
 
+        // 여행 조회에는 포획 주민도 포함되지만 방문객으로 옮길 때는 출발 명부와 신분이 모두 맞아야 한다.
+        private static bool TryFindVisitor(Dictionary<string, WorldActor> roster, string id, out WorldActor actor)
+        {
+            actor = null;
+            return id != null && roster.TryGetValue(id, out actor) &&
+                !actor.IsVisiting && !actor.OnExpedition && !actor.CapturedAway;
+        }
+
         public bool TryReceiveRemoteVisit(string id, Func<CellCoord> location)
         {
-            if (location == null || !TryFindRemote(id, out var actor) || actor.IsVisiting || actor.OnExpedition || actor.CapturedAway) return false;
-            remote.Remove(id); AddLocalActor(id, actor); actor.BeginVisit(location);
+            if (location == null || !TryFindVisitor(remote, id, out var actor) || !remote.Remove(id)) return false;
+            AddLocalActor(id, actor); actor.BeginVisit(location);
             Bodies.TrackRecovery(actor.Body); return true;
         }
 
         public bool TryResumeAbsentJourney(string id)
         {
-            if (id == null || !away.TryGetValue(id, out var actor) || actor.OnExpedition || actor.IsVisiting) return false;
+            if (!TryFindVisitor(away, id, out var actor)) return false;
             away.Remove(id); remote.Add(id, actor); Bodies.TrackRecovery(actor.Body); return true;
         }
         public bool TryRetainRemoteVisitor(string id)
         {
-            if (!TryFindRemote(id, out var actor) || actor.IsVisiting || actor.OnExpedition || actor.CapturedAway) return false;
-            remote.Remove(id); away.Add(id, actor); Bodies.UntrackRecovery(actor.Body); return true;
+            if (!TryFindVisitor(remote, id, out var actor) || !remote.Remove(id)) return false;
+            away.Add(id, actor); Bodies.UntrackRecovery(actor.Body); return true;
         }
         public bool CanSendResidentCaptive(string id) => TryFind(id,out var actor) && !actor.IsVisiting && !actor.OnExpedition && !actor.CapturedAway;
         public bool TrySendResidentCaptive(string id)
@@ -85,9 +93,8 @@ namespace DungeonStory.World.Residents
 
         public bool TryEndRemoteVisit(string id)
         {
-            if (!TryFindRemote(id, out var actor) || actor.IsVisiting || actor.OnExpedition || actor.CapturedAway) return false;
-            Bodies.UntrackRecovery(actor.Body);
-            remote.Remove(id); return true;
+            if (!TryFindVisitor(remote, id, out var actor) || !remote.Remove(id)) return false;
+            Bodies.UntrackRecovery(actor.Body); return true;
         }
 
         public bool TryApplyOffsiteCombatHit(string id, uint seed, double fraction, out BodyPartSnapshot hit)
@@ -106,15 +113,14 @@ namespace DungeonStory.World.Residents
 
         public bool TryReceivePrisoner(string id, string returningWith, Func<CellCoord, bool> admit)
         {
-            if (admit == null || !TryFindRemote(id, out var actor) ||
-                !away.TryGetValue(returningWith, out var escort) || !escort.OnExpedition) return false;
+            if (admit == null || returningWith == null || !away.TryGetValue(returningWith, out var escort) || !escort.OnExpedition ||
+                !TryFindVisitor(remote, id, out var actor) || !remote.Remove(id)) return false;
             var arrival = escort.Cell;
-            remote.Remove(id);
             AddLocalActor(id, actor);
             actor.BeginVisit(() => arrival);
             if (!admit(arrival))
             {
-                actor.LeaveVisit();
+                actor.LeaveVisit(keepVisitCell: false);
                 MoveOffSite(actor);
                 return false;
             }

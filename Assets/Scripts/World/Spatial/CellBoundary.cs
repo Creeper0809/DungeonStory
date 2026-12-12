@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace DungeonStory.World.Spatial
 {
@@ -31,6 +32,65 @@ namespace DungeonStory.World.Spatial
                 X+1>left && X<right && bottom<Y && Y<top;
         }
     }
+    // Only newly solid edges can trap a body. Single closures need no list.
+    public readonly struct BoundaryBodyQuery
+    {
+        private readonly BoundaryCoord? first;
+        private readonly List<BoundaryCoord> rest;
+        public bool IsEmpty => !first.HasValue;
+        public BoundaryBodyQuery(BoundaryCoord edge) { first = edge; rest = null; }
+
+        public BoundaryBodyQuery(Grid grid, IReadOnlyList<BoundaryEdit> edits)
+        {
+            first = null;
+            rest = null;
+            if (edits == null) return;
+            for (int i = 0; i < edits.Count; i++)
+            {
+                var edit = edits[i];
+                if (!grid.ContainsBoundary(edit.Edge) || !edit.Value.IsSolid || grid.GetBoundary(edit.Edge).IsSolid) continue;
+                if (!first.HasValue) first = edit.Edge;
+                else
+                {
+                    rest ??= new List<BoundaryCoord>(edits.Count - 1);
+                    rest.Add(edit.Edge);
+                }
+            }
+            rest?.Sort((a, b) => a.X.CompareTo(b.X));
+        }
+
+        // Include horizontal edges that extend one cell to the right. The edge owns the exact test.
+        private int FirstCandidate(double left)
+        {
+            int low = 0, high = rest.Count;
+            while (low < high)
+            {
+                int mid = low + (high - low) / 2;
+                if (rest[mid].X + 1 <= left) low = mid + 1;
+                else high = mid;
+            }
+            return low;
+        }
+
+        public bool IntersectsBody(double x, double y, int standingHeight)
+        {
+            if (first?.IntersectsBody(x, y, standingHeight) == true) return true;
+            if (rest == null) return false;
+            for (int i = FirstCandidate(x); i < rest.Count && rest[i].X < x + 1; i++)
+                if (rest[i].IntersectsBody(x, y, standingHeight)) return true;
+            return false;
+        }
+
+        public bool IntersectsBodyMovement(CellCoord from, CellCoord to, int standingHeight)
+        {
+            if (first?.IntersectsBodyMovement(from, to, standingHeight) == true) return true;
+            if (rest == null) return false;
+            int right = Math.Max(from.X, to.X) + 1;
+            for (int i = FirstCandidate(Math.Min(from.X, to.X)); i < rest.Count && rest[i].X < right; i++)
+                if (rest[i].IntersectsBodyMovement(from, to, standingHeight)) return true;
+            return false;
+        }
+    }
     [Flags]
     public enum BoundaryImpact { None = 0, Rooms = 1, Heat = 2, Air = 4, Light = 8, Liquid = 16, All = Rooms | Heat | Air | Light | Liquid }
     public readonly struct BoundaryEdit
@@ -47,7 +107,7 @@ namespace DungeonStory.World.Spatial
         internal BoundaryImpact Impact => (Before.SeparatesRooms != After.SeparatesRooms ? BoundaryImpact.Rooms : 0)
             | (Before.HeatConductance != After.HeatConductance ? BoundaryImpact.Heat : 0)
             | (Before.TransmitsHeatAndAir != After.TransmitsHeatAndAir ? BoundaryImpact.Air : 0)
-            | (Before.LightTransmission != After.LightTransmission ? BoundaryImpact.Light : 0)
+            | (Before.LightTransmission != After.LightTransmission || Before.IsSolid != After.IsSolid ? BoundaryImpact.Light : 0)
             | (Before.TransmitsLiquid != After.TransmitsLiquid ? BoundaryImpact.Liquid : 0);
         internal BoundaryDelta(BoundaryCoord edge, CellBoundary before, CellBoundary after) { Edge = edge; Before = before; After = after; }
     }

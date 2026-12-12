@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 namespace DungeonStory.World.Quests.Integration
 {
@@ -8,8 +7,7 @@ namespace DungeonStory.World.Quests.Integration
         [SerializeField] private QuestDefinitionSO prerequisite;
         internal override IQuestConditionDefinition CompileCore(QuestCompilation context)
         {
-            if (!prerequisite) throw new ArgumentException("Missing prerequisite quest.");
-            string key = prerequisite.Id;
+            string key = context.RequireQuest(prerequisite);
             return new ValueCondition(_ => context.Simulation.Query.HasCompletedDefinition(key), usesTarget: false);
         }
     }

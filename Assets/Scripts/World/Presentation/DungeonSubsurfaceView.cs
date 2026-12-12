@@ -44,7 +44,7 @@ namespace DungeonStory.World.Presentation
         internal void Refresh()
         {
             var transform = parent.worldToLocalMatrix * coordinates.CellToWorld;
-            if (gridRevision == grid.Revision && liquidRevision == liquid.Revision && transform == submittedTransform) return;
+            if (gridRevision == grid.TerrainRevision && liquidRevision == liquid.Revision && transform == submittedTransform) return;
             foreach (var batch in batches.Values) batch.Clear();
             // Match the lower edge of the existing distant landscape, including authored flat maps.
             int horizon = DungeonTerrainView.LandscapeHorizon(grid, art);
@@ -108,7 +108,7 @@ namespace DungeonStory.World.Presentation
                 batch.Mesh.SetTriangles(batch.Indices, 0, true);
                 batch.Root.GetComponent<MeshRenderer>().enabled = batch.Indices.Count != 0;
             }
-            gridRevision = grid.Revision; liquidRevision = liquid.Revision; submittedTransform = transform;
+            gridRevision = grid.TerrainRevision; liquidRevision = liquid.Revision; submittedTransform = transform;
         }
         internal void Show(float clock, float daylight)
         {

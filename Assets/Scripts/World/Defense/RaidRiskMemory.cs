@@ -35,6 +35,7 @@ namespace DungeonStory.World.Industry
         private readonly List<(CellCoord cell,RaidObservedRisk kind)> expired=new();
         private readonly Dictionary<TraversalPolicy,TraversalPolicy> views=new();
         private double now;
+        internal bool IsEmpty => observations.Count == 0;
         public long Revision { get; private set; }
         internal RaidRiskMemory(RaidRiskPolicyDefinition policy)=>this.policy=policy;
         internal TraversalPolicy Bind(TraversalPolicy source)

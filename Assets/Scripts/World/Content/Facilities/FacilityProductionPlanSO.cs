@@ -15,7 +15,8 @@ namespace DungeonStory.World.Content
         internal override void Apply(FacilityFeatures features, ContentRelations relations)
         {
             if (recipe == null) throw new ArgumentException("Missing automatic production recipe on " + name);
-            features.ProductionPlans.Add(new ProductionRefillDefinition(recipe.OrderKey, start, target, scope));
+            string key = features.Blueprint.RequireProductionKey(recipe, includeMenus: false);
+            features.ProductionPlans.Add(new ProductionRefillDefinition(key, start, target, scope));
         }
     }
 }

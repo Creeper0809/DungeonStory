@@ -74,7 +74,7 @@ namespace DungeonStory.World.Runtime
             if(patientId==null)throw new ArgumentNullException(nameof(patientId));
             if(changing)throw new InvalidOperationException("Cannot depart during a medical command.");
             collapsed.RemoveAll(id=>id==patientId);
-            if(occupied.TryGetValue(patientId,out var order))End(order,"현지 이탈로 중단");
+            if(occupied.TryGetValue(patientId,out var order))End(order, TreatmentResult.Interrupted, "현지 이탈로 중단");
             if(byPatient.TryGetValue(patientId,out var rescue))
             {
                 ClearRequestedCare(rescue,"현지 이탈로 중단");
@@ -111,7 +111,7 @@ namespace DungeonStory.World.Runtime
                 if (row.Bed == null || facilities.TryReadMedicalBed(row.Bed.Value.Id, out _)) continue;
                 string patient = row.Patient.Id;
                 if (occupied.TryGetValue(patient, out var order) && order.Treatment.PatientId == patient)
-                    End(order, "병상 사용 중단");
+                    End(order, TreatmentResult.Interrupted, "병상 사용 중단");
                 var delivery = row.Delivery;
                 delivery?.Remove(row);
                 if (delivery != null && delivery.Stops.Count == 0) FinishDelivery(delivery);
@@ -146,7 +146,7 @@ namespace DungeonStory.World.Runtime
                 if (!workforce.ContainsWorker(row.Patient.Id) && !captiveAvailable(row.Patient.Id))
                 {
                     if (occupied.TryGetValue(row.Patient.Id, out var active) && active.Treatment.PatientId == row.Patient.Id)
-                        End(active, "구금 환자 상태 변경으로 중단");
+                        End(active, TreatmentResult.Interrupted, "구금 환자 상태 변경으로 중단");
                     ClearRequestedCare(row, "구금 환자 상태 변경으로 중단");
                     EndRescue(row); patients.RemoveAt(i); continue;
                 }
@@ -234,10 +234,13 @@ namespace DungeonStory.World.Runtime
             if (row.Delivery != null || row.Retry > 0) return;
             row.Retry = 1;
             string selectedOrgan = SelectedTissue(row, row.Stage);
-            if (selectedOrgan != null && !tissueBank.TryReadChoice(row.RequestedProcedure.GetStage(row.Stage), id,
-                row.RequestedSlot, selectedOrgan, out _))
-            { ClearRequestedCare(row, "선택한 장기를 사용할 수 없어 중단"); return; }
-            if (row.RequestedProcedure != null && !IsStageApplicable(row.RequestedProcedure, id, row.RequestedSlot, row.Stage))
+            if (selectedOrgan != null)
+            {
+                // A valid selection may be temporarily reserved. Dispatch must acquire that exact instance.
+                if (!tissueBank.TryReadChoice(row.RequestedProcedure.GetStage(row.Stage), id, row.RequestedSlot, selectedOrgan, out _))
+                { ClearRequestedCare(row, "선택한 장기를 사용할 수 없어 중단"); return; }
+            }
+            else if (row.RequestedProcedure != null && !IsStageApplicable(row.RequestedProcedure, id, row.RequestedSlot, row.Stage))
             { ClearRequestedCare(row, "처치 조건 변경"); return; }
             if (!workforce.ContainsWorker(id) && captiveAvailable(id))
             {
@@ -479,7 +482,9 @@ namespace DungeonStory.World.Runtime
                             !actors.Bodies.TryReadPart(actor.Id, saved.aid.slot, out _))
                             throw new ArgumentException("Invalid saved treatment for " + actor.Id);
                         row.Slot = saved.aid.slot;
-                        if (saved.aid.stage != row.Stage) throw new ArgumentException("Saved pickup and surgical stage disagree.");
+                        if (saved.aid.stage != row.Stage || row.RequestedProcedure != null &&
+                            !MatchesRequest(row, saved.aid.procedure, saved.aid.slot, saved.aid.stage))
+                            throw new ArgumentException("Saved pickup and requested treatment disagree: " + actor.Id);
                         string chosen = SelectedTissue(row, row.Stage);
                         if (chosen != null && saved.aid.tissue != chosen) throw new ArgumentException("Saved pickup differs from the selected organ.");
                         item = row.Treatment.GetStage(row.Stage).RequiredItemId;

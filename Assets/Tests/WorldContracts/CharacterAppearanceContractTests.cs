@@ -1,5 +1,8 @@
 using System;
+using DungeonStory.World.Navigation;
 using DungeonStory.World.Residents;
+using DungeonStory.World.Runtime;
+using DungeonStory.World.Spatial;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -13,6 +16,8 @@ namespace DungeonStory.Tests.WorldContracts
             DyeCommandsChangeOnlyOneActorAndRejectInvalidRowsAtomically();
             AppearanceSurvivesPublicJsonCaptureAndRestore();
             RemoteVisitsKeepTheSameIdentityAndDyes();
+            CapturedResidentCannotChangeVisitorRosters();
+            PrisonReturnReservesAndTransfersOnlyTheRemoteGuard();
             MissingLegacyAppearanceUsesConfiguredDefault();
             InvalidSpeciesAndFormsRejectWithoutCreatingIdentity();
             AgeFormsFollowTheSameBodyClockAcrossCaptureAndRestore();
@@ -20,11 +25,11 @@ namespace DungeonStory.Tests.WorldContracts
             ExplicitSpeciesSelectsItsBodyAndRejectsConflictingBody();
         }
 
-        private static ActorPopulation Population()
+        private static ActorPopulation Population(BodyPhysiologyRule physiology = null)
         {
             var people = new ActorPopulation();
             var plan = new BodyPlan("humanoid", new[] { "leg" }, new[] { "다리" }, new[] { -1 }, new[] { 10d },
-                new[] { "walk" }, new[] { 1d }, new[] { new[] { 1d } });
+                new[] { "walk" }, new[] { 1d }, new[] { new[] { 1d } }, physiology: physiology);
             people.ConfigureBodies(new[] { plan }, "humanoid", "walk");
             people.ConfigureSpecies(new[] { Species("human"), Species("beastfolk") }, "human");
             return people;
@@ -223,6 +228,110 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(people.TryResumeAbsentJourney(actor.Id), Is.True);
             Assert.That(people.TryFindRemote(actor.Id, out returned), Is.True);
             Assert.That(returned, Is.SameAs(actor));
+        }
+
+        [Test]
+        public static void CapturedResidentCannotChangeVisitorRosters()
+        {
+            var people = Population();
+            var resident = Spawn(people, "resident", "human");
+            var escort = Spawn(people, "escort", "human");
+            Assert.That(people.SetExpeditionAway(escort.Id, true), Is.True);
+            Assert.That(people.TrySendResidentCaptive(resident.Id), Is.True);
+            int calls = 0;
+            Assert.That(people.TryReceivePrisoner(resident.Id, escort.Id, _ => { calls++; return false; }), Is.False);
+            Assert.That(calls, Is.Zero);
+            Assert.That(people.TryReceiveRemoteVisit(resident.Id, () => default), Is.False);
+            Assert.That(people.TryRetainRemoteVisitor(resident.Id), Is.False);
+            Assert.That(people.TryEndRemoteVisit(resident.Id), Is.False);
+            Assert.That(people.TryResumeAbsentJourney(resident.Id), Is.False);
+            Assert.That(people.ReturnFromAway(resident.Id, () => default), Is.False);
+            Assert.That(people.CanForgetAbsentVisitor(resident.Id), Is.False);
+            Assert.That(people.TryForgetAbsentVisitor(resident.Id), Is.False);
+            Assert.That(people.TryFindRemote(resident.Id, out var captive), Is.True);
+            Assert.That(captive, Is.SameAs(resident));
+            Assert.That(captive.CapturedAway && !captive.IsVisiting, Is.True);
+            Assert.That(people.TryFind(resident.Id, out _), Is.False);
+            Assert.That(people.RemoteMembers, Is.Empty);
+
+            Assert.That(people.TryRegisterRemote("guest"), Is.True);
+            Assert.That(people.TryRetainRemoteVisitor("guest"), Is.True);
+            Assert.That(people.ReturnFromAway("guest", () => default), Is.True);
+            Assert.That(people.SuspendVisit("guest"), Is.True);
+            Assert.That(people.TryForgetAbsentVisitor("guest"), Is.True);
+            Assert.That(people.HasIdentity("guest"), Is.False);
+        }
+
+        [Test]
+        public static void PrisonReturnReservesAndTransfersOnlyTheRemoteGuard()
+        {
+            var people = Population(new BodyPhysiologyRule(new[] { "walk" }, 0, 0, .1, .2, .3, .4, .1, .2));
+            var resident = Spawn(people, "resident", "human");
+            Assert.That(people.TrySendResidentCaptive(resident.Id), Is.True);
+            Assert.That(people.TrySpawn("escort", new CellCoord(3, 2), "humanoid", out var escort), Is.True);
+            Assert.That(people.SetExpeditionAway(escort.Id, true), Is.True);
+            Assert.That(people.TryRegisterRemote("guard"), Is.True);
+            Assert.That(people.TryFindRemote("guard", out var guard), Is.True);
+            var origin = guard.Cell;
+            var jail = new ReturnPrison(escort.Cell);
+            var custody = new CustodySimulation(jail, null, null, _ => true, () => true, () => 0,
+                _ => 1, _ => false, _ => true, (_, _, _) => { }, (_, _, _) => { }, (_, _, _) => 1, _ => false, (_, _, _) => { });
+            var admissions = new WorldAdmissions(people, null, null, null, null, custody, null, null, _ => true, _ => { });
+            admissions.Connect(null, null, new ResidentSimulation(null, null, null, null, null));
+            Assert.That(admissions.CanCaptureFortGuard(resident.Id, jail.Id, escort.Id), Is.False);
+            Assert.That(admissions.CaptureFortGuard(resident.Id, "fort", escort.Id, default, jail.Id, out _), Is.False);
+            Assert.That(custody.IsOccupied(jail.Id), Is.False);
+            Assert.That(admissions.CanCaptureFortGuard(guard.Id, jail.Id, escort.Id), Is.True);
+            Assert.That(admissions.CaptureFortGuard(guard.Id, "fort", escort.Id, default, jail.Id, out var reason), Is.True, reason);
+            Assert.That(admissions.CaptureFortGuard(guard.Id, "fort", escort.Id, default, jail.Id, out _), Is.False);
+
+            jail.Available = false;
+            Assert.That(admissions.ReturnFortGuard(guard.Id, id => id == escort.Id), Is.False);
+            Assert.That(custody.IsAwaitingReturn(guard.Id), Is.True);
+            Assert.That(custody.Captivity.Occupied(jail.Id), Is.EqualTo(1));
+            Assert.That(people.TryFind(guard.Id, out _), Is.False);
+            Assert.That(people.RemoteMembers, Is.EqualTo(new[] { guard }));
+            Assert.That(guard.IsVisiting, Is.False);
+            Assert.That(guard.Cell, Is.EqualTo(origin));
+
+            jail.Available = true;
+            Assert.That(admissions.ReturnFortGuard(guard.Id, id => id == escort.Id), Is.True);
+            Assert.That(people.TryFind(guard.Id, out var admitted), Is.True);
+            Assert.That(admitted, Is.SameAs(guard));
+            Assert.That(admitted.IsVisiting, Is.True);
+            Assert.That(admitted.Cell, Is.EqualTo(escort.Cell));
+            Assert.That(people.TryFindRemote(guard.Id, out _), Is.False);
+            Assert.That(people.TryReceivePrisoner(guard.Id, escort.Id, _ => true), Is.False);
+            Assert.That(custody.IsAwaitingReturn(guard.Id), Is.False);
+            Assert.That(custody.Prisoners.Count, Is.EqualTo(1));
+            Assert.That(custody.Captivity.Occupied(jail.Id), Is.EqualTo(1));
+        }
+
+        private sealed class ReturnPrison : ICustodyAccess, IPrisonPlace, IPrisonTerms
+        {
+            private readonly CellCoord cell;
+            internal ReturnPrison(CellCoord cell) { this.cell = cell; }
+            internal bool Available = true;
+            public string Id => "prison";
+            public bool IsOperational => Available;
+            public IPrisonTerms Terms => this;
+            public int Places => 1;
+            public double SurrenderHealth => 1;
+            public int InterviewsForConsent => 1;
+            public double InterviewInterval => 1;
+            public string FormId => "form";
+            public string WorkPerformance => null;
+            public string SecondaryWorkSkill => null;
+            public string CarryPerformance => null;
+            public string Product => null;
+            public bool ContainsWorkCell(CellCoord at) => at == cell;
+            public bool TryGet(string id, out IPrisonPlace prison)
+            { prison = Available && id == Id ? this : null; return prison != null; }
+            public PathResult FindApproach(CellCoord at, NavigationService navigation, TraversalPolicy policy) => throw new NotSupportedException();
+            public int AdvancePrisonWork(double seconds, ref double fraction, out double workedSeconds) => throw new NotSupportedException();
+            public bool TryReserveEscort(string id, CellCoord pickup, out ICustodyGuard guard, Predicate<TraversalPolicy> canDeliver) => throw new NotSupportedException();
+            public bool TryReserveAvailableEscort(CellCoord pickup, out ICustodyGuard guard, Predicate<string> available, Predicate<TraversalPolicy> canDeliver) => throw new NotSupportedException();
+            public bool TryRestoreEscort(string id, CellCoord? joinedAt, bool allowObsoleteAssignment, out ICustodyGuard guard) => throw new NotSupportedException();
         }
 
         [Test]

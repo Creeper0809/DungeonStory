@@ -215,9 +215,72 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(complete.Inventory.Count("wood"), Is.EqualTo(1));
         }
 
-        private static GridWorld AuthoredWorld()
+        [Test]
+        public void PrimaryTankRestoresTreatedLotsWithoutRelaxingExternalIntake()
         {
-            var catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/SandboxContent/WorldCatalog.asset");
+            const string folder = "Assets/Settings/World/SandboxContent/";
+            var catalog = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>(folder + "WorldCatalog.asset"));
+            var treatment = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<FacilityBlueprintSO>("Assets/Settings/World/Sewage/Sewage treatment.asset"));
+            var features = FacilityCompositionTests.Features(treatment).ToArray();
+            var intake = UnityEngine.Object.Instantiate(features.OfType<FacilityFluidIntakeSO>().Single());
+            try
+            {
+                using (var edit = new SerializedObject(intake))
+                {
+                    var allowed = edit.FindProperty("qualities");
+                    allowed.arraySize = 1;
+                    allowed.GetArrayElementAtIndex(0).objectReferenceValue = AssetDatabase.LoadAssetAtPath<FluidQualitySO>(folder + "ContaminatedWater.asset");
+                    edit.ApplyModifiedPropertiesWithoutUndo();
+                }
+                Replace(treatment, "features", features.OfType<FacilityFluidIntakeSO>().Single(), intake);
+                Replace(catalog, "facilities", AssetDatabase.LoadAssetAtPath<FacilityBlueprintSO>("Assets/Settings/World/Sewage/Sewage treatment.asset"), treatment);
+                var world = AuthoredWorld(catalog);
+                ProductionOrderTests.Deposit(world, "generator", "wood", 2);
+                ProductionOrderTests.Deposit(world, "treatment", "wood", 2);
+                Assert.That(world.Facilities.TryFillReservoir("treatment", FluidExchange.PrimaryReservoir, "water", 4, null, "contaminated", 3.25), Is.True);
+                for (int i = 0; i < 20; i++) world.Tick(.1, new EnvironmentStepInputs(20, 70));
+                var before = ProductionOrderTests.Facility(world, "treatment");
+                Assert.That(before.CapturedPollutionMass, Is.GreaterThan(0).And.LessThan(3.25));
+                var saved = UnityEngine.JsonUtility.FromJson<GridWorldSaveData>(UnityEngine.JsonUtility.ToJson(GridWorldPersistence.CaptureForSceneReload(world)));
+                Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var loaded, out var reason), Is.True, reason);
+                var after = ProductionOrderTests.Facility(loaded, "treatment");
+                Assert.That(after.FluidUnits, Is.EqualTo(4));
+                Assert.That(after.CapturedPollutionMass, Is.EqualTo(before.CapturedPollutionMass).Within(1e-8));
+                Assert.That(after.FluidLots.Count, Is.EqualTo(2));
+                for (int i = 0; i < after.FluidLots.Count; i++)
+                {
+                    Assert.That(after.FluidLots[i].Quality, Is.EqualTo(before.FluidLots[i].Quality));
+                    Assert.That(after.FluidLots[i].Units, Is.EqualTo(before.FluidLots[i].Units));
+                    Assert.That(after.FluidLots[i].PollutionMass, Is.EqualTo(before.FluidLots[i].PollutionMass).Within(1e-8));
+                }
+                Assert.That(loaded.Facilities.TryFillFluid("treatment", "water", 1, null, "sewage-treated"), Is.False);
+                Assert.That(loaded.Facilities.TryFillFluid("treatment", "water", 1, null, "contaminated"), Is.True);
+                var tank = saved.industry.facilities.Single(row => row.id == "treatment");
+                tank.fluidLots[0].units = int.MaxValue;
+                Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, loaded, out _, out _), Is.False);
+                Assert.That(ProductionOrderTests.Facility(loaded, "treatment").FluidUnits, Is.EqualTo(5));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(intake);
+                UnityEngine.Object.DestroyImmediate(treatment);
+                UnityEngine.Object.DestroyImmediate(catalog);
+            }
+
+            static void Replace(UnityEngine.Object target, string field, UnityEngine.Object old, UnityEngine.Object replacement)
+            {
+                using var edit = new SerializedObject(target);
+                var entries = edit.FindProperty(field);
+                var entry = Enumerable.Range(0, entries.arraySize).Select(i => entries.GetArrayElementAtIndex(i))
+                    .Single(p => p.objectReferenceValue == old);
+                entry.objectReferenceValue = replacement;
+                edit.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        private static GridWorld AuthoredWorld(WorldContentCatalogSO catalog = null)
+        {
+            if (!catalog) catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/SandboxContent/WorldCatalog.asset");
             var generator = AssetDatabase.LoadAssetAtPath<FacilityBlueprintSO>("Assets/Settings/World/SandboxContent/WoodGenerator.asset");
             var treatment = AssetDatabase.LoadAssetAtPath<FacilityBlueprintSO>("Assets/Settings/World/Sewage/Sewage treatment.asset");
             Assert.That(catalog, Is.Not.Null); Assert.That(generator, Is.Not.Null); Assert.That(treatment, Is.Not.Null);

@@ -289,6 +289,12 @@ namespace DungeonStory.Tests.WorldContracts
             RemovingReservedBeltCargoClearsShipmentBeforeSaving(true);
             BufferedSorterCountsAllCargoByItsActualRoute();
             AuthoredSorterUsesItsRotatedOutputsThroughReload();
+            BeltSideRoutesShipmentThroughReload(FacilityPortSides.Left, 0, 1);
+            BeltSideRoutesShipmentThroughReload(FacilityPortSides.Right, 2, 3);
+            FluidSideSendsTheWholeLot(TransportRole.Pipe, FacilityPortSides.Right, 1, 3);
+            FluidSideSendsTheWholeLot(TransportRole.FluidSource, FacilityPortSides.Left, 3, 1);
+            PlainTransportRequiresOneOutput(FacilityPortSides.None);
+            PlainTransportRequiresOneOutput(FacilityPortSides.Forward | FacilityPortSides.Left);
             RejectedInputDoesNotReserveStockAndInvalidClaimsAreRejected();
             UnsupportedLegacySavePreservesLiveCargoAndReservations();
             MultiplePortsOnOneReceiverConsumeOnlyTheSelectedOffer();
@@ -304,26 +310,27 @@ namespace DungeonStory.Tests.WorldContracts
                 sorter.FindProperty("initialItem").objectReferenceValue = Asset<WorldItemSO>("Wood");
                 sorter.ApplyModifiedPropertiesWithoutUndo();
 
-                GridWorld Create(string item, bool sort) => CreateBeltWorld(TransportRole.Storage, 4, 1, blueprint =>
+                GridWorld Create(WorldItemSO item, bool sort) => CreateBeltWorld(TransportRole.Storage, 4, 1, blueprint =>
                 {
                     var features = blueprint.FindProperty("features");
                     using var fields = new SerializedObject(features.GetArrayElementAtIndex(0).objectReferenceValue);
                     var targets = fields.FindProperty("replenishmentTargets");
                     targets.arraySize = 1;
                     var target = targets.GetArrayElementAtIndex(0);
-                    target.FindPropertyRelative("item").objectReferenceValue = Asset<WorldItemSO>(item);
+                    target.FindPropertyRelative("item").objectReferenceValue = item;
                     target.FindPropertyRelative("units").intValue = 4;
                     fields.ApplyModifiedPropertiesWithoutUndo();
                     if (sort) features.GetArrayElementAtIndex(1).objectReferenceValue = sorting;
                 });
 
-                var facilities = Create("Wood", false).Facilities;
-                Assert.That(facilities.TryPlaceForSetup("stock", "pickup-belt", default, 0, out var reason), Is.True, reason);
-                Assert.That(facilities.RequestedStock("stock", "wood"), Is.EqualTo(4));
-                var belt = Assert.Throws<ArgumentException>(() => Create("Wood", true));
-                Assert.That(belt.Message, Does.Contain("pickup-belt").And.Contain("wood"));
-                var individual = Assert.Throws<ArgumentException>(() => Create("Longsword", false));
-                Assert.That(individual.Message, Does.Contain("longsword"));
+                foreach (var item in new[] { Asset<WorldItemSO>("Wood"), Asset<WorldItemSO>("Longsword") })
+                {
+                    var facilities = Create(item, false).Facilities;
+                    Assert.That(facilities.TryPlaceForSetup("stock", "pickup-belt", default, 0, out var reason), Is.True, reason);
+                    Assert.That(facilities.RequestedStock("stock", item.Id), Is.EqualTo(4));
+                    var belt = Assert.Throws<ArgumentException>(() => Create(item, true));
+                    Assert.That(belt.Message, Does.Contain("pickup-belt").And.Contain(item.Id));
+                }
             }
             finally { UnityEngine.Object.DestroyImmediate(sorting); }
         }
@@ -402,7 +409,7 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         private static GridWorld CreateBeltWorld(TransportRole transport, int capacity, int height,
-            Action<SerializedObject> editShape = null)
+            Action<SerializedObject> editShape = null, FacilityPortSides? outputs = null)
         {
             var inventory = ScriptableObject.CreateInstance<FacilityInventorySO>();
             var sorting = transport == TransportRole.BeltSorter ? ScriptableObject.CreateInstance<FacilityBeltSortingSO>() : null;
@@ -414,7 +421,8 @@ namespace DungeonStory.Tests.WorldContracts
                     edit.FindProperty("transport").intValue = (int)transport;
                     edit.FindProperty("capacity").intValue = capacity;
                     edit.FindProperty("beltIn").intValue = (int)FacilityPortSides.Rear;
-                    edit.FindProperty("beltOut").intValue = (int)(FacilityPortSides.Forward | FacilityPortSides.Left);
+                    var defaults = transport == TransportRole.Belt ? FacilityPortSides.Forward : FacilityPortSides.Forward | FacilityPortSides.Left;
+                    edit.FindProperty("beltOut").intValue = (int)(outputs ?? defaults);
                     edit.FindProperty("offersHauling").boolValue = true;
                     edit.ApplyModifiedPropertiesWithoutUndo();
                 }
@@ -443,6 +451,92 @@ namespace DungeonStory.Tests.WorldContracts
                 UnityEngine.Object.DestroyImmediate(inventory);
                 if (sorting) UnityEngine.Object.DestroyImmediate(sorting);
             }
+        }
+
+        [TestCase(FacilityPortSides.Left, 0, 1)]
+        [TestCase(FacilityPortSides.Right, 2, 3)]
+        public static void BeltSideRoutesShipmentThroughReload(FacilityPortSides output, int rotation, int side)
+        {
+            var world = CreateBeltWorld(TransportRole.Belt, 1, 2, outputs: output);
+            var f = world.Facilities;
+            Assert.That(world.TryChangeBoundary(new BoundaryCoord(2, 1, BoundaryAxis.Horizontal),
+                new CellBoundary(BoundaryKind.Floor), out _, out _), Is.True);
+            int step = rotation == 0 ? 1 : -1;
+            Assert.That(f.TryPlaceForSetup("source", "warehouse", new CellCoord(2 - 2 * step, 0), 0, out var reason), Is.True, reason);
+            Assert.That(f.TryPlaceForSetup("sender", "ejector", new CellCoord(2 - step, 0), rotation, out reason), Is.True, reason);
+            Assert.That(f.TryPlaceForSetup("turn", "pickup-belt", new CellCoord(2, 0), rotation, out reason), Is.True, reason);
+            Assert.That(f.TryPlaceForSetup("bin", "warehouse", new CellCoord(2, 1), 0, out reason), Is.True, reason);
+            Assert.That(f.IsOutputConnected("turn", PortMedium.Belt, side), Is.True);
+            Assert.That(f.TryDepositItem("source", "wood", 1), Is.True);
+            Assert.That(f.ConfigureEjector("sender", "bin", "wood", 1, 10), Is.True);
+            var air = new EnvironmentStepInputs(20, 70);
+            world.Tick(.1, air);
+            Assert.That(f.TryGetSnapshot("turn", out var turn), Is.True);
+            Assert.That(turn.BeltOutputSide, Is.EqualTo(side));
+            Assert.That(turn.ClaimId, Is.EqualTo("bin"));
+            Assert.That(f.IncomingUnits("bin", "wood"), Is.EqualTo(1));
+            var save = GridWorldPersistence.CaptureForSceneReload(world);
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out var restored, out reason), Is.True, reason);
+            Assert.That(restored.Facilities.IncomingUnits("bin", "wood"), Is.EqualTo(1));
+            restored.Tick(.5, air);
+            Assert.That(restored.Facilities.TryGetSnapshot("bin", out var bin), Is.True);
+            Assert.That(bin.Inventory.Count("wood"), Is.EqualTo(1));
+            Assert.That(restored.Facilities.IncomingUnits("bin", "wood"), Is.Zero);
+        }
+
+        private static GridWorld CreateFluidOutlet(TransportRole role, FacilityPortSides output)
+        {
+            var inventory = ScriptableObject.CreateInstance<FacilityInventorySO>();
+            var blueprint = UnityEngine.Object.Instantiate(Asset<FacilityBlueprintSO>("AreaLamp"));
+            try
+            {
+                using var fields = new SerializedObject(inventory);
+                fields.FindProperty("transport").intValue = (int)role;
+                fields.FindProperty("fluidCapacity").intValue = 8;
+                fields.FindProperty("fluidOut").intValue = (int)output;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                using var edit = new SerializedObject(blueprint);
+                edit.FindProperty("id").stringValue = "side-outlet";
+                var features = edit.FindProperty("features");
+                features.arraySize = 1;
+                features.GetArrayElementAtIndex(0).objectReferenceValue = inventory;
+                edit.ApplyModifiedPropertiesWithoutUndo();
+                return WorldWith(blueprint, 2);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(blueprint);
+                UnityEngine.Object.DestroyImmediate(inventory);
+            }
+        }
+
+        [TestCase(TransportRole.Pipe, FacilityPortSides.Right, 1, 3)]
+        [TestCase(TransportRole.FluidSource, FacilityPortSides.Left, 3, 1)]
+        public static void FluidSideSendsTheWholeLot(TransportRole role, FacilityPortSides output, int rotation, int side)
+        {
+            var world = CreateFluidOutlet(role, output);
+            var f = world.Facilities;
+            Assert.That(f.TryPlaceForSetup("outlet", "side-outlet", default, rotation, out var reason), Is.True, reason);
+            Assert.That(f.TryPlaceForSetup("sink", "tank", new CellCoord(1, 0), 0, out reason), Is.True, reason);
+            Assert.That(f.IsOutputConnected("outlet", PortMedium.Pipe, side), Is.True);
+            Assert.That(f.TryFillFluid("outlet", "water", 2, "spring", "clean"), Is.True);
+            world.Tick(.2, new EnvironmentStepInputs(20, 70));
+            Assert.That(f.TryGetSnapshot("outlet", out var outlet), Is.True);
+            Assert.That(outlet.FluidUnits, Is.Zero);
+            Assert.That(outlet.FluidTransferSide, Is.EqualTo(side));
+            Assert.That(f.TryGetSnapshot("sink", out var sink), Is.True);
+            Assert.That(sink.FluidUnits, Is.EqualTo(2));
+            Assert.That(sink.FluidLots[0].Origin, Is.EqualTo("spring"));
+        }
+
+        [TestCase(FacilityPortSides.None)]
+        [TestCase(FacilityPortSides.Forward | FacilityPortSides.Left)]
+        public static void PlainTransportRequiresOneOutput(FacilityPortSides outputs)
+        {
+            var belt = Assert.Throws<ArgumentException>(() => CreateBeltWorld(TransportRole.Belt, 1, 1, outputs: outputs));
+            Assert.That(belt.Message, Does.Contain("pickup-belt").And.Contain("beltOut"));
+            var pipe = Assert.Throws<ArgumentException>(() => CreateFluidOutlet(TransportRole.Pipe, outputs));
+            Assert.That(pipe.Message, Does.Contain("side-outlet").And.Contain("fluidOut"));
         }
 
         [TestCase(false)]
@@ -667,7 +761,7 @@ namespace DungeonStory.Tests.WorldContracts
         public static void MultiplePortsOnOneReceiverConsumeOnlyTheSelectedOffer()
         {
             // The L-shaped belt reaches the same warehouse from its west and south.
-            var world = CreateBeltWorld(TransportRole.Belt, 4, 2, edit =>
+            var world = CreateBeltWorld(TransportRole.BeltSorter, 4, 2, edit =>
             {
                 var shape = edit.FindProperty("cells");
                 shape.arraySize = 3;
@@ -685,6 +779,8 @@ namespace DungeonStory.Tests.WorldContracts
                     new CellBoundary(BoundaryKind.Floor), out _, out _), Is.True);
             Assert.That(world.Facilities.TryPlaceForSetup("turn", "pickup-belt", new CellCoord(0, 0), 0, out var reason), Is.True, reason);
             Assert.That(world.Facilities.TryPlaceForSetup("store", "warehouse", new CellCoord(1, 1), 0, out reason), Is.True, reason);
+            Assert.That(world.Facilities.IsOutputConnected("turn", PortMedium.Belt, 0), Is.True);
+            Assert.That(world.Facilities.IsOutputConnected("turn", PortMedium.Belt, 1), Is.True);
             Assert.That(world.Facilities.TryDepositItem("turn", "wood", 3), Is.True);
             world.Tick(.5, new EnvironmentStepInputs(20, 70));
             Assert.That(world.Facilities.TryGetSnapshot("store", out var store), Is.True);

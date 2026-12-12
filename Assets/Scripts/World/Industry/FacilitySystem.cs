@@ -515,15 +515,16 @@ namespace DungeonStory.World.Industry
             var node = new FacilityNode(id, definition, cell, rotation, exchange, reservoirs, LayoutRevision + 1, this);
             node.RestoreCoreHealth(coreHealth);
             if (!string.IsNullOrEmpty(fluid.kind) && !AcceptsCountedItem(fluid.kind)) throw new ArgumentException("Individual item stored as fluid.");
-            if (fluidLots is { Length: > 0 })
+            if (fluid.units != 0)
             {
-                if (fluid.units != 0) throw new ArgumentException("Fluid stock recorded twice.");
-                foreach (var lot in fluidLots)
-                    if (!node.TryFillFluid(fluid.kind, lot.Units, lot.Origin, lot.Quality, lot.PollutionMass))
-                        throw new ArgumentException("Invalid or incompatible saved fluid lot.");
+                if (fluidLots is { Length: > 0 }) throw new ArgumentException("Fluid stock recorded twice: " + id);
+                fluidLots = new[] { new FluidLot(null, null, fluid.units) };
             }
-            else if (fluid.units == 0 ? !string.IsNullOrEmpty(fluid.kind) : !node.TryFillFluid(fluid.kind, fluid.units))
-                throw new ArgumentException("Invalid fluid stock.");
+            // Internal processing can change the quality after intake. Restore the stored lots as a unit.
+            if (fluidLots is { Length: > 0 }
+                ? tank == null || !tank.TryRestoreContents(fluid.kind, fluidLots)
+                : !string.IsNullOrEmpty(fluid.kind))
+                throw new ArgumentException("Invalid primary reservoir contents: " + id);
             if (version >= 118 && savedReservoirs == null || savedReservoirs != null && savedReservoirs.Length != definition.AdditionalReservoirs.Count)
                 throw new ArgumentException("Missing or unexpected saved fluid reservoirs: " + id);
             var restoredKeys = new HashSet<string>(StringComparer.Ordinal);

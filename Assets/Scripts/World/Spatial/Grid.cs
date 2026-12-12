@@ -19,6 +19,9 @@ namespace DungeonStory.World.Spatial
         public int OpeningHeightUpperBound => maximumDoorOpeningHeight;
         private static readonly IReadOnlyList<PlacementRecord> EmptyPlacements = Array.Empty<PlacementRecord>();
         public long Revision { get; private set; }
+        // Cell geometry and horizontal boundaries affect the walk surface. Vertical doors do not.
+        public long TerrainRevision { get; private set; }
+        public long PlacementRevision { get; private set; }
         internal long ServiceConnectionRevision { get; private set; }
         internal long StandingRevision { get; private set; }
         internal long TraversalRevision { get; private set; }
@@ -110,6 +113,7 @@ namespace DungeonStory.World.Spatial
             var before = cells[index];
             cells[index] = new CellData(before.Terrain, CellArea.Interior, isExcavated: true, isNaturalTerrain: true);
             StandingRevision++; TraversalRevision++;
+            TerrainRevision++;
             change = new GridChange(++Revision, new CellDelta(cell, before, cells[index]));
             return true;
         }
@@ -264,6 +268,7 @@ namespace DungeonStory.World.Spatial
             }
             placements.Add(record.Id, record);
             InvalidateStanding(record);
+            PlacementRevision++;
             change = new GridChange(++Revision, GridChangeKind.Placement, record);
             return true;
         }
@@ -280,6 +285,7 @@ namespace DungeonStory.World.Spatial
             }
             placements.Remove(id);
             InvalidateStanding(record);
+            PlacementRevision++;
             change = new GridChange(++Revision, GridChangeKind.Removal, record);
             return true;
         }
@@ -361,6 +367,8 @@ namespace DungeonStory.World.Spatial
             foreach (var delta in deltas)
                 if (delta.Edge.Axis == BoundaryAxis.Horizontal && delta.Before.SupportsAttachment != delta.After.SupportsAttachment)
                 { StandingRevision++; break; }
+            foreach (var delta in deltas)
+                if (delta.Edge.Axis == BoundaryAxis.Horizontal) { TerrainRevision++; break; }
             change = new GridChange(++Revision, deltas, impact);
             return true;
         }

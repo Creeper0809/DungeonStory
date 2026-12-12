@@ -98,6 +98,36 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public static void CompetingSelectionWaitsForTheOnlyCompatibleOrganAndResumesAfterRelease()
+        {
+            var world = World();
+            Request(world, Extract, Donor);
+            Until(world, () => Missing(world, Donor), "Extract the selected organ.");
+            string instance = Tissue(world).instance;
+            Until(world, () => Stored(world, instance), "Start both requests with one unreserved organ.");
+            var choice = new[] { new DungeonStory.World.Runtime.MedicalTissueSelection(1, instance) };
+            foreach (string id in new[] { Receiver, Donor })
+                Assert.That(world.Medicine.TryRequest(Implant, id, Slot, out var error, choice), Is.True, error);
+
+            // Restore both requests immediately after their preparation stage, before either owns the organ.
+            var saved = JsonUtility.FromJson<GridWorldSaveData>(JsonUtility.ToJson(world.CaptureCheckpoint(true)));
+            foreach (var row in saved.medical.rescues.Where(r => r.requestedProcedure == Implant)) row.stage = 1;
+            Assert.That(GridWorld.TryRecreate(saved, world, null, out var loaded, out var reason), Is.True, reason);
+            world = loaded;
+            Until(world, () => world.IndividualItems.TryRead(instance, out var view) && view.Reserved, "One pickup must hold the organ.");
+            for (int i = 0; i < 15; i++) world.Tick(.1, Air);
+            var rescues = world.CaptureCheckpoint(true).medical.rescues;
+            var owner = rescues.Single(r => r.aid?.tissue == instance).patient;
+            string waiting = owner == Donor ? Receiver : Donor;
+            Assert.That(world.Medicine.HasRequest(waiting), Is.True);
+            Assert.That(rescues.Single(r => r.patient == waiting).tissueSelections.Single().instance, Is.EqualTo(instance));
+            Assert.That(world.Medicine.TryCancel(owner), Is.True);
+            Until(world, () => !Missing(world, waiting), "The preserved request must receive the released organ.");
+            Assert.That(Graft(world, waiting).Donor, Is.EqualTo(Donor));
+            Assert.That(world.IndividualItems.TryRead(instance, out _), Is.False);
+        }
+
+        [Test]
         public static void ChosenOrganSurvivesCallerMutationAndRestoreAmongTwoAvailableDonors()
         {
             var world = World(); Request(world, Extract, Donor);
@@ -382,7 +412,7 @@ namespace DungeonStory.Tests.WorldContracts
                     Assert.That(replaced, Is.True); Ref(catalog, "defaultBody", body);
                     Append(catalog.FindProperty("surgeries"), extraction); Append(catalog.FindProperty("surgeries"), implantation);
                     if (coldStore) { Append(catalog.FindProperty("facilities"), cooler); Append(catalog.FindProperty("facilities"), generator); }
-                });
+                }, height: 3);
                 Assert.That(world.Construction.Workforce.TryAdd(Receiver, new CellCoord(4, 0), 4), Is.True);
                 Assert.That(world.Construction.Workforce.TryAdd(Doctor, new CellCoord(9, 0), 4), Is.True);
                 Assert.That(world.Residents.TryEnroll(Receiver), Is.True); Assert.That(world.Residents.TryEnroll(Doctor), Is.True);
@@ -393,11 +423,13 @@ namespace DungeonStory.Tests.WorldContracts
                 {
                     var boundaries = new List<BoundaryEdit> {
                         new(new BoundaryCoord(17, 0, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.ClosedDoor)),
-                        new(new BoundaryCoord(20, 0, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)) };
+                        new(new BoundaryCoord(20, 0, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)),
+                        new(new BoundaryCoord(17, 1, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)),
+                        new(new BoundaryCoord(20, 1, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)) };
                     for (int x = 17; x < 20; x++)
                     {
                         boundaries.Add(new BoundaryEdit(new BoundaryCoord(x, 0, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Floor)));
-                        boundaries.Add(new BoundaryEdit(new BoundaryCoord(x, 1, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Roof)));
+                        boundaries.Add(new BoundaryEdit(new BoundaryCoord(x, 2, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Roof)));
                     }
                     Assert.That(world.TryChangeBoundaries(boundaries, out _, out var boundaryFailure), Is.True, boundaryFailure.ToString());
                     Assert.That(world.Facilities.TryPlaceForSetup("organ-cooler", cooler.Id, new CellCoord(17, 0), 0, out reason), Is.True, reason);

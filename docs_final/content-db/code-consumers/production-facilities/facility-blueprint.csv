@@ -3,6 +3,7 @@ FacilityBlueprintSO,content-type,,type-reference; save-restore-reference,world,c
 FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CultivationCatalogSO.cs
 FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CultivationSiteSO.cs
 FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Facilities/FacilityBlueprintSO.cs
+FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Facilities/FacilityFeatureSO.cs
 FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Facilities/RoomArrangementSO.cs
 FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Research/ResearchCatalogSO.cs
 FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Research/ResearchProjectSO.cs
@@ -10,7 +11,7 @@ FacilityBlueprintSO,content-type,,type-reference; save-restore-reference,world,r
 FacilityBlueprintSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Presentation/FacilityArtCatalogSO.cs
 FacilityBlueprintSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Presentation/WorkpieceVisualSO.cs
 FacilityBlueprintSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/QuestsIntegration/BuiltFacilityObjectiveSO.cs
-FacilityBlueprintSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
+FacilityBlueprintSO,content-type,,type-reference; save-restore-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
 FacilityBlueprintSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Economy/Content/ItemDefinitionSO.cs
 FacilityBlueprintSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Models/FacilityShop/Core/BlueprintUnlock.cs
 FacilityBlueprintSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Models/Research/Core/ResearchProjectSO.cs

@@ -20,8 +20,10 @@ namespace DungeonStory.World.Presentation
         private readonly GridWorld world;
         private readonly GridCoordinates coordinates;
         private readonly Texture2D texture,staging;
+        private readonly Color[] lastPixels;
+        private readonly long[] depthRevisions;
         // Geometry and adjacent light are sampled by the shared GPU field.
-        private const int StagingSize=16;
+        private const int StagingSize = Exploration.LocalExploration.ChunkSize;
         private readonly Color[] pixels=new Color[StagingSize*StagingSize];
         private readonly WorldSiteArtSO art;
         private readonly Action<CommandBuffer,Camera> bindTerrain;
@@ -32,27 +34,35 @@ namespace DungeonStory.World.Presentation
             this.bindTerrain=bindTerrain ?? throw new ArgumentNullException(nameof(bindTerrain));
             texture=new Texture2D(world.Grid.Width,world.Grid.Height,TextureFormat.RGBAFloat,false,true)
             {name="Local knowledge visibility",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
-            texture.SetPixels(new Color[world.Grid.Width*world.Grid.Height]);texture.Apply(false,false);
+            lastPixels=new Color[world.Grid.CellCount];
+            int columns=(world.Grid.Width+StagingSize-1)/StagingSize;
+            depthRevisions=new long[columns*((world.Grid.Height+StagingSize-1)/StagingSize)];
+            Array.Fill(depthRevisions,-1L);
+            texture.SetPixels(lastPixels);texture.Apply(false,false);
             staging=new Texture2D(StagingSize,StagingSize,TextureFormat.RGBAFloat,false,true)
             {name="Knowledge dirty block",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
             RenderPipelineManager.beginCameraRendering+=BeginCamera;
             RenderPipelineManager.endCameraRendering+=EndCamera;
         }
-        internal void UpdateChunk(int x,int y)
+        internal bool DepthChanged(int block) => depthRevisions[block] != world.Grid.TerrainRevision;
+
+        internal bool UpdatePixel(CellCoord cell, int index, int offset, bool known, bool exterior, bool depthChanged)
         {
-            int left=x,bottom=y;
-            int width=Math.Min(StagingSize,world.Grid.Width-x),height=Math.Min(StagingSize,world.Grid.Height-y);
-            for(int row=0;row<StagingSize;row++)
-            for(int col=0;col<StagingSize;col++)
-            {
-                var cell=new CellCoord(left+col,bottom+row);
-                var state=row<height && col<width ? world.Exploration.Read(cell) : Exploration.CellKnowledge.Unknown;
-                bool exterior=state!=Exploration.CellKnowledge.Unknown &&
-                    world.Exploration.TryReadRemembered(cell,out var remembered) && remembered.Data.Area==CellArea.Exterior;
-                byte visible=state==Exploration.CellKnowledge.Visible ? (exterior ? (byte)224 : (byte)255) :
-                        state==Exploration.CellKnowledge.Remembered ? (exterior ? (byte)96 : (byte)127) : (byte)0;
-                pixels[row*StagingSize+col]=new Color(visible/255f,row<height && col<width?SurfaceDepth(cell):0,0,0);
-            }
+            var state = known ? world.Exploration.Read(cell) : Exploration.CellKnowledge.Unknown;
+            byte visible = state == Exploration.CellKnowledge.Visible ? (exterior ? (byte)224 : (byte)255) :
+                state == Exploration.CellKnowledge.Remembered ? (exterior ? (byte)96 : (byte)127) : (byte)0;
+            var pixel = new Color(visible / 255f, depthChanged ? SurfaceDepth(cell) : lastPixels[index].g, 0, 0);
+            pixels[offset] = pixel;
+            if (lastPixels[index].r == pixel.r && lastPixels[index].g == pixel.g) return false;
+            lastPixels[index] = pixel;
+            return true;
+        }
+
+        internal void SubmitChunk(int block, int left, int bottom, bool changed)
+        {
+            depthRevisions[block]=world.Grid.TerrainRevision;
+            if(!changed) return;
+            int width=Math.Min(StagingSize,world.Grid.Width-left),height=Math.Min(StagingSize,world.Grid.Height-bottom);
             staging.SetPixels(pixels);staging.Apply(false,false);
             Graphics.CopyTexture(staging,0,0,0,0,width,height,texture,0,0,left,bottom);
         }

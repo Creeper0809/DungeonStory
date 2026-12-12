@@ -52,8 +52,8 @@ namespace DungeonStory.World.Presentation
         private bool groundChanged;
         internal void BindGround(WorldGrid grid, WorldSiteArtSO palette, float aspect)
         {
-            groundChanged |= !ReferenceEquals(ground, grid) || groundRevision != grid.Revision || groundArt != palette || groundAspect != aspect;
-            ground = grid; groundArt = palette; groundAspect = aspect; groundRevision = grid.Revision;
+            groundChanged |= !ReferenceEquals(ground, grid) || groundRevision != grid.TerrainRevision || groundArt != palette || groundAspect != aspect;
+            ground = grid; groundArt = palette; groundAspect = aspect; groundRevision = grid.TerrainRevision;
         }
         internal FacilitySpriteView(Transform parent)
         {

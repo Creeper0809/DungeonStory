@@ -101,13 +101,17 @@ namespace DungeonStory.World.Presentation
         private readonly ProfilerRecorder allocated;
         private readonly bool allocationProbe;
         private readonly bool profilerWasEnabled, cpuWasEnabled, memoryWasEnabled;
-        private readonly string[] scopeNames = { "WorldTick (inclusive)", "BoundaryCommand", "GridView", "GasOverlay", "FacilityView", "CrewDrawing", "DefenseDrawing", "GroundDrawing", "SymbolUpload", "CharacterDrawing", "CharacterUpload", "CharacterComposition", "ShotEffects", "CrewPose", "CrewWorkerVisual", "CharacterInterpolate", "CharacterShadowEnd", "CharacterCarriedEnd", "CharacterWaterDetails", "CrewMemberLook", "CrewInteractionPose", "CrewDiningPlace", "CrewCookSurface", "CrewCargo" };
+        private readonly string[] scopeNames = { "WorldTick (inclusive)", "BoundaryCommand", "GridView", "GasOverlay", "FacilityView", "CrewDrawing", "DefenseDrawing", "GroundDrawing", "SymbolUpload", "CharacterDrawing", "CharacterUpload", "CharacterComposition", "ShotEffects", "CrewPose", "CrewWorkerVisual", "CharacterInterpolate", "CharacterShadowEnd", "CharacterCarriedEnd", "CharacterWaterDetails", "CrewMemberLook", "CrewInteractionPose", "CrewDiningPlace", "CrewCookSurface", "CrewCargo",
+            "GridLateUpdate (inclusive)", "ExplorationView", "Scenery", "CameraLighting" };
         private static readonly int[] scopeParts = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
             (int)GridFrameTelemetry.CpuPart.CrewPose, (int)GridFrameTelemetry.CpuPart.CrewWorkerVisual,
             (int)GridFrameTelemetry.CpuPart.CharacterInterpolate, (int)GridFrameTelemetry.CpuPart.CharacterShadowEnd,
             (int)GridFrameTelemetry.CpuPart.CharacterCarriedEnd, (int)GridFrameTelemetry.CpuPart.CharacterWaterDetails,
-            (int)GridFrameTelemetry.CpuPart.CrewMemberLook, (int)GridFrameTelemetry.CpuPart.CrewInteractionPose, (int)GridFrameTelemetry.CpuPart.CrewDiningPlace, (int)GridFrameTelemetry.CpuPart.CrewCookSurface, (int)GridFrameTelemetry.CpuPart.CrewCargo };
-        private readonly string[] phaseNames = { "environment", "facilities", "physiology", "dispatch", "emergencies", "construction", "residents", "reception", "shops", "defense", "captivity", "medicine" };
+            (int)GridFrameTelemetry.CpuPart.CrewMemberLook, (int)GridFrameTelemetry.CpuPart.CrewInteractionPose, (int)GridFrameTelemetry.CpuPart.CrewDiningPlace, (int)GridFrameTelemetry.CpuPart.CrewCookSurface, (int)GridFrameTelemetry.CpuPart.CrewCargo,
+            (int)GridFrameTelemetry.CpuPart.GridLateUpdate, (int)GridFrameTelemetry.CpuPart.ExplorationView,
+            (int)GridFrameTelemetry.CpuPart.Scenery, (int)GridFrameTelemetry.CpuPart.CameraLighting };
+        private readonly string[] phaseNames = { "environment", "facilities", "physiology", "dispatch", "emergencies", "construction", "residents", "reception", "shops", "defense", "captivity", "medicine",
+            "exploration", "lightRefresh", "naturalSources", "facilitySources", "clock", "travel" };
         private Section[] sections;
         private Summary summary;
         private bool active;
@@ -209,6 +213,9 @@ namespace DungeonStory.World.Presentation
             sections[scopeNames.Length + 3].Add(p.dispatchBytes); sections[scopeNames.Length + 4].Add(p.emergenciesBytes); sections[scopeNames.Length + 5].Add(p.constructionBytes);
             sections[scopeNames.Length + 6].Add(p.residentsBytes); sections[scopeNames.Length + 7].Add(p.receptionBytes); sections[scopeNames.Length + 8].Add(p.shopsBytes);
             sections[scopeNames.Length + 9].Add(p.defenseBytes); sections[scopeNames.Length + 10].Add(p.captivityBytes); sections[scopeNames.Length + 11].Add(p.medicineBytes);
+            sections[scopeNames.Length + 12].Add(p.explorationBytes); sections[scopeNames.Length + 13].Add(p.lightRefreshBytes);
+            sections[scopeNames.Length + 14].Add(p.naturalSourcesBytes); sections[scopeNames.Length + 15].Add(p.facilitySourcesBytes);
+            sections[scopeNames.Length + 16].Add(p.clockBytes); sections[scopeNames.Length + 17].Add(p.travelBytes);
         }
 
         internal Summary Finish(int speed, double seconds, double simulatedSeconds, string outputFolder = null)

@@ -16,6 +16,23 @@ namespace DungeonStory.World.Editor
 {
     public static partial class GridSandboxVerification
     {
+        public static void VerifyWorldRecoveryContracts()
+        {
+            RequireBatch();
+            VerifyExplorationChunkUpdates();
+            VerifyOverfittingContracts(EvidencePath("world-recovery-contracts.txt"), new[]
+            {
+                typeof(WorldEncounterContractTests), typeof(SewageTreatmentContractTests), typeof(MultiPortDispatchContractTests),
+                typeof(MedicalOperationTests), typeof(MedicalRequestContractTests), typeof(OrganMedicalContractTests),
+                typeof(CaptiveMedicalRequestContractTests), typeof(EquipmentWorldTests), typeof(DraftedEquipmentWorldContractTests),
+                typeof(CharacterAppearanceContractTests), typeof(DungeonStory.Tests.ExplorationContracts.LocalExplorationContractTests),
+                typeof(WorldContentContractTests), typeof(PipeSortingContractTests), typeof(MultiFluidRecipeContractTests),
+                typeof(AutomaticProductionWorldTests), typeof(ResearchUnlockGrantContractTests), typeof(QuestAuthoredConditionContractTests),
+                typeof(EnvironmentEmissionTests), typeof(ReviewDefenseTransitionTests), typeof(ObservedRaidRiskContractTests),
+                typeof(NavigationCacheTests), typeof(BoundaryBreachRaidContractTests), typeof(BoundaryProfileContractTests)
+            });
+        }
+
         private static void VerifyFluidRecipeContracts(string path) => VerifyOverfittingContracts(path, new[]
         {
             typeof(FluidExchangeReservationTests), typeof(MultiFluidRecipeContractTests), typeof(PipeSortingContractTests),

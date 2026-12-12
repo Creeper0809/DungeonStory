@@ -164,6 +164,57 @@ namespace DungeonStory.World.Editor
             }
         }
 
+        private static void VerifyExplorationChunkUpdates()
+        {
+            const int width = 160, height = 96;
+            var cells = Enumerable.Repeat(new CellData(TerrainKind.Ground, CellArea.Interior), width * height).ToArray();
+            var rock = new CellCoord(18, LocalExploration.ChunkSize - 1);
+            cells[rock.Y * width + rock.X] = new CellData(TerrainKind.Ground, CellArea.Blocked, isNaturalTerrain: true);
+            var simulation = new WorldGridSimulation(width, height, cells, Array.Empty<BoundaryEdit>(),
+                Array.Empty<PlacementRequest>(), Array.Empty<DungeonStory.World.Environment.GasDefinition>());
+            var map = new LocalExploration(simulation.Grid);
+            map.UseLightingVisibility();
+            var changes = new DungeonStory.World.Presentation.LocalExplorationView.ChunkUpdates(width, height);
+            int[] Refresh(int expectedMasks = -1)
+            {
+                var candidates = changes.Collect(map, simulation.Grid.Revision).ToArray();
+                int masks = candidates.Count(index => changes.NeedsMaskUpdate(map, index));
+                Assert.That(masks, Is.EqualTo(expectedMasks < 0 ? candidates.Length : expectedMasks));
+                return candidates;
+            }
+            void Apply(GridChange change) { map.ApplyTopologyChange(change); changes.MarkChange(change); }
+            GridChange SetEdge(int x, int y, BoundaryAxis axis, BoundaryKind kind)
+            {
+                var edits = new[] { new BoundaryEdit(new BoundaryCoord(x, y, axis), new CellBoundary(kind)) };
+                Assert.That(simulation.TryChangeBoundaries(edits, out var change, out var failure), Is.True, failure.ToString());
+                return change;
+            }
+
+            int initial = Refresh().Length;
+            Assert.That(initial, Is.EqualTo(changes.Count));
+            Assert.That(Refresh(), Is.Empty);
+            Apply(SetEdge(3, 1, BoundaryAxis.Vertical, BoundaryKind.Wall));
+            int unseen = Refresh().Length;
+            Assert.That(unseen, Is.Zero, "An unseen wall does not change the silhouette or a remembered cell.");
+            Apply(SetEdge(33, 1, BoundaryAxis.Horizontal, BoundaryKind.Floor));
+            Assert.That(Refresh(), Is.EqualTo(new[] { 2 }));
+            Assert.That(simulation.TryExcavate(rock, out var excavation, out var error), Is.True, error.ToString());
+            Apply(excavation);
+            Assert.That(Refresh(), Is.EqualTo(new[] { 1, changes.Columns + 1 }), "Also refresh the floor lip across a chunk boundary.");
+            var lighting = new float[cells.Length];
+            lighting[width + 3] = 100;
+            map.UpdateIllumination(lighting, 1);
+            Assert.That(Refresh(), Is.EqualTo(new[] { 0 }));
+            Apply(SetEdge(3, 1, BoundaryAxis.Vertical, BoundaryKind.Open));
+            map.UpdateIllumination(lighting, 1);
+            int observed = Refresh(expectedMasks: 0).Length;
+            Assert.That(observed, Is.EqualTo(1));
+            SetEdge(20, 1, BoundaryAxis.Horizontal, BoundaryKind.Floor);
+            Assert.That(Refresh().Length, Is.EqualTo(initial), "Missing notifications require a full refresh.");
+            File.WriteAllText(EvidencePath("exploration-chunks.txt"),
+                $"PASS {width}x{height}: initial={initial} darkWall={unseen} knownWall={observed} floor=1 excavation=2 lighting=1 missedEvent={initial} knownWallMasks=0.");
+        }
+
         public static void VerifyLocalExplorationContracts()
         {
             RequireBatch();

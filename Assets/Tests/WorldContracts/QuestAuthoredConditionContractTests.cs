@@ -99,6 +99,33 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public void Prerequisite_RequiresTheRegisteredAsset_AndAllowsForwardReferences()
+        {
+            var resident = Create<QuestResidentConditionSO>();
+            var first = Definition("first", Hold(resident, 1));
+            var other = Definition("first", Hold(resident, 1));
+            var prerequisite = Create<QuestPrerequisiteConditionSO>();
+            Set(prerequisite, "prerequisite", first);
+            var second = Definition("second", Hold(resident, 1));
+            Set(second, "acceptCondition", prerequisite);
+            using var campaign = new QuestCampaign(null, new NoRewards(), (_, _) => 0, _ => true, _ => false, () => 0);
+            Assert.Throws<ArgumentException>(() => campaign.Configure(Catalog(second)));
+            Assert.Throws<ArgumentException>(() => campaign.Configure(Catalog(other, second)));
+            Assert.That(campaign.Definitions, Is.Empty);
+            Assert.That(campaign.TryOffer("first", "first-instance", "issuer", "", out _), Is.False);
+            Assert.Throws<ArgumentException>(() => campaign.Configure(Catalog(first, other)));
+
+            campaign.Configure(Catalog(second, first));
+            Assert.That(campaign.TryOffer("second", "second-instance", "issuer", "", out _), Is.True);
+            Assert.That(campaign.Commands.TryAccept("second-instance", out _), Is.False);
+            Assert.That(campaign.TryOffer("first", "first-instance", "issuer", "", out _), Is.True);
+            Assert.That(campaign.Commands.TryAccept("first-instance", out _), Is.True);
+            campaign.Advance(1);
+            Assert.That(campaign.Commands.TryClaimRewards("first-instance", out _), Is.True);
+            Assert.That(campaign.Commands.TryAccept("second-instance", out _), Is.True);
+        }
+
+        [Test]
         public void TargetBindings_UseActualOwnerType_AndRejectDestroyedTargetWithoutAccepting()
         {
             var item = Create<WorldItemSO>(); Set(item, "id", "item:contract-test");

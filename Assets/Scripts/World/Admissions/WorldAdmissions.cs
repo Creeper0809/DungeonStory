@@ -128,7 +128,7 @@ namespace DungeonStory.World.Runtime
         internal bool TryReceiveTravelCaptive(string id, CellCoord arrival, string prisonId, BuilderQualifications training,
             string objective, string target, out string reason)
         {
-            if (id == null || present.ContainsKey(id) || !accessibleEntrance(arrival) || !actors.TryFindRemote(id, out var actor))
+            if (id == null || present.ContainsKey(id) || !accessibleEntrance(arrival) || !TryFindPrisonerCandidate(id, out _))
             { reason = "도착한 포로와 본거지 입구를 확인할 수 없습니다."; return false; }
             if (!prison.TryPrepareCapturedArrival(id, prisonId, arrival, training, objective, target, out var admit, out reason)) return false;
             if (!actors.TryReceiveRemoteVisit(id, () => arrival)) throw new InvalidOperationException("Prepared travelling prisoner disappeared: " + id);
@@ -194,17 +194,20 @@ namespace DungeonStory.World.Runtime
             Log(id, "기존 숙련을 간직한 채 변이했다 · " + captive.FormId);
             return true;
         }
+        private bool TryFindPrisonerCandidate(string id, out WorldActor actor) =>
+            actors.TryFindRemote(id, out actor) && !actor.CapturedAway && actor.HasCombatBody;
+
         public bool CaptureFortGuard(string id, string fort, string escort, CellCoord cell, string prisonId, out string reason)
         {
-            if (!actors.TryFindRemote(id, out var actor) || !actor.HasCombatBody ||
+            if (!TryFindPrisonerCandidate(id, out var actor) ||
                 !actors.TryReadExpeditionWalking(escort, out double walking) || walking <= 0)
             { reason = "이 요새 경비의 신체를 확인할 수 없습니다."; return false; }
             if (!prison.TryReserveReturn(id, prisonId, fort, escort, actor.CombatReadiness, out reason)) return false;
             residents.RecordExpeditionOutcome(escort, id + " 경비를 생포해 귀환을 준비했다.", (fort, cell));
             return true;
         }
-        public bool CanCaptureFortGuard(string id, string prisonId, string escort) => actors.TryFindRemote(id, out var actor) &&
-            actor.HasCombatBody && actors.TryReadExpeditionWalking(escort, out double walking) && walking > 0 &&
+        public bool CanCaptureFortGuard(string id, string prisonId, string escort) => TryFindPrisonerCandidate(id, out var actor) &&
+            actors.TryReadExpeditionWalking(escort, out double walking) && walking > 0 &&
             prison.CanReserveReturn(id, prisonId, escort, actor.CombatReadiness, out _);
         public bool IsCapturedGuard(string id) => prison.IsAwaitingReturn(id) || prison.TryRead(id, out _);
         public bool ReturnFortGuard(string id, Predicate<string> returningEscort)
