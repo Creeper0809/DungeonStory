@@ -49,6 +49,36 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.Medicine.TryRead(Patient, out _), Is.False);
         }
 
+        [Test]
+        public static void BedsideMealCannotDisplaceTheCarriedDoseDuringHandwashing()
+        {
+            var world = World(handwashing: true);
+            Assert.That(world.Facilities.TryPlaceForSetup("wash", "wash-tub", new CellCoord(6, 0), 0, out var reason), Is.True, reason);
+            Assert.That(world.Facilities.TryDepositItem("wash", "drinking-water", 2), Is.True);
+            Request(world);
+            Until(world, () => world.Residents.TryRead(Doctor, out var doctor) && doctor.ActivityId == "activity:handwash" &&
+                doctor.UsingFacility && Bag(world) == 1, "The clinician must wash while carrying the patient's dose.");
+            var saved = JsonUtility.FromJson<GridWorldSaveData>(JsonUtility.ToJson(GridWorldPersistence.CaptureForSceneReload(world)));
+            saved.residents.actors.Single(a => a.id == Patient).needs.Single(n => n.id == ResidentNeedTests.Hunger).value = .01f;
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var loaded, out reason), Is.True, reason);
+            world = loaded;
+            const string nurse = "other-caregiver";
+            Assert.That(world.Construction.Workforce.TryAdd(nurse, new CellCoord(16, 0), 4), Is.True);
+            Assert.That(world.Residents.TryEnroll(nurse), Is.True);
+            Assert.That(world.Facilities.TryDepositItem(Store, "ration-plate", 1), Is.True);
+            world.Tick(.1, Air);
+            var patient = world.CaptureCheckpoint(true).medical.rescues.Single(r => r.patient == Patient);
+            Assert.That(patient.helper, Is.EqualTo(Doctor));
+            Assert.That(patient.aid, Is.Not.Null);
+            Assert.That(patient.aid.preparingHands && patient.aid.collected, Is.True);
+            Assert.That(patient.aid.procedure, Is.EqualTo(Procedure));
+            Assert.That(Bag(world), Is.EqualTo(1));
+            Assert.That(world.Construction.SupplySnapshots.Single(s => s.Id == Store).Inventory.Available("ration-plate"), Is.EqualTo(1));
+            Until(world, () => !world.Medicine.HasRequest(Patient), "The original clinician must complete the dose exactly once.");
+            AssertDose(world);
+            Assert.That(Physical(world), Is.EqualTo(1));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public static void CarriedMedicationSurvivesNearbyHandwashingAndCompletesTheSameRequest(bool cancel)

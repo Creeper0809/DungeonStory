@@ -9,7 +9,7 @@ ResearchProjectSO,content-type,,type-reference,world,runtime,structural-type-con
 ResearchProjectSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Customs/HumanObservationSO.cs
 ResearchProjectSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/QuestsIntegration/QuestKnowledgeRewardSO.cs
 ResearchProjectSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/QuestsIntegration/QuestResearchConditionSO.cs
-ResearchProjectSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
+ResearchProjectSO,content-type,,type-reference; save-restore-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
 ResearchProjectSO,content-type,,type-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Effects/Runtime/CharacterDerivedStatsSnapshot.cs
 ResearchProjectSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/BlueprintResearchContracts.cs
 ResearchProjectSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/BlueprintResearchOutcomeTransaction.cs

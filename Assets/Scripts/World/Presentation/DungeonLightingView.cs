@@ -2,6 +2,7 @@
 using DungeonStory.World.Content;
 using DungeonStory.World.Environment;
 using DungeonStory.World.Spatial;
+using Unity.Burst;
 using UnityEngine;
 using UnityEngine.Rendering;
 using WorldGrid = DungeonStory.World.Spatial.Grid;
@@ -9,6 +10,7 @@ using WorldGrid = DungeonStory.World.Spatial.Grid;
 namespace DungeonStory.World.Presentation
 {
     // A disposable projection of the published environment field; never advances light or owns sources.
+    [BurstCompile]
     internal sealed class DungeonLightingView : IDisposable
     {
         private static readonly Unity.Profiling.ProfilerMarker BeginMarker = new("DungeonLighting.BeginCamera");
@@ -94,6 +96,9 @@ namespace DungeonStory.World.Presentation
         {
             using var timing = BeginMarker.Auto();
             if (host == null || camera != host.WorldCamera) return;
+#if DUNGEONSTORY_GRID_RENDERED_QA
+            using var cpu = new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.CameraLighting);
+#endif
             Shader.SetGlobalFloat(Enabled, 0);
             if (!host.isActiveAndEnabled || !host.HomePresentationVisible) return;
             bloom.Begin();
@@ -143,7 +148,7 @@ namespace DungeonStory.World.Presentation
             Shader.SetGlobalFloat(Enabled, 1);
         }
 
-        private void Refresh()
+        private unsafe void Refresh()
         {
             using var timing = FieldMarker.Auto();
             long revision = environment.GetChannelRevision(EnvironmentChannels.Light);
@@ -162,31 +167,47 @@ namespace DungeonStory.World.Presentation
                     }
                 if (surfaceChanged) { terrainSurface.SetPixelData(surfaceHeights, 0); terrainSurface.Apply(false, false); }
             }
-            if (!environment.Query.TryGetCellValues(EnvironmentChannels.Light, out var levels))
+            if (!environment.Query.TryGetCellValues(EnvironmentChannels.Light, out var levels) || levels.Length != pixels.Length)
                 throw new InvalidOperationException("World lighting requires bulk light-field lookup.");
-            bool fieldChanged = initialize || pendingCount > 0;
+            bool fieldChanged = initialize;
             if (initialize)
                 for (int i = 0; i < pixels.Length; i++) UpdateTopology(i, levels[i]);
             else
+            {
                 for (int p = 0; p < pendingCount; p++)
                 {
-                    int i = pendingCells[p]; queuedCells[i] = false; UpdateTopology(i, levels[i]);
+                    int i = pendingCells[p];
+                    queuedCells[i] = false;
+                    fieldChanged |= UpdateTopology(i, levels[i]);
                 }
-            if (revision != lightRevision)
-                for (int i = 0; i < pixels.Length; i++)
+                if (revision != lightRevision)
                 {
-                    byte value = Quantize(levels[i]);
-                    fieldChanged |= pixels[i].r != value;
-                    pixels[i].r = value;
+                    fixed (float* light = levels)
+                    fixed (Color32* destination = pixels)
+                        fieldChanged |= UpdateBrightness(light, destination, pixels.Length) != 0;
                 }
-            // The existing display precision is unchanged. A simulation revision
-            // alone does not require a GPU upload when every displayed byte agrees.
-            if (fieldChanged) { texture.SetPixels32(pixels); texture.Apply(false, false); }
+            }
+            // The reusable Color32 buffer already matches the linear RGBA32 texture.
+            if (fieldChanged) { texture.SetPixelData(pixels, 0); texture.Apply(false, false); }
             lightRevision = revision; initialize = false; pendingCount = 0;
         }
 
         private static byte Quantize(float light) => (byte)Mathf.RoundToInt(Mathf.Clamp01(light / 80f) * 255);
-        private void UpdateTopology(int i, float level)
+
+        [BurstCompile(FloatMode = FloatMode.Strict, FloatPrecision = FloatPrecision.High)]
+        private static unsafe int UpdateBrightness([NoAlias] float* light, [NoAlias] Color32* destination, int count)
+        {
+            int changed = 0;
+            for (int i = 0; i < count; i++)
+            {
+                byte value = Quantize(light[i]);
+                changed |= destination[i].r ^ value;
+                destination[i].r = value;
+            }
+            return changed;
+        }
+
+        private bool UpdateTopology(int i, float level)
         {
             int x = i % grid.Width, y = i / grid.Width;
             var cell = new CellCoord(x, y);
@@ -197,8 +218,11 @@ namespace DungeonStory.World.Presentation
             if (grid.GetBoundary(new BoundaryCoord(x, y, BoundaryAxis.Horizontal)).IsSolid) edges |= 4;
             if (grid.GetBoundary(new BoundaryCoord(x, y + 1, BoundaryAxis.Horizontal)).IsSolid) edges |= 8;
             grid.TryGetCell(cell, out var data);
-            pixels[i] = new Color32(Quantize(level), data.Area == CellArea.Exterior ? (byte)0 : (byte)255,
+            var previous = pixels[i];
+            var current = new Color32(Quantize(level), data.Area == CellArea.Exterior ? (byte)0 : (byte)255,
                 (byte)edges, valid ? (byte)255 : (byte)0);
+            pixels[i] = current;
+            return previous.r != current.r || previous.g != current.g || previous.b != current.b || previous.a != current.a;
         }
 
         private void EndCamera(ScriptableRenderContext context, Camera camera)

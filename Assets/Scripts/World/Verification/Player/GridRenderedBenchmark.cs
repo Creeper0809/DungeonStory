@@ -140,6 +140,8 @@ namespace DungeonStory.World.Presentation
             public double frameMs, worldTickMs, constructionMs, residentScoreMs, residentStartInclusiveMs, residentExecutionMs;
             public double jobSelectionInclusiveMs, routeSearchInsideJobSelectionMs;
             // Route searches can occur inside a start, construction or another caller.
+            // gridLateUpdateMs includes gridViewMs, explorationViewMs and sceneryMs. Camera lighting runs separately.
+            public double gridLateUpdateMs, explorationViewMs, sceneryMs, cameraLightingMs;
             public double routeSearchMs, slowestStartMs, qaUpdateIncludingBoundaryMs, boundaryMs, gridViewMs, gasOverlayMs, facilityViewMs;
             public double crewDrawingMs, defenseDrawingMs, groundDrawingMs, symbolUploadMs, characterUploadMs, characterAnimationMs, shotEffectsMs, hudMs, colonyHudMs;
             public double facilityLayoutMs, facilityInventoryMs, facilityContentsMs, cropDrawingMs, fireDrawingMs;
@@ -1954,6 +1956,10 @@ namespace DungeonStory.World.Presentation
                     routeSearches = current.searches - previousCounters.searches,
                     expandedNodes = current.expandedNodes - previousCounters.expandedNodes,
                     gc0Collections = current.gc0 < 0 ? -1 : current.gc0 - previousCounters.gc0, qaUpdateIncludingBoundaryMs = previousQaUpdateTicks * factor,
+                    gridLateUpdateMs = GridFrameTelemetry.CpuTicks[(int)CpuPart.GridLateUpdate] * factor,
+                    explorationViewMs = GridFrameTelemetry.CpuTicks[(int)CpuPart.ExplorationView] * factor,
+                    sceneryMs = GridFrameTelemetry.CpuTicks[(int)CpuPart.Scenery] * factor,
+                    cameraLightingMs = GridFrameTelemetry.CpuTicks[(int)CpuPart.CameraLighting] * factor,
                     boundaryMs = boundary, gridViewMs = viewMs, gasOverlayMs = overlayMs, facilityViewMs = facilityViewMs,
                     hudMs = GridFrameTelemetry.CpuTicks[(int)CpuPart.Hud] * factor, colonyHudMs = GridFrameTelemetry.CpuTicks[(int)CpuPart.ColonyHud] * factor,
                     crewDrawingMs = GridFrameTelemetry.CpuTicks[(int)CpuPart.CrewDrawing] * factor,

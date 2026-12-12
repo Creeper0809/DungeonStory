@@ -13,14 +13,18 @@ namespace DungeonStory.World.Exploration
         private CellData[] memories;
         private int[] visible;
         private bool lightingVisibility;
-        private readonly bool[] nextLit;
         private ushort[] liquidDepth;
         private string[] liquidIds;
         private Dictionary<int, List<RememberedFacility>> facilityMemories = new();
         private IObservedCellDetails details;
         private readonly List<RememberedFacility> facilityScratch = new();
         private readonly HashSet<int> visibleCells = new();
-        private readonly long[] chunkRevisions;
+        // Adjacent edge memory only changes on a grid edit or when a cell becomes visible.
+        private readonly bool[] pendingEdges;
+        private long coveredTopology = -1;
+        private readonly long[] chunkRevisions, visibilityChunkRevisions;
+        private long observedLiquidRevision, observedFacilityRevision;
+        private bool detailRevisionsKnown;
         private readonly int chunksWide;
         private Dictionary<BoundaryCoord, BoundaryKind> boundaries = new();
         private Dictionary<BoundaryCoord,int> doorHeights=new();
@@ -62,16 +66,22 @@ namespace DungeonStory.World.Exploration
             this.grid = grid;
             this.autoAllowSurface = autoAllowSurface; this.discoveryMinimumCells = discoveryMinimumCells;
             known = new bool[grid.CellCount]; allowed = new bool[grid.CellCount];
-            memories = new CellData[grid.CellCount]; visible = new int[grid.CellCount]; nextLit = new bool[grid.CellCount];
+            pendingEdges = new bool[grid.CellCount];
+            memories = new CellData[grid.CellCount]; visible = new int[grid.CellCount];
             liquidDepth = new ushort[grid.CellCount]; liquidIds = new string[grid.CellCount];
             chunksWide = (grid.Width + LocalExploration.ChunkSize - 1) / LocalExploration.ChunkSize;
             chunkRevisions = new long[chunksWide * ((grid.Height + LocalExploration.ChunkSize - 1) / LocalExploration.ChunkSize)];
+            visibilityChunkRevisions = new long[chunkRevisions.Length];
         }
+        internal long ReadVisibilityChunkRevision(int x, int y) => x >= 0 && x < chunksWide && y >= 0 && y < visibilityChunkRevisions.Length / chunksWide ? visibilityChunkRevisions[y * chunksWide + x] : -1;
         internal long ReadChunkRevision(int x, int y) => x >= 0 && x < chunksWide && y >= 0 && y < chunkRevisions.Length / chunksWide ? chunkRevisions[y * chunksWide + x] : -1;
-        private void Changed(CellCoord cell)
+        private void Changed(CellCoord cell, bool visibility = false)
         {
             Revision++;
-            if (grid.Contains(cell)) chunkRevisions[cell.Y / LocalExploration.ChunkSize * chunksWide + cell.X / LocalExploration.ChunkSize] = Revision;
+            if (!grid.Contains(cell)) return;
+            int chunk = cell.Y / LocalExploration.ChunkSize * chunksWide + cell.X / LocalExploration.ChunkSize;
+            chunkRevisions[chunk] = Revision;
+            if (visibility) visibilityChunkRevisions[chunk] = Revision;
         }
         private int Index(CellCoord cell) => cell.Y * grid.Width + cell.X;
         private CellCoord Coordinate(int index) => new(index % grid.Width, index / grid.Width);
@@ -171,7 +181,7 @@ namespace DungeonStory.World.Exploration
         {
             if (lightingVisibility) return;
             lightingVisibility = true;
-            foreach (int index in visibleCells) Changed(Coordinate(index));
+            foreach (int index in visibleCells) Changed(Coordinate(index), visibility: true);
             visibleCells.Clear(); Array.Clear(visible, 0, visible.Length);
         }
         internal void UpdateIllumination(ReadOnlySpan<float> levels, float threshold)
@@ -182,32 +192,23 @@ namespace DungeonStory.World.Exploration
                 if (!float.IsFinite(levels[i]) || levels[i] < 0 || levels[i] > 100)
                     throw new ArgumentException("Invalid illumination sample.");
             UseLightingVisibility();
-            for (int i = 0; i < nextLit.Length; i++)
+            // FaceVisible reads the validated lighting field, never a neighbour's partially updated visibility.
+            for (int i = 0; i < levels.Length; i++)
             {
-                grid.TryGetCell(Coordinate(i), out var data);
-                nextLit[i] = data.Area != CellArea.Blocked && levels[i] >= threshold;
+                var cell = Coordinate(i);
+                grid.TryGetCell(cell, out var data);
+                bool lit = data.Area != CellArea.Blocked ? levels[i] >= threshold :
+                    FaceVisible(new CellCoord(cell.X - 1, cell.Y), cell, levels, threshold) ||
+                    FaceVisible(new CellCoord(cell.X + 1, cell.Y), cell, levels, threshold) ||
+                    FaceVisible(new CellCoord(cell.X, cell.Y - 1), cell, levels, threshold) ||
+                    FaceVisible(new CellCoord(cell.X, cell.Y + 1), cell, levels, threshold);
+                if ((visible[i] > 0) == lit) continue;
+                visible[i] = lit ? 1 : 0;
+                if (lit) { visibleCells.Add(i); pendingEdges[i] = true; }
+                else visibleCells.Remove(i);
+                Changed(cell, visibility: true);
             }
-            // An illuminated open cell exposes the adjoining rock face, never the rock behind it.
-            for (int i = 0; i < nextLit.Length; i++)
-            {
-                var cell = Coordinate(i); grid.TryGetCell(cell, out var data);
-                if (data.Area != CellArea.Blocked) continue;
-                nextLit[i] = FaceVisible(new CellCoord(cell.X-1,cell.Y), cell, levels, threshold) ||
-                    FaceVisible(new CellCoord(cell.X+1,cell.Y), cell, levels, threshold) ||
-                    FaceVisible(new CellCoord(cell.X,cell.Y-1), cell, levels, threshold) ||
-                    FaceVisible(new CellCoord(cell.X,cell.Y+1), cell, levels, threshold);
-            }
-            for (int i = 0; i < nextLit.Length; i++)
-            {
-                bool wasVisible = visible[i] > 0;
-                visible[i] = nextLit[i] ? 1 : 0;
-                if (wasVisible != nextLit[i])
-                {
-                    if (nextLit[i]) visibleCells.Add(i); else visibleCells.Remove(i);
-                    Changed(Coordinate(i));
-                }
-            }
-            foreach (int i in visibleCells) Observe(Coordinate(i));
+            RefreshVisibleCells(observeGrid: true);
         }
         private bool FaceVisible(CellCoord source, CellCoord face, ReadOnlySpan<float> levels, float threshold) =>
             grid.Contains(source) && grid.TryGetCell(source,out var data) && data.Area != CellArea.Blocked &&
@@ -229,11 +230,23 @@ namespace DungeonStory.World.Exploration
         internal void RemoveObserver(string id)
         {
             if (id == null || !observers.TryGetValue(id, out var observer)) return;
-            if (!lightingVisibility) foreach (int index in observer.Cells) { if (--visible[index] == 0) { visibleCells.Remove(index); Changed(Coordinate(index)); } }
+            if (!lightingVisibility) foreach (int index in observer.Cells) { if (--visible[index] == 0) { visibleCells.Remove(index); Changed(Coordinate(index), visibility: true); } }
             observers.Remove(id);
         }
         internal void ApplyTopologyChange(GridChange change)
         {
+            if (lightingVisibility && coveredTopology >= 0 && change.Revision == coveredTopology + 1)
+            {
+                for (int i = 0; i < change.Boundaries.Count; i++)
+                {
+                    var edge = change.Boundaries[i].Edge;
+                    MarkEdges(new CellCoord(edge.X, edge.Y));
+                    MarkEdges(edge.Axis == BoundaryAxis.Vertical
+                        ? new CellCoord(edge.X - 1, edge.Y) : new CellCoord(edge.X, edge.Y - 1));
+                }
+                for (int i = 0; i < change.Cells.Count; i++) MarkEdges(change.Cells[i].Cell);
+                coveredTopology = change.Revision;
+            }
             affected.Clear();
             foreach (var observer in observers.Values)
             {
@@ -248,18 +261,22 @@ namespace DungeonStory.World.Exploration
             // All affected views are invalidated before any new observation is published.
             foreach (var observer in affected)
             {
-                if (!lightingVisibility) foreach (int index in observer.Cells) if (--visible[index] == 0) { visibleCells.Remove(index); Changed(Coordinate(index)); }
+                if (!lightingVisibility) foreach (int index in observer.Cells) if (--visible[index] == 0) { visibleCells.Remove(index); Changed(Coordinate(index), visibility: true); }
                 observer.Cells.Clear();
             }
             foreach (var observer in affected) Recalculate(observer);
             affected.Clear();
+        }
+        private void MarkEdges(CellCoord cell)
+        {
+            if (grid.Contains(cell)) pendingEdges[Index(cell)] = true;
         }
         private static bool Near(Observer observer, CellCoord cell) =>
             Math.Abs((long)observer.Cell.X - cell.X) <= observer.Radius + 1L &&
             cell.Y >= (long)observer.Cell.Y - observer.Radius - 1 && cell.Y <= (long)observer.Eye.Y + observer.Radius + 1;
         private void Recalculate(Observer observer)
         {
-            if (!lightingVisibility) foreach (int index in observer.Cells) if (--visible[index] == 0) { visibleCells.Remove(index); Changed(Coordinate(index)); }
+            if (!lightingVisibility) foreach (int index in observer.Cells) if (--visible[index] == 0) { visibleCells.Remove(index); Changed(Coordinate(index), visibility: true); }
             observer.Cells.Clear();
             int r = observer.Radius;
             var eye = observer.Eye;
@@ -278,7 +295,7 @@ namespace DungeonStory.World.Exploration
                     if (!seen) continue;
                     int index = Index(cell);
                     observer.Cells.Add(index);
-                    if (!lightingVisibility && visible[index]++ == 0) { visibleCells.Add(index); Changed(cell); }
+                    if (!lightingVisibility && visible[index]++ == 0) { visibleCells.Add(index); Changed(cell, visibility: true); }
                     if (!lightingVisibility || visible[index] > 0) Observe(cell, observer.Id);
                 }
         }
@@ -289,7 +306,7 @@ namespace DungeonStory.World.Exploration
             if (!known[index] && autoAllowSurface && (value.Area == CellArea.Exterior ||
                 value.Area == CellArea.Interior && !value.IsNaturalTerrain && !value.IsExcavated))
             { allowed[index] = true; AllowedRevision++; }
-            if (!known[index] || !Same(memories[index], value)) { known[index] = true; memories[index] = value; KnowledgeRevision++; Changed(cell); }
+            if (!known[index] || !Same(memories[index], value)) { known[index] = true; memories[index] = value; KnowledgeRevision++; Changed(cell, visibility: true); }
             // A solid cell is only an exposed face. Its far boundaries are still unknown.
             if (value.Area == CellArea.Blocked)
             {
@@ -311,6 +328,7 @@ namespace DungeonStory.World.Exploration
         {
             if (source == null || details != null && !ReferenceEquals(details, source)) throw new ArgumentException("Observed cell details can only be bound once.");
             details = source;
+            detailRevisionsKnown = false;
             RefreshVisibleDetails();
         }
         internal void CopyVisibleCells(List<CellCoord> destination)
@@ -325,18 +343,57 @@ namespace DungeonStory.World.Exploration
         }
         internal void RefreshVisibleDetails()
         {
-            if (details == null) return;
-            foreach (int index in visibleCells) if (memories[index].Area != CellArea.Blocked) ObserveDetails(Coordinate(index));
+            if (details != null) RefreshVisibleCells(observeGrid: false);
         }
-        private void ObserveDetails(CellCoord cell, string observerId = null)
+
+        private void RefreshVisibleCells(bool observeGrid)
         {
-            if (details == null || Read(cell) != CellKnowledge.Visible) return;
+            long topology = grid.Revision;
+            bool full = topology != coveredTopology;
+            var source = details as IRevisionedObservedCellDetails;
+            long liquids = source?.LiquidRevision ?? 0;
+            long facilities = source?.FacilityRevision ?? 0;
+            bool readFacilities = details != null && (!detailRevisionsKnown || facilities != observedFacilityRevision);
+            bool readLiquid = details != null && (!detailRevisionsKnown || liquids != observedLiquidRevision);
+            if (!observeGrid && !readFacilities && !readLiquid) return;
+            // Keep discovery order and refresh both sides of changed edges, including merges across openings.
+            foreach (int i in visibleCells)
+            {
+                if (observeGrid && (full || pendingEdges[i]))
+                {
+                    Observe(Coordinate(i));
+                    pendingEdges[i] = false;
+                }
+                else if ((readFacilities || readLiquid) && memories[i].Area != CellArea.Blocked)
+                    ObserveDetails(Coordinate(i), onlyLiquid: !readFacilities);
+            }
+            if (observeGrid) coveredTopology = topology;
+            observedLiquidRevision = liquids;
+            observedFacilityRevision = facilities;
+            detailRevisionsKnown = source != null;
+        }
+
+        private void ObserveDetails(CellCoord cell, string observerId = null, bool onlyLiquid = false)
+        {
+            // Both callers have already checked visibility and excluded solid faces.
+            if (details == null) return;
             int index = Index(cell);
             var liquid = details.ReadLiquid(cell);
+            if (onlyLiquid && liquid.Depth == 0 && liquidDepth[index] == 0) return;
             if (!float.IsFinite(liquid.Depth) || liquid.Depth < 0 || liquid.Depth > 255.99609375f || liquid.Depth > 0 && string.IsNullOrWhiteSpace(liquid.LiquidId))
                 throw new ArgumentException("Invalid observed liquid from provider.");
             ushort depth = (ushort)Math.Round(liquid.Depth * 256f, MidpointRounding.AwayFromZero);
             string liquidId = depth == 0 ? null : liquid.LiquidId;
+            bool changed = liquidDepth[index] != depth || liquidIds[index] != liquidId;
+            if (onlyLiquid && !changed) return;
+            if (!onlyLiquid) changed |= ObserveFacilities(cell, index);
+            liquidDepth[index] = depth; liquidIds[index] = liquidId;
+            if (changed) Changed(cell);
+            if (depth > 0) RecordDiscovery(DiscoveryKind.Liquid, cell, !suppressDiscoveries, observerId);
+        }
+
+        private bool ObserveFacilities(CellCoord cell, int index)
+        {
             facilityScratch.Clear(); details.CollectFacilities(cell, facilityScratch);
             for (int position = 0; position < facilityScratch.Count; position++)
             {
@@ -351,19 +408,13 @@ namespace DungeonStory.World.Exploration
                 }
                 if (!touches) throw new ArgumentException("Observed facility does not occupy its observation cell.");
             }
-            bool changed = liquidDepth[index] != depth || liquidIds[index] != liquidId;
-            liquidDepth[index] = depth; liquidIds[index] = liquidId;
             facilityMemories.TryGetValue(index, out var before);
             bool same = (before?.Count ?? 0) == facilityScratch.Count;
             if (same && before != null) for (int i = 0; i < before.Count; i++) if (!SameFacility(before[i], facilityScratch[i])) { same = false; break; }
-            if (!same)
-            {
-                if (facilityScratch.Count == 0) facilityMemories.Remove(index);
-                else facilityMemories[index] = new List<RememberedFacility>(facilityScratch);
-                changed = true;
-            }
-            if (changed) Changed(cell);
-            if (depth > 0) RecordDiscovery(DiscoveryKind.Liquid, cell, !suppressDiscoveries, observerId);
+            if (same) return false;
+            if (facilityScratch.Count == 0) facilityMemories.Remove(index);
+            else facilityMemories[index] = new List<RememberedFacility>(facilityScratch);
+            return true;
         }
         private static bool SameFacility(RememberedFacility a, RememberedFacility b)
         {
@@ -445,9 +496,15 @@ namespace DungeonStory.World.Exploration
         }
         private void RememberBoundary(BoundaryCoord edge)
         {
-            var actual=grid.GetBoundary(edge);var kind = actual.Kind;
-            if (boundaries.TryGetValue(edge, out var before) && before == kind &&
-                (actual.OpeningHeight==0 || doorHeights.TryGetValue(edge,out int oldHeight) && oldHeight==actual.OpeningHeight)) return;
+            var actual = grid.GetBoundary(edge);
+            var kind = actual.Kind;
+            if (boundaries.TryGetValue(edge, out var before) && before == kind)
+            {
+                // A bare passage and an aperture left by a removed door both have kind Open.
+                if (kind != BoundaryKind.Open && kind != BoundaryKind.OpenDoor && kind != BoundaryKind.ClosedDoor) return;
+                doorHeights.TryGetValue(edge, out int oldHeight);
+                if (oldHeight == actual.OpeningHeight) return;
+            }
             boundaries[edge] = kind; KnowledgeRevision++;
             if(actual.OpeningHeight>0)
             {doorHeights[edge]=actual.OpeningHeight;maximumDoorHeight=Math.Max(maximumDoorHeight,Math.Min(grid.Height,actual.OpeningHeight));}
@@ -660,7 +717,9 @@ namespace DungeonStory.World.Exploration
             discoveries = other.discoveries; discoveredCells = other.discoveredCells; mergedDiscoveries = other.mergedDiscoveries; nextDiscoveryId = other.nextDiscoveryId;
             Revision++; KnowledgeRevision++; AllowedRevision++;
             DiscoveryRevision++;
-            for (int i = 0; i < chunkRevisions.Length; i++) chunkRevisions[i] = Revision;
+            coveredTopology = -1;
+            detailRevisionsKnown = false;
+            for (int i = 0; i < chunkRevisions.Length; i++) visibilityChunkRevisions[i] = chunkRevisions[i] = Revision;
         }
     }
 }

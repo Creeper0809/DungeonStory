@@ -58,7 +58,8 @@ namespace DungeonStory.World.Industry
 
         public void ConnectPersonalCombat(IRaidEngagement combat)=>Defense.PersonalCombat=combat??throw new ArgumentNullException(nameof(combat));
         public void ConnectBoundaryCombat(IRaidBoundaryAccess boundaries)=>Defense.ConnectBoundaryCombat(boundaries);
-        public bool IntersectsBoundary(BoundaryCoord edge)=>Defense.IntersectsBoundary(edge);
+        public bool IntersectsBoundary(BoundaryCoord edge) => IntersectsBoundaries(new BoundaryBodyQuery(edge));
+        public bool IntersectsBoundaries(in BoundaryBodyQuery query) => Defense.IntersectsBoundaries(query);
         public bool TryReadCombatPosition(string actor,out CellCoord cell)=>Defense.TryReadCombatPosition(actor,out cell);
         public bool CanStandForCombat(string actor,CellCoord cell)=>Defense.CanStandForCombat(actor,cell);
         public bool TryFindCombatPosition(string actor,Predicate<CellCoord> matches,out CellCoord cell)=>Defense.TryFindCombatPosition(actor,matches,out cell);

@@ -201,6 +201,83 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(Read(world, EnvironmentChannels.Light, 4), Is.LessThan(1));
         }
         [Test]
+        public void DoorWithEqualTransmissionChangesDirectLightAndRetainsOverlappingAndDistantLamps()
+        {
+            var world = World(40);
+            var edge = new BoundaryCoord(3, 0, BoundaryAxis.Vertical);
+            var transmission = new BoundaryTransmission(false, true, true, .2, .12f);
+            var profile = new BoundaryProfile("test:door", BoundaryKind.ClosedDoor, 2, transmission, transmission);
+            var door = new CellBoundary(BoundaryKind.ClosedDoor, profile: profile);
+            Assert.That(world.TryChangeBoundaries(new[] { new BoundaryEdit(edge, door) }, out _, out _), Is.True);
+            var lamps = new EnvironmentStepInputs(20, 0, new[]
+            {
+                new EnvironmentSource(new CellCoord(1, 0), EnvironmentChannels.Light, 100, 4),
+                new EnvironmentSource(new CellCoord(3, 0), EnvironmentChannels.Light, 50),
+                new EnvironmentSource(new CellCoord(35, 0), EnvironmentChannels.Light, 80, 3)
+            });
+            world.AdvanceEnvironment(.01, lamps);
+            Assert.That(Read(world, EnvironmentChannels.Light, 3), Is.EqualTo(50));
+            Assert.That(world.TrySetBoundaryOpen(edge, true, _ => false, out var change, out _), Is.True);
+            Assert.That(change.Impact, Is.EqualTo(BoundaryImpact.Light));
+            Assert.That(Read(world, EnvironmentChannels.Light, 3), Is.EqualTo(60));
+            Assert.That(world.TrySetBoundaryOpen(edge, false, _ => false, out _, out _), Is.True);
+            Assert.That(Read(world, EnvironmentChannels.Light, 3), Is.EqualTo(50));
+            Assert.That(Read(world, EnvironmentChannels.Light, 36), Is.EqualTo(60));
+        }
+
+        [Test]
+        public void DirectLightAcrossOpenDoorTracksRoomChangesBeyondLampRadius()
+        {
+            var world = new WorldGridSimulation(9, 9, new CellData(TerrainKind.Ground, CellArea.Interior),
+                ContractFacilityContent.CompileGases());
+            var divider = new List<BoundaryEdit>();
+            for (int y = 0; y < 8; y++)
+                divider.Add(new BoundaryEdit(new BoundaryCoord(4, y, BoundaryAxis.Vertical),
+                    new CellBoundary(y == 1 ? BoundaryKind.OpenDoor : BoundaryKind.Wall)));
+            Assert.That(world.TryChangeBoundaries(divider, out _, out _), Is.True);
+            var origin = new CellCoord(3, 1);
+            var target = new CellCoord(4, 1);
+            var lamp = new EnvironmentSource(origin, EnvironmentChannels.Light, 90, 2);
+            world.AdvanceEnvironment(.01, new EnvironmentStepInputs(20, 0, new[] { lamp }));
+            Assert.That(LightAt(world, target), Is.EqualTo(60));
+            var gap = new BoundaryCoord(4, 8, BoundaryAxis.Vertical);
+            var seal = new BoundaryEdit(gap, new CellBoundary(BoundaryKind.Wall));
+            Assert.That(world.TryChangeBoundaries(new[] { seal }, out _, out _), Is.True);
+            Assert.That(world.Grid.HasLineOfSight(origin, target), Is.True);
+            Assert.That(world.Rooms.AreInSameRoom(origin, target), Is.False);
+            Assert.That(LightAt(world, target), Is.LessThan(60));
+            var reopen = new BoundaryEdit(gap, new CellBoundary(BoundaryKind.Open));
+            Assert.That(world.TryChangeBoundaries(new[] { reopen }, out _, out _), Is.True);
+            Assert.That(LightAt(world, target), Is.EqualTo(60));
+        }
+
+        [Test]
+        public void ReenabledLampUsesCurrentGeometryAndFollowsStrengthRadiusAndPositionChanges()
+        {
+            var world = World(32);
+            void Illuminate(int x, float strength, int radius)
+            {
+                var source = new EnvironmentSource(new CellCoord(x, 0), EnvironmentChannels.Light, strength, radius);
+                world.AdvanceEnvironment(.01, new EnvironmentStepInputs(20, 0, new[] { source }));
+            }
+            Illuminate(1, 90, 2);
+            Assert.That(Read(world, EnvironmentChannels.Light, 2), Is.EqualTo(60));
+            Illuminate(1, 0, 2);
+            var wall = new BoundaryEdit(new BoundaryCoord(2, 0, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall));
+            Assert.That(world.TryChangeBoundaries(new[] { wall }, out _, out _), Is.True);
+            Illuminate(1, 90, 2);
+            Assert.That(Read(world, EnvironmentChannels.Light, 2), Is.LessThan(.001));
+            Illuminate(20, 90, 2);
+            Assert.That(Read(world, EnvironmentChannels.Light, 1), Is.LessThan(.001));
+            Assert.That(Read(world, EnvironmentChannels.Light, 21), Is.EqualTo(60));
+            Illuminate(20, 60, 2);
+            Assert.That(Read(world, EnvironmentChannels.Light, 21), Is.EqualTo(40));
+            Illuminate(20, 60, 4);
+            Assert.That(Read(world, EnvironmentChannels.Light, 21), Is.EqualTo(48));
+            Assert.That(Read(world, EnvironmentChannels.Light, 23), Is.EqualTo(24));
+        }
+
+        [Test]
         public void LightSourceRadiusRespectsWallLineOfSightAndRefreshesWhenWallOpens()
         {
             var world = new WorldGridSimulation(5, 3, new CellData(TerrainKind.Ground, CellArea.Interior),

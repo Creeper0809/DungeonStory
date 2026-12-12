@@ -52,7 +52,8 @@ namespace DungeonStory.World.Industry
         public ShopSystem Shops { get; }
         public bool HasPendingReturns => Shops.HasPendingReturns;
         public void ConfigureAdmission(Func<bool> permit)=>Shops.ConfigureAdmission(permit);
-        public bool IntersectsBoundary(BoundaryCoord edge)=>Shops.IntersectsBoundary(edge);
+        public bool IntersectsBoundary(BoundaryCoord edge) => IntersectsBoundaries(new BoundaryBodyQuery(edge));
+        public bool IntersectsBoundaries(in BoundaryBodyQuery query) => Shops.IntersectsBoundaries(query);
         public bool HasStaffAssignment(string residentId) => Shops.HasStaffAssignment(residentId);
         public void ConfigureExperiences(ICustomerExperiences provider) => Shops.ConfigureExperiences(provider);
 

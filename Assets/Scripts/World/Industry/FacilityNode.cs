@@ -1034,12 +1034,12 @@ namespace DungeonStory.World.Industry
             if (!(progress >= 0 && progress < 1) || (Definition.Product == null && progress != 0) || !(credit >= 0 && credit <= 1)) return false;
             if (!IsBelt && (credit == 1 || credit > 0 && !Definition.TransportStrategy.Advances))
                 return false;
-            if (Definition.CanConfigureDispatch)
+            if (Definition.CanConfigureDispatch && item != null)
             {
                 // The configured store might have been demolished since this ejector was set up.
                 if (!TryConfigureEjector(destination, item, target, rate)) return false;
             }
-            else if (rate != Rate || item != null || destination != null || target != 0) return false;
+            else if (rate != Rate || item != Item || destination != null || target != 0) return false;
             if (Definition.FilterMedium.HasValue)
             {
                 if (!TrySetFilter(filter)) return false;

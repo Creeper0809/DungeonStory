@@ -2,7 +2,7 @@
 CropDefinitionSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CropDefinitionSO.cs
 CropDefinitionSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CultivationCatalogSO.cs
 CropDefinitionSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CultivationSiteSO.cs
-CropDefinitionSO,content-type,,type-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
 CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Economy/Content/CropGenomeDefinitionSO.cs
 CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Economy/Content/EmptyResourceEconomyContentCatalog.cs
 CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Economy/Content/ResourceEconomyModels.cs

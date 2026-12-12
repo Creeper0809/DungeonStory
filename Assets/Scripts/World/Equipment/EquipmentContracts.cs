@@ -41,6 +41,7 @@ namespace DungeonStory.World.Equipment
         public string Instance { get; }
         public string Source { get; }
         public string Destination { get; }
+        public bool NeedsTransport => Source != Destination;
         public double Progress { get; }
         public EquipmentTaskKind Kind { get; }
         internal EquipmentTask(long id, string actor, string instance, string source, string destination, double progress, EquipmentTaskKind kind=EquipmentTaskKind.Equip)

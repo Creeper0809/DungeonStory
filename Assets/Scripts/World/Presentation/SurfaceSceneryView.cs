@@ -22,12 +22,14 @@ namespace DungeonStory.World.Presentation
         private readonly int[] surfaceRows;
         private readonly TileChangeData[] drawn;
         private long revision = -1;
+        private readonly bool[] changedColumns;
+        private bool hasChangedColumns;
         private long liquidRevision = -1;
 
         internal SurfaceSceneryView(Transform parent, Spatial.Grid grid, GridCoordinates coordinates, WorldSiteArtSO art, ILiquidQuery liquid)
         {
             this.grid=grid; this.coordinates=coordinates; this.art=art; this.liquid=liquid;
-            surfaceRows=new int[grid.Width]; drawn=new TileChangeData[grid.Width];
+            changedColumns=new bool[grid.Width]; surfaceRows=new int[grid.Width]; drawn=new TileChangeData[grid.Width];
             root=new GameObject("Surface scenery",typeof(UnityEngine.Grid)); root.transform.SetParent(parent,false);
             var child=new GameObject("Meadow and shore props",typeof(Tilemap),typeof(TilemapRenderer)); child.transform.SetParent(root.transform,false);
             root.layer=child.layer=parent.gameObject.layer;
@@ -37,17 +39,44 @@ namespace DungeonStory.World.Presentation
             renderer.sharedMaterial=material; renderer.sortingOrder=2;
             Refresh();
         }
+        internal void MarkChange(GridChange change)
+        {
+            if(change.Revision!=revision+1) return; // A gap forces a full refresh.
+            revision=change.Revision;
+            for(int i=0;i<change.Cells.Count;i++) Mark(change.Cells[i].Cell.X);
+            for(int i=0;i<change.Boundaries.Count;i++)
+            {
+                var edge=change.Boundaries[i];
+                if(edge.Edge.Axis==BoundaryAxis.Horizontal && edge.Before.IsSolid!=edge.After.IsSolid) Mark(edge.Edge.X);
+            }
+            var placement=change.Placement;
+            if(placement!=null)
+                for(int i=0;i<placement.Footprint.Count;i++) Mark(placement.GetCell(i).X);
+        }
+        private void Mark(int column)
+        {
+            if(column<=0 || column>=grid.Width-1) return;
+            changedColumns[column]=true;
+            hasChangedColumns=true;
+        }
         internal void Refresh()
         {
             long currentLiquidRevision=liquid?.Revision ?? 0;
-            bool terrainChanged=revision!=grid.Revision;
-            if(!terrainChanged && liquidRevision==currentLiquidRevision) return;
+            bool full=revision!=grid.Revision;
+            bool waterChanged=liquidRevision!=currentLiquidRevision;
+            if(!full && !hasChangedColumns && !waterChanged) return;
+            hasChangedColumns=false;
             revision=grid.Revision; liquidRevision=currentLiquidRevision;
             if(art.NativePixelsPerCell<=0) return;
             var transform=map.transform.worldToLocalMatrix*coordinates.CellToWorld;
             for(int x=1;x<grid.Width-1;x++)
             {
-                if(terrainChanged) surfaceRows[x]=FindSurface(x);
+                if(full || changedColumns[x])
+                {
+                    changedColumns[x]=false;
+                    surfaceRows[x]=FindSurface(x);
+                }
+                else if(!waterChanged) continue;
                 int y=surfaceRows[x];
                 var cell=new CellCoord(x,y);
                 if(y<0 || (liquid!=null && liquid.DepthAt(cell)>.08f)) { Clear(x); continue; }

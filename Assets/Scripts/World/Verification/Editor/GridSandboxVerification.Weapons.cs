@@ -25,7 +25,7 @@ namespace DungeonStory.World.Editor
             RunWeaponPublicTests(typeof(IndividualInventoryTests), checks);
             RunWeaponPublicTests(typeof(EquipmentLoadoutTests), checks);
             RunWeaponPublicTests(typeof(EquipmentBattleTests), checks);
-            EquipmentWorldTests.LegacyEquipment_MigratesToOnePhysicalItem_AndPreservesUnusableWeaponAsCargo();
+            EquipmentWorldTests.UnsupportedEquipmentSaveIsRejectedAndCurrentCargoKeepsOnePhysicalIdentity();
             File.WriteAllLines(EvidencePath("weapon-final-contracts.txt"), checks);
             if (checks.Any(row => row.StartsWith("FAIL ", StringComparison.Ordinal))) throw new InvalidOperationException("Weapon public contracts failed.");
             host.SetSimulationSpeed(0);

@@ -164,9 +164,9 @@ namespace DungeonStory.World.Residents
             walkingRevision = -1;
             visitCell = location; presenceChanged?.Invoke();
         }
-        internal void LeaveVisit()
+        internal void LeaveVisit(bool keepVisitCell = true)
         {
-            cell = Cell;
+            if (keepVisitCell) cell = Cell;
             walkingRevision = -1;
             visitCell = null; presenceChanged?.Invoke();
         }
@@ -392,7 +392,7 @@ namespace DungeonStory.World.Residents
             return actor.Practice != null || ownsPersonalItems?.Invoke(id) == true || actor.EquippedItems.Count != 0 || actor.Body?.HasIndividualCondition == true ||
                 actor.Appearance.Species != null && !actor.Appearance.Dyes.Equals(CharacterDyes.Original);
         }
-        public bool CanForgetAbsentVisitor(string id) => id != null && away.TryGetValue(id, out var actor) && !actor.OnExpedition && !HasPersistentPersonalState(id);
+        public bool CanForgetAbsentVisitor(string id) => TryFindVisitor(away, id, out _) && !HasPersistentPersonalState(id);
         public bool TryForgetAbsentVisitor(string id) => CanForgetAbsentVisitor(id) && away.Remove(id);
         public bool ReceiveEquipment(string id, IReadOnlyList<string> items)
         {
@@ -414,7 +414,7 @@ namespace DungeonStory.World.Residents
         }
         public bool ReturnFromAway(string id, Func<CellCoord> location)
         {
-            if (location == null || id == null || !away.TryGetValue(id, out var actor) || actor.OnExpedition) return false;
+            if (location == null || !TryFindVisitor(away, id, out var actor)) return false;
             away.Remove(id);
             actor.BeginVisit(location);
             AddLocalActor(id, actor);

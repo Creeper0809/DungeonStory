@@ -7,7 +7,7 @@ namespace DungeonStory.World.Presentation
     // Presentation owns the optional timing hooks; verification owns scenarios and reports.
     internal static class GridFrameTelemetry
     {
-        internal enum CpuPart { WorldTick, BoundaryCommand, GridViewRebuild, GasOverlay, FacilityView, CrewDrawing, DefenseDrawing, GroundDrawing, SymbolUpload, CharacterDrawing, CharacterUpload, CharacterComposition, ShotEffects, FacilityLayout, FacilityInventory, FacilityContents, CropDrawing, FireDrawing, Hud, CharacterAnimation, CrewPose, CrewWorkerVisual, CharacterInterpolate, CharacterShadowEnd, CharacterCarriedEnd, CharacterWaterDetails, CrewMemberLook, CrewInteractionPose, CrewDiningPlace, CrewCookSurface, CrewCargo, ColonyHud }
+        internal enum CpuPart { WorldTick, BoundaryCommand, GridViewRebuild, GasOverlay, FacilityView, CrewDrawing, DefenseDrawing, GroundDrawing, SymbolUpload, CharacterDrawing, CharacterUpload, CharacterComposition, ShotEffects, FacilityLayout, FacilityInventory, FacilityContents, CropDrawing, FireDrawing, Hud, CharacterAnimation, CrewPose, CrewWorkerVisual, CharacterInterpolate, CharacterShadowEnd, CharacterCarriedEnd, CharacterWaterDetails, CrewMemberLook, CrewInteractionPose, CrewDiningPlace, CrewCookSurface, CrewCargo, GridLateUpdate, ExplorationView, Scenery, CameraLighting, ColonyHud }
         private static readonly long[] cpuTicks = new long[(int)CpuPart.ColonyHud + 1];
         private static readonly long[] allocationBytes = new long[(int)CpuPart.ColonyHud + 1];
         private static bool measuringAllocations;

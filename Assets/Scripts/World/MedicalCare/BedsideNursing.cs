@@ -40,7 +40,7 @@ namespace DungeonStory.World.Runtime
         private bool CanTakeIntake(CareRecipient row) => row is Rescue rescue ? rescue.Admitted && rescue.Vitals.IsConscious :
             row is ChildCare child && !child.Evacuating && CanHelpChild(row) && NeedsHelp(row, ResidentAutonomy.Eat);
         private bool CanAssignIntake(CareRecipient row) =>
-            CanTakeIntake(row) && row.Traveler == null && row.Delivery == null &&
+            row.SupplyTrip == null && row.Traveler == null && row.Delivery == null && CanTakeIntake(row) &&
             (row is not ChildCare child || child.Carry == null) && !Occupies(row.Patient.Id);
 
         // Triage has already assigned transport and field aid. Compare the remaining
@@ -81,8 +81,14 @@ namespace DungeonStory.World.Runtime
             {
                 var row = offer.Patient;
                 if (!CanAssignIntake(row)) continue;
-                AssignWorker(row, worker => supplyDispatch.TryDispatch(workforce, offer.Item, 1, worker,
-                    row.Patient.Cell, out row.SupplyTrip, out row.Traveler));
+                AssignWorker(row, worker =>
+                {
+                    if (!supplyDispatch.TryDispatch(workforce, offer.Item, 1, worker, row.Patient.Cell, out var trip, out var traveler))
+                        return false;
+                    row.SupplyTrip = trip;
+                    row.Traveler = traveler;
+                    return true;
+                });
             }
 #if DUNGEONSTORY_GRID_RENDERED_QA
             intakeSearches += navigation.RouteCpu.Searches - before;

@@ -47,15 +47,22 @@ namespace DungeonStory.Tests.WorldContracts
             var catalog=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>(folder+"WorldCatalog.asset"));
             var blueprint=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<FacilityBlueprintSO>(folder+"SmeltingKiln.asset"));
             var feature=ScriptableObject.CreateInstance<FacilityProductionPlanSO>();
+            var recipe=AssetDatabase.LoadAssetAtPath<FacilityRecipeSO>(folder+"SmeltingRecipe.asset");
+            var other=UnityEngine.Object.Instantiate(recipe);
             try
             {
                 using(var data=new SerializedObject(feature))
                 {
-                    data.FindProperty("recipe").objectReferenceValue=AssetDatabase.LoadAssetAtPath<FacilityRecipeSO>(folder+"SmeltingRecipe.asset");
+                    data.FindProperty("recipe").objectReferenceValue=recipe;
                     data.FindProperty("start").intValue=0;data.FindProperty("target").intValue=2;data.ApplyModifiedPropertiesWithoutUndo();
                 }
                 using(var data=new SerializedObject(blueprint))
-                {var rows=data.FindProperty("features");rows.arraySize++;rows.GetArrayElementAtIndex(rows.arraySize-1).objectReferenceValue=feature;data.ApplyModifiedPropertiesWithoutUndo();}
+                {
+                    var rows=data.FindProperty("features");
+                    rows.InsertArrayElementAtIndex(0);
+                    rows.GetArrayElementAtIndex(0).objectReferenceValue=feature;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                }
                 using(var data=new SerializedObject(catalog))
                 {
                     var rows=data.FindProperty("facilities");bool found=false;
@@ -65,11 +72,21 @@ namespace DungeonStory.Tests.WorldContracts
                 }
                 var world=catalog.CreateWorld(20,3,new CellData(TerrainKind.Ground,CellArea.Interior));
                 Place(world,"kiln",blueprint.Id,8);Assert.That(Plan(world).Target,Is.EqualTo(2));
+                Assert.That(other.OrderKey,Is.EqualTo(recipe.OrderKey));
+                using(var data=new SerializedObject(feature))
+                {data.FindProperty("recipe").objectReferenceValue=other;data.ApplyModifiedPropertiesWithoutUndo();}
+                Assert.Throws<ArgumentException>(()=>catalog.CreateWorld(20,3,new CellData(TerrainKind.Ground,CellArea.Interior)));
                 using(var data=new SerializedObject(feature))
                 {data.FindProperty("recipe").objectReferenceValue=AssetDatabase.LoadAssetAtPath<FacilityRecipeSO>(folder+"Ration plate recipe.asset");data.ApplyModifiedPropertiesWithoutUndo();}
                 Assert.Throws<ArgumentException>(()=>catalog.CreateWorld(20,3,new CellData(TerrainKind.Ground,CellArea.Interior)));
             }
-            finally{UnityEngine.Object.DestroyImmediate(feature);UnityEngine.Object.DestroyImmediate(blueprint);UnityEngine.Object.DestroyImmediate(catalog);}
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(other);
+                UnityEngine.Object.DestroyImmediate(feature);
+                UnityEngine.Object.DestroyImmediate(blueprint);
+                UnityEngine.Object.DestroyImmediate(catalog);
+            }
         }
         [Test]
         public static void SharedStockCountsConveyorCargoOnlyOnceAndRefreshesAfterCommands()

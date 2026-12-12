@@ -21,7 +21,7 @@ namespace DungeonStory.World.Content
         [Tooltip("Cook recipes here. Disable for a serving counter that receives prepared dishes through hauling.")]
         [SerializeField] private bool preparesFood = true;
 
-        internal bool UsesRecipe(FacilityRecipeSO recipe)
+        internal override bool UsesRecipe(FacilityRecipeSO recipe)
         {
             foreach (var menu in menus ?? Array.Empty<DiningMenuSO>())
                 if (menu != null && menu.UsesRecipe(recipe)) return true;

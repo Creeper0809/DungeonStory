@@ -232,12 +232,12 @@ namespace DungeonStory.World.Presentation
             if (cutsChanged) slopeCutouts?.Apply();
         }
 
-        internal void RefreshBoundaries(HashSet<BoundaryCoord> edges)
+        internal void RefreshBoundaries(Dictionary<BoundaryCoord, CellBoundary> edges)
         {
             bool cutsChanged = false;
-            foreach (var edge in edges) if (edge.Axis == BoundaryAxis.Horizontal) { cutsChanged = true; break; }
+            foreach (var edge in edges.Keys) if (edge.Axis == BoundaryAxis.Horizontal) { cutsChanged = true; break; }
             if (cutsChanged) slopeCutouts?.Restore();
-            foreach (var edge in edges) building.UpdateBoundary(edge);
+            foreach (var edge in edges) building.UpdateBoundary(edge.Key, edge.Value);
             building.RefreshChangedHallGroups();
             if (cutsChanged) slopeCutouts?.Apply();
         }

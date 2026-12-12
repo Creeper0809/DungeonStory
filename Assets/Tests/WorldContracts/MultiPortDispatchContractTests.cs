@@ -150,6 +150,28 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public static void UnconfiguredEjectorRoundTripsUntilItsFirstDispatchOrder()
+        {
+            using var fixture = new Fixture(configureEjectors: false);
+            var world = fixture.World;
+            Place(world, "sender", "contract:ejector", Center, 0);
+            world.Tick(.1, Ambient);
+            var saved = JsonUtility.FromJson<GridWorldSaveData>(JsonUtility.ToJson(GridWorldPersistence.CaptureForSceneReload(world)));
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var restored, out var reason), Is.True, reason);
+            Assert.That(Read(restored, "sender").Item, Is.Null);
+            Assert.That(restored.Facilities.ConfigureEjector("sender", null, null, 0, 2), Is.False);
+            Assert.That(restored.Facilities.ConfigureEjector("sender", null, "ore", 0, 2), Is.True);
+            var sender = saved.industry.facilities.Single(row => row.id == "sender");
+            sender.target = 1;
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, restored, out _, out _), Is.False);
+            sender.target = 0; sender.destination = "missing-store";
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, restored, out _, out _), Is.False);
+            sender.destination = null; sender.rate *= 2;
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, restored, out _, out _), Is.False);
+            Assert.That(Read(restored, "sender").Item, Is.EqualTo("ore"));
+        }
+
+        [Test]
         public static void PipelineCargoAndDispatchContinueWithoutDuplicationAcrossJson()
         {
             using var fixture = new Fixture();
@@ -189,7 +211,7 @@ namespace DungeonStory.Tests.WorldContracts
         {
             private readonly List<Object> owned = new();
             public readonly GridWorld World;
-            public Fixture()
+            public Fixture(bool configureEjectors = true)
             {
                 var catalog = Object.Instantiate(AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/SandboxContent/WorldCatalog.asset"));
                 owned.Add(catalog);
@@ -229,7 +251,7 @@ namespace DungeonStory.Tests.WorldContracts
                         edit.FindProperty("capacity").intValue = capacity;
                         edit.FindProperty("beltIn").intValue = beltIn;
                         edit.FindProperty("beltOut").intValue = beltOut;
-                        if (role == TransportRole.Ejector) edit.FindProperty("initialDispatchItem").objectReferenceValue = ore;
+                        if (configureEjectors && role == TransportRole.Ejector) edit.FindProperty("initialDispatchItem").objectReferenceValue = ore;
                         edit.ApplyModifiedPropertiesWithoutUndo();
                     }
                     var blueprint = ScriptableObject.CreateInstance<FacilityBlueprintSO>(); owned.Add(blueprint);

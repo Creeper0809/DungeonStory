@@ -35,7 +35,7 @@ namespace DungeonStory.World.Presentation
             var transform = parent.worldToLocalMatrix * coordinates.CellToWorld;
             var depthAxis = parent.worldToLocalMatrix.MultiplyVector(-coordinates.Normal);
             transform.SetColumn(2,new Vector4(depthAxis.x,depthAxis.y,depthAxis.z,0));
-            if (revision == grid.Revision && transform == submittedTransform) return;
+            if (revision == grid.TerrainRevision && transform == submittedTransform) return;
             batch.Begin();
             foreach (var site in sites)
             {
@@ -54,7 +54,7 @@ namespace DungeonStory.World.Presentation
                 batch.Add(sprite, new Vector2(x, y), propArt.PixelSize, .13f, new Color32(255,255,255,255), transform);
             }
             batch.End();
-            revision = grid.Revision; submittedTransform = transform;
+            revision = grid.TerrainRevision; submittedTransform = transform;
         }
 
         public void Dispose() => batch.Dispose();

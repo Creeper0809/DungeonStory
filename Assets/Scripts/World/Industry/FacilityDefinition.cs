@@ -336,7 +336,8 @@ namespace DungeonStory.World.Industry
                 if (interaction.Kind == FacilityInteractionKind.Tap && capacity == 0 && serviceResources?.UsesFluid != true)
                     throw new ArgumentException("A service tap needs a supply inventory: " + id);
             }
-            TransportStrategy = transportStrategy ?? FacilityTransportStrategy.For(transport);
+            TransportStrategy = transportStrategy ?? FacilityTransportStrategy.For(
+                transport, id, beltOut, PrimaryFluidOutputs, AdditionalReservoirs.Count > 0);
             if (diningService && (seats <= 0 || capacity <= 0 || isMedicalBed || kinds.Contains(FacilityInteractionKind.Bed) ||
                 kinds.Contains(FacilityInteractionKind.Tap) || IsConveyor || kitchen != null && kitchen.BuffetTarget <= 0))
                 throw new ArgumentException("Dining service requires accessible seats and meal storage on " + id);

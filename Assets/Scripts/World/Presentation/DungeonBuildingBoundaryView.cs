@@ -383,10 +383,11 @@ namespace DungeonStory.World.Presentation
             dirtyHallGroups.Clear();
         }
 
-        internal void UpdateBoundary(BoundaryCoord edge)
+        internal void UpdateBoundary(BoundaryCoord edge, CellBoundary? previous = null)
         {
             invalidateBoundary(edge);
-            var kind = grid.GetBoundary(edge).Kind;
+            var current = grid.GetBoundary(edge);
+            var kind = current.Kind;
             var pos = new Vector3Int(edge.X, edge.Y * TilesPerFloor, 0);
             if (edge.Axis == BoundaryAxis.Horizontal)
             {
@@ -414,6 +415,20 @@ namespace DungeonStory.World.Presentation
                 }
                 return;
             }
+            if (previous is CellBoundary before && before.OpeningHeight == current.OpeningHeight)
+            {
+                // Door poses share their opening, wall clipping and floor end caps.
+                if (IsDoor(before.Kind) && IsDoor(kind))
+                {
+                    UpdateDoor(edge, kind);
+                    return;
+                }
+                if (current.OpeningHeight == 0 && IsWallOrOpen(before.Kind) && IsWallOrOpen(kind))
+                {
+                    UpdateWallSegment(edge);
+                    return;
+                }
+            }
             for (int row = 0; row < TilesPerFloor; row++)
             {
                 var tile = pos + Vector3Int.up * row;
@@ -427,6 +442,25 @@ namespace DungeonStory.World.Presentation
                 var affected = new BoundaryCoord(edge.X, y, BoundaryAxis.Vertical);
                 DrawWall(affected);
                 UpdateWallFoot(affected);
+            }
+        }
+
+        private static bool IsWallOrOpen(BoundaryKind kind) => kind == BoundaryKind.Wall || kind == BoundaryKind.Open;
+
+        private void UpdateWallSegment(BoundaryCoord edge)
+        {
+            DrawWall(edge);
+            UpdateWallFoot(edge);
+            // A wall without a doorway affects only the foot of the next wall.
+            if (edge.Y + 1 < grid.Height)
+                UpdateWallFoot(new BoundaryCoord(edge.X, edge.Y + 1, BoundaryAxis.Vertical));
+            if (art.NativePixelsPerCell <= 0) return;
+            for (int y = edge.Y; y <= edge.Y + 1; y++)
+            {
+                bool left = HasDrawnSurface(edge.X - 1, y);
+                bool right = HasDrawnSurface(edge.X, y);
+                // Only an exposed slab end can gain or lose a wall cap here.
+                if (left != right) DrawHorizontalSurface(left ? edge.X - 1 : edge.X, y);
             }
         }
 

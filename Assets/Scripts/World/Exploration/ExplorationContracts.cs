@@ -32,6 +32,14 @@ namespace DungeonStory.World.Exploration
         ObservedLiquid ReadLiquid(CellCoord cell);
         void CollectFacilities(CellCoord cell, List<RememberedFacility> destination);
     }
+    // Each revision changes when its visible representation can change, including on removal.
+    // Sources without these guarantees use the full IObservedCellDetails refresh.
+    public interface IRevisionedObservedCellDetails : IObservedCellDetails
+    {
+        long LiquidRevision { get; }
+        long FacilityRevision { get; }
+    }
+
     public readonly struct ObservedLiquid
     {
         public string LiquidId { get; }

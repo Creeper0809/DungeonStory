@@ -20,14 +20,25 @@ namespace DungeonStory.World.Environment
         private float[] light, nextLight;
         private readonly bool[] scheduled, changedBands;
         private float lastAmbient = float.NaN;
-        private readonly float[] peak;
+        private readonly float[] peak, nextPeak;
+        // Rays depend on geometry. Room membership and lamp strength can change independently.
+        private sealed class Lamp
+        {
+            internal CellCoord Cell;
+            internal int Radius;
+            internal bool Dirty = true;
+            internal readonly List<(int Index, int Distance)> Visible = new();
+        }
+        private readonly List<Lamp> lamps = new();
+        private int lampCount;
         private readonly float[] eastTransmission, northTransmission;
         private readonly int[] neighborCounts;
         private readonly int[] litCells;
         private readonly bool[] valid, exterior;
         private int litCount;
         private EnvironmentStepInputs cachedInputs;
-        private bool topologyPending;
+        private bool topologyPending, peaksPending, bandsPending;
+        private int exteriorCount;
         public string Id => "lighting";
         public IReadOnlyList<EnvironmentChannelDefinition> Channels { get; } =
             new List<EnvironmentChannelDefinition> { EnvironmentChannelDefinition.Light }.AsReadOnly();
@@ -44,6 +55,7 @@ namespace DungeonStory.World.Environment
             scheduled = new bool[(grid.CellCount + LightingStep.Band - 1) / LightingStep.Band];
             changedBands = new bool[scheduled.Length];
             peak = new float[grid.CellCount];
+            nextPeak = new float[grid.CellCount];
             litCells = new int[grid.CellCount];
             eastTransmission = new float[grid.CellCount + grid.Width]; northTransmission = new float[eastTransmission.Length];
             neighborCounts = new int[grid.CellCount];
@@ -54,6 +66,7 @@ namespace DungeonStory.World.Environment
                 var cell = new CellCoord(i % grid.Width, i / grid.Width);
                 valid[i] = rooms.TryGetRoom(cell, out _);
                 exterior[i] = valid[i] && grid.TryGetCell(cell, out var data) && data.Area == CellArea.Exterior;
+                if (exterior[i]) exteriorCount++;
                 light[i + grid.Width] = nextLight[i + grid.Width] = exterior[i] ? 70 : 0;
             }
         }
@@ -78,10 +91,10 @@ namespace DungeonStory.World.Environment
         //////////////////////////////
         public void Accumulate(double seconds, EnvironmentStepInputs inputs)
         {
-            bool sourceChange = topologyPending || !SameLightSources(cachedInputs, inputs);
-            if (sourceChange) RebuildSources(inputs);
-            else cachedInputs = inputs;
-            if (sourceChange || float.IsNaN(lastAmbient)) Solve(inputs.OutdoorLight);
+            bool sourceChange = !SameLightSources(cachedInputs, inputs);
+            if (sourceChange || peaksPending) RebuildSources(inputs);
+            cachedInputs = inputs;
+            if (sourceChange || topologyPending || float.IsNaN(lastAmbient)) Solve(inputs.OutdoorLight);
         }
         private static bool SameLightSources(EnvironmentStepInputs a, EnvironmentStepInputs b)
         {
@@ -99,32 +112,71 @@ namespace DungeonStory.World.Environment
         }
         private void RebuildSources(EnvironmentStepInputs inputs)
         {
-            for (int n = 0; n < litCount; n++) peak[litCells[n]] = 0;
-            litCount = 0;
+            peaksPending = false;
+            int previousCount = lampCount;
+            lampCount = 0;
             for (int s = 0; s < inputs.SourceCount; s++)
             {
                 var source = inputs.GetSource(s);
                 if (source.Channel != EnvironmentChannels.Light || source.Value == 0) continue;
+                if (lampCount == lamps.Count) lamps.Add(new Lamp());
+                var lamp = lamps[lampCount++];
+                if (lamp.Dirty || lamp.Cell != source.Cell || lamp.Radius != source.Radius)
+                    TraceLamp(lamp, source);
                 int origin = rooms.RoomId(source.Cell.Y * grid.Width + source.Cell.X);
-                int y0 = (int)Math.Max(0, (long)source.Cell.Y - source.Radius), y1 = (int)Math.Min(grid.Height - 1, (long)source.Cell.Y + source.Radius);
-                for (int y = y0; y <= y1; y++)
+                if (origin < 0) continue;
+                // A distant opening can join two rooms across an already visible doorway.
+                // Recheck the endpoints even for rays whose local geometry did not change.
+                var points = lamp.Visible;
+                for (int j = 0; j < points.Count; j++)
                 {
-                    int dy = Math.Abs(y - source.Cell.Y), reach = source.Radius - dy;
-                    int x0 = (int)Math.Max(0, (long)source.Cell.X - reach), x1 = (int)Math.Min(grid.Width - 1, (long)source.Cell.X + reach);
-                    for (int x = x0; x <= x1; x++)
-                    {
-                        int i = y * grid.Width + x;
-                        if (origin < 0 || rooms.RoomId(i) != origin || !grid.HasLineOfSight(source.Cell, new CellCoord(x, y))) continue;
-                        int distance = dy + Math.Abs(x - source.Cell.X);
-                        float value = (float)(source.Value * (1 - distance / (source.Radius + 1.0)));
-                        if (value <= 0) continue;
-                        if (peak[i] == 0) litCells[litCount++] = i;
-                        peak[i] = Math.Max(peak[i], value);
-                    }
+                    var (index, distance) = points[j];
+                    if (rooms.RoomId(index) != origin) continue;
+                    float value = (float)(source.Value * (1 - distance / (source.Radius + 1.0)));
+                    if (value <= nextPeak[index]) continue;
+                    if (peak[index] == 0 && nextPeak[index] == 0) litCells[litCount++] = index;
+                    nextPeak[index] = value;
                 }
             }
-            cachedInputs = inputs;
+            for (int i = lampCount; i < previousCount; i++) lamps[i].Dirty = true;
+            int retained = 0;
+            for (int n = 0; n < litCount; n++)
+            {
+                int cell = litCells[n];
+                float value = nextPeak[cell];
+                nextPeak[cell] = 0;
+                if (value != peak[cell]) { peak[cell] = value; ScheduleCell(cell); }
+                if (value != 0) litCells[retained++] = cell;
+            }
+            litCount = retained;
+        }
 
+        private void TraceLamp(Lamp lamp, EnvironmentSource source)
+        {
+            lamp.Visible.Clear();
+            lamp.Cell = source.Cell;
+            lamp.Radius = source.Radius;
+            lamp.Dirty = false;
+            int y0 = (int)Math.Max(0, (long)source.Cell.Y - source.Radius), y1 = (int)Math.Min(grid.Height - 1, (long)source.Cell.Y + source.Radius);
+            for (int y = y0; y <= y1; y++)
+            {
+                int dy = Math.Abs(y - source.Cell.Y), reach = source.Radius - dy;
+                int x0 = (int)Math.Max(0, (long)source.Cell.X - reach), x1 = (int)Math.Min(grid.Width - 1, (long)source.Cell.X + reach);
+                for (int x = x0; x <= x1; x++)
+                    if (grid.HasLineOfSight(source.Cell, new CellCoord(x, y)))
+                        lamp.Visible.Add((y * grid.Width + x, dy + Math.Abs(x - source.Cell.X)));
+            }
+        }
+
+        private void InvalidateRays(int x, int y)
+        {
+            // Every grid step of a direct ray, including both sides of a corner, lies inside its Manhattan radius.
+            for (int i = 0; i < lampCount; i++)
+            {
+                var lamp = lamps[i];
+                if (lamp.Dirty || Math.Abs(lamp.Cell.X - x) + Math.Abs(lamp.Cell.Y - y) > lamp.Radius) continue;
+                lamp.Dirty = peaksPending = true;
+            }
         }
         // Ambient day/night changes retain the existing one-second sampling cadence.
         // Source and topology changes publish a fully solved field immediately.
@@ -134,8 +186,20 @@ namespace DungeonStory.World.Environment
         }
         private unsafe void Solve(float ambient)
         {
-            lastAmbient = ambient; topologyPending = false;
-            Array.Fill(scheduled, true);
+            topologyPending = false;
+            if (float.IsNaN(lastAmbient) || lastAmbient != ambient && exteriorCount == grid.CellCount)
+            {
+                Array.Fill(scheduled, true);
+                bandsPending = true;
+            }
+            else if (lastAmbient != ambient && exteriorCount > 0)
+            {
+                for (int i = 0; i < exterior.Length; i++)
+                    if (exterior[i]) ScheduleCell(i);
+            }
+            lastAmbient = ambient;
+            if (!bandsPending) return;
+            bandsPending = false;
             bool changedAny = false;
             while (true)
             {
@@ -192,8 +256,10 @@ namespace DungeonStory.World.Environment
         //////////////////////////////
         public void TopologyChanged(GridChange change, RoomChange roomChange)
         {
-            foreach (var delta in change.Cells)
+            for (int i = 0; i < change.Cells.Count; i++)
             {
+                var delta = change.Cells[i];
+                InvalidateRays(delta.Cell.X, delta.Cell.Y);
                 int cell = delta.Cell.Y * grid.Width + delta.Cell.X;
                 RefreshCellClassification(cell);
                 for (int direction = 0; direction < 4; direction++)
@@ -203,23 +269,23 @@ namespace DungeonStory.World.Environment
                 }
                 ScheduleCell(cell);
             }
-            foreach (var boundary in change.Boundaries)
+            for (int i = 0; i < change.Boundaries.Count; i++)
+            {
+                var boundary = change.Boundaries[i];
+                if (boundary.Before.IsSolid != boundary.After.IsSolid)
+                    InvalidateRays(boundary.Edge.X, boundary.Edge.Y);
                 if (boundary.Before.LightTransmission != boundary.After.LightTransmission)
                     UpdateConnection(grid.BoundaryIndex(boundary.Edge), boundary.Edge.Axis);
-            foreach (var region in roomChange.Current)
-                for (int i = 0; i < region.StripCount; i++)
-                {
-                    var strip = region.GetStrip(i);
-                    for (int cell = strip.Start; cell <= strip.End; cell++) RefreshCellClassification(cell);
-                }
-            // A wall can occlude a source without splitting its room. Rebuild LOS peaks on any dependent topology change.
+            }
+            // Boundaries can regroup rooms, but only cell edits can change blocked or exterior terrain.
+            if (roomChange.Current.Count != 0 && lampCount != 0) peaksPending = true;
             topologyPending = true;
         }
         private void EnsureCurrent()
         {
             // Coalesce several geometry commands until the next observation or environment input.
             if (!topologyPending || cachedInputs == null) return;
-            RebuildSources(cachedInputs);
+            if (peaksPending) RebuildSources(cachedInputs);
             Solve(cachedInputs.OutdoorLight);
         }
         private void RefreshCellClassification(int index)
@@ -228,10 +294,11 @@ namespace DungeonStory.World.Environment
             bool usable = rooms.TryGetRoom(cell, out _);
             bool daylight = usable && grid.TryGetCell(cell, out var data) && data.Area == CellArea.Exterior;
             if (valid[index] == usable && exterior[index] == daylight) return;
+            if (exterior[index] != daylight) exteriorCount += daylight ? 1 : -1;
             valid[index] = usable; exterior[index] = daylight;
             ScheduleCell(index);
         }
-        private void ScheduleCell(int cell) => scheduled[cell / LightingStep.Band] = true;
+        private void ScheduleCell(int cell) => bandsPending = scheduled[cell / LightingStep.Band] = true;
 
         private void UpdateConnection(int edge, BoundaryAxis axis)
         {

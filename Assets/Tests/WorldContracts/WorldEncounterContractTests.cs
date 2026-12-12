@@ -15,9 +15,13 @@ namespace DungeonStory.Tests.WorldContracts
         {
             public string Id => "operation";
             internal int Starts, Cancels;
-            internal bool Finished;
+            internal bool RejectStart, Finished;
             public bool TryStart(EncounterContext context, out EncounterActionResult result, out string reason)
-            { Starts++; result = new EncounterActionResult(false, "job:" + context.Id, "진행 중"); reason = null; return true; }
+            {
+                Starts++;
+                if (RejectStart) { result = default; reason = "작업 중"; return false; }
+                return TryRead(context, "job:" + context.Id, out result, out reason);
+            }
             public bool TryRead(EncounterContext context, string id, out EncounterActionResult result, out string reason)
             { result = new EncounterActionResult(Finished, id, Finished ? "완료" : "진행 중"); reason = null; return id == "job:" + context.Id; }
             public bool TryCancel(EncounterContext context, string id, out EncounterActionResult result, out string reason)
@@ -29,18 +33,18 @@ namespace DungeonStory.Tests.WorldContracts
             internal readonly TravelSimulation Travel;
             internal readonly EncounterSimulation Simulation;
             internal EncounterDirector Encounters => Simulation.Encounters;
-            internal Scenario(Operation operation, int playerSight = 2, int otherSight = 2)
+            internal Scenario(Operation operation, int playerSight = 2, int otherSight = 2, bool automatic = false)
             {
                 Map = HexWorld.Generate(new HexWorldDefinition(4, 3, 1, "plain", new[] { new HexTerrain("plain", "평지", 1, 1, true, 0x779966) },
                     new[] { new HexSiteRule("goal", "목표", 1, 3, true) }), 91);
                 Travel = new TravelSimulation(_ => 1);
                 Travel.Configure(Map, new[] {
-                    new TravelPartyDefinition("ours", "답사대", "player", new TravelProfile("walk", 1), true),
+                    new TravelPartyDefinition("ours", "답사대", "player", new TravelProfile("walk", 1), !automatic),
                     new TravelPartyDefinition("theirs", "상대 부대", "other", new TravelProfile("walk", 1)) });
                 var rule = new EncounterRule("contact", Array.Empty<EncounterCondition>(), new[] {
                     new EncounterOption("pass", "지나가기", new PassEncounterAction("pass")),
                     new EncounterOption("retreat", "회피", new RetreatEncounterAction("retreat")),
-                    new EncounterOption("operation", "작업", operation) }, "pass");
+                    new EncounterOption("operation", "작업", operation) }, automatic ? "operation" : "pass");
                 Simulation = new EncounterSimulation(Travel.Parties);
                 Simulation.Configure(Map, new FactionRelations(Array.Empty<FactionRelation>(), FactionDisposition.Neutral), new[] {
                     new EncounterPartyPolicy("ours", new DistanceEncounterVisibility(playerSight), new[] { rule }),
@@ -51,6 +55,109 @@ namespace DungeonStory.Tests.WorldContracts
             internal void Advance(double seconds) { Travel.Advance(seconds); Simulation.Advance(); }
             internal void Contact()
             { Start("ours", "a", new HexCoord(0, 0), new HexCoord(1, 0)); Start("theirs", "b", new HexCoord(1, 0), new HexCoord(0, 0)); Advance(.6); }
+            internal Scenario ReloadAutomatic(Operation operation)
+            {
+                var restored = new Scenario(operation, automatic: true);
+                restored.Travel.Restore(Travel.Capture());
+                restored.Simulation.Restore(Simulation.Capture(), restored.Map);
+                return restored;
+            }
+            internal void AssertBothArrived()
+            {
+                var parties = new List<TravelPartyView>(); Travel.Parties.CollectParties(parties);
+                Assert.That(parties.Count, Is.EqualTo(2));
+                Assert.That(parties.All(p => p.Arrived && !p.Held && p.Cell != p.Origin), Is.True);
+                Assert.That(Travel.Capture().holds, Is.Empty);
+                Assert.That(Simulation.Capture().sessions, Is.Empty);
+            }
+        }
+
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void AutomaticContactCompletesOnceAfterAnOptionalStartRejection(bool rejectFirst, bool reload)
+        {
+            var operation = new Operation { RejectStart = rejectFirst, Finished = true };
+            var game = new Scenario(operation, automatic: true);
+            int resolved = 0;
+            game.Encounters.Resolved += (_, __) => resolved++;
+            game.Contact();
+            Assert.That(operation.Starts, Is.EqualTo(1));
+            Assert.That(resolved, Is.EqualTo(rejectFirst ? 0 : 1));
+            if (rejectFirst)
+            {
+                var pending = game.Simulation.Capture().sessions.Single();
+                Assert.That(pending.phase, Is.EqualTo((int)EncounterPhase.Choosing));
+                Assert.That(pending.problem, Is.EqualTo("작업 중"));
+                if (reload)
+                {
+                    game = game.ReloadAutomatic(operation);
+                    game.Encounters.Resolved += (_, __) => resolved++;
+                    Assert.That(operation.Starts, Is.EqualTo(1));
+                }
+                operation.RejectStart = false;
+            }
+            game.Advance(.1);
+            Assert.That(resolved, Is.EqualTo(1));
+            Assert.That(game.Travel.Capture().holds, Is.Empty);
+            for (int i = 0; i < 20; i++) game.Advance(.1);
+            Assert.That(operation.Starts, Is.EqualTo(rejectFirst ? 2 : 1));
+            Assert.That(resolved, Is.EqualTo(1));
+            game.AssertBothArrived();
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void RepeatedAutomaticRejectionReleasesBothWithoutResolvingOrRestarting(bool reload)
+        {
+            var operation = new Operation { RejectStart = true };
+            var game = new Scenario(operation, automatic: true);
+            game.Contact();
+            if (reload) game = game.ReloadAutomatic(operation);
+            int resolved = 0;
+            game.Encounters.Resolved += (_, __) => resolved++;
+            game.Advance(.1);
+            Assert.That(game.Encounters.Problem, Does.Contain("작업 중"));
+            Assert.That(game.Simulation.Capture().sessions, Is.Empty);
+            Assert.That(game.Travel.Capture().holds, Is.Empty);
+            game = game.ReloadAutomatic(operation);
+            game.Encounters.Resolved += (_, __) => resolved++;
+            for (int i = 0; i < 20; i++) game.Advance(.1);
+            Assert.That(operation.Starts, Is.EqualTo(2));
+            Assert.That(resolved, Is.Zero);
+            game.AssertBothArrived();
+        }
+
+        [Test]
+        public void RunningAutomaticContactResumesByOperationWithoutStartingItAgain()
+        {
+            var operation = new Operation();
+            var game = new Scenario(operation, automatic: true);
+            game.Contact();
+            string id = game.Simulation.Capture().sessions.Single().operation;
+            game = game.ReloadAutomatic(operation);
+            game.Advance(.1);
+            Assert.That(game.Encounters.OwnsOperation(id), Is.True);
+            Assert.That(game.Travel.Capture().holds.Length, Is.EqualTo(1));
+            operation.Finished = true;
+            for (int i = 0; i < 20; i++) game.Advance(.1);
+            Assert.That(operation.Starts, Is.EqualTo(1));
+            Assert.That(game.Encounters.OwnsOperation(id), Is.False);
+            game.AssertBothArrived();
+        }
+
+        [Test]
+        public void RejectedPlayerChoiceWaitsForThePlayer()
+        {
+            var operation = new Operation { RejectStart = true };
+            var game = new Scenario(operation); game.Contact();
+            string id = game.Encounters.Sessions.Single().Id;
+            Assert.That(game.Encounters.TryChoose(id, "operation", out _), Is.False);
+            game.Advance(.1);
+            Assert.That(game.Encounters.Sessions.Single().CanChoose, Is.True);
+            Assert.That(game.Travel.Capture().holds.Length, Is.EqualTo(1));
+            Assert.That(game.Encounters.TryChoose(id, "pass", out var reason), Is.True, reason);
+            Assert.That(operation.Starts, Is.EqualTo(1));
         }
 
         [Test]

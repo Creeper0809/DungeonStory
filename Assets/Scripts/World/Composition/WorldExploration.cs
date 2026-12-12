@@ -39,9 +39,12 @@ namespace DungeonStory.World.Runtime
             Construction.Ground.BindExcavationKnowledge(cell => Exploration.Read(cell) != CellKnowledge.Unknown, Exploration.IsWorkAllowed);
         }
 
-        private void RefreshExploration()
+        private void RefreshExploration(bool measureLight = false)
         {
             if (Exploration == null) return;
+            // Query once before any observer samples the field. This also resolves pending topology changes.
+            long lightRevision = Environment.GetChannelRevision(explorationDefinition.LightChannel);
+            if (measureLight) FinishPhaseTiming(WorkPhase.LightRefresh);
             currentExplorationObservers.Clear();
             foreach (string id in Residents.EnrolledResidents)
             {
@@ -56,13 +59,15 @@ namespace DungeonStory.World.Runtime
                 if (!currentExplorationObservers.Contains(id)) Exploration.RemoveObserver(id);
             explorationObservers.Clear();
             foreach (string id in currentExplorationObservers) explorationObservers.Add(id);
-            long lightRevision = Environment.GetChannelRevision(explorationDefinition.LightChannel);
             if (observedLightRevision != lightRevision || observedTopologyRevision != Grid.Revision)
             {
                 if (!Environment.Query.TryGetCellValues(explorationDefinition.LightChannel, out var levels))
                     throw new InvalidOperationException("Exploration requires a cell lighting field.");
                 Exploration.UpdateIllumination(levels, explorationDefinition.VisibilityThreshold);
                 observedLightRevision = lightRevision; observedTopologyRevision = Grid.Revision;
+                // UpdateIllumination has already observed all visible liquid and facility details.
+                exploredLiquidRevision = liquids?.Revision ?? -1;
+                exploredGridRevision = Grid.Revision;
             }
             if (!Exploration.Initialized && currentExplorationObservers.Count > 0)
             {
@@ -168,19 +173,26 @@ namespace DungeonStory.World.Runtime
             }
         }
 
-        private sealed class ObservedCellDetails : IObservedCellDetails
+        private sealed class ObservedCellDetails : IRevisionedObservedCellDetails
         {
             private readonly GridWorld world;
             private readonly Dictionary<string, RememberedFacility> geometry = new(StringComparer.Ordinal);
             private long revision = -1;
             internal ObservedCellDetails(GridWorld world) => this.world = world;
-            public ObservedLiquid ReadLiquid(CellCoord cell) => world.liquids == null ? default :
-                new ObservedLiquid(world.liquids.FluidAt(cell), world.liquids.DepthAt(cell));
+            public long LiquidRevision => world.liquids?.Revision ?? -1;
+            public long FacilityRevision => world.Grid.PlacementRevision;
+            public ObservedLiquid ReadLiquid(CellCoord cell)
+            {
+                float depth = world.liquids?.DepthAt(cell) ?? 0;
+                return depth == 0 ? default : new ObservedLiquid(world.liquids.FluidAt(cell), depth);
+            }
             public void CollectFacilities(CellCoord cell, List<RememberedFacility> destination)
             {
-                if (revision != world.Grid.Revision) { geometry.Clear(); revision = world.Grid.Revision; }
-                foreach (var placement in world.Grid.GetPlacements(cell))
+                if (revision != world.Grid.PlacementRevision) { geometry.Clear(); revision = world.Grid.PlacementRevision; }
+                var occupants = world.Grid.GetPlacements(cell);
+                for (int slot = 0; slot < occupants.Count; slot++)
                 {
+                    var placement = occupants[slot];
                     if (!geometry.TryGetValue(placement.Id, out var memory))
                     {
                         if (!world.Facilities.TryGetSnapshot(placement.Id, out var facility)) continue;

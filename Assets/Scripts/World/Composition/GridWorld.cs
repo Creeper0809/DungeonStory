@@ -118,15 +118,17 @@ namespace DungeonStory.World.Runtime
         }
         // Phase clocks are compiled into the rendered QA player only. Counters span all
         // world slices that belong to one sampled frame; nested route timings are separate.
-        private enum WorkPhase { Environment, Facilities, Physiology, Dispatch, Emergencies, Construction, Residents, Reception, Shops, Defense, Captivity, Medicine }
+        private enum WorkPhase { Environment, Facilities, Physiology, Dispatch, Emergencies, Construction, Residents, Reception, Shops, Defense, Captivity, Medicine, Exploration, Travel, NaturalSources, FacilitySources, Clock, LightRefresh, Count }
 #if DUNGEONSTORY_GRID_RENDERED_QA
-        private readonly long[] phaseTicks = new long[(int)WorkPhase.Medicine + 1];
-        private readonly long[] phaseAllocations = new long[(int)WorkPhase.Medicine + 1];
+        private readonly long[] phaseTicks = new long[(int)WorkPhase.Count];
+        private readonly long[] phaseAllocations = new long[(int)WorkPhase.Count];
         private long phaseStart, phaseAllocationStart;
         private Func<long> readAllocationBytes;
         public void MeasureAllocationsForQa(Func<long> read) => readAllocationBytes = read;
         [Serializable] public struct FrameWorkTimesForQa
         {
+            public double explorationMs, lightRefreshMs, travelMs, naturalSourcesMs, facilitySourcesMs, clockMs;
+            public long explorationBytes, lightRefreshBytes, travelBytes, naturalSourcesBytes, facilitySourcesBytes, clockBytes;
             public double environmentMs, facilitiesMs, physiologyMs, dispatchMs, emergenciesMs, constructionMs;
             public double residentsMs, receptionMs, shopsMs, defenseMs, captivityMs, medicineMs;
             public long environmentBytes, facilitiesBytes, physiologyBytes, dispatchBytes, emergenciesBytes, constructionBytes;
@@ -139,7 +141,13 @@ namespace DungeonStory.World.Runtime
             if (capture)
             {
                 double Ms(WorkPhase phase) => phaseTicks[(int)phase] * (1000.0 / System.Diagnostics.Stopwatch.Frequency);
-                result = new FrameWorkTimesForQa { environmentMs = Ms(WorkPhase.Environment), facilitiesMs = Ms(WorkPhase.Facilities),
+                long Bytes(WorkPhase phase) => phaseAllocations[(int)phase];
+                result = new FrameWorkTimesForQa {
+                    explorationMs = Ms(WorkPhase.Exploration), lightRefreshMs = Ms(WorkPhase.LightRefresh), travelMs = Ms(WorkPhase.Travel),
+                    naturalSourcesMs = Ms(WorkPhase.NaturalSources), facilitySourcesMs = Ms(WorkPhase.FacilitySources), clockMs = Ms(WorkPhase.Clock),
+                    explorationBytes = Bytes(WorkPhase.Exploration), lightRefreshBytes = Bytes(WorkPhase.LightRefresh), travelBytes = Bytes(WorkPhase.Travel),
+                    naturalSourcesBytes = Bytes(WorkPhase.NaturalSources), facilitySourcesBytes = Bytes(WorkPhase.FacilitySources), clockBytes = Bytes(WorkPhase.Clock),
+                    environmentMs = Ms(WorkPhase.Environment), facilitiesMs = Ms(WorkPhase.Facilities),
                     physiologyMs = Ms(WorkPhase.Physiology), dispatchMs = Ms(WorkPhase.Dispatch), emergenciesMs = Ms(WorkPhase.Emergencies),
                     constructionMs = Ms(WorkPhase.Construction), residentsMs = Ms(WorkPhase.Residents), receptionMs = Ms(WorkPhase.Reception),
                     shopsMs = Ms(WorkPhase.Shops), defenseMs = Ms(WorkPhase.Defense), captivityMs = Ms(WorkPhase.Captivity), medicineMs = Ms(WorkPhase.Medicine),
@@ -959,28 +967,29 @@ namespace DungeonStory.World.Runtime
             => TryChangeBoundaries(new[]{new BoundaryEdit(edge,value)},out change,out failure);
         public bool TryChangeBoundaries(IReadOnlyList<BoundaryEdit> edits, out GridChange change, out GridFailure failure)
         {
-            if(edits!=null)foreach(var edit in edits)
-                if(Grid.ContainsBoundary(edit.Edge) && edit.Value.IsSolid && !Grid.GetBoundary(edit.Edge).IsSolid && BoundaryIntersectsBody(edit.Edge))
-                {change=default;failure=GridFailure.Occupied;return false;}
+            var closing = new BoundaryBodyQuery(Grid, edits);
+            if (!closing.IsEmpty && BoundariesIntersectBody(closing))
+            { change = default; failure = GridFailure.Occupied; return false; }
             return placements.TryChangeBoundaries(edits,out change,out failure);
         }
-        private bool BoundaryIntersectsBody(BoundaryCoord edge)
+        private bool BoundaryIntersectsBody(BoundaryCoord edge) => BoundariesIntersectBody(new BoundaryBodyQuery(edge));
+        private bool BoundariesIntersectBody(in BoundaryBodyQuery query)
         {
             foreach(var worker in Construction.Workforce.WorkerSnapshots)
             {
                 if(worker.ExternalDispatch || !Construction.Workforce.TryReadTraversalPolicy(worker.Id,out var policy))continue;
                 if(Construction.Workforce.TryReadMotion(worker.Id,out var motion)&&motion.Active)
                 {
-                    if(edge.IntersectsBody(motion.X,motion.Y,policy.StandingHeightCells))return true;
+                    if(query.IntersectsBody(motion.X,motion.Y,policy.StandingHeightCells))return true;
                     continue;
                 }
                 var next=worker.NextCell ?? worker.Cell;
-                if(worker.TravelFraction>0 && edge.IntersectsBodyMovement(worker.Cell,next,policy.StandingHeightCells))return true;
+                if(worker.TravelFraction>0 && query.IntersectsBodyMovement(worker.Cell,next,policy.StandingHeightCells))return true;
                 double x=worker.Cell.X+(next.X-worker.Cell.X)*worker.TravelFraction;
                 double y=worker.Cell.Y+(next.Y-worker.Cell.Y)*worker.TravelFraction+worker.TravelLift;
-                if(edge.IntersectsBody(x,y,policy.StandingHeightCells))return true;
+                if(query.IntersectsBody(x,y,policy.StandingHeightCells))return true;
             }
-            return ShopSimulation?.IntersectsBoundary(edge)==true || DefenseSimulation?.IntersectsBoundary(edge)==true;
+            return ShopSimulation?.IntersectsBoundaries(query)==true || DefenseSimulation?.IntersectsBoundaries(query)==true;
         }
 
         private Persistence.WorldCheckpoint Checkpoint() => new Persistence.WorldCheckpoint(
@@ -1095,7 +1104,8 @@ namespace DungeonStory.World.Runtime
             try
             {
                 BeginPhaseTiming();
-                RefreshExploration();
+                RefreshExploration(measureLight: true);
+                FinishPhaseTiming(WorkPhase.Exploration);
                 if (!advancingFrame && gameDelta > 0 && residentSimulation.HasPendingDecisions)
                 {
                     residentSimulation.ContinueDecisions(int.MaxValue);
@@ -1155,18 +1165,23 @@ namespace DungeonStory.World.Runtime
                     if (interleaveEnvironment)
                     {
                         AdvanceNaturalSources(slice);
+                        FinishPhaseTiming(WorkPhase.NaturalSources);
                         FacilitySimulation.PrepareThermal(Environment.Thermal);
                         var sources = operating ? FacilitySimulation.AdvanceOperatingSources(slice, inputs) : FacilitySimulation.ReadEnvironmentSources(inputs);
                         AdvanceStockExposure(slice);
-                        simulation.AdvanceEnvironment(slice, IncludeCombatSources(sources));
+                        var activeSources = IncludeCombatSources(sources);
+                        FinishPhaseTiming(WorkPhase.FacilitySources);
+                        simulation.AdvanceEnvironment(slice, activeSources);
+                        FinishPhaseTiming(WorkPhase.Environment);
                         if (liquids != null) FacilitySimulation.RefreshImmersion();
                         FacilitySimulation.ApplyThermal(slice, Environment.Thermal);
+                        FinishPhaseTiming(WorkPhase.FacilitySources);
                     }
-                    FinishPhaseTiming(WorkPhase.Environment);
                     if (interleaveEnvironment) calendar.Advance(slice);
                     SimulatedWorkSeconds += slice;
                     WorkStepRemainder += slice;
                     remaining -= slice;
+                    FinishPhaseTiming(WorkPhase.Clock);
                     if (slice == 0 || WorkStepRemainder + WorkStepTolerance < WorkStepSeconds) continue;
                     WorkStepRemainder = 0;
                     BeginPhaseTiming();
@@ -1194,8 +1209,9 @@ namespace DungeonStory.World.Runtime
                     DefenseSimulation.BeginMovementTick(WorkStepSeconds);
                     workforce.Advance(WorkStepSeconds);
                     Construction.Ground.SettleUnsupported(Grid);
-                    RefreshExploration();
                     FinishPhaseTiming(WorkPhase.Construction);
+                    RefreshExploration(measureLight: true);
+                    FinishPhaseTiming(WorkPhase.Exploration);
                     equipment.AdvanceWeapons(WorkStepSeconds);
                     equipment.AdvanceWear(WorkStepSeconds);
                     residentSimulation.Advance(WorkStepSeconds, deferDecisions: advancingFrame);
@@ -1211,8 +1227,11 @@ namespace DungeonStory.World.Runtime
                     ShopSimulation.Advance(WorkStepSeconds);
                     FinishPhaseTiming(WorkPhase.Shops);
                     strategicCampaign?.Advance();
+                    FinishPhaseTiming(WorkPhase.Travel);
                     DefenseSimulation.Advance(WorkStepSeconds);
+                    FinishPhaseTiming(WorkPhase.Defense);
                     AdvanceDoorPassages(WorkStepSeconds);
+                    FinishPhaseTiming(WorkPhase.Clock);
                     information.Advance(WorkStepSeconds);
                     travel.Advance(WorkStepSeconds);
                     campaignRaidTravel?.AdvanceReturns();
@@ -1223,7 +1242,7 @@ namespace DungeonStory.World.Runtime
                     patronTravel.Advance(WorkStepSeconds);
                     battlefields.Advance(WorkStepSeconds);
                     journeyCare.Advance(WorkStepSeconds);
-                    FinishPhaseTiming(WorkPhase.Defense);
+                    FinishPhaseTiming(WorkPhase.Travel);
                     custody.Advance(WorkStepSeconds);
                     FinishPhaseTiming(WorkPhase.Captivity);
                     medical.Advance(WorkStepSeconds);
@@ -1236,7 +1255,13 @@ namespace DungeonStory.World.Runtime
             finally
             {
                 ticking = false;
-                if (completedTick) { RefreshExploration(); quests.Advance(gameDelta); }
+                if (completedTick)
+                {
+                    BeginPhaseTiming();
+                    RefreshExploration(measureLight: true);
+                    FinishPhaseTiming(WorkPhase.Exploration);
+                    quests.Advance(gameDelta);
+                }
             }
         }
         // Standalone simulations using an instance supply fresh module factories on restore.

@@ -206,22 +206,22 @@ namespace DungeonStory.World.Industry
             if(admissionPermit!=null || TotalAdmitted!=0)throw new InvalidOperationException("Configure admission before visits begin.");
             admissionPermit=permit;
         }
-        internal bool IntersectsBoundary(BoundaryCoord edge)
+        internal bool IntersectsBoundaries(in BoundaryBodyQuery query)
         {
             foreach(var actor in customers)
             {
-                var view=new CustomerSnapshot(actor,characters.Walking(actor.CharacterId)*100/walking.WalkCost);
                 int height=CustomerPolicy(actor).StandingHeightCells;
                 if(actor.Motion.Active)
                 {
                     var motion=actor.Motion.View;
-                    if(edge.IntersectsBody(motion.X,motion.Y,height))return true;
+                    if(query.IntersectsBody(motion.X,motion.Y,height))return true;
                     continue;
                 }
-                if(view.TravelFraction>0 && edge.IntersectsBodyMovement(view.Cell,view.NextCell,height))return true;
+                var view=new CustomerSnapshot(actor,characters.Walking(actor.CharacterId)*100/walking.WalkCost);
+                if(view.TravelFraction>0 && query.IntersectsBodyMovement(view.Cell,view.NextCell,height))return true;
                 double x=view.Cell.X+(view.NextCell.X-view.Cell.X)*view.TravelFraction+view.ArrivalOffsetX;
                 double y=view.Cell.Y+(view.NextCell.Y-view.Cell.Y)*view.TravelFraction+view.TravelLift;
-                if(edge.IntersectsBody(x,y,height))return true;
+                if(query.IntersectsBody(x,y,height))return true;
             }
             return false;
         }

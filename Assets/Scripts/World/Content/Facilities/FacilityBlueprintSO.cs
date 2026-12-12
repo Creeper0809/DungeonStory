@@ -55,17 +55,20 @@ namespace DungeonStory.World.Content
             }
         }
 
-        public string RequireProductionKey(FacilityRecipeSO recipe)
+        public string RequireProductionKey(FacilityRecipeSO recipe) => RequireProductionKey(recipe, includeMenus: true);
+
+        internal string RequireProductionKey(FacilityRecipeSO recipe, bool includeMenus)
         {
-            if (recipe == null || features == null || !Array.Exists(features, feature =>
-                feature == recipe || feature is FacilityKitchenSO kitchen && kitchen.UsesRecipe(recipe)))
-                throw new ArgumentException($"Recipe {recipe?.name} does not belong to the facility {name}.");
-            return recipe.OrderKey;
+            if (recipe && features != null)
+                foreach (var feature in features)
+                    if (feature && (includeMenus ? feature.UsesRecipe(recipe) : feature.ProvidesProductionRecipe(recipe)))
+                        return recipe.OrderKey;
+            throw new ArgumentException($"Recipe {recipe?.name} does not belong to the facility {name}.");
         }
 
         public void Register(FacilitySimulation simulation, ContentRelations relations)
         {
-            var attributes = new FacilityFeatures();
+            var attributes = new FacilityFeatures(this);
             var unique = new HashSet<FacilityFeatureSO>();
             foreach (var feature in features ?? throw new ArgumentException($"Missing feature list on {name}."))
             {

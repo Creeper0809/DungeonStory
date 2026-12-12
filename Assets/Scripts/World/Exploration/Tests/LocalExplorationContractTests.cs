@@ -67,6 +67,82 @@ namespace DungeonStory.Tests.ExplorationContracts
         }
 
         [Test]
+        public void LitCellsRefreshChangedEdgesAfterGapsAndAfterReturningFromDarkness()
+        {
+            var simulation = new WorldGridSimulation(5, 3, OpenCells(15), Array.Empty<BoundaryEdit>(),
+                Array.Empty<PlacementRequest>(), Array.Empty<DungeonStory.World.Environment.GasDefinition>());
+            var map = new LocalExploration(simulation.Grid);
+            var levels = new float[15];
+            var left = new BoundaryCoord(1, 0, BoundaryAxis.Vertical);
+            var right = new BoundaryCoord(2, 0, BoundaryAxis.Vertical);
+            levels[1] = 10;
+            map.UpdateIllumination(levels, 1);
+            long terrain = simulation.Grid.TerrainRevision;
+            long visibility = map.ReadVisibilityChunkRevision(0, 0);
+            long knowledge = map.ReadChunkRevision(0, 0);
+            Change(left, BoundaryKind.Wall, true);
+            map.UpdateIllumination(levels, 1);
+            Check(left, BoundaryKind.Wall);
+            Assert.That(map.ReadChunkRevision(0, 0), Is.GreaterThan(knowledge));
+            Assert.That(map.ReadVisibilityChunkRevision(0, 0), Is.EqualTo(visibility));
+            Change(left, BoundaryKind.Open, false);
+            Change(right, BoundaryKind.ClosedDoor, true);
+            map.UpdateIllumination(levels, 1);
+            Check(left, BoundaryKind.Open);
+            Check(right, BoundaryKind.ClosedDoor);
+            levels[1] = 0;
+            map.UpdateIllumination(levels, 1);
+            Change(right, BoundaryKind.OpenDoor, true);
+            map.UpdateIllumination(levels, 1);
+            Check(right, BoundaryKind.ClosedDoor);
+            levels[1] = 10;
+            map.UpdateIllumination(levels, 1);
+            Check(right, BoundaryKind.OpenDoor);
+            Assert.That(map.ReadVisibilityChunkRevision(0, 0), Is.GreaterThan(visibility));
+            Assert.That(simulation.Grid.TerrainRevision, Is.EqualTo(terrain));
+            // The bottom row is already floored. A no-op must not invalidate the surface.
+            Change(new BoundaryCoord(1, 0, BoundaryAxis.Horizontal), BoundaryKind.Floor, true);
+            Assert.That(simulation.Grid.TerrainRevision, Is.EqualTo(terrain));
+            Change(new BoundaryCoord(1, 1, BoundaryAxis.Horizontal), BoundaryKind.Floor, true);
+            Assert.That(simulation.Grid.TerrainRevision, Is.GreaterThan(terrain));
+
+            void Change(BoundaryCoord edge, BoundaryKind kind, bool deliver)
+            {
+                var edits = new[] { new BoundaryEdit(edge, new CellBoundary(kind)) };
+                Assert.That(simulation.TryChangeBoundaries(edits, out var change, out var failure), Is.True, failure.ToString());
+                if (deliver) map.ApplyTopologyChange(change);
+            }
+            void Check(BoundaryCoord edge, BoundaryKind kind)
+            {
+                Assert.That(map.TryReadRememberedBoundary(edge, out var memory), Is.True);
+                Assert.That(memory.Boundary.Kind, Is.EqualTo(kind));
+            }
+        }
+
+        [Test]
+        public void RemovingTheApertureOfAnOpenPassageClearsItsRememberedHeightAcrossRestore()
+        {
+            var edge = new BoundaryCoord(2, 0, BoundaryAxis.Vertical);
+            var profile = new CellBoundary(BoundaryKind.ClosedDoor).Profile.AsOpening();
+            var simulation = new WorldGridSimulation(4, 3, OpenCells(12),
+                new[] { new BoundaryEdit(edge, new CellBoundary(BoundaryKind.Open, profile: profile)) },
+                Array.Empty<PlacementRequest>(), Array.Empty<DungeonStory.World.Environment.GasDefinition>());
+            var map = new LocalExploration(simulation.Grid);
+            map.UpdateObserver("scout", new CellCoord(1, 0), 4);
+            Assert.That(map.TryReadRememberedBoundary(edge, out var before), Is.True);
+            Assert.That(before.OpeningHeight, Is.GreaterThan(0));
+            Assert.That(simulation.TryChangeBoundaries(new[] { new BoundaryEdit(edge, new CellBoundary(BoundaryKind.Open)) },
+                out var change, out var failure), Is.True, failure.ToString());
+            map.ApplyTopologyChange(change);
+            Assert.That(map.TryReadRememberedBoundary(edge, out var after), Is.True);
+            Assert.That(after.OpeningHeight, Is.Zero);
+            var restored = new LocalExploration(simulation.Grid);
+            Assert.That(restored.TryRestore(map.Capture(), out var reason), Is.True, reason);
+            Assert.That(restored.TryReadRememberedBoundary(edge, out var saved), Is.True);
+            Assert.That(saved.OpeningHeight, Is.Zero);
+        }
+
+        [Test]
         public void SurveyApproachesKnownDoorOnlyWhenResidentMayOpenIt()
         {
             var edge = new BoundaryCoord(3, 0, BoundaryAxis.Vertical);
@@ -397,6 +473,65 @@ namespace DungeonStory.Tests.ExplorationContracts
             Assert.That(map.Initialized, Is.True);
             Assert.That(map.Read(new CellCoord(3, 0)), Is.EqualTo(CellKnowledge.Remembered));
             Assert.That(map.IsWorkAllowed(new CellCoord(3, 0)), Is.True);
+        }
+
+        private sealed class RevisionedDetails : IRevisionedObservedCellDetails
+        {
+            public long LiquidRevision { get; set; }
+            public long FacilityRevision { get; set; }
+            internal float Depth;
+            internal RememberedFacility Facility;
+            internal bool RejectFacilities;
+            public ObservedLiquid ReadLiquid(CellCoord cell) => new("water", Depth);
+            public void CollectFacilities(CellCoord cell, List<RememberedFacility> destination)
+            {
+                if (RejectFacilities) throw new InvalidOperationException("Unchanged geometry was requested.");
+                if (Facility != null && Facility.Anchor == cell) destination.Add(Facility);
+            }
+        }
+
+        [Test]
+        public void RevisionedDetailsTrackDrainageAndRemovalOnlyWhileVisible()
+        {
+            var grid = Geometry(2, 1, OpenCells(2));
+            var map = new LocalExploration(grid);
+            var target = new CellCoord(0, 0);
+            var source = new RevisionedDetails { Depth = .5f,
+                Facility = new RememberedFacility("intake-1", "intake", target, 0, new[] { target }) };
+            map.BindObservedCellDetails(source);
+            var light = new[] { 2f, 0f };
+            map.UpdateIllumination(light, 1);
+            long visibility = map.ReadVisibilityChunkRevision(0, 0);
+            source.RejectFacilities = true;
+            source.Depth = 0; source.LiquidRevision++;
+            map.RefreshVisibleDetails();
+            Check(0, 1);
+            source.Depth = .75f; source.LiquidRevision++;
+            map.UpdateIllumination(light, 1);
+            Check(.75f, 1);
+            Assert.That(map.ReadVisibilityChunkRevision(0, 0), Is.EqualTo(visibility));
+            source.RejectFacilities = false;
+            source.Facility = null; source.FacilityRevision++;
+            map.UpdateIllumination(light, 1);
+            Check(.75f, 0);
+            light[0] = 0;
+            map.UpdateIllumination(light, 1);
+            source.Depth = 0; source.LiquidRevision++;
+            source.Facility = new RememberedFacility("intake-2", "intake", target, 0, new[] { target });
+            source.FacilityRevision++;
+            map.RefreshVisibleDetails();
+            Check(.75f, 0);
+            light[0] = 2;
+            map.UpdateIllumination(light, 1);
+            Check(0, 1);
+            void Check(float depth, int count)
+            {
+                Assert.That(map.TryReadRemembered(target, out var memory), Is.True);
+                Assert.That(memory.LiquidDepth, Is.EqualTo(depth));
+                var facilities = new List<RememberedFacility>();
+                map.CopyRememberedFacilities(target, facilities);
+                Assert.That(facilities.Count, Is.EqualTo(count));
+            }
         }
 
         private sealed class Details : IObservedCellDetails

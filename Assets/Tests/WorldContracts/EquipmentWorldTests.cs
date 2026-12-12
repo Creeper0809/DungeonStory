@@ -83,7 +83,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(EquipmentLogs(world), Is.EqualTo(cancel ? 1 : 2));
         }
         [Test]
-        public static void LegacyEquipment_MigratesToOnePhysicalItem_AndPreservesUnusableWeaponAsCargo()
+        public static void UnsupportedEquipmentSaveIsRejectedAndCurrentCargoKeepsOnePhysicalIdentity()
         {
             var world = Create();
             var hands = new System.Collections.Generic.List<DungeonStory.World.Residents.BodyAttachmentPoint>();
@@ -97,7 +97,11 @@ namespace DungeonStory.Tests.WorldContracts
             save.itemInstances = null; save.loadout = null;
             save.equipment = new[] { new SavedEquipment { character = Actor, items = new[] { "equipment-item:weapon:longsword" } } };
             save = JsonUtility.FromJson<GridWorldSaveData>(JsonUtility.ToJson(save));
-            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out var restored, out var reason), Is.True, reason);
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out _, out var reason), Is.False);
+            Assert.That(reason, Does.Contain("version"));
+            Assert.That(world.EquipmentQuery.ReadLoadout(Actor), Is.Empty);
+            Assert.That(world.TryGrantStartingEquipmentForSetup(Actor, save.equipment.Single().items), Is.True);
+            var restored = Reload(world);
             var physical = new System.Collections.Generic.List<ItemInstanceView>();
             restored.IndividualItems.Collect(IndividualContainerKey.Character(Actor), physical);
             Assert.That(physical.Count, Is.EqualTo(1));
@@ -167,18 +171,34 @@ namespace DungeonStory.Tests.WorldContracts
             var world = Create();
             var id = CreateShirt(world);
             Assert.That(world.Equipment.TryRequestEquip(Actor, id, out var reason), Is.True, reason);
+            Assert.That(world.EquipmentQuery.TryReadTask(Actor, out var requested), Is.True);
+            Assert.That(requested.NeedsTransport, Is.True);
             if (collected)
                 Advance(world, () => Read(world, id).Container == IndividualContainerKey.Character(Actor));
-            Assert.That(world.EquipmentQuery.TryReadTask(Actor, out _), Is.True, "Save must happen before wear completes.");
+            Assert.That(world.EquipmentQuery.TryReadTask(Actor, out var before), Is.True, "Save must happen before wear completes.");
+            Assert.That(before.Id, Is.EqualTo(requested.Id));
+            Assert.That(before.NeedsTransport, Is.EqualTo(!collected));
+            Assert.That(world.Residents.TryRead(Actor, out var resident), Is.True);
             Assert.That(EquipmentLogs(world), Is.Zero);
             var container = Read(world, id).Container;
             world = Reload(world);
             AssertSinglePhysicalItem(world, id, container);
             Assert.That(Read(world, id).Reserved, Is.True);
-            Assert.That(world.EquipmentQuery.TryReadTask(Actor, out _), Is.True);
+            Assert.That(world.EquipmentQuery.TryReadTask(Actor, out var restored), Is.True);
+            Assert.That(restored.Id, Is.EqualTo(before.Id));
+            Assert.That(restored.NeedsTransport, Is.EqualTo(!collected));
+            Assert.That(restored.Progress, Is.EqualTo(before.Progress).Within(1e-9));
+            if (collected && !cancel)
+            {
+                Assert.That(resident.ActivityId, Is.Not.Null);
+                Advance(world, () => world.Residents.TryRead(Actor, out var active) && active.ActivityId == resident.ActivityId);
+                Assert.That(world.Residents.TryRead(Actor, out var resumed), Is.True);
+                Assert.That(resumed.Action, Is.EqualTo(resident.Action), "Resuming with the item in hand must immediately show the wear action.");
+            }
             if (cancel)
             {
                 Assert.That(world.Equipment.TryCancelEquipOrder(Actor, out reason), Is.True, reason);
+                Assert.That(world.EquipmentQuery.TryReadTask(Actor, out _), Is.False);
                 Assert.That(Read(world, id).Reserved, Is.False);
                 AssertSinglePhysicalItem(world, id, container);
                 Assert.That(world.EquipmentQuery.ReadLoadout(Actor), Is.Empty);

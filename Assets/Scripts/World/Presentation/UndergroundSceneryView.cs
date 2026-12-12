@@ -11,7 +11,7 @@ namespace DungeonStory.World.Presentation
     // Display-only details. A page belongs to a chunk/texture, never to an individual prop.
     internal sealed class UndergroundSceneryView : IDisposable
     {
-        private const int Size=16;
+        private const int Size=LocalExploration.ChunkSize;
         private readonly GridWorld world;
         private readonly GridCoordinates coordinates;
         private readonly WorldSiteArtSO art;
@@ -19,12 +19,13 @@ namespace DungeonStory.World.Presentation
         private readonly GameObject root;
         private readonly Chunk[] chunks;
         private readonly int columns;
-        private long gridRevision=-1, groundRevision=-1, liquidRevision=-1, knowledgeRevision=-1, navigationRevision=-1;
+        private long terrainRevision=-1, placementRevision=-1, groundRevision=-1, liquidRevision=-1, knowledgeRevision=-1, navigationRevision=-1;
         private sealed class Chunk
         {
             internal readonly byte[] State=new byte[Size*Size];
             internal readonly Dictionary<Texture,Page> Pages=new();
             internal long Revision=-1;
+            internal bool HasWaterSensitiveCells;
         }
         private sealed class Page : IDisposable
         {
@@ -65,21 +66,29 @@ namespace DungeonStory.World.Presentation
             if(!profile || knowledge==null) { root.SetActive(false); return; }
             root.SetActive(true);
             long liquid=world.Liquids?.Revision ?? 0;
-            bool terrainChanged=gridRevision!=world.Grid.Revision || groundRevision!=world.Construction.Ground.Revision || navigationRevision!=world.Navigation.Revision, waterChanged=liquidRevision!=liquid;
+            bool terrainChanged=terrainRevision!=world.Grid.TerrainRevision || placementRevision!=world.Grid.PlacementRevision ||
+                groundRevision!=world.Construction.Ground.Revision || navigationRevision!=world.Navigation.Revision, waterChanged=liquidRevision!=liquid;
             if(!terrainChanged && !waterChanged && knowledgeRevision==knowledge.Revision) return;
-            gridRevision=world.Grid.Revision; groundRevision=world.Construction.Ground.Revision; liquidRevision=liquid; knowledgeRevision=knowledge.Revision;
+            terrainRevision=world.Grid.TerrainRevision; placementRevision=world.Grid.PlacementRevision;
+            groundRevision=world.Construction.Ground.Revision; liquidRevision=liquid; knowledgeRevision=knowledge.Revision;
             navigationRevision=world.Navigation.Revision;
             for(int index=0;index<chunks.Length;index++)
             {
                 var chunk=chunks[index]; int x0=index%columns*Size,y0=index/columns*Size;
-                long current=knowledge.ReadChunkRevision(index%columns,index/columns);
-                if(!terrainChanged && !waterChanged && chunk.Revision==current) continue;
+                int cx=index%columns,cy=index/columns;
+                long current=knowledge.ReadChunkRevision(cx,cy);
+                // Wetness also samples visible neighbours up to one cell across a chunk edge.
+                if(chunk.HasWaterSensitiveCells && world.Liquids!=null)
+                    for(int dy=-1;dy<=1;dy++) for(int dx=-1;dx<=1;dx++)
+                        current=Math.Max(current,knowledge.ReadChunkRevision(cx+dx,cy+dy));
+                if(!terrainChanged && chunk.Revision==current && !(waterChanged && chunk.HasWaterSensitiveCells)) continue;
+                chunk.HasWaterSensitiveCells=false;
                 chunk.Revision=current; bool changed=false;
                 for(int row=0;row<Size && y0+row<world.Grid.Height;row++)
                 for(int col=0;col<Size && x0+col<world.Grid.Width;col++)
                 {
                     int slot=row*Size+col; var cell=new CellCoord(x0+col,y0+row);
-                    byte state=ReadState(cell);
+                    byte state=ReadState(cell, chunk);
                     if(chunk.State[slot]==state) continue;
                     chunk.State[slot]=state; changed=true;
                 }
@@ -103,12 +112,14 @@ namespace DungeonStory.World.Presentation
                 foreach(var page in chunk.Pages.Values) page.Upload();
             }
         }
-        private byte ReadState(CellCoord cell)
+        private byte ReadState(CellCoord cell, Chunk chunk)
         {
             // Do not read live terrain/water/occupancy behind the knowledge mask.
             if(world.Exploration.Read(cell)!=CellKnowledge.Visible || !world.Grid.TryGetCell(cell,out var data) ||
                 data.Area!=CellArea.Interior || (!data.IsNaturalCavity && !data.IsExcavated) ||
                 world.Grid.GetPlacements(cell).Count!=0 || world.Construction.Ground.TryReadNode(cell,out _)) return 0;
+            // Remember dry and submerged candidates alike so receding water restores a hidden floor.
+            chunk.HasWaterSensitiveCells=true;
             bool submerged=world.Liquids!=null && world.Liquids.DepthAt(cell)>profile.WetDepth;
             byte result=0;
             if(!submerged && !world.Navigation.HasSlopeAt(cell) && world.Grid.TryGetCell(new CellCoord(cell.X,cell.Y-1),out var floor) && floor.Area==CellArea.Blocked)

@@ -15,17 +15,48 @@ namespace DungeonStory.Tests.WorldContracts
     public sealed class ReviewDefenseTransitionTests
     {
         private static CellCoord At(int x) => new(x, 0);
-        private static DefenseSimulation Simulation(GridWorld world,SiegePlanPolicyDefinition siege=null,IRaidSiegeWorks works=null)
+        private static DefenseSimulation Simulation(GridWorld world,SiegePlanPolicyDefinition siege=null,IRaidSiegeWorks works=null,InvaderDefinition kind=null)
         {
             var simulation = new DefenseSimulation(world.Grid, world.Navigation, world.Rooms,
                 new Facilities(), new Ground(), () => false, () => { }, new Characters(), (_, _) => 1);
             simulation.Defense.ConfigureForcedMotion(new ForcedMotionProfile(10,30,4,1,.1,.3),(_,_)=>{});
             if(works!=null)simulation.Defense.ConnectSiegeWorks(works);
-            simulation.Configure(new[] { new InvaderDefinition("scout", 2,siege:siege) });
+            simulation.Configure(new[] { kind ?? new InvaderDefinition("scout", 2,siege:siege) });
             simulation.ConfigureObjectives(new[] { RaidObjectiveDefinition.Core("siege", "공성", 100, 1, null) });
             return simulation;
         }
         private static GridWorld Geometry() => new(20, 3, new CellData(TerrainKind.Ground, CellArea.Interior));
+
+        [Test]
+        public void EmptyRiskUsesTheSharedRouteAndRestoredObservationsStayPersonal()
+        {
+            var world = Geometry();
+            var kind = new InvaderDefinition("scout", 2, new TraversalPolicy(),
+                risk: new RaidRiskPolicyDefinition(5, 30, 1, 1000, 0));
+            Assert.That(world.TryAddTraversalLink(new TraversalLink("bypass", At(0), At(4), TraversalKind.Portal, 500, false), out _), Is.True);
+            var simulation = Simulation(world, kind: kind);
+            for (int i = 0; i < 3; i++)
+                Assert.That(simulation.Defense.TryEnter("scout", At(0), At(4)), Is.True);
+            long admitted = world.Navigation.ExpandedNodes;
+            simulation.Advance(.1);
+            Assert.That(world.Navigation.ExpandedNodes, Is.EqualTo(admitted), "No one has observed a hazard since admission.");
+            for (int i = 0; i < 3; i++)
+                Assert.That(simulation.Defense.ReadInvader(i).X, Is.EqualTo(.2).Within(1e-5));
+
+            var save = simulation.Capture();
+            save.invaders[0].risks = new[] { new SavedRaidRisk { x = 2, y = 0, kind = (int)RaidObservedRisk.Trap, remaining = 10 } };
+            var restored = Simulation(world, kind: kind);
+            restored.Restore(save, WorldCheckpoint.CurrentVersion);
+            restored.Advance(.1);
+            var path = new List<TraversalStep>();
+            foreach (var row in save.invaders)
+            {
+                Assert.That(restored.Defense.TryCopyMovementPath(row.characterId, path), Is.True);
+                Assert.That(path[0].To, Is.EqualTo(row.risks.Length > 0 ? At(4) : At(1)));
+            }
+            restored.Advance(6);
+            Assert.That(restored.Defense.Escaped, Is.EqualTo(3));
+        }
 
         [Test]
         public void FirstCombatGoalReplacesTransitRouteAndStopResumesOriginalDestination()

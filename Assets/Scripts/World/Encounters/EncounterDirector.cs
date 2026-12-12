@@ -37,7 +37,7 @@ namespace DungeonStory.World.Encounters
         private readonly Dictionary<(string observer, string target), (HexCoord cell, double time)> observations = new();
         private readonly HashSet<(string observer, string target)> visibleNow = new();
         private readonly List<(string first, string second)> expired = new();
-        private readonly List<string> completed = new();
+        private readonly List<string> sessionIds = new();
         private IReadOnlyList<EncounterView> view = Array.Empty<EncounterView>();
         private long shownRevision = -1, sequence;
         private bool advancing;
@@ -144,10 +144,16 @@ namespace DungeonStory.World.Encounters
             advancing = true;
             try
             {
+                sessionIds.Clear();
                 foreach (var session in sessions.Values)
                 {
                     if (session.Phase == EncounterPhase.Complete) continue;
                     if (!TryFacts(session.Decider, session.Other, session.Cell, out var facts)) throw new InvalidOperationException("Active encounter lost its participants.");
+                    if (session.Phase == EncounterPhase.Choosing)
+                    {
+                        if (!facts.Decider.Definition.PlayerControlled) sessionIds.Add(session.Id);
+                        continue;
+                    }
                     var context = new EncounterContext(session.Id, facts);
                     if (session.Phase == EncounterPhase.Completing) Commit(session, context);
                     else if (session.Phase == EncounterPhase.Running)
@@ -156,6 +162,7 @@ namespace DungeonStory.World.Encounters
                         else Accept(session, result, context);
                     }
                 }
+                foreach (var id in sessionIds) RetryAutomaticStart(sessions[id]);
                 contacts.Scan(world, travel, policies); visibleNow.Clear(); expired.Clear();
                 foreach (var row in blocked)
                 {
@@ -182,9 +189,9 @@ namespace DungeonStory.World.Encounters
                 expired.Clear();
                 foreach (var pair in observations.Keys) if (!visibleNow.Contains(pair)) expired.Add(pair);
                 foreach (var pair in expired) observations.Remove(pair);
-                completed.Clear();
-                foreach (var session in sessions.Values) if (session.Phase == EncounterPhase.Complete) completed.Add(session.Id);
-                for (int i = 0; i < completed.Count - 20; i++) { sessions.Remove(completed[i]); Revision++; }
+                sessionIds.Clear();
+                foreach (var session in sessions.Values) if (session.Phase == EncounterPhase.Complete) sessionIds.Add(session.Id);
+                for (int i = 0; i < sessionIds.Count - 20; i++) { sessions.Remove(sessionIds[i]); Revision++; }
             }
             finally { advancing = false; }
         }
@@ -210,7 +217,18 @@ namespace DungeonStory.World.Encounters
             var pair = EncounterContacts.Pair(session.Decider, session.Other);
             blocked.Add(pair, pair.Item1 == facts.Decider.Id ? (facts.Decider.Cell, facts.Other.Cell) : (facts.Other.Cell, facts.Decider.Cell));
             session.LastView = new EncounterView(session, facts); Revision++;
-            if (!facts.Decider.Definition.PlayerControlled) Start(session, selected.AutomaticChoice, out _);
+            if (!facts.Decider.Definition.PlayerControlled && !Start(session, selected.AutomaticChoice, out reason))
+                SetProblem(session, reason);
+        }
+        private void RetryAutomaticStart(EncounterSession session)
+        {
+            // 자동 조우의 Choosing은 첫 시작이 거절된 상태다. 복원 후에도 다음 틱에서 한 번만 재시도한다.
+            if (Start(session, session.Rule.AutomaticChoice, out var reason) || session.Phase != EncounterPhase.Choosing) return;
+            if (!travel.TryRelease(session.Hold, out var releaseFailure))
+                throw new InvalidOperationException($"Cannot release rejected encounter {session.Id}: {releaseFailure}");
+            // 두 부대가 다시 떨어질 때까지 같은 접촉을 새 조우로 처리하지 않는다.
+            sessions.Remove(session.Id); Revision++;
+            SetGlobalProblem($"자동 조우를 시작하지 못했습니다. ({session.Id}) {reason}");
         }
         private void SetGlobalProblem(string reason) { if (Problem != reason) { Problem = reason; Revision++; } }
 

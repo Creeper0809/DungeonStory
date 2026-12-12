@@ -47,6 +47,7 @@ namespace DungeonStory.World.Content
             foreach (var row in fluidOutputs ?? throw new ArgumentException("Missing recipe fluid output list: " + name))
                 if (row == null || row.reservoir && !features.Contains(row.reservoir)) throw new ArgumentException("Fluid output reservoir does not belong to the facility: " + name);
         }
+        internal override bool ProvidesProductionRecipe(FacilityRecipeSO recipe) => this == recipe;
         public string OrderKey
         {
             get

@@ -43,7 +43,7 @@ namespace DungeonStory.World.Editor
                     () => equipment.Restore_MalformedLaterEntryRejectsWholeCheckpoint_WithoutPartialLoadout("conflicting-layer"),
                     AuditCoreRulesTests.InvalidEquipmentDoesNotPartiallyEquipTheCharacter,
                     EquipmentWorldTests.WorldTick_WalksToSharedStockCollectsAndEquips_RejectsCompetingOwnerAndSameClothingLayer,
-                    EquipmentWorldTests.LegacyEquipment_MigratesToOnePhysicalItem_AndPreservesUnusableWeaponAsCargo,
+                    EquipmentWorldTests.UnsupportedEquipmentSaveIsRejectedAndCurrentCargoKeepsOnePhysicalIdentity,
                     EquipmentWorldTests.WornResident_DepartsReloadsAndReturns_WithTheSamePhysicalOutfit,
                     () => EquipmentWorldTests.Replacement_AfterPickupAndJsonRestore_CancelsOrFinishesWithoutLosingEitherItem(false),
                     () => EquipmentWorldTests.Replacement_AfterPickupAndJsonRestore_CancelsOrFinishesWithoutLosingEitherItem(true),

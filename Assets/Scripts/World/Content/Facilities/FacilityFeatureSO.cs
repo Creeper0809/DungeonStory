@@ -10,6 +10,8 @@ namespace DungeonStory.World.Content
 {
     public abstract class FacilityFeatureSO : ScriptableObject
     {
+        internal virtual bool ProvidesProductionRecipe(FacilityRecipeSO recipe) => false;
+        internal virtual bool UsesRecipe(FacilityRecipeSO recipe) => ProvidesProductionRecipe(recipe);
         internal abstract void Apply(FacilityFeatures features, ContentRelations relations);
         internal virtual void ValidateAssembly(ISet<FacilityFeatureSO> features) { }
     }
@@ -19,6 +21,9 @@ namespace DungeonStory.World.Content
 
     internal sealed class FacilityFeatures
     {
+        internal readonly FacilityBlueprintSO Blueprint;
+        internal FacilityFeatures(FacilityBlueprintSO blueprint) => Blueprint = blueprint;
+
         private TransportRole inventoryRole, featureRole;
         private FacilityTransportStrategy inventoryTransport, featureTransport;
         internal TransportRole Role => featureTransport == null ? inventoryRole : featureRole;
@@ -68,12 +73,8 @@ namespace DungeonStory.World.Content
         internal void SetInventoryTransport(TransportRole role, string initialDispatchItem = null)
         {
             inventoryRole = role;
-            inventoryTransport = role switch
-            {
-                TransportRole.BeltSorter or TransportRole.PipeSorter => null,
-                TransportRole.Ejector => FacilityTransportStrategy.Eject(initialDispatchItem),
-                _ => FacilityTransportStrategy.For(role)
-            };
+            // The final set of ports, sorters and reservoirs is only known after all features have applied.
+            inventoryTransport = role == TransportRole.Ejector ? FacilityTransportStrategy.Eject(initialDispatchItem) : null;
         }
 
         internal void SetTransport(FacilityTransportStrategy strategy, TransportRole appearance)
