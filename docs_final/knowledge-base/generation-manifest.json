@@ -1,14 +1,14 @@
 {
   "artifact_kind": "dungeonstory-system-knowledge-base",
   "generator": "tools/Documentation/generate_knowledge_base.py",
-  "output_digest": "e455f99d8557f99cb591c767b59fb6d67e73c3267e9cddab4be8fb23ecdc6226",
+  "output_digest": "072409f3e85f80f935f6d48fcde932f95a846fa78af47041ef1df2766fe2de36",
   "output_file_count": 92,
-  "output_files_manifest_sha256": "06f3db28c8a9f4e2bfb11e37790dd1bd5f8f7656df0f5059bbf0c30dbcf3b2ca",
+  "output_files_manifest_sha256": "09d9d1b646d841cc4fef77388993cbecbafcc40efb9bf45afc39775a2160c004",
   "output_root": "docs_final/knowledge-base",
   "schema_version": 1,
-  "source_digest": "39b1117c17af897c377dbf9c0186615914309e26f39c967efc7744d1911f231f",
+  "source_digest": "d20727cad80ae09110d5443fd4864cff2ce7a7f448634cf7b8a023d1f2c9e8d8",
   "source_file_count": 5748,
-  "source_files_manifest_sha256": "96fd9efffd85dcce1a3520f8859508319ef9ecf5cc1233731c8b1a0246697b5c",
+  "source_files_manifest_sha256": "cb1dc115fa4ce9f55f50efc9a003a4cc437b7a5339fa28a010d4940a4134d5ae",
   "source_specs": [
     {
       "name": "csharp-implementation",
@@ -74,7 +74,7 @@
     "code_source_file_count": 5592,
     "code_system_count": 78,
     "content_impact_type_count": 75,
-    "content_source_digest": "6f58f15cde3cf7d3e2a8f81f409c0f6195de4bfe33289e3c3a14c14289d19059",
+    "content_source_digest": "31bab8452678e9a8165dce984f3d824c8e606068754fc2958d6a45c9ccb05712",
     "document_broken_link_count": 0,
     "document_count": 74,
     "implementation_status_count": 37,

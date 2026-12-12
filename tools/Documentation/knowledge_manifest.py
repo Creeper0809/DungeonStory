@@ -49,6 +49,19 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def is_generated_unity_metadata(relative_path: Path) -> bool:
+    """Local Python caches and Addressables build state have no authored GUIDs."""
+    parts = relative_path.parts
+    if not parts or parts[0] != "Assets" or relative_path.suffix != ".meta":
+        return False
+    return (
+        relative_path.name == "__pycache__.meta"
+        or "__pycache__" in parts
+        or (len(parts) == 4 and parts[1] == "AddressableAssetsData"
+            and relative_path.name == "addressables_content_state.bin.meta")
+    )
+
+
 def expand_source_specs(project_root: Path, source_specs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     records: dict[str, dict[str, Any]] = {}
     for spec in source_specs:
@@ -60,6 +73,8 @@ def expand_source_specs(project_root: Path, source_specs: list[dict[str, Any]]) 
                 if not path.is_file():
                     continue
                 relative_path = project_relative(path, project_root)
+                if is_generated_unity_metadata(Path(relative_path)):
+                    continue
                 record = {
                     "source_set": source_set,
                     "path": relative_path,

@@ -19,7 +19,7 @@ try:
 except ImportError as exc:  # pragma: no cover - environment failure path
     raise SystemExit("PyYAML is required to generate the content database.") from exc
 
-from knowledge_manifest import write_generation_manifest
+from knowledge_manifest import is_generated_unity_metadata, write_generation_manifest
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -818,6 +818,8 @@ def build_guid_index() -> tuple[dict[str, Path], dict[Path, str]]:
     guid_to_path: dict[str, Path] = {}
     path_to_guid: dict[Path, str] = {}
     for meta in ASSETS.rglob("*.meta"):
+        if is_generated_unity_metadata(meta.relative_to(ROOT)):
+            continue
         try:
             with meta.open("r", encoding="utf-8-sig", errors="replace") as handle:
                 for _ in range(12):
