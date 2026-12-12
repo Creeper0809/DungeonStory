@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1afc32dd55e884a41b406b1ad31fe642, type: 3}
+  m_Name: Freeze threshold
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.CombatReactionSO
+  id: combat-reaction:freeze-threshold
+  eventKind: 1
+  eventTag: {fileID: 11400000, guid: 90a6a02c93bb82d4b97e6f9f1f542454, type: 2}
+  priority: 40
+  conditions:
+  - {fileID: 11400000, guid: 60ca78f52c25dd54ebf18009e5aa613c, type: 2}
+  costs: []
+  environmentCosts: []
+  effects:
+  - {fileID: 11400000, guid: 1b26a8d46b9346b45b7ef5f6c65c2687, type: 2}
+  radius: 0
+  maximumTargets: 1
+  hostileOnly: 1

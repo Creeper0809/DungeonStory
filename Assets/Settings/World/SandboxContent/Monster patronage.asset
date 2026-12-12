@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa20738dcf04743a550bbcd59dd7b71, type: 3}
+  m_Name: Monster patronage
+  m_EditorClassIdentifier: DungeonStory.World.Shops::DungeonStory.World.Content.PatronageSettingsSO
+  origins:
+  - {fileID: 11400000, guid: f14f132070a54f74d81aaac9e4d3ba77, type: 2}
+  - {fileID: 11400000, guid: 876cb9c689bf1ab4bbef1e9357138618, type: 2}
+  - {fileID: 11400000, guid: 1cd6324602ad86d4abb2644de84a69d8, type: 2}
+  - {fileID: 11400000, guid: 3e9970a641852164496b150ac8bb8b1e, type: 2}
+  favoriteItems:
+  - {fileID: 11400000, guid: 2426290030e344b18c1a4537f3231b98, type: 2}
+  - {fileID: 11400000, guid: 34d6e5211c914a92bb52fce9adb82df8, type: 2}
+  favoriteBonus: 0.5
+  customerArrivalSeconds: 8
+  recentSingleVisitCapacity: 128
+  favorPerPurchase: 1
+  offerThreshold: 2
+  offerChance: 0.35
+  baseReturnWeight: 1
+  favorWeight: 3

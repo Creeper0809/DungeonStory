@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b609c9548462dc47828d50e74f0e89c, type: 3}
+  m_Name: vase workpiece
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.WorkpieceVisualSO
+  recipe: {fileID: 11400000, guid: 603ac7f2a8bc7d44095a41f0ad7adae9, type: 2}
+  stages:
+  - progress: 0
+    sprite: {fileID: -8354962420923198285, guid: 3950a047f091d4b429e4853ccf4d14e6, type: 3}
+  - progress: 0.33333334
+    sprite: {fileID: 3029115945794909566, guid: 3950a047f091d4b429e4853ccf4d14e6, type: 3}
+  - progress: 0.6666667
+    sprite: {fileID: -3317646911918834323, guid: 3950a047f091d4b429e4853ccf4d14e6, type: 3}
+  finished: {fileID: -5242426015022770346, guid: 3950a047f091d4b429e4853ccf4d14e6, type: 3}
+  pixelsPerCell: 64
+  offset: {x: -0.25, y: -0.03125}
+  outputOffset: {x: 0.55, y: -0.03125}

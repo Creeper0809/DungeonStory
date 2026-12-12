@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ededca7f97e24b47aafc477764bcf984, type: 3}
+  m_Name: Coat
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.EquipmentDefinitionSO
+  id: gear:coat
+  label: "\uC678\uD22C"
+  item: {fileID: 11400000, guid: 9b8d076edf9870948861c12ac95c58ba, type: 2}
+  layer: {fileID: 11400000, guid: 67574cdeca624fc40b42dac1f0c74d14, type: 2}
+  mounts:
+  - kind: {fileID: 11400000, guid: e1a1d27fade1b924c99533374e079c24, type: 2}
+    count: 1
+    minimumFunction: 0
+  protectionKinds:
+  - {fileID: 11400000, guid: e1a1d27fade1b924c99533374e079c24, type: 2}
+  - {fileID: 11400000, guid: ed6418b4e37d4c148b53a8bf6ada18c4, type: 2}
+  - {fileID: 11400000, guid: 18e1ef62142bd9541a577b1f6bbc4a4b, type: 2}
+  features:
+  - {fileID: 11400000, guid: 211dae83ea004b84587d5df30710146d, type: 2}
+  - {fileID: 11400000, guid: bf662e0618940384682eabf31f7db772, type: 2}
+  wearSeconds: 0.6
+  occupiesMounts: 0

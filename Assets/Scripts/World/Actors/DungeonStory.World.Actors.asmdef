@@ -1,0 +1,6 @@
+{
+  "name": "DungeonStory.World.Actors",
+  "rootNamespace": "DungeonStory.World.Residents",
+  "references": ["DungeonStory.World.ContentDefinitions", "DungeonStory.World.Grid", "DungeonStory.World.Combat"],
+  "autoReferenced": false
+}

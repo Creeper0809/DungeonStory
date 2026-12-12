@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c92f1d32e3f44e1ebabe8b6706bb5c00, type: 3}
+  m_Name: Crop moisture
+  m_EditorClassIdentifier: DungeonStory.World.Cultivation.Authoring::DungeonStory.World.Content.MoistureGrowthRuleSO
+  minimum: 0
+  optimum: 0.5
+  effect: 0
+  invert: 0
+  strength: 1

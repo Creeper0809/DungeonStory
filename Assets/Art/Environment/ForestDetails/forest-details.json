@@ -1,0 +1,60 @@
+{
+  "sprites": [
+    {
+      "name": "elder-oak-trunk",
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 448
+    },
+    {
+      "name": "elder-oak-crown",
+      "x": 324,
+      "y": 0,
+      "width": 320,
+      "height": 448
+    },
+    {
+      "name": "high-cedar-trunk",
+      "x": 648,
+      "y": 0,
+      "width": 224,
+      "height": 480
+    },
+    {
+      "name": "high-cedar-crown",
+      "x": 876,
+      "y": 0,
+      "width": 224,
+      "height": 480
+    },
+    {
+      "name": "fern",
+      "x": 1104,
+      "y": 0,
+      "width": 64,
+      "height": 40
+    },
+    {
+      "name": "low-shrub",
+      "x": 1172,
+      "y": 0,
+      "width": 72,
+      "height": 49
+    },
+    {
+      "name": "moss-stones",
+      "x": 1248,
+      "y": 0,
+      "width": 64,
+      "height": 34
+    },
+    {
+      "name": "bank-reeds",
+      "x": 1316,
+      "y": 0,
+      "width": 64,
+      "height": 72
+    }
+  ]
+}

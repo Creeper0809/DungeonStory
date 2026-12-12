@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14f23e4d26ea4d1f949d3667fb8440e9, type: 3}
+  m_Name: DemoWorldMap
+  m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.WorldMapGenerationSO
+  radius: 8
+  rectangular: 1
+  halfColumns: 16
+  halfRows: 10
+  goalRadius: 6
+  secondsPerStep: 6
+  terrains:
+  - {fileID: 11400000, guid: e8e2096a97cf7fc4da9f86c4928f7999, type: 2}
+  - {fileID: 11400000, guid: 2b7d40310379ebb41b4307c3ea4595c0, type: 2}
+  - {fileID: 11400000, guid: 2914958df1eaa784290cca2b92ce0520, type: 2}
+  - {fileID: 11400000, guid: 0d905219eea547845b86287aad7de17c, type: 2}
+  connectionTerrain: {fileID: 11400000, guid: e8e2096a97cf7fc4da9f86c4928f7999, type: 2}
+  placements:
+  - site: {fileID: 11400000, guid: f475ed3b359c44d6996f3fce76aca81d, type: 2}
+    minDistance: 2
+    maxDistance: 4
+    primaryObjective: 0
+  - site: {fileID: 11400000, guid: 09accf1ba597bcf43a200403cdc0ec37, type: 2}
+    minDistance: 4
+    maxDistance: 6
+    primaryObjective: 1
+  - site: {fileID: 11400000, guid: 07ebe6126d458f84ca6ad9669bfd02a0, type: 2}
+    minDistance: 2
+    maxDistance: 4
+    primaryObjective: 0
+  - site: {fileID: 11400000, guid: 45d2fb9a1bb5868458e1b3f5ff1d8e6d, type: 2}
+    minDistance: 2
+    maxDistance: 5
+    primaryObjective: 0
+  - site: {fileID: 11400000, guid: 5ccca9fe1d3fceb4ab69864cb3acc547, type: 2}
+    minDistance: 2
+    maxDistance: 5
+    primaryObjective: 0
+  settlementPlacements: []
+  patronRoutes:
+  - {fileID: 11400000, guid: 9cfe34dc31d764c418cbbb0e1dc78d96, type: 2}
+  - {fileID: 11400000, guid: dd1bd38270e63a04da286eb9f5643e57, type: 2}

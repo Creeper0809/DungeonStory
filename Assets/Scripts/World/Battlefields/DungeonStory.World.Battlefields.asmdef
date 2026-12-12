@@ -1,0 +1,12 @@
+{
+  "name": "DungeonStory.World.Battlefields",
+  "rootNamespace": "DungeonStory.World.Battlefields",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Combat",
+    "DungeonStory.World.Tactics"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

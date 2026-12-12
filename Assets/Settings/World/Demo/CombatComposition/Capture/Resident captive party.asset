@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88b945995fc5430684d2440f9a48c5d3, type: 3}
+  m_Name: Resident captive party
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.TravelPartySO
+  id: combat-travel:captured-residents
+  label: "\uC0DD\uD3EC\uB41C \uC8FC\uBBFC"
+  faction: {fileID: 11400000, guid: 00dbf5224f0f3b647877dc3cdab2bc96, type: 2}
+  profile: {fileID: 11400000, guid: 34ab24e4cd22e724fab3ea619987744b, type: 2}
+  care: {fileID: 11400000, guid: c97b21ab5ddadcf47819083c23e0a49c, type: 2}
+  capacityWithoutCare: 25
+  playerControlled: 0

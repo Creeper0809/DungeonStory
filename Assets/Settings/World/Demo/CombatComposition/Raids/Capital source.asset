@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42450805cbdf4133b82552259776d667, type: 3}
+  m_Name: Capital source
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.RaidSourceSO
+  id: combat-raid-source:capital
+  route: {fileID: 11400000, guid: fd22ac72769e7d1439bce603a0094988, type: 2}
+  invader: {fileID: 11400000, guid: fb2dfb8fc0d9d8d4797219e3dada6e35, type: 2}
+  roster: {fileID: 11400000, guid: b147d2a221f6ddf4aaefed08a8107115, type: 2}
+  supplies: {fileID: 11400000, guid: 2454610daa1cb524db182f8e599c9e11, type: 2}
+  stages:
+  - {fileID: 11400000, guid: 35c2217b6ead4074590b55ecb3ecedf6, type: 2}
+  - {fileID: 11400000, guid: 7d5445c23621faa4d9184889422cc6f1, type: 2}
+  - {fileID: 11400000, guid: ec35ada7093a20c4a99df57fb8ce567b, type: 2}
+  - {fileID: 11400000, guid: 9fe301c9ed78fce4382dea2cd4fc6af1, type: 2}
+  objective: {fileID: 11400000, guid: e032537db113edf4abdee6f8f9fd7e9f, type: 2}
+  recruitment: {fileID: 0}
+  entry: {x: 0, y: 0}
+  count: 2
+  preparationWork: 90
+  admissionInterval: 1
+  initialDelay: 120
+  repeatInterval: 300
+  retryInterval: 2
+  basePreparationRate: 0.5
+  maximumPreparationRate: 1
+  retainedGuards: 1

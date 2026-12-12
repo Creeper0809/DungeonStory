@@ -1,0 +1,149 @@
+{
+  "reference_color_count": 80,
+  "images": [
+    {
+      "file": "00-room-direction.png",
+      "size": [
+        1774,
+        887
+      ],
+      "visible_colors": 128964,
+      "transparent": 0,
+      "partial_alpha": 0,
+      "outside_shared_palette": 1573320,
+      "production_ready": false
+    },
+    {
+      "file": "01-living-medical-v2.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "visible_colors": 85726,
+      "transparent": 971143,
+      "partial_alpha": 601721,
+      "outside_shared_palette": 601713,
+      "production_ready": false
+    },
+    {
+      "file": "01-living-medical.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "visible_colors": 75442,
+      "transparent": 890982,
+      "partial_alpha": 681882,
+      "outside_shared_palette": 681733,
+      "production_ready": false
+    },
+    {
+      "file": "02-shops-cultivation.png",
+      "size": [
+        1263,
+        1246
+      ],
+      "visible_colors": 93896,
+      "transparent": 860728,
+      "partial_alpha": 710465,
+      "outside_shared_palette": 712831,
+      "production_ready": false
+    },
+    {
+      "file": "03-production-v2.png",
+      "size": [
+        1261,
+        1247
+      ],
+      "visible_colors": 140936,
+      "transparent": 775149,
+      "partial_alpha": 793881,
+      "outside_shared_palette": 797153,
+      "production_ready": false
+    },
+    {
+      "file": "03-production.png",
+      "size": [
+        1261,
+        1247
+      ],
+      "visible_colors": 148825,
+      "transparent": 692151,
+      "partial_alpha": 878351,
+      "outside_shared_palette": 880161,
+      "production_ready": false
+    },
+    {
+      "file": "04-water.png",
+      "size": [
+        1280,
+        1229
+      ],
+      "visible_colors": 75698,
+      "transparent": 948062,
+      "partial_alpha": 623921,
+      "outside_shared_palette": 624622,
+      "production_ready": false
+    },
+    {
+      "file": "05-defense.png",
+      "size": [
+        1269,
+        1240
+      ],
+      "visible_colors": 102145,
+      "transparent": 872626,
+      "partial_alpha": 698409,
+      "outside_shared_palette": 700889,
+      "production_ready": false
+    },
+    {
+      "file": "06-power-storage.png",
+      "size": [
+        1312,
+        1199
+      ],
+      "visible_colors": 79869,
+      "transparent": 954784,
+      "partial_alpha": 617453,
+      "outside_shared_palette": 618236,
+      "production_ready": false
+    },
+    {
+      "file": "07-architecture.png",
+      "size": [
+        1287,
+        1222
+      ],
+      "visible_colors": 49471,
+      "transparent": 875350,
+      "partial_alpha": 692604,
+      "outside_shared_palette": 697263,
+      "production_ready": false
+    },
+    {
+      "file": "08-landscape.png",
+      "size": [
+        1306,
+        1205
+      ],
+      "visible_colors": 72615,
+      "transparent": 769997,
+      "partial_alpha": 802106,
+      "outside_shared_palette": 803731,
+      "production_ready": false
+    },
+    {
+      "file": "09-logistics.png",
+      "size": [
+        1263,
+        1246
+      ],
+      "visible_colors": 85939,
+      "transparent": 1052419,
+      "partial_alpha": 518785,
+      "outside_shared_palette": 521246,
+      "production_ready": false
+    }
+  ]
+}

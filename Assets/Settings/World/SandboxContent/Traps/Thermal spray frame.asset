@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39a941e0c2e54ef2bb458a1952b68754, type: 3}
+  m_Name: Thermal spray frame
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.TrapFrameSO
+  id: trap:spray-mechanism
+  slots:
+  - id: fluid
+    compatibleFeatures:
+    - {fileID: 11400000, guid: 965c90a1372614e428ff2b26bd81c574, type: 2}
+    maximumUnits: 8
+    required: 1
+    defaultPayload: {fileID: 11400000, guid: a3e47f82f70a23a4aa97620d7eab8cf9, type: 2}
+    defaultUnits: 1
+  - id: striker
+    compatibleFeatures:
+    - {fileID: 11400000, guid: a23e1a3a64e289c448df4013a2ea8e0c, type: 2}
+    maximumUnits: 8
+    required: 0
+    defaultPayload: {fileID: 0}
+    defaultUnits: 1
+  maximumMassGrams: 20000
+  maximumOutput: 32
+  rearmSeconds: 1
+  requiresPower: 0
+  area: {fileID: 11400000, guid: 11ed9589e40b43f4f89bc8317d6ebf42, type: 2}
+  trigger: {fileID: 11400000, guid: 131181d9d7f70b148a9801ad2cfb30a8, type: 2}
+  target: {fileID: 11400000, guid: e570233d651a7674da39c6a8ca492ecb, type: 2}
+  eligibility: {fileID: 11400000, guid: 425be62b1266c0245bf8f37bb0278886, type: 2}
+  allowedAreas: []
+  allowedTriggers:
+  - {fileID: 11400000, guid: d09e53eec10a39848acbe95fe60d56b7, type: 2}
+  allowedTargets:
+  - {fileID: 11400000, guid: 82b440d1a65b96744b974f197ba454e3, type: 2}
+  allowedEligibility: []
+  allowedPayloads:
+  - {fileID: 11400000, guid: a3e47f82f70a23a4aa97620d7eab8cf9, type: 2}
+  - {fileID: 11400000, guid: 04efc1131a8e35547b0a71685427d84e, type: 2}
+  - {fileID: 11400000, guid: be7c4650436f0094481d99b4636c3ce4, type: 2}

@@ -15,14 +15,14 @@ class SelectionTests(unittest.TestCase):
 
     def test_domain_change_retains_world_and_core(self):
         self.assertEqual({"core", "world", "effects"}, gate.required_groups([
-            "Assets/Scripts/Content/GameDomainContentCatalogSO.cs"]))
+            "Assets/Scripts/old/Content/GameDomainContentCatalogSO.cs"]))
 
     def test_unknown_shared_deleted_and_policy_inputs_are_conservative(self):
         for path in ("Assets/Scripts/Foundation/Save.cs", "Packages/manifest.json",
                      "Assets/Resources/crops.asset", "tools/V27Balance/verify_change_scope.py",
                      ".github/workflows/v27-ledger-integrity.yml", *gate.PRODUCERS,
-                     "Assets/Scripts/Content/Content.asmdef", "Assets/Scripts/Content/Content.asmdef.meta",
-                     "Assets/Scripts/Content/Content.asmref.meta"):
+                     "Assets/Scripts/old/Content/Content.asmdef", "Assets/Scripts/old/Content/Content.asmdef.meta",
+                     "Assets/Scripts/old/Content/Content.asmref.meta"):
             with self.subTest(path=path):
                 self.assertEqual(set(gate.GROUPS), gate.required_groups([path]))
 

@@ -1,0 +1,2391 @@
+[
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "compost-bin",
+    "name": "body",
+    "orig": "Assets/Art/Environment/PrimitiveHygiene/compost-bin.png",
+    "definition": "Assets/Settings/World/PlumbedHygiene/Compost bin.asset",
+    "sourceKind": "single"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "위생·퇴비",
+    "name": "compost-sack",
+    "orig": "Assets/Art/Environment/PrimitiveHygiene/compost-sack.png",
+    "definition": "Assets/Settings/World/PlumbedHygiene/Compost.asset"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "toilet",
+    "name": "body",
+    "orig": "Assets/Art/Environment/PrimitiveHygiene/pit-latrine.png",
+    "definition": "Assets/Settings/World/SandboxContent/Toilet.asset",
+    "sourceKind": "single"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "sealed-waste-bin",
+    "name": "body",
+    "orig": "Assets/Art/Environment/PrimitiveHygiene/sealed-waste-bin.png",
+    "definition": "Assets/Settings/World/PlumbedHygiene/Sealed waste bin.asset",
+    "sourceKind": "single"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wash-tub",
+    "name": "body",
+    "orig": "Assets/Art/Environment/PrimitiveHygiene/wash-tub.png",
+    "definition": "Assets/Settings/World/PlumbedHygiene/Wash tub.asset",
+    "sourceKind": "single"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "위생·퇴비",
+    "name": "waste-pail",
+    "orig": "Assets/Art/Environment/PrimitiveHygiene/waste-pail.png",
+    "definition": "Assets/Settings/World/PlumbedHygiene/Raw feces.asset"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shower",
+    "name": "body",
+    "orig": "Assets/Art/Environment/CompactHygiene/shower.png",
+    "definition": "Assets/Settings/World/Hygiene/Shower.asset",
+    "sourceKind": "single"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "flush-toilet",
+    "name": "body",
+    "orig": "Assets/Art/Environment/CompactHygiene/toilet.png",
+    "definition": "Assets/Settings/World/Sewage/Flush toilet.asset",
+    "sourceKind": "single"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "washbasin",
+    "name": "body",
+    "orig": "Assets/Art/Environment/CompactHygiene/washbasin.png",
+    "definition": "Assets/Settings/World/SandboxContent/Washbasin.asset",
+    "sourceKind": "single"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "area-lamp",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/area-lamp/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "area-lamp",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/area-lamp/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "area-lamp",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/area-lamp/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "area-lamp",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/area-lamp/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "area-lamp",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/area-lamp/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "bed",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/bed/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "bed",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/bed/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "bed",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/bed/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "bed",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/bed/foreground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "bed",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/bed/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "bed",
+    "name": "occupiedForeground",
+    "orig": "Art/Environment/FacilitySet/sprites/bed/occupiedForeground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "blacksmith-workbench",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "blacksmith-workbench",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "blacksmith-workbench",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "blacksmith-workbench",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "blacksmith-workbench",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "blacksmith-workbench",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "buffet-counter",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/buffet-counter/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "buffet-counter",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/buffet-counter/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "buffet-counter",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/buffet-counter/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "buffet-counter",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/buffet-counter/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "buffet-counter",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/buffet-counter/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-entry-trap",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-entry-trap/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-entry-trap",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-entry-trap/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-entry-trap",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-entry-trap/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-entry-trap",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-entry-trap/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-entry-trap",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-entry-trap/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-turret",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-turret/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-turret",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-turret/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-turret",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-turret/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-turret",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-turret/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "burst-turret",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/burst-turret/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "commons-table",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/commons-table/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "commons-table",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/commons-table/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "commons-table",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/commons-table/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "commons-table",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/commons-table/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "decorated-table",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/decorated-table/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "decorated-table",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/decorated-table/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "decorated-table",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/decorated-table/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "decorated-table",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/decorated-table/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "decorated-table",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/decorated-table/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-start-storage",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-start-storage/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-start-storage",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-start-storage/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-start-storage",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-start-storage/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-start-storage",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-start-storage/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-start-storage",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-start-storage/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-terrain-pump",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-terrain-pump/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-terrain-pump",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-terrain-pump/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-terrain-pump",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-terrain-pump/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-terrain-pump",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-terrain-pump/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "demo-terrain-pump",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/demo-terrain-pump/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "double-bed",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/double-bed/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "double-bed",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/double-bed/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "double-bed",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/double-bed/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "double-bed",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/double-bed/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "double-bed",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/double-bed/foreground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "double-bed",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/double-bed/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "double-bed",
+    "name": "occupiedForeground",
+    "orig": "Art/Environment/FacilitySet/sprites/double-bed/occupiedForeground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-outlet",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-outlet/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-outlet",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-outlet/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-outlet",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-outlet/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-outlet",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-outlet/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-outlet",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-outlet/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-pump",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-pump/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-pump",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-pump/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-pump",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-pump/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-pump",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-pump/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drainage-pump",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/drainage-pump/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drinking-tank",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/drinking-tank/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drinking-tank",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/drinking-tank/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drinking-tank",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/drinking-tank/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drinking-tank",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/drinking-tank/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "drinking-tank",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/drinking-tank/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "dungeon-core",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/dungeon-core/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "dungeon-core",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/dungeon-core/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "dungeon-core",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/dungeon-core/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "dungeon-core",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/dungeon-core/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "dungeon-core",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/dungeon-core/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "entry-trap",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/entry-trap/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "entry-trap",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/entry-trap/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "entry-trap",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/entry-trap/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "entry-trap",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/entry-trap/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "entry-trap",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/entry-trap/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "food-disposal",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/food-disposal/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "food-disposal",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/food-disposal/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "food-disposal",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/food-disposal/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "food-disposal",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/food-disposal/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "food-disposal",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/food-disposal/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "food-disposal",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/food-disposal/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "irrigated-planter",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/irrigated-planter/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "irrigated-planter",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/irrigated-planter/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "irrigated-planter",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/irrigated-planter/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "irrigated-planter",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/irrigated-planter/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "irrigated-planter",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/irrigated-planter/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "irrigated-planter",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/irrigated-planter/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medical-bed",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/medical-bed/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medical-bed",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/medical-bed/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medical-bed",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/medical-bed/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medical-bed",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/medical-bed/foreground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medical-bed",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/medical-bed/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medical-bed",
+    "name": "occupiedForeground",
+    "orig": "Art/Environment/FacilitySet/sprites/medical-bed/occupiedForeground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medicine-cabinet",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/medicine-cabinet/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medicine-cabinet",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/medicine-cabinet/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medicine-cabinet",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/medicine-cabinet/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medicine-cabinet",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/medicine-cabinet/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "medicine-cabinet",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/medicine-cabinet/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "mushroom-bed",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/mushroom-bed/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "mushroom-bed",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/mushroom-bed/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "mushroom-bed",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/mushroom-bed/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "mushroom-bed",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/mushroom-bed/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "mushroom-bed",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/mushroom-bed/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "ore-extractor",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/ore-extractor/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "ore-extractor",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/ore-extractor/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "ore-extractor",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/ore-extractor/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "ore-extractor",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/ore-extractor/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "ore-extractor",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/ore-extractor/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "ore-extractor",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/ore-extractor/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "prison-workshop",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/prison-workshop/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "prison-workshop",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/prison-workshop/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "prison-workshop",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/prison-workshop/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "prison-workshop",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/prison-workshop/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "prison-workshop",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/prison-workshop/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "quest-furnishing-bench",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/quest-furnishing-bench/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "quest-furnishing-bench",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/quest-furnishing-bench/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "quest-furnishing-bench",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/quest-furnishing-bench/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "quest-furnishing-bench",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/quest-furnishing-bench/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "quest-furnishing-bench",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/quest-furnishing-bench/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "research-bench",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/research-bench/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "research-bench",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/research-bench/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "research-bench",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/research-bench/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "research-bench",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/research-bench/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "research-bench",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/research-bench/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "research-bench",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/research-bench/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "restaurant-kitchen",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "restaurant-kitchen",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "restaurant-kitchen",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "restaurant-kitchen",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "restaurant-kitchen",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "restaurant-kitchen",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/foreground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "restaurant-kitchen",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-cooler",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/room-cooler/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-cooler",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/room-cooler/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-cooler",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/room-cooler/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-cooler",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/room-cooler/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-cooler",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/room-cooler/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-discharge-trap",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/room-discharge-trap/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-discharge-trap",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/room-discharge-trap/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-discharge-trap",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/room-discharge-trap/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-discharge-trap",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/room-discharge-trap/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-discharge-trap",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/room-discharge-trap/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-guard",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/room-guard/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-guard",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/room-guard/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-guard",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/room-guard/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-guard",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/room-guard/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "room-guard",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/room-guard/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shock-plate",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/shock-plate/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shock-plate",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/shock-plate/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shock-plate",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/shock-plate/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shock-plate",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/shock-plate/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shock-plate",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/shock-plate/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-checkout",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-checkout/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-checkout",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-checkout/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-checkout",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-checkout/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-checkout",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-checkout/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-checkout",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-checkout/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-shelf",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-shelf/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-shelf",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-shelf/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-shelf",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-shelf/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-shelf",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-shelf/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shop-shelf",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/shop-shelf/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shore-water-collector",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/shore-water-collector/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shore-water-collector",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/shore-water-collector/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shore-water-collector",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/shore-water-collector/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shore-water-collector",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/shore-water-collector/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "shore-water-collector",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/shore-water-collector/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "smelting-kiln",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/smelting-kiln/active.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "smelting-kiln",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/smelting-kiln/activity.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "smelting-kiln",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/smelting-kiln/body.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "smelting-kiln",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/smelting-kiln/contents.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "smelting-kiln",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/smelting-kiln/empty.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "smelting-kiln",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/smelting-kiln/foreground.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "smelting-kiln",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/smelting-kiln/idle.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "soil-planter",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/soil-planter/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "soil-planter",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/soil-planter/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "soil-planter",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/soil-planter/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "soil-planter",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/soil-planter/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "soil-planter",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/soil-planter/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "staffed-smelting-kiln",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/active.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "staffed-smelting-kiln",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/activity.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "staffed-smelting-kiln",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/body.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "staffed-smelting-kiln",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/contents.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "staffed-smelting-kiln",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/empty.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "staffed-smelting-kiln",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/foreground.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "staffed-smelting-kiln",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/idle.png",
+    "gridAligned": true
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "tailoring-workbench",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/tailoring-workbench/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "tailoring-workbench",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/tailoring-workbench/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "tailoring-workbench",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/tailoring-workbench/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "tailoring-workbench",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/tailoring-workbench/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "tailoring-workbench",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/tailoring-workbench/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-stone-frame",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-stone-frame/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-stone-frame",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-stone-frame/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-stone-frame",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-stone-frame/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-stone-frame",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-stone-frame/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-stone-frame",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-stone-frame/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-thermal-spray",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-thermal-spray/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-thermal-spray",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-thermal-spray/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-thermal-spray",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-thermal-spray/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-thermal-spray",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-thermal-spray/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "trap-thermal-spray",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/trap-thermal-spray/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "unattended-buffet",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/unattended-buffet/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "unattended-buffet",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/unattended-buffet/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "unattended-buffet",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/unattended-buffet/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "unattended-buffet",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/unattended-buffet/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "unattended-buffet",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/unattended-buffet/foreground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "unattended-buffet",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/unattended-buffet/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "watch-turret",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/watch-turret/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "watch-turret",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/watch-turret/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "watch-turret",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/watch-turret/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "watch-turret",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/watch-turret/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "watch-turret",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/watch-turret/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-boiling-stove",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/water-boiling-stove/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-boiling-stove",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/water-boiling-stove/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-boiling-stove",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/water-boiling-stove/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-boiling-stove",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/water-boiling-stove/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-boiling-stove",
+    "name": "foreground",
+    "orig": "Art/Environment/FacilitySet/sprites/water-boiling-stove/foreground.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-boiling-stove",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/water-boiling-stove/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-purifier",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/water-purifier/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-purifier",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/water-purifier/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-purifier",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/water-purifier/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-purifier",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/water-purifier/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-purifier",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/water-purifier/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-sprinkler",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/water-sprinkler/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-sprinkler",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/water-sprinkler/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-sprinkler",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/water-sprinkler/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-sprinkler",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/water-sprinkler/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "water-sprinkler",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/water-sprinkler/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wired-worklight",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/wired-worklight/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wired-worklight",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/wired-worklight/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wired-worklight",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/wired-worklight/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wired-worklight",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/wired-worklight/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wired-worklight",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/wired-worklight/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wood-generator",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/wood-generator/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wood-generator",
+    "name": "activity",
+    "orig": "Art/Environment/FacilitySet/sprites/wood-generator/activity.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wood-generator",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/wood-generator/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wood-generator",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/wood-generator/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wood-generator",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/wood-generator/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wood-generator",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/wood-generator/idle.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wooden-fire-cabinet",
+    "name": "active",
+    "orig": "Art/Environment/FacilitySet/sprites/wooden-fire-cabinet/active.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wooden-fire-cabinet",
+    "name": "body",
+    "orig": "Art/Environment/FacilitySet/sprites/wooden-fire-cabinet/body.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wooden-fire-cabinet",
+    "name": "contents",
+    "orig": "Art/Environment/FacilitySet/sprites/wooden-fire-cabinet/contents.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wooden-fire-cabinet",
+    "name": "empty",
+    "orig": "Art/Environment/FacilitySet/sprites/wooden-fire-cabinet/empty.png"
+  },
+  {
+    "cat": "facilities",
+    "catLabel": "시설 원화",
+    "sub": "wooden-fire-cabinet",
+    "name": "idle",
+    "orig": "Art/Environment/FacilitySet/sprites/wooden-fire-cabinet/idle.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "facilities-0",
+    "orig": "Assets/Art/Environment/PixelSet/facilities-0.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "occupied-bed-covers",
+    "orig": "Assets/Art/Environment/PixelSet/occupied-bed-covers.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__layers__door-closed-front",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__layers__door-closed-front.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__layers__door-closed-leaf",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__layers__door-closed-leaf.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__layers__door-closed-rear",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__layers__door-closed-rear.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__layers__door-open-front",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__layers__door-open-front.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__layers__door-open-leaf",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__layers__door-open-leaf.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__layers__door-open-rear",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__layers__door-open-rear.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__sprites__floor-repeat",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__sprites__floor-repeat.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__sprites__partition-door-closed",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__sprites__partition-door-closed.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "PixelFacilitiesV3__sprites__partition-door-open",
+    "orig": "Assets/Art/Environment/PixelSet/PixelFacilitiesV3__sprites__partition-door-open.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "structural-wall-repeat",
+    "orig": "Assets/Art/Environment/PixelSet/structural-wall-repeat.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__layers__edge-trees",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__layers__edge-trees.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__layers__far-ridges",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__layers__far-ridges.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__layers__ground-preview",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__layers__ground-preview.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__layers__middle-woods",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__layers__middle-woods.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__layers__near-forest",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__layers__near-forest.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__layers__near-meadow",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__layers__near-meadow.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__layers__sky",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__layers__sky.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__cliff-left",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__cliff-left.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__cliff-right",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__cliff-right.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__deep-rock",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__deep-rock.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__grass-soil-0",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__grass-soil-0.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__grass-soil-1",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__grass-soil-1.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__grass-soil-2",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__grass-soil-2.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__grass-soil-3",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__grass-soil-3.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__rear-wall",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__rear-wall.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__structural-wall",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__structural-wall.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__tiles__subsoil",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__tiles__subsoil.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__dead-tree-trunk",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__dead-tree-trunk.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__dead-tree",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__dead-tree.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__oak-short-crown",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__oak-short-crown.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__oak-short-trunk",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__oak-short-trunk.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__oak-short",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__oak-short.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__oak-tall-crown",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__oak-tall-crown.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__oak-tall-trunk",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__oak-tall-trunk.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__oak-tall",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__oak-tall.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__pine-short-crown",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__pine-short-crown.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__pine-short-trunk",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__pine-short-trunk.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__pine-short",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__pine-short.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__pine-tall-crown",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__pine-tall-crown.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__pine-tall-trunk",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__pine-tall-trunk.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__pine-tall",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__pine-tall.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__sapling-crown",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__sapling-crown.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__sapling-trunk",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__sapling-trunk.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__sapling",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__sapling.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__stump-trunk",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__stump-trunk.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "픽셀 타일·문·시설",
+    "name": "TerrainDepth__trees__stump",
+    "orig": "Assets/Art/Environment/PixelSet/TerrainDepth__trees__stump.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "숲 디테일",
+    "name": "forest-details",
+    "orig": "Assets/Art/Environment/ForestDetails/forest-details.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "숲 디테일",
+    "name": "grove-1",
+    "orig": "Assets/Art/Environment/ForestDetails/Groves/grove-1.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "숲 디테일",
+    "name": "grove-2",
+    "orig": "Assets/Art/Environment/ForestDetails/Groves/grove-2.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "숲 디테일",
+    "name": "grove-3",
+    "orig": "Assets/Art/Environment/ForestDetails/Groves/grove-3.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "숲 디테일",
+    "name": "grove-4",
+    "orig": "Assets/Art/Environment/ForestDetails/Groves/grove-4.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "숲 디테일",
+    "name": "grove-5",
+    "orig": "Assets/Art/Environment/ForestDetails/Groves/grove-5.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "숲 디테일",
+    "name": "grove-6",
+    "orig": "Assets/Art/Environment/ForestDetails/Groves/grove-6.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "시설 그리드",
+    "name": "facilities",
+    "orig": "Assets/Art/Environment/FacilityGrid/facilities.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "계단",
+    "name": "slope-right",
+    "orig": "Assets/Art/Environment/SlopedStairs/slope-right.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "횃불 불꽃",
+    "name": "torch-flame",
+    "orig": "Assets/Art/Environment/TorchFlame/torch-flame.png"
+  },
+  {
+    "cat": "environment",
+    "catLabel": "환경·지형",
+    "sub": "지하 암반",
+    "name": "underground",
+    "orig": "Assets/Art/Environment/Underground/underground.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "carried-goods",
+    "orig": "Assets/Art/Items/CarriedGoods/carried-goods.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "food-0",
+    "orig": "Assets/Art/Items/CarriedGoods/food-0.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "food-1",
+    "orig": "Assets/Art/Items/CarriedGoods/food-1.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "food-2",
+    "orig": "Assets/Art/Items/CarriedGoods/food-2.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "ore-0",
+    "orig": "Assets/Art/Items/CarriedGoods/ore-0.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "ore-1",
+    "orig": "Assets/Art/Items/CarriedGoods/ore-1.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "ore-2",
+    "orig": "Assets/Art/Items/CarriedGoods/ore-2.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "water-0",
+    "orig": "Assets/Art/Items/CarriedGoods/water-0.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "water-1",
+    "orig": "Assets/Art/Items/CarriedGoods/water-1.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "water-2",
+    "orig": "Assets/Art/Items/CarriedGoods/water-2.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "wood-0",
+    "orig": "Assets/Art/Items/CarriedGoods/wood-0.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "wood-1",
+    "orig": "Assets/Art/Items/CarriedGoods/wood-1.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "운반 물품",
+    "name": "wood-2",
+    "orig": "Assets/Art/Items/CarriedGoods/wood-2.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "작업물",
+    "name": "workpieces",
+    "orig": "Assets/Art/Items/Workpieces/workpieces.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "작업물",
+    "name": "worksite-frames",
+    "orig": "Assets/Art/Items/Workpieces/worksite-frames.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "월드 소품",
+    "name": "world-props",
+    "orig": "Assets/Art/Items/WorldProps/world-props.png"
+  },
+  {
+    "cat": "items",
+    "catLabel": "아이템·작물",
+    "sub": "작물",
+    "name": "grain-stages",
+    "orig": "Assets/Art/Plants/Crops/grain-stages.png"
+  }
+]

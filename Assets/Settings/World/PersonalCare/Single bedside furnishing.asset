@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae89b45558a41da9e935aa991db0042, type: 3}
+  m_Name: Single bedside furnishing
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityFurnishingSO
+  interiorLocalCell: {x: 0, y: 0}
+  tags: []
+  attachmentSlots:
+  - id: keepsake-1
+    allowedItems:
+    - {fileID: 11400000, guid: 23f5e4fa7f2e99346b6d4e1f4c521c88, type: 2}
+    tags:
+    - {fileID: 11400000, guid: 9752b45301daff04f9db1608291224a6, type: 2}
+    ownership: 1
+    displayOffset: {x: 0, y: -0.25}
+    displayDepth: 0.119
+    alignment: 0

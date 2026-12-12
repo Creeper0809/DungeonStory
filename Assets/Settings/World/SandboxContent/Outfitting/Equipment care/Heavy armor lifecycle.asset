@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83951afdb9d2f4d4dbe1dbf9dc7a62ef, type: 3}
+  m_Name: Heavy armor lifecycle
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.EquipmentLifecycleFeatureSO
+  lifetimeDays: 0
+  daySeconds: 600
+  encumbrance: 0.2
+  receptionPenalty: 0.15
+  sleepRecovery: {fileID: 11400000, guid: 969d5d0c26ef68d49bfbdac5e6f08cd6, type: 2}
+  sleepPenalty: 0.25
+  heatAbove: 28
+  heatPenaltyPerDegree: 0.025
+  maximumHeatPenalty: 0.3

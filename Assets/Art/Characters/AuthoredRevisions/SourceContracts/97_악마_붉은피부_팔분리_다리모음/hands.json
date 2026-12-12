@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "canvas": [
+    128,
+    128
+  ],
+  "hands": {
+    "Hand_far": {
+      "source_crop": [
+        29,
+        70,
+        35,
+        79
+      ],
+      "placement_top_left_px": [
+        29,
+        65
+      ],
+      "wrist_local_px": [
+        1,
+        0
+      ],
+      "size": [
+        6,
+        9
+      ]
+    },
+    "Hand_near": {
+      "source_crop": [
+        67,
+        72,
+        76,
+        80
+      ],
+      "placement_top_left_px": [
+        69,
+        65
+      ],
+      "wrist_local_px": [
+        1,
+        0
+      ],
+      "size": [
+        9,
+        8
+      ]
+    }
+  }
+}

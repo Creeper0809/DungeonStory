@@ -1,0 +1,1102 @@
+{
+  "female_legacy128_back": {
+    "id": "female_legacy128_back",
+    "body_id": "female_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "role": "back",
+    "rgba": "Bodies/female_legacy128/back/rgba.png",
+    "data": "Bodies/female_legacy128/back/data.png",
+    "rgba_sha256": "60fa706cf4d6a6004d5640d5e2828789e4171f52ba321bbb4a7f167c96914fe2",
+    "data_sha256": "8d3bf5b8d9be8c91fc59006a1e0d871911d564795f3a4cd60e8bbfa360cb069c"
+  },
+  "female_legacy128_body": {
+    "id": "female_legacy128_body",
+    "body_id": "female_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "role": "body",
+    "rgba": "Bodies/female_legacy128/body/rgba.png",
+    "data": "Bodies/female_legacy128/body/data.png",
+    "rgba_sha256": "ec001ac0958c3a452b5a2d5d0aae55c8a7d855d1a1b6425e34fd8db785d4bcca",
+    "data_sha256": "f9328247a4e6fbd2b4e693514e193b69a9e58822f340693a0786561ae7d630a9"
+  },
+  "female_legacy128_head": {
+    "id": "female_legacy128_head",
+    "body_id": "female_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "role": "head",
+    "rgba": "Bodies/female_legacy128/head/rgba.png",
+    "data": "Bodies/female_legacy128/head/data.png",
+    "rgba_sha256": "08a91a1295e7bbf26cdbeffaffc3545fa332d8539689795ae018f661b7f2a62a",
+    "data_sha256": "3dc33ca97189d3b9ece008a993239326a6dcd281933873e10d632f601479615f"
+  },
+  "legacy_341_female_legacy128": {
+    "id": "legacy_341_female_legacy128",
+    "body_id": "female_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "rgba": "Items/legacy_341/female_legacy128/rgba.png",
+    "data": "Items/legacy_341/female_legacy128/data.png",
+    "role": "item",
+    "rgba_sha256": "d401a61372463fe83441ac7294254a16ae348ba588ef1fb2e67c6fe87a0af6ae",
+    "data_sha256": "cec4a1690c6cfae1170a2ad799c1bd55a9faef5087ebc131436704c65af3173f",
+    "material_counts": {
+      "0": 68,
+      "1": 140,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "male_legacy128_back": {
+    "id": "male_legacy128_back",
+    "body_id": "male_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "role": "back",
+    "rgba": "Bodies/male_legacy128/back/rgba.png",
+    "data": "Bodies/male_legacy128/back/data.png",
+    "rgba_sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee",
+    "data_sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee"
+  },
+  "male_legacy128_body": {
+    "id": "male_legacy128_body",
+    "body_id": "male_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "role": "body",
+    "rgba": "Bodies/male_legacy128/body/rgba.png",
+    "data": "Bodies/male_legacy128/body/data.png",
+    "rgba_sha256": "c8e61eb95fef7b21eebedada782e553a429a9cfe1ca8d3314332697b271e0caf",
+    "data_sha256": "9244709e6fa973592b7971119dd82a987190dba9a353f07f1204a72059a726cf"
+  },
+  "male_legacy128_head": {
+    "id": "male_legacy128_head",
+    "body_id": "male_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "role": "head",
+    "rgba": "Bodies/male_legacy128/head/rgba.png",
+    "data": "Bodies/male_legacy128/head/data.png",
+    "rgba_sha256": "da713558dfb06ed9a469ce7befe3a938afad16f799dc6907916bb678f53b4f80",
+    "data_sha256": "9d5f330477887084b9419a5a4746139f4607e0e7da3e98cafb68d41fdeb04998"
+  },
+  "male_underwear_male_legacy128": {
+    "id": "male_underwear_male_legacy128",
+    "body_id": "male_legacy128",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "rgba": "Items/male_underwear/male_legacy128/rgba.png",
+    "data": "Items/male_underwear/male_legacy128/data.png",
+    "role": "item",
+    "rgba_sha256": "628c16d3b0a7c674c1cc831e8632306206b23103ad1819fb9a5c04dcf3d3c4d6",
+    "data_sha256": "cb0a8febabc3b483a78ef1adbed3911d25d3c697ebcadd77faf27a0f003cbf91",
+    "material_counts": {
+      "0": 126,
+      "1": 298,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "nun_footwear_female_legacy128": {
+    "id": "nun_footwear_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "rgba": "Items/nun_footwear/female_legacy128/rgba.png",
+    "data": "Items/nun_footwear/female_legacy128/data.png",
+    "rgba_sha256": "49a28a9477a948b927d68e94c4aa18b4c64a17b25787417afe86cbe29bda918a",
+    "data_sha256": "79296431042420dd0c4ddc9a247192429a0cb5127a488aa7831c9e405d90575b",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "nun_robe_female_legacy128": {
+    "id": "nun_robe_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "rgba": "Items/nun_robe/female_legacy128/rgba.png",
+    "data": "Items/nun_robe/female_legacy128/data.png",
+    "rgba_sha256": "cb63aef69e69823950c98c46d86d30144932349267f794f2a8586dd24d9c1967",
+    "data_sha256": "b7a2132adc00c08901344dcc7a945a11feaa649909b0343a55f5dbe683ce5623",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "nun_headwear_female_legacy128": {
+    "id": "nun_headwear_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "rgba": "Items/nun_headwear/female_legacy128/rgba.png",
+    "data": "Items/nun_headwear/female_legacy128/data.png",
+    "rgba_sha256": "b0f7af453481212acd612f26c03917f2f45574d57aaf58c98fb507d6375cc75e",
+    "data_sha256": "147dacf86fa16d72a195dbccbdc8e08a9b5855393a027d89b11346e6752df88f",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "paladin_leg_armor_male_legacy128": {
+    "id": "paladin_leg_armor_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "rgba": "Items/paladin_leg_armor/male_legacy128/rgba.png",
+    "data": "Items/paladin_leg_armor/male_legacy128/data.png",
+    "rgba_sha256": "f4e79474ec6295a0f3dca30742d09bd1548993105bd40a799e71b0acd4b9e906",
+    "data_sha256": "b62f36872e3320143514e1455f693d4e390bd0f59fb3cce87cbb0212b2594d9c",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "paladin_boots_male_legacy128": {
+    "id": "paladin_boots_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "rgba": "Items/paladin_boots/male_legacy128/rgba.png",
+    "data": "Items/paladin_boots/male_legacy128/data.png",
+    "rgba_sha256": "20d2dcb1db258c996571ec55fd5b5e08d864cfc4a835c00106f01575401b19f6",
+    "data_sha256": "359f91e8146fb3c8d7a183b89531f6fe3f07829c916450807419f6425fb20e96",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "paladin_armor_male_legacy128": {
+    "id": "paladin_armor_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "rgba": "Items/paladin_armor/male_legacy128/rgba.png",
+    "data": "Items/paladin_armor/male_legacy128/data.png",
+    "rgba_sha256": "8242614f94425a4793d41484602b2c3785d9c0185faea272e24df16b1deba835",
+    "data_sha256": "e7b3929d2d74799ed5909ba26ae454bbd94d92fd564e8521fda12f4198a25c8d",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "paladin_tabard_male_legacy128": {
+    "id": "paladin_tabard_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "rgba": "Items/paladin_tabard/male_legacy128/rgba.png",
+    "data": "Items/paladin_tabard/male_legacy128/data.png",
+    "rgba_sha256": "ef20963ed976bb9c8b5b36fbc93ca8c0864c2bfa24146eaf3a94e9d910b5c12d",
+    "data_sha256": "aaa6aa64fa6b4188726b3c20607e0817ef67dece99fdf3d1a36eb28fbb97c162",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "paladin_circlet_male_legacy128": {
+    "id": "paladin_circlet_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "rgba": "Items/paladin_circlet/male_legacy128/rgba.png",
+    "data": "Items/paladin_circlet/male_legacy128/data.png",
+    "rgba_sha256": "987dd5335d6ff6b40be5c6eac0df5107289500b0af96491c5279c0cd4c9c25da",
+    "data_sha256": "cc63712c9c40271680f126a2462a021d2f8f5113fc6c711ad86193dd46372452",
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "angel_wings_female_legacy128_far": {
+    "id": "angel_wings_female_legacy128_far",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "angel_wings",
+    "plane": "far",
+    "rgba": "Items/angel_wings/female_legacy128/far/rgba.png",
+    "data": "Items/angel_wings/female_legacy128/far/data.png",
+    "rgba_sha256": "c441bd5103b7f545b26fde26f8bf77435a84922e342356ba6b585900c84c3563",
+    "data_sha256": "ca7aa5789a5934942ac0edbba99b8936f197a3c7336def5cf8d0b1ebffda8c86",
+    "art_revision": 53,
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "material_counts": {
+      "0": 143,
+      "1": 1359,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "angel_wings_female_legacy128_near": {
+    "id": "angel_wings_female_legacy128_near",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "angel_wings",
+    "plane": "near",
+    "rgba": "Items/angel_wings/female_legacy128/near/rgba.png",
+    "data": "Items/angel_wings/female_legacy128/near/data.png",
+    "rgba_sha256": "875539705c225b35cfa17d7f4def48af5e56a7ff5ea01a2e227690828d6d983e",
+    "data_sha256": "31efec1d7286ca2f87d6207c29497444f69c3fb6662eb970c3b9399d438a05e4",
+    "art_revision": 53,
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "material_counts": {
+      "0": 185,
+      "1": 2460,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "angel_wings_male_legacy128_far": {
+    "id": "angel_wings_male_legacy128_far",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "angel_wings",
+    "plane": "far",
+    "rgba": "Items/angel_wings/male_legacy128/far/rgba.png",
+    "data": "Items/angel_wings/male_legacy128/far/data.png",
+    "rgba_sha256": "c441bd5103b7f545b26fde26f8bf77435a84922e342356ba6b585900c84c3563",
+    "data_sha256": "ca7aa5789a5934942ac0edbba99b8936f197a3c7336def5cf8d0b1ebffda8c86",
+    "art_revision": 53,
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "material_counts": {
+      "0": 143,
+      "1": 1359,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "angel_wings_male_legacy128_near": {
+    "id": "angel_wings_male_legacy128_near",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "angel_wings",
+    "plane": "near",
+    "rgba": "Items/angel_wings/male_legacy128/near/rgba.png",
+    "data": "Items/angel_wings/male_legacy128/near/data.png",
+    "rgba_sha256": "875539705c225b35cfa17d7f4def48af5e56a7ff5ea01a2e227690828d6d983e",
+    "data_sha256": "31efec1d7286ca2f87d6207c29497444f69c3fb6662eb970c3b9399d438a05e4",
+    "art_revision": 53,
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "material_counts": {
+      "0": 185,
+      "1": 2460,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "angel_halo_female_legacy128_halo": {
+    "id": "angel_halo_female_legacy128_halo",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "angel_halo",
+    "plane": "halo",
+    "rgba": "Items/angel_halo/female_legacy128/halo/rgba.png",
+    "data": "Items/angel_halo/female_legacy128/halo/data.png",
+    "rgba_sha256": "c69e28e425d84c387881bcb3d103852ac205da069d2182ba0de14893e3a20af2",
+    "data_sha256": "5f7fc52fe7b2c1ec034217859738f892ad93e6ea20c0643407edec6cf88a24e9",
+    "art_revision": 53,
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "material_counts": {
+      "0": 8,
+      "1": 0,
+      "2": 68,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "angel_halo_male_legacy128_halo": {
+    "id": "angel_halo_male_legacy128_halo",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "angel_halo",
+    "plane": "halo",
+    "rgba": "Items/angel_halo/male_legacy128/halo/rgba.png",
+    "data": "Items/angel_halo/male_legacy128/halo/data.png",
+    "rgba_sha256": "c69e28e425d84c387881bcb3d103852ac205da069d2182ba0de14893e3a20af2",
+    "data_sha256": "5f7fc52fe7b2c1ec034217859738f892ad93e6ea20c0643407edec6cf88a24e9",
+    "art_revision": 53,
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ],
+    "material_counts": {
+      "0": 8,
+      "1": 0,
+      "2": 68,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "angel_female_shoes_female_legacy128": {
+    "id": "angel_female_shoes_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "angel_female_shoes",
+    "rgba": "Items/angel_female_shoes/female_legacy128/rgba.png",
+    "data": "Items/angel_female_shoes/female_legacy128/data.png",
+    "rgba_sha256": "0703983c3646d60e641230895586bf6667a8512096b2cb18532d48795ddbf08a",
+    "data_sha256": "24632d4c175f7e71bd842777d15b2277be4cbc99f0c7b436134d52fa47cf27d0",
+    "art_revision": 54,
+    "material_counts": {
+      "0": 67,
+      "1": 0,
+      "2": 16,
+      "3": 77,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "angel_female_dress_female_legacy128": {
+    "id": "angel_female_dress_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "angel_female_dress",
+    "rgba": "Items/angel_female_dress/female_legacy128/rgba.png",
+    "data": "Items/angel_female_dress/female_legacy128/data.png",
+    "rgba_sha256": "be41495730221bc77eb74792712154e5c910ed2c09dcc22b1d4277ac53bbee10",
+    "data_sha256": "16ede1a1a58c45ae24f1bb53d700251c0b6081a634d5d4affcea5387146cc2f7",
+    "art_revision": 54,
+    "material_counts": {
+      "0": 219,
+      "1": 1990,
+      "2": 90,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "angel_female_mantle_female_legacy128": {
+    "id": "angel_female_mantle_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "angel_female_mantle",
+    "rgba": "Items/angel_female_mantle/female_legacy128/rgba.png",
+    "data": "Items/angel_female_mantle/female_legacy128/data.png",
+    "rgba_sha256": "d99e634ea9d793316f538b078fc4c2e129361bd1bd14677d1f3e1e44e95d5c55",
+    "data_sha256": "2bf35a5a1afd3c01868bf24168a1a1511aa780d37a9863fbe42e60073b86091a",
+    "art_revision": 54,
+    "material_counts": {
+      "0": 78,
+      "1": 151,
+      "2": 29,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "angel_male_trousers_male_legacy128": {
+    "id": "angel_male_trousers_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "angel_male_trousers",
+    "rgba": "Items/angel_male_trousers/male_legacy128/rgba.png",
+    "data": "Items/angel_male_trousers/male_legacy128/data.png",
+    "rgba_sha256": "72e91a693d4acfc3ffe01c4c06efcc5fcf54f37f8000e4271f578a47b1ac6725",
+    "data_sha256": "1f0dc8aa334f32e9f31a02ad1da6e83ed5e2ab5a8788d8c43b7d7dcf694f4c96",
+    "art_revision": 54,
+    "material_counts": {
+      "0": 219,
+      "1": 1233,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "angel_male_boots_male_legacy128": {
+    "id": "angel_male_boots_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "angel_male_boots",
+    "rgba": "Items/angel_male_boots/male_legacy128/rgba.png",
+    "data": "Items/angel_male_boots/male_legacy128/data.png",
+    "rgba_sha256": "7273fcc487420477fc5b59d58116963b776418659641ef4e731b8a29b234050f",
+    "data_sha256": "7c0b0b9e4c549cc97dd6e0969aa338577ad5067aabbd499ffdd99f87b856b477",
+    "art_revision": 54,
+    "material_counts": {
+      "0": 108,
+      "1": 0,
+      "2": 244,
+      "3": 18,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "angel_male_cuirass_male_legacy128": {
+    "id": "angel_male_cuirass_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "angel_male_cuirass",
+    "rgba": "Items/angel_male_cuirass/male_legacy128/rgba.png",
+    "data": "Items/angel_male_cuirass/male_legacy128/data.png",
+    "rgba_sha256": "7a4bde1135ffa8cdaf427b2e4bef2bf9c98bffcbef860e254c41672900c86a90",
+    "data_sha256": "6be58e19b81d9a023c6da1593ee2e35b5d6657c2fd2324aa253eefd118727e97",
+    "art_revision": 54,
+    "material_counts": {
+      "0": 130,
+      "1": 458,
+      "2": 459,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "angel_male_sash_male_legacy128": {
+    "id": "angel_male_sash_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "angel_male_sash",
+    "rgba": "Items/angel_male_sash/male_legacy128/rgba.png",
+    "data": "Items/angel_male_sash/male_legacy128/data.png",
+    "rgba_sha256": "5921b3a200e58c027ca72bc7f170787c8e5846aa1829b3efa688689f2346e226",
+    "data_sha256": "573cb6f42b9b2e860a9c8854f8e26c1dfabd615c69077a7d2dfe4ed3e0e503de",
+    "art_revision": 54,
+    "material_counts": {
+      "0": 162,
+      "1": 537,
+      "2": 89,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "seraph_female_shoes_female_legacy128": {
+    "id": "seraph_female_shoes_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "seraph_female_shoes",
+    "rgba": "Items/seraph_female_shoes/female_legacy128/rgba.png",
+    "data": "Items/seraph_female_shoes/female_legacy128/data.png",
+    "rgba_sha256": "68efc98e7d4bcd65f30c9b4beee7eccb8504b7f83eae58ba2454dde3782eae93",
+    "data_sha256": "54c300533b4705985a6450903611f3bdd28efc84b5e254c69d91aac1846edb57",
+    "art_revision": 55,
+    "material_counts": {
+      "0": 39,
+      "1": 0,
+      "2": 47,
+      "3": 21,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "seraph_female_dress_female_legacy128": {
+    "id": "seraph_female_dress_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "seraph_female_dress",
+    "rgba": "Items/seraph_female_dress/female_legacy128/rgba.png",
+    "data": "Items/seraph_female_dress/female_legacy128/data.png",
+    "rgba_sha256": "b58088e3a26875bd778656fd0b957b4f6e0aba7c6e35bd801c2f3b729812d4f2",
+    "data_sha256": "2fce16ad8c4dbcdb8afeec1da687bf76db2f4d1c1c491231f79de85dc1b33cfb",
+    "art_revision": 55,
+    "material_counts": {
+      "0": 224,
+      "1": 1872,
+      "2": 66,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "seraph_female_mantle_female_legacy128": {
+    "id": "seraph_female_mantle_female_legacy128",
+    "body_id": "female_legacy128",
+    "role": "item",
+    "item_id": "seraph_female_mantle",
+    "rgba": "Items/seraph_female_mantle/female_legacy128/rgba.png",
+    "data": "Items/seraph_female_mantle/female_legacy128/data.png",
+    "rgba_sha256": "84dd8601ff41b89d2684f458ca3a5b4f332150eaa82b2d942a2c5124b025c559",
+    "data_sha256": "3056b6840b90beb8f9555cbeea78d8fe774ed52ff7523b6127a4524bf804af07",
+    "art_revision": 55,
+    "material_counts": {
+      "0": 107,
+      "1": 283,
+      "2": 79,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "seraph_male_tunic_male_legacy128": {
+    "id": "seraph_male_tunic_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "seraph_male_tunic",
+    "rgba": "Items/seraph_male_tunic/male_legacy128/rgba.png",
+    "data": "Items/seraph_male_tunic/male_legacy128/data.png",
+    "rgba_sha256": "19de3dae03227c6cc031a009280e75dc950d47d56d7331fd2508472f4feec411",
+    "data_sha256": "3207b903e72b02e032ca49e3ab7480028fa71a9bcd4d2b343d956d1d15cddf15",
+    "art_revision": 55,
+    "material_counts": {
+      "0": 148,
+      "1": 1172,
+      "2": 7,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "seraph_male_sandals_male_legacy128": {
+    "id": "seraph_male_sandals_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "seraph_male_sandals",
+    "rgba": "Items/seraph_male_sandals/male_legacy128/rgba.png",
+    "data": "Items/seraph_male_sandals/male_legacy128/data.png",
+    "rgba_sha256": "5c1691d2e8e45b14245dbf34e40992664f3c9aaff6a9eed04bddc8ff191de55a",
+    "data_sha256": "71e192801f4af04e77fb8a0549c139229f59d09bae120211ae4f81615d14d32d",
+    "art_revision": 55,
+    "material_counts": {
+      "0": 43,
+      "1": 0,
+      "2": 70,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "seraph_male_feather_panels_male_legacy128": {
+    "id": "seraph_male_feather_panels_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "seraph_male_feather_panels",
+    "rgba": "Items/seraph_male_feather_panels/male_legacy128/rgba.png",
+    "data": "Items/seraph_male_feather_panels/male_legacy128/data.png",
+    "rgba_sha256": "9018805d6e2f87d2fa122e77ae7177ac837fd5258136644cd4ad85bedbbc9dd9",
+    "data_sha256": "c88d66a61e57cd27aa5f8dddb125932973c5481e59d3cc41c77279f384a488b9",
+    "art_revision": 55,
+    "material_counts": {
+      "0": 237,
+      "1": 718,
+      "2": 28,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  },
+  "seraph_male_mantle_male_legacy128": {
+    "id": "seraph_male_mantle_male_legacy128",
+    "body_id": "male_legacy128",
+    "role": "item",
+    "item_id": "seraph_male_mantle",
+    "rgba": "Items/seraph_male_mantle/male_legacy128/rgba.png",
+    "data": "Items/seraph_male_mantle/male_legacy128/data.png",
+    "rgba_sha256": "51774f88c1f8b4801daf1dfb57fc5cd283e089017bca4c92b6097af19350e764",
+    "data_sha256": "30141276b3607a906081a7b8606e829e6b977ea51c6de3eddc23e12522c557e6",
+    "art_revision": 55,
+    "material_counts": {
+      "0": 74,
+      "1": 162,
+      "2": 103,
+      "3": 0,
+      "4": 0
+    },
+    "canvas": [
+      128,
+      128
+    ],
+    "anchor_top_left_px": [
+      55.5,
+      124
+    ],
+    "pivot_bottom_left_normalized": [
+      0.43359375,
+      0.03125
+    ],
+    "offset_px": [
+      0,
+      0
+    ]
+  }
+}

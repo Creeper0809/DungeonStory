@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667f94d38952417aa69bf9ed52edc9b9, type: 3}
+  m_Name: Drink stocked water
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentMealSO
+  foodTag: {fileID: 11400000, guid: a5bf8f93d5eb88940aff1a2c30322b68, type: 2}
+  need: {fileID: 11400000, guid: d6e1548b467370f4dba089757a7378c7, type: 2}
+  countsAsMeal: 0
+  completedEvent: {fileID: 11400000, guid: 95849199455ac2a4abb901c5b5dc2ea2, type: 2}
+  relief: 0.65

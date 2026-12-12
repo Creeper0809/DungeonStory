@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a9b59ee425a4853a6b23db1952ae235, type: 3}
+  m_Name: Same-sex romance
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentTraitSO
+  id: trait:same-sex-romance
+  label: "\ub3d9\uc131\uc560\uc790"
+  description:
+  effects:
+  - {fileID: 11400000, guid: 72a939fc06b7475a8c439961d7539638, type: 2}
+  conditionalEffects: []

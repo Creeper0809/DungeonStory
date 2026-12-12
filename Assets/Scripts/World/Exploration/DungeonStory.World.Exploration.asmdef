@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Exploration",
+  "rootNamespace": "DungeonStory.World.Exploration",
+  "references": ["DungeonStory.World.Grid"],
+  "noEngineReferences": true,
+  "autoReferenced": false
+}

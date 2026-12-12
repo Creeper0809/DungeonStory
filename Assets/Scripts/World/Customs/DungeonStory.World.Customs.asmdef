@@ -1,0 +1,6 @@
+{
+  "name": "DungeonStory.World.Customs",
+  "rootNamespace": "DungeonStory.World.Customs",
+  "references": ["DungeonStory.World.Grid", "DungeonStory.World.Residents", "DungeonStory.World.Facilities", "DungeonStory.World.ContentDefinitions", "DungeonStory.World.Research.Authoring"],
+  "autoReferenced": false
+}

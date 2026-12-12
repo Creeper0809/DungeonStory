@@ -84,6 +84,24 @@ class BubbleGrammarTests(unittest.TestCase):
         Draft7Validator(self.wide).validate({"line": line})
         self.assertEqual(self.wide["properties"]["line"]["maxLength"], 80)
 
+    def test_han_is_excluded_before_generation_including_unicode_escape_bypass(self):
+        for line in ('야전식으로 채워 득了吧.', '食事', '\u3400', '\uf900', '\U00020000', '\U0002f800', '\U00030000'):
+            with self.subTest(line=line):
+                # The original public schema accepts this actual regression;
+                # the generation constraint must prevent it without repair.
+                Draft7Validator(self.narrow).validate({'line': line})
+                self.assertFalse(self.accepts(line))
+                encoded = json.dumps({'line': line}, ensure_ascii=True, sort_keys=True)
+                self.assertFalse(self.pattern.fullmatch(encoded))
+        self.assertTrue(self.constraint['hanExcludedBeforeGeneration'])
+        self.assertEqual(self.native, self.narrow_before)
+
+    def test_hangul_and_literal_escape_text_remain_available(self):
+        for line in ('배부르다!', 'ㅋㅋ, 이제 쉬자.', '잠깐… 쉬어 갈까?', r'문자 \\u4E86은 글자야.', '가' * 24):
+            with self.subTest(line=line):
+                self.assertTrue(self.accepts(line))
+                Draft7Validator(self.narrow).validate({'line': line})
+
 
 if __name__ == "__main__":
     unittest.main()

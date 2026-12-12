@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c167342d015d4a45a976a2c85bd4064, type: 3}
+  m_Name: Rain wetness
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.CharacterWetnessSO
+  soakingSeconds: {x: 5, y: 12, z: 9}
+  dryingSeconds: {x: 12, y: 30, z: 22}
+  skinTint: {r: 0.98, g: 0.99, b: 1, a: 1}
+  fabricTint: {r: 0.94, g: 0.96, b: 0.98, a: 1}
+  hairTint: {r: 0.94, g: 0.96, b: 0.98, a: 1}
+  highlights: {x: 0.6, y: 0.4, z: 0.55}
+  dripInterval: 1.1
+  dripThreshold: 0.35
+  dripColor: {r: 0.66, g: 0.83, b: 0.87, a: 0.9}
+  whiteBrightness: 0.65
+  whiteSaturation: 0.22

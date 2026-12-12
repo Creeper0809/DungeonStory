@@ -1,0 +1,11 @@
+{
+  "name": "DungeonStory.World.Custody",
+  "rootNamespace": "DungeonStory.World.Runtime",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Actors"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

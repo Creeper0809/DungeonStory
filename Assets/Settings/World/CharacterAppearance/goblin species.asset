@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8149743fc415f4428d4ca782e51250b, type: 3}
+  m_Name: goblin species
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.CharacterSpeciesSO
+  id: goblin
+  displayName: "\uACE0\uBE14\uB9B0"
+  body: {fileID: 11400000, guid: 1b38408173ba4d641859e69fbf6c02ff, type: 2}
+  dyeCount: 16
+  appearanceDyeLabel: "\uBA38\uB9AC"
+  forms:
+  - id: goblin/female
+    sex: 1
+  - id: goblin/male
+    sex: 2
+  ageForms: []

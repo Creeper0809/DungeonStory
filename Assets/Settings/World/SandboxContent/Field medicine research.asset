@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab686dc0f8904973b04b954b1ea8a0bb, type: 3}
+  m_Name: Field medicine research
+  m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
+  id: research:field-medicine
+  label: "\uC57C\uC804 \uC758\uD559"
+  requiredWork: 10
+  prerequisites: []
+  unlockedFacilities: []
+  unlockedRecipes:
+  - facility: {fileID: 11400000, guid: 097f366c1cc6418abdba31f1164543cf, type: 2}
+    recipe: {fileID: 11400000, guid: a38699235a9e43bc874a538cf512ee98, type: 2}
+  - facility: {fileID: 11400000, guid: 097f366c1cc6418abdba31f1164543cf, type: 2}
+    recipe: {fileID: 11400000, guid: 140a915befb267d4290c97cb5820a5b8, type: 2}
+  - facility: {fileID: 11400000, guid: 097f366c1cc6418abdba31f1164543cf, type: 2}
+    recipe: {fileID: 11400000, guid: d8d94ce35aa35d3409f98c6749e8309c, type: 2}
+  - facility: {fileID: 11400000, guid: 097f366c1cc6418abdba31f1164543cf, type: 2}
+    recipe: {fileID: 11400000, guid: c4ed79664c6d9f9409d0e152e1f99806, type: 2}
+  - facility: {fileID: 11400000, guid: 097f366c1cc6418abdba31f1164543cf, type: 2}
+    recipe: {fileID: 11400000, guid: e4686b1378dbad34baf124112f87a2f7, type: 2}
+  - facility: {fileID: 11400000, guid: 097f366c1cc6418abdba31f1164543cf, type: 2}
+    recipe: {fileID: 11400000, guid: 187113e53285d1a499a2eadcffa9e6d7, type: 2}
+  samples: []
+  stationTags:
+  - {fileID: 11400000, guid: e5278367546bb4e47955a5f3178d955b, type: 2}
+  materialSubmission: 0
+  sample: {fileID: 0}
+  sampleCount: 1

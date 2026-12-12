@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "revision": 56,
+  "scope": "independent nonhuman prototype units",
+  "creatures": {
+    "ophanim": {
+      "id": "ophanim",
+      "label": "오파님_눈박힌겹바퀴",
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        64,
+        124
+      ],
+      "anchor_kind": "virtual_ground_hover",
+      "pivot_bottom_left_normalized": [
+        0.5,
+        0.03125
+      ],
+      "offset_px": [
+        0,
+        0
+      ],
+      "human_body_fit": false,
+      "current_pose_only": true,
+      "parts": [
+        {
+          "name": "ring_back",
+          "label": "바퀴 뒤면",
+          "order": 100,
+          "rgba": "Creatures/ophanim/Parts/ring_back.png",
+          "data": "Creatures/ophanim/Parts/ring_back-data.png",
+          "native": "Editor/ophanim/ring_back.aseprite"
+        },
+        {
+          "name": "eyes_back",
+          "label": "뒤 테두리 눈",
+          "order": 200,
+          "rgba": "Creatures/ophanim/Parts/eyes_back.png",
+          "data": "Creatures/ophanim/Parts/eyes_back-data.png",
+          "native": "Editor/ophanim/eyes_back.aseprite"
+        },
+        {
+          "name": "ring_front",
+          "label": "바퀴 앞면",
+          "order": 300,
+          "rgba": "Creatures/ophanim/Parts/ring_front.png",
+          "data": "Creatures/ophanim/Parts/ring_front-data.png",
+          "native": "Editor/ophanim/ring_front.aseprite"
+        },
+        {
+          "name": "eyes_front",
+          "label": "앞 테두리 눈",
+          "order": 400,
+          "rgba": "Creatures/ophanim/Parts/eyes_front.png",
+          "data": "Creatures/ophanim/Parts/eyes_front-data.png",
+          "native": "Editor/ophanim/eyes_front.aseprite"
+        }
+      ],
+      "rgba": "Creatures/ophanim/composite.png",
+      "data": "Creatures/ophanim/composite-data.png",
+      "native": "오파님_눈박힌겹바퀴.aseprite"
+    },
+    "seraph": {
+      "id": "seraph",
+      "label": "스랍_여섯날개",
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        64,
+        124
+      ],
+      "anchor_kind": "virtual_ground_hover",
+      "pivot_bottom_left_normalized": [
+        0.5,
+        0.03125
+      ],
+      "offset_px": [
+        0,
+        0
+      ],
+      "human_body_fit": false,
+      "current_pose_only": true,
+      "parts": [
+        {
+          "name": "wings_flight",
+          "label": "비행 날개 둘",
+          "order": 0,
+          "rgba": "Creatures/seraph/Parts/wings_flight.png",
+          "data": "Creatures/seraph/Parts/wings_flight-data.png",
+          "native": "Editor/seraph/wings_flight.aseprite"
+        },
+        {
+          "name": "wings_lower",
+          "label": "발을 가린 날개 둘",
+          "order": 10,
+          "rgba": "Creatures/seraph/Parts/wings_lower.png",
+          "data": "Creatures/seraph/Parts/wings_lower-data.png",
+          "native": "Editor/seraph/wings_lower.aseprite"
+        },
+        {
+          "name": "wings_face",
+          "label": "얼굴을 가린 날개 둘",
+          "order": 20,
+          "rgba": "Creatures/seraph/Parts/wings_face.png",
+          "data": "Creatures/seraph/Parts/wings_face-data.png",
+          "native": "Editor/seraph/wings_face.aseprite"
+        }
+      ],
+      "rgba": "Creatures/seraph/composite.png",
+      "data": "Creatures/seraph/composite-data.png",
+      "native": "스랍_여섯날개.aseprite"
+    }
+  }
+}

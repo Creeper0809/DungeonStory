@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac305a2f84047eebbbdb7b02517a608, type: 3}
+  m_Name: Prolonged thirst
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentDistressSO
+  id: distress:missed-drink
+  displayName: "\uC624\uB7AB\uB3D9\uC548 \uBAA9\uB9C8\uB984"
+  signal: {fileID: 11400000, guid: 4aa9a749a4fcc274e8625c323b5f6b15, type: 2}
+  unmetAt: 0.8
+  severeAt: 0.8
+  recoveredAt: 0.1
+  secondsPerEvent: 30
+  durationSeconds: 120
+  moodLoss: 0.22
+  stackLimit: 2
+  recoveryActivity: {fileID: 11400000, guid: 6573a682ac43b584da0290daa8f76b2c, type: 2}
+  breakdowns:
+  - {fileID: 11400000, guid: 3a3e38d72be62cb4284f813205370303, type: 2}
+  - {fileID: 11400000, guid: 691eb54bcd269de4baa97ebc9f4bc345, type: 2}
+  - {fileID: 11400000, guid: fe3dcd3e68cc40f45ab98d64d2b4bdf3, type: 2}

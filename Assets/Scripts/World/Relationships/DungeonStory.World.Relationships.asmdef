@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Relationships",
+  "rootNamespace": "DungeonStory.World.Relationships",
+  "references": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

@@ -1462,12 +1462,12 @@ class GameAssetEligibilityTests(unittest.TestCase):
     def test_path_rules_match_editor_case_semantics(self):
         self.assertTrue(
             verifier._is_eligible_game_asset_path(
-                "Assets/Data/Game.asset", "Assets/Scripts/Models/GameSO.cs"
+                "Assets/Data/Game.asset", "Assets/Scripts/old/Models/GameSO.cs"
             )
         )
         self.assertFalse(
             verifier._is_eligible_game_asset_path(
-                "assets/Data/Game.asset", "Assets/Scripts/Models/GameSO.cs"
+                "assets/Data/Game.asset", "Assets/Scripts/old/Models/GameSO.cs"
             )
         )
         self.assertFalse(

@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.GameStart",
+  "rootNamespace": "DungeonStory.World.GameStart",
+  "references": ["DungeonStory.World.WorldMap", "DungeonStory.World.Actors", "DungeonStory.World.TerrainGeneration"],
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

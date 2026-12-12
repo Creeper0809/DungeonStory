@@ -1,0 +1,3 @@
+﻿source_path,code_system,layer,domain,scope,namespace,declared_symbol_count,declared_symbols,symbol_kinds,architectural_roles,optimization_techniques,architecture_system_ids
+Assets/Scripts/Platform/DesktopFramePacing.cs,platform,Platform,Platform,runtime,DungeonStory.Platform,1,DesktopFramePacing,class,runtime-support,,
+Assets/Scripts/Platform/VerificationAccess.cs,platform,Platform,Platform,runtime,,0,,,runtime-support,,

@@ -4,6 +4,7 @@ The native transport is replaced only at the HTTP boundary. These tests do not
 exercise a model and do not make any narrative-quality claim.
 """
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ from tempfile import TemporaryDirectory
 import threading
 import time
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from jsonschema.exceptions import ValidationError
@@ -24,6 +26,286 @@ BRIDGE_SPEC.loader.exec_module(bridge)
 
 
 class RequestEngineTests(unittest.TestCase):
+    @staticmethod
+    def auxiliary_row(limit):
+        bundle = Path(__file__).resolve().parents[2] / 'Assets/StreamingAssets/R80/DungeonStoryLlm'
+        schema = json.loads((bundle / 'recipe/static-schemas.json').read_bytes())['schemas']['BubbleLine']
+        wire = dict(max_tokens=limit, messages=[dict(role='user', content='작업을 마쳤다.')],
+                    response_format=dict(json_schema=dict(schema=schema)))
+        return dict(profile='BubbleLine', wire=wire, requestKey='test-request',
+                    sourceWireSha256='sha256:' + bridge.hashlib.sha256(bridge.canonical(wire)).hexdigest())
+
+    def test_auxiliary_respects_caller_limit_and_keeps_recipe_ceiling(self):
+        module = SimpleNamespace(canonical=bridge.canonical)
+        for requested, expected in [(64, 64), (256, 256), (384, 384), (1024, 1024), (2048, 1024)]:
+            row = self.auxiliary_row(requested)
+            before = deepcopy(row)
+            with TemporaryDirectory() as directory:
+                engine = SimpleNamespace(call=lambda messages, schema, transform, folder, stage, limit:
+                    (stage, limit, deepcopy(schema)))
+                stage, limit, schema = bridge.generate_auxiliary_request(module, engine, row, Path(directory))
+            self.assertEqual((stage, limit), ('auxiliary', expected))
+            self.assertEqual(schema, row['wire']['response_format']['json_schema']['schema'])
+            self.assertEqual(row, before)
+        for invalid in [None, True, 0, -1, 1.5, '256']:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                bridge.generate_auxiliary_request(module, None, self.auxiliary_row(invalid), Path('.'))
+
+    def test_auxiliary_native_limit_matches_kv_reservation_and_truncation_still_fails(self):
+        budget = bridge.SharedContextBudget(12288)
+        engine = bridge.Engine('http://127.0.0.1:1', 'test', 12288,
+                               profile='BubbleLine', context_budget=budget)
+        truncated = False
+        def transport(path, body=None, timeout=45):
+            if path == '/apply-template':
+                return {'prompt': 'original public input'}, b'{}'
+            if path == '/tokenize':
+                return {'tokens': [1, 2, 3]}, b'{"tokens":[1,2,3]}'
+            self.assertEqual(path, '/completion')
+            self.assertEqual(body['n_predict'], 256)
+            self.assertEqual(budget.used, 3 + 256 + 32)
+            value = dict(content=json.dumps(dict(line='좋아.')), stop=True,
+                         stop_type='limit' if truncated else 'eos', truncated=truncated, tokens=[1])
+            return value, json.dumps(value).encode()
+        engine.http = transport
+        with TemporaryDirectory() as directory:
+            good = Path(directory) / 'good'; good.mkdir()
+            result = bridge.generate_auxiliary_request(SimpleNamespace(canonical=bridge.canonical),
+                engine, self.auxiliary_row(256), good)
+            self.assertEqual(result, dict(line='좋아.'))
+            self.assertEqual(json.loads((good / 'auxiliary-shared-kv-admission.json').read_bytes())['reservedTokens'], 291)
+            bad = Path(directory) / 'truncated'; bad.mkdir()
+            truncated = True
+            with self.assertRaises(ValueError):
+                bridge.generate_auxiliary_request(SimpleNamespace(canonical=bridge.canonical),
+                    engine, self.auxiliary_row(256), bad)
+        self.assertEqual(budget.used, 0)
+
+    def test_shared_context_rejects_oversized_demand_and_accepts_exact_capacity(self):
+        budget = bridge.SharedContextBudget(12288)
+        for invalid in (0, -1, 12289, True):
+            with self.assertRaises(ValueError):
+                with budget.acquire(invalid, lambda: None):
+                    self.fail('Invalid shared context reservation was admitted')
+        with budget.acquire(12288, lambda: None) as admission:
+            self.assertEqual(admission['activeReservedTokens'], 12288)
+        with budget.acquire(12288, lambda: None):
+            pass
+
+    def test_next_stage_covers_retained_prompt_until_native_replaces_it(self):
+        budget = bridge.SharedContextBudget(12288)
+        # Real failed transition: old trait selection -> shorter prose while
+        # social and skill prompts occupy earlier native batch positions.
+        with budget.acquire(7351, lambda: None, slot=3):
+            pass
+        attempted, entered = threading.Event(), threading.Event()
+        def skill():
+            with budget.acquire(5173, attempted.set, slot=2):
+                entered.set()
+        with ThreadPoolExecutor(max_workers=1) as jobs:
+            with budget.acquire(5044, lambda: None, slot=3) as next_stage:
+                self.assertEqual(next_stage['reservedTokens'], 7351)
+                self.assertEqual(next_stage['requestTokens'], 5044)
+                with budget.acquire(2014, lambda: None, slot=1):
+                    waiting = jobs.submit(skill)
+                    self.assertTrue(attempted.wait(2))
+                    self.assertFalse(entered.is_set(), 'Old retained prompt was omitted from shared KV demand')
+                self.assertFalse(entered.is_set(), '7351 + 5173 still exceeds the native capacity')
+            waiting.result(timeout=2)
+        # Successful replacement shrinks the next bound; the old large value
+        # must not permanently serialize unrelated fitting requests.
+        with budget.acquire(1000, lambda: None, slot=3) as smaller:
+            self.assertEqual(smaller['reservedTokens'], 5044)
+            with budget.acquire(5173, lambda: None, slot=2):
+                self.assertEqual(budget.used, 10217)
+        with budget.acquire(2000, lambda: None, slot=3) as growing:
+            self.assertEqual(growing['reservedTokens'], 2000)
+
+    def test_failed_transition_keeps_old_bound_across_request_engines(self):
+        budget = bridge.SharedContextBudget(12288)
+        base = bridge.Engine('http://127.0.0.1:1', 'key', 12288, context_budget=budget)
+        first = base.for_request('AcquiredTraitModuleSelection', 4, lambda: True, slot=3)
+        first.http = lambda *args, **kwargs: ({'content': 'ok'}, b'{}')
+        first.complete(dict(n_predict=512), prompt_tokens=6807)
+        second = base.for_request('AcquiredTraitModuleSelection', 4, lambda: True, slot=3)
+        for failure in (bridge.InferenceTransportError('native failed'), ConnectionAbortedError('cancelled')):
+            def failed(*args, **kwargs):
+                self.assertEqual(budget.used, 7351)
+                raise failure
+            second.http = failed
+            with self.assertRaises(type(failure)):
+                second.complete(dict(n_predict=768), prompt_tokens=4244)
+            self.assertEqual(budget.retained[3], 7351)
+            self.assertEqual(budget.used, 0)
+        second.http = first.http
+        second.complete(dict(n_predict=768), prompt_tokens=4244)
+        self.assertEqual(budget.retained[3], 5044)
+
+    def test_larger_shared_pool_does_not_expand_individual_request_limit(self):
+        budget = bridge.SharedContextBudget(16384)
+        engine = bridge.Engine('http://127.0.0.1:1', 'key', 12288, context_budget=budget)
+        with budget.acquire(7351, lambda: None, slot=3):
+            with budget.acquire(5173, lambda: None, slot=2):
+                with budget.acquire(2014, lambda: None, slot=1):
+                    with budget.acquire(1570, lambda: None, slot=0):
+                        self.assertEqual(budget.used, 16108)
+        with patch.object(engine, 'http') as native:
+            with self.assertRaises(ValueError):
+                engine.complete(dict(n_predict=512), prompt_tokens=11745)
+            native.assert_not_called()
+
+    def test_shared_context_keeps_fitting_stages_parallel_and_defers_excess(self):
+        budget = bridge.SharedContextBudget(12288)
+        entered, attempted = threading.Event(), threading.Event()
+
+        def waiting_stage():
+            def connected():
+                attempted.set()
+            with budget.acquire(6000, connected) as admission:
+                entered.set()
+                return admission
+
+        with ThreadPoolExecutor(max_workers=1) as jobs:
+            with budget.acquire(7000, lambda: None):
+                with budget.acquire(1000, lambda: None) as parallel:
+                    self.assertEqual(parallel['activeReservedTokens'], 8000)
+                    waiting = jobs.submit(waiting_stage)
+                    self.assertTrue(attempted.wait(2))
+                    self.assertFalse(entered.is_set(), 'Over-capacity prefill reached the native engine')
+                self.assertFalse(entered.is_set(), '7000 + 6000 exceeds shared capacity')
+            self.assertEqual(waiting.result(timeout=2)['reservedTokens'], 6000)
+        self.assertTrue(entered.is_set())
+
+    def test_shared_context_cancelled_waiter_does_not_block_following_requests(self):
+        budget = bridge.SharedContextBudget(12288)
+        checked, connected = threading.Event(), threading.Event()
+        connected.set()
+
+        def require_connected():
+            checked.set()
+            if not connected.is_set():
+                raise ConnectionAbortedError('caller cancelled')
+
+        def waiting_stage():
+            with budget.acquire(12000, require_connected):
+                self.fail('Cancelled blocked stage was admitted')
+
+        with ThreadPoolExecutor(max_workers=1) as jobs:
+            with budget.acquire(1000, lambda: None):
+                waiting = jobs.submit(waiting_stage)
+                self.assertTrue(checked.wait(2))
+                connected.clear()
+                with self.assertRaises(ConnectionAbortedError):
+                    waiting.result(timeout=2)
+                with budget.acquire(1000, lambda: None):
+                    pass
+        with budget.acquire(12288, lambda: None):
+            pass
+
+    def test_shared_context_fifo_does_not_starve_large_waiting_stage(self):
+        budget = bridge.SharedContextBudget(12288)
+        large_checked, small_checked = threading.Event(), threading.Event()
+        large_entered, large_release, small_entered = threading.Event(), threading.Event(), threading.Event()
+
+        def large():
+            with budget.acquire(12000, large_checked.set):
+                large_entered.set()
+                self.assertTrue(large_release.wait(2))
+
+        def small():
+            with budget.acquire(1000, small_checked.set):
+                small_entered.set()
+
+        with ThreadPoolExecutor(max_workers=2) as jobs:
+            try:
+                with budget.acquire(1000, lambda: None):
+                    first = jobs.submit(large)
+                    self.assertTrue(large_checked.wait(2))
+                    second = jobs.submit(small)
+                    self.assertTrue(small_checked.wait(2))
+                    self.assertFalse(small_entered.is_set(), 'Small stage bypassed the older reservation')
+                self.assertTrue(large_entered.wait(2))
+                self.assertFalse(small_entered.is_set())
+            finally:
+                large_release.set()
+            first.result(timeout=2)
+            second.result(timeout=2)
+        self.assertTrue(small_entered.is_set())
+
+    def test_completion_shares_budget_across_lanes_preserves_body_and_releases_on_failure(self):
+        budget = bridge.SharedContextBudget(12288)
+        base = bridge.Engine('http://127.0.0.1:1', 'key', 12288, context_budget=budget)
+        first = base.for_request('CharacterSkillModuleSelection', 4, lambda: True)
+        second = base.for_request('SocialRumor', 4, lambda: True)
+        self.assertIs(first.context_budget, second.context_budget)
+        body = dict(prompt='exact prompt', n_predict=32, id_slot=first.slot, cache_prompt=True)
+        raw = b'{ "content": "exact response" }'
+        calls = []
+
+        def transport(path, request, timeout):
+            calls.append((path, request, timeout))
+            self.assertIs(request, body)
+            self.assertEqual(budget.used, 12288)
+            return json.loads(raw), raw
+
+        first.http = transport
+        self.assertEqual(first.complete(body, timeout=7, prompt_tokens=12224), (json.loads(raw), raw))
+        self.assertEqual(calls, [('/completion', body, 7)])
+        with patch.object(first, 'http', side_effect=bridge.InferenceTransportError('native unavailable')):
+            with self.assertRaises(bridge.InferenceTransportError):
+                first.complete(body, prompt_tokens=12224)
+        with budget.acquire(12288, lambda: None):
+            pass
+        with self.assertRaises(ValueError):
+            first.complete(body, prompt_tokens=12225)
+
+    def test_finite_choice_reserves_native_tokenized_prompt_and_full_output(self):
+        budget = bridge.SharedContextBudget(12288)
+        engine = bridge.Engine('http://127.0.0.1:1', 'key', 12288, context_budget=budget)
+        body = dict(prompt='unchanged finite choice', n_predict=32)
+        paths = []
+
+        def transport(path, request, timeout=45):
+            paths.append(path)
+            if path == '/tokenize':
+                self.assertEqual(request, dict(content=body['prompt'], add_special=True, parse_special=True))
+                return dict(tokens=[1, 2, 3]), b'unchanged token bytes'
+            self.assertIs(request, body)
+            self.assertEqual(budget.used, 3 + 32 + 32)
+            return {'content': '2'}, b'original finite choice'
+
+        engine.http = transport
+        self.assertEqual(engine.complete(body), ({'content': '2'}, b'original finite choice'))
+        self.assertEqual(paths, ['/tokenize', '/completion'])
+        with patch.object(engine, 'http') as native:
+            with self.assertRaises(ValueError):
+                engine.complete(dict(body, n_predict=-1), prompt_tokens=3)
+            native.assert_not_called()
+
+    def test_staged_call_reuses_token_count_and_records_shared_budget(self):
+        budget = bridge.SharedContextBudget(12288)
+        engine = bridge.Engine('http://127.0.0.1:1', 'key', 12288,
+                               profile='CharacterSkillModuleSelection', context_budget=budget)
+        transport = self.fake_transport(engine, 'allowed')
+        paths = []
+
+        def http(path, body=None, timeout=45):
+            paths.append(path)
+            if path == '/completion':
+                self.assertEqual(budget.used, 2 + 32 + 32)
+            return transport(path, body, timeout)
+
+        engine.http = http
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            self.assertEqual(engine.call(self.messages('test'), self.schema('allowed'),
+                lambda native: native, folder, 'selection', 32), {'value': 'allowed'})
+            admission = json.loads((folder / 'selection-shared-kv-admission.json').read_text())
+            self.assertEqual(admission['reservedTokens'], 66)
+            self.assertEqual(admission['capacityTokens'], 12288)
+            self.assertFalse(admission['truncatedInput'])
+        self.assertEqual(paths, ['/apply-template', '/tokenize', '/completion'])
+
     def test_content_rejection_and_transient_transport_failures_stay_distinct(self):
         self.assertFalse(bridge.retryable_failure(ValueError('invalid selected effect evidence')))
         self.assertFalse(bridge.retryable_failure(ValidationError('schema rejected')))

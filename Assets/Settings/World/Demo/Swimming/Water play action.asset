@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c906e6712b174aa68a106d9cf1cdbf31, type: 3}
+  m_Name: Water play action
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentWaterPlaySO
+  temperature: {fileID: 11400000, guid: c1f4cb614d189724784feb7eb2544d9e, type: 2}
+  allowedLiquids:
+  - {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
+  minimumTemperature: 12
+  maximumTemperature: 35
+  searchRadius: 8
+  seconds: 20
+  need: {fileID: 11400000, guid: 2143fa2820eede64ebf5e73f709f03ef, type: 2}
+  relief: 0.35

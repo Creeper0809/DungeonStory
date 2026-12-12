@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b93c56d3dd4716ba62c442210575b1, type: 3}
+  m_Name: Entry trap weapon
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityTurretSO
+  area: {fileID: 11400000, guid: ae648bc5fd5101d489106fb1ef4bf233, type: 2}
+  trigger: {fileID: 11400000, guid: 4941b5d66a5b0e84e91eb297453c1402, type: 2}
+  target: {fileID: 11400000, guid: 9c271c1dc06ef0046bff20c3a0b65a22, type: 2}
+  attack: {fileID: 11400000, guid: 594cb9cb3c3dab04fa9cafc627578e41, type: 2}
+  legacySensor: {fileID: 0}

@@ -1,0 +1,730 @@
+fileFormatVersion: 2
+guid: 037b01248f8917b4b8119d22f3e70673
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5719799710055918664
+    second: world-props_0
+  - first:
+      213: -1519551198278489926
+    second: world-props_1
+  - first:
+      213: -1289637848768599560
+    second: world-props_2
+  - first:
+      213: 1831014504685615173
+    second: world-props_3
+  - first:
+      213: 5452206052542413673
+    second: world-props_4
+  - first:
+      213: 4334395435702624270
+    second: world-props_5
+  - first:
+      213: -4414996464855437915
+    second: world-props_6
+  - first:
+      213: -7149152201574978383
+    second: world-props_7
+  - first:
+      213: -457843198300674256
+    second: world-props_8
+  - first:
+      213: 3792261498607157178
+    second: world-props_9
+  - first:
+      213: -3568683559925347152
+    second: world-props_10
+  - first:
+      213: -5463334961210335701
+    second: world-props_11
+  - first:
+      213: -4512277039208587720
+    second: world-props_12
+  - first:
+      213: -7334246205583393618
+    second: world-props_13
+  - first:
+      213: 6972852024830163706
+    second: world-props_14
+  - first:
+      213: 3840984697051201863
+    second: world-props_15
+  - first:
+      213: -5783609714446487312
+    second: world-props_16
+  - first:
+      213: -3265086801899234225
+    second: world-props_17
+  - first:
+      213: -5457083666055385885
+    second: world-props_18
+  - first:
+      213: -7157759220500217372
+    second: world-props_19
+  - first:
+      213: -1559710528089236463
+    second: basket-empty
+  - first:
+      213: 7260075993526907707
+    second: basket-full
+  - first:
+      213: -5547435576426786651
+    second: package
+  - first:
+      213: -4937799242134460900
+    second: coin
+  - first:
+      213: -4531793244555039976
+    second: dish-full
+  - first:
+      213: 7748087300480935451
+    second: dish-half
+  - first:
+      213: -2445054900515212257
+    second: dish-low
+  - first:
+      213: 2222695516744703238
+    second: dish-empty
+  - first:
+      213: 3364670109738271612
+    second: spoon
+  - first:
+      213: -2933035289546806933
+    second: ladle
+  - first:
+      213: -142505728107707594
+    second: equipment-bundle
+  - first:
+      213: 2148930228126153120
+    second: cart
+  - first:
+      213: -4862218947775378436
+    second: spring
+  - first:
+      213: -9081261909010362060
+    second: deposit
+  - first:
+      213: 4287382201200206327
+    second: rubble-0
+  - first:
+      213: -2913006665150479677
+    second: rubble-1
+  - first:
+      213: -6367018008597485474
+    second: tablecloth
+  - first:
+      213: -3344698878121014029
+    second: vase
+  - first:
+      213: -6417896401649918175
+    second: keepsake
+  - first:
+      213: 4754421339892912395
+    second: shore-collector
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: basket-empty
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 474
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11cddc4d98bca5ae0800000000000000
+      internalID: -1559710528089236463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: basket-full
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 474
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33338c86a8f0c460800000000000000
+      internalID: 7260075993526907707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: package
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 474
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a097bc1cbc8303b0800000000000000
+      internalID: -5547435576426786651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coin
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 491
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16e16830c9697bb0800000000000000
+      internalID: -4937799242134460900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dish-full
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 485
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81b28c6fd06db11c0800000000000000
+      internalID: -4531793244555039976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dish-half
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 357
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b16a1e1495cb68b60800000000000000
+      internalID: 7748087300480935451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dish-low
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 357
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f14767eb58b611ed0800000000000000
+      internalID: -2445054900515212257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dish-empty
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 357
+        width: 35
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ddb6fcbc998de10800000000000000
+      internalID: 2222695516744703238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spoon
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 351
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73035553a5b1be20800000000000000
+      internalID: 3364670109738271612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ladle
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 351
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69a0eca1f3cb47d0800000000000000
+      internalID: -2933035289546806933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equipment-bundle
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 219
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6338ea99bc7b50ef0800000000000000
+      internalID: -142505728107707594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cart
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 192
+        width: 100
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9fe8e28a882dd10800000000000000
+      internalID: 2148930228126153120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spring
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 196
+        width: 74
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfbccadc0ade58cb0800000000000000
+      internalID: -4862218947775378436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deposit
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 204
+        width: 67
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431d6298860e8f180800000000000000
+      internalID: -9081261909010362060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rubble-0
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 216
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1eede7567df7b30800000000000000
+      internalID: 4287382201200206327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rubble-1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 88
+        width: 43
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c24c5f2fdbe297d0800000000000000
+      internalID: -2913006665150479677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tablecloth
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 89
+        width: 39
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e582807eadec3a7a0800000000000000
+      internalID: -6367018008597485474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vase
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 86
+        width: 28
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc03f0671e3591d0800000000000000
+      internalID: -3344698878121014029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: keepsake
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 89
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f1666e93d0fe6a0800000000000000
+      internalID: -6417896401649918175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shore-collector
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 82
+        width: 43
+        height: 41
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b019ad4c4091bf140800000000000000
+      internalID: 4754421339892912395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8473c61ffebb8d44f9d22b04a0dc1fe0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      basket-empty: -1559710528089236463
+      basket-full: 7260075993526907707
+      cart: 2148930228126153120
+      coin: -4937799242134460900
+      deposit: -9081261909010362060
+      dish-empty: 2222695516744703238
+      dish-full: -4531793244555039976
+      dish-half: 7748087300480935451
+      dish-low: -2445054900515212257
+      equipment-bundle: -142505728107707594
+      keepsake: -6417896401649918175
+      ladle: -2933035289546806933
+      package: -5547435576426786651
+      rubble-0: 4287382201200206327
+      rubble-1: -2913006665150479677
+      shore-collector: 4754421339892912395
+      spoon: 3364670109738271612
+      spring: -4862218947775378436
+      tablecloth: -6367018008597485474
+      vase: -3344698878121014029
+      world-props_0: -5719799710055918664
+      world-props_1: -1519551198278489926
+      world-props_10: -3568683559925347152
+      world-props_11: -5463334961210335701
+      world-props_12: -4512277039208587720
+      world-props_13: -7334246205583393618
+      world-props_14: 6972852024830163706
+      world-props_15: 3840984697051201863
+      world-props_16: -5783609714446487312
+      world-props_17: -3265086801899234225
+      world-props_18: -5457083666055385885
+      world-props_19: -7157759220500217372
+      world-props_2: -1289637848768599560
+      world-props_3: 1831014504685615173
+      world-props_4: 5452206052542413673
+      world-props_5: 4334395435702624270
+      world-props_6: -4414996464855437915
+      world-props_7: -7149152201574978383
+      world-props_8: -457843198300674256
+      world-props_9: 3792261498607157178
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

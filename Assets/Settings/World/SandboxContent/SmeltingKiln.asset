@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdffa0dfe41142aab45a01dd8bba7945, type: 3}
+  m_Name: SmeltingKiln
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
+  id: smelting-kiln
+  displayName: "\uC790\uB3D9 \uC81C\uB828\uB85C"
+  buildCategory: "\uC0DD\uC0B0"
+  showInBuildMenu: 1
+  cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  - {x: 0, y: 2}
+  - {x: 1, y: 2}
+  - {x: 2, y: 2}
+  portCells: []
+  layer: 0
+  support: 1
+  providesSupport: 0
+  blocksMovement: 0
+  requiresEnclosedRoom: 0
+  allowsWaterPlacement: 0
+  minimumSaleCondition: 0.8
+  buildSeconds: 3
+  materials:
+  - item: {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
+    units: 3
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 2
+  stages: []
+  buildConditions: []
+  features:
+  - {fileID: 11400000, guid: 91629c5e04eba66428677a9dfa89072b, type: 2}
+  - {fileID: 11400000, guid: 737388a88be70b24b9aff0f6b0ee1f6b, type: 2}
+  - {fileID: 11400000, guid: 5f9f5c4d45ce8354cbdaf0c4974ec6d7, type: 2}
+  - {fileID: 11400000, guid: 851997e269326db4ebf7871ccfd9645d, type: 2}
+  - {fileID: 11400000, guid: 229262c15aa199844a4ed1b47caca91c, type: 2}
+  - {fileID: 11400000, guid: e42102430635cf0439e2c19903c61baa, type: 2}
+  productionStaffing: 0

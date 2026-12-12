@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Calendar",
+  "rootNamespace": "DungeonStory.World.Calendar",
+  "references": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

@@ -46,11 +46,11 @@ breach planner는 알려진 위험, 파괴 가능한 목표와 그리드 이동 
 
 ## 구현 위치
 
-- `Assets/Scripts/Models/Invasion/Core/InvasionAggregateState.cs`
-- `Assets/Scripts/Services/Invasion/InvasionDirectorRuntime.cs`
-- `Assets/Scripts/Services/Invasion/InvasionIntruderExecutionCoordinator.cs`
-- `Assets/Scripts/Services/Invasion/DefenseBreachRuntimeAdapter.cs`
-- `Assets/Scripts/Services/Invasion/DefenseEngagementRuntime.cs`
-- `Assets/Scripts/Services/Defense/DefenseFacilityRuntime.cs`
-- `Assets/Scripts/Services/Invasion/InvasionSaveSection.cs`
+- `Assets/Scripts/old/Models/Invasion/Core/InvasionAggregateState.cs`
+- `Assets/Scripts/old/Services/Invasion/InvasionDirectorRuntime.cs`
+- `Assets/Scripts/old/Services/Invasion/InvasionIntruderExecutionCoordinator.cs`
+- `Assets/Scripts/old/Services/Invasion/DefenseBreachRuntimeAdapter.cs`
+- `Assets/Scripts/old/Services/Invasion/DefenseEngagementRuntime.cs`
+- `Assets/Scripts/old/Services/Defense/DefenseFacilityRuntime.cs`
+- `Assets/Scripts/old/Services/Invasion/InvasionSaveSection.cs`
 

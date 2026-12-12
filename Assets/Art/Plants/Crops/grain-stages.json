@@ -1,0 +1,19 @@
+{
+  "pixelsPerCell": 64,
+  "canvas": [
+    64,
+    80
+  ],
+  "pivotPixels": [
+    32,
+    4
+  ],
+  "stages": [
+    "sprout",
+    "growing",
+    "ripening",
+    "ripe"
+  ],
+  "palette": "Assets/Art/Characters/Aseprite/shared/Palettes/base32.png",
+  "opaqueColors": 8
+}

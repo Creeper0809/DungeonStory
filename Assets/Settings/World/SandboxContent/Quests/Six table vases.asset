@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4bbdf6b600f463987faaf4f340936ac, type: 3}
+  m_Name: Six table vases
+  m_EditorClassIdentifier: DungeonStory.World.Quests.Integration::DungeonStory.World.Quests.Integration.QuestDefinitionSO
+  id: quest:produce-six-vases
+  title: "\uAF43\uBCD1 \uC5EC\uC12F \uAC1C\uAC00 \uD544\uC694\uD574\uC694"
+  description: "\uC120\uD0DD\uD55C \uC791\uC5C5\uB300\uC5D0\uC11C \uD0C1\uC0C1 \uAF43\uBCD1
+    6\uAC1C\uB97C \uC0C8\uB85C \uB9CC\uB4E4\uC5B4 \uC8FC\uC138\uC694. \uC758\uB8B0
+    \uC218\uB77D \uC774\uD6C4\uC5D0 \uC644\uB8CC\uD55C \uC81C\uC791\uC744 \uC149\uB2C8\uB2E4."
+  referencePicture: {fileID: 0}
+  offerCondition: {fileID: 0}
+  acceptCondition: {fileID: 0}
+  failureCondition: {fileID: 0}
+  stages:
+  - key: complete
+    policy: 0
+    objectives:
+    - {fileID: 11400000, guid: 4549554406d75074b97583f38317f3e3, type: 2}
+  rewards:
+  - {fileID: 11400000, guid: 7db38a01d93839e4a8328830835c968b, type: 2}
+  - {fileID: 11400000, guid: 99a4c4eaebd2eac4f90296815f9f515f, type: 2}
+  targetSlots:
+  - {fileID: 11400000, guid: 814bded16bb609a469d287cf6840fa6c, type: 2}
+  - {fileID: 11400000, guid: 03b4fc154523af845b64f0292a45e290, type: 2}
+  repeatable: 0
+  duration: 0

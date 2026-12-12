@@ -46,10 +46,10 @@ AI는 이 상태들의 스냅샷을 읽어 행동을 결정하지만 직접 수�
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Character/Core/CharacterNeedStateService.cs`
-- `Assets/Scripts/Services/Character/Core/CharacterStatsVitalsService.cs`
-- `Assets/Scripts/Services/Character/Identity/Runtime/CharacterIdentityRuntime.cs`
-- `Assets/Scripts/Services/Character/Identity/Runtime/CharacterPersistentNeedClock.cs`
-- `Assets/Scripts/Services/Character/PopulationSocialRuntime.cs`
-- `Assets/Scripts/Services/Character/AI/CharacterSocialMemory.cs`
+- `Assets/Scripts/old/Services/Character/Core/CharacterNeedStateService.cs`
+- `Assets/Scripts/old/Services/Character/Core/CharacterStatsVitalsService.cs`
+- `Assets/Scripts/old/Services/Character/Identity/Runtime/CharacterIdentityRuntime.cs`
+- `Assets/Scripts/old/Services/Character/Identity/Runtime/CharacterPersistentNeedClock.cs`
+- `Assets/Scripts/old/Services/Character/PopulationSocialRuntime.cs`
+- `Assets/Scripts/old/Services/Character/AI/CharacterSocialMemory.cs`
 

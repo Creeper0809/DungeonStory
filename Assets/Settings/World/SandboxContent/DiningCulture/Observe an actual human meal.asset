@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f42c2bd6a2fc4aafa434a1396109e324, type: 3}
+  m_Name: Observe an actual human meal
+  m_EditorClassIdentifier: DungeonStory.World.Quests.Integration::DungeonStory.World.Quests.Integration.MealObservationObjectiveSO
+  key: observe-human-meal
+  label: "\uC120\uD0DD\uD55C \uD3EC\uD68D \uC2DC\uC124\uC5D0\uC11C \uC778\uAC04\uC758
+    \uC2E4\uC81C \uC2DD\uC0AC\uB97C \uB05D\uAE4C\uC9C0 \uAD6C\uACBD\uD558\uAE30"
+  required: 1
+  targetSlot: {fileID: 11400000, guid: 814bded16bb609a469d287cf6840fa6c, type: 2}
+  observation: {fileID: 11400000, guid: d4b32da5f6fee9640a58a3688430e761, type: 2}
+  targetOnly: 1
+  issuerOnly: 0

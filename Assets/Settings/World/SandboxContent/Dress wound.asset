@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c938462c3d54402b9aafad0a8a6d03b, type: 3}
+  m_Name: Dress wound
+  m_EditorClassIdentifier: DungeonStory.World.Medicine::DungeonStory.World.Content.SurgerySO
+  id: treatment:wound-dressing
+  displayName: "\uC0C1\uCC98 \uC751\uAE09 \uCC98\uCE58"
+  workSeconds: 1
+  baseSuccess: 1
+  operatorSpeed: {fileID: 11400000, guid: c9a22c925944a01418b55c0c80537325, type: 2}
+  operatorSuccess: {fileID: 0}
+  effect: {fileID: 11400000, guid: e483f6ac9c9aaef44a2495da8f9f9f49, type: 2}
+  isFieldAid: 1
+  bedsideCare: 0

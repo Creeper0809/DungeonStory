@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab5d0064ce68c6b4eb3e8e36582af5e1, type: 3}
+  m_Name: Style slime_young-female
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.CharacterVisualStyleSO
+  species: {fileID: 11400000, guid: 7743f6e66a5ef2647a192eaaea691da4, type: 2}
+  form: slime/young-female
+  palette: {fileID: 11400000, guid: d3b8cd07a8b10134f9adf6dc0595e9fb, type: 2}
+  wetness: {fileID: 11400000, guid: 48063b3f89f76864ab9cb7995111cdd5, type: 2}
+  bodyOpacity: 0.9
+  liquidStrength: 0.9
+  liquidFlowSpeed: 0.8
+  liquidBubbles: 0.55
+  digestion: {fileID: 11400000, guid: 762c90fed2cd784469cf091e967cb3d0, type: 2}
+  pivot: {x: 0.48828125, y: 0.03125}
+  displayScale: 2
+  sourceFacesLeft: 1
+  body:
+  - rgba: {fileID: 2800000, guid: ca9f9831c8139384ab36c2236e97f23b, type: 3}
+    data: {fileID: 2800000, guid: d3b792ce7369d4e43aabab96816f9b6c, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: 6f93532cb0d5fb34dab194271a20886d, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 5316d1a7a4c99674bb1d01de0918778f, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 3
+    requiredSlot: {fileID: 11400000, guid: caf735e1d3b15204a9e6bca7ca4d02a1, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  - rgba: {fileID: 2800000, guid: f8b7018a5ccebfc49a19cb0694c6df2c, type: 3}
+    data: {fileID: 2800000, guid: 87c7d3eef13ce0e42995dcd832117fba, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: fc3ee0a8690a992488b7ab5e88226235, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 6
+    requiredSlot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  outfits: []
+  missingRegions:
+  - slot: {fileID: 11400000, guid: caf735e1d3b15204a9e6bca7ca4d02a1, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}
+  - slot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}
+  - slot: {fileID: 11400000, guid: 0aad05fea953e5c46b1228bc9c7949e1, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}
+  - slot: {fileID: 11400000, guid: 4a4dd9bfaf9b96547bc27e0720fda0bf, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}

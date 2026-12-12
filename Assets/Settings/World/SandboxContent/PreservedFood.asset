@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2ab26ada3254f6788876fd4b9aa7346, type: 3}
+  m_Name: PreservedFood
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
+  id: survival:preserved_food
+  displayName: "\uBCF4\uC874 \uC2DD\uB7C9"
+  handling: 0
+  unitMassGrams: 1000
+  tags:
+  - {fileID: 11400000, guid: 02adc01fb85db6946bb17e5939b90751, type: 2}
+  appearance: {fileID: 11400000, guid: 620c5f6f1af849c18c528c6eccfe709a, type: 2}
+  preservation: {fileID: 11400000, guid: 3bd84d224864a6043b8b4eecd182d83e, type: 2}

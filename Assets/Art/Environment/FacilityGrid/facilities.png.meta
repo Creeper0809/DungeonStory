@@ -1,0 +1,3670 @@
+fileFormatVersion: 2
+guid: 1b651ec130a618c4e941e775631d2b5c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7975041463470570343
+    second: facilities_0
+  - first:
+      213: -6289406375678998633
+    second: facilities_1
+  - first:
+      213: 5649116178388704523
+    second: facilities_2
+  - first:
+      213: 2985389110264282671
+    second: facilities_3
+  - first:
+      213: 8761674552493136708
+    second: facilities_4
+  - first:
+      213: 2810121395423717714
+    second: facilities_5
+  - first:
+      213: 9179162360807560000
+    second: facilities_6
+  - first:
+      213: 4235528667110798544
+    second: facilities_7
+  - first:
+      213: -9095477110743437270
+    second: facilities_8
+  - first:
+      213: 294364818280762034
+    second: facilities_9
+  - first:
+      213: 1735890985079941896
+    second: facilities_10
+  - first:
+      213: -6075307969094005050
+    second: facilities_11
+  - first:
+      213: -6818948739277701981
+    second: facilities_12
+  - first:
+      213: -694666609712251951
+    second: facilities_13
+  - first:
+      213: -6154939266015537391
+    second: facilities_14
+  - first:
+      213: -3003531193587007058
+    second: facilities_15
+  - first:
+      213: 4706413153196512604
+    second: facilities_16
+  - first:
+      213: -8603163308946632062
+    second: facilities_17
+  - first:
+      213: 7287683365439207664
+    second: facilities_18
+  - first:
+      213: -3226488608150799021
+    second: facilities_19
+  - first:
+      213: -330812595675548645
+    second: facilities_20
+  - first:
+      213: -1147759296020651366
+    second: facilities_21
+  - first:
+      213: 7236750385741127769
+    second: facilities_22
+  - first:
+      213: -1862723024323407742
+    second: facilities_23
+  - first:
+      213: 1192479512340312168
+    second: facilities_24
+  - first:
+      213: -7634987725329609962
+    second: facilities_25
+  - first:
+      213: 3835678382971197991
+    second: facilities_26
+  - first:
+      213: 2054329926822913663
+    second: facilities_27
+  - first:
+      213: 1002826310610906417
+    second: facilities_28
+  - first:
+      213: -965841885231190044
+    second: facilities_29
+  - first:
+      213: -2332898745911626982
+    second: facilities_30
+  - first:
+      213: -7037902709168665760
+    second: facilities_31
+  - first:
+      213: -9172879981997303241
+    second: facilities_32
+  - first:
+      213: 8445721591087125975
+    second: facilities_33
+  - first:
+      213: 44311621794245202
+    second: facilities_34
+  - first:
+      213: 2303265740896580313
+    second: facilities_35
+  - first:
+      213: -8602098889974552996
+    second: facilities_36
+  - first:
+      213: 1884032509438733845
+    second: facilities_37
+  - first:
+      213: -6812726709036493366
+    second: facilities_38
+  - first:
+      213: -845310422648001143
+    second: facilities_39
+  - first:
+      213: -6414853711849555333
+    second: facilities_40
+  - first:
+      213: 5587321676914703094
+    second: facilities_41
+  - first:
+      213: 5021724314725093922
+    second: facilities_42
+  - first:
+      213: 6991016635804822656
+    second: facilities_43
+  - first:
+      213: 6138152810605395733
+    second: facilities_44
+  - first:
+      213: -1736512169268150967
+    second: facilities_45
+  - first:
+      213: 364375382228715128
+    second: facilities_46
+  - first:
+      213: 3985965220417179469
+    second: facilities_47
+  - first:
+      213: 7387895807149394852
+    second: facilities_48
+  - first:
+      213: 8095708580745191395
+    second: facilities_49
+  - first:
+      213: -2937303836994090881
+    second: facilities_50
+  - first:
+      213: -1200068472942335846
+    second: facilities_51
+  - first:
+      213: -4039571400894475175
+    second: facilities_52
+  - first:
+      213: 509568055234013489
+    second: facilities_53
+  - first:
+      213: 8431426665256933274
+    second: facilities_54
+  - first:
+      213: -6302034969199353342
+    second: facilities_55
+  - first:
+      213: -4653958932182682151
+    second: facilities_56
+  - first:
+      213: -6808069143332140755
+    second: facilities_57
+  - first:
+      213: 241052500252534672
+    second: facilities_58
+  - first:
+      213: -747002860024411345
+    second: facilities_59
+  - first:
+      213: 2085190048168064877
+    second: facilities_60
+  - first:
+      213: -8517978246936984273
+    second: facilities_61
+  - first:
+      213: -3125982195439931126
+    second: facilities_62
+  - first:
+      213: 1172918406161298488
+    second: facilities_63
+  - first:
+      213: -4588736859266414947
+    second: facilities_64
+  - first:
+      213: -6543542645208826099
+    second: facilities_65
+  - first:
+      213: -7536000125836257577
+    second: facilities_66
+  - first:
+      213: 9091924890008381140
+    second: facilities_67
+  - first:
+      213: 2838264097265823088
+    second: facilities_68
+  - first:
+      213: 8454779303470167533
+    second: facilities_69
+  - first:
+      213: 1907110240283680040
+    second: facilities_70
+  - first:
+      213: 8811050534524010329
+    second: facilities_71
+  - first:
+      213: -5685239901104654016
+    second: facilities_72
+  - first:
+      213: -4941355309966353370
+    second: facilities_73
+  - first:
+      213: -675251070513165731
+    second: facilities_74
+  - first:
+      213: -4464247046175864255
+    second: facilities_75
+  - first:
+      213: -5989344997796805919
+    second: facilities_76
+  - first:
+      213: 2236041881933534412
+    second: facilities_77
+  - first:
+      213: -7498219740253875300
+    second: facilities_78
+  - first:
+      213: 7772394651162593923
+    second: facilities_79
+  - first:
+      213: -5846028158513562628
+    second: facilities_80
+  - first:
+      213: 2455037832122184823
+    second: facilities_81
+  - first:
+      213: 3271920630154967596
+    second: facilities_82
+  - first:
+      213: -6143521069707787294
+    second: facilities_83
+  - first:
+      213: 9127972560587757307
+    second: facilities_84
+  - first:
+      213: 657812878004167940
+    second: facilities_85
+  - first:
+      213: 8068654080348009244
+    second: facilities_86
+  - first:
+      213: -5391530774378527160
+    second: facilities_87
+  - first:
+      213: 3087230407094853996
+    second: facilities_88
+  - first:
+      213: 8155630476170304546
+    second: facilities_89
+  - first:
+      213: -7186346829385548604
+    second: facilities_90
+  - first:
+      213: 5809739137152262308
+    second: facilities_91
+  - first:
+      213: 2466845618221706614
+    second: facilities_92
+  - first:
+      213: -819219845322835397
+    second: facilities_93
+  - first:
+      213: -4103254319724258870
+    second: facilities_94
+  - first:
+      213: -1215459963439826024
+    second: facilities_95
+  - first:
+      213: -248227595800296915
+    second: facilities_96
+  - first:
+      213: 1486191576340424410
+    second: facilities_97
+  - first:
+      213: -2017289812444121428
+    second: facilities_98
+  - first:
+      213: -5197299718902152461
+    second: facilities_99
+  - first:
+      213: -8006866254607288395
+    second: facilities_100
+  - first:
+      213: 692751561626065063
+    second: facilities_101
+  - first:
+      213: 586699690428137188
+    second: facilities_102
+  - first:
+      213: -7994722540792918859
+    second: facilities_103
+  - first:
+      213: -5674033605179802910
+    second: facilities_104
+  - first:
+      213: -1264243606608072815
+    second: facilities_105
+  - first:
+      213: -6584898674759643223
+    second: facilities_106
+  - first:
+      213: -2376072031489162068
+    second: facilities_107
+  - first:
+      213: 7704689102227978299
+    second: facilities_108
+  - first:
+      213: -3741572161919126929
+    second: facilities_109
+  - first:
+      213: 7193722194555392316
+    second: facilities_110
+  - first:
+      213: 2706526466743263243
+    second: facilities_111
+  - first:
+      213: -3508131671900712635
+    second: facilities_112
+  - first:
+      213: -10893736192157700
+    second: facilities_113
+  - first:
+      213: -4084930405495394358
+    second: facilities_114
+  - first:
+      213: -3623192857541747204
+    second: facilities_115
+  - first:
+      213: -6817552235698015059
+    second: facilities_116
+  - first:
+      213: -586191238549503719
+    second: facilities_117
+  - first:
+      213: -372029345873371617
+    second: facilities_118
+  - first:
+      213: 7096401443966283051
+    second: facilities_119
+  - first:
+      213: 3767356954492961709
+    second: facilities_120
+  - first:
+      213: -3848867019803369742
+    second: facilities_121
+  - first:
+      213: -732680830267357437
+    second: facilities_122
+  - first:
+      213: -5946041246834189213
+    second: facilities_123
+  - first:
+      213: -7144505619952465481
+    second: facilities_124
+  - first:
+      213: 4825345525404309319
+    second: facilities_125
+  - first:
+      213: 5379243487338279181
+    second: facilities_126
+  - first:
+      213: -7650785142288482347
+    second: facilities_127
+  - first:
+      213: 175848147511944863
+    second: facilities_128
+  - first:
+      213: -2903738610360468792
+    second: facilities_129
+  - first:
+      213: -8730440720479477145
+    second: facilities_130
+  - first:
+      213: 4702528179028938666
+    second: facilities_131
+  - first:
+      213: 6368324883886144445
+    second: facilities_132
+  - first:
+      213: 5684473597293619471
+    second: facilities_133
+  - first:
+      213: -3012399193724016867
+    second: facilities_134
+  - first:
+      213: 7510170746784642286
+    second: facilities_135
+  - first:
+      213: 155993630848370758
+    second: facilities_136
+  - first:
+      213: -4155401453686774582
+    second: facilities_137
+  - first:
+      213: 8063417315305732893
+    second: facilities_138
+  - first:
+      213: 733876000157921657
+    second: facilities_139
+  - first:
+      213: 5960748205470937664
+    second: facilities_140
+  - first:
+      213: -2563605527929714338
+    second: facilities_141
+  - first:
+      213: -2775000205499902904
+    second: facilities_142
+  - first:
+      213: 7398566179596219999
+    second: facilities_143
+  - first:
+      213: 2018034097010780702
+    second: facilities_144
+  - first:
+      213: 8952481491830354829
+    second: facilities_145
+  - first:
+      213: -2578103803963351870
+    second: facilities_146
+  - first:
+      213: 4009253949459927859
+    second: facilities_147
+  - first:
+      213: 1908614461026548023
+    second: facilities_148
+  - first:
+      213: 9208539671158051010
+    second: facilities_149
+  - first:
+      213: 4211283746568360895
+    second: facilities_150
+  - first:
+      213: -7490810319346724291
+    second: facilities_151
+  - first:
+      213: 4227656701652595253
+    second: facilities_152
+  - first:
+      213: -1821438986042613888
+    second: facilities_153
+  - first:
+      213: 4123291088271822891
+    second: facilities_154
+  - first:
+      213: 7088960875222686547
+    second: facilities_155
+  - first:
+      213: 7619854868195936595
+    second: facilities_156
+  - first:
+      213: 4926507577554202082
+    second: facilities_157
+  - first:
+      213: -7770085130775971461
+    second: facilities_158
+  - first:
+      213: 1508503338992307359
+    second: facilities_159
+  - first:
+      213: -4435337415936478302
+    second: facilities_160
+  - first:
+      213: -4144107670462315188
+    second: facilities_161
+  - first:
+      213: -3646056644954043869
+    second: facilities_162
+  - first:
+      213: 8012172847157598844
+    second: facilities_163
+  - first:
+      213: 3579514395106058553
+    second: facilities_164
+  - first:
+      213: -374006055779798704
+    second: facilities_165
+  - first:
+      213: -8829342640932677834
+    second: facilities_166
+  - first:
+      213: -6777357478844842434
+    second: facilities_167
+  - first:
+      213: -3384939130109719853
+    second: facilities_168
+  - first:
+      213: -2887009725969674728
+    second: facilities_169
+  - first:
+      213: -3427785924783108949
+    second: facility-grid-0
+  - first:
+      213: 295594282186189990
+    second: facility-grid-1
+  - first:
+      213: -4743091736905564056
+    second: facility-grid-2
+  - first:
+      213: -2406783368942744328
+    second: facility-grid-3
+  - first:
+      213: 1042008360846165804
+    second: facility-grid-4
+  - first:
+      213: -1733647327350187103
+    second: facility-grid-5
+  - first:
+      213: -7640018604667495506
+    second: facility-grid-6
+  - first:
+      213: -2579135462233398674
+    second: facility-grid-7
+  - first:
+      213: -6187549894340591543
+    second: facility-grid-8
+  - first:
+      213: -735732220677033592
+    second: facility-grid-9
+  - first:
+      213: -1969803544738829011
+    second: facility-grid-10
+  - first:
+      213: -7024187256540987176
+    second: facility-grid-11
+  - first:
+      213: -6216635345620290005
+    second: facility-grid-12
+  - first:
+      213: 4013395183556324425
+    second: facility-grid-13
+  - first:
+      213: 7246075185298901255
+    second: facility-grid-14
+  - first:
+      213: -5079259976356041861
+    second: facility-grid-15
+  - first:
+      213: 5028338989717724750
+    second: facility-grid-16
+  - first:
+      213: 2853601158503419205
+    second: facility-grid-17
+  - first:
+      213: -8457982189962976309
+    second: facility-grid-18
+  - first:
+      213: -4484538953062180462
+    second: facility-grid-19
+  - first:
+      213: 2834063434920147998
+    second: facility-grid-20
+  - first:
+      213: 2272741677829085553
+    second: facility-grid-21
+  - first:
+      213: 8047168976633277838
+    second: facility-grid-22
+  - first:
+      213: 7310467446042930352
+    second: facility-grid-23
+  - first:
+      213: 5403666592264181391
+    second: facility-grid-24
+  - first:
+      213: 8668831380922249260
+    second: facility-grid-25
+  - first:
+      213: -5078478629267785800
+    second: facility-grid-26
+  - first:
+      213: -9061125916140183731
+    second: facility-grid-27
+  - first:
+      213: -4191681338991234507
+    second: facility-grid-28
+  - first:
+      213: -8999221250925174771
+    second: facility-grid-29
+  - first:
+      213: 1153600533646527150
+    second: facility-grid-30
+  - first:
+      213: 4209918052383616296
+    second: facility-grid-31
+  - first:
+      213: 2213163348380937568
+    second: facility-grid-32
+  - first:
+      213: 641782448613921212
+    second: facility-grid-33
+  - first:
+      213: 6505102919322425650
+    second: facility-grid-34
+  - first:
+      213: -7013714592058544458
+    second: facility-grid-35
+  - first:
+      213: -6948213623417830280
+    second: facility-grid-36
+  - first:
+      213: 8168086425545476753
+    second: facility-grid-37
+  - first:
+      213: -8532639778654768125
+    second: facility-grid-38
+  - first:
+      213: -5142978796613918288
+    second: facility-grid-39
+  - first:
+      213: 4314337291284014851
+    second: facility-grid-40
+  - first:
+      213: -4099266770048991422
+    second: facility-grid-41
+  - first:
+      213: 4556616240990806149
+    second: facility-grid-42
+  - first:
+      213: 1083635491972326171
+    second: facility-grid-43
+  - first:
+      213: 6271074809062724405
+    second: facility-grid-44
+  - first:
+      213: 1429654986089449114
+    second: facility-grid-45
+  - first:
+      213: 6867746712773368946
+    second: facility-grid-46
+  - first:
+      213: 3661405220535306325
+    second: facility-grid-47
+  - first:
+      213: 852556150617051090
+    second: facility-grid-48
+  - first:
+      213: 510246706761980208
+    second: facility-grid-49
+  - first:
+      213: -6215054413163943051
+    second: facility-grid-50
+  - first:
+      213: -1718647177120642981
+    second: facility-grid-51
+  - first:
+      213: -2333130849467720277
+    second: facility-grid-52
+  - first:
+      213: -5922196570180660395
+    second: facility-grid-53
+  - first:
+      213: 3990678368389061452
+    second: facility-grid-54
+  - first:
+      213: -5389071099224484454
+    second: facility-grid-55
+  - first:
+      213: -101720314031104664
+    second: facility-grid-56
+  - first:
+      213: -4675370777050011505
+    second: facility-grid-57
+  - first:
+      213: -421176389072601592
+    second: facility-grid-58
+  - first:
+      213: 7483115414468788651
+    second: facility-grid-59
+  - first:
+      213: -2206634890124551759
+    second: facility-grid-60
+  - first:
+      213: 7108254321502866040
+    second: facility-grid-61
+  - first:
+      213: -8041841263826170161
+    second: facility-grid-62
+  - first:
+      213: -5005337145766752010
+    second: facility-grid-63
+  - first:
+      213: -5622743789047049050
+    second: facility-grid-64
+  - first:
+      213: 8856686771595171479
+    second: facility-grid-65
+  - first:
+      213: -8958458471952896891
+    second: facility-grid-66
+  - first:
+      213: 3751819409582157798
+    second: facility-grid-67
+  - first:
+      213: 1059908799108137703
+    second: facility-grid-68
+  - first:
+      213: 4360461462432512092
+    second: facility-grid-69
+  - first:
+      213: 8813339418406977475
+    second: facility-grid-70
+  - first:
+      213: 2559971585555447064
+    second: facility-grid-71
+  - first:
+      213: -2736949825378819290
+    second: facility-grid-72
+  - first:
+      213: -9207960781856441108
+    second: facility-grid-73
+  - first:
+      213: -2953249234367383825
+    second: facility-grid-74
+  - first:
+      213: 4620662806214398999
+    second: facility-grid-75
+  - first:
+      213: -8076385701590989901
+    second: facility-grid-76
+  - first:
+      213: -5494026029454502787
+    second: facility-grid-77
+  - first:
+      213: -3090643928738312086
+    second: facility-grid-78
+  - first:
+      213: -3539628305185751835
+    second: facility-grid-79
+  - first:
+      213: -2225448321316488488
+    second: facility-grid-80
+  - first:
+      213: -3510079950550271698
+    second: facility-grid-81
+  - first:
+      213: 4765909093268657279
+    second: facility-grid-82
+  - first:
+      213: 3381935830958015290
+    second: facility-grid-83
+  - first:
+      213: -297007397530719272
+    second: facility-grid-84
+  - first:
+      213: 7193684943140399447
+    second: facility-grid-85
+  - first:
+      213: -2802854759012455581
+    second: facility-grid-86
+  - first:
+      213: -701707143657599020
+    second: facility-grid-87
+  - first:
+      213: -7326560730703290711
+    second: facility-grid-88
+  - first:
+      213: -3656848363042832829
+    second: facility-grid-89
+  - first:
+      213: -8574625966715423538
+    second: facility-grid-90
+  - first:
+      213: -5447889852952140798
+    second: facility-grid-91
+  - first:
+      213: -4642635034793706823
+    second: facility-grid-92
+  - first:
+      213: -6729824946327716285
+    second: facility-grid-93
+  - first:
+      213: -8291211750223498213
+    second: facility-grid-94
+  - first:
+      213: -4521832472011897353
+    second: facility-grid-95
+  - first:
+      213: 5822401909452969257
+    second: facility-grid-96
+  - first:
+      213: 7081404492855776192
+    second: facility-grid-97
+  - first:
+      213: 5221922857327515210
+    second: facility-grid-98
+  - first:
+      213: 65492566309284301
+    second: facility-grid-99
+  - first:
+      213: 1993071172895472244
+    second: facility-grid-100
+  - first:
+      213: -6455595192018747684
+    second: facility-grid-101
+  - first:
+      213: 5268158496105087558
+    second: facility-grid-102
+  - first:
+      213: 5622413050490445745
+    second: facility-grid-103
+  - first:
+      213: 79314305651759068
+    second: facility-grid-104
+  - first:
+      213: 3893360963154200673
+    second: facility-grid-105
+  - first:
+      213: 8523541408712481482
+    second: facility-grid-106
+  - first:
+      213: 5260759010610995176
+    second: facility-grid-107
+  - first:
+      213: -9088401701430207181
+    second: facility-grid-108
+  - first:
+      213: -6506875656722485411
+    second: facility-grid-109
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: facility-grid-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac0833dcde0e60d0800000000000000
+      internalID: -3427785924783108949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac285bfe692a1400800000000000000
+      internalID: 295594282186189990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1600
+        width: 128
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86047acf1372d2eb0800000000000000
+      internalID: -4743091736905564056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1600
+        width: 128
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc89d21743699ed0800000000000000
+      internalID: -2406783368942744328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1600
+        width: 128
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2709395515f57e00800000000000000
+      internalID: 1042008360846165804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1728
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab9c77e0f8d0f7e0800000000000000
+      internalID: -1733647327350187103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1728
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab1b6fbe8339f590800000000000000
+      internalID: -7640018604667495506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6227f146f1153cd0800000000000000
+      internalID: -2579135462233398674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940c2d57728612aa0800000000000000
+      internalID: -6187549894340591543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-9
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8817cb081772ac5f0800000000000000
+      internalID: -735732220677033592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1664
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d698ecc1ad9a4e0800000000000000
+      internalID: -1969803544738829011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-11
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d08c0ae7e2158e90800000000000000
+      internalID: -7024187256540987176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-12
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b263a2e17131ab9a0800000000000000
+      internalID: -6216635345620290005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-13
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c6323d7a172b730800000000000000
+      internalID: 4013395183556324425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-14
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709838b5dfa3f8460800000000000000
+      internalID: 7246075185298901255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-15
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 1664
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b607b66f7d289b0800000000000000
+      internalID: -5079259976356041861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1408
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e1f5c7baf38c540800000000000000
+      internalID: 5028338989717724750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-17
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d4d3772270a9720800000000000000
+      internalID: 2853601158503419205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc32da2b2063f9a80800000000000000
+      internalID: -8457982189962976309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-19
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29993511597b3c1c0800000000000000
+      internalID: -4484538953062180462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-20
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1408
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cb655bdad945720800000000000000
+      internalID: 2834063434920147998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-21
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1408
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1795a35b3866a8f10800000000000000
+      internalID: 2272741677829085553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-22
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1344
+        width: 128
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d25cb6c894daf60800000000000000
+      internalID: 8047168976633277838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-23
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1344
+        width: 128
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc227fd86ff37560800000000000000
+      internalID: 7310467446042930352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-24
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1408
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f865d84c22eadfa40800000000000000
+      internalID: 5403666592264181391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-25
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1408
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2031a52630ed4870800000000000000
+      internalID: 8668831380922249260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-26
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1472
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7b417f79e9589b0800000000000000
+      internalID: -5078478629267785800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-27
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 1472
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4fd067bcf9604280800000000000000
+      internalID: -9061125916140183731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-28
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1408
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5323bc9d70824d5c0800000000000000
+      internalID: -4191681338991234507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-29
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 1408
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d006573c3f75c1380800000000000000
+      internalID: -8999221250925174771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-30
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1344
+        width: 128
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaac3b4c299620010800000000000000
+      internalID: 1153600533646527150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-31
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 1344
+        width: 128
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d64ddd922ac6a30800000000000000
+      internalID: 4209918052383616296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06de82ae65cb6be10800000000000000
+      internalID: 2213163348380937568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-33
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb196b89cb118e800800000000000000
+      internalID: 641782448613921212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-34
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239d19db3a4c64a50800000000000000
+      internalID: 6505102919322425650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-35
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be60602db74aae90800000000000000
+      internalID: -7013714592058544458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-36
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87486a0d58cf29f90800000000000000
+      internalID: -6948213623417830280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-37
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a0451e35fda5170800000000000000
+      internalID: 8168086425545476753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-38
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3043ae44459f59980800000000000000
+      internalID: -8532639778654768125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-39
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1267c780870a8b0800000000000000
+      internalID: -5142978796613918288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-40
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 307643878ea9fdb30800000000000000
+      internalID: 4314337291284014851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-41
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24fbaab679a7c17c0800000000000000
+      internalID: -4099266770048991422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-42
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 1216
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5806806445a5c3f30800000000000000
+      internalID: 4556616240990806149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-43
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 1216
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1324051db8d90f00800000000000000
+      internalID: 1083635491972326171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-44
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 1152
+        width: 256
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53395123055570750800000000000000
+      internalID: 6271074809062724405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-45
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 1152
+        width: 256
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a964a3d92a727d310800000000000000
+      internalID: 1429654986089449114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-46
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c96369f332f4f50800000000000000
+      internalID: 6867746712773368946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-47
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55884cc26acefc230800000000000000
+      internalID: 3661405220535306325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df8a9c4d43e4db00800000000000000
+      internalID: 852556150617051090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-49
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 960
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0395c582da2c41700800000000000000
+      internalID: 510246706761980208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-50
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ba3a3a0f0bfb9a0800000000000000
+      internalID: -6215054413163943051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-51
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b580f798f732628e0800000000000000
+      internalID: -1718647177120642981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-52
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad98f69add0f9fd0800000000000000
+      internalID: -2333130849467720277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-53
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 832
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5535858b89120dda0800000000000000
+      internalID: -5922196570180660395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-54
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 832
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b5aa025dcb16730800000000000000
+      internalID: 3990678368389061452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-55
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 832
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a959665436c2635b0800000000000000
+      internalID: -5389071099224484454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-56
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 960
+        width: 128
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d1cbfc9ed969ef0800000000000000
+      internalID: -101720314031104664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-57
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 960
+        width: 128
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8821b8ac0fbd1fb0800000000000000
+      internalID: -4675370777050011505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-58
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ebb8d3e4ea72af0800000000000000
+      internalID: -421176389072601592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-59
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba189ac72dd59d760800000000000000
+      internalID: 7483115414468788651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-60
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9942932457061e0800000000000000
+      internalID: -2206634890124551759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-61
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a405ee4a795a260800000000000000
+      internalID: 7108254321502866040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-62
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fce00916af3a56090800000000000000
+      internalID: -8041841263826170161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-63
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 896
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f05185a268798ab0800000000000000
+      internalID: -5005337145766752010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a411de705008f1b0800000000000000
+      internalID: -5622743789047049050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-65
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 576
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796d4dba1b549ea70800000000000000
+      internalID: 8856686771595171479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-66
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 576
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ca824db792da380800000000000000
+      internalID: -8958458471952896891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-67
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef6f8100e3211430800000000000000
+      internalID: 3751819409582157798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-68
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 640
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2c629ef6d85be00800000000000000
+      internalID: 1059908799108137703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-69
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 640
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c58f11de898738c30800000000000000
+      internalID: 4360461462432512092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-70
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 640
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf781781854f4a70800000000000000
+      internalID: 8813339418406977475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-71
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 576
+        width: 256
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d30200898d68320800000000000000
+      internalID: 2559971585555447064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-72
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 576
+        width: 256
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6236a3282a6640ad0800000000000000
+      internalID: -2736949825378819290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-73
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 576
+        width: 256
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cecf7bb6470c63080800000000000000
+      internalID: -9207960781856441108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-74
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 576
+        width: 256
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe67654e773f307d0800000000000000
+      internalID: -2953249234367383825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-75
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 576
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 714d4474754ef1040800000000000000
+      internalID: 4620662806214398999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-76
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 576
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b300a3bef9eaef80800000000000000
+      internalID: -8076385701590989901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-77
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 576
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d745d9f4f6c41c3b0800000000000000
+      internalID: -5494026029454502787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-78
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 576
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60d554c8b3db15d0800000000000000
+      internalID: -3090643928738312086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-79
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 576
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec3c786fc6b0eec0800000000000000
+      internalID: -3539628305185751835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8daf0fdea8e9d11e0800000000000000
+      internalID: -2225448321316488488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-81
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e29fa36d1e0b94fc0800000000000000
+      internalID: -3510079950550271698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-82
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f741518c119e32240800000000000000
+      internalID: 4765909093268657279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-83
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 448
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a330b6158bc0fee20800000000000000
+      internalID: 3381935830958015290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-84
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 448
+        width: 192
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dba4867851d0ebf0800000000000000
+      internalID: -297007397530719272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-85
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759a5fd875a15d360800000000000000
+      internalID: 7193684943140399447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-86
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 384
+        width: 128
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36bac0462724a19d0800000000000000
+      internalID: -2802854759012455581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-87
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 320
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df4fe512190346f0800000000000000
+      internalID: -701707143657599020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-88
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 320
+        width: 192
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae9a1d45d3d25a90800000000000000
+      internalID: -7326560730703290711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-89
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34efc53e9c3404dc0800000000000000
+      internalID: -3656848363042832829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-90
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec436141d1fc00980800000000000000
+      internalID: -8574625966715423538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-91
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 204255bfa053564b0800000000000000
+      internalID: -5447889852952140798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-92
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba7659980c029fb0800000000000000
+      internalID: -4642635034793706823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-93
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ef2911edbda92a0800000000000000
+      internalID: -6729824946327716285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-94
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14326687d2bfec80800000000000000
+      internalID: -8291211750223498213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-95
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 384
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f587eb03593f31c0800000000000000
+      internalID: -4521832472011897353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925108030b35dc050800000000000000
+      internalID: 5822401909452969257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-97
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3168b0ed3364260800000000000000
+      internalID: 7081404492855776192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-98
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a46df7bfb2ff77840800000000000000
+      internalID: 5221922857327515210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-99
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc92b4e542da8e000800000000000000
+      internalID: 65492566309284301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-100
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a71880cafc8ab10800000000000000
+      internalID: 1993071172895472244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-101
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdeb006406e1966a0800000000000000
+      internalID: -6455595192018747684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-102
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642ccc48d324c1940800000000000000
+      internalID: 5268158496105087558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-103
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfd00f61e2d60e40800000000000000
+      internalID: 5622413050490445745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-104
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd7daf5d0f7c91100800000000000000
+      internalID: 79314305651759068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-105
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168cd270b2ff70630800000000000000
+      internalID: 3893360963154200673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-106
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 128
+        width: 192
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acad3a660c3b94670800000000000000
+      internalID: 8523541408712481482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-107
+      rect:
+        serializedVersion: 2
+        x: 2816
+        y: 192
+        width: 64
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef576c8278f10940800000000000000
+      internalID: 5260759010610995176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-108
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 128
+        width: 64
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d52321ec28fd180800000000000000
+      internalID: -9088401701430207181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: facility-grid-109
+      rect:
+        serializedVersion: 2
+        x: 3328
+        y: 128
+        width: 64
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f6b6ba01fe2b5a0800000000000000
+      internalID: -6506875656722485411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6594e0fc1eb6bd14d9c15259e13b647d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      facilities_0: -7975041463470570343
+      facilities_1: -6289406375678998633
+      facilities_10: 1735890985079941896
+      facilities_100: -8006866254607288395
+      facilities_101: 692751561626065063
+      facilities_102: 586699690428137188
+      facilities_103: -7994722540792918859
+      facilities_104: -5674033605179802910
+      facilities_105: -1264243606608072815
+      facilities_106: -6584898674759643223
+      facilities_107: -2376072031489162068
+      facilities_108: 7704689102227978299
+      facilities_109: -3741572161919126929
+      facilities_11: -6075307969094005050
+      facilities_110: 7193722194555392316
+      facilities_111: 2706526466743263243
+      facilities_112: -3508131671900712635
+      facilities_113: -10893736192157700
+      facilities_114: -4084930405495394358
+      facilities_115: -3623192857541747204
+      facilities_116: -6817552235698015059
+      facilities_117: -586191238549503719
+      facilities_118: -372029345873371617
+      facilities_119: 7096401443966283051
+      facilities_12: -6818948739277701981
+      facilities_120: 3767356954492961709
+      facilities_121: -3848867019803369742
+      facilities_122: -732680830267357437
+      facilities_123: -5946041246834189213
+      facilities_124: -7144505619952465481
+      facilities_125: 4825345525404309319
+      facilities_126: 5379243487338279181
+      facilities_127: -7650785142288482347
+      facilities_128: 175848147511944863
+      facilities_129: -2903738610360468792
+      facilities_13: -694666609712251951
+      facilities_130: -8730440720479477145
+      facilities_131: 4702528179028938666
+      facilities_132: 6368324883886144445
+      facilities_133: 5684473597293619471
+      facilities_134: -3012399193724016867
+      facilities_135: 7510170746784642286
+      facilities_136: 155993630848370758
+      facilities_137: -4155401453686774582
+      facilities_138: 8063417315305732893
+      facilities_139: 733876000157921657
+      facilities_14: -6154939266015537391
+      facilities_140: 5960748205470937664
+      facilities_141: -2563605527929714338
+      facilities_142: -2775000205499902904
+      facilities_143: 7398566179596219999
+      facilities_144: 2018034097010780702
+      facilities_145: 8952481491830354829
+      facilities_146: -2578103803963351870
+      facilities_147: 4009253949459927859
+      facilities_148: 1908614461026548023
+      facilities_149: 9208539671158051010
+      facilities_15: -3003531193587007058
+      facilities_150: 4211283746568360895
+      facilities_151: -7490810319346724291
+      facilities_152: 4227656701652595253
+      facilities_153: -1821438986042613888
+      facilities_154: 4123291088271822891
+      facilities_155: 7088960875222686547
+      facilities_156: 7619854868195936595
+      facilities_157: 4926507577554202082
+      facilities_158: -7770085130775971461
+      facilities_159: 1508503338992307359
+      facilities_16: 4706413153196512604
+      facilities_160: -4435337415936478302
+      facilities_161: -4144107670462315188
+      facilities_162: -3646056644954043869
+      facilities_163: 8012172847157598844
+      facilities_164: 3579514395106058553
+      facilities_165: -374006055779798704
+      facilities_166: -8829342640932677834
+      facilities_167: -6777357478844842434
+      facilities_168: -3384939130109719853
+      facilities_169: -2887009725969674728
+      facilities_17: -8603163308946632062
+      facilities_18: 7287683365439207664
+      facilities_19: -3226488608150799021
+      facilities_2: 5649116178388704523
+      facilities_20: -330812595675548645
+      facilities_21: -1147759296020651366
+      facilities_22: 7236750385741127769
+      facilities_23: -1862723024323407742
+      facilities_24: 1192479512340312168
+      facilities_25: -7634987725329609962
+      facilities_26: 3835678382971197991
+      facilities_27: 2054329926822913663
+      facilities_28: 1002826310610906417
+      facilities_29: -965841885231190044
+      facilities_3: 2985389110264282671
+      facilities_30: -2332898745911626982
+      facilities_31: -7037902709168665760
+      facilities_32: -9172879981997303241
+      facilities_33: 8445721591087125975
+      facilities_34: 44311621794245202
+      facilities_35: 2303265740896580313
+      facilities_36: -8602098889974552996
+      facilities_37: 1884032509438733845
+      facilities_38: -6812726709036493366
+      facilities_39: -845310422648001143
+      facilities_4: 8761674552493136708
+      facilities_40: -6414853711849555333
+      facilities_41: 5587321676914703094
+      facilities_42: 5021724314725093922
+      facilities_43: 6991016635804822656
+      facilities_44: 6138152810605395733
+      facilities_45: -1736512169268150967
+      facilities_46: 364375382228715128
+      facilities_47: 3985965220417179469
+      facilities_48: 7387895807149394852
+      facilities_49: 8095708580745191395
+      facilities_5: 2810121395423717714
+      facilities_50: -2937303836994090881
+      facilities_51: -1200068472942335846
+      facilities_52: -4039571400894475175
+      facilities_53: 509568055234013489
+      facilities_54: 8431426665256933274
+      facilities_55: -6302034969199353342
+      facilities_56: -4653958932182682151
+      facilities_57: -6808069143332140755
+      facilities_58: 241052500252534672
+      facilities_59: -747002860024411345
+      facilities_6: 9179162360807560000
+      facilities_60: 2085190048168064877
+      facilities_61: -8517978246936984273
+      facilities_62: -3125982195439931126
+      facilities_63: 1172918406161298488
+      facilities_64: -4588736859266414947
+      facilities_65: -6543542645208826099
+      facilities_66: -7536000125836257577
+      facilities_67: 9091924890008381140
+      facilities_68: 2838264097265823088
+      facilities_69: 8454779303470167533
+      facilities_7: 4235528667110798544
+      facilities_70: 1907110240283680040
+      facilities_71: 8811050534524010329
+      facilities_72: -5685239901104654016
+      facilities_73: -4941355309966353370
+      facilities_74: -675251070513165731
+      facilities_75: -4464247046175864255
+      facilities_76: -5989344997796805919
+      facilities_77: 2236041881933534412
+      facilities_78: -7498219740253875300
+      facilities_79: 7772394651162593923
+      facilities_8: -9095477110743437270
+      facilities_80: -5846028158513562628
+      facilities_81: 2455037832122184823
+      facilities_82: 3271920630154967596
+      facilities_83: -6143521069707787294
+      facilities_84: 9127972560587757307
+      facilities_85: 657812878004167940
+      facilities_86: 8068654080348009244
+      facilities_87: -5391530774378527160
+      facilities_88: 3087230407094853996
+      facilities_89: 8155630476170304546
+      facilities_9: 294364818280762034
+      facilities_90: -7186346829385548604
+      facilities_91: 5809739137152262308
+      facilities_92: 2466845618221706614
+      facilities_93: -819219845322835397
+      facilities_94: -4103254319724258870
+      facilities_95: -1215459963439826024
+      facilities_96: -248227595800296915
+      facilities_97: 1486191576340424410
+      facilities_98: -2017289812444121428
+      facilities_99: -5197299718902152461
+      facility-grid-0: -3427785924783108949
+      facility-grid-1: 295594282186189990
+      facility-grid-10: -1969803544738829011
+      facility-grid-100: 1993071172895472244
+      facility-grid-101: -6455595192018747684
+      facility-grid-102: 5268158496105087558
+      facility-grid-103: 5622413050490445745
+      facility-grid-104: 79314305651759068
+      facility-grid-105: 3893360963154200673
+      facility-grid-106: 8523541408712481482
+      facility-grid-107: 5260759010610995176
+      facility-grid-108: -9088401701430207181
+      facility-grid-109: -6506875656722485411
+      facility-grid-11: -7024187256540987176
+      facility-grid-12: -6216635345620290005
+      facility-grid-13: 4013395183556324425
+      facility-grid-14: 7246075185298901255
+      facility-grid-15: -5079259976356041861
+      facility-grid-16: 5028338989717724750
+      facility-grid-17: 2853601158503419205
+      facility-grid-18: -8457982189962976309
+      facility-grid-19: -4484538953062180462
+      facility-grid-2: -4743091736905564056
+      facility-grid-20: 2834063434920147998
+      facility-grid-21: 2272741677829085553
+      facility-grid-22: 8047168976633277838
+      facility-grid-23: 7310467446042930352
+      facility-grid-24: 5403666592264181391
+      facility-grid-25: 8668831380922249260
+      facility-grid-26: -5078478629267785800
+      facility-grid-27: -9061125916140183731
+      facility-grid-28: -4191681338991234507
+      facility-grid-29: -8999221250925174771
+      facility-grid-3: -2406783368942744328
+      facility-grid-30: 1153600533646527150
+      facility-grid-31: 4209918052383616296
+      facility-grid-32: 2213163348380937568
+      facility-grid-33: 641782448613921212
+      facility-grid-34: 6505102919322425650
+      facility-grid-35: -7013714592058544458
+      facility-grid-36: -6948213623417830280
+      facility-grid-37: 8168086425545476753
+      facility-grid-38: -8532639778654768125
+      facility-grid-39: -5142978796613918288
+      facility-grid-4: 1042008360846165804
+      facility-grid-40: 4314337291284014851
+      facility-grid-41: -4099266770048991422
+      facility-grid-42: 4556616240990806149
+      facility-grid-43: 1083635491972326171
+      facility-grid-44: 6271074809062724405
+      facility-grid-45: 1429654986089449114
+      facility-grid-46: 6867746712773368946
+      facility-grid-47: 3661405220535306325
+      facility-grid-48: 852556150617051090
+      facility-grid-49: 510246706761980208
+      facility-grid-5: -1733647327350187103
+      facility-grid-50: -6215054413163943051
+      facility-grid-51: -1718647177120642981
+      facility-grid-52: -2333130849467720277
+      facility-grid-53: -5922196570180660395
+      facility-grid-54: 3990678368389061452
+      facility-grid-55: -5389071099224484454
+      facility-grid-56: -101720314031104664
+      facility-grid-57: -4675370777050011505
+      facility-grid-58: -421176389072601592
+      facility-grid-59: 7483115414468788651
+      facility-grid-6: -7640018604667495506
+      facility-grid-60: -2206634890124551759
+      facility-grid-61: 7108254321502866040
+      facility-grid-62: -8041841263826170161
+      facility-grid-63: -5005337145766752010
+      facility-grid-64: -5622743789047049050
+      facility-grid-65: 8856686771595171479
+      facility-grid-66: -8958458471952896891
+      facility-grid-67: 3751819409582157798
+      facility-grid-68: 1059908799108137703
+      facility-grid-69: 4360461462432512092
+      facility-grid-7: -2579135462233398674
+      facility-grid-70: 8813339418406977475
+      facility-grid-71: 2559971585555447064
+      facility-grid-72: -2736949825378819290
+      facility-grid-73: -9207960781856441108
+      facility-grid-74: -2953249234367383825
+      facility-grid-75: 4620662806214398999
+      facility-grid-76: -8076385701590989901
+      facility-grid-77: -5494026029454502787
+      facility-grid-78: -3090643928738312086
+      facility-grid-79: -3539628305185751835
+      facility-grid-8: -6187549894340591543
+      facility-grid-80: -2225448321316488488
+      facility-grid-81: -3510079950550271698
+      facility-grid-82: 4765909093268657279
+      facility-grid-83: 3381935830958015290
+      facility-grid-84: -297007397530719272
+      facility-grid-85: 7193684943140399447
+      facility-grid-86: -2802854759012455581
+      facility-grid-87: -701707143657599020
+      facility-grid-88: -7326560730703290711
+      facility-grid-89: -3656848363042832829
+      facility-grid-9: -735732220677033592
+      facility-grid-90: -8574625966715423538
+      facility-grid-91: -5447889852952140798
+      facility-grid-92: -4642635034793706823
+      facility-grid-93: -6729824946327716285
+      facility-grid-94: -8291211750223498213
+      facility-grid-95: -4521832472011897353
+      facility-grid-96: 5822401909452969257
+      facility-grid-97: 7081404492855776192
+      facility-grid-98: 5221922857327515210
+      facility-grid-99: 65492566309284301
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

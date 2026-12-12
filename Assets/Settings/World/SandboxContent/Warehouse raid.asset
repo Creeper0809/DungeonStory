@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf017b997df44dc99ba03bcd3d42ee6, type: 3}
+  m_Name: Warehouse raid
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.WarehousePlunderObjectiveSO
+  id: warehouse-raid
+  label: Loot the warehouse and retreat with its stock
+  windup: 1
+  workTask: {fileID: 11400000, guid: 0132510ad0e1caf4c9935a74e5b8360e, type: 2}
+  outcomePerformance: {fileID: 11400000, guid: 61810308f76bcc94eb4168ffcb5d6142, type: 2}
+  item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+  units: 2

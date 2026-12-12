@@ -1,0 +1,12 @@
+#silhouette-toolbar { flex-direction: row; padding: 6px; }
+#silhouette-rig { flex-grow: 1; }
+#silhouette-main { flex-direction: row; flex-grow: 1; }
+#silhouette-sidebar { width: 260px; padding: 12px; background-color: rgb(43, 46, 49); }
+#silhouette-sidebar Button { margin-top: 8px; height: 26px; }
+#silhouette-sidebar .unity-base-field { margin-bottom: 10px; }
+#silhouette-sidebar Label { white-space: normal; }
+#silhouette-canvas { flex-grow: 1; min-width: 280px; background-color: rgb(20, 25, 28); }
+#silhouette-title { font-size: 18px; margin-bottom: 12px; -unity-font-style: bold; }
+#silhouette-help { margin-top: 14px; margin-bottom: 16px; color: rgb(175, 186, 194); }
+#silhouette-mapping { margin-top: 12px; color: rgb(190, 211, 219); }
+#silhouette-error { margin: 8px; }

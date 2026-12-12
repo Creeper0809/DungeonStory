@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DungeonStory · 어셈블리 간 API 호출</title>
+<style>
+:root{color-scheme:light;--ink:#182d34;--weak:#496269;--line:#ccd7d3;--paper:#f6f6ef;--teal:#12544f}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.56 "Malgun Gothic",system-ui,sans-serif}
+header{background:#133b42;color:#f4fbf5;padding:22px max(4vw,20px) 25px}header a{color:#bde8d8}header h1{font-size:clamp(26px,3.2vw,44px);letter-spacing:-.07em;margin:10px 0 4px;line-height:1.2}
+header p{margin:6px 0 0;color:#d7e8e4}main{max-width:1600px;margin:auto;padding:22px max(3vw,16px) 42px}
+a{color:var(--teal);text-underline-offset:3px}button,select,input{font:inherit;color:inherit}
+button{background:#fff;border:1px solid #9caeaa;border-radius:5px;padding:5px 12px;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #cf7419;outline-offset:2px}
+.stats{display:flex;gap:20px 48px;flex-wrap:wrap;margin:0 0 20px}.stats div{display:flex;flex-direction:column}.stats dt{font-size:13px;color:var(--weak)}.stats dd{font-size:25px;font-weight:700;margin:0;line-height:1.25;font-variant-numeric:tabular-nums}
+.filters{display:grid;grid-template-columns:minmax(175px,1.25fr) minmax(150px,1fr) minmax(150px,1fr) minmax(145px,.85fr) auto;gap:10px;align-items:end;background:white;border:1px solid var(--line);padding:14px;border-radius:8px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:bold}label input,label select{font-size:14px;font-weight:400;border:1px solid #a6b7b1;border-radius:4px;height:37px;padding:5px 8px;min-width:0;background:white}.filters button{height:37px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:17px 0 8px}.bar p{margin:0;color:var(--weak)}nav.pager{display:flex;align-items:center;gap:9px;font-size:13px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:7px;background:#fff}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}th{text-align:left;background:#e9eee8;color:#254744;padding:8px}td{vertical-align:top;border-top:1px solid #dce3de;padding:9px 8px;overflow-wrap:anywhere}
+th:nth-child(1){width:18%}th:nth-child(2){width:52%}th:nth-child(3){width:18%}th:nth-child(4){width:12%}
+.asm{color:var(--weak);font-family:ui-monospace,Consolas,monospace;font-size:12px}.sig{display:block;font:13px/1.5 Consolas,ui-monospace,monospace;color:#0d3633}
+.rowbtn{font-size:13px;padding:3px 7px}.number{font-variant-numeric:tabular-nums}.source{font-size:12px;color:#546d70;overflow-wrap:anywhere}.subrow td{background:#f0f5ef;padding:12px 15px}
+.callerlist{padding:0;margin:6px 0 0;list-style:none}.callerlist li{margin:0;padding:5px 0;border-top:1px solid #d2ded6}.purpose{color:#625626;font-size:12px;font-weight:bold}
+details.notes{margin:20px 0 0;background:#edf0e9;border:1px solid var(--line);border-radius:6px;padding:10px 14px}summary{cursor:pointer;font-weight:bold}.notes ul{margin:9px 0;padding-left:21px}.notes li{margin:4px 0}
+@media(max-width:950px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}.filters button{justify-self:start}.stats{gap:12px 24px}table{min-width:660px}}
+@media(max-width:530px){main{padding:14px 10px 30px}.stats dd{font-size:20px}.filters{padding:10px;gap:7px}.bar{gap:5px}}
+</style>
+</head>
+<body>
+<header><a href="world-api.html">모듈과 API로 돌아가기</a><h1>어셈블리 간 API 호출</h1>
+<p>게임 소유 DLL에서 다른 게임 어셈블리의 어떤 멤버를 부르는지 확인합니다. 호출 메서드 수를 누르면 소스 위치와 개별 호출자를 볼 수 있습니다.</p></header>
+<main>
+<dl class="stats"><div><dt>검사한 DLL</dt><dd id="dlls">…</dd></div><div><dt>호출 측 메서드</dt><dd id="callers">…</dd></div><div><dt>수신 API 멤버</dt><dd id="members">…</dd></div><div><dt>교차 호출 지점</dt><dd id="sites">…</dd></div></dl>
+<section class="filters" aria-label="호출 관계 검색">
+<label>클래스·메서드·경로 검색<input id="query" type="search" placeholder="예: TryTransferTo" autocomplete="off"></label>
+<label>호출 어셈블리<select id="from"><option value="">전체</option></select></label>
+<label>수신 어셈블리<select id="to"><option value="">전체</option></select></label>
+<label>호출자 문맥<select id="context"><option value="">전체</option><option value="0">런타임</option><option value="1">Editor</option><option value="2">런타임 QA</option><option value="3">Editor QA</option></select></label>
+<button id="clear" type="button">초기화</button></section>
+<div class="bar"><p id="status" role="status">오프라인 호출 자료를 여는 중입니다.</p><nav class="pager" aria-label="결과 페이지"><button id="prev" disabled>이전</button><span id="page"></span><button id="next" disabled>다음</button></nav></div>
+<div class="tablewrap"><table><thead><tr><th>호출 어셈블리</th><th>수신 어셈블리 · API</th><th>호출 메서드</th><th>IL 지점</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details class="notes"><summary>집계 범위와 읽는 방법</summary><ul>
+<li id="stamp"></li>
+<li><code>Assets/Scripts</code>, <code>Assets/Editor</code>, <code>Assets/Tests</code> 안의 asmdef와 기본 Assembly-CSharp 계열 DLL을 검사했습니다. 기본 어셈블리의 선언은 PDB에서 세 경로 안의 소스가 확인될 때 포함했습니다. 자동 생성 멤버는 선언 타입의 소스 경로를 이어받을 수 있습니다. 파일 내 여러 부분 선언은 메서드에 연결된 경로를 우선합니다.</li>
+<li>각 행은 한 호출 어셈블리와 한 수신 API의 조합입니다. <code>call</code>, <code>callvirt</code>, <code>newobj</code>, <code>jmp</code>가 가리키는 메서드 정의를 해석해 서로 다른 게임 소유 어셈블리 사이의 지점만 셌습니다. 같은 호출자 안에서 같은 API를 두 번 부르면 메서드는 하나, 지점은 둘입니다. 생성자와 속성 접근자도 포함합니다.</li>
+<li>런타임·Editor는 DLL의 플랫폼 설정으로 구분했습니다. QA 표시는 테스트 어셈블리, Tests·QA 소스 디렉터리, Tests·Verification·Benchmark·DebugScenarios·AuditBatch 등의 파일명에 근거합니다. 조건부 컴파일과 혼합 파일 때문에 QA 분류에는 누락이 있을 수 있습니다.</li>
+<li>현재 Editor 컴파일 산출물의 정적 참조를 기록했습니다. 실행 횟수, 가상 호출의 실제 구현, 리플렉션, 델리게이트 구독 이후의 호출, Unity 메시지·직렬화 연결과 같은 어셈블리 내부 호출은 별도 확인이 필요합니다. 외부 패키지 및 Unity 엔진의 호출도 범위에서 제외했습니다. 파일 옆 줄 번호는 PDB에 남은 메서드 첫 소스 위치이며 변경된 소스에서는 어긋날 수 있습니다.</li>
+<li id="coverage"></li></ul></details>
+</main>
+<script src="assembly-calls.data.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),num=n=>n.toLocaleString('ko-KR');
+const textNode=(tag,s,cls)=>{const x=document.createElement(tag);x.textContent=s;if(cls)x.className=cls;return x;};
+const contexts=['런타임','Editor','런타임 QA','Editor QA'];
+let D, fromText, toText, groups=[], page=0, timer;const pageSize=45;
+function kind(row){return D.assemblies[row[0]][2]+2*row[4];}
+function searchable(row){return [D.assemblies[row[0]][0],row[1],D.files[row[2]]].join(' ').toLowerCase();}
+function source(row,dest){const file=D.files[row[2]];if(!file)return;
+ const a=textNode('a',file+(row[3]?' · '+row[3]+'행':''),'source');
+ a.href='../../../'+file.split('/').map(encodeURIComponent).join('/');a.target='_blank';a.rel='noopener';dest.append(a);}
+function search(){if(!D)return;const from=el('from').value,to=el('to').value,ctx=el('context').value;
+ const words=el('query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const map=new Map();let count=0,matched=0;
+ for(const [a,b,n] of D.edges){const c=D.callers[a],m=D.members[b];
+  if((from!==''&&c[0]!==+from)||(to!==''&&m[0]!==+to)||(ctx!==''&&kind(c)!==+ctx))continue;
+  if(words.length&&!words.every(w=>fromText[a].includes(w)||toText[b].includes(w)))continue;
+  const key=c[0]*D.members.length+b;let g=map.get(key);
+  if(!g){g={a:c[0],b,n:0,refs:[]};map.set(key,g);}g.n+=n;g.refs.push([a,n]);count+=n;matched++;
+ }
+ groups=Array.from(map.values()).sort((a,b)=>b.n-a.n||a.a-b.a||a.b-b.b);page=0;
+ el('status').textContent='관계 '+num(groups.length)+'개 · 메서드와 API 연결 '+num(matched)+'개 · IL 지점 '+num(count)+'개';draw();}
+function showCallers(row,g){
+ const detail=document.createElement('tr');detail.className='subrow';const cell=detail.insertCell();cell.colSpan=4;const list=document.createElement('ul');list.className='callerlist';cell.append(list);
+ const refs=g.refs.slice().sort((a,b)=>b[1]-a[1]||a[0]-b[0]);let shown=0;const more=textNode('button','호출자 더 보기','rowbtn');cell.append(more);
+ function append(){const end=Math.min(refs.length,shown+35);for(;shown<end;shown++){const [i,count]=refs[shown],c=D.callers[i];const li=document.createElement('li');
+  li.append(textNode('span',contexts[kind(c)]+' · '+num(count)+'개 지점','purpose'),textNode('span',c[1],'sig'));source(c,li);list.append(li);}
+  more.hidden=shown>=refs.length;if(!more.hidden)more.textContent='호출자 더 보기 ('+num(refs.length-shown)+'개 남음)';}
+ more.onclick=append;append();row.after(detail);return detail;}
+function draw(){
+ const pages=Math.max(1,Math.ceil(groups.length/pageSize));const rows=el('rows');rows.replaceChildren();el('page').textContent=(page+1)+' / '+num(pages);
+ el('prev').disabled=page===0;el('next').disabled=page+1>=pages;
+ if(!groups.length){const r=rows.insertRow(),c=r.insertCell();c.colSpan=4;c.textContent='조건에 맞는 교차 호출이 없습니다.';return;}
+ for(const g of groups.slice(page*pageSize,(page+1)*pageSize)){const r=rows.insertRow(),member=D.members[g.b];
+  r.insertCell().append(textNode('span',D.assemblies[g.a][0],'asm'));
+  const target=r.insertCell();target.append(textNode('span',D.assemblies[member[0]][0]+' · '+contexts[kind(member)],'asm'),textNode('span',member[1],'sig'));source(member,target);
+  let detail=null;const btn=textNode('button',num(g.refs.length)+'개 보기','rowbtn');btn.setAttribute('aria-expanded','false');r.insertCell().append(btn);
+  btn.onclick=()=>{if(detail){detail.remove();detail=null;}else detail=showCallers(r,g);btn.setAttribute('aria-expanded',String(!!detail));};
+  r.insertCell().append(textNode('span',num(g.n),'number'));}
+}
+async function init(){
+ const binary=atob(window.worldAssemblyCallsGzip);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ D=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();delete window.worldAssemblyCallsGzip;
+ fromText=D.callers.map(searchable);toText=D.members.map(searchable);
+ for(const id of ['from','to'])D.assemblies.forEach((a,i)=>el(id).append(new Option(a[0],i)));
+ el('dlls').textContent=num(D.assemblies.length);el('callers').textContent=num(D.callers.length);el('members').textContent=num(D.members.length);el('sites').textContent=num(D.instructions);
+ el('stamp').textContent='수집 '+D.captured+' · DLL 최종 수정 '+D.oldest+' ~ '+D.newest+' (수집 PC 현지 시각).';
+ el('coverage').textContent='해석하지 못한 후보 IL 지점 '+num(D.unresolved)+'개. 기본 어셈블리에서 소유 소스를 확인하지 못해 제외한 메서드 본문 '+num(D.excludedDefaultCaller)+'개, 수신 측 제외 지점 '+num(D.excludedDefaultTarget)+'개. DLL이 없는 대상 asmdef '+num(D.missing.length)+'개'+(D.missing.length?' ('+D.missing.join(', ')+')':'')+'.';
+ ['from','to','context'].forEach(id=>el(id).onchange=search);el('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(search,140);};
+ el('clear').onclick=()=>{for(const id of ['from','to','context','query'])el(id).value='';search();};
+ el('prev').onclick=()=>{page--;draw();};el('next').onclick=()=>{page++;draw();};search();
+}
+init().catch(e=>{el('status').textContent='자료를 열 수 없습니다. HTML과 assembly-calls.data.js를 같은 폴더에 두고 최신 Edge·Chrome·Firefox에서 여세요. '+e.message;});
+</script>
+</body>
+</html>

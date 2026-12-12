@@ -1,0 +1,6 @@
+{
+  "name": "DungeonStory.World.Medicine",
+  "rootNamespace": "DungeonStory.World.Medicine",
+  "references": ["DungeonStory.World.Inventory", "DungeonStory.World.Actors", "DungeonStory.World.Residents", "DungeonStory.World.ContentDefinitions", "DungeonStory.World.Grid"],
+  "autoReferenced": false
+}

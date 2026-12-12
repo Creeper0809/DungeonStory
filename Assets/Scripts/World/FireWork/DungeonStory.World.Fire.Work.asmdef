@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Fire.Work",
+  "rootNamespace": "DungeonStory.World.Fire.Work",
+  "references": ["DungeonStory.World.Fire", "DungeonStory.World.Grid", "DungeonStory.World.Residents", "DungeonStory.World.Inventory", "DungeonStory.World.Hauling"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

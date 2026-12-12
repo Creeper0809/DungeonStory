@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "anchor_kind": "virtual_ground_hover",
+  "anchor_top_left_px": [
+    64,
+    124
+  ],
+  "pixel_canvas": [
+    128,
+    128
+  ],
+  "pivot_bottom_left_normalized": [
+    0.5,
+    0.03125
+  ],
+  "feet_required": false,
+  "human_body_fit": false,
+  "use_alpha_bbox_as_ground": false,
+  "apply_original_cel_offset": false
+}

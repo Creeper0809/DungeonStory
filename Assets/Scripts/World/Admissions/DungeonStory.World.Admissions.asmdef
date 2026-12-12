@@ -1,0 +1,20 @@
+{
+  "name": "DungeonStory.World.Admissions",
+  "rootNamespace": "DungeonStory.World.Runtime",
+  "references": [
+    "DungeonStory.World.Workforce",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Custody",
+    "DungeonStory.World.Shops",
+    "DungeonStory.World.Defense",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Travel",
+    "DungeonStory.World.WorldMap",
+    "DungeonStory.World.Trade",
+    "DungeonStory.World.PatronJourneys",
+    "DungeonStory.World.Expeditions"
+  ],
+  "autoReferenced": false
+}

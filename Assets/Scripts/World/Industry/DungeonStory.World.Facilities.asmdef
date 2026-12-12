@@ -1,0 +1,26 @@
+{
+  "name": "DungeonStory.World.Facilities",
+  "rootNamespace": "DungeonStory.World.Industry",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Hauling",
+    "DungeonStory.World.FacilityNetworks",
+    "DungeonStory.World.Construction",
+    "DungeonStory.World.Construction.Authoring",
+    "DungeonStory.World.Production",
+    "DungeonStory.World.Shops",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Custody",
+    "DungeonStory.World.Defense",
+    "DungeonStory.World.Defense.Authoring",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Cultivation",
+    "DungeonStory.World.Fire",
+    "DungeonStory.World.Fire.Authoring",
+    "DungeonStory.World.ResourceSites",
+    "DungeonStory.World.Liquids"
+  ],
+  "autoReferenced": false
+}

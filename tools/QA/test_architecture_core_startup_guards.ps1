@@ -12,7 +12,7 @@ $qaPrefixes = @(
     'if ($ExecuteMethod -eq ''GameWorldLineageDebugScenarios.RequestCharacterRestoreLifetimeForBatch'') {',
     'if ($ExecuteMethod -eq ''GameWorldLineageDebugScenarios.RequestRestoreOutcomeForBatch'') {',
     'if ($ExecuteMethod -eq ''PhysicalItemLogisticsPlayModeVerifier.RequestDestructiveDrainPreparedOutputForBatch'') {',
-    'if ($Mode -ne ''edit'' -and $ExecuteMethod -notin @(',
+    'if ($Mode -ne ''edit'' -and $ExecuteMethod -ne ''DungeonGameplayPerformanceProbe.RunOperationalPlayer''',
     'if ($PSBoundParameters.ContainsKey(''SerializedStartup''))'
 )
 $qaGuardTexts = foreach ($qaPrefix in $qaPrefixes) {
@@ -31,7 +31,7 @@ param(
     [string]$ExecuteMethod, [string]$OutputDirectory, [string]$Mode = 'edit',
     [string]$UnityExecutable, [switch]$SerializedStartup,
     [switch]$U0T01FacilityShop, [switch]$U0T02Fulfillment,
-    [switch]$U0E09EnvironmentExposure, [switch]$U0E11Capture,
+    [switch]$U0E09EnvironmentExposure, [switch]$U0E11Capture, [switch]$TerminalDeathSave,
     [string]$CampaignResumeWorld
 )
 '@
@@ -247,6 +247,9 @@ $qaCases = @(
     @{ Name='consumable execution prefix'; Allowed=$false; Parameters=@{ ExecuteMethod=($qaConsumableExecution+'Extra'); Mode='edit'; SerializedStartup=$true } },
     @{ Name='unowned entry'; Allowed=$false; Parameters=@{ ExecuteMethod='Unknown.Run'; Mode='edit'; SerializedStartup=$true } },
     @{ Name='existing world'; Allowed=$true; Parameters=@{ ExecuteMethod=$qaWorld; Mode='play'; SerializedStartup=$true } },
+    @{ Name='terminal death serialized'; Allowed=$true; Parameters=@{ ExecuteMethod='DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch'; Mode='play'; SerializedStartup=$true; TerminalDeathSave=$true } },
+    @{ Name='terminal death wrong mode'; Allowed=$false; Parameters=@{ ExecuteMethod='DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch'; Mode='edit'; SerializedStartup=$true; TerminalDeathSave=$true } },
+    @{ Name='terminal death extra selector'; Allowed=$false; Parameters=@{ ExecuteMethod='DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch'; Mode='play'; SerializedStartup=$true; TerminalDeathSave=$true; U0E11Capture=$true } },
     @{ Name='world wrong mode'; Allowed=$false; Parameters=@{ ExecuteMethod=$qaWorld; Mode='edit'; SerializedStartup=$true } },
     @{ Name='existing crop'; Allowed=$true; Parameters=@{ ExecuteMethod=$qaCrop; Mode='edit'; SerializedStartup=$true } },
     @{ Name='crop extra selector'; Allowed=$false; Parameters=@{ ExecuteMethod=$qaCrop; Mode='edit'; SerializedStartup=$true; U0T02Fulfillment=$true } }
@@ -255,8 +258,9 @@ foreach ($qaCase in $qaCases) {
     $qaParameters = $qaCase.Parameters.Clone()
     $qaParameters.OutputDirectory = 'not-accessed-by-pure-guard-test'
     $qaAccepted = $true
+    $qaFailure = ''
     try { & $qaGuardFunction @qaParameters }
-    catch { $qaAccepted = $false }
-    if ($qaAccepted -ne $qaCase.Allowed) { throw "Startup guard mismatch: $($qaCase.Name)" }
+    catch { $qaAccepted = $false; $qaFailure = $_.Exception.Message }
+    if ($qaAccepted -ne $qaCase.Allowed) { throw "Startup guard mismatch: $($qaCase.Name); $qaFailure" }
 }
 Write-Output "ARCHITECTURE_CORE_STARTUP_GUARDS=PASS; cases=$($qaCases.Count); native/Unity execution=NONE"

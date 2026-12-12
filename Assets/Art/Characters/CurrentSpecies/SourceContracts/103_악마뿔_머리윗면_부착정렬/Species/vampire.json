@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "id": "vampire",
+  "base_body": "female94",
+  "skin_palette_lookup": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    23,
+    31,
+    12,
+    14,
+    15,
+    7,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "hair_palette_lookup": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    29,
+    3,
+    4,
+    20,
+    30,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "eye_palette_lookup": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    22,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "layers": [
+    {
+      "name": "Hand_far",
+      "rgba": "Shared/Base/Hand_far.png",
+      "palette_mode": "skin",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": false,
+      "role": "part"
+    },
+    {
+      "name": "Face",
+      "rgba": "Shared/Base/Face.png",
+      "palette_mode": "skin",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "part"
+    },
+    {
+      "name": "Body",
+      "rgba": "Shared/Base/Body.png",
+      "palette_mode": "skin",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "part"
+    },
+    {
+      "name": "Shoes",
+      "rgba": "Shared/Clothes/Shoes.png",
+      "palette_mode": "fixed",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "clothing"
+    },
+    {
+      "name": "Pants",
+      "rgba": "Shared/Clothes/Pants.png",
+      "palette_mode": "fixed",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "clothing"
+    },
+    {
+      "name": "Top",
+      "rgba": "Shared/Clothes/Top.png",
+      "palette_mode": "fixed",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "clothing"
+    },
+    {
+      "name": "Hair",
+      "rgba": "Shared/Base/Hair.png",
+      "palette_mode": "hair",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "part"
+    },
+    {
+      "name": "Eyes",
+      "rgba": "Shared/Base/Eyes.png",
+      "palette_mode": "eye",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "part"
+    },
+    {
+      "name": "Fangs",
+      "rgba": "Parts/vampire/Fangs.png",
+      "palette_mode": "fixed",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "part"
+    },
+    {
+      "name": "Hair_ornament",
+      "rgba": "Parts/vampire/Hair_ornament.png",
+      "palette_mode": "fixed",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true,
+      "role": "part"
+    },
+    {
+      "name": "Hand_near",
+      "rgba": "Shared/Base/Hand_near.png",
+      "palette_mode": "skin",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": false,
+      "role": "part"
+    }
+  ]
+}

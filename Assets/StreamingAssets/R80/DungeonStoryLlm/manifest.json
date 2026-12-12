@@ -362,7 +362,7 @@
     },
     {
       "file": "r80_game_bridge.py",
-      "sha256": "e0d34b5ca281d969f1a4d85867f7be6407f0b3d7b22fa176f5cce1709013b586"
+      "sha256": "273f2972e8bec2a2d96180df87568d031d1eb093779945e0b5c6f5528bc58278"
     },
     {
       "file": "recipe/aligned_language_view.py",
@@ -533,5 +533,5 @@
       "sha256": "ef38d87646636141bd0f5e218a6a85452e08fb7dee30d4d3a2829a7aa6dc523d"
     }
   ],
-  "sharedContextTokens": 12288
+  "sharedContextTokens": 16384
 }

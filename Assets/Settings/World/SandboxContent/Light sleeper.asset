@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a9b59ee425a4853a6b23db1952ae235, type: 3}
+  m_Name: Light sleeper
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentTraitSO
+  id: trait:light-sleeper
+  label: "\uC595\uC740 \uC7A0"
+  description: 
+  effects:
+  - {fileID: 11400000, guid: 98b3ae39c3774ac59099e8594aa0dfcf, type: 2}
+  - {fileID: 11400000, guid: 0c6c201997b54a4786ed339018ea9a87, type: 2}
+  conditionalEffects: []

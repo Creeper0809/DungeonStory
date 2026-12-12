@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Intelligence",
+  "rootNamespace": "DungeonStory.World.Intelligence",
+  "references": ["DungeonStory.World.WorldMap"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

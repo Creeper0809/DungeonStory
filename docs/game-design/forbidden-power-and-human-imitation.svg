@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1290" viewBox="0 0 1600 1290"><rect width="1600" height="1290" fill="#F4F7F9"/>
+<text x="50" y="78" font-family="Malgun Gothic, sans-serif" font-size="43" font-weight="700" fill="#18323E">금지된 힘: 사용의 대가와 집착 요구</text>
+<text x="52" y="121" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="400" fill="#536D7A">2026-11-29 통합 기획 초안 · 미구현 · 수치와 세부 콘텐츠는 미정</text>
+<rect x="50" y="170" width="450" height="170" rx="15" fill="#E5F3EE" stroke="#246C57" stroke-width="2"/>
+<text x="74" y="220" font-family="Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#246C57">실제 연구·이식물 개방</text>
+<text x="74" y="265" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">강화 이득과 노출이 함께 발생</text>
+<text x="74" y="303" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">게임 시간과 실제 출력 기준</text>
+<rect x="575" y="170" width="450" height="170" rx="15" fill="#FFF0DC" stroke="#92631E" stroke-width="2"/>
+<text x="599" y="220" font-family="Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#92631E">감응도 R</text>
+<text x="599" y="265" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">신체·신경 부담 누적</text>
+<text x="599" y="303" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">다중 이식물도 같은 신체에 합산</text>
+<rect x="1100" y="170" width="450" height="170" rx="15" fill="#FCEBE5" stroke="#96533A" stroke-width="2"/>
+<text x="1124" y="220" font-family="Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#96533A">실제 증상</text>
+<text x="1124" y="265" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">수면·집중·기분에 영향</text>
+<text x="1124" y="303" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">기존 건강·행동 경로로 적용</text>
+<polyline points="500,250 575,250" fill="none" stroke="#647D89" stroke-width="3"/>
+<polygon points="575.0,250.0 561.3,256.1 561.3,243.9" fill="#647D89"/>
+<polyline points="1025,250 1100,250" fill="none" stroke="#647D89" stroke-width="3"/>
+<polygon points="1100.0,250.0 1086.3,256.1 1086.3,243.9" fill="#647D89"/>
+<rect x="50" y="435" width="450" height="170" rx="15" fill="#E8F1FA" stroke="#3E668D" stroke-width="2"/>
+<text x="74" y="485" font-family="Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#3E668D">억제·교대·휴식·치료</text>
+<text x="74" y="530" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">새 노출 중단 / 실제 회복</text>
+<text x="74" y="568" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">가동 시간·인력·재료가 비용</text>
+<rect x="575" y="435" width="450" height="170" rx="15" fill="#EFF2FA" stroke="#5F638C" stroke-width="2"/>
+<text x="599" y="485" font-family="Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#5F638C">원본과 실제로 접촉</text>
+<text x="599" y="530" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">불안 일부만 한도 내에서 완화</text>
+<text x="599" y="568" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">감응도와 신체 손상은 유지</text>
+<rect x="1100" y="435" width="450" height="170" rx="15" fill="#F5EAF4" stroke="#81547A" stroke-width="2"/>
+<text x="1124" y="485" font-family="Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#81547A">관계별 의존도 D</text>
+<text x="1124" y="530" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">안정에 기대는 경험으로 증가</text>
+<text x="1124" y="568" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">분리 시 금단 / 회복·치료 가능</text>
+<polyline points="275,435 275,380 800,380 800,340" fill="none" stroke="#3E668D" stroke-width="3"/>
+<polygon points="800.0,340.0 806.1,353.7 793.9,353.7" fill="#3E668D"/>
+<text x="70" y="374" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="400" fill="#3E668D">억제 후 회복</text>
+<polyline points="1325,340 1325,395 800,395 800,435" fill="none" stroke="#5F638C" stroke-width="3"/>
+<polygon points="800.0,435.0 793.9,421.3 806.1,421.3" fill="#5F638C"/>
+<polyline points="1025,520 1100,520" fill="none" stroke="#81547A" stroke-width="3"/>
+<polygon points="1100.0,520.0 1086.3,526.1 1086.3,513.9" fill="#81547A"/>
+<rect x="50" y="695" width="1500" height="185" rx="15" fill="#FFFFFF" stroke="#607C8A" stroke-width="2"/>
+<text x="78" y="746" font-family="Malgun Gothic, sans-serif" font-size="31" font-weight="700" fill="#18323E">집착 요구는 실제 증상·연구 이력·대상 관계에서 발생</text>
+<rect x="78" y="778" width="668" height="70" rx="10" fill="#EDF2F5" stroke="#B7C6CD" stroke-width="2"/>
+<rect x="775" y="778" width="746" height="70" rx="10" fill="#EAF3EF" stroke="#99B9AA" stroke-width="2"/>
+<text x="98" y="824" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">거절: 이미 발생한 사용 비용과 증상 유지</text>
+<text x="795" y="824" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#18323E">수락: 실제 작업·접촉이 이루어져야 효과 발생</text>
+<polyline points="1325,605 1325,695" fill="none" stroke="#647D89" stroke-width="3"/>
+<polygon points="1325.0,695.0 1318.9,681.3 1331.1,681.3" fill="#647D89"/>
+<text x="1080" y="657" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#536D7A">상태와 경험을 읽어 제안</text>
+<rect x="50" y="965" width="1500" height="185" rx="15" fill="#E9EEF2" stroke="#607C8A" stroke-width="2"/>
+<text x="78" y="1018" font-family="Malgun Gothic, sans-serif" font-size="31" font-weight="700" fill="#18323E">인간 대체라는 큰 사건의 조건</text>
+<text x="78" y="1068" font-family="Malgun Gothic, sans-serif" font-size="28" font-weight="400" fill="#18323E">재현·운용 성취 + 인간을 소유하려는 명시적 선택 + 주성에 접근할 기회</text>
+<text x="78" y="1114" font-family="Malgun Gothic, sans-serif" font-size="24" font-weight="400" fill="#536D7A">주민이 제안하고 플레이어가 선택한다. 높은 감응도만으로 공동체의 목적을 바꾸지 않는다.</text>
+<polyline points="800,880 800,965" fill="none" stroke="#647D89" stroke-width="3"/>
+<polygon points="800.0,965.0 793.9,951.3 806.1,951.3" fill="#647D89"/>
+<text x="830" y="927" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="400" fill="#536D7A">실제 선택과 성취를 누적</text>
+<text x="54" y="1214" font-family="Malgun Gothic, sans-serif" font-size="24" font-weight="400" fill="#536D7A">창조주의 시선은 실제 금지 활동과 연결하는 후속 사건 제안이며, 발생 규칙은 미정이다.</text>
+<text x="54" y="1254" font-family="Malgun Gothic, sans-serif" font-size="24" font-weight="700" fill="#18323E">퀘스트 버튼 · 원본 근접 · 이식물 교체 · 저장 복원은 누적 건강 상태를 초기화하지 않는다.</text>
+</svg>

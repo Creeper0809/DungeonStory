@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fed127bf76fa4efb8d0e5a226333d75f, type: 3}
+  m_Name: Variant corrosion spec
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.WeaponSpecSO
+  id: combat-weapon:variant-corrosion
+  impactTag: {fileID: 11400000, guid: f1bfd28bc2feca843bf7a426f47bd7e2, type: 2}
+  attacks:
+  - {fileID: 11400000, guid: ce2fff3043996d54a9e4a3074da5d251, type: 2}
+  ranges:
+  - band: 0
+    accuracy: 1
+    damage: 1
+  ammunition: []
+  defaultMaterial: {fileID: 11400000, guid: 124aa26da0b6ef3489af370957b870a1, type: 2}
+  maximumRange: 1
+  reloadSeconds: 0
+  maximumMisfireChance: 0
+  smokeExposure: 0
+  manaCost: 0
+  dischargeGas: {fileID: 0}
+  maximumDurability: 100
+  growthBaseMultiplier: 0.8799999952316284
+  magazineCapacity: 0
+  modes: 1
+  traits: 0
+  gunpowder: 0
+  minimumWeaponHoldSeconds: 1.5
+  weaponSwitchAdvantage: 0.25
+  burstRounds: 3
+  additionalRoundDamage: 0.55
+  poweredMultiplier: 1.15
+  depletedMultiplier: 0.75
+  powerCost: 5
+  armorWearMultiplier: 1.75
+  suppressionMultiplier: 1.75
+  pullImpulse: 180
+  shotgunDamage:
+  - band: 0
+    multiplier: 1.2
+  - band: 1
+    multiplier: 1.1
+  - band: 2
+    multiplier: 0.65
+  - band: 3
+    multiplier: 0.35
+  - band: 4
+    multiplier: 0.35

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21f3f0329855428dbe9e8dce1fcbdcb7, type: 3}
+  m_Name: Resident journal
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentJournalCatalogSO
+  pairedPlay: {fileID: 11400000, guid: 862ad76dad28f6f49b59873f06026dc1, type: 2}
+  facilityUse: {fileID: 11400000, guid: 02f9b6ea171201d4f8b9e7b499754518, type: 2}
+  distressStarted: {fileID: 11400000, guid: 3552ea875523cab4184854ec48866368, type: 2}
+  distressRecovered: {fileID: 11400000, guid: e7144308264302c42bedabf9c714ab50, type: 2}
+  plunder: {fileID: 11400000, guid: 1335127fde18b0a4a8853440ea8eea3f, type: 2}
+  checkoutCompleted: {fileID: 11400000, guid: d839fdd675058ed47af08cb81571ecb6, type: 2}
+  replenishmentCompleted: {fileID: 11400000, guid: 9b2dbfc66bde410d971c9b139cb08f32, type: 2}
+  harvestCompleted: {fileID: 11400000, guid: 7a3ec948b29d1b04da6ccc9ce51f6aca, type: 2}
+  shipmentDelivered: {fileID: 11400000, guid: 6b7e9ced33204333ba9e5bdf2421a901, type: 2}
+  traitChanged: {fileID: 11400000, guid: 289f9a28aa6844d398ecb12001323baa, type: 2}
+  recruited: {fileID: 11400000, guid: 38daade376744f05b54667caf4d30c6a, type: 2}
+  admissionHistory: {fileID: 11400000, guid: 4e8c257c24b24374ebb6f7071d3679b8, type: 2}
+  healthHistory: {fileID: 11400000, guid: b7af014f09898af4aa6b0d7f6a33bca8, type: 2}
+  expedition: {fileID: 11400000, guid: 6fcb7428eb204f8599e1ce282a51aa7a, type: 2}
+  equipmentChanged: {fileID: 11400000, guid: d3aab45077a33734d8d4e3b9312f5458, type: 2}
+  registeredEvents:
+  - {fileID: 11400000, guid: 65ce86acdc925564282de4cd473fc8ff, type: 2}
+  - {fileID: 11400000, guid: 95849199455ac2a4abb901c5b5dc2ea2, type: 2}
+  meal: {fileID: 0}
+  drink: {fileID: 0}
+  topics:
+  - {fileID: 11400000, guid: 18d10c4ab4512dc459461cd446d7a9e6, type: 2}
+  - {fileID: 11400000, guid: b35bb26ecdcee7e41a5abcc82fb441ad, type: 2}
+  memoryLimit: 24
+  importantLimit: 12

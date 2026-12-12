@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6151b1ab12934e54cb8feb0711041115, type: 3}
+  m_Name: Collect latrine waste
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityServiceResourcesSO
+  fluid: {fileID: 0}
+  inputReservoir: supply
+  outputReservoir: main
+  units: 0
+  addedPollution: 0
+  product: {fileID: 11400000, guid: e18260283bfad6e47b9d6a0144a381d9, type: 2}
+  productUnits: 1

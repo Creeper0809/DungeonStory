@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68add369a05b46cf9f5461584433cd76, type: 3}
+  m_Name: Ore site
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.ResourceSites.ResourceSiteDefinitionSO
+  id: demo-ore
+  resource: {fileID: 11400000, guid: cf34ce3aa5f580f4096ad7101b5fcbd2, type: 2}
+  unitsPerSecond: 1
+  emitsLiquid: 0
+  maximumDepth: 1
+  cycleSeconds: 0
+  activeSeconds: 0

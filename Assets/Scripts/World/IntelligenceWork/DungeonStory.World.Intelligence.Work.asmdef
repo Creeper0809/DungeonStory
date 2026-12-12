@@ -1,0 +1,12 @@
+{
+  "name": "DungeonStory.World.Intelligence.Work",
+  "rootNamespace": "DungeonStory.World.Intelligence",
+  "references": [
+    "DungeonStory.World.Intelligence",
+    "DungeonStory.World.WorldMap",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Grid"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

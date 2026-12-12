@@ -1,0 +1,15 @@
+{
+  "name": "DungeonStory.World.Quests.Integration",
+  "rootNamespace": "DungeonStory.World.Quests.Integration",
+  "references": [
+    "DungeonStory.World.Quests",
+    "DungeonStory.World.Facilities",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Research",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Research.Authoring",
+    "DungeonStory.World.Customs"
+  ],
+  "autoReferenced": false
+}

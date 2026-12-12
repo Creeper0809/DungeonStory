@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1afc32dd55e884a41b406b1ad31fe642, type: 3}
+  m_Name: Arson ignition
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.CombatReactionSO
+  id: combat-reaction:arson-ignition
+  eventKind: 0
+  eventTag: {fileID: 11400000, guid: 11be05a1c94b5114d8306bde2144222b, type: 2}
+  priority: 20
+  conditions: []
+  costs: []
+  effects:
+  - {fileID: 11400000, guid: 8e82b357a028970498cd85173a2a3cf1, type: 2}
+  radius: 0
+  maximumTargets: 1
+  hostileOnly: 1

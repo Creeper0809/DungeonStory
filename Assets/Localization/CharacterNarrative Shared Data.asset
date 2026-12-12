@@ -411,6 +411,150 @@ MonoBehaviour:
     m_Key: WorkLabel.work:weapon-sales
     m_Metadata:
       m_Items: []
+  - m_Id: 37860341851762688
+    m_Key: Bubble.Ate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094336
+    m_Key: Bubble.Blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094337
+    m_Key: Bubble.Blocked.Impatient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094338
+    m_Key: Bubble.Breakdown.Drink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094339
+    m_Key: Bubble.Breakdown.Eat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094340
+    m_Key: Bubble.Breakdown.Overwhelmed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094341
+    m_Key: Bubble.Breakdown.Relief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094342
+    m_Key: Bubble.Breakdown.Sleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094343
+    m_Key: Bubble.Breakdown.Wash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094344
+    m_Key: Bubble.Calmed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094345
+    m_Key: Bubble.Cancelled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094346
+    m_Key: Bubble.Changed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094347
+    m_Key: Bubble.Combat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094348
+    m_Key: Bubble.Command
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094349
+    m_Key: Bubble.Departing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094350
+    m_Key: Bubble.Discontent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094351
+    m_Key: Bubble.Drank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094352
+    m_Key: Bubble.Duty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094353
+    m_Key: Bubble.Healed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094354
+    m_Key: Bubble.Hurt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094355
+    m_Key: Bubble.Observed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094356
+    m_Key: Bubble.Relieved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094357
+    m_Key: Bubble.Rested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094358
+    m_Key: Bubble.Returned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094359
+    m_Key: Bubble.SelfCare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094360
+    m_Key: Bubble.Social
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094361
+    m_Key: Bubble.Social.Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094362
+    m_Key: Bubble.Used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094363
+    m_Key: Bubble.Visiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094364
+    m_Key: Bubble.Wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094365
+    m_Key: Bubble.Wait.Impatient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094366
+    m_Key: Bubble.Washed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094367
+    m_Key: Bubble.WorkDone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094368
+    m_Key: Bubble.WorkDone.High
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094369
+    m_Key: Bubble.WorkDone.Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094370
+    m_Key: Bubble.Working
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

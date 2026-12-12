@@ -39,7 +39,7 @@ import r80_request
 
 def write(path, value):
     with path.open('x', encoding='utf8') as stream:
-        json.dump(value, stream, ensure_ascii=False, indent=2)
+        json.dump(value, stream, ensure_ascii=False, separators=(',', ':'))
 
 
 @lru_cache(maxsize=32)
@@ -757,6 +757,20 @@ def fixed_facility_fields(schema):
     return fixed
 
 
+def generate_auxiliary_request(module, engine, row, folder):
+    if r80_request.validate_request(module, row) is not None:
+        raise ValueError('Auxiliary route cannot execute staged module requests')
+    limit = row['wire'].get('max_tokens')
+    if type(limit) is not int or limit <= 0:
+        raise ValueError('Auxiliary request requires a positive integer max_tokens')
+    from prioritized_needs_view import messages_for
+    schema = row['wire']['response_format']['json_schema']['schema']
+    # The public caller already bounds its output. Use that same bound for
+    # native decoding and shared KV admission, retaining the recipe's ceiling.
+    return engine.call(messages_for(row['profile'], row['wire']['messages']), schema,
+                       lambda native: native, folder, 'auxiliary', min(limit, 1024))
+
+
 def generate_fixed_facility(module, engine, row, folder):
     # 원래 contract 검사부터 수행. 모든 ID도 모델이 원 응답 안에 직접 출력.
     r80_request.validate_request(module, row)
@@ -923,6 +937,33 @@ def bubble_writing_messages(messages, schema):
                                 for m in result if m.get('role') == 'system'):
         result[0]['content'] += '\n' + bounded
     return result
+
+
+def bubble_native_constraint(native):
+    """Enforce the caller's no-Han writing instruction before token sampling."""
+    from behavior_auxiliary_grammar import native_constraint
+    from prose_bounds_grammar import literal, fragment
+    node = native['properties']['line']
+    if (node.get('type') != 'string'
+            or set(node) - {'type', 'minLength', 'maxLength', 'description'}):
+        raise ValueError('Unsupported BubbleLine text constraint')
+    decoder, constraint = native_constraint(native)
+    # Use canonical UTF-8 for printable text. Arbitrary \\uXXXX spellings would
+    # otherwise bypass the literal Han exclusion. JSON quotes, backslashes and
+    # controls retain their existing escaped representations and character count.
+    raw = (r'[^"\\\x7F\x00-\x1F\u3400-\u4DBF\u4E00-\u9FFF'
+           r'\uD800-\uDFFF\uF900-\uFAFF\U00020000-\U0003FFFF]')
+    escaped = [literal(fragment(char)) for char in ('"', '\\')]
+    escaped += [literal(fragment(chr(code))) for code in range(32)]
+    rules = decoder['grammar'].splitlines()
+    if sum(rule.startswith('char ::= ') for rule in rules) != 1:
+        raise ValueError('One original BubbleLine character grammar required')
+    text = '\n'.join('char ::= ' + ' | '.join([raw] + escaped)
+                     if rule.startswith('char ::= ') else rule for rule in rules) + '\n'
+    constraint.update(decoder='caller-bounded-bubble-no-han@1',
+        nativeGrammarSha256='sha256:' + hashlib.sha256(text.encode('utf8')).hexdigest(),
+        hanExcludedBeforeGeneration=True, canonicalPrintableUnicode=True)
+    return dict(grammar=text), constraint
 
 
 def record_writing_messages(messages):
@@ -1126,6 +1167,15 @@ def trait_evidence_domain(native):
     field = fields[0]
     values = sorted(field['items']['enum'])
     lower, upper = field.get('minItems', 0), field['maxItems']
+    if 'anyOf' not in field:
+        # Initial experience requests have no mandatory gameplay subset. Their
+        # nonempty public evidence domain remains sufficient; invent no subset.
+        if (lower != 1 or upper != len(values) or not values
+                or len(values) != len(set(values))
+                or set(field) - {'type', 'items', 'minItems', 'maxItems', 'uniqueItems'}
+                or set(field['items']) != {'type', 'enum'}):
+            raise ValueError('Unsupported unconstrained trait evidence domain')
+        return values, set(values)
     branches = field['anyOf']
     gameplay = set(branches[0]['items'][0]['enum'])
     nongameplay = set(values) - gameplay
@@ -1421,6 +1471,9 @@ def decoder_for(schema, transform, stage, excluded_names=()):
             canonicalUniqueNameConstraint='displayName' in native.get('properties', {}),
             excludedEarlierCandidateNames=list(excluded_names))
     if stage == 'auxiliary':
+        if set(native.get('properties', {})) == {'line'}:
+            decoder, constraint = bubble_native_constraint(native)
+            return native, decoder, constraint
         if 'rumorType' in native.get('properties', {}):
             from general_prototype_auxiliary_grammar import native_constraint
             native = social_target_schema(native)
@@ -1446,12 +1499,101 @@ def retryable_failure(error):
     return isinstance(error, (OSError, InferenceTransportError))
 
 
+class SharedContextBudget:
+    """Bound active native KV demand; lane availability alone is insufficient."""
+    def __init__(self, capacity):
+        if type(capacity) is not int or capacity <= 0:
+            raise ValueError('Explicit shared context capacity required')
+        self.capacity = capacity
+        self.condition = threading.Condition()
+        self.waiting = []
+        self.used = 0
+        self.retained = {}
+
+    @contextmanager
+    def acquire(self, tokens, require_connected, slot=None):
+        if type(tokens) is not int or not 0 < tokens <= self.capacity:
+            raise ValueError('Native completion exceeds the configured shared context budget')
+        ticket = object()
+        started = time.monotonic()
+        with self.condition:
+            # A STARTED slot can retain its previous prompt until earlier slots
+            # finish filling the native batch. Idle eviction cannot clear it
+            # once assigned. Cover that transition as well as the new request.
+            previous = self.retained.get(slot, 0) if slot is not None else 0
+            reserved = max(tokens, previous)
+            self.waiting.append(ticket)
+            try:
+                while True:
+                    require_connected()
+                    # FIFO prevents an already waiting large stage from being
+                    # perpetually bypassed by newly arriving small stages.
+                    if self.waiting[0] is ticket and self.used + reserved <= self.capacity:
+                        self.waiting.pop(0)
+                        self.used += reserved
+                        if slot is not None:
+                            self.retained[slot] = reserved
+                        active = self.used
+                        self.condition.notify_all()
+                        break
+                    self.condition.wait(.05)
+            except BaseException:
+                self.waiting.remove(ticket)
+                self.condition.notify_all()
+                raise
+        try:
+            yield dict(capacityTokens=self.capacity, reservedTokens=reserved,
+                       requestTokens=tokens, previousSlotTokens=previous, slot=slot,
+                       activeReservedTokens=active, waitSeconds=time.monotonic() - started,
+                       policy='fifo', truncatedInput=False)
+            # Only a completed native response proves the old prompt has been
+            # replaced. A failed/cancelled call keeps the conservative bound.
+            if slot is not None:
+                with self.condition:
+                    self.retained[slot] = tokens
+        finally:
+            with self.condition:
+                self.used -= reserved
+                self.condition.notify_all()
+
+
+def replace_fact_references(value, references):
+    """Relabel opaque request-local IDs without changing choices or fact text."""
+    if not references:
+        return value
+    pattern = re.compile('|'.join(re.escape(key) for key in sorted(references, key=len, reverse=True)))
+    def visit(node):
+        if isinstance(node, str):
+            return pattern.sub(lambda match: references[match.group()], node)
+        if isinstance(node, list):
+            return [visit(item) for item in node]
+        if isinstance(node, dict):
+            return {visit(key): visit(item) for key, item in node.items()}
+        return node
+    return visit(value)
+
+
+def selection_fact_references(messages):
+    """Keep long fact identities outside the model's repeated selection input."""
+    document = json.loads(messages[1]['content'])
+    identities = sorted(key for key in document['facts'] if len(key) > 32)
+    if not identities:
+        return messages, {}
+    if '[[r80-fact:' in json.dumps(messages, ensure_ascii=False):
+        raise ValueError('Selection input contains reserved fact references')
+    references = {key: '[[r80-fact:' + str(index).zfill(4) + ']]'
+                  for index, key in enumerate(identities)}
+    return replace_fact_references(messages, references), references
+
+
 class Engine:
-    def __init__(self, base, key, context_size=8192, profile=None, slot=0, caller_connected=None):
+    def __init__(self, base, key, context_size=8192, profile=None, slot=0, caller_connected=None,
+                 context_budget=None):
         self.base, self.key = base, key
         self.profile = profile
         self.slot = slot
         self.caller_connected = caller_connected
+        self.context_budget = context_budget
         if type(context_size) is not int or not 2048 <= context_size <= 32768:
             raise ValueError('Explicit configured model context size required')
         self.context_size = context_size
@@ -1462,7 +1604,7 @@ class Engine:
             slot=(0 if slots == 1 or profile == 'BubbleLine' else
                   1 if profile in INTERACTIVE_PROFILES and slots >= 3 else
                   0 if profile in INTERACTIVE_PROFILES else slots - 1) if slot is None else slot,
-            caller_connected=caller_connected)
+            caller_connected=caller_connected, context_budget=self.context_budget)
 
     def require_connected(self):
         if self.caller_connected is not None and not self.caller_connected():
@@ -1531,8 +1673,32 @@ class Engine:
             if watcher is not None:
                 watcher.join(timeout=1)
 
+    def complete(self, body, timeout=300, prompt_tokens=None, admission_path=None):
+        if self.context_budget is None:
+            return self.http('/completion', body, timeout=timeout)
+        if prompt_tokens is None:
+            # The finite-index choice entry does not use the staged chat path.
+            checked, _ = self.http('/tokenize', dict(content=body['prompt'],
+                                                   add_special=True, parse_special=True))
+            prompt_tokens = len(checked['tokens'])
+        limit = body.get('n_predict')
+        if type(limit) is not int or limit <= 0:
+            raise ValueError('Shared KV completion requires an explicit positive output bound')
+        required = prompt_tokens + limit + 32
+        if required > self.context_size:
+            raise ValueError('Native completion exceeds the configured request context budget')
+        with self.context_budget.acquire(required, self.require_connected, self.slot) as admission:
+            if admission_path is not None:
+                write(admission_path, admission)
+            return self.http('/completion', body, timeout=timeout)
+
     def call(self, messages, schema, transform, folder, stage, limit, excluded_names=()):
         Draft7Validator.check_schema(schema)
+        fact_references = {}
+        if stage == 'selection' and self.profile == 'AcquiredTraitModuleSelection':
+            messages, fact_references = selection_fact_references(messages)
+            original_transform = transform
+            transform = lambda native: replace_fact_references(original_transform(native), fact_references)
         typed_record_view = False
         bounded_bubble_view = False
         if stage == 'auxiliary':
@@ -1572,14 +1738,17 @@ class Engine:
         if stage == 'auxiliary' and self.profile == 'BubbleLine':
             constraint['callerBoundedBubbleWritingView'] = bounded_bubble_view
         write(folder / (stage + '-input.json'), dict(messages=messages, renderedPrompt=prompt,
-              schema=schema, nativeSchema=native, constraint=constraint, outputRepair=False))
-        body, raw = self.http('/completion', dict(prompt=prompt, **decoder, n_predict=limit, temperature=0.,
+              schema=schema, nativeSchema=native, constraint=constraint, outputRepair=False,
+              factReferences={alias: identity for identity, alias in fact_references.items()}))
+        body, raw = self.complete(dict(prompt=prompt, **decoder, n_predict=limit, temperature=0.,
             samplers=['temperature'], seed=0, stream=False, cache_prompt=True, id_slot=self.slot, return_tokens=True,
             repeat_penalty=1., presence_penalty=0., frequency_penalty=0., ignore_eos=False,
-            response_fields=['content', 'tokens', 'stop', 'stop_type', 'truncated', 'timings']), timeout=300)
+            response_fields=['content', 'tokens', 'stop', 'stop_type', 'truncated', 'timings']), timeout=300,
+            prompt_tokens=len(checked['tokens']), admission_path=folder / (stage + '-shared-kv-admission.json'))
         (folder / (stage + '-http.json')).write_bytes(raw)
         self.require_connected()
         value = json.loads(validated_response(body))
+        value = replace_fact_references(value, {alias: identity for identity, alias in fact_references.items()})
         Draft7Validator(schema).validate(value)
         return value
 
@@ -1642,6 +1811,11 @@ def main():
     # All model layers live on this job's GPU. Read/upload weights without
     # retaining a second memory-mapped host copy during the game simulation.
     inner += ['--load-mode', 'none', '--jinja', '--chat-template-kwargs', '{"enable_thinking":false}']
+    if '--kv-unified' in arguments:
+        # Fixed slots still reuse their current prefix (cache_prompt=True).
+        # Do not restore a larger historical prompt outside the slot's tracked
+        # KV bound via llama.cpp's similarity-selected RAM prompt cache.
+        inner += ['--slot-prompt-similarity', '0']
     options.trace_dir.mkdir(parents=True, exist_ok=False)
     slots = int(argument('--parallel'))
     total_context = int(argument('--ctx-size'))
@@ -1652,7 +1826,8 @@ def main():
     context_size = options.request_context_size or total_context // slots
     if context_size > total_context:
         raise ValueError('Request context exceeds native shared capacity')
-    engine = Engine('http://127.0.0.1:' + str(inner_port), inner_token, context_size)
+    engine = Engine('http://127.0.0.1:' + str(inner_port), inner_token, context_size,
+                    context_budget=SharedContextBudget(total_context) if '--kv-unified' in arguments else None)
     lanes = RequestLanes(engine, slots)
     runtime_module = SimpleNamespace(canonical=canonical, contract=candidate_task_view.contract,
         selection_messages=game_selection_messages,
@@ -1718,7 +1893,8 @@ def main():
                     if self.path == '/completion':
                         # Existing finite-index equipment choice uses the same checkpoint.
                         write(folder / 'choice-request.json', body)
-                        value, raw = request_engine.http('/completion', dict(body, id_slot=request_engine.slot), timeout=300)
+                        value, raw = request_engine.complete(dict(body, id_slot=request_engine.slot), timeout=300,
+                            admission_path=folder / 'choice-shared-kv-admission.json')
                         (folder / 'choice-http.json').write_bytes(raw)
                         self.reply(200, value)
                         return
@@ -1736,6 +1912,8 @@ def main():
                              else generate_history_narrative(request_engine, row, folder)
                              if profile == 'EvolutionHistoryLegacyV2'
                              else generate_authored_skills(request_engine, body, folder, table) if table is not None
+                             else generate_auxiliary_request(runtime_module, request_engine, row, folder)
+                             if profile not in r80_request.MODULES
                              else r80_request.generate(runtime_module, request_engine, row, folder))
                     write(folder / 'result.json', value)
                     self.reply(200, dict(choices=[dict(message=dict(content=json.dumps(value, ensure_ascii=False,

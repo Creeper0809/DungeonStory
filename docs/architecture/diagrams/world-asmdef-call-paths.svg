@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="865" viewBox="0 0 1450 865" role="img"><style>text{font-family:"Malgun Gothic","Segoe UI",sans-serif}</style><rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="46" y="69" font-size="37" fill="#193047" text-anchor="start" font-weight="700">연구를 예약하면 어떤 모듈이 일을 맡을까?</text>
+<text x="48" y="112" font-size="19" fill="#4d6575" text-anchor="start" font-weight="400">실선은 호출 방향입니다. 테두리 안의 이름은 실제 C# 타입이고, 그 위에 소속 어셈블리를 적었습니다.</text>
+<text x="50" y="181" font-size="20" fill="#193047" text-anchor="start" font-weight="700">플레이어가 연구를 예약할 때</text>
+<rect x="50" y="197" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="51" y="212" width="4" height="72" rx="2" fill="#7959aa" stroke="none"/>
+<text x="69" y="221" font-size="14" fill="#7959aa" text-anchor="start" font-weight="700">Presentation</text>
+<text x="69" y="251" font-size="20" fill="#193047" text-anchor="start" font-weight="700">GridResearchPanel</text>
+<text x="69" y="278" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">선택한 연구를 예약</text>
+<path d="M463 251L503 251" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M495 246 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="510" y="197" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="511" y="212" width="4" height="72" rx="2" fill="#336486" stroke="none"/>
+<text x="529" y="221" font-size="14" fill="#336486" text-anchor="start" font-weight="700">Composition</text>
+<text x="529" y="251" font-size="20" fill="#193047" text-anchor="start" font-weight="700">GridWorld.Research</text>
+<text x="529" y="278" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">현재 던전의 연구 명령 창구를 제공</text>
+<path d="M923 251L963 251" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M955 246 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="970" y="197" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="971" y="212" width="4" height="72" rx="2" fill="#327a69" stroke="none"/>
+<text x="989" y="221" font-size="14" fill="#327a69" text-anchor="start" font-weight="700">Research</text>
+<text x="989" y="251" font-size="20" fill="#193047" text-anchor="start" font-weight="700">ResearchSystem.TryQueue</text>
+<text x="989" y="278" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">선행 연구와 중복을 확인한 뒤 등록</text>
+<text x="50" y="355" font-size="20" fill="#193047" text-anchor="start" font-weight="700">주민이 연구 일감을 맡을 때</text>
+<rect x="50" y="371" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="51" y="386" width="4" height="72" rx="2" fill="#327a69" stroke="none"/>
+<text x="69" y="395" font-size="14" fill="#327a69" text-anchor="start" font-weight="700">Residents</text>
+<text x="69" y="425" font-size="20" fill="#193047" text-anchor="start" font-weight="700">ResidentSystem</text>
+<text x="69" y="452" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">주민의 허용 업무와 우선순위로 선택</text>
+<path d="M463 425L503 425" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M495 420 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="510" y="371" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="511" y="386" width="4" height="72" rx="2" fill="#327a69" stroke="none"/>
+<text x="529" y="395" font-size="14" fill="#327a69" text-anchor="start" font-weight="700">Residents</text>
+<text x="529" y="425" font-size="20" fill="#193047" text-anchor="start" font-weight="700">WorldStationWork</text>
+<text x="529" y="452" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">다른 일감과 중복되는지 확인한 뒤 위임</text>
+<path d="M923 425L963 425" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M955 420 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="970" y="371" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="971" y="386" width="4" height="72" rx="2" fill="#327a69" stroke="none"/>
+<text x="989" y="395" font-size="14" fill="#327a69" text-anchor="start" font-weight="700">Research</text>
+<text x="989" y="425" font-size="20" fill="#193047" text-anchor="start" font-weight="700">ResearchSimulation</text>
+<text x="989" y="452" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">프로젝트·연구대를 선점하고 도착 후 진행</text>
+<text x="50" y="529" font-size="20" fill="#193047" text-anchor="start" font-weight="700">해금된 레시피로 주문할 때</text>
+<rect x="50" y="545" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="51" y="560" width="4" height="72" rx="2" fill="#426b9d" stroke="none"/>
+<text x="69" y="569" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Facilities</text>
+<text x="69" y="599" font-size="20" fill="#193047" text-anchor="start" font-weight="700">FacilitySystem.TryQueueProduction</text>
+<text x="69" y="626" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">시설과 레시피를 확인하고 주문을 전달</text>
+<path d="M463 599L503 599" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M495 594 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="510" y="545" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="511" y="560" width="4" height="72" rx="2" fill="#426b9d" stroke="none"/>
+<text x="529" y="569" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Facilities</text>
+<text x="529" y="599" font-size="20" fill="#193047" text-anchor="start" font-weight="700">FacilityNode</text>
+<text x="529" y="626" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">주문을 넣기 전에 해금 여부를 조회</text>
+<path d="M923 599L963 599" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M955 594 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="970" y="545" width="410" height="103" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="971" y="560" width="4" height="72" rx="2" fill="#327a69" stroke="none"/>
+<text x="989" y="569" font-size="14" fill="#327a69" text-anchor="start" font-weight="700">Research</text>
+<text x="989" y="599" font-size="20" fill="#193047" text-anchor="start" font-weight="700">ResearchSimulation.IsRecipeUnlocked</text>
+<text x="989" y="626" font-size="16" fill="#4d6575" text-anchor="start" font-weight="400">해당 연구가 완료됐는지 반환</text>
+<rect x="50" y="704" width="1330" height="110" rx="11" fill="#e8f2f3" stroke="none"/>
+<text x="72" y="741" font-size="22" fill="#193047" text-anchor="start" font-weight="700">호출 방향과 .asmdef 참조 방향은 다를 수 있습니다.</text>
+<text x="73" y="777" font-size="18" fill="#4d6575" text-anchor="start" font-weight="400">Composition이 작업 공급자와 해금 조회 함수를 주입합니다. Residents와 Facilities는 Research에 대한 어셈블리 참조 없이 동작합니다.</text>
+</svg>

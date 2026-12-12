@@ -772,15 +772,15 @@ cutover 규칙:
 
 | 역할 | assembly/계층 | 권위 파일 또는 신규 파일 | 금지 의존 |
 |---|---|---|---|
-| canonical item ID | `DungeonStory.Foundation` | `Assets/Scripts/Services/Foundation/ItemDefinitionId.cs` | Economy·Items·Unity object 역참조 |
-| gram·mass subject/lot/query 계약 | `DungeonStory.Items` | `Assets/Scripts/Models/Items/Core/PhysicalMassContracts.cs` | Combat·Environment·Economy concrete type |
+| canonical item ID | `DungeonStory.Foundation` | `Assets/Scripts/old/Services/Foundation/ItemDefinitionId.cs` | Economy·Items·Unity object 역참조 |
+| gram·mass subject/lot/query 계약 | `DungeonStory.Items` | `Assets/Scripts/old/Models/Items/Core/PhysicalMassContracts.cs` | Combat·Environment·Economy concrete type |
 | warehouse authored gram·read model | `DungeonStory.Buildings` | `BuildingCoreAbilityDefinitions.cs`, `WarehouseInventory.cs` | Items의 concrete runtime/service 역참조. cross-assembly 값은 `long` gram과 Foundation ID만 사용 |
-| mass projector composition | `Assembly-CSharp` integration | `Assets/Scripts/Services/Items/PhysicalItemMassQuery.cs`와 domain projector 파일 | save DTO를 gameplay query 입력으로 사용 |
+| mass projector composition | `Assembly-CSharp` integration | `Assets/Scripts/old/Services/Items/PhysicalItemMassQuery.cs`와 domain projector 파일 | save DTO를 gameplay query 입력으로 사용 |
 | warehouse index·admission registry | `Assembly-CSharp` Items service | `PhysicalStockQuery.cs`, `WarehouseMassAdmissionService.cs` | UI/Editor 권위, 전역 repository revision만으로 unrelated warehouse token 무효화 |
 | staged physical transaction | `Assembly-CSharp` Items service | 신규 `PhysicalItemTransactionCoordinator.cs`; repository 내부 mutation batch는 `WorldItemRepository`가 소유 | external event를 physical/domain commit 전 발행, raw caller의 직접 rollback |
 | haul/carry/deposit | `Assembly-CSharp` Items service | `ItemTransferService.cs`, `WorldItemHaulPlanningService.cs`, `AbilityHaul.cs`, `CharacterCarryInventory.cs` | count capacity, generic unit mass, drop-on-full 성공 처리 |
-| production WIP core authority | `DungeonStory.Economy` | `Assets/Scripts/Models/Economy/Content/ProductionBillRuntime.cs`, production bill/save DTO projector | `DungeonStory.Production` core asmdef에 Items concrete type을 넣는 새 edge |
-| WIP/output transaction orchestration | `Assembly-CSharp` Economy service | `Assets/Scripts/Services/Economy/ProductionWorkshopRuntime.cs`, 신규 `Assets/Scripts/Services/Economy/ProductionMassTransactionRuntime.cs` | physical mutation을 우회하는 별도 output writer |
+| production WIP core authority | `DungeonStory.Economy` | `Assets/Scripts/old/Models/Economy/Content/ProductionBillRuntime.cs`, production bill/save DTO projector | `DungeonStory.Production` core asmdef에 Items concrete type을 넣는 새 edge |
+| WIP/output transaction orchestration | `Assembly-CSharp` Economy service | `Assets/Scripts/old/Services/Economy/ProductionWorkshopRuntime.cs`, 신규 `Assets/Scripts/Services/Economy/ProductionMassTransactionRuntime.cs` | physical mutation을 우회하는 별도 output writer |
 | stateful combat/apparel/carcass projector | 각 domain concrete를 볼 수 있는 `Assembly-CSharp` integration | Combat·Environment·Wildlife integration projector | Items core에서 domain codec 호출 |
 | save validation·restore projection | 각 existing save section + Infrastructure restore coordinator | `PhysicalItemsSaveSection.cs`, `PhysicalItemSaveValidation.cs`, `ProductionBillsSaveSection.cs`, 관련 domain save section | save publish 이후 처음 cross-authority 검증, AI wake 선행 |
 | read side/UI | Presentation·Building adapters | `WarehouseFeatureSurfacePresenter.cs`, `BuildingSummaryFormatter.cs`, `BuildingManagementWorldQueryAdapter.cs`, `OperatingDaySettlementApplicationAdapter.cs`, diagnostics | UI 문자열 역파싱, count를 kg capacity로 표시 |

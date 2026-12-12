@@ -6,6 +6,9 @@ from copy import deepcopy
 import itertools
 import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from jsonschema import ValidationError
 
 import r80_game_bridge as bridge
 from test_r80_name_grammar import regex_for
@@ -52,6 +55,70 @@ def compile_small(native, info):
 
 
 class TraitProofGrammarTests(unittest.TestCase):
+    def test_initial_experience_domain_preserves_each_nonempty_supported_subset(self):
+        values = ['E0', 'E1', 'E2']
+        required = {'module:a': ['E0'], 'module:b': ['E1', 'E2']}
+        native = make_native(values, values, required)
+        fields = native['anyOf'][0]['properties']
+        fields['decision']['properties']['evidenceFactIds'].pop('anyOf')
+        fields['effectEvidenceFactIds']['items'].pop('anyOf')
+        pattern = compile_small(native, dict(values=values, gameplay=values, requiredByModule=required))
+        for module, allowed in required.items():
+            for size in range(4):
+                for selected in itertools.combinations(values, size):
+                    expected = bool(set(selected).intersection(allowed))
+                    self.assertEqual(bool(pattern.fullmatch(encode(module, selected, reversed(selected)))), expected)
+        self.assertFalse(pattern.fullmatch(encode('module:missing', ['E0'], ['E0'])))
+
+    def test_long_fact_references_preserve_all_input_fields_and_short_ids(self):
+        first, second = 'public-fact:sha256:' + '1' * 64, 'public-fact:sha256:' + '2' * 64
+        document = dict(facts={first: dict(factId=first, text='직접 작업 완료', count=17),
+                               second: dict(factId=second, text='목표 변경', count=2), 'short': dict(text='다른 사실')},
+                        modules={'work': dict(requiredEvidence=[first, second])},
+                        currentOffer=dict(evidence=[first, second, 'short']), remainingPlainHeaders=[first + ',' + second])
+        messages = [dict(role='system', content='원래 지침'),
+                    dict(role='user', content=json.dumps(document, ensure_ascii=False))]
+        original = deepcopy(messages)
+        compact, references = bridge.selection_fact_references(messages)
+        reverse = {value: key for key, value in references.items()}
+        self.assertEqual(bridge.replace_fact_references(compact, reverse), original)
+        self.assertEqual(messages, original)
+        self.assertNotIn('short', references)
+        self.assertLess(len(compact[1]['content']), len(messages[1]['content']))
+        collision = deepcopy(messages)
+        collision[0]['content'] += ' [[r80-fact:0000]]'
+        with self.assertRaises(ValueError):
+            bridge.selection_fact_references(collision)
+
+    def test_engine_decodes_only_request_references_then_checks_original_schema(self):
+        identity = 'public-fact:sha256:' + 'a' * 64
+        messages = [dict(role='system', content='choose one'),
+                    dict(role='user', content=json.dumps(dict(facts={identity: dict(text='작업 완료')})))]
+        schema = dict(type='object', additionalProperties=False, required=['evidenceFactIds'],
+                      properties=dict(evidenceFactIds=dict(type='array', minItems=1, maxItems=1,
+                          items=dict(type='string', enum=[identity]))))
+        engine = bridge.Engine('http://127.0.0.1:1', 'test', profile='AcquiredTraitModuleSelection')
+        output_reference = '[[r80-fact:0000]]'
+        def http(path, body=None, timeout=45):
+            if path == '/apply-template':
+                self.assertNotIn(identity, body['messages'][1]['content'])
+                return {'prompt': body['messages'][1]['content']}, b'{}'
+            if path == '/tokenize':
+                return {'tokens': [1, 2]}, b'{"tokens":[1,2]}'
+            self.assertEqual(path, '/completion')
+            value = dict(content=json.dumps(dict(evidenceFactIds=[output_reference])),
+                         stop=True, stop_type='eos', truncated=False, tokens=[1])
+            return value, json.dumps(value).encode()
+        engine.http = http
+        with TemporaryDirectory() as temporary:
+            first = Path(temporary) / 'valid'; first.mkdir()
+            self.assertEqual(engine.call(messages, schema, lambda native: native, first, 'selection', 32),
+                             dict(evidenceFactIds=[identity]))
+            second = Path(temporary) / 'invalid'; second.mkdir()
+            output_reference = '[[r80-fact:9999]]'
+            with self.assertRaises(ValidationError):
+                engine.call(messages, schema, lambda native: native, second, 'selection', 32)
+
     def test_all_small_subsets_module_requirements_and_mirrored_proofs(self):
         values = ['E0', 'E1', 'E2', 'E3']
         gameplay = ['E0', 'E1']

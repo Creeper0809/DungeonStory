@@ -49,10 +49,10 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Models/Wildlife/Core/WildlifeEcosystemRuntime.cs`
-- `Assets/Scripts/Services/Wildlife/WildlifeBehaviorRuntime.cs`
-- `Assets/Scripts/Services/Wildlife/WildlifeWorldRuntime.cs`
-- `Assets/Scripts/Services/Economy/CropEcologyRuntime.cs`
-- `Assets/Scripts/Services/Economy/CropPlotRuntime.cs`
-- `Assets/Scripts/Services/Economy/Husbandry/AnimalHusbandryRuntime.cs`
+- `Assets/Scripts/old/Models/Wildlife/Core/WildlifeEcosystemRuntime.cs`
+- `Assets/Scripts/old/Services/Wildlife/WildlifeBehaviorRuntime.cs`
+- `Assets/Scripts/old/Services/Wildlife/WildlifeWorldRuntime.cs`
+- `Assets/Scripts/old/Services/Economy/CropEcologyRuntime.cs`
+- `Assets/Scripts/old/Services/Economy/CropPlotRuntime.cs`
+- `Assets/Scripts/old/Services/Economy/Husbandry/AnimalHusbandryRuntime.cs`
 

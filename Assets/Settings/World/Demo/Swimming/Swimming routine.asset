@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69445d7e14e34b498d72f03216968d81, type: 3}
+  m_Name: Swimming routine
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentRoutineSO
+  id: resident:daily
+  workSeconds: 18
+  freeSeconds: 12
+  dailySchedule: 030000000300000003000000030000000300000003000000020000000200000001000000010000000100000001000000010000000100000001000000010000000100000001000000020000000200000002000000020000000300000003000000
+  needs:
+  - definition: {fileID: 11400000, guid: 8a584a224308da74981e30462f2473a5, type: 2}
+    progressionPerformance: {fileID: 11400000, guid: 42c0ccf51f7104f4b8df4e3613ae8ff5, type: 2}
+    minimum: 0
+    maximum: 1
+    initialSatisfaction: 0.65
+    perSecond: 0.0032499998
+    workPerSecond: 0
+    comfortAtOrAbove: 0.85
+    comfortMood: 0.04
+    satisfactionValues: 1
+  - definition: {fileID: 11400000, guid: d6e1548b467370f4dba089757a7378c7, type: 2}
+    progressionPerformance: {fileID: 0}
+    minimum: 0
+    maximum: 1
+    initialSatisfaction: 0.85
+    perSecond: 0.004333333
+    workPerSecond: 0
+    comfortAtOrAbove: 0.85
+    comfortMood: 0.03
+    satisfactionValues: 1
+  - definition: {fileID: 11400000, guid: 18cd55dbda1e3bb49b4e54e3de5ac5ae, type: 2}
+    progressionPerformance: {fileID: 11400000, guid: 853d6cf5d443932418af4cbc0d1b28b9, type: 2}
+    minimum: 0
+    maximum: 1
+    initialSatisfaction: 0.85
+    perSecond: 0
+    workPerSecond: 0.0035
+    comfortAtOrAbove: 0.85
+    comfortMood: 0.04
+    satisfactionValues: 1
+  - definition: {fileID: 11400000, guid: 2143fa2820eede64ebf5e73f709f03ef, type: 2}
+    progressionPerformance: {fileID: 0}
+    minimum: 0
+    maximum: 1
+    initialSatisfaction: 0.7
+    perSecond: 0.00044444445
+    workPerSecond: 0
+    comfortAtOrAbove: 0.85
+    comfortMood: 0.04
+    satisfactionValues: 1
+  - definition: {fileID: 11400000, guid: 786110c8e88de404197a8466c790bf16, type: 2}
+    progressionPerformance: {fileID: 0}
+    minimum: 0
+    maximum: 1
+    initialSatisfaction: 0.85
+    perSecond: 0.0030555555
+    workPerSecond: 0.0005
+    comfortAtOrAbove: 0.85
+    comfortMood: 0.02
+    satisfactionValues: 1
+  - definition: {fileID: 11400000, guid: 57233c11ac6b9b847b9915b50c514523, type: 2}
+    progressionPerformance: {fileID: 0}
+    minimum: 0
+    maximum: 1
+    initialSatisfaction: 0.8
+    perSecond: 0.003
+    workPerSecond: 0.0006
+    comfortAtOrAbove: 0.85
+    comfortMood: 0.03
+    satisfactionValues: 1
+  mealSatisfactionNeed: {fileID: 11400000, guid: 8a584a224308da74981e30462f2473a5, type: 2}
+  activities:
+  - {fileID: 11400000, guid: 2a4b2eace40fc894f812296fad068c36, type: 2}
+  - {fileID: 11400000, guid: 9ab6e1414d7bbb24f9b9b8e8ca493355, type: 2}
+  - {fileID: 11400000, guid: 2516cc53644fd194e88bef343020045b, type: 2}
+  - {fileID: 11400000, guid: 4a46db173a0e7294cacc42629335619b, type: 2}
+  - {fileID: 11400000, guid: e05c025f1987ef44b90e0019361013fd, type: 2}
+  - {fileID: 11400000, guid: ac3040b3bf0170d499b74b9aea742bde, type: 2}
+  - {fileID: 11400000, guid: 613bec7b71ed81443889c2ed0b7d14ac, type: 2}
+  - {fileID: 11400000, guid: f2c7a165fb44cb04bbe389d1e424c6c3, type: 2}
+  - {fileID: 11400000, guid: 33820473fe7839e4490d3ee2a561d2ac, type: 2}
+  - {fileID: 11400000, guid: c043c885f12805f46832896cccc6eff2, type: 2}
+  hazards:
+  - {fileID: 11400000, guid: 937c7fbaf5a611949b739779f0d7863c, type: 2}
+  - {fileID: 11400000, guid: fee11d7a8b1e36f4c92ba52581c2274e, type: 2}
+  - {fileID: 11400000, guid: 302207efc1023824399de6665025df7e, type: 2}
+  baseMood: 0.6
+  negativeMoodDuration: {fileID: 11400000, guid: 5b7135307e6b8d540939189504608aea, type: 2}
+  riskMoodCeiling: 0.2
+  maxBreakdownChance: 0.8
+  sustainedNeeds:
+  - {fileID: 11400000, guid: 9e6fccc7bddc47a4eb876d64881701c8, type: 2}
+  - {fileID: 11400000, guid: 169a04d674f9e3f4abc4a0676b786b0c, type: 2}
+  - {fileID: 11400000, guid: 0045dd5d0401f8f4c96afe3bf81600d0, type: 2}
+  - {fileID: 11400000, guid: c3eafba7db317f8488158e7d78b4b38d, type: 2}
+  - {fileID: 11400000, guid: 736354fb9db91ba408b69a01deaac5b4, type: 2}
+  - {fileID: 11400000, guid: 94cb0e3852c65174c946d43689fdafea, type: 2}
+  - {fileID: 11400000, guid: 77dca1e3954608e4c94f150b3ce2626c, type: 2}
+  - {fileID: 11400000, guid: 0937b325d4ded6642b446554906c740b, type: 2}
+  - {fileID: 11400000, guid: 8d4578eec8499ae4090d2a4b7f04124c, type: 2}
+  - {fileID: 11400000, guid: cc8c876f731f3154b95263fa2297b950, type: 2}
+  journal: {fileID: 11400000, guid: d2ca112904463ab4a81fa48e04e7db0c, type: 2}
+  traits:
+  - {fileID: 11400000, guid: 250aab62929248f59abf42099028cff4, type: 2}
+  - {fileID: 11400000, guid: df51ea9423694849b723b9cdad217e88, type: 2}
+  - {fileID: 11400000, guid: 21f0f0e8d2ea413dbd01cde0809db703, type: 2}
+  - {fileID: 11400000, guid: ea5b7f3c4d084a2bbd2da746613c4967, type: 2}
+  - {fileID: 11400000, guid: 3a2c2031f0a345a6b73e498b0011dd66, type: 2}
+  - {fileID: 11400000, guid: 2f73dc4616b347d5a6e8e0cd6f97c104, type: 2}
+  startingTraitGroups:
+  - noTraitWeight: 90
+    options:
+    - trait: {fileID: 11400000, guid: ea5b7f3c4d084a2bbd2da746613c4967, type: 2}
+      weight: 5
+    - trait: {fileID: 11400000, guid: 3a2c2031f0a345a6b73e498b0011dd66, type: 2}
+      weight: 5
+  - noTraitWeight: 95
+    options:
+    - trait: {fileID: 11400000, guid: 2f73dc4616b347d5a6e8e0cd6f97c104, type: 2}
+      weight: 5
+  residentTree: {fileID: 11400000, guid: e1fdaf995fa164d41a3c9f30c2e46cc2, type: 2}
+  customerTree: {fileID: 11400000, guid: 2d6843f05d73ee54a88e4bac707671c1, type: 2}
+  guardTree: {fileID: 11400000, guid: 9fa666ec5527c8943bda7df571812b25, type: 2}
+  invaderTree: {fileID: 11400000, guid: 9e5834b6e650f5b4db5c4f46ee14d783, type: 2}
+  sharedRestEvent: {fileID: 11400000, guid: e4d8130d3e5a419db0b4a5bdbb6ecdfd, type: 2}
+  romanticIncidentEvent: {fileID: 11400000, guid: 5026d54fa81047799d5da2e304c19c89, type: 2}
+  affairChancePerNight: 0.05
+  maxAffairChance: 0.4
+  flirtChance: 0.35
+  uncomfortableRestLoss: 0.08
+  uncomfortableRestDuration: 120
+  minimumRomanceAge: 18
+  rejectionLoss: 3
+  witnessLoss: 5
+  witnessRadius: 3
+  sharedRestMoodGain: 0.08
+  sharedRestDuration: 120
+  minimumSharedRest: 1
+  datingAt: 4
+  marriageAt: 8
+  householdAt: 12
+  datingEvent: {fileID: 11400000, guid: 8c8591e27cab4075b0185c5f71b547b7, type: 2}
+  marriageEvent: {fileID: 11400000, guid: 76fb1abcd2004c128e777a193853dfbd, type: 2}
+  householdEvent: {fileID: 11400000, guid: a58740114337476587537e310b99c0cf, type: 2}

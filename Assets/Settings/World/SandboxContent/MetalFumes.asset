@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1522aab894e4bd7ac058abb9d052981, type: 3}
+  m_Name: MetalFumes
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.EnvironmentChannelSO
+  id: gas.metal-fumes
+  registerGas: 1
+  displayName: Metal fumes
+  diffusion: 0.25
+  airQualityPenalty: 1.5
+  halfLifeSeconds: 60
+  overlay: {r: 0.64, g: 0.78, b: 0.37, a: 1}

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8149743fc415f4428d4ca782e51250b, type: 3}
+  m_Name: Slime species
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.CharacterSpeciesSO
+  id: slime
+  displayName: "\uC2AC\uB77C\uC784"
+  body: {fileID: 11400000, guid: c8fd274e5d989724c8dd1c1600168339, type: 2}
+  dyeCount: 16
+  appearanceDyeLabel: "\uBAB8\uBE5B"
+  forms:
+  - id: slime/young-female
+    sex: 1
+  - id: slime/young-male
+    sex: 2
+  - id: slime/adult-female
+    sex: 1
+  - id: slime/adult-male
+    sex: 2
+  ageForms:
+  - minimumYears: 0
+    femaleForm: slime/young-female
+    maleForm: slime/young-male
+  - minimumYears: 18
+    femaleForm: slime/adult-female
+    maleForm: slime/adult-male

@@ -1,0 +1,17 @@
+{
+  "name": "DungeonStory.World.Expeditions",
+  "rootNamespace": "DungeonStory.World.Expeditions",
+  "references": [
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.WorldMap",
+    "DungeonStory.World.Travel",
+    "DungeonStory.World.Battlefields",
+    "DungeonStory.World.Combat",
+    "DungeonStory.World.Tactics",
+    "DungeonStory.World.Production"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

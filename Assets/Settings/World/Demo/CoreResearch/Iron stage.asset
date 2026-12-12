@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ca61a944beed334ea3827debd443c0c, type: 3}
+  m_Name: Iron stage
+  m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchStageSO
+  id: stage:iron
+  label: "\uCCA0\uAE30"
+  previous: {fileID: 11400000, guid: 94576c5d835e16d47aef8d1fa7da6f0a, type: 2}
+  entryProject: {fileID: 11400000, guid: 10541f649c6375840b86fed2300a330b, type: 2}
+  projects:
+  - {fileID: 11400000, guid: d04b9d5761eb4e379ed48739eec8007e, type: 2}
+  - {fileID: 11400000, guid: c16f87f2c7654bffba29cb0b35400f64, type: 2}
+  - {fileID: 11400000, guid: 404f7c80705d1684b8d65928f947b2b0, type: 2}
+  - {fileID: 11400000, guid: 7fb9b1590ee2dde46866e5954cc87107, type: 2}
+  - {fileID: 11400000, guid: 44585131f65bc5c40b5ead22cb8b981f, type: 2}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a01eca6d29fd4694a8f5de1f671017d7, type: 3}
+  m_Name: Moon cavern settlement
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.WorldSettlementSO
+  id: settlement:moon-cavern
+  label: "\uB2EC\uBE5B \uB3D9\uAD74 \uB9C8\uC744"
+  country: {fileID: 11400000, guid: eb2701f496cfadd469d440be75893f10, type: 2}
+  ownerFaction: {fileID: 0}
+  attackTarget: 0
+  allowsCaravanOrigin: 0
+  allowsPatronHome: 1
+  battlefieldTemplate: {fileID: 0}

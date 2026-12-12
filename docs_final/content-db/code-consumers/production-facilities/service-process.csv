@@ -1,7 +1,7 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-ServiceProcessSO,content-type,,type-reference,models:rooms,content-loading,structural-type-consumer,Assets/Scripts/Models/Rooms/Core/ServiceProcessCatalog.cs
-ServiceProcessSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-ServiceProcessSO,content-type,,type-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/GameContentCatalog.cs
-ServiceProcessSO,content-type,,type-reference,services:servicerooms,runtime,structural-type-consumer,Assets/Scripts/Services/ServiceRooms/ServiceRoomAbilities.cs
-ServiceProcessSO,content-type,,type-reference; save-restore-reference,services:servicerooms,persistence,structural-type-consumer,Assets/Scripts/Services/ServiceRooms/ServiceRoomsSaveSection.cs
-ServiceProcessSO,content-type,,type-reference; save-restore-reference,services:servicerooms,runtime,structural-type-consumer,Assets/Scripts/Services/ServiceRooms/ServiceSessionRuntime.cs
+ServiceProcessSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Rooms/Core/ServiceProcessCatalog.cs
+ServiceProcessSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+ServiceProcessSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/GameContentCatalog.cs
+ServiceProcessSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/ServiceRooms/ServiceRoomAbilities.cs
+ServiceProcessSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/ServiceRooms/ServiceRoomsSaveSection.cs
+ServiceProcessSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/ServiceRooms/ServiceSessionRuntime.cs

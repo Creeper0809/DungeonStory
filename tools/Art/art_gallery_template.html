@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>DungeonStory 새 월드 원화 갤러리 (594장)</title>
+<style>
+  :root { --bg:#12141a; --card:#1b1f29; --line:#2c3242; --text:#e8ecf5; --muted:#97a2ba; --accent:#6aa9ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: 'Pretendard','Malgun Gothic',sans-serif; background:var(--bg); color:var(--text); }
+  header { position:sticky; top:0; z-index:20; background:rgba(18,20,26,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:14px 20px; }
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { margin:0; font-size:18px; letter-spacing:-.2px; }
+  .controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  input[type=search] { background:#0e1015; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 12px; width:240px; font-size:13px; }
+  .btn { background:#222836; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12px; cursor:pointer; }
+  .btn.active { border-color:var(--accent); color:#fff; background:#253552; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .tab { background:#181c25; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:12px; cursor:pointer; }
+  .tab.active { background:var(--accent); color:#0b1220; border-color:var(--accent); font-weight:700; }
+  .tab .cnt { opacity:.75; margin-left:4px; font-size:11px; }
+  main { padding:18px 20px 60px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(var(--card-w, 175px), 1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; cursor:pointer; transition:transform .12s, border-color .12s; display:flex; flex-direction:column; }
+  .card:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .thumb { height:var(--thumb-h, 130px); display:flex; align-items:center; justify-content:center; padding:10px; overflow:hidden; }
+  .bg-checker .thumb { background: repeating-conic-gradient(#262b38 0% 25%, #1d212c 0% 50%) 50% / 16px 16px; }
+  .bg-dark .thumb { background:#0d0f14; }
+  .bg-light .thumb { background:#d9dee8; }
+  .thumb img { max-width:100%; max-height:100%; object-fit:contain; image-rendering:pixelated; }
+  .meta { padding:8px 10px; border-top:1px solid var(--line); font-size:11px; }
+  .name { font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sub { color:var(--muted); margin-top:3px; display:flex; justify-content:space-between; gap:6px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.82); display:none; align-items:center; justify-content:center; z-index:50; padding:24px; }
+  .modal.open { display:flex; }
+  .modal-box { background:#171b24; border:1px solid var(--line); border-radius:14px; max-width:92vw; max-height:92vh; padding:18px; display:flex; flex-direction:column; gap:12px; min-width:340px; }
+  .modal-img-wrap { min-height:280px; max-height:68vh; display:flex; align-items:center; justify-content:center; padding:16px; border-radius:10px; overflow:auto; }
+  .modal-img-wrap img { image-rendering:pixelated; max-width:100%; max-height:64vh; object-fit:contain; }
+  .modal-info { font-size:12px; color:var(--muted); line-height:1.6; }
+  .modal-info code { color:#a7c7ff; background:#0f1218; padding:2px 6px; border-radius:4px; }
+  .status { font-size:12px; color:var(--muted); margin-bottom:12px; }
+</style>
+</head>
+<body class="bg-checker">
+<header>
+  <div class="top">
+    <h1>DungeonStory 새 월드 원화 갤러리</h1>
+    <div class="controls">
+      <input id="q" type="search" placeholder="이름 · 시설 · 폴더 검색...">
+      <button class="btn active" data-bg="bg-checker">체크배경</button>
+      <button class="btn" data-bg="bg-dark">어둡게</button>
+      <button class="btn" data-bg="bg-light">밝게</button>
+      <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;">크기
+        <input id="size" type="range" min="120" max="300" value="175">
+      </label>
+    </div>
+  </div>
+  <div class="tabs"><button class="tab" data-cat="all">전체 <span class="cnt">594</span></button>
+<button class="tab" data-cat="hygiene">신규 위생·배관 <span class="cnt">9</span></button>
+<button class="tab" data-cat="facilities">시설 원화 <span class="cnt">261</span></button>
+<button class="tab" data-cat="environment">환경·지형 <span class="cnt">59</span></button>
+<button class="tab" data-cat="items">아이템·작물 <span class="cnt">17</span></button>
+<button class="tab" data-cat="characters">캐릭터·모자·프리뷰 <span class="cnt">52</span></button>
+<button class="tab" data-cat="gear">종족별 장비·파츠 <span class="cnt">196</span></button></div>
+</header>
+<main>
+  <div id="status" class="status"></div>
+  <div id="grid" class="grid"></div>
+</main>
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <strong id="m-title"></strong>
+      <div style="display:flex;gap:6px;">
+        <button id="m-zoom" class="btn">픽셀 4× 보기</button>
+        <button id="m-close" class="btn">닫기 (ESC)</button>
+      </div>
+    </div>
+    <div id="m-wrap" class="modal-img-wrap thumb"><img id="m-img" src=""></div>
+    <div id="m-info" class="modal-info"></div>
+  </div>
+</div>
+<script>
+const ITEMS = [];
+let activeCat = 'all', query = '', zoomed = false;
+const grid = document.getElementById('grid');
+const status = document.getElementById('status');
+const modal = document.getElementById('modal');
+const mImg = document.getElementById('m-img');
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const list = ITEMS.filter(it =>
+    (activeCat === 'all' || it.cat === activeCat) &&
+    (!q || it.name.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q) || it.orig.toLowerCase().includes(q))
+  );
+  status.textContent = `표시 중: ${list.length} / 전체 ${ITEMS.length}장 (Unity Assets 원본 무변경 복사본)`;
+  const frag = document.createDocumentFragment();
+  for (const it of list) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<div class="thumb"><img loading="lazy" src="${it.rel}" alt="${it.name}"></div>` +
+      `<div class="meta"><div class="name" title="${it.file}">${it.name}</div>` +
+      `<div class="sub"><span>${it.sub}</span><span>${it.w}×${it.h}</span></div></div>`;
+    card.onclick = () => openModal(it);
+    frag.appendChild(card);
+  }
+  grid.innerHTML = '';
+  grid.appendChild(frag);
+}
+
+function openModal(it) {
+  zoomed = false;
+  mImg.src = it.rel;
+  mImg.style.width = '';
+  mImg.style.height = '';
+  document.getElementById('m-zoom').textContent = '픽셀 4× 보기';
+  document.getElementById('m-title').textContent = `${it.name} (${it.w}×${it.h} · ${it.kb} KB)`;
+  document.getElementById('m-info').innerHTML =
+    `분류: ${it.catLabel} / ${it.sub}<br>갤러리 경로: <code>${it.rel}</code><br>원본 경로: <code>${it.orig}</code>`;
+  modal.classList.add('open');
+}
+
+document.getElementById('m-zoom').onclick = () => {
+  zoomed = !zoomed;
+  if (zoomed) {
+    mImg.style.width = (mImg.naturalWidth * 4) + 'px';
+    mImg.style.height = (mImg.naturalHeight * 4) + 'px';
+    document.getElementById('m-zoom').textContent = '화면에 맞추기';
+  } else {
+    mImg.style.width = '';
+    mImg.style.height = '';
+    document.getElementById('m-zoom').textContent = '픽셀 4× 보기';
+  }
+};
+document.getElementById('m-close').onclick = () => modal.classList.remove('open');
+modal.onclick = e => { if (e.target === modal) modal.classList.remove('open'); };
+window.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+document.querySelectorAll('.tab').forEach(btn => {
+  if (btn.dataset.cat === 'all') btn.classList.add('active');
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    render();
+  };
+});
+document.querySelectorAll('[data-bg]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-bg]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.body.className = btn.dataset.bg;
+  };
+});
+document.getElementById('q').oninput = e => { query = e.target.value; render(); };
+document.getElementById('size').oninput = e => {
+  const v = Number(e.target.value);
+  document.documentElement.style.setProperty('--card-w', v + 'px');
+  document.documentElement.style.setProperty('--thumb-h', Math.round(v * 0.74) + 'px');
+};
+render();
+</script>
+</body>
+</html>

@@ -7,9 +7,9 @@
   "field_csv_count": 75,
   "incoming_csv_count": 75,
   "code_consumer_csv_count": 75,
-  "code_consumer_row_count": 1464,
+  "code_consumer_row_count": 1544,
   "parse_error_count": 0,
-  "excluded_asset_type_count": 68,
+  "excluded_asset_type_count": 408,
   "duplicate_typed_id_groups": 10,
   "group_counts": {
     "items": 1074,
@@ -102,8 +102,8 @@
   },
   "runtime_counts": {
     "catalog-registered-static-consumer": 3257,
-    "resources-authored-consumer-unverified": 181,
-    "stable-id-literal-consumer": 29,
+    "resources-authored-consumer-unverified": 179,
+    "stable-id-literal-consumer": 31,
     "type-consumer-registration-unverified": 19
   },
   "lifecycle_counts": {

@@ -1,0 +1,104 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="DemoFrontEnd.uss" />
+    <ui:VisualElement name="demo-root" class="demo-root">
+        <ui:VisualElement name="demo-backdrop" class="demo-backdrop" picking-mode="Ignore" />
+        <ui:VisualElement name="title-screen" class="title-screen">
+            <ui:VisualElement class="title-panel">
+                <ui:Label text="DUNGEON" class="game-title" />
+                <ui:Label text="STORY" class="game-title title-second-line" />
+                <ui:VisualElement class="title-actions">
+                    <ui:Button name="continue-game" text="이어하기" class="title-menu-button" focusable="true" />
+                    <ui:Button name="new-game" text="새 게임" class="title-menu-button" focusable="true" />
+                    <ui:Button name="quit-game" text="게임 종료" class="title-menu-button" focusable="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="setup-screen" class="setup-screen initially-hidden">
+            <ui:VisualElement name="seed-screen" class="stage-screen seed-screen initially-hidden">
+                <ui:VisualElement class="seed-panel">
+                    <ui:Label text="세계 생성" class="selection-title" />
+                    <ui:TextField name="seed-field" label="시드" focusable="true" />
+                    <ui:VisualElement class="generation-settings">
+                        <ui:VisualElement class="generation-column">
+                            <ui:DropdownField name="generation-map-width" label="맵 넓이" class="generation-control" />
+                            <ui:SliderInt name="generation-relief" label="지형 높낮이" low-value="0" high-value="5" show-input-field="true" class="generation-control" focusable="true" />
+                            <ui:DropdownField name="generation-surface-lakes" label="지상 호수 빈도" class="generation-control" />
+                            <ui:DropdownField name="generation-underground-lakes" label="지하 호수 빈도" class="generation-control" />
+                            <ui:DropdownField name="generation-lake-width" label="호수 크기 성향" class="generation-control" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="generation-column">
+                            <ui:DropdownField name="generation-map-depth" label="지하 깊이" class="generation-control" />
+                            <ui:VisualElement name="generation-resource-options" />
+                            <ui:DropdownField name="generation-caves" label="동굴 빈도" class="generation-control" />
+                            <ui:SliderInt name="generation-trees" label="나무 밀도 (%)" low-value="0" high-value="200" show-input-field="true" class="generation-control" focusable="true" />
+                            <ui:SliderInt name="generation-resources" label="자원 밀도 (%)" low-value="50" high-value="200" show-input-field="true" class="generation-control" focusable="true" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="seed-error" class="error-message" />
+                    <ui:VisualElement class="stage-footer">
+                        <ui:Button name="back-title" text="돌아가기" class="quiet-button" focusable="true" />
+                        <ui:VisualElement class="footer-spacer" />
+                        <ui:Button name="generate-map" text="지도 생성" class="primary-button" focusable="true" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="map-screen" class="stage-screen">
+                <ui:VisualElement name="map-chart" class="map-chart" />
+                <ui:VisualElement name="map-selection-panel" class="map-selection-panel initially-hidden">
+                        <ui:Label text="정착지" class="section-heading" />
+                        <ui:Label name="map-selection" class="selection-title" />
+                        <ui:ScrollView class="map-info-scroll" mode="Vertical">
+                            <ui:Label name="map-detail" class="map-detail" />
+                            <ui:Label name="map-error" class="error-message" />
+                        </ui:ScrollView>
+                </ui:VisualElement>
+                <ui:VisualElement class="stage-footer map-footer" picking-mode="Ignore">
+                    <ui:Button name="back-seed" text="돌아가기" class="quiet-button" focusable="true" />
+                    <ui:VisualElement class="footer-spacer" />
+                    <ui:Button name="choose-residents" text="주민 구성" class="primary-button" focusable="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="roster-screen" class="stage-screen initially-hidden">
+                <ui:VisualElement class="roster-intro">
+                    <ui:Label text="시작 주민" class="selection-title" />
+                    <ui:Label name="roster-hint" class="section-note" />
+                </ui:VisualElement>
+                <ui:VisualElement class="roster-layout">
+                    <ui:VisualElement class="roster-sidebar">
+                        <ui:ScrollView class="resident-list-scroll" mode="Vertical">
+                            <ui:VisualElement name="resident-list" class="resident-list" />
+                        </ui:ScrollView>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="roster-main">
+                        <ui:VisualElement class="resident-inspector">
+                            <ui:ScrollView name="resident-details" class="resident-details" mode="Vertical" />
+                            <ui:VisualElement class="resident-controls">
+                                <ui:Toggle name="lock-resident" text="고정" focusable="true" />
+                                <ui:VisualElement class="footer-spacer" />
+                                <ui:Button name="reroll-one" text="다시 뽑기" focusable="true" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="comparison-panel">
+                            <ui:VisualElement class="comparison-caption">
+                                <ui:Label text="숙련 비교 (XP)" class="section-heading" />
+                            </ui:VisualElement>
+                            <ui:ScrollView name="team-comparison-scroll" class="comparison-scroll" mode="VerticalAndHorizontal">
+                                <ui:VisualElement name="team-comparison" />
+                            </ui:ScrollView>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="start-error" class="error-message" />
+                <ui:VisualElement class="stage-footer">
+                    <ui:Button name="back-map" text="정착지 선택" class="quiet-button" focusable="true" />
+                    <ui:Button name="reroll-all" text="고정 제외 다시 뽑기" focusable="true" />
+                    <ui:VisualElement class="footer-spacer" />
+                    <ui:Button name="begin-game" text="시작" class="primary-button" focusable="true" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="busy-overlay" class="busy-overlay initially-hidden">
+            <ui:Label name="busy-label" text="불러오는 중…" class="selection-title" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fed127bf76fa4efb8d0e5a226333d75f, type: 3}
+  m_Name: weapon_sniper-arquebus spec
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.WeaponSpecSO
+  id: weapon:sniper-arquebus
+  attacks:
+  - {fileID: 11400000, guid: 6e1841b8e5d2ddd4eb3b1047a31af670, type: 2}
+  ranges:
+  - band: 2
+    accuracy: 0.7200000286102295
+    damage: 1
+  - band: 3
+    accuracy: 1.1799999475479126
+    damage: 1.2000000476837158
+  ammunition:
+  - {fileID: 11400000, guid: 0fa38b15ee9410a4dbc80f5947510d40, type: 2}
+  - {fileID: 11400000, guid: c834437213d092b42b81b1871f803176, type: 2}
+  - {fileID: 11400000, guid: 2150264a5c57cb544819293c6ae85cb7, type: 2}
+  - {fileID: 11400000, guid: bb2631190109cab4bb9801ea8410685e, type: 2}
+  - {fileID: 11400000, guid: 33638b563b6b4644cb9c2e0c170b4d67, type: 2}
+  - {fileID: 11400000, guid: 879f5157fec3ebd45817aad873e3e101, type: 2}
+  defaultMaterial: {fileID: 11400000, guid: 124aa26da0b6ef3489af370957b870a1, type: 2}
+  maximumRange: 34
+  reloadSeconds: 11.5
+  maximumMisfireChance: 0.20000000298023224
+  smokeExposure: 10
+  manaCost: 0
+  dischargeGas: {fileID: 11400000, guid: 849e663f90c82c446a0492050fa7eb59, type: 2}
+  maximumDurability: 100
+  growthBaseMultiplier: 0.8799999952316284
+  magazineCapacity: 1
+  modes: 1
+  traits: 0
+  gunpowder: 1
+  minimumWeaponHoldSeconds: 1.5
+  weaponSwitchAdvantage: 0.25
+  burstRounds: 3
+  additionalRoundDamage: 0.55
+  poweredMultiplier: 1.15
+  depletedMultiplier: 0.75
+  powerCost: 5
+  armorWearMultiplier: 1.75
+  suppressionMultiplier: 1.75
+  shotgunDamage:
+  - band: 0
+    multiplier: 1.2
+  - band: 1
+    multiplier: 1.1
+  - band: 2
+    multiplier: 0.65
+  - band: 3
+    multiplier: 0.35
+  - band: 4
+    multiplier: 0.35

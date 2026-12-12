@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3131629ff60e4e70a611f8228b9c5407, type: 3}
+  m_Name: Pregnancy respiratory and infection complication
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyPregnancyComplicationSO
+  id: pregnancy-risk:respiratory-infection
+  label: "\uD638\uD761\xB7\uAC10\uC5FC \uD569\uBCD1\uC99D"
+  illness: {fileID: 11400000, guid: d5b0dbb24e221844a9d7cb93a80596f4, type: 2}
+  stresses:
+  - {fileID: 11400000, guid: dd77e34b4c056a44492956be568b690c, type: 2}
+  - {fileID: 11400000, guid: 219278bb9acd0644a9dfdd9005ff333c, type: 2}
+  fromProgress: 0.1
+  accumulationPerSecond: 0.002
+  recoveryPerSecond: 0.001
+  onset: 0.5
+  fetalLossPerSecond: 0.0001
+  bloodLossPerSecond: 0.0001
+  emergencyThreshold: 0.9
+  viableProgress: 0.8

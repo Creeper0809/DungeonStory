@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003399ff385146dbbbde525deaeb8b27, type: 3}
+  m_Name: Immunosuppressive substance
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodySubstanceSO
+  id: substance:immunosuppressant
+  label: "\uBA74\uC5ED\uC5B5\uC81C \uC131\uBD84"
+  clearancePerSecond: 0.002
+  effectiveDose: 1
+  toxicDose: 4
+  toleranceGainPerSecond: 0
+  toleranceRecoveryPerSecond: 0
+  dependenceGainPerSecond: 0
+  dependenceRecoveryPerSecond: 0
+  immuneResponseFactor: 0.25
+  withdrawalThreshold: 0.2
+  active: []
+  withdrawal: []
+  toxicity: []

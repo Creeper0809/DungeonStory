@@ -51,11 +51,11 @@ notice feed에는 pooling이 있지만 여러 큰 패널은 렌더 때 GameObjec
 
 ## 구현 위치
 
-- `Assets/Scripts/Views/UI/Core/PresentationPrimitives.cs`
-- `Assets/Scripts/Views/UI/Core/EventAlertRuntime.cs`
-- `Assets/Scripts/Views/UI/Core/EventAlertViewPresenter.cs`
-- `Assets/Scripts/Views/UI/Core/NoticeFeedPresenter.cs`
-- `Assets/Scripts/Services/Foundation/Events/GameEventBus.cs`
-- `Assets/Scripts/Services/Infrastructure/Core/Diagnostics/GameplayPerformanceMeasurementSession.cs`
-- `Assets/Scripts/Services/Infrastructure/Core/Diagnostics/GameplayPerformanceReportAssembler.cs`
+- `Assets/Scripts/old/Views/UI/Core/PresentationPrimitives.cs`
+- `Assets/Scripts/old/Views/UI/Core/EventAlertRuntime.cs`
+- `Assets/Scripts/old/Views/UI/Core/EventAlertViewPresenter.cs`
+- `Assets/Scripts/old/Views/UI/Core/NoticeFeedPresenter.cs`
+- `Assets/Scripts/old/Services/Foundation/Events/GameEventBus.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Core/Diagnostics/GameplayPerformanceMeasurementSession.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Core/Diagnostics/GameplayPerformanceReportAssembler.cs`
 

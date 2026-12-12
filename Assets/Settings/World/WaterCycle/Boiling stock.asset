@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f20203c3579496b9548222b5e3ba693, type: 3}
+  m_Name: Boiling stock
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityInventorySO
+  transport: 1
+  capacity: 24
+  fluidCapacity: 0
+  offersHauling: 1
+  allowedItems:
+  - {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+  - {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+  - {fileID: 11400000, guid: 1174b6b797365c2448eccb66ffb35069, type: 2}
+  replenishmentTargets:
+  - item: {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+    units: 8
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 2
+  beltIn: 0
+  beltOut: 0
+  fluidIn: 0
+  fluidOut: 0

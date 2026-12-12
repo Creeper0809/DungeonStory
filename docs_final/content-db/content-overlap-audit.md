@@ -168,7 +168,6 @@
 | `HeritableTraitDefinitionSO:category:4` | 4 |
 | `building:생산 작업대+작물 재배` | 4 |
 | `building:서비스 보조+전력 소비` | 4 |
-| `building:연료 소비` | 4 |
 | `event:CulturalPracticeDefinitionSO:0` | 4 |
 | `event:CulturalPracticeDefinitionSO:4` | 4 |
 | `event:LifeEventDefinitionSO:4` | 4 |
@@ -198,6 +197,7 @@
 | `DefenseCorrosionEffectSO` | 3 |
 | `DefenseSlowEffectSO` | 3 |
 | `building:연구 수용력+재고 보관` | 3 |
+| `building:연료 소비` | 3 |
 | `building:욕구 회복` | 3 |
 | `building:욕구 회복+원정대 회복+진료와 치료` | 3 |
 | `building:욕구 회복+훈련` | 3 |
@@ -231,7 +231,7 @@
 | `building:0` | 2 |
 | `building:1` | 2 |
 | `building:4` | 2 |
-| `building:공정 자동화+물류 입출력+생산 공정+연료 소비+욕구 회복+전력 소비+조리` | 2 |
+| `building:공정 자동화+물류 입출력+생산 공정+연료 소비+열 공급+욕구 회복+전력 소비+조리` | 2 |
 | `building:내부 공정 재고+재고 보관` | 2 |
 | `building:물류 입출력+전력 소비+컨베이어 운송` | 2 |
 | `building:방어 전투+재고 보관` | 2 |

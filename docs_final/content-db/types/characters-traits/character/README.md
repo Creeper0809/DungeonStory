@@ -13,7 +13,7 @@
 
 | 안정 ID | 이름 | 전략적 역할 | 비용·위험 | 런타임 상태 | 수명주기 | 역참조 | 구현 권위 |
 |---|---|---|---|---|---|---:|---|
-| `character-archetype:0` | 테스트 캐릭터 | 종족·기초 능력·특성·작업 우선순위·AI 성향을 묶은 작성 캐릭터 원형을 제공한다 | 작성 자산에서 직접 비용·위험 수치를 확인할 수 없음 | type-consumer-registration-unverified | active-authored | 0 | [TestCharacter.asset](../../../../../Assets/Scripts/Services/Character/SO/TestCharacter.asset) |
+| `character-archetype:0` | 테스트 캐릭터 | 종족·기초 능력·특성·작업 우선순위·AI 성향을 묶은 작성 캐릭터 원형을 제공한다 | 작성 자산에서 직접 비용·위험 수치를 확인할 수 없음 | type-consumer-registration-unverified | active-authored | 0 | [TestCharacter.asset](../../../../../Assets/Scripts/old/Services/Character/SO/TestCharacter.asset) |
 | `character-archetype:1` | asd | 종족·기초 능력·특성·작업 우선순위·AI 성향을 묶은 작성 캐릭터 원형을 제공한다 | 작성 자산에서 직접 비용·위험 수치를 확인할 수 없음 | catalog-registered-static-consumer | active-authored | 0 | [New Character SO.asset](../../../../../Assets/Resources/SO/Character/New Character SO.asset) |
 | `character-archetype:1001` | 슬라임 사장 | 종족·기초 능력·특성·작업 우선순위·AI 성향을 묶은 작성 캐릭터 원형을 제공한다 | ownerPreferredWorkTypes=14 | catalog-registered-static-consumer | active-authored | 0 | [Owner_Slime.asset](../../../../../Assets/Resources/SO/Character/Owners/Owner_Slime.asset) |
 | `character-archetype:1002` | 오크 사장 | 종족·기초 능력·특성·작업 우선순위·AI 성향을 묶은 작성 캐릭터 원형을 제공한다 | ownerPreferredWorkTypes=37 | catalog-registered-static-consumer | active-authored | 0 | [Owner_Orc.asset](../../../../../Assets/Resources/SO/Character/Owners/Owner_Orc.asset) |

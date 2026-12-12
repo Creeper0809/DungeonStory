@@ -1,6 +1,7 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-CharacterBackgroundDefinitionSO,content-type,,type-reference,models:offense,runtime,structural-type-consumer,Assets/Scripts/Models/Offense/Core/EnemyArchetypeDefinitionSO.cs
-CharacterBackgroundDefinitionSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeAggregate.cs
-CharacterBackgroundDefinitionSO,content-type,,type-reference,services:character,content-loading,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeCatalog.cs
-CharacterBackgroundDefinitionSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeContracts.cs
-CharacterBackgroundDefinitionSO,content-type,,type-reference; save-restore-reference,services:offense,runtime,structural-type-consumer,Assets/Scripts/Services/Offense/EnemyIndividualRuntime.cs
+CharacterBackgroundDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Models/Offense/Core/EnemyArchetypeDefinitionSO.cs
+CharacterBackgroundDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeAggregate.cs
+CharacterBackgroundDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeCatalog.cs
+CharacterBackgroundDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeContracts.cs
+CharacterBackgroundDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/HeritableTraitQueryOptimizationVerifier.cs
+CharacterBackgroundDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Offense/EnemyIndividualRuntime.cs

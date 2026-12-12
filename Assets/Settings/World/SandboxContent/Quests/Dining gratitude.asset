@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d75d5a2a504400c89801978f699194a, type: 3}
+  m_Name: Dining gratitude
+  m_EditorClassIdentifier: DungeonStory.World.Quests.Integration::DungeonStory.World.Quests.Integration.QuestMoodRewardSO
+  key: gratitude
+  label: "\uC758\uB8B0\uC778\uC758 \uB9CC\uC871 +8% \xB7 120\uCD08"
+  targetSlot: {fileID: 0}
+  effect: {fileID: 11400000, guid: 8df2f5b91dc2def4cb5d2225d684f59f, type: 2}

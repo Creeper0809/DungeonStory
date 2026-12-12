@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c6bfb9627a848cd9b8f53565782d846, type: 3}
+  m_Name: Cave mushroom crop
+  m_EditorClassIdentifier: DungeonStory.World.Cultivation.Authoring::DungeonStory.World.Content.CropDefinitionSO
+  id: cave-mushroom
+  displayName: "\uB3D9\uAD74 \uBC84\uC12F"
+  requiredResearch: {fileID: 11400000, guid: 44585131f65bc5c40b5ead22cb8b981f, type: 2}
+  seeds: []
+  harvest:
+  - item: {fileID: 11400000, guid: c2659fbecd9cb4e4aa63cdcb5b123269, type: 2}
+    units: 2
+  stages:
+  - key: sprout
+    seconds: 60
+  - key: growing
+    seconds: 90
+  growthRules:
+  - {fileID: 11400000, guid: 27fa8697f163a854db018b1d2c037257, type: 2}
+  - {fileID: 11400000, guid: 5ca26d2f64c47fb4c92f00c57c63087d, type: 2}
+  - {fileID: 11400000, guid: 5dde3a93e311d164192e3d0e0e04e882, type: 2}
+  - {fileID: 11400000, guid: 6998c9b322aae2f4bacde06422a991d1, type: 2}
+  - {fileID: 11400000, guid: 84fed5fa19ebd0443b244c2731411ee0, type: 2}
+  - {fileID: 11400000, guid: e27d041f1c15add409288345ee9195c5, type: 2}
+  waterItem: {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+  pipeWater: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
+  waterUnits: 1
+  waterGain: 0.6
+  waterThreshold: 0.3
+  waterLossPerSecond: 0.0005
+  sowWork: 3
+  waterWork: 2
+  harvestWork: 4
+  ripeSeconds: 1200
+  regrowStage: growing
+  workFormula: {fileID: 11400000, guid: e032cb8a0d306044fa10484c0924af7b, type: 2}
+  visuals:
+  - stage: sprout
+    appearance: {fileID: 11400000, guid: 1297f0def801da24e821e1f54cea745b, type: 2}
+    size: {x: 0.25, y: 0.25}
+  - stage: growing
+    appearance: {fileID: 11400000, guid: f2fd5a48f45be5e4a816446ed314161e, type: 2}
+    size: {x: 0.45, y: 0.45}
+  - stage: ripe
+    appearance: {fileID: 11400000, guid: f2fd5a48f45be5e4a816446ed314161e, type: 2}
+    size: {x: 0.65, y: 0.65}

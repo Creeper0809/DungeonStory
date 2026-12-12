@@ -1,0 +1,11 @@
+{
+  "name": "DungeonStory.World.Equipment.Authoring",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Equipment",
+    "DungeonStory.World.Combat",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.ContentDefinitions"
+  ],
+  "autoReferenced": false
+}

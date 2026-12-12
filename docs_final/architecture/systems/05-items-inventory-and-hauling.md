@@ -100,22 +100,22 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Items/WorldItemRepository.cs`
-- `Assets/Scripts/Services/Items/WorldItemStackRuntime.cs`
-- `Assets/Scripts/Services/Items/ItemTransferService.cs`
-- `Assets/Scripts/Services/Items/WorldItemHaulPlanningService.cs`
-- `Assets/Scripts/Models/Items/Core/PhysicalMassContracts.cs`
-- `Assets/Scripts/Services/Items/PhysicalItemMassQuery.cs`
-- `Assets/Scripts/Services/Items/CombatEquipmentPhysicalMassProjector.cs`
-- `Assets/Scripts/Services/Items/ApparelPhysicalMassProjector.cs`
-- `Assets/Scripts/Services/Items/EquippedApparelPhysicalMassQuery.cs`
-- `Assets/Scripts/Services/Items/CharacterCarryInventory.cs`
-- `Assets/Scripts/Services/Items/WarehouseMassAdmissionService.cs`
-- `Assets/Scripts/Services/Items/FacilityBufferMassAdmissionService.cs`
-- `Assets/Scripts/Services/Buildings/WarehouseMassUiFormatter.cs`
-- `Assets/Scripts/Services/Items/ItemPileInfoPanel.cs`
-- `Assets/Scripts/Views/Character/Presentation/CharacterCarryPresentation.cs`
-- `Assets/Scripts/Services/Items/PhysicalItemsSaveSection.cs`
-- `Assets/Scripts/Services/Items/HaulDeliveryIntentRuntime.cs`
-- `Assets/Scripts/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs`
-- `Assets/Scripts/Models/Items/Core/ItemPrimitives.cs`
+- `Assets/Scripts/old/Services/Items/WorldItemRepository.cs`
+- `Assets/Scripts/old/Services/Items/WorldItemStackRuntime.cs`
+- `Assets/Scripts/old/Services/Items/ItemTransferService.cs`
+- `Assets/Scripts/old/Services/Items/WorldItemHaulPlanningService.cs`
+- `Assets/Scripts/old/Models/Items/Core/PhysicalMassContracts.cs`
+- `Assets/Scripts/old/Services/Items/PhysicalItemMassQuery.cs`
+- `Assets/Scripts/old/Services/Items/CombatEquipmentPhysicalMassProjector.cs`
+- `Assets/Scripts/old/Services/Items/ApparelPhysicalMassProjector.cs`
+- `Assets/Scripts/old/Services/Items/EquippedApparelPhysicalMassQuery.cs`
+- `Assets/Scripts/old/Services/Items/CharacterCarryInventory.cs`
+- `Assets/Scripts/old/Services/Items/WarehouseMassAdmissionService.cs`
+- `Assets/Scripts/old/Services/Items/FacilityBufferMassAdmissionService.cs`
+- `Assets/Scripts/old/Services/Buildings/WarehouseMassUiFormatter.cs`
+- `Assets/Scripts/old/Services/Items/ItemPileInfoPanel.cs`
+- `Assets/Scripts/old/Views/Character/Presentation/CharacterCarryPresentation.cs`
+- `Assets/Scripts/old/Services/Items/PhysicalItemsSaveSection.cs`
+- `Assets/Scripts/old/Services/Items/HaulDeliveryIntentRuntime.cs`
+- `Assets/Scripts/old/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs`
+- `Assets/Scripts/old/Models/Items/Core/ItemPrimitives.cs`

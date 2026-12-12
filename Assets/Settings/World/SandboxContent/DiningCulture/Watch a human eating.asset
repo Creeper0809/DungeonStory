@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd610412f52847a7a3da508f517b87bf, type: 3}
+  m_Name: Watch a human eating
+  m_EditorClassIdentifier: DungeonStory.World.Customs::DungeonStory.World.Customs.HumanObservationSO
+  id: observation:human-meal
+  label: "\uC778\uAC04\uC758 \uC2DD\uC0AC \uAD6C\uACBD\uD558\uAE30"
+  observerNarration: "\uC778\uAC04\uC774 \uC74C\uC2DD\uC744 \uBA39\uB294 \uBAA8\uC2B5\uC744
+    \uAC00\uAE4C\uC774\uC11C \uC9C0\uCF1C\uBD24\uB2E4. \uADF8\uB9BC\uCC45\uC5D0\uC11C
+    \uBCF8 \uB3D9\uC791\uC744 \uC9C1\uC811 \uBCF4\uB2C8 \uD765\uBBF8\uB85C\uC6E0\uB2E4."
+  captiveNarration: "\uC2DD\uC0AC\uD558\uB294 \uB3D9\uC548 \uAD6C\uACBD\uAFBC\uB4E4\uC758
+    \uC2DC\uC120\uC744 \uBC1B\uC558\uB2E4. \uC74C\uC2DD\uC744 \uBA39\uB294 \uBAA8\uC2B5\uAE4C\uC9C0
+    \uC9C0\uCF1C\uBCF4\uB294 \uB208\uAE38\uC5D0 \uB9C8\uC74C\uC774 \uBD88\uD3B8\uD588\uB2E4."
+  knowledge: {fileID: 11400000, guid: 404f7c80705d1684b8d65928f947b2b0, type: 2}
+  bodyPlan: {fileID: 11400000, guid: 1b38408173ba4d641859e69fbf6c02ff, type: 2}
+  condition: {fileID: 11400000, guid: ac0ec7aec53beb847abebb9bd93a9e7c, type: 2}
+  room: {fileID: 11400000, guid: 792f73163746377438099d5948028ff8, type: 2}
+  actionKey: observe-meal
+  seconds: 4
+  capacity: 3
+  maximumDistance: 3
+  favor: 1
+  observerMood: {fileID: 11400000, guid: b3b513af658ffb44d96d9f7aae9eda7f, type: 2}
+  captiveMood: {fileID: 11400000, guid: 9646d88507e08224f97225a379b76e1d, type: 2}

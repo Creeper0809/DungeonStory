@@ -1,0 +1,174 @@
+/* Gameplay information hierarchy: overview, selection, commands. */
+#colony-hud { display: none; }
+#calendar-clock { display: none; position: absolute; right: 10px; bottom: 86px; min-width: 170px; min-height: 42px; padding: 6px 9px; background-color: rgba(28, 32, 35, .9); color: rgb(228, 228, 218); -unity-font: url("/Assets/Font/Maplestory Light.ttf"); font-size: 13px; white-space: normal; -unity-text-align: middle-right; }
+.play-hud #colony-hud {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    -unity-font: url("/Assets/Font/Maplestory Light.ttf"); color: rgb(224, 224, 216); font-size: 12px;
+}
+.play-hud #colonist-strip { position: absolute; left: 190px; right: 190px; top: 6px; align-items: center; }
+#colonist-strip > ScrollView { max-width: 100%; }
+#colonist-cards { flex-direction: row; justify-content: center; }
+.play-hud .colonist-card { width: 66px; min-width: 66px; padding: 3px 3px 4px; margin: 0 3px; align-items: center; background-color: rgba(35, 38, 40, .9); border-width: 1px; border-color: rgb(84, 88, 87); border-radius: 0; }
+.play-hud .colonist-card:hover { background-color: rgb(69, 72, 69); }
+.play-hud .colonist-card.resident-selected { border-color: rgb(225, 221, 181); background-color: rgb(72, 77, 63); }
+.colonist-portrait { width: 44px; height: 44px; }
+.colonist-name { font-size: 11px; margin: 2px 0; -unity-text-align: middle-center; }
+.colonist-mood-track { height: 3px; width: 56px; background-color: rgb(24, 26, 27); }
+.colonist-mood { height: 3px; background-color: rgb(129, 155, 105); }
+#population-count { font-size: 10px; color: rgb(206, 206, 192); margin-top: 3px; }
+#resource-list { position: absolute; left: 10px; top: 10px; width: 158px; max-height: 310px; }
+.stock-row { flex-direction: row; align-items: center; min-height: 21px; background-color: rgba(24, 27, 27, .72); padding: 1px 5px; }
+.stock-dot { width: 7px; height: 7px; margin-right: 7px; background-color: rgb(159, 149, 119); }
+.stock-name { flex-grow: 1; font-size: 12px; }
+.stock-count { min-width: 27px; -unity-text-align: middle-right; font-size: 12px; }
+#hud-alerts { position: absolute; right: 10px; top: 100px; width: 180px; }
+#event-notifications { max-height: 330px; }
+.play-hud Button.event-letter { flex-direction: row; align-items: center; min-height: 51px; margin: 4px 0 0; padding: 6px 9px; background-color: rgba(34, 43, 49, .96); border-width: 1px; border-color: rgb(91, 114, 129); border-left-width: 3px; border-left-color: rgb(105, 180, 255); }
+.play-hud Button.event-letter:hover, .play-hud Button.event-letter-new { background-color: rgb(55, 76, 90); border-color: rgb(153, 201, 238); }
+.event-letter-icon { font-size: 22px; color: rgb(105, 180, 255); margin-right: 10px; }
+.event-letter-copy { flex-grow: 1; }
+.event-letter-copy > Label { font-size: 12px; margin: 0; padding: 0; white-space: normal; }
+#colony-alert { padding: 8px 12px; color: rgb(255, 187, 163); background-color: rgba(67, 32, 28, .94); border-left-width: 3px; border-left-color: rgb(190, 85, 61); }
+.play-hud .toolbar { left: 0; right: 0; bottom: 0; padding: 0 4px; background-color: rgb(36, 39, 40); border-width: 0; border-top-width: 1px; border-top-color: rgb(112, 114, 108); border-radius: 0; color: rgb(226, 226, 217); }
+.play-hud .toolbar.trade-active {
+    left: 50%; right: auto; width: 92%; max-width: 1020px; translate: -50% 0;
+    padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0);
+}
+.play-hud .hud-primary { min-height: 36px; }
+.play-hud .hud-primary, .play-hud .hud-primary-group { flex-wrap: nowrap; }
+.play-hud Button { border-radius: 0; background-color: rgb(52, 56, 57); border-color: rgb(100, 103, 99); color: rgb(228, 228, 218); }
+.play-hud Button:hover { background-color: rgb(75, 80, 76); border-color: rgb(170, 174, 156); }
+.play-hud Button:focus { border-color: rgb(196, 198, 167); }
+.play-hud .hud-primary-group > Button { min-height: 35px; padding: 5px 17px; margin: 0 2px 0 0; border-width: 0; border-right-width: 1px; background-color: rgb(36, 39, 40); }
+.play-hud .hud-actions { flex-grow: 1; justify-content: flex-end; }
+.play-hud #time-controls { position: absolute; bottom: 100%; right: 0; margin-bottom: 8px; flex-direction: row; padding: 4px; background-color: rgba(34, 38, 39, .94); }
+.play-hud #time-controls Button { margin: 0 2px; padding: 4px 9px; min-height: 26px; }
+.play-hud #time-controls .speed-active { background-color: rgb(104, 115, 76); color: rgb(248, 248, 230); border-color: rgb(161, 169, 129); }
+.play-hud #game-menu { margin: 0; }
+.play-hud #game-menu > .unity-foldout__toggle { min-height: 35px; margin: 0; padding: 3px 15px; }
+.play-hud #game-menu > .unity-foldout__content { background-color: rgb(36, 39, 40); border-color: rgb(112, 114, 108); }
+.play-hud #trade-panel > .unity-foldout__toggle { border-width: 0; border-radius: 0; border-right-width: 1px; border-color: rgb(100, 103, 99); background-color: rgb(36, 39, 40); color: rgb(226, 226, 217); height: 35px; }
+.play-hud #trade-panel > .unity-foldout__toggle .unity-toggle__checkmark,
+.play-hud #game-menu > .unity-foldout__toggle .unity-toggle__checkmark { display: none; }
+.play-hud .facility-controls { width: 390px; max-height: 405px; margin-bottom: 0; padding: 10px; border-width: 1px; border-color: rgb(112, 114, 108); border-radius: 0; background-color: rgba(36, 39, 40, .98); }
+.play-hud .building-inspection .facility-controls { width: 570px; }
+.play-hud .character-inspection .facility-controls { width: 360px; max-height: 440px; }
+.character-inspection .inspector-heading { margin-bottom: 3px; }
+.play-hud #body-part { display: none; }
+.character-inspection .inspector-actions { flex-direction: row; align-items: center; margin-bottom: 3px; }
+.character-inspection #character-orders { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.character-inspection #selection-actions { flex-shrink: 0; }
+.character-inspection .directed-selection.directed-embedded { margin-bottom: 0; }
+.character-inspection .directed-embedded .directed-text { flex-shrink: 1; }
+.character-inspection .directed-embedded .directed-action { min-height: 25px; min-width: 48px; margin: 0 3px; padding: 3px 7px; }
+.play-hud .selection-summary { color: rgb(232, 231, 219); font-size: 14px; }
+#selection-title { flex-grow: 1; flex-shrink: 1; flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+#selection-name { display: none; font-size: 14px; margin-right: 7px; white-space: normal; }
+Label.character-name-resident { color: rgb(255, 255, 255); }
+Label.character-name-visitor { color: rgb(105, 180, 255); }
+Label.character-name-hostile { color: rgb(255, 105, 105); }
+.play-hud #facility-close { padding: 1px 7px; min-height: 23px; }
+.play-hud #selection-actions Button { padding: 4px 10px; }
+.play-hud #shelf-settings { flex-direction: column; flex-wrap: nowrap; align-items: stretch; min-width: 0; margin-top: 6px; }
+.play-hud #shelf-settings > .unity-base-field { flex-direction: row; align-items: center; flex-shrink: 0; min-height: 27px; min-width: 0; margin: 3px 0; }
+.play-hud #shelf-settings .unity-base-field__label { min-width: 70px; max-width: 70px; flex-shrink: 0; }
+.play-hud #shelf-settings .unity-base-field__input { flex-grow: 1; min-width: 0; min-height: 25px; }
+.play-hud #shelf-settings > Button { align-self: flex-end; min-width: 70px; margin-top: 4px; }
+.play-hud .toolbar .unity-base-field__input { border-radius: 0; background-color: rgb(27, 30, 31); border-color: rgb(100, 103, 99); }
+#inspect-tabs { flex-direction: row; flex-shrink: 0; margin: 8px -3px 0; border-top-width: 1px; border-top-color: rgb(114, 117, 107); padding-top: 5px; }
+#inspect-tabs .inspect-tab { flex-grow: 1; margin: 0 2px; padding: 5px 7px; border-width: 0; font-size: 12px; }
+.play-hud .tab-selected { background-color: rgb(95, 104, 77); color: rgb(249, 247, 229); }
+.inspect-page { padding: 2px 0 5px; }
+.inspection-facts { white-space: normal; color: rgb(200, 201, 189); }
+.tab-section > .unity-foldout__toggle, .play-hud #construction-options > .unity-foldout__toggle { display: none; }
+.facility-controls .tab-section > .unity-foldout__content, .play-hud #construction-options > .unity-foldout__content { margin: 0; }
+.need-meter { height: 24px; margin: 3px 0; }
+.need-meter .unity-progress-bar__container { height: 24px; }
+.need-meter .unity-progress-bar__background { height: 24px; min-height: 24px; background-color: rgb(23, 26, 27); border-width: 1px; border-color: rgb(83, 89, 81); border-radius: 0; }
+.need-meter .unity-progress-bar__progress { position: absolute; top: 0; bottom: 0; left: 0; background-color: rgb(93, 121, 83); border-width: 0; border-radius: 0; }
+.need-meter .unity-progress-bar__title { color: rgb(238, 238, 222); font-size: 12px; -unity-text-align: middle-left; padding-left: 8px; }
+#build-categories { flex-direction: row; flex-wrap: wrap; margin-bottom: 7px; }
+#build-categories Button { padding: 4px 10px; margin: 0 4px 4px 0; }
+#build-tiles { flex-direction: row; flex-wrap: wrap;  margin-bottom: 8px; }
+#build-tiles Button { width: 124px; height: 44px; padding: 3px; margin: 0 5px 5px 0; white-space: normal; font-size: 12px; -unity-text-align: middle-center; }
+#build-tiles .build-selected { border-color: rgb(206, 213, 164); background-color: rgb(84, 95, 66); }
+.play-hud #status { position: absolute; bottom: 100%; left: 405px; right: 180px; margin-bottom: 8px; color: rgb(235, 230, 208); }
+.play-hud .preservation-notice { position: absolute; bottom: 100%; right: 0; max-width: 310px; margin-bottom: 52px; }
+
+#build-scroll { max-height: 215px; margin-bottom: 6px; }
+#build-scroll > .unity-scroll-view__content-and-vertical-scroll-container { flex-grow: 1; min-height: 0; flex-shrink: 1; }
+#build-scroll .unity-scroll-view__content-viewport { overflow: hidden; }
+#colony-hud .unity-scroll-view__content-viewport { overflow: hidden; }
+.play-hud .facility-controls > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport { overflow: hidden; }
+.play-hud #build-scroll { height: 215px; }
+.play-hud .building-inspection .facility-controls { max-height: 440px; }
+.play-hud #body-sex { width: 100%; margin-bottom: 8px; }
+.play-hud #body-part { flex-direction: row; align-items: center; width: 205px; margin-right: 12px; }
+.play-hud #body-part > Label { min-width: 30px; margin-right: 6px; }
+.play-hud #body-part > .unity-base-field__input { flex-grow: 1; min-height: 25px; }
+.play-hud #medical-expanded { align-self: center; margin: 0; }
+.play-hud #medical-expanded > .unity-toggle__input { padding: 5px 8px; background-color: rgb(52, 56, 57); border-width: 1px; border-color: rgb(100, 103, 99); }
+.play-hud #medical-expanded:checked > .unity-toggle__input { background-color: rgb(95, 104, 77); }
+.play-hud #body-status { margin-top: 8px; }
+.needs-columns { flex-direction: column; }
+.needs-column { width: 100%; }
+.mood-column { width: 100%; border-top-width: 1px; border-top-color: rgb(81, 87, 82); margin-top: 10px; padding-top: 10px; }
+#needs-heading, #mood-heading { color: rgb(208, 210, 193); margin: 0 0 5px; font-size: 12px; }
+#mood-causes { margin-top: 6px; }
+.mood-cause-row { flex-direction: row; min-height: 23px; align-items: center; }
+.mood-cause-label { flex-grow: 1; flex-shrink: 1; white-space: normal; margin: 2px 6px 2px 0; font-size: 12px; }
+.mood-cause-amount { min-width: 35px; -unity-text-align: middle-right; font-size: 12px; }
+.mood-positive { color: rgb(164, 197, 135); }
+#inspect-page-equipment > .embedded-equipment {
+    position: relative; top: auto; right: auto; width: auto; max-width: initial; max-height: initial;
+    padding: 0; border-width: 0; border-radius: 0; background-color: rgba(0, 0, 0, 0);
+}
+.embedded-equipment #equipment-scroll { flex-shrink: 0; }
+.embedded-equipment #equipment-header { display: none; }
+#equipment-panel.embedded-equipment .information-text { font-size: 12px; color: rgb(215, 216, 206); margin: 3px 0; }
+#equipment-panel.embedded-equipment .unity-base-field { flex-direction: row; align-items: center; min-height: 25px; margin: 4px 0; }
+#equipment-panel.embedded-equipment .unity-base-field__label { min-width: 85px; max-width: 85px; font-size: 12px; -unity-text-align: middle-left; }
+#equipment-panel.embedded-equipment .unity-base-field__input { font-size: 12px; min-height: 25px; }
+#equipment-panel.embedded-equipment Button { font-size: 12px; min-height: 25px; padding: 3px 10px; }
+.mood-negative { color: rgb(230, 139, 117); }
+
+/* Commands sit beside selection details, above the main toolbar. */
+#orders-panel { display: none; position: absolute; left: 0; right: 175px; bottom: 100%; padding: 8px; margin-bottom: 5px; background-color: rgba(36,39,40,.98); border-width: 1px; border-color: rgb(112,114,108); }
+.orders-heading { flex-grow: 1; font-size: 12px; margin: 2px 0 6px; }
+#orders-close { min-height: 22px; padding: 1px 8px; margin: 0; }
+#orders-scroll { max-height: 164px; }
+#orders-scroll .unity-scroll-view__content-viewport { overflow: hidden; }
+#orders-tiles, #selection-command-bar, #resident-command-buttons, #facility-command-buttons { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+#selection-command-bar { display: none; position: absolute; left: 402px; right: 175px; bottom: 100%; margin-bottom: 7px; }
+.industry-active #selection-command-bar { display: flex; }
+.character-inspection #selection-command-bar { left: 372px; }
+.building-inspection #selection-command-bar { left: 582px; }
+.play-hud .industry-active #status { margin-bottom: 91px; }
+.play-hud .character-inspection #status { left: 372px; }
+#resident-command-buttons { display: none; }
+.toolbar Button.command-tile { flex-shrink: 0; width: 74px; height: 76px; min-height: 76px; padding: 3px 2px; margin: 0 5px 4px 0; flex-direction: column; justify-content: space-between; align-items: center; border-width: 1px; border-color: rgb(105,112,111); border-radius: 0; background-color: rgb(39,45,47); }
+.command-glyph { width: 38px; height: 38px; flex-shrink: 0; margin: 1px 0 2px; }
+.toolbar .command-caption { font-size: 11px; white-space: normal; -unity-text-align: middle-center; margin: 0; }
+.toolbar Button.command-tile:hover { background-color: rgb(65,72,69); border-color: rgb(197,199,174); }
+.toolbar Button.command-active { background-color: rgb(72,88,59); border-color: rgb(172,192,130); }
+.toolbar Button.command-tile:disabled { opacity: .5; }
+
+#event-popup-overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, .55); -unity-font: url("/Assets/Font/Maplestory Light.ttf"); color: rgb(228, 228, 218); font-size: 14px; }
+#event-popup { width: 440px; max-width: 92%; padding: 18px 22px; background-color: rgb(36, 39, 40); border-width: 1px; border-color: rgb(112, 114, 108); }
+.event-popup-heading { flex-direction: row; align-items: center; margin-bottom: 20px; }
+.event-popup-title { flex-grow: 1; font-size: 21px; }
+#event-popup-close { width: 28px; height: 28px; font-size: 18px; margin: 0; padding: 0; }
+#event-popup-name { font-size: 18px; margin: 0 0 8px; }
+#event-popup-description { white-space: normal; margin: 0 0 14px; }
+#event-popup-details { font-size: 12px; color: rgb(190, 193, 185); white-space: normal; margin: 0 0 8px; }
+#event-popup-error { font-size: 12px; color: rgb(255, 165, 145); white-space: normal; }
+.event-popup-actions { flex-direction: row; justify-content: flex-end; margin-top: 24px; }
+.event-popup-actions > Button { min-width: 95px; height: 33px; margin-left: 10px; }
+#event-popup-accept { background-color: rgb(92, 107, 72); border-color: rgb(151, 165, 126); }
+
+/* Workboard semantics remain legible under the play HUD button theme. */
+.play-hud #work-board-layer .work-cell.slot-anything { background-color: rgb(48, 63, 75); color: rgb(230, 238, 242); }
+.play-hud #work-board-layer .work-cell.slot-work { background-color: rgb(126, 92, 34); color: rgb(255, 239, 188); }
+.play-hud #work-board-layer .work-cell.slot-leisure { background-color: rgb(35, 103, 78); color: rgb(201, 255, 224); }
+.play-hud #work-board-layer .work-cell.slot-sleep { background-color: rgb(63, 65, 119); color: rgb(230, 226, 255); }
+.play-hud #work-board-layer .mode-active { background-color: rgb(44, 96, 82); border-color: rgb(96, 161, 139); }

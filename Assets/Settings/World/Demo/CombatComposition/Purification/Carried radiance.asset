@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cbd4450da4945edba9a28ee3f47a31b, type: 3}
+  m_Name: Carried radiance
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.InvaderEnvironmentSourceSO
+  channel: {fileID: 11400000, guid: 3fcaf9931a2defb4dbf32425e81cac5f, type: 2}
+  requiredEquipment: {fileID: 11400000, guid: 0377c477d4f1ee94f8137ceb76db11b9, type: 2}
+  value: 80
+  radius: 4

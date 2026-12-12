@@ -1,0 +1,3672 @@
+fileFormatVersion: 2
+guid: 931d4bf221008b741879b8a462e2c548
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2685939202296828573
+    second: facilities-0_0
+  - first:
+      213: -4831507044247204381
+    second: facilities-0_1
+  - first:
+      213: 1823402133118554829
+    second: facilities-0_2
+  - first:
+      213: -2279400422631392330
+    second: facilities-0_3
+  - first:
+      213: 4478611304042564556
+    second: facilities-0_4
+  - first:
+      213: -330693604173118287
+    second: facilities-0_5
+  - first:
+      213: -7306653962870235380
+    second: facilities-0_6
+  - first:
+      213: -3443791709590478310
+    second: facilities-0_7
+  - first:
+      213: -3949705987213458535
+    second: facilities-0_8
+  - first:
+      213: 4066760848043722336
+    second: facilities-0_9
+  - first:
+      213: 2804776444910373398
+    second: facilities-0_10
+  - first:
+      213: 8386234703192662239
+    second: facilities-0_11
+  - first:
+      213: 3281671647999514404
+    second: facilities-0_12
+  - first:
+      213: 2097279997054439574
+    second: facilities-0_13
+  - first:
+      213: -8394524895944810907
+    second: facilities-0_14
+  - first:
+      213: -1903447120082927687
+    second: facilities-0_15
+  - first:
+      213: -6241997981195412777
+    second: facilities-0_16
+  - first:
+      213: -5427916326455792701
+    second: facilities-0_17
+  - first:
+      213: -804853912777457363
+    second: facilities-0_18
+  - first:
+      213: 7908701517173321255
+    second: facilities-0_19
+  - first:
+      213: -6103753120425526636
+    second: facilities-0_20
+  - first:
+      213: -4956583774763162643
+    second: facilities-0_21
+  - first:
+      213: -6533623174090581268
+    second: facilities-0_22
+  - first:
+      213: -2996057958420527012
+    second: facilities-0_23
+  - first:
+      213: -555201765522471033
+    second: facilities-0_24
+  - first:
+      213: -8575122379486894375
+    second: facilities-0_25
+  - first:
+      213: -4427852638843142812
+    second: facilities-0_26
+  - first:
+      213: -5683593125854977542
+    second: facilities-0_27
+  - first:
+      213: 7349710315180581629
+    second: facilities-0_28
+  - first:
+      213: -8375017430764363377
+    second: facilities-0_29
+  - first:
+      213: -2747173509846116867
+    second: facilities-0_30
+  - first:
+      213: -8625930580602931084
+    second: facilities-0_31
+  - first:
+      213: 3599821275812996943
+    second: facilities-0_32
+  - first:
+      213: -6601516007539294242
+    second: facilities-0_33
+  - first:
+      213: -3350566272739928927
+    second: facilities-0_34
+  - first:
+      213: 8156920173951861691
+    second: facilities-0_35
+  - first:
+      213: 4289526909312515763
+    second: facilities-0_36
+  - first:
+      213: -6334669534195482605
+    second: facilities-0_37
+  - first:
+      213: 6908068872383981027
+    second: facilities-0_38
+  - first:
+      213: 4262920269162414390
+    second: facilities-0_39
+  - first:
+      213: -6794537421277552439
+    second: facilities-0_40
+  - first:
+      213: -7488289709968812285
+    second: facilities-0_41
+  - first:
+      213: 4621717191132584430
+    second: facilities-0_42
+  - first:
+      213: -3410143174347752978
+    second: facilities-0_43
+  - first:
+      213: 5075960654264478724
+    second: facilities-0_44
+  - first:
+      213: 7370680804802445829
+    second: facilities-0_45
+  - first:
+      213: 8786793768144651578
+    second: facilities-0_46
+  - first:
+      213: 7827174014900305700
+    second: facilities-0_47
+  - first:
+      213: 4486364525818528812
+    second: facilities-0_48
+  - first:
+      213: -5025419554255906245
+    second: facilities-0_49
+  - first:
+      213: 7923375108053444174
+    second: facilities-0_50
+  - first:
+      213: -7197550924156866358
+    second: facilities-0_51
+  - first:
+      213: 3093409112134249958
+    second: facilities-0_52
+  - first:
+      213: -311621761740965278
+    second: facilities-0_53
+  - first:
+      213: -2385366408183869446
+    second: facilities-0_54
+  - first:
+      213: 8405873795704234796
+    second: facilities-0_55
+  - first:
+      213: 433248818747182765
+    second: facilities-0_56
+  - first:
+      213: 1071550269823987160
+    second: facilities-0_57
+  - first:
+      213: 6353532713179297750
+    second: facilities-0_58
+  - first:
+      213: 372981234601658298
+    second: facilities-0_59
+  - first:
+      213: 8568391673556131045
+    second: facilities-0_60
+  - first:
+      213: 3396757725248546722
+    second: facilities-0_61
+  - first:
+      213: 1771036019479305966
+    second: facilities-0_62
+  - first:
+      213: 1508027560633274359
+    second: facilities-0_63
+  - first:
+      213: -8337846903337399302
+    second: facilities-0_64
+  - first:
+      213: 7044993890122957001
+    second: facilities-0_65
+  - first:
+      213: 1345464625653604458
+    second: facilities-0_66
+  - first:
+      213: 9110922893462334396
+    second: facilities-0_67
+  - first:
+      213: -1686226911187128639
+    second: facilities-0_68
+  - first:
+      213: 1556604806278162135
+    second: facilities-0_69
+  - first:
+      213: -6826566112278152795
+    second: facilities-0_70
+  - first:
+      213: 8840836774925217823
+    second: facilities-0_71
+  - first:
+      213: 3577151656501732287
+    second: facilities-0_72
+  - first:
+      213: -6480898381447590050
+    second: facilities-0_73
+  - first:
+      213: 4098364992003989702
+    second: facilities-0_74
+  - first:
+      213: -9184431711274764471
+    second: facilities-0_75
+  - first:
+      213: 7769664112344474640
+    second: facilities-0_76
+  - first:
+      213: -1822362510014055093
+    second: facilities-0_77
+  - first:
+      213: -7499432646329672523
+    second: facilities-0_78
+  - first:
+      213: -4805366308460177284
+    second: facilities-0_79
+  - first:
+      213: 9080799014681175399
+    second: facilities-0_80
+  - first:
+      213: -7687582566709285325
+    second: facilities-0_81
+  - first:
+      213: -8421500438396088725
+    second: facilities-0_82
+  - first:
+      213: 6866280395805123573
+    second: facilities-0_83
+  - first:
+      213: -2678571146743342019
+    second: facilities-0_84
+  - first:
+      213: -1158824210699992768
+    second: facilities-0_85
+  - first:
+      213: -5014901176969150249
+    second: facilities-0_86
+  - first:
+      213: -9172995572413351844
+    second: facilities-0_87
+  - first:
+      213: -4593948174175809546
+    second: facilities-0_88
+  - first:
+      213: 1428985609262229356
+    second: facilities-0_89
+  - first:
+      213: -8651807248401785634
+    second: facilities-0_90
+  - first:
+      213: -661349664910332401
+    second: facilities-0_91
+  - first:
+      213: 2287239335648503742
+    second: facilities-0_92
+  - first:
+      213: -3290512507046697175
+    second: facilities-0_93
+  - first:
+      213: 5797120811182848465
+    second: facilities-0_94
+  - first:
+      213: -4236804468872827057
+    second: facilities-0_95
+  - first:
+      213: -9063604422539622694
+    second: facilities-0_96
+  - first:
+      213: 8237151442195150104
+    second: facilities-0_97
+  - first:
+      213: -8895433844142615807
+    second: facilities-0_98
+  - first:
+      213: -5090034346562073266
+    second: facilities-0_99
+  - first:
+      213: 5396982770350529422
+    second: facilities-0_100
+  - first:
+      213: 1525590593907179878
+    second: facilities-0_101
+  - first:
+      213: 410841239166377754
+    second: facilities-0_102
+  - first:
+      213: 6318690767868185095
+    second: facilities-0_103
+  - first:
+      213: -6904471289282952081
+    second: facilities-0_104
+  - first:
+      213: -5978622265517051136
+    second: facilities-0_105
+  - first:
+      213: -5422807340447027447
+    second: facilities-0_106
+  - first:
+      213: 4124333676698558186
+    second: facilities-0_107
+  - first:
+      213: 3373323895226934405
+    second: facilities-0_108
+  - first:
+      213: 534966768486115185
+    second: facilities-0_109
+  - first:
+      213: -1187416009254735736
+    second: facilities-0_110
+  - first:
+      213: 7848502399289186438
+    second: facilities-0_111
+  - first:
+      213: 1650437243692620679
+    second: facilities-0_112
+  - first:
+      213: 1670323306489804516
+    second: facilities-0_113
+  - first:
+      213: -7585071191942314670
+    second: facilities-0_114
+  - first:
+      213: 286362489992334119
+    second: facilities-0_115
+  - first:
+      213: 6397736929673449734
+    second: facilities-0_116
+  - first:
+      213: -2354917252220821877
+    second: facilities-0_117
+  - first:
+      213: -8132556999222095652
+    second: facilities-0_118
+  - first:
+      213: -2336488679736094305
+    second: facilities-0_119
+  - first:
+      213: 800499630083061927
+    second: facilities-0_120
+  - first:
+      213: 3688750973870863770
+    second: facilities-0_121
+  - first:
+      213: -1691898175503761231
+    second: facilities-0_122
+  - first:
+      213: -8115460755288178796
+    second: facilities-0_123
+  - first:
+      213: 8976193020620055837
+    second: facilities-0_124
+  - first:
+      213: 7179097139813980620
+    second: facilities-0_125
+  - first:
+      213: 7116551551220863737
+    second: facilities-0_126
+  - first:
+      213: -2431709058536749531
+    second: facilities-0_127
+  - first:
+      213: 7544893353378338749
+    second: facilities-0_128
+  - first:
+      213: 1264159049934691736
+    second: facilities-0_129
+  - first:
+      213: 5497884684853392190
+    second: facilities-0_130
+  - first:
+      213: -6900578232010869155
+    second: facilities-0_131
+  - first:
+      213: -4214860398678223760
+    second: facilities-0_132
+  - first:
+      213: -5233221851448672409
+    second: facilities-0_133
+  - first:
+      213: -7417702578712354176
+    second: facilities-0_134
+  - first:
+      213: -4273640070923032667
+    second: facilities-0_135
+  - first:
+      213: -370597967119930692
+    second: facilities-0_136
+  - first:
+      213: 9020549288406937406
+    second: facilities-0_137
+  - first:
+      213: -2540367631608900510
+    second: facilities-0_138
+  - first:
+      213: 3851824452391435452
+    second: facilities-0_139
+  - first:
+      213: 4238461465253585965
+    second: facilities-0_140
+  - first:
+      213: 4710864391276125188
+    second: facilities-0_141
+  - first:
+      213: 5236173933355811307
+    second: facilities-0_142
+  - first:
+      213: 4136723613419728940
+    second: facilities-0_143
+  - first:
+      213: -8914747254939697598
+    second: facilities-0_144
+  - first:
+      213: 6353112516372898296
+    second: facilities-0_145
+  - first:
+      213: 4950308793238584177
+    second: facilities-0_146
+  - first:
+      213: -2952053689312748305
+    second: facilities-0_147
+  - first:
+      213: -3307305797137766800
+    second: facilities-0_148
+  - first:
+      213: 6142449690021471170
+    second: facilities-0_149
+  - first:
+      213: 4337342026304710955
+    second: facilities-0_150
+  - first:
+      213: 8634541123924249778
+    second: facilities-0_151
+  - first:
+      213: 2161971680227810167
+    second: facilities-0_152
+  - first:
+      213: -6890414013485886420
+    second: facilities-0_153
+  - first:
+      213: 1268668677111590409
+    second: facilities-0_154
+  - first:
+      213: 3598609923259959061
+    second: facilities-0_155
+  - first:
+      213: 3876366840885167737
+    second: facilities-0_156
+  - first:
+      213: 8739836782778757849
+    second: facilities-0_157
+  - first:
+      213: -9184685059665076830
+    second: facilities-0_158
+  - first:
+      213: -7391809881089382007
+    second: facilities-0_159
+  - first:
+      213: 1784632216609657723
+    second: facilities-0_160
+  - first:
+      213: 4663635874550475865
+    second: facilities-0_161
+  - first:
+      213: 1165951048185642736
+    second: facilities-0_162
+  - first:
+      213: 5396513515145324856
+    second: facilities-0_163
+  - first:
+      213: 5485606311996557116
+    second: facilities-0_164
+  - first:
+      213: -1540854001331740590
+    second: facilities-0_165
+  - first:
+      213: 492724610311963108
+    second: facilities-0_166
+  - first:
+      213: -3393064118509147296
+    second: facilities-0_167
+  - first:
+      213: 2762369146830230432
+    second: facilities-0_168
+  - first:
+      213: 5172987579158337183
+    second: facilities-0_169
+  - first:
+      213: 3430532279496106567
+    second: facilities-0_170
+  - first:
+      213: 8169128341223142060
+    second: facilities-0_171
+  - first:
+      213: 3161823037879282974
+    second: facilities-0_172
+  - first:
+      213: -2477970354002421209
+    second: facilities-0_173
+  - first:
+      213: -4961313293838390248
+    second: facilities-0_174
+  - first:
+      213: 8784127600163820247
+    second: facilities-0_175
+  - first:
+      213: -3083833643966421501
+    second: facilities-0_176
+  - first:
+      213: -257856858876722729
+    second: water-purifier__body
+  - first:
+      213: -2878486408770913609
+    second: water-purifier__activity
+  - first:
+      213: 1263511625952844039
+    second: water-boiling-stove__body
+  - first:
+      213: -6383298844645358850
+    second: water-boiling-stove__activity
+  - first:
+      213: -5670144291632615369
+    second: water-boiling-stove__foreground
+  - first:
+      213: 7500296951341730532
+    second: area-lamp__body
+  - first:
+      213: -8543161526804084033
+    second: area-lamp__activity
+  - first:
+      213: 2523628651072380754
+    second: drainage-pump__body
+  - first:
+      213: -4901273550217949765
+    second: drainage-pump__activity
+  - first:
+      213: 4474880676342557780
+    second: drainage-outlet__body
+  - first:
+      213: -1812019469154556517
+    second: drainage-outlet__activity
+  - first:
+      213: -7646262798818755765
+    second: bed__body
+  - first:
+      213: -8644510217198047087
+    second: bed__foreground
+  - first:
+      213: 5216666965142636210
+    second: commons-table__body
+  - first:
+      213: -214429537015266309
+    second: demo-terrain-pump__body
+  - first:
+      213: -8386184374459956946
+    second: demo-terrain-pump__activity
+  - first:
+      213: -9097733147603208239
+    second: ore-extractor__body
+  - first:
+      213: 8816353996750754920
+    second: ore-extractor__contents
+  - first:
+      213: 2849916975267931706
+    second: ore-extractor__activity
+  - first:
+      213: -1205921995220081359
+    second: demo-start-storage__body
+  - first:
+      213: -6607692004602360985
+    second: demo-start-storage__contents
+  - first:
+      213: -7251762933769868065
+    second: medicine-cabinet__body
+  - first:
+      213: -2033619689794170783
+    second: medicine-cabinet__contents
+  - first:
+      213: 1314963879662283573
+    second: burst-turret__body
+  - first:
+      213: -7573988375737538751
+    second: burst-turret__activity
+  - first:
+      213: -1892381895576841199
+    second: burst-entry-trap__body
+  - first:
+      213: -1479771061026196940
+    second: burst-entry-trap__activity
+  - first:
+      213: 7202382483059346383
+    second: buffet-counter__body
+  - first:
+      213: -8317892093089251390
+    second: buffet-counter__contents
+  - first:
+      213: -4923704081066698843
+    second: dungeon-core__body
+  - first:
+      213: 8830323709974808678
+    second: dungeon-core__activity
+  - first:
+      213: -3089082418928488560
+    second: drinking-tank__body
+  - first:
+      213: -430556218733886891
+    second: drinking-tank__activity
+  - first:
+      213: -1590518495154525501
+    second: double-bed__body
+  - first:
+      213: -3606450885073782346
+    second: double-bed__contents
+  - first:
+      213: 8033248996765467138
+    second: double-bed__foreground
+  - first:
+      213: -2462031581735645207
+    second: wooden-fire-cabinet__body
+  - first:
+      213: -6919449879625871356
+    second: wooden-fire-cabinet__contents
+  - first:
+      213: -8986664598795818330
+    second: water-sprinkler__body
+  - first:
+      213: 1750454807795915536
+    second: water-sprinkler__activity
+  - first:
+      213: 1296020287575825713
+    second: soil-planter__body
+  - first:
+      213: -7484703320783431514
+    second: soil-planter__contents
+  - first:
+      213: -4246479437255737527
+    second: entry-trap__body
+  - first:
+      213: -6853220230685136676
+    second: entry-trap__activity
+  - first:
+      213: -3137265133944902008
+    second: room-cooler__body
+  - first:
+      213: -6581189538178999989
+    second: room-cooler__activity
+  - first:
+      213: -124390715620326226
+    second: mushroom-bed__body
+  - first:
+      213: 2942492877514457353
+    second: mushroom-bed__contents
+  - first:
+      213: -6074499258476486332
+    second: irrigated-planter__body
+  - first:
+      213: 2948305009788704004
+    second: irrigated-planter__contents
+  - first:
+      213: 8324431316719263430
+    second: irrigated-planter__activity
+  - first:
+      213: -1346215010570415015
+    second: food-disposal__body
+  - first:
+      213: -190462465675196417
+    second: food-disposal__contents
+  - first:
+      213: 5774793953294746472
+    second: food-disposal__activity
+  - first:
+      213: 7555772751944494283
+    second: wood-generator__body
+  - first:
+      213: -7563113751044995939
+    second: wood-generator__contents
+  - first:
+      213: 2702606685415306841
+    second: wood-generator__activity
+  - first:
+      213: 6237738804287135369
+    second: wired-worklight__body
+  - first:
+      213: -5284391188640375475
+    second: wired-worklight__activity
+  - first:
+      213: -9189923700486186549
+    second: watch-turret__body
+  - first:
+      213: -1564701352939668101
+    second: watch-turret__activity
+  - first:
+      213: 8054617207496274111
+    second: washbasin__body
+  - first:
+      213: -7577654612999971763
+    second: washbasin__activity
+  - first:
+      213: -3315247321031754697
+    second: unattended-buffet__body
+  - first:
+      213: -8738555821076899789
+    second: unattended-buffet__contents
+  - first:
+      213: 7264376249659315576
+    second: unattended-buffet__foreground
+  - first:
+      213: -4060071800194137445
+    second: trap-thermal-spray__body
+  - first:
+      213: -4031127689510189216
+    second: trap-thermal-spray__activity
+  - first:
+      213: 8410596682126698477
+    second: trap-stone-frame__body
+  - first:
+      213: 8526426028368647633
+    second: trap-stone-frame__activity
+  - first:
+      213: -3298594473672371893
+    second: toilet__body
+  - first:
+      213: 6969220858634995501
+    second: medical-bed__body
+  - first:
+      213: 5060907926061677714
+    second: medical-bed__foreground
+  - first:
+      213: 6348405700920750524
+    second: staffed-smelting-kiln__body
+  - first:
+      213: 7114704577299817918
+    second: staffed-smelting-kiln__contents
+  - first:
+      213: -4088054525329706139
+    second: staffed-smelting-kiln__activity
+  - first:
+      213: 4847816933119587848
+    second: staffed-smelting-kiln__foreground
+  - first:
+      213: -5842275348636794085
+    second: smelting-kiln__body
+  - first:
+      213: 3086743403284012723
+    second: smelting-kiln__contents
+  - first:
+      213: 3871430183391282615
+    second: smelting-kiln__activity
+  - first:
+      213: -7628160251799156826
+    second: smelting-kiln__foreground
+  - first:
+      213: -8371466668315589527
+    second: shop-shelf__body
+  - first:
+      213: -6661283724884416427
+    second: shop-shelf__contents
+  - first:
+      213: -7292111516658433321
+    second: shop-checkout__body
+  - first:
+      213: -3271370252279702100
+    second: shop-checkout__contents
+  - first:
+      213: -2496670356955776294
+    second: shock-plate__body
+  - first:
+      213: 7022891332075948039
+    second: shock-plate__activity
+  - first:
+      213: -799491511209162313
+    second: room-guard__body
+  - first:
+      213: 316611862020780173
+    second: room-guard__activity
+  - first:
+      213: 1685016019618583796
+    second: room-discharge-trap__body
+  - first:
+      213: 8176719713872736009
+    second: room-discharge-trap__activity
+  - first:
+      213: 1764604225153656408
+    second: restaurant-kitchen__body
+  - first:
+      213: 2489843156822412185
+    second: restaurant-kitchen__contents
+  - first:
+      213: -4150253836595611258
+    second: restaurant-kitchen__activity
+  - first:
+      213: 568983350325572496
+    second: restaurant-kitchen__foreground
+  - first:
+      213: 7557418992317942959
+    second: tailoring-workbench__body
+  - first:
+      213: -5585600273506930132
+    second: tailoring-workbench__contents
+  - first:
+      213: 1655551141919703502
+    second: research-bench__body
+  - first:
+      213: 4151760497625400850
+    second: research-bench__contents
+  - first:
+      213: 4643412957967511677
+    second: research-bench__activity
+  - first:
+      213: 7052413831198920988
+    second: blacksmith-workbench__body
+  - first:
+      213: -8010382179734119942
+    second: blacksmith-workbench__contents
+  - first:
+      213: 8351031951706198552
+    second: blacksmith-workbench__activity
+  - first:
+      213: -8722681611704123932
+    second: decorated-table__body
+  - first:
+      213: 6063167334284077627
+    second: decorated-table__contents
+  - first:
+      213: -7628708388311061093
+    second: quest-furnishing-bench__body
+  - first:
+      213: -6525548685915627315
+    second: quest-furnishing-bench__contents
+  - first:
+      213: 3133444182203937396
+    second: prison-workshop__body
+  - first:
+      213: 4201793561422438808
+    second: prison-workshop__contents
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: water-purifier__body
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d141c39d88eb6cf0800000000000000
+      internalID: -257856858876722729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water-purifier__activity
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba7b62bcdf8d08d0800000000000000
+      internalID: -2878486408770913609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water-boiling-stove__body
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709de722125e88110800000000000000
+      internalID: 1263511625952844039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water-boiling-stove__activity
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef280cd5587f967a0800000000000000
+      internalID: -6383298844645358850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water-boiling-stove__foreground
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7307708fec99f41b0800000000000000
+      internalID: -5670144291632615369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area-lamp__body
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea4ba6c658661860800000000000000
+      internalID: 7500296951341730532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area-lamp__activity
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba0f00ead7907980800000000000000
+      internalID: -8543161526804084033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drainage-pump__body
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25fda2c23eab50320800000000000000
+      internalID: 2523628651072380754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drainage-pump__activity
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdcd349cad2bfbb0800000000000000
+      internalID: -4901273550217949765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drainage-outlet__body
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1600
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c68a52448f91e30800000000000000
+      internalID: 4474880676342557780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drainage-outlet__activity
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9563fea4e96ad6e0800000000000000
+      internalID: -1812019469154556517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bed__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4bbf110f7403e590800000000000000
+      internalID: -7646262798818755765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bed__foreground
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190fcae02c7880880800000000000000
+      internalID: -8644510217198047087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: commons-table__body
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b687d837f2556840800000000000000
+      internalID: 5216666965142636210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: demo-terrain-pump__body
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf38ad0e871360df0800000000000000
+      internalID: -214429537015266309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: demo-terrain-pump__activity
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21026b4eb94e9b80800000000000000
+      internalID: -8386184374459956946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ore-extractor__body
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d770d377eb5eb180800000000000000
+      internalID: -9097733147603208239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ore-extractor__contents
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8649c6ebf3bf95a70800000000000000
+      internalID: 8816353996750754920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ore-extractor__activity
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a366336b360fc8720800000000000000
+      internalID: 2849916975267931706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: demo-start-storage__body
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1440
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 135a318a554b34fe0800000000000000
+      internalID: -1205921995220081359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: demo-start-storage__contents
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76bcc708123cc44a0800000000000000
+      internalID: -6607692004602360985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medicine-cabinet__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc6d4188009c5b90800000000000000
+      internalID: -7251762933769868065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medicine-cabinet__contents
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 160149daaa127c3e0800000000000000
+      internalID: -2033619689794170783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burst-turret__body
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b6dbb7ea0bf3210800000000000000
+      internalID: 1314963879662283573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burst-turret__activity
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147e93373b9c3e690800000000000000
+      internalID: -7573988375737538751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burst-entry-trap__body
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11413c631b8ecb5e0800000000000000
+      internalID: -1892381895576841199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: burst-entry-trap__activity
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43271a66f0cc67be0800000000000000
+      internalID: -1479771061026196940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buffet-counter__body
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb8f3f55b004f360800000000000000
+      internalID: 7202382483059346383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: buffet-counter__contents
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf726f1639e09c80800000000000000
+      internalID: -8317892093089251390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dungeon-core__body
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1280
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7d0e4a93d7babb0800000000000000
+      internalID: -4923704081066698843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dungeon-core__activity
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66802c011ac9b8a70800000000000000
+      internalID: 8830323709974808678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drinking-tank__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fecd918ef5125d0800000000000000
+      internalID: -3089082418928488560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: drinking-tank__activity
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5520886766b560af0800000000000000
+      internalID: -430556218733886891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: double-bed__body
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ca20a70bd75de9e0800000000000000
+      internalID: -1590518495154525501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: double-bed__contents
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9b84f170053fdc0800000000000000
+      internalID: -3606450885073782346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: double-bed__foreground
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 202087c8665db7f60800000000000000
+      internalID: 8033248996765467138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wooden-fire-cabinet__body
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef8ad0225b15ddd0800000000000000
+      internalID: -2462031581735645207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wooden-fire-cabinet__contents
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400d7cbcefc29ff90800000000000000
+      internalID: -6919449879625871356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water-sprinkler__body
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa62392924f84380800000000000000
+      internalID: -8986664598795818330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: water-sprinkler__activity
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1120
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01bdc069f5dda4810800000000000000
+      internalID: 1750454807795915536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soil-planter__body
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d18aeb5936cf110800000000000000
+      internalID: 1296020287575825713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: soil-planter__contents
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a854834cfdf02890800000000000000
+      internalID: -7484703320783431514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entry-trap__body
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ffe5c53797115c0800000000000000
+      internalID: -4246479437255737527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: entry-trap__activity
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd8ed76928874e0a0800000000000000
+      internalID: -6853220230685136676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: room-cooler__body
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88eeefc8bf13674d0800000000000000
+      internalID: -3137265133944902008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: room-cooler__activity
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b49d251dbfaeaa4a0800000000000000
+      internalID: -6581189538178999989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom-bed__body
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4081e9d43164ef0800000000000000
+      internalID: -124390715620326226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom-bed__contents
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901cd5e9ea5d5d820800000000000000
+      internalID: 2942492877514457353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: irrigated-planter__body
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441a226cb1b03bba0800000000000000
+      internalID: -6074499258476486332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: irrigated-planter__contents
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 960
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405d5fd19cb7ae820800000000000000
+      internalID: 2948305009788704004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: irrigated-planter__activity
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce50368d22568370800000000000000
+      internalID: 8324431316719263430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: food-disposal__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 954d6a79498415de0800000000000000
+      internalID: -1346215010570415015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: food-disposal__contents
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7826685675b5df0800000000000000
+      internalID: -190462465675196417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: food-disposal__activity
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863053d1180342050800000000000000
+      internalID: 5774793953294746472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wood-generator__body
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc2a33294f7bd860800000000000000
+      internalID: 7555772751944494283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wood-generator__contents
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9447115d1c6a0790800000000000000
+      internalID: -7563113751044995939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wood-generator__activity
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95676cb1676918520800000000000000
+      internalID: 2702606685415306841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wired-worklight__body
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e543fb466e09650800000000000000
+      internalID: 6237738804287135369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wired-worklight__activity
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4dd2ea36321aa6b0800000000000000
+      internalID: -5284391188640375475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: watch-turret__body
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 800
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9d39fa515d67080800000000000000
+      internalID: -9189923700486186549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: watch-turret__activity
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d357ed860194ae0800000000000000
+      internalID: -1564701352939668101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washbasin__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb0709eccafb7cf60800000000000000
+      internalID: 8054617207496274111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: washbasin__activity
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c59811743c6d690800000000000000
+      internalID: -7577654612999971763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unattended-buffet__body
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c365f5020edf1d0800000000000000
+      internalID: -3315247321031754697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unattended-buffet__contents
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3381ac297c96ab680800000000000000
+      internalID: -8738555821076899789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unattended-buffet__foreground
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8755ab3f5bf30d460800000000000000
+      internalID: 7264376249659315576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trap-thermal-spray__body
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9209da753ab7a7c0800000000000000
+      internalID: -4060071800194137445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trap-thermal-spray__activity
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 067018669be8e08c0800000000000000
+      internalID: -4031127689510189216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trap-stone-frame__body
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7ad330f1178b470800000000000000
+      internalID: 8410596682126698477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: trap-stone-frame__activity
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 640
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5de804c43f35670800000000000000
+      internalID: 8526426028368647633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toilet__body
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4111ba8dc90932d0800000000000000
+      internalID: -3298594473672371893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medical-bed__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d278e284275a7b060800000000000000
+      internalID: 6969220858634995501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: medical-bed__foreground
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c7dd5e1f4fb3640800000000000000
+      internalID: 5060907926061677714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staffed-smelting-kiln__body
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1327589511a1850800000000000000
+      internalID: 6348405700920750524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staffed-smelting-kiln__contents
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb52dc32e128cb260800000000000000
+      internalID: 7114704577299817918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staffed-smelting-kiln__activity
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5637b4391105447c0800000000000000
+      internalID: -4088054525329706139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: staffed-smelting-kiln__foreground
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80677bad0d7e64340800000000000000
+      internalID: 4847816933119587848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smelting-kiln__body
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b138b7c26811ceea0800000000000000
+      internalID: -5842275348636794085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smelting-kiln__contents
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be168165c056da20800000000000000
+      internalID: 3086743403284012723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smelting-kiln__activity
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 480
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b543c57d351ab530800000000000000
+      internalID: 3871430183391282615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smelting-kiln__foreground
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7c1cdaaa4532690800000000000000
+      internalID: -7628160251799156826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shop-shelf__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964c60a4b6392db80800000000000000
+      internalID: -8371466668315589527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shop-shelf__contents
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5586c26cebd5e83a0800000000000000
+      internalID: -6661283724884416427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shop-checkout__body
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d20a0bf5373dca90800000000000000
+      internalID: -7292111516658433321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shop-checkout__contents
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad96188612c992d0800000000000000
+      internalID: -3271370252279702100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shock-plate__body
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ada376cc98b0a5dd0800000000000000
+      internalID: -2496670356955776294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shock-plate__activity
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7088e882572567160800000000000000
+      internalID: 7022891332075948039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: room-guard__body
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b90079d4b2a7e4f0800000000000000
+      internalID: -799491511209162313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: room-guard__activity
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d807c6f9fc4d46400800000000000000
+      internalID: 316611862020780173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: room-discharge-trap__body
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 320
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4553a6421626710800000000000000
+      internalID: 1685016019618583796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: room-discharge-trap__activity
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f6155f14b897170800000000000000
+      internalID: 8176719713872736009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: restaurant-kitchen__body
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 856ef6981322d7810800000000000000
+      internalID: 1764604225153656408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: restaurant-kitchen__contents
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b46dcc823bd8220800000000000000
+      internalID: 2489843156822412185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: restaurant-kitchen__activity
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6893406ef165766c0800000000000000
+      internalID: -4150253836595611258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: restaurant-kitchen__foreground
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093744fa75f65e700800000000000000
+      internalID: 568983350325572496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tailoring-workbench__body
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: facc6e7588851e860800000000000000
+      internalID: 7557418992317942959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tailoring-workbench__contents
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c227b402526fb72b0800000000000000
+      internalID: -5585600273506930132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: research-bench__body
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1cd99fdf2b9f610800000000000000
+      internalID: 1655551141919703502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: research-bench__contents
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2160675fc240e9930800000000000000
+      internalID: 4151760497625400850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: research-bench__activity
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 160
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d707911cb77b07040800000000000000
+      internalID: 4643412957967511677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blacksmith-workbench__body
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11d9a1a3053fd160800000000000000
+      internalID: 7052413831198920988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blacksmith-workbench__contents
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af914dd29d765d090800000000000000
+      internalID: -8010382179734119942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blacksmith-workbench__activity
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812926d7053d4e370800000000000000
+      internalID: 8351031951706198552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decorated-table__body
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed3b85f94fc2f680800000000000000
+      internalID: -8722681611704123932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: decorated-table__contents
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a21c50192b42450800000000000000
+      internalID: 6063167334284077627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quest-furnishing-bench__body
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d2da3b322612690800000000000000
+      internalID: -7628708388311061093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quest-furnishing-bench__contents
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc06b734b089075a0800000000000000
+      internalID: -6525548685915627315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prison-workshop__body
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472b7cbc1ea3c7b20800000000000000
+      internalID: 3133444182203937396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prison-workshop__contents
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 192
+        height: 160
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891ab186bf4cf4a30800000000000000
+      internalID: 4201793561422438808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      area-lamp__activity: -8543161526804084033
+      area-lamp__body: 7500296951341730532
+      bed__body: -7646262798818755765
+      bed__foreground: -8644510217198047087
+      blacksmith-workbench__activity: 8351031951706198552
+      blacksmith-workbench__body: 7052413831198920988
+      blacksmith-workbench__contents: -8010382179734119942
+      buffet-counter__body: 7202382483059346383
+      buffet-counter__contents: -8317892093089251390
+      burst-entry-trap__activity: -1479771061026196940
+      burst-entry-trap__body: -1892381895576841199
+      burst-turret__activity: -7573988375737538751
+      burst-turret__body: 1314963879662283573
+      commons-table__body: 5216666965142636210
+      decorated-table__body: -8722681611704123932
+      decorated-table__contents: 6063167334284077627
+      demo-start-storage__body: -1205921995220081359
+      demo-start-storage__contents: -6607692004602360985
+      demo-terrain-pump__activity: -8386184374459956946
+      demo-terrain-pump__body: -214429537015266309
+      double-bed__body: -1590518495154525501
+      double-bed__contents: -3606450885073782346
+      double-bed__foreground: 8033248996765467138
+      drainage-outlet__activity: -1812019469154556517
+      drainage-outlet__body: 4474880676342557780
+      drainage-pump__activity: -4901273550217949765
+      drainage-pump__body: 2523628651072380754
+      drinking-tank__activity: -430556218733886891
+      drinking-tank__body: -3089082418928488560
+      dungeon-core__activity: 8830323709974808678
+      dungeon-core__body: -4923704081066698843
+      entry-trap__activity: -6853220230685136676
+      entry-trap__body: -4246479437255737527
+      facilities-0_0: 2685939202296828573
+      facilities-0_1: -4831507044247204381
+      facilities-0_10: 2804776444910373398
+      facilities-0_100: 5396982770350529422
+      facilities-0_101: 1525590593907179878
+      facilities-0_102: 410841239166377754
+      facilities-0_103: 6318690767868185095
+      facilities-0_104: -6904471289282952081
+      facilities-0_105: -5978622265517051136
+      facilities-0_106: -5422807340447027447
+      facilities-0_107: 4124333676698558186
+      facilities-0_108: 3373323895226934405
+      facilities-0_109: 534966768486115185
+      facilities-0_11: 8386234703192662239
+      facilities-0_110: -1187416009254735736
+      facilities-0_111: 7848502399289186438
+      facilities-0_112: 1650437243692620679
+      facilities-0_113: 1670323306489804516
+      facilities-0_114: -7585071191942314670
+      facilities-0_115: 286362489992334119
+      facilities-0_116: 6397736929673449734
+      facilities-0_117: -2354917252220821877
+      facilities-0_118: -8132556999222095652
+      facilities-0_119: -2336488679736094305
+      facilities-0_12: 3281671647999514404
+      facilities-0_120: 800499630083061927
+      facilities-0_121: 3688750973870863770
+      facilities-0_122: -1691898175503761231
+      facilities-0_123: -8115460755288178796
+      facilities-0_124: 8976193020620055837
+      facilities-0_125: 7179097139813980620
+      facilities-0_126: 7116551551220863737
+      facilities-0_127: -2431709058536749531
+      facilities-0_128: 7544893353378338749
+      facilities-0_129: 1264159049934691736
+      facilities-0_13: 2097279997054439574
+      facilities-0_130: 5497884684853392190
+      facilities-0_131: -6900578232010869155
+      facilities-0_132: -4214860398678223760
+      facilities-0_133: -5233221851448672409
+      facilities-0_134: -7417702578712354176
+      facilities-0_135: -4273640070923032667
+      facilities-0_136: -370597967119930692
+      facilities-0_137: 9020549288406937406
+      facilities-0_138: -2540367631608900510
+      facilities-0_139: 3851824452391435452
+      facilities-0_14: -8394524895944810907
+      facilities-0_140: 4238461465253585965
+      facilities-0_141: 4710864391276125188
+      facilities-0_142: 5236173933355811307
+      facilities-0_143: 4136723613419728940
+      facilities-0_144: -8914747254939697598
+      facilities-0_145: 6353112516372898296
+      facilities-0_146: 4950308793238584177
+      facilities-0_147: -2952053689312748305
+      facilities-0_148: -3307305797137766800
+      facilities-0_149: 6142449690021471170
+      facilities-0_15: -1903447120082927687
+      facilities-0_150: 4337342026304710955
+      facilities-0_151: 8634541123924249778
+      facilities-0_152: 2161971680227810167
+      facilities-0_153: -6890414013485886420
+      facilities-0_154: 1268668677111590409
+      facilities-0_155: 3598609923259959061
+      facilities-0_156: 3876366840885167737
+      facilities-0_157: 8739836782778757849
+      facilities-0_158: -9184685059665076830
+      facilities-0_159: -7391809881089382007
+      facilities-0_16: -6241997981195412777
+      facilities-0_160: 1784632216609657723
+      facilities-0_161: 4663635874550475865
+      facilities-0_162: 1165951048185642736
+      facilities-0_163: 5396513515145324856
+      facilities-0_164: 5485606311996557116
+      facilities-0_165: -1540854001331740590
+      facilities-0_166: 492724610311963108
+      facilities-0_167: -3393064118509147296
+      facilities-0_168: 2762369146830230432
+      facilities-0_169: 5172987579158337183
+      facilities-0_17: -5427916326455792701
+      facilities-0_170: 3430532279496106567
+      facilities-0_171: 8169128341223142060
+      facilities-0_172: 3161823037879282974
+      facilities-0_173: -2477970354002421209
+      facilities-0_174: -4961313293838390248
+      facilities-0_175: 8784127600163820247
+      facilities-0_176: -3083833643966421501
+      facilities-0_18: -804853912777457363
+      facilities-0_19: 7908701517173321255
+      facilities-0_2: 1823402133118554829
+      facilities-0_20: -6103753120425526636
+      facilities-0_21: -4956583774763162643
+      facilities-0_22: -6533623174090581268
+      facilities-0_23: -2996057958420527012
+      facilities-0_24: -555201765522471033
+      facilities-0_25: -8575122379486894375
+      facilities-0_26: -4427852638843142812
+      facilities-0_27: -5683593125854977542
+      facilities-0_28: 7349710315180581629
+      facilities-0_29: -8375017430764363377
+      facilities-0_3: -2279400422631392330
+      facilities-0_30: -2747173509846116867
+      facilities-0_31: -8625930580602931084
+      facilities-0_32: 3599821275812996943
+      facilities-0_33: -6601516007539294242
+      facilities-0_34: -3350566272739928927
+      facilities-0_35: 8156920173951861691
+      facilities-0_36: 4289526909312515763
+      facilities-0_37: -6334669534195482605
+      facilities-0_38: 6908068872383981027
+      facilities-0_39: 4262920269162414390
+      facilities-0_4: 4478611304042564556
+      facilities-0_40: -6794537421277552439
+      facilities-0_41: -7488289709968812285
+      facilities-0_42: 4621717191132584430
+      facilities-0_43: -3410143174347752978
+      facilities-0_44: 5075960654264478724
+      facilities-0_45: 7370680804802445829
+      facilities-0_46: 8786793768144651578
+      facilities-0_47: 7827174014900305700
+      facilities-0_48: 4486364525818528812
+      facilities-0_49: -5025419554255906245
+      facilities-0_5: -330693604173118287
+      facilities-0_50: 7923375108053444174
+      facilities-0_51: -7197550924156866358
+      facilities-0_52: 3093409112134249958
+      facilities-0_53: -311621761740965278
+      facilities-0_54: -2385366408183869446
+      facilities-0_55: 8405873795704234796
+      facilities-0_56: 433248818747182765
+      facilities-0_57: 1071550269823987160
+      facilities-0_58: 6353532713179297750
+      facilities-0_59: 372981234601658298
+      facilities-0_6: -7306653962870235380
+      facilities-0_60: 8568391673556131045
+      facilities-0_61: 3396757725248546722
+      facilities-0_62: 1771036019479305966
+      facilities-0_63: 1508027560633274359
+      facilities-0_64: -8337846903337399302
+      facilities-0_65: 7044993890122957001
+      facilities-0_66: 1345464625653604458
+      facilities-0_67: 9110922893462334396
+      facilities-0_68: -1686226911187128639
+      facilities-0_69: 1556604806278162135
+      facilities-0_7: -3443791709590478310
+      facilities-0_70: -6826566112278152795
+      facilities-0_71: 8840836774925217823
+      facilities-0_72: 3577151656501732287
+      facilities-0_73: -6480898381447590050
+      facilities-0_74: 4098364992003989702
+      facilities-0_75: -9184431711274764471
+      facilities-0_76: 7769664112344474640
+      facilities-0_77: -1822362510014055093
+      facilities-0_78: -7499432646329672523
+      facilities-0_79: -4805366308460177284
+      facilities-0_8: -3949705987213458535
+      facilities-0_80: 9080799014681175399
+      facilities-0_81: -7687582566709285325
+      facilities-0_82: -8421500438396088725
+      facilities-0_83: 6866280395805123573
+      facilities-0_84: -2678571146743342019
+      facilities-0_85: -1158824210699992768
+      facilities-0_86: -5014901176969150249
+      facilities-0_87: -9172995572413351844
+      facilities-0_88: -4593948174175809546
+      facilities-0_89: 1428985609262229356
+      facilities-0_9: 4066760848043722336
+      facilities-0_90: -8651807248401785634
+      facilities-0_91: -661349664910332401
+      facilities-0_92: 2287239335648503742
+      facilities-0_93: -3290512507046697175
+      facilities-0_94: 5797120811182848465
+      facilities-0_95: -4236804468872827057
+      facilities-0_96: -9063604422539622694
+      facilities-0_97: 8237151442195150104
+      facilities-0_98: -8895433844142615807
+      facilities-0_99: -5090034346562073266
+      food-disposal__activity: 5774793953294746472
+      food-disposal__body: -1346215010570415015
+      food-disposal__contents: -190462465675196417
+      irrigated-planter__activity: 8324431316719263430
+      irrigated-planter__body: -6074499258476486332
+      irrigated-planter__contents: 2948305009788704004
+      medical-bed__body: 6969220858634995501
+      medical-bed__foreground: 5060907926061677714
+      medicine-cabinet__body: -7251762933769868065
+      medicine-cabinet__contents: -2033619689794170783
+      mushroom-bed__body: -124390715620326226
+      mushroom-bed__contents: 2942492877514457353
+      ore-extractor__activity: 2849916975267931706
+      ore-extractor__body: -9097733147603208239
+      ore-extractor__contents: 8816353996750754920
+      prison-workshop__body: 3133444182203937396
+      prison-workshop__contents: 4201793561422438808
+      quest-furnishing-bench__body: -7628708388311061093
+      quest-furnishing-bench__contents: -6525548685915627315
+      research-bench__activity: 4643412957967511677
+      research-bench__body: 1655551141919703502
+      research-bench__contents: 4151760497625400850
+      restaurant-kitchen__activity: -4150253836595611258
+      restaurant-kitchen__body: 1764604225153656408
+      restaurant-kitchen__contents: 2489843156822412185
+      restaurant-kitchen__foreground: 568983350325572496
+      room-cooler__activity: -6581189538178999989
+      room-cooler__body: -3137265133944902008
+      room-discharge-trap__activity: 8176719713872736009
+      room-discharge-trap__body: 1685016019618583796
+      room-guard__activity: 316611862020780173
+      room-guard__body: -799491511209162313
+      shock-plate__activity: 7022891332075948039
+      shock-plate__body: -2496670356955776294
+      shop-checkout__body: -7292111516658433321
+      shop-checkout__contents: -3271370252279702100
+      shop-shelf__body: -8371466668315589527
+      shop-shelf__contents: -6661283724884416427
+      smelting-kiln__activity: 3871430183391282615
+      smelting-kiln__body: -5842275348636794085
+      smelting-kiln__contents: 3086743403284012723
+      smelting-kiln__foreground: -7628160251799156826
+      soil-planter__body: 1296020287575825713
+      soil-planter__contents: -7484703320783431514
+      staffed-smelting-kiln__activity: -4088054525329706139
+      staffed-smelting-kiln__body: 6348405700920750524
+      staffed-smelting-kiln__contents: 7114704577299817918
+      staffed-smelting-kiln__foreground: 4847816933119587848
+      tailoring-workbench__body: 7557418992317942959
+      tailoring-workbench__contents: -5585600273506930132
+      toilet__body: -3298594473672371893
+      trap-stone-frame__activity: 8526426028368647633
+      trap-stone-frame__body: 8410596682126698477
+      trap-thermal-spray__activity: -4031127689510189216
+      trap-thermal-spray__body: -4060071800194137445
+      unattended-buffet__body: -3315247321031754697
+      unattended-buffet__contents: -8738555821076899789
+      unattended-buffet__foreground: 7264376249659315576
+      washbasin__activity: -7577654612999971763
+      washbasin__body: 8054617207496274111
+      watch-turret__activity: -1564701352939668101
+      watch-turret__body: -9189923700486186549
+      water-boiling-stove__activity: -6383298844645358850
+      water-boiling-stove__body: 1263511625952844039
+      water-boiling-stove__foreground: -5670144291632615369
+      water-purifier__activity: -2878486408770913609
+      water-purifier__body: -257856858876722729
+      water-sprinkler__activity: 1750454807795915536
+      water-sprinkler__body: -8986664598795818330
+      wired-worklight__activity: -5284391188640375475
+      wired-worklight__body: 6237738804287135369
+      wood-generator__activity: 2702606685415306841
+      wood-generator__body: 7555772751944494283
+      wood-generator__contents: -7563113751044995939
+      wooden-fire-cabinet__body: -2462031581735645207
+      wooden-fire-cabinet__contents: -6919449879625871356
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

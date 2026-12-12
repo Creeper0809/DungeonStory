@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "id": "slime",
+  "body_type": "basic",
+  "canvas": [
+    128,
+    128
+  ],
+  "anchor": [
+    55.5,
+    124
+  ],
+  "skin_palette_lookup": [
+    0,
+    1,
+    28,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    28,
+    10,
+    26,
+    12,
+    26,
+    6,
+    27,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "hair_palette_lookup": [
+    0,
+    0,
+    28,
+    3,
+    4,
+    5,
+    6,
+    7,
+    28,
+    28,
+    10,
+    26,
+    12,
+    26,
+    6,
+    27,
+    28,
+    28,
+    26,
+    27,
+    20,
+    6,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "eye_palette_lookup": [
+    0,
+    0,
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "layers": [
+    {
+      "name": "Hand_far",
+      "rgba": "Shared/Base/Hand_far.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": false
+    },
+    {
+      "name": "Body",
+      "rgba": "Shared/Base/Body.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Body_glints",
+      "rgba": "Parts/slime/Body_glints.png",
+      "palette_mode": "fixed",
+      "role": "body_highlight",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Face",
+      "rgba": "Shared/Base/Face.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Pants",
+      "rgba": "Shared/Clothes/Pants.png",
+      "palette_mode": "fixed",
+      "role": "clothing",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Shoes",
+      "rgba": "Shared/Clothes/Shoes.png",
+      "palette_mode": "fixed",
+      "role": "clothing",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Top",
+      "rgba": "Shared/Clothes/Top.png",
+      "palette_mode": "fixed",
+      "role": "clothing",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Hair",
+      "rgba": "Shared/Base/Hair.png",
+      "palette_mode": "hair",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Head_glints",
+      "rgba": "Parts/slime/Head_glints.png",
+      "palette_mode": "fixed",
+      "role": "head_highlight",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Eyes",
+      "rgba": "Shared/Base/Eyes.png",
+      "palette_mode": "eye",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Hand_near",
+      "rgba": "Shared/Base/Hand_near.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": false
+    }
+  ],
+  "body_rgb_lookup_only": true,
+  "optional_reflections_in_separate_layers": true
+}

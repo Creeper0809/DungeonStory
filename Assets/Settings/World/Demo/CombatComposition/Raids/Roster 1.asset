@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fe35164303645cb8fb809b739e21f6a, type: 3}
+  m_Name: Roster 1
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.RaidRosterSO
+  entries:
+  - invader: {fileID: 11400000, guid: cc0b0ec65754e2f4ea2661a2813cdd8c, type: 2}
+    count: 2
+    recruitment: {fileID: 11400000, guid: c862a29646aa8f149a8939b52d5aefd3, type: 2}
+  - invader: {fileID: 11400000, guid: d190de39df8bac649b57eef2f3962569, type: 2}
+    count: 1
+    recruitment: {fileID: 11400000, guid: ad8091a4294e5dd40a165d9243776978, type: 2}
+  - invader: {fileID: 11400000, guid: c611953f09acc2947b44edb342ecd48f, type: 2}
+    count: 1
+    recruitment: {fileID: 11400000, guid: 4fec2e085d5949342b1d832fc7e70e5c, type: 2}
+  - invader: {fileID: 11400000, guid: c6511e76c6772d249912fa06c2f7339a, type: 2}
+    count: 1
+    recruitment: {fileID: 11400000, guid: 8c10e5133f1fb5041a3cc790f3d69535, type: 2}

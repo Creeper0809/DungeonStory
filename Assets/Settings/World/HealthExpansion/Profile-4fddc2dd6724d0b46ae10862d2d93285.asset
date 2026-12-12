@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ffd40972224f71bf6c15e513fb0c74, type: 3}
+  m_Name: Profile-4fddc2dd6724d0b46ae10862d2d93285
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyHealthProfileSO
+  immuneCapacity: {fileID: 0}
+  substances:
+  - {fileID: 11400000, guid: 1fbb18dbc53477747adefde1b004937c, type: 2}
+  - {fileID: 11400000, guid: 613200ddad8f1bc4f9a87425376363bd, type: 2}
+  medications:
+  - {fileID: 11400000, guid: 565b0bd37e682c34ba47ca9a6d6ddb79, type: 2}
+  - {fileID: 11400000, guid: 85a946314da5d624dab1ca61985cb450, type: 2}
+  pathogens:
+  - {fileID: 11400000, guid: 920c68cea412b5b4db25f8cddb7e96ea, type: 2}
+  - {fileID: 11400000, guid: 552dc61a9b1889a48a1f35733cc4d568, type: 2}
+  - {fileID: 11400000, guid: c49f1641bf5164c459d78eafbf5839be, type: 2}
+  vaccines:
+  - {fileID: 11400000, guid: a4fbc626a4b62b74e874ff809c939bdf, type: 2}
+  complications:
+  - {fileID: 11400000, guid: be9a021a380632c41986252f9cbdb387, type: 2}

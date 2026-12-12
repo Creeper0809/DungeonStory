@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Exploration.Contracts.Tests",
+  "references": ["DungeonStory.World.Grid", "DungeonStory.World.Exploration"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

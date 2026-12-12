@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9865b4bca0714a5ba357418a3d0b3ed6, type: 3}
+  m_Name: Part core
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyPartSO
+  id: part:slime:core
+  maxHealth: 20
+  splintSupport: 0
+  contributions:
+  - capacity: {fileID: 11400000, guid: 92a16e341f2ffcf4a8198ae87a210151, type: 2}
+    amount: 1
+    optionalForOtherPlans: 0
+  - capacity: {fileID: 11400000, guid: 1499809234474b34f857619e9c6b9ffe, type: 2}
+    amount: 1
+    optionalForOtherPlans: 0
+  - capacity: {fileID: 11400000, guid: b9fff5e58b8b3604db174813c81a100b, type: 2}
+    amount: 1
+    optionalForOtherPlans: 0
+  - capacity: {fileID: 11400000, guid: e9c3b664618ca814fb41f4abaff30d9a, type: 2}
+    amount: 1
+    optionalForOtherPlans: 0
+  - capacity: {fileID: 11400000, guid: 2fa8fae8ea3e833438b08ee77b1a9ab3, type: 2}
+    amount: 1
+    optionalForOtherPlans: 0

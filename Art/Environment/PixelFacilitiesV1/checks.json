@@ -1,0 +1,216 @@
+{
+  "source": "Z:\\01_Project\\01_Aseprite\\작업물_모음\\52_전체의상_공통광원\\Previews\\current_male_legacy128.png",
+  "source_size": [
+    128,
+    128
+  ],
+  "character_bbox": [
+    31,
+    4,
+    107,
+    124
+  ],
+  "character_placements": [
+    {
+      "x": 172,
+      "y": 84,
+      "unchanged_opaque_pixels": 4354
+    },
+    {
+      "x": 405,
+      "y": 84,
+      "unchanged_opaque_pixels": 4354
+    },
+    {
+      "x": 662,
+      "y": 84,
+      "unchanged_opaque_pixels": 4354
+    }
+  ],
+  "palette_size": 80,
+  "assets": [
+    {
+      "file": "sprites\\bed.png",
+      "size": [
+        160,
+        96
+      ],
+      "colors": 12,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\ceiling-repeat.png",
+      "size": [
+        32,
+        16
+      ],
+      "colors": 7,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\chair.png",
+      "size": [
+        40,
+        64
+      ],
+      "colors": 8,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\door-closed.png",
+      "size": [
+        80,
+        144
+      ],
+      "colors": 11,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\door-open-frame.png",
+      "size": [
+        80,
+        144
+      ],
+      "colors": 7,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\floor-repeat.png",
+      "size": [
+        32,
+        16
+      ],
+      "colors": 3,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\table-dressed.png",
+      "size": [
+        112,
+        64
+      ],
+      "colors": 8,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\table.png",
+      "size": [
+        112,
+        64
+      ],
+      "colors": 5,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\wall-pillar.png",
+      "size": [
+        16,
+        176
+      ],
+      "colors": 3,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\wall-repeat.png",
+      "size": [
+        32,
+        32
+      ],
+      "colors": 3,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-cover.png",
+      "size": [
+        160,
+        96
+      ],
+      "colors": 4,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-frame.png",
+      "size": [
+        160,
+        96
+      ],
+      "colors": 6,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-front.png",
+      "size": [
+        160,
+        96
+      ],
+      "colors": 4,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-linen.png",
+      "size": [
+        160,
+        96
+      ],
+      "colors": 4,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\door-frame.png",
+      "size": [
+        80,
+        144
+      ],
+      "colors": 7,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\door-leaf-closed.png",
+      "size": [
+        80,
+        144
+      ],
+      "colors": 9,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\table-frame.png",
+      "size": [
+        112,
+        64
+      ],
+      "colors": 5,
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\table-runner.png",
+      "size": [
+        112,
+        64
+      ],
+      "colors": 4,
+      "off_palette": 0,
+      "partial_alpha": 0
+    }
+  ],
+  "wall_edges_equal": true,
+  "image_generation_used": false,
+  "unity_applied": false
+}

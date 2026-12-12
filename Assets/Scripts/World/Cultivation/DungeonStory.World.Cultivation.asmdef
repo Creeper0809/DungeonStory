@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Cultivation",
+  "rootNamespace": "DungeonStory.World.Cultivation",
+  "references": ["DungeonStory.World.Inventory", "DungeonStory.World.Grid", "DungeonStory.World.Residents"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

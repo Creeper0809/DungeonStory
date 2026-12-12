@@ -70,13 +70,13 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Models/Production/Core/ProductionAggregateState.cs`
-- `Assets/Scripts/Models/Economy/Content/ProductionBillRuntime.cs`
-- `Assets/Scripts/Services/Economy/ProductionWorkshopRuntime.cs`
-- `Assets/Scripts/Services/Economy/ProductionOutputDestinationAuthorityRuntime.cs`
-- `Assets/Scripts/Models/Economy/Core/ProductionRuntimeContracts.cs`
-- `Assets/Scripts/Services/Economy/ProductionOutputBufferCapacityProjector.cs`
-- `Assets/Scripts/Services/Economy/ProductionMassExplanationCapabilityRegistry.cs`
-- `Assets/Scripts/Services/Items/FacilityBufferMassAdmissionService.cs`
-- `Assets/Scripts/Services/Economy/ProductionPreparedOutputRoutingSaveSection.cs`
-- `Assets/Scripts/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs`
+- `Assets/Scripts/old/Models/Production/Core/ProductionAggregateState.cs`
+- `Assets/Scripts/old/Models/Economy/Content/ProductionBillRuntime.cs`
+- `Assets/Scripts/old/Services/Economy/ProductionWorkshopRuntime.cs`
+- `Assets/Scripts/old/Services/Economy/ProductionOutputDestinationAuthorityRuntime.cs`
+- `Assets/Scripts/old/Models/Economy/Core/ProductionRuntimeContracts.cs`
+- `Assets/Scripts/old/Services/Economy/ProductionOutputBufferCapacityProjector.cs`
+- `Assets/Scripts/old/Services/Economy/ProductionMassExplanationCapabilityRegistry.cs`
+- `Assets/Scripts/old/Services/Items/FacilityBufferMassAdmissionService.cs`
+- `Assets/Scripts/old/Services/Economy/ProductionPreparedOutputRoutingSaveSection.cs`
+- `Assets/Scripts/old/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs`

@@ -1,0 +1,64 @@
+{
+  "purpose": "neutral display/shading values, not additional game dye colors",
+  "source_luminance_weights": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "colors": [
+    {
+      "source_index": 0,
+      "gray": 7,
+      "rgb": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "source_index": 6,
+      "gray": 208,
+      "rgb": [
+        208,
+        208,
+        208
+      ]
+    },
+    {
+      "source_index": 7,
+      "gray": 245,
+      "rgb": [
+        245,
+        245,
+        245
+      ]
+    },
+    {
+      "source_index": 26,
+      "gray": 118,
+      "rgb": [
+        118,
+        118,
+        118
+      ]
+    },
+    {
+      "source_index": 27,
+      "gray": 147,
+      "rgb": [
+        147,
+        147,
+        147
+      ]
+    },
+    {
+      "source_index": 28,
+      "gray": 61,
+      "rgb": [
+        61,
+        61,
+        61
+      ]
+    }
+  ]
+}

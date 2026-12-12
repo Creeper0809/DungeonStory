@@ -75,10 +75,10 @@ sequenceDiagram
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Infrastructure/Industrial/IndustrialInfrastructureTopology.cs`
-- `Assets/Scripts/Services/Infrastructure/Industrial/ElectricalNetworkRuntime.cs`
-- `Assets/Scripts/Services/Infrastructure/Industrial/FluidNetworkRuntime.cs`
-- `Assets/Scripts/Services/Infrastructure/Industrial/ConveyorRuntime.cs`
-- `Assets/Scripts/Services/Items/FacilityBufferMassAdmissionService.cs`
-- `Assets/Scripts/Services/Economy/ProductionOutputBufferCapacityProjector.cs`
-- `Assets/Scripts/Models/Automation/Core/AutomationCoreModels.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Industrial/IndustrialInfrastructureTopology.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Industrial/ElectricalNetworkRuntime.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Industrial/FluidNetworkRuntime.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Industrial/ConveyorRuntime.cs`
+- `Assets/Scripts/old/Services/Items/FacilityBufferMassAdmissionService.cs`
+- `Assets/Scripts/old/Services/Economy/ProductionOutputBufferCapacityProjector.cs`
+- `Assets/Scripts/old/Models/Automation/Core/AutomationCoreModels.cs`

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e359c17e8664d5496f04e72714d7e30, type: 3}
+  m_Name: Withdrawal self care
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentActivitySO
+  id: activity:withdrawal-medication
+  displayName: "\uAE08\uB2E8 \uC99D\uC0C1 \uAD00\uB9AC"
+  action: {fileID: 11400000, guid: a4e8af3ada47d744082bc4c7fdd8696c, type: 2}
+  baseScore: 1
+  factors: []
+  urgentSignal: {fileID: 0}
+  urgentAt: 0.8
+  survivalCare: 0
+  survivalPriorityAt: 0.5

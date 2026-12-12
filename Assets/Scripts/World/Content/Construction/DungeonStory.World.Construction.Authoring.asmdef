@@ -1,0 +1,13 @@
+{
+  "name": "DungeonStory.World.Construction.Authoring",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Construction",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.FacilityNetworks"
+  ],
+  "autoReferenced": false
+}

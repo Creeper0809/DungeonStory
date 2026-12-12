@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2fe1ef1d744e1290b190bea9110b9e, type: 3}
+  m_Name: Contact fever immunization
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyVaccineSO
+  id: vaccine:contact-fever
+  label: "\uC811\uCD09\uC5F4 \uBC31\uC2E0"
+  pathogen: {fileID: 11400000, guid: 920c68cea412b5b4db25f8cddb7e96ea, type: 2}
+  formationSeconds: 120
+  protection: 0.9

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88b945995fc5430684d2440f9a48c5d3, type: 3}
+  m_Name: Moon cavern customers
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.TravelPartySO
+  id: party:patrons-moon-cavern
+  label: "\uB2EC\uBE5B \uB3D9\uAD74 \uB9C8\uC744 \uC190\uB2D8"
+  faction: {fileID: 11400000, guid: 6e574f0d935ac834b825bcdb6647293a, type: 2}
+  profile: {fileID: 11400000, guid: caf4c44a69d36fd4f924df4d562d30de, type: 2}
+  care: {fileID: 0}
+  playerControlled: 0

@@ -1,6 +1,7 @@
 // Standalone .NET Framework launcher, never imported into the Unity project.
 // No SwitchDesktop, SetForegroundWindow, SendInput or interactive fallback.
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -12,6 +13,16 @@ using System.Text;
 internal static class IsolatedUnityLauncher
 {
     private const uint AllStationAccess = 0x37f, AllDesktopAccess = 0x1ff;
+    private const string GridDistressEntry = "GridRenderedBenchmark.RunResidentFoodShortage";
+    private const string GridBodyHealthyEntry = "GridRenderedBenchmark.RunResidentBodyHealthy";
+    private const string GridBodyInjuryEntry = "GridRenderedBenchmark.RunResidentBodyInjury";
+    private const string ResidentThreadTrace = "GridRenderedBenchmark.RunResidentThreadTrace";
+    private const string GridResidentEntry = "GridRenderedBenchmark.RunResidentRoutines";
+    private const string GridDefenseEntry = "GridRenderedBenchmark.RunResidentDefense";
+    private const string DefenseThreadTrace = "GridRenderedBenchmark.RunDefenseThreadTrace";
+    private const string GridOffscreenEntry = "GridRenderedBenchmark.RunOffscreenCrowd";
+    private const string GridPlayerEntry = "GridRenderedBenchmark.RunPlayer";
+    private const string GridBuildEntry = "DungeonStory.World.Editor.GridRenderedPlayerBuild.RunForBatch";
     private static string output;
     private static bool ownsOutput;
 
@@ -24,33 +35,72 @@ internal static class IsolatedUnityLauncher
                 return ChildProbe(args[1], args[2], args[3]);
             bool probeOnly = args.Length == 2 && args[0] == "--probe";
             bool unity = (args.Length == 6 || args.Length == 7) && args[0] == "--unity";
-            Require(probeOnly || unity, "Expected --probe OUTPUT or --unity EXE PROJECT METHOD OUTPUT MODE [serial-import-job1].");
+            bool player = args.Length == 6 && args[0] == "--player";
+            Require(probeOnly || unity || player, "Expected --probe OUTPUT or --unity EXE PROJECT METHOD OUTPUT MODE [serial-import-job1].");
             output = FullPath(args[probeOnly ? 1 : 4]);
             Require(!Directory.Exists(output) && !File.Exists(output), "Create-only evidence directory already exists.");
-            string exe = unity ? FullPath(args[1]) : null;
-            string project = unity ? FullPath(args[2]) : null;
-            string method = unity ? args[3] : null;
-            string mode = unity ? args[5] : null;
+            string exe = (unity || player) ? FullPath(args[1]) : null;
+            string project = (unity || player) ? FullPath(args[2]) : null;
+            string method = (unity || player) ? args[3] : null;
+            string mode = (unity || player) ? args[5] : null;
             string startupProfile = unity && args.Length == 7 ? args[6] : null;
+            bool forceDirectRendering = false;
+            bool renderSmoke = false;
+            int? jobWorkers = null;
+            bool multithreadedRendering = false;
             string[] preparedUnityArguments = null;
-            if (unity)
+            if (unity || player)
             {
-                Require(File.Exists(exe) && string.Equals(Path.GetFileName(exe), "Unity.exe", StringComparison.OrdinalIgnoreCase), "Unity executable is required.");
+                string rendering = Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_RENDER_MT");
+                Require(string.IsNullOrEmpty(rendering) || rendering == "1", "Render MT diagnostic must be 1 or unset.");
+                multithreadedRendering = rendering == "1";
+                Require(!multithreadedRendering || player, "Render MT diagnostic requires a Player.");
+                string workers = Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_JOB_WORKERS");
+                if (!string.IsNullOrEmpty(workers))
+                {
+                    int count;
+                    Require(player && int.TryParse(workers, out count) && count >= 1 && count <= 128,
+                        "Job worker diagnostic requires a Player and a count from 1 to 128.");
+                    jobWorkers = int.Parse(workers);
+                }
+                string renderDiagnostic = Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_RENDER_THREAD_DIRECT");
+                Require(string.IsNullOrEmpty(renderDiagnostic) || renderDiagnostic == "0" || renderDiagnostic == "1",
+                    "Direct rendering diagnostic must be 0, 1, or unset.");
+                forceDirectRendering = renderDiagnostic == "1";
+                Require(!forceDirectRendering || player, "Direct rendering diagnostic requires the isolated Player entry.");
+                string smokeDiagnostic = Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_RENDER_SMOKE");
+                Require(string.IsNullOrEmpty(smokeDiagnostic) || smokeDiagnostic == "0" || smokeDiagnostic == "1",
+                    "Render smoke must be 0, 1, or unset.");
+                renderSmoke = smokeDiagnostic == "1";
+                Require(!renderSmoke || player, "Render smoke requires the isolated Player entry.");
+                Require(File.Exists(exe) && string.Equals(Path.GetFileName(exe), player ? "DungeonStory.exe" : "Unity.exe", StringComparison.OrdinalIgnoreCase), "Expected Unity Editor or local DungeonStory Player executable.");
+                if (player)
+                    Require(exe.StartsWith(Path.Combine(project, "Artifacts", "QA") + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                        && Directory.Exists(Path.Combine(Path.GetDirectoryName(exe), "DungeonStory_Data")),
+                        "Rendered Player must be a local QA build with its data directory.");
                 Require(Directory.Exists(Path.Combine(project, "Assets")) && Directory.Exists(Path.Combine(project, "ProjectSettings")), "Actual Unity project is required.");
                 Require(output.StartsWith(Path.Combine(project, "Artifacts", "QA") + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase), "Evidence must be inside project Artifacts/QA.");
                 Require(System.Text.RegularExpressions.Regex.IsMatch(method, @"^[A-Za-z_][A-Za-z0-9_.]+$"), "Invalid execute method.");
-                Require(mode == "edit" || mode == "play" || mode == "campaign", "Unknown verification mode.");
-                preparedUnityArguments = BuildUnityArguments(project, method, output, mode, startupProfile);
+                Require(player ? mode == "player" : (mode == "edit" || mode == "play" || mode == "campaign"), "Unknown verification mode.");
+                preparedUnityArguments = player ? BuildPlayerArguments(method, output, mode, startupProfile, forceDirectRendering, renderSmoke, jobWorkers, multithreadedRendering)
+                    : BuildUnityArguments(project, method, output, mode, startupProfile);
                 // This process and its owned children only. Serialized builds
                 // bound compiler fan-out without reducing the memory safety floor.
-                if (startupProfile != null) Environment.SetEnvironmentVariable("BEE_BUILD_THREADS", "1");
+                if (startupProfile != null)
+                {
+                    Environment.SetEnvironmentVariable("BEE_BUILD_THREADS", "1");
+                    // Roslyn's bundled runtimeconfig enables server GC. On a
+                    // many-core workstation its compiler heaps can exhaust commit.
+                    // This inherited setting affects this owned process family only.
+                    Environment.SetEnvironmentVariable("DOTNET_gcServer", "0");
+                }
                 if (method == "CaptivityWildlifeLifecyclePlayModeVerifier.RunBatch"
                     || method == "CaptivityWildlifeLifecyclePlayModeVerifier.RunFeedColdResumeBatch"
                     || method == "CaptivityWildlifeLifecyclePlayModeVerifier.RunHusbandryPendingColdResumeBatch")
                     Require(FullCaptureReportBindingIsValid(mode,
                         Environment.GetEnvironmentVariable("DUNGEONSTORY_U0_E11_CAPTURE_REPORT_PATH"), output),
                         "Full captivity/wildlife lifecycle requires PlayMode and its exact scoped report binding.");
-                Require(mode == "edit" || IsOwnedPlayEntry(method), "Only an owned PlayMode entry may omit quit.");
+                Require(player || mode == "edit" || IsOwnedPlayEntry(method), "Only an owned PlayMode entry may omit quit.");
                 Require(!HasExistingUnityEditor(), "An existing Unity Editor process must not be overlapped.");
                 foreach (string pending in new[]
                 {
@@ -73,9 +123,16 @@ internal static class IsolatedUnityLauncher
                 int probeExit = isolated.Run(self, new[] { "--child-probe", proof, isolated.StationName, isolated.DesktopName }, output, 20);
                 Require(probeExit == 0 && File.Exists(proof) && File.ReadAllText(proof).Contains("PASS_NONINTERACTIVE_PROBE"), "Noninteractive child probe failed; Unity was not started.");
                 WriteNew(Path.Combine(output, "launcher-context.txt"), "station=" + isolated.StationName + "\ndesktop=" + isolated.DesktopName
+                    + "\nplayerSwapChainProfile=" + (player ? "project-default" : "not-player")
+                    + "\nplayerRenderThreadProfile=" + (player ? forceDirectRendering ? "single-thread-diagnostic" : multithreadedRendering ? "multithreaded-diagnostic" : "project-default" : "not-player")
+                    + "\nplayerRenderSmoke=" + renderSmoke
+                    + "\nplayerJobWorkers=" + (jobWorkers.HasValue ? jobWorkers.Value.ToString() : "project-default")
+                    + "\nchildWindowShowState=" + (player ? "shown-no-activate-in-isolated-desktop" : "hidden")
                     + "\nvisible=false\njobUiRestrictions=255\nkillChildrenOnClose=true\ninteractiveFallback=false\nstartupResourceProfile="
                     + (startupProfile ?? "default") + "\nbeeBuildThreads="
                     + (Environment.GetEnvironmentVariable("BEE_BUILD_THREADS") ?? "default")
+                    + "\ndotnetGcServer=" + (Environment.GetEnvironmentVariable("DOTNET_gcServer") ?? "default")
+                    + "\nmemoryHeadroomPolicy=available-physical-only\ncommitIsDiagnosticOnly=true"
                     + "\ndesiredImportWorkerCount=" + (startupProfile == null ? "default" : "1")
                     + "\nstandbyImportWorkerCount=" + (startupProfile == null ? "default" : "0") + "\n");
                 if (probeOnly) return 0;
@@ -85,6 +142,18 @@ internal static class IsolatedUnityLauncher
                     RequiresIsolatedPersistence(method, mode)
                         ? Path.Combine(unityEvidence, "persistent-data")
                         : null);
+                Environment.SetEnvironmentVariable("DUNGEONSTORY_QA_PROJECT_ROOT", player ? project : null);
+                if (player)
+                {
+                    Environment.SetEnvironmentVariable("DUNGEONSTORY_V27_HEADLESS_EVIDENCE", null);
+                    // The normal settings service reapplies its saved resolution
+                    // in every scene. Supply only this QA profile's display fields;
+                    // JsonUtility preserves the current defaults for other fields.
+                    string settings = Path.Combine(unityEvidence, "persistent-data", "Settings");
+                    Directory.CreateDirectory(settings);
+                    WriteNew(Path.Combine(settings, "user-settings.json"),
+                        "{\"windowMode\":0,\"resolutionWidth\":2560,\"resolutionHeight\":1440}");
+                }
                 if (IsFocusedRegressionEntry(method))
                     Environment.SetEnvironmentVariable("DUNGEONSTORY_V27_HEADLESS_EVIDENCE", "1");
                 Environment.SetEnvironmentVariable("DUNGEONSTORY_LIVE_NARRATIVE_CAPTURE", mode == "campaign" ? "1" : null);
@@ -95,7 +164,7 @@ internal static class IsolatedUnityLauncher
                 // The 30-minute R80 entry has a 2280s inner guard; other entries keep their prior budget.
                 bool r80Soak = mode == "play" && method == "R80ExtendedPlayModeVerifier.RequestSoakForBatch";
                 int code = isolated.Run(exe, preparedUnityArguments, project, r80Soak ? 2400 : fullSkillReplay ? 1920 : 900);
-                WriteNew(Path.Combine(output, "launcher-exit.txt"), "unityExit=" + code + "\nnoninteractiveStation=true\n");
+                WriteNew(Path.Combine(output, "launcher-exit.txt"), (player ? "playerExit=" : "unityExit=") + code + "\nnoninteractiveStation=true\n");
                 return code;
             }
         }
@@ -171,13 +240,26 @@ internal static class IsolatedUnityLauncher
         Require(inJob, "Probe is not contained in a job.");
         // Test a real window only AFTER OS identity proves this station cannot
         // display UI or receive user input. Never activate a user's window.
-        IntPtr window = Native.CreateWindowExW(0, "STATIC", "Noninteractive QA probe", 0x10000000,
+        IntPtr window = Native.CreateWindowExW(0x08000000, "STATIC", "Noninteractive QA probe", 0x10000000,
             0, 0, 32, 32, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
         Check(window != IntPtr.Zero, "CreateWindowEx probe");
+        bool windowVisible = Native.IsWindowVisible(window);
+        Native.SetLastError(0);
+        uint windowStyle = unchecked((uint)Native.GetWindowLongPtrW(window, -16).ToInt64());
+        int windowStyleError = Marshal.GetLastWin32Error();
+        IntPtr parent = Native.GetAncestor(window, 1);
+        bool parentVisible = parent != IntPtr.Zero && Native.IsWindowVisible(parent);
+        Native.SetLastError(0);
+        uint parentStyle = parent == IntPtr.Zero ? 0 : unchecked((uint)Native.GetWindowLongPtrW(parent, -16).ToInt64());
+        int parentStyleError = Marshal.GetLastWin32Error();
         Check(Native.DestroyWindow(window), "DestroyWindow probe");
         Native.MemoryStatus memory = ReadMemoryStatus();
         WriteNew(proof, "PASS_NONINTERACTIVE_PROBE\nstation=" + stationName + "\ndesktop=" + desktopName
-            + "\nvisible=false\nwindowCreatedAndDestroyed=true\ninJob=true\navailablePhysicalBytes="
+            + "\nvisible=false\nwindowCreatedAndDestroyed=true\ninJob=true\nwindowVisible=" + windowVisible
+            + "\nwindowStyle=" + windowStyle.ToString("X8") + "\nwindowStyleError=" + windowStyleError
+            + "\nancestorPresent=" + (parent != IntPtr.Zero) + "\nancestorVisible=" + parentVisible
+            + "\nancestorStyle=" + parentStyle.ToString("X8") + "\nancestorStyleError=" + parentStyleError
+            + "\navailablePhysicalBytes="
             + memory.AvailablePhysical + "\navailableCommitBytes=" + memory.AvailablePageFile + "\n");
         return 0;
     }
@@ -228,18 +310,21 @@ internal static class IsolatedUnityLauncher
 
         internal int Run(string executable, string[] arguments, string workingDirectory, int timeoutSeconds)
         {
-            bool unityChild = arguments.Contains("-projectPath");
+            bool unityChild = arguments.Contains("-projectPath") || IsRenderedPlayer(arguments);
             if (unityChild) RequireMemoryHeadroom(ReadMemoryStatus(), starting: true);
             var startup = new Native.StartupInfo
             {
                 Size = Marshal.SizeOf(typeof(Native.StartupInfo)), Desktop = StationName + "\\" + DesktopName,
-                Flags = 0x81, ShowWindow = 0 // hidden and startup cursor feedback disabled
+                Flags = 0x81, ShowWindow = StartupWindowState(arguments) // never activates a window
             };
             Native.ProcessInformation process;
             var command = new StringBuilder(Quote(executable) + " " + string.Join(" ", arguments.Select(Quote)));
             Check(Native.CreateProcessW(executable, command, IntPtr.Zero, IntPtr.Zero, false,
                 0x08000004 | 0x00004000, IntPtr.Zero, workingDirectory, ref startup, out process), "Create isolated suspended process");
             bool assigned = false;
+            ulong minimumPhysical = ulong.MaxValue, minimumCommit = ulong.MaxValue;
+            long lowPhysicalSinceMs = -1, longestLowPhysicalMs = 0;
+            int lowPhysicalSamples = 0;
             try
             {
                 Check(Native.AssignProcessToJobObject(job, process.Process), "Contain child before first instruction");
@@ -253,7 +338,20 @@ internal static class IsolatedUnityLauncher
                     if (wait == 0) break;
                     Require(wait == 258, "Child wait failed.");
                     Require(timer.Elapsed.TotalSeconds < timeoutSeconds, "Isolated child exceeded bounded execution time.");
-                    if (unityChild) RequireMemoryHeadroom(ReadMemoryStatus(), starting: false);
+                    if (unityChild)
+                    {
+                        Native.MemoryStatus memory = ReadMemoryStatus();
+                        minimumPhysical = Math.Min(minimumPhysical, memory.AvailablePhysical);
+                        minimumCommit = Math.Min(minimumCommit, memory.AvailablePageFile);
+                        long nowMs = timer.ElapsedMilliseconds;
+                        bool headroom = HasRuntimeMemoryHeadroom(memory.AvailablePhysical, nowMs, ref lowPhysicalSinceMs);
+                        if (lowPhysicalSinceMs >= 0)
+                        {
+                            lowPhysicalSamples++;
+                            longestLowPhysicalMs = Math.Max(longestLowPhysicalMs, nowMs - lowPhysicalSinceMs);
+                        }
+                        if (!headroom) RequireMemoryHeadroom(memory, starting: false);
+                    }
                 }
                 uint code;
                 Check(Native.GetExitCodeProcess(process.Process, out code), "Read child exit code");
@@ -268,6 +366,18 @@ internal static class IsolatedUnityLauncher
             }
             finally
             {
+                Native.ExtendedLimit observed;
+                uint returned;
+                if (unityChild && Native.QueryInformationJobObject(job, 9, out observed,
+                        Marshal.SizeOf(typeof(Native.ExtendedLimit)), out returned))
+                    WriteNew(Path.Combine(output, "owned-job-memory.txt"),
+                        "peakJobPrivateCommitBytes=" + observed.PeakJobMemoryUsed.ToUInt64()
+                        + "\npeakProcessPrivateCommitBytes=" + observed.PeakProcessMemoryUsed.ToUInt64()
+                        + "\nminimumAvailablePhysicalBytes=" + (minimumPhysical == ulong.MaxValue ? "-1" : minimumPhysical.ToString())
+                        + "\nminimumAvailableCommitBytes=" + (minimumCommit == ulong.MaxValue ? "-1" : minimumCommit.ToString())
+                        + "\nlowPhysicalSamples=" + lowPhysicalSamples
+                        + "\nlongestObservedLowPhysicalMilliseconds=" + longestLowPhysicalMs
+                        + "\nruntimeLowPhysicalGraceMilliseconds=2000\nruntimeCriticalPhysicalBytes=536870912\n");
                 Native.CloseHandle(process.Thread);
                 Native.CloseHandle(process.Process);
             }
@@ -335,6 +445,7 @@ internal static class IsolatedUnityLauncher
             || method == "TrainedNarrativeModelPlayModeVerifier.RequestForBatch"
             || IsFocusedRegressionPlayEntry(method)
             || method == "DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch"
+            || method == "E09EnvironmentExposurePlayModeVerifier.RequestRun"
             || method == "UiUxAuditCapture.RequestForBatch"
             || method == "UiUxAuditCapture.RequestRemainingForBatch"
             || method == "ObserverCompositionClosureDebugScenarios.RequestActualContainerForBatch"
@@ -372,7 +483,66 @@ internal static class IsolatedUnityLauncher
     }
     private static bool IsFocusedRegressionEditEntry(string method)
     {
-        return method == "R29StructureRemediationBatch.RunContracts"
+        if (method == "DungeonStory.World.Editor.AuthoredCharacterRevisionImporter.Import") return true;
+        if (method == "DungeonStory.World.Editor.AsepriteCharacterAuthoring.InstallContent") return true;
+        if (method == "DungeonStory.World.Editor.WorldPropsAuthoring.InstallBatch") return true;
+        if (method == "DungeonStory.World.Editor.AsepriteCharacterAuthoring.RepairImportedBindings") return true;
+        if (method == "DungeonStory.World.Editor.AsepriteCharacterAuthoring.FitImportedCharacterScale") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyCharacterAppearance") return true;
+        if (method == "DungeonStory.World.Editor.ThreadWaitProfileExport.RunForBatch") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyQuestTrapContracts") return true;
+        if (method == "DungeonStory.World.Editor.HealthExpansionVerification.VerifyContracts") return true;
+        if (method == "DungeonStory.World.Editor.HealthExpansionVerification.VerifyTransmission") return true;
+        if (method == "DungeonStory.World.Editor.HealthExpansionVerification.VerifyOrgans") return true;
+        if (method == "DungeonStory.World.Editor.HealthExpansionVerification.InstallContent") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyDemoStartContracts") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyDiningCultureContracts") return true;
+        if (method == "DungeonStory.World.Editor.WorldMapAuthoring.ConfigureForBatch") return true;
+        if (method == "DungeonStory.World.Editor.WorldTravelContentAuthoring.SetupForBatch") return true;
+        return method == "OperationalPlayerBuildBatch.RunForBatch"
+            || method == GridBuildEntry
+            || method == "DungeonStory.World.Editor.WorldOutfittingAssetSetup.ConfigureForBatch"
+            || method == "DungeonStory.World.Editor.WorkPerformanceAssetSetup.GenerateForPilot"
+            || method == "DungeonStory.World.Editor.WorldResidentAssetSetup.InstallRoleTrees"
+            || method == "ContentIdentityProtection.AppendNewPublishedIdentities"
+            || method == "DungeonStory.World.Editor.WorldAuthoringVerification.DefenseAssets"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.CreateAndVerify"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RepairSceneDefinition"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.ConfigurePlacementAndVerify"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyEnvironment"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.ConfigureNavigationAndVerify"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.ConfigureEnvironmentModulesAndVerify"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyPersistence"
+            || method == "CharacterBubbleDebugScenarios.SynchronizeAndVerifyForBatch"
+            || method == "EnvironmentalFieldDebugScenarios.SynchronizeFuelHeatAndVerifyForBatch"
+            || method == "ScheduledDungeonSaveDebugScenarios.VerifyForBatch"
+            || method == "CharacterAiPriorityCornerCaseDebugScenarios.VerifyFacilityCoverageForBatch"
+            || method == "CharacterAiPriorityCornerCaseDebugScenarios.VerifyHierarchicalCandidateProgressForBatch"
+            || method == "CharacterAiPriorityCornerCaseDebugScenarios.VerifyWorkScanRebuildForBatch"
+            || method == "CustomerAiDebugScenarios.VerifyPrimitiveTravelDeadlineForBatch"
+            || method == "GridPathCacheAccountingVerifier.RunSearchAllocationForBatch"
+            || method == "HaulPlanConstructionSafetyDebugScenarios.RunSurvivalTransitReserveForBatch"
+            || method == "BranchedProductionNetworkDebugScenarios.VerifyConsumerSupportForBatch"
+            || method == "PhysicalItemDebugScenarios.VerifyManualWaterReadinessForBatch"
+            || method == "PerformanceAuditBatch.RunFluidOwnerQueryForBatch"
+            || method == "PerformanceAuditBatch.RunSpawnDiagnosisForBatch"
+            || method == "PerformanceAuditBatch.RunFactionRelationshipForBatch"
+            || method == "PerformanceAuditBatch.RunRoomWeatherForBatch"
+            || method == "PerformanceAuditBatch.RunThermalContextForBatch"
+            || method == "ServiceRoomContentAssetBuilder.RepairLodgingCapacityForBatch"
+            || method == "ServiceRoomDebugScenarios.VerifyLodgingCapacityForBatch"
+            || method == "StaffDiscontentDebugScenarios.VerifyExposureRetirementForBatch"
+            || method == "R29StructureRemediationBatch.RunContracts"
+            || method == "PerformanceOptimizationBatch.RunForBatch"
+            || method == "PerformanceOptimizationBatch.RunGlobalCanonicalForBatch"
+            || method == "PerformanceOptimizationBatch.RunHeritableQueryForBatch"
+            || method == "PerformanceOptimizationBatch.RunQueryCostForBatch"
+            || method == "PerformanceOptimizationBatch.RunRevisionKeysForBatch"
+            || method == "PerformanceOptimizationBatch.RunPageMaterializationForBatch"
+            || method == "PerformanceOptimizationBatch.RunSourceHashForBatch"
+            || method == "OutcomePagePayloadVerificationBatch.RunForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RunInteropForBatch"
+            || method == "EditorSpawnerLifetimeVerificationBatch.RunForBatch"
             || method == "V20ContentResolutionRecoveryDebugScenarios.RunPrioritizedEffectBoundaries"
             || method == "R26SoRemediationBatch.CapturePublicationCandidate"
             || method == "R26SoRemediationBatch.RunAll"
@@ -385,7 +555,34 @@ internal static class IsolatedUnityLauncher
     }
     private static bool IsFocusedRegressionPlayEntry(string method)
     {
-        return method == "V27CiEvidenceBatch.RunImpactWorldRestore"
+        return method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallSurvivalAndPlay" || method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallHealthAndPlay" || method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallPerformanceAndPlay" || method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallWorkAndPlay" || method == "V27CiEvidenceBatch.RunImpactWorldRestore"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestQuestPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDemoStartPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDiningCulturePlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestTrapTuningPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestCombatCompositionPlay"
+            || method == "DungeonStory.World.Editor.GridEnvironmentPerformanceVerification.RequestPlay"
+            || method == "MovementOwnershipDebugScenarios.RequestEnvironmentalShelterForBatch"
+            || method == "PerformanceAuditBatch.RequestOptimizedAttributionForBatch"
+            || method == "PerformanceAuditBatch.RequestMeasuredOptimizationForBatch"
+            || method == "PerformanceAuditBatch.RequestExposureAttributionForBatch"
+            || method == "ManagedMemoryAuditBatch.RequestForBatch"
+            || method == "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch"
+            || method == "MemoryAnalysisPackageInstallBatch.RequestForBatch"
+            || method == "OutcomePagePayloadVerificationBatch.RequestRawMeasurementsForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch"
+            || method == "MemorySnapshotAnalysisBatch.RequestCaptureForBatch"
+            || method == "PerformanceAuditBatch.RequestForBatch"
+            || method == "PerformanceAuditBatch.RequestSimulationForBatch"
+            || method == "PerformanceAuditBatch.RequestAttributionForBatch"
+            || method == "PersonaAdmissionDebugScenarios.RequestForBatch"
             || method == "V27CiEvidenceBatch.RunImpactCrops";
     }
     private static bool IsFocusedRegressionEntry(string method)
@@ -401,9 +598,75 @@ internal static class IsolatedUnityLauncher
         return mode == "play" && string.Equals(configuredReport,
             Path.Combine(evidenceRoot, "captivity-wildlife-lifecycle-report.txt"), StringComparison.OrdinalIgnoreCase);
     }
+    private static bool IsRenderedPlayer(string[] arguments)
+    {
+        return arguments.Contains("-performance-operational-world") || arguments.Contains("-gridRenderedBenchmark");
+    }
+    private static ushort StartupWindowState(string[] arguments)
+    {
+        // This is only used after binding to the noninteractive station. A
+        // hidden Player can skip swap-chain rendering; show it without activation
+        // inside that unreachable desktop. Editors/probes retain SW_HIDE.
+        return IsRenderedPlayer(arguments) ? (ushort)4 : (ushort)0;
+    }
+    private static string[] BuildPlayerArguments(string method, string evidenceRoot, string mode, string startupProfile,
+        bool forceDirectRendering = false, bool renderSmoke = false, int? jobWorkers = null, bool multithreadedRendering = false)
+    {
+        Require(!jobWorkers.HasValue || jobWorkers.Value >= 1 && jobWorkers.Value <= 128, "Invalid Player job worker count.");
+        bool bodyTrial = method == GridBodyHealthyEntry || method == GridBodyInjuryEntry;
+        bool residentTrial = method == GridResidentEntry || method == ResidentThreadTrace || method == GridDistressEntry || bodyTrial || method == GridDefenseEntry || method == DefenseThreadTrace;
+        bool gridTrial = method == GridPlayerEntry || method == GridOffscreenEntry || residentTrial;
+        Require(!jobWorkers.HasValue || gridTrial, "Job worker diagnostic requires a rendered grid Player entry.");
+        Require(!multithreadedRendering || method == GridOffscreenEntry || residentTrial,
+            "Render MT diagnostic requires an offscreen rendered grid Player entry.");
+        Require((method == "DungeonGameplayPerformanceProbe.RunOperationalPlayer" || gridTrial) && mode == "player" && startupProfile == null,
+            "Rendered Player requires its exact entry without Editor startup overrides.");
+        if (gridTrial)
+        {
+            Require(!forceDirectRendering && !renderSmoke, "Grid benchmark requires the project rendering profile without direct-render or smoke diagnostics.");
+            var gridArgs = new List<string> { "-screen-width", "2560", "-screen-height", "1440", "-screen-fullscreen", "0",
+                "-gridRenderedBenchmark", "-logFile", Path.Combine(evidenceRoot, "unity.log") };
+            // This desktop has no cursor. Windowed raw-input polling flushes an error to
+            // disk on the main thread each frame. Keep the world camera and the project graphics API/threading settings.
+            if (method == GridOffscreenEntry || residentTrial)
+                gridArgs.AddRange(multithreadedRendering ? new[] { "-batchmode", "-force-gfx-mt" }
+                    : new[] { "-batchmode" });
+            if (method == GridOffscreenEntry) gridArgs.AddRange(new[] { "-gridOffscreenCamera", "-gridCrowdConstruction" });
+            if (residentTrial) gridArgs.AddRange(new[] { "-gridOffscreenCamera", "-gridResidentRoutines" });
+            if (method == ResidentThreadTrace) gridArgs.Add("-gridSpikeTrace");
+            if (method == GridDistressEntry) gridArgs.Add("-gridFoodShortage");
+            if (bodyTrial) gridArgs.Add("-gridResidentBody");
+            if (method == GridBodyInjuryEntry) gridArgs.Add("-gridBodyInjury");
+            if (method == GridDefenseEntry || method == DefenseThreadTrace) gridArgs.Add("-gridDefense");
+            if (method == DefenseThreadTrace) gridArgs.Add("-gridSpikeTrace");
+            if (jobWorkers.HasValue) gridArgs.AddRange(new[] { "-job-worker-count", jobWorkers.Value.ToString() });
+            return gridArgs.ToArray();
+        }
+        Require(!forceDirectRendering || !renderSmoke, "Render smoke and thread diagnostics require separate runs.");
+        string[] arguments = new[] { "-screen-width", "2560", "-screen-height", "1440", "-screen-fullscreen", "0",
+            "-gameplay-performance-profile", "-performance-operational-world",
+            "-performance-report", Path.Combine(evidenceRoot, "operational-player-report.json"),
+            "-performance-screenshot", Path.Combine(evidenceRoot, "operational-player.png"),
+            "-logFile", Path.Combine(evidenceRoot, "unity.log") };
+        return forceDirectRendering ? arguments.Concat(new[] { "-force-gfx-direct" }).ToArray()
+            : renderSmoke ? arguments.Concat(new[] { "-performance-render-smoke" }).ToArray() : arguments;
+    }
     private static string[] BuildUnityArguments(string project, string method, string evidenceRoot, string mode, string startupProfile)
     {
-        bool uiCapture = method == "UiUxAuditCapture.RequestForBatch" || method == "UiUxAuditCapture.RequestRemainingForBatch";
+        Require(method != "DungeonGameplayPerformanceProbe.RunOperationalPlayer" && method != GridPlayerEntry && method != GridOffscreenEntry && method != GridResidentEntry && method != ResidentThreadTrace && method != GridDistressEntry && method != GridBodyHealthyEntry && method != GridBodyInjuryEntry && method != GridDefenseEntry && method != DefenseThreadTrace, "Player entry cannot execute in the Editor.");
+        Require(method != GridBuildEntry || (mode == "edit" && startupProfile == "serial-import-job1"),
+            "Grid Player build requires serialized Editor startup in edit mode.");
+        Require(method != "DungeonStory.World.Editor.WorldOutfittingAssetSetup.ConfigureForBatch" || mode == "edit",
+            "Outfitting asset setup is an edit-only entry.");
+        bool uiCapture = method == "UiUxAuditCapture.RequestForBatch" || method == "UiUxAuditCapture.RequestRemainingForBatch"
+            || method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallSurvivalAndPlay" || method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallHealthAndPlay" || method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallPerformanceAndPlay" || method == "DungeonStory.World.Editor.WorldAuthoringVerification.InstallWorkAndPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestQuestPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDemoStartPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDiningCulturePlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestTrapTuningPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestCombatCompositionPlay"
+            || method == "DungeonStory.World.Editor.GridEnvironmentPerformanceVerification.RequestPlay";
         Require((method != "R80ExtendedPlayModeVerifier.RequestProfilesForBatch"
                 && method != "R80ExtendedPlayModeVerifier.RequestSoakForBatch"
                 && method != "R80ExtendedPlayModeVerifier.RequestHistoryRecoveryForBatch"
@@ -512,7 +775,8 @@ internal static class IsolatedUnityLauncher
                     || method == "PhysicalItemLogisticsPlayModeVerifier.RequestDestructiveDrainPreparedOutputForBatch"
                     || method == "NarrativeContextLifetimeDebugScenarios.RequestActualContainerForBatch"
                     || IsFocusedRegressionPlayEntry(method)
-                    || method == "UiUxAuditCapture.RequestForBatch"
+                    || method == "E09EnvironmentExposurePlayModeVerifier.RequestRun"
+            || method == "UiUxAuditCapture.RequestForBatch"
                     || method == "UiUxAuditCapture.RequestRemainingForBatch")),
                 "Serialized startup requires a dedicated supported edit or owned whole-world PlayMode entry.");
         var arguments = new System.Collections.Generic.List<string>
@@ -533,6 +797,9 @@ internal static class IsolatedUnityLauncher
             arguments.Add(Path.Combine(evidenceRoot, "resident-evacuation-ui02-report.txt"));
             arguments.Add("-wim048Exit");
         }
+        if (method == "OperationalPlayerBuildBatch.RunForBatch" || method == GridBuildEntry
+            || method == "DungeonStory.World.Editor.WorldOutfittingAssetSetup.ConfigureForBatch")
+            arguments.AddRange(new[] { "-buildTarget", "Win64" });
         if (mode == "edit") arguments.Add("-quit");
         if (startupProfile != null)
             // Job threads and import processes have separate limits. PlayMode
@@ -542,6 +809,9 @@ internal static class IsolatedUnityLauncher
     }
     private static int SelfTest()
     {
+        Require(IsFocusedRegressionEditEntry("DungeonStory.World.Editor.WorldOutfittingAssetSetup.ConfigureForBatch") &&
+            !IsFocusedRegressionPlayEntry("DungeonStory.World.Editor.WorldOutfittingAssetSetup.ConfigureForBatch"),
+            "Outfitting setup must remain an exact edit-only entry.");
         string apps = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "WindowsApps");
         string hubCli = Path.Combine(apps, "UnityTechnologies.UnityHub_3.22.5.65535_x64__2vrhnee42bhxm", "app", "resources", "unity.exe");
         Require(IsPackagedHubCli(hubCli), "Packaged Hub CLI was mistaken for an Editor.");
@@ -556,8 +826,119 @@ internal static class IsolatedUnityLauncher
             && !IsStandaloneUnityCli(cli, "unity", "Unknown")
             && !IsStandaloneUnityCli(@"C:\Unity\Editor\Unity.exe", "unity", "Unity Technologies"),
             "An Editor or unrecognized executable was ignored as the standalone CLI.");
+        const string playerEntry = "DungeonGameplayPerformanceProbe.RunOperationalPlayer";
+        string[] gridPlayerArguments = BuildPlayerArguments(GridPlayerEntry, @"C:\qa", "player", null);
+        Require(BuildPlayerArguments(GridDefenseEntry, @"C:\qa", "player", null, false, false, null, true).SequenceEqual(
+            BuildPlayerArguments(GridDefenseEntry, @"C:\qa", "player", null)
+                .SelectMany(a => a == "-batchmode" ? new[] { a, "-force-gfx-mt" } : new[] { a })),
+            "Render MT diagnostic must preserve the workload and change only rendering threading.");
+        bool rejectedUnsupportedMt = false;
+        try { BuildPlayerArguments(GridPlayerEntry, @"C:\qa", "player", null, false, false, null, true); }
+        catch (InvalidOperationException) { rejectedUnsupportedMt = true; }
+        Require(rejectedUnsupportedMt, "An unsupported MT diagnostic must fail instead of reporting a mode it did not apply.");
+        Require(BuildPlayerArguments(GridDefenseEntry, @"C:\qa", "player", null, false, false, 4).SequenceEqual(
+            BuildPlayerArguments(GridDefenseEntry, @"C:\qa", "player", null).Concat(new[] { "-job-worker-count", "4" })),
+            "Worker diagnostic must preserve the rendered defense workload and isolation arguments.");
+        Require(!gridPlayerArguments.Contains("-force-d3d11") && !gridPlayerArguments.Contains("-force-gfx-mt") &&
+            !gridPlayerArguments.Contains("-force-gfx-jobs") && !gridPlayerArguments.Contains("-force-gfx-direct"),
+            "Default grid Player must preserve project graphics API and rendering threading settings.");
+        var offscreenArgs = gridPlayerArguments.Concat(new[] { "-batchmode" });
+        Require(BuildPlayerArguments(GridOffscreenEntry, @"C:\qa", "player", null)
+            .SequenceEqual(offscreenArgs.Concat(new[] { "-gridOffscreenCamera", "-gridCrowdConstruction" })),
+            "Offscreen grid arguments must preserve the QHD camera profile.");
+        Require(BuildPlayerArguments(GridDistressEntry, @"C:\qa", "player", null)
+            .SequenceEqual(offscreenArgs.Concat(new[] { "-gridOffscreenCamera", "-gridResidentRoutines", "-gridFoodShortage" })),
+            "Food shortage benchmark must use the isolated resident Player.");
+        Require(BuildPlayerArguments(GridResidentEntry, @"C:\qa", "player", null)
+            .SequenceEqual(offscreenArgs.Concat(new[] { "-gridOffscreenCamera", "-gridResidentRoutines" })),
+            "Resident benchmark must render the isolated QHD world camera.");
+        Require(BuildPlayerArguments(ResidentThreadTrace, @"C:\qa", "player", null).SequenceEqual(
+            BuildPlayerArguments(GridResidentEntry, @"C:\qa", "player", null).Concat(new[] { "-gridSpikeTrace" })), "Frame tracing must preserve the resident workload.");
+        var bodyControl = BuildPlayerArguments(GridBodyHealthyEntry, @"C:\qa", "player", null);
+        Require(BuildPlayerArguments(GridDefenseEntry, @"C:\qa", "player", null).SequenceEqual(
+            BuildPlayerArguments(GridResidentEntry, @"C:\qa", "player", null).Concat(new[] { "-gridDefense" })),
+            "Defense must retain the full resident workload and rendered QHD world.");
+        Require(BuildPlayerArguments(DefenseThreadTrace, @"C:\qa", "player", null).SequenceEqual(
+            BuildPlayerArguments(GridDefenseEntry, @"C:\qa", "player", null).Concat(new[] { "-gridSpikeTrace" })),
+            "Defense frame tracing must preserve the full defense workload.");
+        Require(bodyControl.SequenceEqual(BuildPlayerArguments(GridResidentEntry, @"C:\qa", "player", null).Concat(new[] { "-gridResidentBody" })) &&
+            BuildPlayerArguments(GridBodyInjuryEntry, @"C:\qa", "player", null).SequenceEqual(bodyControl.Concat(new[] { "-gridBodyInjury" })),
+            "Injury and control must share the isolated resident workload and QHD camera.");
+        Require(gridPlayerArguments.SequenceEqual(new[] { "-screen-width", "2560", "-screen-height", "1440",
+            "-screen-fullscreen", "0", "-gridRenderedBenchmark", "-logFile", @"C:\qa\unity.log" })
+            && IsRenderedPlayer(gridPlayerArguments) && StartupWindowState(gridPlayerArguments) == 4,
+            "Grid Player requires its isolated QHD rendering profile.");
+        Require(IsFocusedRegressionEditEntry(GridBuildEntry) && !IsFocusedRegressionPlayEntry(GridBuildEntry)
+            && BuildUnityArguments(@"C:\qa", GridBuildEntry, @"C:\qa", "edit", "serial-import-job1").Contains("Win64"),
+            "Grid Player builder guard failed.");
+        string[] playerArguments = BuildPlayerArguments(playerEntry, @"C:\qa", "player", null);
+        Require(StartupWindowState(playerArguments) == 4 && StartupWindowState(new[] { "--child-probe" }) == 0
+            && StartupWindowState(new[] { "-projectPath", "C:\\qa" }) == 0, "Noninteractive no-activation startup policy failed.");
+        Require(!playerArguments.Contains("-force-d3d11") && !playerArguments.Contains("-force-d3d11-bitblt-model") && playerArguments.Contains("2560") && playerArguments.Contains("1440")
+            && !playerArguments.Contains("-batchmode") && !playerArguments.Contains("-nographics"), "Rendered Player graphics arguments failed.");
+        Require(!playerArguments.Contains("-force-gfx-direct")
+            && BuildPlayerArguments(playerEntry, @"C:\qa", "player", null, true)
+                .SequenceEqual(playerArguments.Concat(new[] { "-force-gfx-direct" })),
+            "Direct rendering diagnostic must change only the explicit graphics-thread argument.");
+        Require(!playerArguments.Contains("-performance-render-smoke")
+            && BuildPlayerArguments(playerEntry, @"C:\qa", "player", null, false, true)
+                .SequenceEqual(playerArguments.Concat(new[] { "-performance-render-smoke" })),
+            "Render smoke must retain the normal isolated Player arguments.");
+        bool combinedRenderingRejected = false;
+        try { BuildPlayerArguments(playerEntry, @"C:\qa", "player", null, true, true); }
+        catch (InvalidOperationException) { combinedRenderingRejected = true; }
+        Require(combinedRenderingRejected, "Combined rendering experiments were accepted.");
+        foreach (string[] invalid in new[] { new[] { playerEntry, "edit", (string)null },
+            new[] { playerEntry + "Unexpected", "player", (string)null }, new[] { playerEntry, "player", "serial-import-job1" } })
+        {
+            bool playerRejected = false;
+            try { BuildPlayerArguments(invalid[0], @"C:\qa", invalid[1], invalid[2]); }
+            catch (InvalidOperationException) { playerRejected = true; }
+            Require(playerRejected, "Invalid rendered Player entry was accepted.");
+        }
+        Require(IsFocusedRegressionEditEntry("OperationalPlayerBuildBatch.RunForBatch")
+            && !IsFocusedRegressionPlayEntry("OperationalPlayerBuildBatch.RunForBatch")
+            && BuildUnityArguments(@"C:\qa", "OperationalPlayerBuildBatch.RunForBatch", @"C:\qa", "edit", "serial-import-job1").Contains("Win64"),
+            "Release Player builder guard failed.");
+        const string gridEdit = "DungeonStory.World.Editor.GridSandboxVerification.CreateAndVerify";
+        const string gridPlacement = "DungeonStory.World.Editor.GridSandboxVerification.ConfigurePlacementAndVerify";
+        const string gridEnvironment = "DungeonStory.World.Editor.GridSandboxVerification.VerifyEnvironment";
+        const string gridNavigation = "DungeonStory.World.Editor.GridSandboxVerification.ConfigureNavigationAndVerify";
+        const string gridEnvironmentProfile = "DungeonStory.World.Editor.GridEnvironmentPerformanceVerification.RequestPlay";
+        Require(IsFocusedRegressionPlayEntry(gridEnvironmentProfile) && !IsFocusedRegressionEditEntry(gridEnvironmentProfile)
+            && !IsFocusedRegressionEntry(gridEnvironmentProfile + "Unexpected"), "Environment profile requires its exact Play entry.");
+        const string gridPersistence = "DungeonStory.World.Editor.GridSandboxVerification.VerifyPersistence";
+        Require(IsFocusedRegressionEditEntry(gridPersistence) && !IsFocusedRegressionPlayEntry(gridPersistence)
+            && !IsFocusedRegressionEntry(gridPersistence + "Unexpected"), "Grid persistence must use its exact Edit entry.");
+        const string gridModules = "DungeonStory.World.Editor.GridSandboxVerification.ConfigureEnvironmentModulesAndVerify";
+        Require(IsFocusedRegressionEditEntry(gridModules) && !IsFocusedRegressionPlayEntry(gridModules)
+            && !IsFocusedRegressionEditEntry(gridModules + "Unexpected"), "Environment module entry must be exact and edit-only.");
+        Require(IsFocusedRegressionEditEntry(gridNavigation) && !IsFocusedRegressionPlayEntry(gridNavigation)
+            && !IsFocusedRegressionEditEntry(gridNavigation + "Unexpected"), "Grid navigation entry must be exact and edit-only.");
+        Require(IsFocusedRegressionEditEntry(gridEnvironment) && !IsFocusedRegressionPlayEntry(gridEnvironment)
+            && !IsFocusedRegressionEditEntry(gridEnvironment + "Unexpected"), "Grid environment entry must be exact and edit-only.");
+        Require(IsFocusedRegressionEditEntry(gridPlacement) && !IsFocusedRegressionPlayEntry(gridPlacement)
+            && !IsFocusedRegressionEditEntry(gridPlacement + "Unexpected"), "Grid placement entry must be exact and edit-only.");
+        const string gridPlay = "DungeonStory.World.Editor.GridSandboxVerification.RequestPlay";
+        Require(IsFocusedRegressionEditEntry(gridEdit) && !IsFocusedRegressionEditEntry(gridEdit + "Unexpected")
+            && !IsFocusedRegressionPlayEntry(gridEdit), "Grid authoring entry must be exact and edit-only.");
+        Require(IsFocusedRegressionPlayEntry(gridPlay) && IsOwnedPlayEntry(gridPlay)
+            && !IsFocusedRegressionPlayEntry(gridPlay + "Unexpected") && !IsFocusedRegressionEditEntry(gridPlay),
+            "Grid Play entry must be exact and owned.");
+        var gridArgs = BuildUnityArguments(@"C:\qa", gridPlay, @"C:\qa", "play", "serial-import-job1");
+        Require(gridArgs.Contains("-force-d3d11") && !gridArgs.Contains("-nographics") && !gridArgs.Contains("-quit"),
+            "Grid Play must use isolated graphics and own its completion.");
         const string uiEntry = "UiUxAuditCapture.RequestForBatch";
         Require(IsOwnedPlayEntry(uiEntry) && !IsOwnedPlayEntry(uiEntry + "Unexpected"), "UI capture entry guard failed.");
+        Require(IsFocusedRegressionEditEntry("ScheduledDungeonSaveDebugScenarios.VerifyForBatch")
+            && !IsFocusedRegressionPlayEntry("ScheduledDungeonSaveDebugScenarios.VerifyForBatch")
+            && BuildUnityArguments(@"C:\qa", "ScheduledDungeonSaveDebugScenarios.VerifyForBatch", @"C:\qa", "edit", "serial-import-job1").Contains("-job-worker-count"),
+            "Scheduled save regression must retain the isolated serialized edit profile.");
+        foreach (string entry in new[] { "ServiceRoomContentAssetBuilder.RepairLodgingCapacityForBatch", "ServiceRoomDebugScenarios.VerifyLodgingCapacityForBatch", "StaffDiscontentDebugScenarios.VerifyExposureRetirementForBatch", "CharacterAiPriorityCornerCaseDebugScenarios.VerifyFacilityCoverageForBatch", "CharacterAiPriorityCornerCaseDebugScenarios.VerifyHierarchicalCandidateProgressForBatch", "CharacterAiPriorityCornerCaseDebugScenarios.VerifyWorkScanRebuildForBatch", "CustomerAiDebugScenarios.VerifyPrimitiveTravelDeadlineForBatch", "GridPathCacheAccountingVerifier.RunSearchAllocationForBatch", "HaulPlanConstructionSafetyDebugScenarios.RunSurvivalTransitReserveForBatch", "BranchedProductionNetworkDebugScenarios.VerifyConsumerSupportForBatch", "PhysicalItemDebugScenarios.VerifyManualWaterReadinessForBatch", "PerformanceAuditBatch.RunThermalContextForBatch", "PerformanceAuditBatch.RunRoomWeatherForBatch", "PerformanceAuditBatch.RunFactionRelationshipForBatch", "PerformanceAuditBatch.RunSpawnDiagnosisForBatch", "PerformanceAuditBatch.RunFluidOwnerQueryForBatch" })
+            Require(IsFocusedRegressionEditEntry(entry) && !IsFocusedRegressionPlayEntry(entry)
+                && !IsFocusedRegressionEditEntry(entry + "Unexpected")
+                && BuildUnityArguments(@"C:\qa", entry, @"C:\qa", "edit", "serial-import-job1").Contains("-job-worker-count"),
+                "Focused fixture regression requires the isolated serialized edit profile.");
         string[] uiArguments = BuildUnityArguments("C:\\project", uiEntry, "C:\\project\\Artifacts\\QA\\ui", "play", "serial-import-job1");
         Require(uiArguments.Contains("-batchmode") && uiArguments.Contains("-force-d3d11")
             && !uiArguments.Contains("-nographics") && !uiArguments.Contains("-quit"), "UI capture graphics profile failed.");
@@ -581,6 +962,8 @@ internal static class IsolatedUnityLauncher
         Require(!IsOwnedPlayEntry("V20CampaignDebugScenarios.RequestWim044IsolatedBatchUnexpected"), "Prefixed WIM044 entry accepted.");
         Require(IsOwnedPlayEntry("Wim029CompanionRoleOutcomePlayModeVerifier.RunBatch"), "Companion PlayMode entry rejected.");
         Require(IsOwnedPlayEntry("Wim029CompanionRoleOutcomePlayModeVerifier.RunHaulBatch"), "Haul PlayMode entry rejected.");
+        Require(IsOwnedPlayEntry("E09EnvironmentExposurePlayModeVerifier.RequestRun"), "E09 focused entry rejected.");
+        Require(!IsOwnedPlayEntry("E09EnvironmentExposurePlayModeVerifier.RequestRunUnexpected"), "Prefixed E09 entry accepted.");
         Require(!IsOwnedPlayEntry(null), "Missing PlayMode entry accepted.");
         Require(!IsOwnedPlayEntry("UnknownVerifier.RunHaulBatch"), "Foreign PlayMode entry accepted.");
         Require(IsOwnedPlayEntry("ObserverCompositionClosureDebugScenarios.RequestActualContainerForBatch"), "Composition PlayMode entry rejected.");
@@ -633,6 +1016,121 @@ internal static class IsolatedUnityLauncher
             "Prioritized effect boundary was not recognized as a focused regression.");
         Require(IsFocusedRegressionEntry("V27CiEvidenceBatch.RunImpactCoreContracts"),
             "V27 impact entry was not recognized as a focused regression.");
+        Require(IsFocusedRegressionEditEntry("PerformanceOptimizationBatch.RunForBatch"),
+            "Optimization edit entry rejected.");
+        Require(!IsFocusedRegressionEntry("PerformanceOptimizationBatch.RunForBatchUnexpected"),
+            "Prefixed optimization entry accepted.");
+        Require(RequiresIsolatedPersistence("PerformanceOptimizationBatch.RunForBatch", "edit"),
+            "Optimization entry lost isolated persistence.");
+        Require(IsFocusedRegressionEditEntry("PerformanceOptimizationBatch.RunGlobalCanonicalForBatch")
+            && RequiresIsolatedPersistence("PerformanceOptimizationBatch.RunGlobalCanonicalForBatch", "edit"),
+            "Canonical query entry lost its isolated edit contract.");
+        Require(!IsFocusedRegressionEntry("PerformanceOptimizationBatch.RunGlobalCanonicalForBatchUnexpected"),
+            "Prefixed canonical query entry accepted.");
+        Require(IsFocusedRegressionEditEntry("PerformanceOptimizationBatch.RunHeritableQueryForBatch")
+            && RequiresIsolatedPersistence("PerformanceOptimizationBatch.RunHeritableQueryForBatch", "edit"),
+            "Hereditary query entry lost its isolated edit contract.");
+        Require(!IsFocusedRegressionEntry("PerformanceOptimizationBatch.RunHeritableQueryForBatchUnexpected"),
+            "Prefixed hereditary query entry accepted.");
+        Require(IsFocusedRegressionEditEntry("PerformanceOptimizationBatch.RunQueryCostForBatch")
+            && RequiresIsolatedPersistence("PerformanceOptimizationBatch.RunQueryCostForBatch", "edit"),
+            "Query cost entry lost its isolated edit contract.");
+        Require(!IsFocusedRegressionEntry("PerformanceOptimizationBatch.RunQueryCostForBatchUnexpected"),
+            "Prefixed query cost entry accepted.");
+        Require(IsFocusedRegressionEditEntry("PerformanceOptimizationBatch.RunRevisionKeysForBatch")
+            && RequiresIsolatedPersistence("PerformanceOptimizationBatch.RunRevisionKeysForBatch", "edit"),
+            "Revision key entry lost its isolated edit contract.");
+        Require(!IsFocusedRegressionEntry("PerformanceOptimizationBatch.RunRevisionKeysForBatchUnexpected"),
+            "Prefixed revision key entry accepted.");
+        Require(IsFocusedRegressionEditEntry("PerformanceOptimizationBatch.RunPageMaterializationForBatch")
+            && RequiresIsolatedPersistence("PerformanceOptimizationBatch.RunPageMaterializationForBatch", "edit"),
+            "Page materialization entry lost its isolated edit contract.");
+        Require(!IsFocusedRegressionEntry("PerformanceOptimizationBatch.RunPageMaterializationForBatchUnexpected"),
+            "Prefixed page materialization entry accepted.");
+        Require(IsFocusedRegressionEditEntry("PerformanceOptimizationBatch.RunSourceHashForBatch")
+            && RequiresIsolatedPersistence("PerformanceOptimizationBatch.RunSourceHashForBatch", "edit"),
+            "Source hash entry lost its isolated edit contract.");
+        Require(!IsFocusedRegressionEntry("PerformanceOptimizationBatch.RunSourceHashForBatchUnexpected"),
+            "Prefixed source hash entry accepted.");
+        const string outcomePagePayloadEntry = "OutcomePagePayloadVerificationBatch.RunForBatch";
+        Require(IsFocusedRegressionEditEntry(outcomePagePayloadEntry) && !IsFocusedRegressionPlayEntry(outcomePagePayloadEntry)
+            && !IsOwnedPlayEntry(outcomePagePayloadEntry) && RequiresIsolatedPersistence(outcomePagePayloadEntry, "edit"),
+            "Outcome page payload verification lost its owned isolated EditMode contract.");
+        Require(!IsFocusedRegressionEntry(outcomePagePayloadEntry + "Unexpected")
+            && !IsOwnedPlayEntry(outcomePagePayloadEntry + "Unexpected"),
+            "Prefixed outcome page payload verification entry accepted.");
+        const string outcomePageRawEntry = "OutcomePagePayloadVerificationBatch.RequestRawMeasurementsForBatch";
+        Require(IsFocusedRegressionPlayEntry(outcomePageRawEntry) && IsOwnedPlayEntry(outcomePageRawEntry)
+            && RequiresIsolatedPersistence(outcomePageRawEntry, "play") && !IsFocusedRegressionEditEntry(outcomePageRawEntry),
+            "Outcome page raw measurements lost their owned isolated no-quit contract.");
+        Require(!IsFocusedRegressionEntry(outcomePageRawEntry + "Unexpected")
+            && !IsOwnedPlayEntry(outcomePageRawEntry + "Unexpected"),
+            "Prefixed outcome page raw measurement entry accepted.");
+        Require(IsFocusedRegressionPlayEntry("PerformanceAuditBatch.RequestOptimizedAttributionForBatch"),
+            "Optimization PlayMode entry rejected.");
+        Require(!IsFocusedRegressionEntry("PerformanceAuditBatch.RequestOptimizedAttributionForBatchUnexpected"),
+            "Prefixed optimization PlayMode entry accepted.");
+        Require(IsFocusedRegressionPlayEntry("PerformanceAuditBatch.RequestMeasuredOptimizationForBatch"),
+            "Measured optimization PlayMode entry rejected.");
+        Require(!IsFocusedRegressionEntry("PerformanceAuditBatch.RequestMeasuredOptimizationForBatchUnexpected"),
+            "Prefixed measured optimization entry accepted.");
+        Require(IsFocusedRegressionPlayEntry("PerformanceAuditBatch.RequestExposureAttributionForBatch"),
+            "Exposure attribution PlayMode entry rejected.");
+        Require(!IsFocusedRegressionEntry("PerformanceAuditBatch.RequestExposureAttributionForBatchUnexpected"),
+            "Prefixed exposure attribution entry accepted.");
+        Require(!IsFocusedRegressionEditEntry("PerformanceAuditBatch.RequestExposureAttributionForBatch"),
+            "Exposure attribution accepted as EditMode.");
+        const string managedMemoryEntry = "ManagedMemoryAuditBatch.RequestForBatch";
+        Require(IsFocusedRegressionPlayEntry(managedMemoryEntry) && IsOwnedPlayEntry(managedMemoryEntry)
+            && RequiresIsolatedPersistence(managedMemoryEntry, "play"),
+            "Managed memory audit lost its owned isolated PlayMode contract.");
+        Require(!IsFocusedRegressionEditEntry(managedMemoryEntry),
+            "Managed memory audit accepted as EditMode.");
+        Require(!IsFocusedRegressionEntry(managedMemoryEntry + "Unexpected")
+            && !IsOwnedPlayEntry(managedMemoryEntry + "Unexpected"),
+            "Prefixed managed memory audit entry accepted.");
+        const string memoryAnalysisPackageEntry = "MemoryAnalysisPackageInstallBatch.RequestForBatch";
+        Require(IsFocusedRegressionPlayEntry(memoryAnalysisPackageEntry) && IsOwnedPlayEntry(memoryAnalysisPackageEntry)
+            && RequiresIsolatedPersistence(memoryAnalysisPackageEntry, "play"),
+            "Memory analysis package install lost its owned isolated no-quit contract.");
+        Require(!IsFocusedRegressionEditEntry(memoryAnalysisPackageEntry),
+            "Memory analysis package install accepted as EditMode.");
+        Require(!IsFocusedRegressionEntry(memoryAnalysisPackageEntry + "Unexpected")
+            && !IsOwnedPlayEntry(memoryAnalysisPackageEntry + "Unexpected"),
+            "Prefixed memory analysis package install entry accepted.");
+        const string editorSpawnerLifetimeEntry = "EditorSpawnerLifetimeVerificationBatch.RunForBatch";
+        Require(IsFocusedRegressionEditEntry(editorSpawnerLifetimeEntry) && !IsFocusedRegressionPlayEntry(editorSpawnerLifetimeEntry)
+            && !IsOwnedPlayEntry(editorSpawnerLifetimeEntry) && RequiresIsolatedPersistence(editorSpawnerLifetimeEntry, "edit"),
+            "Editor spawner lifetime verification lost its owned isolated EditMode contract.");
+        Require(!IsFocusedRegressionEntry(editorSpawnerLifetimeEntry + "Unexpected")
+            && !IsOwnedPlayEntry(editorSpawnerLifetimeEntry + "Unexpected"),
+            "Prefixed editor spawner lifetime verification entry accepted.");
+        const string snapshotInteropEntry = "MemorySnapshotAnalysisBatch.RunInteropForBatch";
+        string[] snapshotPlayEntries = {
+            "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch",
+            "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch",
+            "MemorySnapshotAnalysisBatch.RequestCaptureForBatch",
+            "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch",
+            "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch",
+            "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch",
+            "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch",
+            "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch",
+            "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch",
+        };
+        Require(IsFocusedRegressionEditEntry(snapshotInteropEntry) && !IsFocusedRegressionPlayEntry(snapshotInteropEntry)
+            && !IsOwnedPlayEntry(snapshotInteropEntry) && RequiresIsolatedPersistence(snapshotInteropEntry, "edit"),
+            "Memory snapshot interop lost its owned isolated EditMode contract.");
+        Require(!IsFocusedRegressionEntry(snapshotInteropEntry + "Unexpected")
+            && !IsOwnedPlayEntry(snapshotInteropEntry + "Unexpected"),
+            "Prefixed memory snapshot interop entry accepted.");
+        foreach (string entry in snapshotPlayEntries)
+        {
+            Require(IsFocusedRegressionPlayEntry(entry) && IsOwnedPlayEntry(entry)
+                && RequiresIsolatedPersistence(entry, "play") && !IsFocusedRegressionEditEntry(entry),
+                "Memory snapshot analysis lost its owned isolated no-quit contract.");
+            Require(!IsFocusedRegressionEntry(entry + "Unexpected") && !IsOwnedPlayEntry(entry + "Unexpected"),
+                "Prefixed memory snapshot analysis entry accepted.");
+        }
         Require(!IsFocusedRegressionEntry("V27CiEvidenceBatch.RunImpactCoreContractsUnexpected"),
             "Prefixed focused regression entry accepted.");
         Require(RequiresIsolatedPersistence(
@@ -656,7 +1154,15 @@ internal static class IsolatedUnityLauncher
         Require(defaultShopArguments.SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
             "-executeMethod", shopEntry, "-logFile", Path.Combine(captureRoot, "unity.log"), "-quit" }),
             "Default Unity arguments changed.");
-        foreach (string entry in new[] { shopEntry, "FacilityWishlistProcurementCausalProductionEntryDebugScenarios.RunT02FromBatch",
+        Require(BuildUnityArguments(captureRoot, outcomePageRawEntry, captureRoot, "play", null)
+            .SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
+                "-executeMethod", outcomePageRawEntry, "-logFile", Path.Combine(captureRoot, "unity.log") }),
+            "Default outcome page raw measurement arguments changed.");
+        Require(BuildUnityArguments(captureRoot, outcomePagePayloadEntry, captureRoot, "edit", null)
+            .SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
+                "-executeMethod", outcomePagePayloadEntry, "-logFile", Path.Combine(captureRoot, "unity.log"), "-quit" }),
+            "Default outcome page payload verification arguments changed.");
+        foreach (string entry in new[] { shopEntry, outcomePagePayloadEntry, "FacilityWishlistProcurementCausalProductionEntryDebugScenarios.RunT02FromBatch",
             "EnvironmentCropProductionEntryDebugScenarios.RunCropCommandObserversFromBatch",
             "EnvironmentCropProductionEntryDebugScenarios.RunCropAndFastingObserversFromBatch",
             "ResearchWorkObserverDebugScenarios.RunFromBatch",
@@ -681,14 +1187,35 @@ internal static class IsolatedUnityLauncher
             "V27CiEvidenceBatch.RunImpactEffectContracts",
             "V27CiEvidenceBatch.RunImpactCoreContracts",
             "V27CiEvidenceBatch.RunImpactCharacterContracts",
-            "R29StructureRemediationBatch.RunContracts" })
+            "R29StructureRemediationBatch.RunContracts", snapshotInteropEntry, editorSpawnerLifetimeEntry })
             Require(BuildUnityArguments(captureRoot, entry, captureRoot, "edit", "serial-import-job1")
                 .Skip(9).SequenceEqual(new[] { "-refreshImportMode", "InProcess", "-job-worker-count", "1", "-desiredWorkerCount", "1", "-standbyWorkerCount", "0" }),
                 "Serialized startup arguments differ.");
-        foreach (string entry in new[] { "V27CiEvidenceBatch.RunImpactWorldRestore", "V27CiEvidenceBatch.RunImpactCrops" })
+        foreach (string entry in new[] { "V27CiEvidenceBatch.RunImpactWorldRestore", "V27CiEvidenceBatch.RunImpactCrops", "PerformanceAuditBatch.RequestForBatch", "PerformanceAuditBatch.RequestSimulationForBatch", "PerformanceAuditBatch.RequestAttributionForBatch", managedMemoryEntry, memoryAnalysisPackageEntry, outcomePageRawEntry }.Concat(snapshotPlayEntries))
             Require(BuildUnityArguments(captureRoot, entry, captureRoot, "play", "serial-import-job1")
                 .Skip(8).SequenceEqual(new[] { "-refreshImportMode", "InProcess", "-job-worker-count", "1", "-desiredWorkerCount", "1", "-standbyWorkerCount", "0" }),
                 "Serialized focused PlayMode startup arguments differ.");
+        Require(BuildUnityArguments(captureRoot, managedMemoryEntry, captureRoot, "play", null)
+            .SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
+                "-executeMethod", managedMemoryEntry, "-logFile", Path.Combine(captureRoot, "unity.log") }),
+            "Default managed memory audit PlayMode arguments changed.");
+        Require(BuildUnityArguments(captureRoot, memoryAnalysisPackageEntry, captureRoot, "play", null)
+            .SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
+                "-executeMethod", memoryAnalysisPackageEntry, "-logFile", Path.Combine(captureRoot, "unity.log") }),
+            "Default memory analysis package install arguments changed.");
+        Require(BuildUnityArguments(captureRoot, editorSpawnerLifetimeEntry, captureRoot, "edit", null)
+            .SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
+                "-executeMethod", editorSpawnerLifetimeEntry, "-logFile", Path.Combine(captureRoot, "unity.log"), "-quit" }),
+            "Default editor spawner lifetime verification arguments changed.");
+        Require(BuildUnityArguments(captureRoot, snapshotInteropEntry, captureRoot, "edit", null)
+            .SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
+                "-executeMethod", snapshotInteropEntry, "-logFile", Path.Combine(captureRoot, "unity.log"), "-quit" }),
+            "Default memory snapshot interop arguments changed.");
+        foreach (string entry in snapshotPlayEntries)
+            Require(BuildUnityArguments(captureRoot, entry, captureRoot, "play", null)
+                .SequenceEqual(new[] { "-batchmode", "-nographics", "-projectPath", captureRoot,
+                    "-executeMethod", entry, "-logFile", Path.Combine(captureRoot, "unity.log") }),
+                "Default memory snapshot analysis arguments changed.");
         Require(BuildUnityArguments(captureRoot, "DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch",
             captureRoot, "play", "serial-import-job1").Skip(8).SequenceEqual(
                 new[] { "-refreshImportMode", "InProcess", "-job-worker-count", "1", "-desiredWorkerCount", "1", "-standbyWorkerCount", "0" }),
@@ -755,6 +1282,22 @@ internal static class IsolatedUnityLauncher
             "Serialized narrative context lifetime PlayMode arguments differ.");
         foreach (string[] invalid in new[]
         {
+            new[] { outcomePageRawEntry, "edit", null },
+            new[] { outcomePageRawEntry, "edit", "serial-import-job1" },
+            new[] { outcomePageRawEntry, "campaign", null },
+            new[] { outcomePageRawEntry, "campaign", "serial-import-job1" },
+            new[] { outcomePageRawEntry, null, null },
+            new[] { outcomePageRawEntry, "", "serial-import-job1" },
+            new[] { outcomePageRawEntry, "play", "unsupported-profile" },
+            new[] { outcomePageRawEntry + "Unexpected", "play", "serial-import-job1" },
+            new[] { outcomePagePayloadEntry, "play", null },
+            new[] { outcomePagePayloadEntry, "play", "serial-import-job1" },
+            new[] { outcomePagePayloadEntry, "campaign", null },
+            new[] { outcomePagePayloadEntry, "campaign", "serial-import-job1" },
+            new[] { outcomePagePayloadEntry, null, null },
+            new[] { outcomePagePayloadEntry, "", "serial-import-job1" },
+            new[] { outcomePagePayloadEntry, "edit", "unsupported-profile" },
+            new[] { outcomePagePayloadEntry + "Unexpected", "edit", "serial-import-job1" },
             new[] { "ArchitectureRefactorVerificationBatch.RunCore", "play", null },
             new[] { "ArchitectureRefactorVerificationBatch.RunCore", "play", "serial-import-job1" },
             new[] { "ArchitectureRefactorVerificationBatch.RunCoreUnexpected", "edit", "serial-import-job1" },
@@ -863,6 +1406,111 @@ internal static class IsolatedUnityLauncher
             new[] { "DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch", "campaign", "serial-import-job1" },
             new[] { shopEntry, "edit", "serial-import-job1-extra" },
             new[] { "V20CampaignDebugScenarios.RequestWim044IsolatedBatch", "edit", null },
+            new[] { editorSpawnerLifetimeEntry, "play", null },
+            new[] { editorSpawnerLifetimeEntry, "play", "serial-import-job1" },
+            new[] { editorSpawnerLifetimeEntry, "campaign", null },
+            new[] { editorSpawnerLifetimeEntry, "campaign", "serial-import-job1" },
+            new[] { editorSpawnerLifetimeEntry, null, null },
+            new[] { editorSpawnerLifetimeEntry, "", "serial-import-job1" },
+            new[] { editorSpawnerLifetimeEntry, "edit", "unsupported-profile" },
+            new[] { editorSpawnerLifetimeEntry + "Unexpected", "edit", "serial-import-job1" },
+            new[] { snapshotInteropEntry, "play", null },
+            new[] { snapshotInteropEntry, "play", "serial-import-job1" },
+            new[] { snapshotInteropEntry, "campaign", null },
+            new[] { snapshotInteropEntry, "campaign", "serial-import-job1" },
+            new[] { snapshotInteropEntry, null, null },
+            new[] { snapshotInteropEntry, "", "serial-import-job1" },
+            new[] { snapshotInteropEntry, "edit", "unsupported-profile" },
+            new[] { snapshotInteropEntry + "Unexpected", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch", "edit", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch", "campaign", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch", "campaign", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch", null, null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch", "", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch", "play", "unsupported-profile" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch" + "Unexpected", "play", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch", "edit", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch", "campaign", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch", "campaign", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch", null, null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch", "", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch", "play", "unsupported-profile" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch" + "Unexpected", "play", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch", "edit", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch", "campaign", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch", "campaign", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch", null, null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch", "", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch", "play", "unsupported-profile" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch" + "Unexpected", "play", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch", "edit", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch", "campaign", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch", "campaign", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch", null, null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch", "", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch", "play", "unsupported-profile" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch" + "Unexpected", "play", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch", "edit", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch", "campaign", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch", "campaign", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch", null, null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch", "", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch", "play", "unsupported-profile" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch" + "Unexpected", "play", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch", "edit", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch", "campaign", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch", "campaign", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch", null, null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch", "", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch", "play", "unsupported-profile" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch" + "Unexpected", "play", "serial-import-job1" },
+            new[] { memoryAnalysisPackageEntry, "edit", null },
+            new[] { memoryAnalysisPackageEntry, "edit", "serial-import-job1" },
+            new[] { memoryAnalysisPackageEntry, "campaign", null },
+            new[] { memoryAnalysisPackageEntry, "campaign", "serial-import-job1" },
+            new[] { memoryAnalysisPackageEntry, null, null },
+            new[] { memoryAnalysisPackageEntry, "", "serial-import-job1" },
+            new[] { memoryAnalysisPackageEntry, "play", "unsupported-profile" },
+            new[] { memoryAnalysisPackageEntry + "Unexpected", "play", "serial-import-job1" },
+            new[] { managedMemoryEntry, "edit", null },
+            new[] { managedMemoryEntry, "edit", "serial-import-job1" },
+            new[] { managedMemoryEntry, "campaign", null },
+            new[] { managedMemoryEntry, "campaign", "serial-import-job1" },
+            new[] { managedMemoryEntry, null, null },
+            new[] { managedMemoryEntry, "", "serial-import-job1" },
+            new[] { managedMemoryEntry, "play", "unsupported-profile" },
+            new[] { managedMemoryEntry + "Unexpected", "play", "serial-import-job1" },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch", "edit", null },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch", "edit", "serial-import-job1" },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch", "campaign", null },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch", "campaign", "serial-import-job1" },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch", null, null },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch", "", "serial-import-job1" },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch", "play", "unsupported-profile" },
+            new[] { "ManagedMemoryAuditBatch.RequestDefinitionValidationForBatchUnexpected", "play", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch", "edit", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch", "edit", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch", "campaign", null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch", "campaign", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch", null, null },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch", "", "serial-import-job1" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch", "play", "unsupported-profile" },
+            new[] { "MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatchUnexpected", "play", "serial-import-job1" },
+            new[] { "PerformanceAuditBatch.RequestForBatch", "edit", null },
+            new[] { "PerformanceAuditBatch.RequestForBatch", "campaign", "serial-import-job1" },
+            new[] { "PerformanceAuditBatch.RequestForBatchUnexpected", "play", "serial-import-job1" },
+            new[] { "PerformanceAuditBatch.RequestSimulationForBatch", "edit", null },
+            new[] { "PerformanceAuditBatch.RequestSimulationForBatch", "campaign", "serial-import-job1" },
+            new[] { "PerformanceAuditBatch.RequestSimulationForBatchUnexpected", "play", "serial-import-job1" },
+            new[] { "PerformanceAuditBatch.RequestAttributionForBatch", "edit", null },
+            new[] { "PerformanceAuditBatch.RequestAttributionForBatch", "campaign", "serial-import-job1" },
+            new[] { "PerformanceAuditBatch.RequestAttributionForBatchUnexpected", "play", "serial-import-job1" },
             new[] { "V20CampaignDebugScenarios.RequestWim044IsolatedBatch", "campaign", null }
         })
         {
@@ -875,11 +1523,26 @@ internal static class IsolatedUnityLauncher
         Require(Marshal.SizeOf(typeof(Native.ExtendedLimit)) == (IntPtr.Size == 8 ? 144 : 112), "Job limit layout mismatch.");
         Require(Marshal.SizeOf(typeof(Native.MemoryStatus)) == 64, "Memory status layout mismatch.");
         const ulong gib = 1024UL * 1024 * 1024;
-        Require(HasMemoryHeadroom(2 * gib, 2 * gib, true), "Startup memory boundary rejected.");
-        Require(!HasMemoryHeadroom(2 * gib - 1, 2 * gib, true), "Low startup physical memory accepted.");
-        Require(HasMemoryHeadroom(gib, 2 * gib, false), "Runtime memory boundary rejected.");
-        Require(!HasMemoryHeadroom(gib - 1, 2 * gib, false), "Low runtime physical memory accepted.");
-        Require(!HasMemoryHeadroom(4 * gib, 2 * gib - 1, false), "Low commit headroom accepted.");
+        Require(HasMemoryHeadroom(2 * gib, true), "Startup memory boundary rejected.");
+        Require(!HasMemoryHeadroom(2 * gib - 1, true), "Low startup physical memory accepted.");
+        Require(HasMemoryHeadroom(gib, false), "Runtime memory boundary rejected.");
+        Require(!HasMemoryHeadroom(gib - 1, false), "Low runtime physical memory accepted.");
+        Require(!HasMemoryHeadroom(0, false), "Zero physical memory accepted.");
+        long lowSince = -1;
+        Require(HasRuntimeMemoryHeadroom(gib - 1, 100, ref lowSince) && lowSince == 100,
+            "First low physical sample should start the bounded grace interval.");
+        Require(HasRuntimeMemoryHeadroom(gib - 1, 2099, ref lowSince), "Low physical grace ended early.");
+        Require(!HasRuntimeMemoryHeadroom(gib - 1, 2100, ref lowSince), "Sustained low physical memory accepted.");
+        Require(HasRuntimeMemoryHeadroom(gib, 2200, ref lowSince) && lowSince == -1,
+            "Physical memory recovery did not reset the interval.");
+        Require(HasRuntimeMemoryHeadroom(gib / 2, 2300, ref lowSince), "Critical physical boundary rejected.");
+        Require(!HasRuntimeMemoryHeadroom(gib / 2 - 1, 2301, ref lowSince),
+            "Critical physical pressure must stop immediately.");
+        lowSince = -1;
+        Require(!HasRuntimeMemoryHeadroom(0, 0, ref lowSince), "Zero runtime physical memory accepted.");
+        // Commit remains observable, including zero, without being an execution gate.
+        RequireMemoryHeadroom(new Native.MemoryStatus { AvailablePhysical = 2 * gib, AvailablePageFile = 0 }, true);
+        RequireMemoryHeadroom(new Native.MemoryStatus { AvailablePhysical = gib, AvailablePageFile = 0 }, false);
         Console.WriteLine("PASS pure quoting/layout, owned PlayMode entry allowlist, full capture report binding, startup resource profile and memory-headroom policy checks; no desktop or process created.");
         return 0;
     }
@@ -888,10 +1551,17 @@ internal static class IsolatedUnityLauncher
         using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read))
         using (var writer = new StreamWriter(stream, new UTF8Encoding(false))) writer.Write(text);
     }
-    private static bool HasMemoryHeadroom(ulong physical, ulong commit, bool starting)
+    private static bool HasMemoryHeadroom(ulong physical, bool starting)
     {
         const ulong gib = 1024UL * 1024 * 1024;
-        return physical >= (starting ? 2 * gib : gib) && commit >= 2 * gib;
+        return physical >= (starting ? 2 * gib : gib);
+    }
+    private static bool HasRuntimeMemoryHeadroom(ulong physical, long nowMs, ref long lowSinceMs)
+    {
+        const ulong gib = 1024UL * 1024 * 1024;
+        if (physical >= gib) { lowSinceMs = -1; return true; }
+        if (lowSinceMs < 0) lowSinceMs = nowMs;
+        return physical >= gib / 2 && nowMs - lowSinceMs < 2000;
     }
     private static Native.MemoryStatus ReadMemoryStatus()
     {
@@ -901,12 +1571,12 @@ internal static class IsolatedUnityLauncher
     }
     private static void RequireMemoryHeadroom(Native.MemoryStatus memory, bool starting)
     {
-        Require(HasMemoryHeadroom(memory.AvailablePhysical, memory.AvailablePageFile, starting),
+        Require(HasMemoryHeadroom(memory.AvailablePhysical, starting),
             "QA_MEMORY_PRESSURE: " + (starting ? "Unity was not started" : "stopping only this owned isolated job")
             + "; availablePhysicalBytes=" + memory.AvailablePhysical
             + "; availableCommitBytes=" + memory.AvailablePageFile
             + "; requiredPhysicalBytes=" + (starting ? 2147483648UL : 1073741824UL)
-            + "; requiredCommitBytes=2147483648; no other application or OS setting was changed.");
+            + "; memoryHeadroomPolicy=available-physical-only; commitIsDiagnosticOnly=true; no other application or OS setting was changed.");
     }
     private static void Check(bool okay, string step) { if (!okay) throw new Win32Exception(Marshal.GetLastWin32Error(), step); }
     private static void Require(bool okay, string message) { if (!okay) throw new InvalidOperationException(message); }
@@ -928,6 +1598,8 @@ internal static class IsolatedUnityLauncher
         [StructLayout(LayoutKind.Sequential)] internal struct ExtendedLimit { internal BasicLimit Basic; internal IoCounters Io; internal UIntPtr ProcessMemoryLimit, JobMemoryLimit, PeakProcessMemoryUsed, PeakJobMemoryUsed; }
         [StructLayout(LayoutKind.Sequential)] internal struct MemoryStatus { internal uint Length, Load; internal ulong TotalPhysical, AvailablePhysical, TotalPageFile, AvailablePageFile, TotalVirtual, AvailableVirtual, AvailableExtendedVirtual; }
         [DllImport("kernel32.dll", SetLastError = true)] internal static extern bool GlobalMemoryStatusEx(ref MemoryStatus memory);
+        [DllImport("kernel32.dll", SetLastError = true)] internal static extern bool QueryInformationJobObject(
+            IntPtr job, int infoClass, out ExtendedLimit information, int informationLength, out uint returnLength);
         [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] internal static extern IntPtr CreateWindowStationW(string name, uint flags, uint access, ref SecurityAttributes security);
         [DllImport("user32.dll", SetLastError = true)] internal static extern bool SetProcessWindowStation(IntPtr station);
         [DllImport("user32.dll")] internal static extern IntPtr GetProcessWindowStation();
@@ -940,6 +1612,10 @@ internal static class IsolatedUnityLauncher
         [DllImport("user32.dll")] internal static extern bool CloseWindowStation(IntPtr station);
         [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] internal static extern IntPtr CreateWindowExW(uint exStyle, string className, string title, uint style, int x, int y, int width, int height, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr parameter);
         [DllImport("user32.dll", SetLastError = true)] internal static extern bool DestroyWindow(IntPtr window);
+        [DllImport("user32.dll")] internal static extern bool IsWindowVisible(IntPtr window);
+        [DllImport("user32.dll", SetLastError = true)] internal static extern IntPtr GetWindowLongPtrW(IntPtr window, int index);
+        [DllImport("user32.dll", SetLastError = true)] internal static extern IntPtr GetAncestor(IntPtr window, uint flags);
+        [DllImport("kernel32.dll")] internal static extern void SetLastError(uint error);
         [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] internal static extern bool ConvertStringSecurityDescriptorToSecurityDescriptorW(string descriptor, uint revision, out IntPtr result, out uint length);
         [DllImport("kernel32.dll")] internal static extern IntPtr LocalFree(IntPtr memory);
         [DllImport("kernel32.dll")] internal static extern uint GetCurrentThreadId();

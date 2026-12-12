@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77038670b91044dea309fdc9d0f79a5d, type: 3}
+  m_Name: Wild cave mushroom
+  m_EditorClassIdentifier: DungeonStory.World.Construction.Authoring::DungeonStory.World.Content.WorldHarvestSourceSO
+  id: source:wild-cave-mushroom
+  displayName: "\uB3D9\uAD74 \uBC84\uC12F"
+  item: {fileID: 11400000, guid: c2659fbecd9cb4e4aa63cdcb5b123269, type: 2}
+  yieldUnits: 1
+  workSeconds: 2
+  workSpeed: {fileID: 0}
+  appearance: {fileID: 11400000, guid: 689d8b432486e5248ac89dd73e868767, type: 2}
+  excavatesTerrain: 0
+  generationGroup: 0

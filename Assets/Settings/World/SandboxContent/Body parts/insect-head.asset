@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9865b4bca0714a5ba357418a3d0b3ed6, type: 3}
+  m_Name: insect-head
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyPartSO
+  id: part:insect-head
+  maxHealth: 12
+  contributions:
+  - capacity: {fileID: 11400000, guid: 9f5b3d90f36c93c43ac95b059d0cbb03, type: 2}
+    amount: 1
+    optionalForOtherPlans: 1
+  - capacity: {fileID: 11400000, guid: b9fff5e58b8b3604db174813c81a100b, type: 2}
+    amount: 0.35
+    optionalForOtherPlans: 1
+  - capacity: {fileID: 11400000, guid: e9c3b664618ca814fb41f4abaff30d9a, type: 2}
+    amount: 0.35
+    optionalForOtherPlans: 1

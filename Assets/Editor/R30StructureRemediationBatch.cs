@@ -181,6 +181,26 @@ public static class R30StructureRemediationBatch
     {
         public IReadOnlyList<WorldItemStackSnapshot> Rows;
         public IReadOnlyList<WorldItemStackSnapshot> GetAllStacks() => Rows;
+        public int CountFacilityBufferQuantity(string itemId, string destinationId)
+        {
+            string item = itemId?.Trim() ?? string.Empty;
+            string destination = destinationId?.Trim() ?? string.Empty;
+            return GetAllStacks().Where(stack => stack != null && stack.Quantity > 0
+                && string.Equals(stack.ItemId, item, StringComparison.Ordinal)
+                && stack.State == WorldItemStackState.FacilityBuffer
+                && (destination.Length == 0 || string.Equals(stack.DestinationId, destination, StringComparison.Ordinal)))
+                .Sum(stack => stack.Quantity);
+        }
+        public int CountLooseOrStoredQuantityExcludingDestination(string itemId, string excludedDestinationId)
+        {
+            string item = itemId?.Trim() ?? string.Empty;
+            string destination = excludedDestinationId?.Trim() ?? string.Empty;
+            return GetAllStacks().Where(stack => stack != null && stack.Quantity > 0
+                && string.Equals(stack.ItemId, item, StringComparison.Ordinal)
+                && (stack.State == WorldItemStackState.Loose || stack.State == WorldItemStackState.Stored)
+                && (destination.Length == 0 || !string.Equals(stack.DestinationId, destination, StringComparison.Ordinal)))
+                .Sum(stack => stack.Quantity);
+        }
         public int GetGlobalQuantity(string itemDefinitionId) => throw new InvalidOperationException("Unexpected stock query.");
         public int GetWarehouseQuantity(BuildingInstanceId warehouseId, string itemDefinitionId) =>
             throw new InvalidOperationException("Unexpected warehouse query.");

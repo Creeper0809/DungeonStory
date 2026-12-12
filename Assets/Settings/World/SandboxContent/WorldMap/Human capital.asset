@@ -1,0 +1,237 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a608634400441449a5db00edced1614, type: 3}
+  m_Name: Human capital
+  m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.FortressSiteSO
+  id: fort:human-capital
+  label: "\uC778\uAC04 \uC8FC\uC131"
+  country: {fileID: 0}
+  ownerFaction: {fileID: 11400000, guid: 76ce4a4e07b506f499c8577da8558b4e, type: 2}
+  attackTarget: 1
+  allowsCaravanOrigin: 1
+  allowsPatronHome: 0
+  appearance: {fileID: 11400000, guid: 194ca5025e9f4a30ae551ab62139b7a6, type: 2}
+  decorations:
+  - sprite: {fileID: 21300000, guid: bddf2664c692b854fb71dbcbf71d9c23, type: 3}
+    foot: {x: 14.35, y: 3}
+    height: 0.88
+    anchor: 0
+    visiblePadding: {x: 2, y: 3, z: 2, w: 3}
+  - sprite: {fileID: 664083275, guid: db68b5d172b5c8542bd0f99790deebb1, type: 3}
+    foot: {x: 4.2, y: 0}
+    height: 0.95
+    anchor: 0
+    visiblePadding: {x: 0, y: 0, z: 0, w: 3}
+  - sprite: {fileID: 664083275, guid: db68b5d172b5c8542bd0f99790deebb1, type: 3}
+    foot: {x: 5.48, y: 0}
+    height: 0.83
+    anchor: 0
+    visiblePadding: {x: 0, y: 0, z: 0, w: 3}
+  - sprite: {fileID: 21300000, guid: a98b7bf1297b8c9498133414933c429c, type: 3}
+    foot: {x: 6.72, y: 0}
+    height: 1.1
+    anchor: 0
+    visiblePadding: {x: 2, y: 3, z: 2, w: 3}
+  - sprite: {fileID: 21300000, guid: dd03db243f1a1f64989548f010b93d75, type: 3}
+    foot: {x: 8.05, y: 1.55}
+    height: 1.05
+    anchor: 1
+    visiblePadding: {x: 7, y: 13, z: 4, w: 3}
+  - sprite: {fileID: -1918266096, guid: d3bf81c1d9db5234aa67cdf613244e4b, type: 3}
+    foot: {x: 4.9, y: 4.05}
+    height: 1.12
+    anchor: 1
+    visiblePadding: {x: 0, y: 0, z: 0, w: 6}
+  - sprite: {fileID: 21300000, guid: 91b42049b702c024dbbf554be2a56a30, type: 3}
+    foot: {x: 10.65, y: 3.6}
+    height: 1.8
+    anchor: 1
+    visiblePadding: {x: 3, y: 9, z: 4, w: 3}
+  - sprite: {fileID: 21300000, guid: dd03db243f1a1f64989548f010b93d75, type: 3}
+    foot: {x: 13.55, y: 4.6}
+    height: 1.05
+    anchor: 1
+    visiblePadding: {x: 7, y: 13, z: 4, w: 3}
+  - sprite: {fileID: 21300000, guid: 522f55e0b9cc87f4f9226bfacf8ec674, type: 3}
+    foot: {x: 9.4, y: 6}
+    height: 1.7
+    anchor: 0
+    visiblePadding: {x: 2, y: 3, z: 2, w: 2}
+  - sprite: {fileID: 1901811046, guid: db68b5d172b5c8542bd0f99790deebb1, type: 3}
+    foot: {x: 11.1, y: 7.4}
+    height: 0.65
+    anchor: 1
+    visiblePadding: {x: 0, y: 0, z: 0, w: 0}
+  - sprite: {fileID: 21300000, guid: dd03db243f1a1f64989548f010b93d75, type: 3}
+    foot: {x: 12.85, y: 7.55}
+    height: 1.05
+    anchor: 1
+    visiblePadding: {x: 7, y: 13, z: 4, w: 3}
+  guardPosts: []
+  layoutRevision: 1
+  previousPositions:
+  - revision: 0
+    y: 0
+    firstX: 1
+    lastX: 13
+    target: {x: 1, y: 0}
+  - revision: 0
+    y: 1
+    firstX: 14
+    lastX: 14
+    target: {x: 19, y: 0}
+  - revision: 0
+    y: 2
+    firstX: 3
+    lastX: 15
+    target: {x: 3, y: 3}
+  - revision: 0
+    y: 3
+    firstX: 1
+    lastX: 4
+    target: {x: 2, y: 6}
+  - revision: 0
+    y: 3
+    firstX: 15
+    lastX: 15
+    target: {x: 16, y: 3}
+  - revision: 0
+    y: 4
+    firstX: 5
+    lastX: 14
+    target: {x: 5, y: 6}
+  mapPosition: {x: 0.55, y: 0.54}
+  travelSeconds: 6
+  gateWork: 4
+  captureWork: 14
+  dimensions: {x: 24, y: 10}
+  volumes:
+  - origin: {x: 1, y: 0}
+    size: {x: 21, y: 3}
+    area: 0
+  - origin: {x: 2, y: 3}
+    size: {x: 20, y: 3}
+    area: 0
+  - origin: {x: 2, y: 6}
+    size: {x: 20, y: 3}
+    area: 0
+  - origin: {x: 0, y: 0}
+    size: {x: 1, y: 9}
+    area: 2
+  - origin: {x: 1, y: 3}
+    size: {x: 1, y: 6}
+    area: 2
+  - origin: {x: 22, y: 0}
+    size: {x: 1, y: 9}
+    area: 2
+  - origin: {x: 1, y: 9}
+    size: {x: 22, y: 1}
+    area: 2
+  floors:
+  - y: 0
+    firstX: 1
+    lastX: 21
+  - y: 3
+    firstX: 2
+    lastX: 21
+  - y: 6
+    firstX: 2
+    lastX: 21
+  walls:
+  - {x: 7, y: 5}
+  stairs:
+  - id: supply-stair
+    from: {x: 19, y: 0}
+    to: {x: 19, y: 3}
+    cost: 240
+  - id: watch-stair
+    from: {x: 16, y: 3}
+    to: {x: 16, y: 6}
+    cost: 240
+  cover:
+  - {x: 7, y: 6}
+  gateOutside: {x: 6, y: 3}
+  gateInside: {x: 7, y: 3}
+  lever: {x: 7, y: 6}
+  objective: {x: 12, y: 3}
+  patrolStart: {x: 8, y: 6}
+  patrolEnd: {x: 13, y: 6}
+  gates:
+  - {fileID: 11400000, guid: 247c07a751e09874790200d80c606564, type: 2}
+  diningCell: {x: 14, y: 3}
+  rationItem: {fileID: 11400000, guid: 34d6e5211c914a92bb52fce9adb82df8, type: 2}
+  startingRations: 12
+  garrisonProfile: {fileID: 11400000, guid: 953ed2a39556e014b9f4e4c80e5e6ff3, type: 2}
+  guardSpecies: {fileID: 0}
+  recruitmentProfile: {fileID: 11400000, guid: c862a29646aa8f149a8939b52d5aefd3, type: 2}
+  recruitmentProfiles:
+  - {fileID: 11400000, guid: ad8091a4294e5dd40a165d9243776978, type: 2}
+  - {fileID: 11400000, guid: 8c10e5133f1fb5041a3cc790f3d69535, type: 2}
+  - {fileID: 11400000, guid: 99eef7e5feaeca6478ba40667915e225, type: 2}
+  - {fileID: 11400000, guid: 0d3b80e7f548972428a53734af3b7eb7, type: 2}
+  - {fileID: 11400000, guid: ebf2b4b289ce1ca458b7616bc3683712, type: 2}
+  - {fileID: 11400000, guid: 1d573518c8177d141a6d0626f95f926f, type: 2}
+  - {fileID: 11400000, guid: 4fec2e085d5949342b1d832fc7e70e5c, type: 2}
+  economyProfile: {fileID: 11400000, guid: 2eed66d4eeeaf6848836c1e741b29484, type: 2}
+  supplyRoutes: []
+  containers:
+  - id: pantry
+    label: "\uC2DD\uB7C9 \uC0C1\uC790"
+    cell: {x: 4, y: 0}
+    openSeconds: 3
+    items:
+    - {fileID: 11400000, guid: 34d6e5211c914a92bb52fce9adb82df8, type: 2}
+    decorationIndex: 1
+  - id: armory
+    label: "\uAD70\uC218\uD488 \uC0C1\uC790"
+    cell: {x: 5, y: 0}
+    openSeconds: 3
+    items:
+    - {fileID: 11400000, guid: 0b6a8c14e95e578458b6ad0efc5851c5, type: 2}
+    - {fileID: 11400000, guid: 1424ba8d9320db3488fe4f2a71c3642e, type: 2}
+    - {fileID: 11400000, guid: c45e660ecd2a0f84886f6cc645644393, type: 2}
+    decorationIndex: 2
+  patrolSight: 5
+  patrolStepSeconds: 0.8
+  patrolDwellSeconds: 3.5
+  soldierStepSeconds: 0.48
+  entrances:
+  - id: lower-road
+    label: "\uC544\uB798 \uB3C4\uB85C"
+    cell: {x: 1, y: 0}
+    guardCell: {x: 10, y: 0}
+    requiresGate: 0
+    targetsGate: 0
+    gate: {fileID: 0}
+    strikeInterval: 1.6
+    guardStrength: 5
+    strikeDamage: 0.12
+  - id: upper-path
+    label: "\uC704\uCABD \uC0DB\uAE38"
+    cell: {x: 2, y: 6}
+    guardCell: {x: 8, y: 6}
+    requiresGate: 0
+    targetsGate: 1
+    gate: {fileID: 11400000, guid: 247c07a751e09874790200d80c606564, type: 2}
+    strikeInterval: 1.2
+    guardStrength: 3
+    strikeDamage: 0.12
+  - id: gate
+    label: "\uC131\uBB38"
+    cell: {x: 2, y: 3}
+    guardCell: {x: 11, y: 3}
+    requiresGate: 1
+    targetsGate: 0
+    gate: {fileID: 11400000, guid: 247c07a751e09874790200d80c606564, type: 2}
+    strikeInterval: 2
+    guardStrength: 0
+    strikeDamage: 0.12

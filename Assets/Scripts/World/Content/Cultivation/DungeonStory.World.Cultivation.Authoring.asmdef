@@ -1,0 +1,14 @@
+{
+  "name": "DungeonStory.World.Cultivation.Authoring",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Cultivation",
+    "DungeonStory.World.Research.Authoring",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Facilities",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Residents"
+  ],
+  "autoReferenced": false
+}

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6151b1ab12934e54cb8feb0711041115, type: 3}
+  m_Name: shower service water
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityServiceResourcesSO
+  fluid: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
+  inputTank: {fileID: 11400000, guid: b167162ac6c4a63428289f3bf96a3d96, type: 2}
+  outputTank: {fileID: 0}
+  units: 5
+  addedPollution: 1
+  product: {fileID: 0}
+  productUnits: 1

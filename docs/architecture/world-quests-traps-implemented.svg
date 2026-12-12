@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" width="1800" height="1210" viewBox="0 0 1800 1210"><ns0:rect width="100%" height="100%" fill="#f5f7fa" />
+<ns0:text x="30" y="50" font-family="Malgun Gothic,sans-serif" font-size="32" font-weight="700" fill="#233a4c">퀘스트 · 방 장식 · 함정 튜닝 — 구현된 호출 경계</ns0:text>
+<ns0:text x="30" y="82" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="400" fill="#233a4c">주요 타입과 호출 경계. 외곽은 표시된 모듈 그룹이며, 내부 구현 간 호출은 해당 모듈의 공개 포트를 거친다.</ns0:text>
+<ns0:rect x="30" y="110" width="390" height="260" rx="8" fill="#eaf0f5" stroke="#37628d" stroke-width="2" />
+<ns0:text x="46" y="145" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#37628d">World.Presentation</ns0:text>
+<ns0:rect x="50" y="160" width="350" height="77" rx="5" fill="#ffffff" stroke="#37628d" stroke-width="2" />
+<ns0:text x="62" y="189" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#37628d">GridQuestPanel</ns0:text>
+<ns0:text x="62" y="218" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">수락 · 대상 변경 · 보상 청구</ns0:text>
+<ns0:rect x="50" y="267" width="350" height="77" rx="5" fill="#ffffff" stroke="#37628d" stroke-width="2" />
+<ns0:text x="62" y="296" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#37628d">GridTrapTuningPanel</ns0:text>
+<ns0:text x="62" y="325" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">충전물 · 수량 · 무장 설정</ns0:text>
+<ns0:rect x="460" y="110" width="590" height="260" rx="8" fill="#eaf0f5" stroke="#17776b" stroke-width="2" />
+<ns0:text x="476" y="145" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#17776b">World.Quests.Integration</ns0:text>
+<ns0:rect x="480" y="160" width="550" height="77" rx="5" fill="#ffffff" stroke="#17776b" stroke-width="2" />
+<ns0:text x="492" y="189" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#17776b">QuestCampaign</ns0:text>
+<ns0:text x="492" y="218" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">SO 목표 · 조건 · 보상과 기존 소유자 연결</ns0:text>
+<ns0:rect x="480" y="267" width="265" height="77" rx="5" fill="#ffffff" stroke="#17776b" stroke-width="2" />
+<ns0:text x="492" y="296" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#17776b">QuestTargetSlotSO</ns0:text>
+<ns0:text x="492" y="325" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">시설 · 거점 · 계약 관계</ns0:text>
+<ns0:rect x="765" y="267" width="265" height="77" rx="5" fill="#ffffff" stroke="#17776b" stroke-width="2" />
+<ns0:text x="777" y="296" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#17776b">QuestDefinitionSO</ns0:text>
+<ns0:text x="777" y="325" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">목표 단계 · 기한 · 보상</ns0:text>
+<ns0:rect x="1090" y="110" width="680" height="260" rx="8" fill="#eaf0f5" stroke="#7751a0" stroke-width="2" />
+<ns0:text x="1106" y="145" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#7751a0">World.Quests (Unity 참조 없음)</ns0:text>
+<ns0:rect x="1110" y="160" width="640" height="77" rx="5" fill="#ffffff" stroke="#7751a0" stroke-width="2" />
+<ns0:text x="1122" y="189" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#7751a0">QuestSimulation</ns0:text>
+<ns0:text x="1122" y="218" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">Commands / Query · 진행 갱신 · 체크포인트</ns0:text>
+<ns0:rect x="1110" y="267" width="306" height="77" rx="5" fill="#ffffff" stroke="#7751a0" stroke-width="2" />
+<ns0:text x="1122" y="296" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#7751a0">QuestTracker</ns0:text>
+<ns0:text x="1122" y="325" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">단계 전환 · 지급 결과 보호</ns0:text>
+<ns0:rect x="1435" y="267" width="315" height="77" rx="5" fill="#ffffff" stroke="#7751a0" stroke-width="2" />
+<ns0:text x="1447" y="296" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#7751a0">QuestInstance</ns0:text>
+<ns0:text x="1447" y="325" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">의뢰별 진행 · 슬롯 · 보상 상태</ns0:text>
+<ns0:polyline points="400,198 438,198 438,98 1740,98 1740,160" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="1740,160 1735,148 1745,148" fill="#526f80" />
+<ns0:polyline points="1030,198 1110,198" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="1110,198 1098.0,193.0 1098.0,203.0" fill="#526f80" />
+<ns0:polyline points="1263,237 1263,267" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="1263,267 1268.0,255.0 1258.0,255.0" fill="#526f80" />
+<ns0:polyline points="1416,305 1435,305" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="1435,305 1423.0,300.0 1423.0,310.0" fill="#526f80" />
+<ns0:rect x="30" y="427" width="540" height="300" rx="8" fill="#eaf0f5" stroke="#a36728" stroke-width="2" />
+<ns0:text x="46" y="462" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#a36728">World.Facilities</ns0:text>
+<ns0:rect x="50" y="478" width="500" height="77" rx="5" fill="#ffffff" stroke="#a36728" stroke-width="2" />
+<ns0:text x="62" y="507" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#a36728">RoomArrangementQuery</ns0:text>
+<ns0:text x="62" y="536" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">기준 시설의 현재 방 · 가구/장식 관계 조회</ns0:text>
+<ns0:rect x="50" y="585" width="240" height="77" rx="5" fill="#ffffff" stroke="#a36728" stroke-width="2" />
+<ns0:text x="62" y="614" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#a36728">FacilityNode</ns0:text>
+<ns0:text x="62" y="643" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">장식 슬롯 · 실물 보호</ns0:text>
+<ns0:rect x="310" y="585" width="240" height="77" rx="5" fill="#ffffff" stroke="#a36728" stroke-width="2" />
+<ns0:text x="322" y="614" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#a36728">FacilityDefenseSupply</ns0:text>
+<ns0:text x="322" y="643" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">충전 · 회수 · 재사용 재고</ns0:text>
+<ns0:rect x="610" y="427" width="620" height="300" rx="8" fill="#eaf0f5" stroke="#a64e55" stroke-width="2" />
+<ns0:text x="626" y="462" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#a64e55">World.Defense</ns0:text>
+<ns0:rect x="630" y="478" width="580" height="77" rx="5" fill="#ffffff" stroke="#a64e55" stroke-width="2" />
+<ns0:text x="642" y="507" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#a64e55">DefenseEmplacementController</ns0:text>
+<ns0:text x="642" y="536" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">범위 · 발동 · 표적 · 쿨다운 · 설정/무장</ns0:text>
+<ns0:rect x="630" y="585" width="275" height="77" rx="5" fill="#ffffff" stroke="#a64e55" stroke-width="2" />
+<ns0:text x="642" y="614" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#a64e55">TrapFrameDefinition</ns0:text>
+<ns0:text x="642" y="643" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">허용 슬롯 · 정책 · 예산</ns0:text>
+<ns0:rect x="925" y="585" width="285" height="77" rx="5" fill="#ffffff" stroke="#a64e55" stroke-width="2" />
+<ns0:text x="937" y="614" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#a64e55">TrapLoadoutDefinition</ns0:text>
+<ns0:text x="937" y="643" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">실제 선택된 물품과 효과</ns0:text>
+<ns0:rect x="1270" y="427" width="500" height="300" rx="8" fill="#eaf0f5" stroke="#657246" stroke-width="2" />
+<ns0:text x="1286" y="462" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#657246">World.Composition</ns0:text>
+<ns0:rect x="1290" y="478" width="460" height="77" rx="5" fill="#ffffff" stroke="#657246" stroke-width="2" />
+<ns0:text x="1302" y="507" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#657246">GridWorld</ns0:text>
+<ns0:text x="1302" y="536" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">기존 완료 사실 연결 · 월드 틱 순서</ns0:text>
+<ns0:rect x="1290" y="585" width="460" height="77" rx="5" fill="#ffffff" stroke="#657246" stroke-width="2" />
+<ns0:text x="1302" y="614" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#657246">WorldTrapEffects</ns0:text>
+<ns0:text x="1302" y="643" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">신체 · 환경 · 화재 소유자에 효과 요청</ns0:text>
+<ns0:polyline points="480,223 444,223 444,406 300,406 300,478" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="300,478 305.0,466.0 295.0,466.0" fill="#526f80" />
+<ns0:polyline points="400,306 436,306 436,390 920,390 920,478" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="920,478 925.0,466.0 915.0,466.0" fill="#526f80" />
+<ns0:polyline points="630,549 590,549 590,624 550,624" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="550,624 562.0,629.0 562.0,619.0" fill="#526f80" />
+<ns0:polyline points="1210,516 1250,516 1250,624 1290,624" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="1290,624 1278.0,619.0 1278.0,629.0" fill="#526f80" />
+<ns0:polyline points="1700,478 1700,399 760,399 760,370" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="760,370 755.0,382.0 765.0,382.0" fill="#526f80" />
+<ns0:rect x="30" y="795" width="540" height="270" rx="8" fill="#eaf0f5" stroke="#5a589d" stroke-width="2" />
+<ns0:text x="46" y="830" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#5a589d">World.Inventory / Hauling</ns0:text>
+<ns0:rect x="50" y="847" width="240" height="77" rx="5" fill="#ffffff" stroke="#5a589d" stroke-width="2" />
+<ns0:text x="62" y="876" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#5a589d">StockInventory</ns0:text>
+<ns0:text x="62" y="905" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">실물 수량 · 출고 보호</ns0:text>
+<ns0:rect x="50" y="950" width="500" height="77" rx="5" fill="#ffffff" stroke="#5a589d" stroke-width="2" />
+<ns0:text x="62" y="979" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#5a589d">HaulBooking</ns0:text>
+<ns0:text x="62" y="1008" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">기존 주민 운반 · 다른 작업자의 예약 보호</ns0:text>
+<ns0:rect x="610" y="795" width="620" height="270" rx="8" fill="#eaf0f5" stroke="#3f7e79" stroke-width="2" />
+<ns0:text x="626" y="830" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#3f7e79">기존 상태 소유자 (각각 별도 asmdef)</ns0:text>
+<ns0:rect x="630" y="847" width="275" height="77" rx="5" fill="#ffffff" stroke="#3f7e79" stroke-width="2" />
+<ns0:text x="642" y="876" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#3f7e79">ActorPopulation</ns0:text>
+<ns0:text x="642" y="905" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">공통 신체 피해 · 상태</ns0:text>
+<ns0:rect x="925" y="847" width="285" height="77" rx="5" fill="#ffffff" stroke="#3f7e79" stroke-width="2" />
+<ns0:text x="937" y="876" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#3f7e79">EnvironmentSimulation</ns0:text>
+<ns0:text x="937" y="905" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">방 온도 · 가스 확산</ns0:text>
+<ns0:rect x="630" y="950" width="580" height="77" rx="5" fill="#ffffff" stroke="#3f7e79" stroke-width="2" />
+<ns0:text x="642" y="979" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#3f7e79">FireSimulation</ns0:text>
+<ns0:text x="642" y="1008" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">점화 노출 · 실제 연료 연소 · 열/연기</ns0:text>
+<ns0:rect x="1270" y="795" width="500" height="270" rx="8" fill="#eaf0f5" stroke="#707070" stroke-width="2" />
+<ns0:text x="1286" y="830" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#707070">콘텐츠 작성</ns0:text>
+<ns0:rect x="1290" y="847" width="460" height="77" rx="5" fill="#ffffff" stroke="#707070" stroke-width="2" />
+<ns0:text x="1302" y="876" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#707070">RoomArrangementSO</ns0:text>
+<ns0:text x="1302" y="905" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">시설/장식 수량 · On / Adjacent / SameRoom</ns0:text>
+<ns0:rect x="1290" y="950" width="460" height="77" rx="5" fill="#ffffff" stroke="#707070" stroke-width="2" />
+<ns0:text x="1302" y="979" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#707070">TrapFrameSO / TrapPayloadSO</ns0:text>
+<ns0:text x="1302" y="1008" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">기존 정책과 물품 · 공유 효과 조립</ns0:text>
+<ns0:polyline points="170,662 170,847" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="170,847 175.0,835.0 165.0,835.0" fill="#526f80" />
+<ns0:polyline points="430,662 430,847" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="430,847 435.0,835.0 425.0,835.0" fill="#526f80" />
+<ns0:polyline points="1290,650 1245,650 1245,762 767,762 767,847" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="767,847 772.0,835.0 762.0,835.0" fill="#526f80" />
+<ns0:polyline points="1245,762 1067,762 1067,847" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="1067,847 1072.0,835.0 1062.0,835.0" fill="#526f80" />
+<ns0:polyline points="1245,762 1245,1079 920,1079 920,1027" fill="none" stroke="#526f80" stroke-width="3" />
+<ns0:polygon points="920,1027 915.0,1039.0 925.0,1039.0" fill="#526f80" />
+<ns0:text x="30" y="1133" font-family="Malgun Gothic,sans-serif" font-size="23" font-weight="700" fill="#233a4c">상태의 단일 소유자</ns0:text>
+<ns0:text x="30" y="1170" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="400" fill="#233a4c">퀘스트는 진행/지급 상태, 시설은 설치와 실물 예약, 방어는 발동 상태를 보관한다. 재고·신체·온도·가스·불은 기존 소유자에 남는다.</ns0:text>
+<ns0:text x="700" y="94" font-family="Malgun Gothic,sans-serif" font-size="15" fill="#526f80">IQuestCommands / IQuestQuery</ns0:text><ns0:rect x="310" y="847" width="240" height="77" rx="5" fill="#ffffff" stroke="#5a589d" stroke-width="2" /><ns0:text x="322" y="876" font-family="Malgun Gothic,sans-serif" font-size="20" font-weight="700" fill="#5a589d">StockExchange</ns0:text><ns0:text x="322" y="905" font-family="Malgun Gothic,sans-serif" font-size="17" font-weight="400" fill="#233a4c">입출고 교환 · 소비/해제</ns0:text></ns0:svg>

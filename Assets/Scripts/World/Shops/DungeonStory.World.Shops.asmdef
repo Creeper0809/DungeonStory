@@ -1,0 +1,6 @@
+{
+  "name": "DungeonStory.World.Shops",
+  "rootNamespace": "DungeonStory.World.Industry",
+  "references": ["DungeonStory.World.ContentDefinitions", "DungeonStory.World.Grid", "DungeonStory.World.Inventory", "DungeonStory.World.Production", "DungeonStory.World.Residents", "DungeonStory.World.Actors"],
+  "autoReferenced": false
+}

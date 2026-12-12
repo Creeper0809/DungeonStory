@@ -647,6 +647,373 @@ MonoBehaviour:
     m_Localized: weapon sales
     m_Metadata:
       m_Items: []
+  - m_Id: 37860341851762688
+    m_Localized: 'At least I ate.
+
+      Had something to eat.
+
+      That was a
+      bite.
+
+      Less hungry now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094336
+    m_Localized: 'What is blocking me?
+
+      Let me check again.
+
+      Not possible
+      yet.
+
+      Need another way.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094337
+    m_Localized: 'Blocked again!
+
+      What is wrong now?
+
+      This is frustrating.
+
+      What
+      a hold-up!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094338
+    m_Localized: 'Water, now!
+
+      So thirsty!
+
+      I need a drink!
+
+      Where
+      is the water?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094339
+    m_Localized: 'Food, now!
+
+      I need to eat!
+
+      So hungry!
+
+      Give
+      me something!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094340
+    m_Localized: 'Do not talk to me!
+
+      I cannot think!
+
+      This is too much!
+
+      I
+      want this to stop!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094341
+    m_Localized: 'I cannot hold it!
+
+      Move, now!
+
+      Not another second!
+
+      I
+      need relief now!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094342
+    m_Localized: "I cannot stay up\u2026\nAbout to collapse\u2026\nEyes closing\u2026\nI
+      cannot go on\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094343
+    m_Localized: 'I must wash now!
+
+      Get this off me!
+
+      I need to wash!
+
+      Bring
+      water!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094344
+    m_Localized: 'Let me breathe.
+
+      Feeling calmer.
+
+      A little better.
+
+      Let
+      me think calmly.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094345
+    m_Localized: 'Stopping for now.
+
+      That is enough.
+
+      Putting this aside.
+
+      This
+      task is off.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094346
+    m_Localized: 'What has changed?
+
+      Check the situation.
+
+      What happened?
+
+      Let
+      me think.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094347
+    m_Localized: 'Stay alert.
+
+      Watch around us.
+
+      Move carefully.
+
+      Keep
+      your guard up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094348
+    m_Localized: 'Understood.
+
+      Noted.
+
+      I understand.
+
+      I heard the
+      order.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094349
+    m_Localized: 'Time to leave.
+
+      I am heading out.
+
+      Ready to depart.
+
+      Leaving
+      this place.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094350
+    m_Localized: 'This is too much.
+
+      I do not like this.
+
+      Not feeling
+      great.
+
+      This bothers me.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094351
+    m_Localized: 'Had some water.
+
+      A sip helps.
+
+      Got a drink.
+
+      Less
+      thirsty now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094352
+    m_Localized: 'Check my duties.
+
+      Check the work status.
+
+      Review my
+      schedule.
+
+      What is next?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094353
+    m_Localized: 'A little better.
+
+      That helps.
+
+      Feeling better.
+
+      I
+      am recovering.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094354
+    m_Localized: "Ouch!\nThat hurt!\nIt aches\u2026\nNeed to check this."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094355
+    m_Localized: "Hmm\u2026\nLet me see.\nWorth a look.\nLet me check."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094356
+    m_Localized: 'That is a relief.
+
+      Much better now.
+
+      A moment to breathe.
+
+      Urgency
+      dealt with.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094357
+    m_Localized: 'Rested a little.
+
+      Had a lie-down.
+
+      Caught my breath.
+
+      Back
+      from a rest.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094358
+    m_Localized: 'I am back.
+
+      Back again.
+
+      Here again.
+
+      Returned.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094359
+    m_Localized: 'Time for self-care.
+
+      Look after myself.
+
+      Do not overdo
+      it.
+
+      Check how I feel.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094360
+    m_Localized: 'I see.
+
+      I am listening.
+
+      So that was it.
+
+      I will
+      think on it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094361
+    m_Localized: 'Hard to talk now.
+
+      Can we talk later?
+
+      Not much energy
+      today.
+
+      I need some quiet.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094362
+    m_Localized: 'Finished here.
+
+      That is taken care of.
+
+      On to the next
+      thing.
+
+      Done at this place.
+
+      Done with {target}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094363
+    m_Localized: "Let me look here.\nChecking this place.\nSomething to do here.\nLet
+      me see\u2026\nHere is {target}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094364
+    m_Localized: 'Let me wait a bit.
+
+      Waiting a moment.
+
+      I can wait.
+
+      Still
+      waiting.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094365
+    m_Localized: 'How much longer?
+
+      Still not ready?
+
+      I hate this wait.
+
+      Can
+      this go faster?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094366
+    m_Localized: 'Washing helped.
+
+      Had a wash.
+
+      A little cleaner.
+
+      Rinsed
+      off a bit.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094367
+    m_Localized: 'This task is done.
+
+      One job finished.
+
+      Wrapped it up.
+
+      That
+      is done.
+
+      {target}, done!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094368
+    m_Localized: 'Done, nice!
+
+      All wrapped up!
+
+      Another job done!
+
+      Done!
+      What is next?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094369
+    m_Localized: "Finally done\u2026\nThe work is done\u2026\nAt least it is done.\nOne
+      less task."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37860341902094370
+    m_Localized: 'One step at a time.
+
+      Steady now.
+
+      Focus on this job.
+
+      Let
+      us get to work.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

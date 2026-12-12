@@ -1,0 +1,216 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a608634400441449a5db00edced1614, type: 3}
+  m_Name: Supply fortress
+  m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.FortressSiteSO
+  id: fort:campaign-supply
+  label: "\uBCF4\uAE09 \uC694\uC0C8"
+  country: {fileID: 0}
+  ownerFaction: {fileID: 11400000, guid: 76ce4a4e07b506f499c8577da8558b4e, type: 2}
+  attackTarget: 1
+  allowsCaravanOrigin: 1
+  allowsPatronHome: 0
+  appearance: {fileID: 11400000, guid: 194ca5025e9f4a30ae551ab62139b7a6, type: 2}
+  decorations:
+  - sprite: {fileID: 21300000, guid: bddf2664c692b854fb71dbcbf71d9c23, type: 3}
+    foot: {x: 14.35, y: 3}
+    height: 0.88
+    anchor: 0
+    visiblePadding: {x: 2, y: 3, z: 2, w: 3}
+  - sprite: {fileID: 664083275, guid: db68b5d172b5c8542bd0f99790deebb1, type: 3}
+    foot: {x: 4.2, y: 0}
+    height: 0.95
+    anchor: 0
+    visiblePadding: {x: 0, y: 0, z: 0, w: 3}
+  - sprite: {fileID: 664083275, guid: db68b5d172b5c8542bd0f99790deebb1, type: 3}
+    foot: {x: 5.48, y: 0}
+    height: 0.83
+    anchor: 0
+    visiblePadding: {x: 0, y: 0, z: 0, w: 3}
+  - sprite: {fileID: 21300000, guid: a98b7bf1297b8c9498133414933c429c, type: 3}
+    foot: {x: 6.72, y: 0}
+    height: 1.1
+    anchor: 0
+    visiblePadding: {x: 2, y: 3, z: 2, w: 3}
+  - sprite: {fileID: 21300000, guid: dd03db243f1a1f64989548f010b93d75, type: 3}
+    foot: {x: 8.05, y: 1.55}
+    height: 1.05
+    anchor: 1
+    visiblePadding: {x: 7, y: 13, z: 4, w: 3}
+  - sprite: {fileID: -1918266096, guid: d3bf81c1d9db5234aa67cdf613244e4b, type: 3}
+    foot: {x: 4.9, y: 4.05}
+    height: 1.12
+    anchor: 1
+    visiblePadding: {x: 0, y: 0, z: 0, w: 6}
+  - sprite: {fileID: 21300000, guid: 91b42049b702c024dbbf554be2a56a30, type: 3}
+    foot: {x: 10.65, y: 3.6}
+    height: 1.8
+    anchor: 1
+    visiblePadding: {x: 3, y: 9, z: 4, w: 3}
+  - sprite: {fileID: 21300000, guid: dd03db243f1a1f64989548f010b93d75, type: 3}
+    foot: {x: 13.55, y: 4.6}
+    height: 1.05
+    anchor: 1
+    visiblePadding: {x: 7, y: 13, z: 4, w: 3}
+  - sprite: {fileID: 21300000, guid: 522f55e0b9cc87f4f9226bfacf8ec674, type: 3}
+    foot: {x: 9.4, y: 6}
+    height: 1.7
+    anchor: 0
+    visiblePadding: {x: 2, y: 3, z: 2, w: 2}
+  - sprite: {fileID: 1901811046, guid: db68b5d172b5c8542bd0f99790deebb1, type: 3}
+    foot: {x: 11.1, y: 7.4}
+    height: 0.65
+    anchor: 1
+    visiblePadding: {x: 0, y: 0, z: 0, w: 0}
+  - sprite: {fileID: 21300000, guid: dd03db243f1a1f64989548f010b93d75, type: 3}
+    foot: {x: 12.85, y: 7.55}
+    height: 1.05
+    anchor: 1
+    visiblePadding: {x: 7, y: 13, z: 4, w: 3}
+  guardPosts: []
+  layoutRevision: 1
+  previousPositions:
+  - revision: 0
+    y: 0
+    firstX: 1
+    lastX: 13
+    target: {x: 1, y: 0}
+  - revision: 0
+    y: 1
+    firstX: 14
+    lastX: 14
+    target: {x: 19, y: 0}
+  - revision: 0
+    y: 2
+    firstX: 3
+    lastX: 15
+    target: {x: 3, y: 3}
+  - revision: 0
+    y: 3
+    firstX: 1
+    lastX: 4
+    target: {x: 2, y: 6}
+  - revision: 0
+    y: 3
+    firstX: 15
+    lastX: 15
+    target: {x: 16, y: 3}
+  - revision: 0
+    y: 4
+    firstX: 5
+    lastX: 14
+    target: {x: 5, y: 6}
+  mapPosition: {x: 0.55, y: 0.54}
+  travelSeconds: 6
+  gateWork: 4
+  captureWork: 14
+  dimensions: {x: 24, y: 10}
+  volumes:
+  - origin: {x: 1, y: 0}
+    size: {x: 21, y: 3}
+    area: 0
+  - origin: {x: 2, y: 3}
+    size: {x: 20, y: 3}
+    area: 0
+  - origin: {x: 2, y: 6}
+    size: {x: 20, y: 3}
+    area: 0
+  - origin: {x: 0, y: 0}
+    size: {x: 1, y: 9}
+    area: 2
+  - origin: {x: 1, y: 3}
+    size: {x: 1, y: 6}
+    area: 2
+  - origin: {x: 22, y: 0}
+    size: {x: 1, y: 9}
+    area: 2
+  - origin: {x: 1, y: 9}
+    size: {x: 22, y: 1}
+    area: 2
+  floors:
+  - y: 0
+    firstX: 1
+    lastX: 21
+  - y: 3
+    firstX: 2
+    lastX: 21
+  - y: 6
+    firstX: 2
+    lastX: 21
+  walls:
+  - {x: 7, y: 5}
+  stairs:
+  - id: supply-stair
+    from: {x: 19, y: 0}
+    to: {x: 19, y: 3}
+    cost: 240
+  - id: watch-stair
+    from: {x: 16, y: 3}
+    to: {x: 16, y: 6}
+    cost: 240
+  cover:
+  - {x: 7, y: 6}
+  gateOutside: {x: 6, y: 3}
+  gateInside: {x: 7, y: 3}
+  lever: {x: 7, y: 6}
+  objective: {x: 12, y: 3}
+  patrolStart: {x: 8, y: 6}
+  patrolEnd: {x: 13, y: 6}
+  gates:
+  - {fileID: 11400000, guid: 9567a1c335f61334b8443a224bed28c1, type: 2}
+  diningCell: {x: 14, y: 3}
+  rationItem: {fileID: 11400000, guid: 34d6e5211c914a92bb52fce9adb82df8, type: 2}
+  startingRations: 12
+  garrisonProfile: {fileID: 11400000, guid: 692665bc8de356549aa20d6ead26f5d8, type: 2}
+  guardSpecies: {fileID: 0}
+  recruitmentProfile: {fileID: 0}
+  recruitmentProfiles: []
+  economyProfile: {fileID: 11400000, guid: 2dfaa624fddfc6549a024157ec8c9ece, type: 2}
+  supplyRoutes:
+  - {fileID: 11400000, guid: 4901e5d2c8cd8ae46871235fa9c1a986, type: 2}
+  - {fileID: 11400000, guid: 62c5bf69f4feec9499cfdfec4813aa28, type: 2}
+  containers: []
+  patrolSight: 5
+  patrolStepSeconds: 0.8
+  patrolDwellSeconds: 3.5
+  soldierStepSeconds: 0.48
+  entrances:
+  - id: lower-road
+    label: "\uC544\uB798 \uB3C4\uB85C"
+    cell: {x: 1, y: 0}
+    guardCell: {x: 10, y: 0}
+    requiresGate: 0
+    targetsGate: 0
+    gate: {fileID: 0}
+    strikeInterval: 1.6
+    guardStrength: 5
+    strikeDamage: 0.12
+  - id: upper-path
+    label: "\uC704\uCABD \uC0DB\uAE38"
+    cell: {x: 2, y: 6}
+    guardCell: {x: 8, y: 6}
+    requiresGate: 0
+    targetsGate: 1
+    gate: {fileID: 11400000, guid: 9567a1c335f61334b8443a224bed28c1, type: 2}
+    strikeInterval: 1.2
+    guardStrength: 3
+    strikeDamage: 0.12
+  - id: gate
+    label: "\uC131\uBB38"
+    cell: {x: 2, y: 3}
+    guardCell: {x: 11, y: 3}
+    requiresGate: 1
+    targetsGate: 0
+    gate: {fileID: 11400000, guid: 9567a1c335f61334b8443a224bed28c1, type: 2}
+    strikeInterval: 2
+    guardStrength: 0
+    strikeDamage: 0.12

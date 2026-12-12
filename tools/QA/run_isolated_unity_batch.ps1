@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$ExecuteMethod,
     [Parameter(Mandatory=$true)][string]$OutputDirectory,
-    [ValidateSet('edit', 'play', 'campaign')][string]$Mode = 'edit',
+    [ValidateSet('edit', 'play', 'campaign', 'player')][string]$Mode = 'edit',
     [string]$UnityExecutable,
     [switch]$SerializedStartup,
     [string]$CampaignResumeWorld,
@@ -119,6 +119,15 @@ param(
     [string]$SourceV9AuthoringProfile
 )
 $ErrorActionPreference = 'Stop'
+$qaRenderedPlayerEntries = @('DungeonGameplayPerformanceProbe.RunOperationalPlayer', 'GridRenderedBenchmark.RunPlayer', 'GridRenderedBenchmark.RunOffscreenCrowd', 'GridRenderedBenchmark.RunResidentRoutines', 'GridRenderedBenchmark.RunResidentThreadTrace', 'GridRenderedBenchmark.RunResidentFoodShortage', 'GridRenderedBenchmark.RunResidentBodyHealthy', 'GridRenderedBenchmark.RunResidentBodyInjury', 'GridRenderedBenchmark.RunResidentDefense', 'GridRenderedBenchmark.RunDefenseThreadTrace')
+if ($Mode -eq 'player' -or $ExecuteMethod -in $qaRenderedPlayerEntries) {
+    $qaPlayerParameters = @('ExecuteMethod','OutputDirectory','Mode','UnityExecutable')
+    if ($Mode -ne 'player' -or $ExecuteMethod -notin $qaRenderedPlayerEntries -or
+        [string]::IsNullOrWhiteSpace($UnityExecutable) -or
+        @($PSBoundParameters.Keys | Where-Object { $_ -notin $qaPlayerParameters }).Count -ne 0) {
+        throw 'Rendered Player requires its exact entry, explicit executable and no selectors or startup overrides.'
+    }
+}
 if ($ExecuteMethod -in @('TrainedNarrativeModelPlayModeVerifier.RequestForBatch','R80ExtendedPlayModeVerifier.RequestProfilesForBatch','R80ExtendedPlayModeVerifier.RequestSoakForBatch','R80ExtendedPlayModeVerifier.RequestHistoryRecoveryForBatch', 'R80ExtendedPlayModeVerifier.RequestSaveProfileForBatch', 'R80ExtendedPlayModeVerifier.RequestTraitAnchorRecoveryForBatch', 'R80ExtendedPlayModeVerifier.RequestSkillAnchorRecoveryForBatch')) {
     $qaTrainedModelParameters = @('ExecuteMethod','OutputDirectory','Mode','UnityExecutable','SerializedStartup')
     if ($Mode -ne 'play' -or @($PSBoundParameters.Keys | Where-Object { $_ -notin $qaTrainedModelParameters }).Count -ne 0) {
@@ -187,6 +196,70 @@ if ($ExecuteMethod -in @('ArchitectureRefactorVerificationBatch.RunCore', 'Archi
     }
 }
 $qaFocusedRegressionEditEntries = @(
+    'DungeonStory.World.Editor.CombatCompositionAuthoring.InstallDemo',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyCombatCompositionContracts',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyCombatCompositionContent',
+    'DungeonStory.World.Editor.GridSandboxVerification.InstallAndVerifyCombatComposition',
+    'DungeonStory.World.Editor.WorldPropsAuthoring.InstallBatch',
+    'DungeonStory.World.Editor.AsepriteCharacterAuthoring.InstallContent',
+    'DungeonStory.World.Editor.AsepriteCharacterAuthoring.RepairImportedBindings',
+    'DungeonStory.World.Editor.AsepriteCharacterAuthoring.FitImportedCharacterScale',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyCharacterAppearance',
+    'DungeonStory.World.Editor.HealthExpansionVerification.VerifyContracts',
+    'DungeonStory.World.Editor.HealthExpansionVerification.VerifyTransmission',
+    'DungeonStory.World.Editor.HealthExpansionVerification.VerifyOrgans',
+    'DungeonStory.World.Editor.HealthExpansionVerification.InstallContent',
+    'DungeonStory.World.Editor.ThreadWaitProfileExport.RunForBatch',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyDemoStartContracts',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyDiningCultureContracts',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyQuestTrapContracts',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyModularTraits',
+    'DungeonStory.World.Editor.WorldMapAuthoring.ConfigureForBatch',
+    'DungeonStory.World.Editor.WorldTravelContentAuthoring.SetupForBatch',
+    'DungeonStory.World.Editor.WorkPerformanceAssetSetup.GenerateForPilot',
+    'DungeonStory.World.Editor.WorldResidentAssetSetup.GenerateAndVerify',
+    'DungeonStory.World.Editor.WorldResidentAssetSetup.InstallRoleTrees',
+    'ContentIdentityProtection.AppendNewPublishedIdentities',
+    'DungeonStory.World.Editor.WorldAuthoringVerification.DefenseAssets',
+    'DungeonStory.World.Editor.GridSandboxVerification.CreateAndVerify',
+    'DungeonStory.World.Editor.GridSandboxVerification.RepairSceneDefinition',
+    'DungeonStory.World.Editor.GridSandboxVerification.ConfigurePlacementAndVerify',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyEnvironment',
+    'DungeonStory.World.Editor.GridSandboxVerification.ConfigureNavigationAndVerify',
+    'DungeonStory.World.Editor.GridSandboxVerification.ConfigureEnvironmentModulesAndVerify',
+    'DungeonStory.World.Editor.GridSandboxVerification.VerifyPersistence',
+    'OperationalPlayerBuildBatch.RunForBatch',
+    'DungeonStory.World.Editor.GridRenderedPlayerBuild.RunForBatch',
+    'DungeonStory.World.Editor.WorldOutfittingAssetSetup.ConfigureForBatch',
+    'CharacterBubbleDebugScenarios.SynchronizeAndVerifyForBatch',
+    'EnvironmentalFieldDebugScenarios.SynchronizeFuelHeatAndVerifyForBatch',
+    'ScheduledDungeonSaveDebugScenarios.VerifyForBatch',
+    'CharacterAiPriorityCornerCaseDebugScenarios.VerifyFacilityCoverageForBatch',
+    'CharacterAiPriorityCornerCaseDebugScenarios.VerifyHierarchicalCandidateProgressForBatch',
+    'CharacterAiPriorityCornerCaseDebugScenarios.VerifyWorkScanRebuildForBatch',
+    'CustomerAiDebugScenarios.VerifyPrimitiveTravelDeadlineForBatch',
+    'GridPathCacheAccountingVerifier.RunSearchAllocationForBatch',
+    'HaulPlanConstructionSafetyDebugScenarios.RunSurvivalTransitReserveForBatch',
+    'BranchedProductionNetworkDebugScenarios.VerifyConsumerSupportForBatch',
+    'PhysicalItemDebugScenarios.VerifyManualWaterReadinessForBatch',
+    'PerformanceAuditBatch.RunFluidOwnerQueryForBatch',
+    'PerformanceAuditBatch.RunSpawnDiagnosisForBatch',
+    'PerformanceAuditBatch.RunFactionRelationshipForBatch',
+    'PerformanceAuditBatch.RunRoomWeatherForBatch',
+    'PerformanceAuditBatch.RunThermalContextForBatch',
+    'ServiceRoomContentAssetBuilder.RepairLodgingCapacityForBatch',
+    'ServiceRoomDebugScenarios.VerifyLodgingCapacityForBatch',
+    'StaffDiscontentDebugScenarios.VerifyExposureRetirementForBatch',
+    'PerformanceOptimizationBatch.RunForBatch',
+    'PerformanceOptimizationBatch.RunGlobalCanonicalForBatch',
+    'PerformanceOptimizationBatch.RunHeritableQueryForBatch',
+    'PerformanceOptimizationBatch.RunQueryCostForBatch',
+    'PerformanceOptimizationBatch.RunRevisionKeysForBatch',
+    'PerformanceOptimizationBatch.RunPageMaterializationForBatch',
+    'PerformanceOptimizationBatch.RunSourceHashForBatch',
+    'OutcomePagePayloadVerificationBatch.RunForBatch',
+    'MemorySnapshotAnalysisBatch.RunInteropForBatch',
+    'EditorSpawnerLifetimeVerificationBatch.RunForBatch',
     'R29StructureRemediationBatch.RunContracts',
     'R26SoRemediationBatch.CapturePublicationCandidate',
     'R26SoRemediationBatch.RunAll',
@@ -198,6 +271,37 @@ $qaFocusedRegressionEditEntries = @(
     'V27CiEvidenceBatch.RunImpactCoreContracts',
     'V27CiEvidenceBatch.RunImpactCharacterContracts')
 $qaFocusedRegressionPlayEntries = @(
+    'DungeonStory.World.Editor.GridSandboxVerification.RequestDemoStartPlay',
+    'DungeonStory.World.Editor.GridSandboxVerification.RequestDiningCulturePlay',
+    'DungeonStory.World.Editor.GridSandboxVerification.RequestQuestPlay',
+    'DungeonStory.World.Editor.GridSandboxVerification.RequestTrapTuningPlay',
+    'DungeonStory.World.Editor.GridSandboxVerification.RequestCombatCompositionPlay',
+    'DungeonStory.World.Editor.WorldAuthoringVerification.InstallWorkAndPlay',
+    'DungeonStory.World.Editor.WorldAuthoringVerification.InstallSurvivalAndPlay',
+    'DungeonStory.World.Editor.WorldAuthoringVerification.InstallHealthAndPlay',
+    'DungeonStory.World.Editor.WorldAuthoringVerification.InstallPerformanceAndPlay',
+    'DungeonStory.World.Editor.GridSandboxVerification.RequestPlay',
+    'DungeonStory.World.Editor.GridEnvironmentPerformanceVerification.RequestPlay',
+    'MovementOwnershipDebugScenarios.RequestEnvironmentalShelterForBatch',
+    'PerformanceAuditBatch.RequestOptimizedAttributionForBatch',
+    'PerformanceAuditBatch.RequestMeasuredOptimizationForBatch',
+    'PerformanceAuditBatch.RequestExposureAttributionForBatch',
+    'ManagedMemoryAuditBatch.RequestForBatch',
+    'ManagedMemoryAuditBatch.RequestDefinitionValidationForBatch',
+    'MemoryAnalysisPackageInstallBatch.RequestForBatch',
+    'OutcomePagePayloadVerificationBatch.RequestRawMeasurementsForBatch',
+    'MemorySnapshotAnalysisBatch.RequestEditorBaselineForBatch',
+    'MemorySnapshotAnalysisBatch.RequestGameBaselineForBatch',
+    'MemorySnapshotAnalysisBatch.RequestPopulation100ForBatch',
+    'MemorySnapshotAnalysisBatch.RequestEditorAfterPlayForBatch',
+    'MemorySnapshotAnalysisBatch.RequestPostOptimizationPopulation100ForBatch',
+    'MemorySnapshotAnalysisBatch.RequestPostOptimizationEditorAfterPlayForBatch',
+    'MemorySnapshotAnalysisBatch.RequestDefinitionValidationForBatch',
+    'MemorySnapshotAnalysisBatch.RequestCaptureForBatch',
+    'PerformanceAuditBatch.RequestForBatch',
+    'PerformanceAuditBatch.RequestSimulationForBatch',
+    'PerformanceAuditBatch.RequestAttributionForBatch',
+    'PersonaAdmissionDebugScenarios.RequestForBatch',
     'V27CiEvidenceBatch.RunImpactWorldRestore',
     'V27CiEvidenceBatch.RunImpactCrops')
 if ($ExecuteMethod -in @($qaFocusedRegressionEditEntries + $qaFocusedRegressionPlayEntries)) {
@@ -206,6 +310,9 @@ if ($ExecuteMethod -in @($qaFocusedRegressionEditEntries + $qaFocusedRegressionP
     if ($Mode -ne $qaFocusedRegressionExpectedMode -or
         @($PSBoundParameters.Keys | Where-Object { $_ -notin $qaFocusedRegressionParameters }).Count -ne 0) {
         throw 'Focused regression verification requires its exact owned mode without selectors or resume inputs.'
+    }
+    if ($ExecuteMethod -eq 'DungeonStory.World.Editor.GridRenderedPlayerBuild.RunForBatch' -and -not $SerializedStartup) {
+        throw 'Grid Player build requires serialized Editor startup.'
     }
 }
 if ($ExecuteMethod -in @('UiUxAuditCapture.RequestForBatch', 'UiUxAuditCapture.RequestRemainingForBatch')) {
@@ -224,6 +331,8 @@ if ($PSBoundParameters.ContainsKey('SerializedStartup')) {
         ($U0T02Fulfillment -and
         $ExecuteMethod -eq 'FacilityWishlistProcurementCausalProductionEntryDebugScenarios.RunT02FromBatch'))
     $qaSerializedObserverEntry = $Mode -eq 'play' -and $U0E09EnvironmentExposure -and
+        $ExecuteMethod -eq 'DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch'
+    $qaSerializedTerminalDeathEntry = $Mode -eq 'play' -and $TerminalDeathSave -and
         $ExecuteMethod -eq 'DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch'
     $qaSerializedWorldEntry = $Mode -eq 'play' -and $qaSerializedSelectors.Count -eq 0 -and
         $ExecuteMethod -eq 'DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch'
@@ -263,7 +372,7 @@ if ($PSBoundParameters.ContainsKey('SerializedStartup')) {
         -not $qaSerializedNarrativeContextLifetime -and -not $qaSerializedMovementOwnership -and -not $qaSerializedArchitectureCore -and
         -not $qaSerializedFocusedRegression -and
         -not $qaSerializedDestructiveDrain -and
-        ((-not $qaSerializedEntry -and -not $qaSerializedObserverEntry) -or $qaSerializedSelectors.Count -ne 1)) {
+        ((-not $qaSerializedEntry -and -not $qaSerializedObserverEntry -and -not $qaSerializedTerminalDeathEntry) -or $qaSerializedSelectors.Count -ne 1)) {
         throw 'SerializedStartup accepts only explicitly owned serialized verification entries.'
     }
 }
@@ -421,9 +530,10 @@ for ($qaCursor = [IO.DirectoryInfo]::new([IO.Path]::GetDirectoryName($qaOutput))
     }
 }
 if ($ExecuteMethod -notmatch '^[A-Za-z_][A-Za-z0-9_.]+$') { throw 'Invalid execute method.' }
-if ($Mode -ne 'edit' -and $ExecuteMethod -notin $qaFocusedRegressionPlayEntries -and $ExecuteMethod -notin @(
+if ($Mode -ne 'edit' -and $ExecuteMethod -notin $qaRenderedPlayerEntries -and $ExecuteMethod -notin $qaFocusedRegressionPlayEntries -and $ExecuteMethod -notin @(
         'TrainedNarrativeModelPlayModeVerifier.RequestForBatch', 'R80ExtendedPlayModeVerifier.RequestProfilesForBatch', 'R80ExtendedPlayModeVerifier.RequestSoakForBatch', 'R80ExtendedPlayModeVerifier.RequestHistoryRecoveryForBatch', 'R80ExtendedPlayModeVerifier.RequestSaveProfileForBatch', 'R80ExtendedPlayModeVerifier.RequestTraitAnchorRecoveryForBatch', 'R80ExtendedPlayModeVerifier.RequestSkillAnchorRecoveryForBatch',
         'DungeonFullWorldRoundTripPlayModeFacade.RequestIsolatedBatch',
+        'E09EnvironmentExposurePlayModeVerifier.RequestRun',
         'UiUxAuditCapture.RequestForBatch',
         'UiUxAuditCapture.RequestRemainingForBatch',
         'ObserverCompositionClosureDebugScenarios.RequestActualContainerForBatch',
@@ -2081,7 +2191,8 @@ if ($qaFeedColdResume) {
     $qaResumeEnvironment['DUNGEONSTORY_LIVE_NARRATIVE_RESUME_WORLD'] = $qaResumePath
     $qaResumeEnvironment['DUNGEONSTORY_LIVE_NARRATIVE_RESUME_SHA256'] = $qaResumeHash
 }
-$qaLauncherArguments = @('--unity', $UnityExecutable, $qaProject, $ExecuteMethod, $qaOutput, $Mode)
+$qaLaunchKind = if ($Mode -eq 'player') { '--player' } else { '--unity' }
+$qaLauncherArguments = @($qaLaunchKind, $UnityExecutable, $qaProject, $ExecuteMethod, $qaOutput, $Mode)
 if ($SerializedStartup) { $qaLauncherArguments += 'serial-import-job1' }
 Invoke-QAConsoleProcess $qaBinary $qaLauncherArguments (Join-Path $qaBuild 'run') $qaResumeEnvironment
 Write-Output ('UNITY_PROCESS_EXIT=0; evidence=' + $qaOutput)

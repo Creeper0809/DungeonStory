@@ -1,0 +1,200 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a95b2c02d4843db901d726666738184, type: 3}
+  m_Name: DungeonSiteArt
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.DungeonSiteArt
+  material: {fileID: 2100000, guid: 3eb44b9b1e1356642aa73cba75934691, type: 2}
+  undergroundScenery: {fileID: 0}
+  hallway: {fileID: 11400000, guid: f07c700b1d51b7e4f8034b0a78485add, type: 2}
+  wall: {fileID: 11400000, guid: c36488650fff5e5468d5f6c3880586c3, type: 2}
+  floor: {fileID: 11400000, guid: 93ee47c052851a3498337782c013a4c6, type: 2}
+  stair: {fileID: 11400000, guid: 88865d48f1cecd04899ee03018811154, type: 2}
+  entrance: {fileID: 11400000, guid: 2edba297587c237489e87bacdcc549a5, type: 2}
+  surface: {fileID: 11400000, guid: cf25c6f8ac113994091fe89f4094ef4b, type: 2}
+  soil: {fileID: 11400000, guid: 1558425456ce6a34689638cd0ca68334, type: 2}
+  slopedStair: {fileID: 11400000, guid: bd577adc17f7cad41a83fdc432eec4c7, type: 2}
+  slopedStairFootPixels: 8
+  gate: {fileID: 6980234491806387098, guid: 41607f695facb7c4c9d40beb0daba125, type: 3}
+  winch: {fileID: 21300000, guid: 54cea29c0ca705a42954cf271a95be83, type: 3}
+  commandChair: {fileID: 21300000, guid: 18608b8bbf0a10b44bb8df7006f0c4e1, type: 3}
+  barricade: {fileID: 21300000, guid: 9c0748a666ffeb648a3657d3c1745bba, type: 3}
+  openGate: {fileID: -2678942034265693381, guid: aba8074f98ef8154f84e301844210a26, type: 3}
+  nativePixelsPerCell: 64
+  floorWalkDepthPixels: 16
+  surfaceDepthPixels: 24
+  stairLandingHeightCells: 3
+  backdropParallax:
+  - 0.03
+  - 0.12
+  - 0.27
+  - 0.48
+  - 0.76
+  backdropCanopyRelief:
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 3, y: 14}
+  backdropScattering: []
+  skyColor: {r: 0.5647059, g: 0.6745098, b: 0.78039217, a: 1}
+  backdropTrees: {fileID: 11400000, guid: a75c13a9e17a4e8382eaa34e08b4c2f5, type: 2}
+  backdropReliefCells: 10
+  backdropHillSpanCells: 48
+  backdropTreeSpacingCells: 5
+  backdropTreeDensity: 0.72
+  surfaceVariants:
+  - {fileID: 11400000, guid: cf25c6f8ac113994091fe89f4094ef4b, type: 2}
+  - {fileID: 11400000, guid: e8eba8ff34e8fc74c98064304664b2e1, type: 2}
+  - {fileID: 11400000, guid: e701ce2333f8aaa4fbb4ad9bcbbaf675, type: 2}
+  - {fileID: 11400000, guid: 3e4efee2841627a4098b89dd6659ed56, type: 2}
+  - {fileID: 11400000, guid: 4dd99407b184dd2409cf9f5f7efa2bfd, type: 2}
+  - {fileID: 11400000, guid: 88303d5d2deb70642b3d836047fb4bcd, type: 2}
+  - {fileID: 11400000, guid: e467e77a3bc7d224baafd25bfe56ca99, type: 2}
+  - {fileID: 11400000, guid: 591d3a6e8b1bd9749a6c66442c282e44, type: 2}
+  soilVariants:
+  - {fileID: 11400000, guid: 1558425456ce6a34689638cd0ca68334, type: 2}
+  - {fileID: 11400000, guid: d782493eb7cb1c847baf365937c180a6, type: 2}
+  - {fileID: 11400000, guid: 50d7a768ff56b224c8534f46e7b37d42, type: 2}
+  - {fileID: 11400000, guid: b2f0624668fc4d949b9f1648f870295e, type: 2}
+  soilPatternColumns: 2
+  meadowProps:
+  - {fileID: -2181125131451213649, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  - {fileID: 8091597106491429812, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  - {fileID: -2353772368956135805, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  bankProps:
+  - {fileID: 1321331327910625429, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  - {fileID: -2181125131451213649, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  sceneryDensity: 0.38
+  gateBottomPadding: 0
+  backdrop:
+  - {fileID: 5752306751872945187, guid: 46bc4aad6f0f1a04ca0479b899a46fcf, type: 3}
+  - {fileID: -9021481652485147459, guid: bd251d8c7f264d341814189f3f152024, type: 3}
+  - {fileID: -6167796644679281055, guid: ce72db82b21aa91419ba892bd002f803, type: 3}
+  - {fileID: -8914240606672027396, guid: 0ae5611319e96684aa1743a2ea67ee03, type: 3}
+  - {fileID: 3201739938158306485, guid: 544b328281d66b047bb1968232f44761, type: 3}
+  character:
+  - {fileID: -177130652, guid: 268b13836c8af3d408110e228f534b75, type: 3}
+  - {fileID: 129787149, guid: 268b13836c8af3d408110e228f534b75, type: 3}
+  - {fileID: -1793561857, guid: 268b13836c8af3d408110e228f534b75, type: 3}
+  - {fileID: -1441699322, guid: 268b13836c8af3d408110e228f534b75, type: 3}
+  nightBackdropTint: {r: 0.16, g: 0.22, b: 0.38, a: 1}
+  unlitSurfaceTint: {r: 0.32, g: 0.39, b: 0.55, a: 1}
+  interiorLightTint: {r: 1, g: 0.91, b: 0.77, a: 1}
+  wallpaperLightScale: 0.82
+  earthShadeDepth: 4
+  earthContactShade: 0.3
+  subsurfaceBackdropTint: {r: 0.63, g: 0.7, b: 0.7, a: 1}
+  darknessEdgeCells: 0.8
+  darknessClearLight: 22
+  surfaceLighting:
+    enabled: 1
+    moonTint: {r: 0.55, g: 0.7, b: 0.94, a: 1}
+    warmTint: {r: 1, g: 0.73, b: 0.4, a: 1}
+    sunTint: {r: 1, g: 0.88, b: 0.65, a: 1}
+    sunStrength: 0.24
+    daylightWarmth: 0.09
+    daylightContrast: 0.08
+    bloomIntensity: 0.16
+    metalPeak: 1.8
+    moonStrength: 0.3
+    lampStrength: 0.22
+    metalStrength: 0.24
+    glintSeconds: 7
+  atmosphere:
+    enabled: 1
+    distantHaze: 0.24
+    distantSaturation: 0.72
+    sunlight: {r: 0.88, g: 0.8, b: 0.59, a: 1}
+    moonlight: {r: 0.49, g: 0.63, b: 0.87, a: 1}
+    sunOpacity: 0.085
+    moonOpacity: 0.03
+    slope: -0.65
+    spacing: 7.6
+    width: 1.15
+    irregularity: 0.9
+    leafBreakup: 0.65
+    dustDensity: 0.22
+    dustOpacity: 0.5
+    driftSpeed: 0.055
+    sunShadowOpacity: 0.48
+    moonShadowOpacity: 0.24
+  water:
+    shallow: {r: 0.2, g: 0.4, b: 0.44, a: 0.76}
+    deep: {r: 0.07, g: 0.17, b: 0.25, a: 0.88}
+    daylightGlint: {r: 0.65, g: 0.78, b: 0.7, a: 1}
+    moonlightGlint: {r: 0.53, g: 0.67, b: 0.81, a: 1}
+    depthFade: 1.8
+    glintStrength: 0.48
+    rippleLifetime: 0.8
+    rainRadius: 0.17
+    footRadius: 0.38
+    refractionPixels: 1.5
+    wavePixels: 1
+    waveSpeed: 0.65
+    causticStrength: 0.18
+  liquidSurfaces:
+  - fluid: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
+    shallow: {r: 0.2, g: 0.4, b: 0.44, a: 0.76}
+    deep: {r: 0.07, g: 0.17, b: 0.25, a: 0.88}
+  surfaceDetails:
+    dryMinutes: 180
+    waterlineMinutes: 720
+    pathRecoveryMinutes: 14400
+    wearPerStep: 0.025
+    snowPrintMinutes: 90
+    mudPrintMinutes: 40
+    bloodPrintMinutes: 20
+    snowPrint: {r: 0.4, g: 0.51, b: 0.59, a: 0.6}
+    mudPrint: {r: 0.24, g: 0.2, b: 0.18, a: 0.45}
+    bloodPrint: {r: 0.37, g: 0.08, b: 0.09, a: 0.7}
+  landscapeSurfaceRow: 0
+  rain:
+    particleTint: {r: 0.61, g: 0.78, b: 0.91, a: 0.66}
+    mistTint: {r: 0.52, g: 0.67, b: 0.79, a: 0.4}
+    mistHeight: 3.1
+    wind: 0.65
+    fallSpeed: 17
+    particleCellWidth: 0.012
+    particleDensity: 4
+    stormThreshold: 0.75
+    stormDensityMultiplier: 1
+    stormWind: 1.105
+    gustStrength: 0.715
+    gustSeconds: 3
+    stormParticleOpacity: 1
+    stormTrailSeconds: 0
+    stormMistDensity: 1
+    stormMistHeight: 1
+  snow:
+    particleTint: {r: 0.92, g: 0.97, b: 1, a: 0.85}
+    mistTint: {r: 0.73, g: 0.82, b: 0.92, a: 0.52}
+    mistHeight: 3.8
+    wind: 0.32
+    fallSpeed: 1.6
+    particleCellWidth: 0.02
+    particleDensity: 2.8
+    stormThreshold: 0.75
+    stormDensityMultiplier: 3
+    stormWind: 10
+    gustStrength: 6
+    gustSeconds: 1.8
+    stormParticleOpacity: 1.8
+    stormTrailSeconds: 0.012
+    stormMistDensity: 2.2
+    stormMistHeight: 1.5
+  wallpaperColumns:
+  - {fileID: 1407277092662604026, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
+  - {fileID: -2656013242365268318, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
+  - {fileID: 3432460210827052449, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
+  - {fileID: -7884045851307805939, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
+  - {fileID: -8025431927313291187, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
+  wallpaperBaseRows: 16
+  wallpaperCorniceRows: 16

@@ -35,11 +35,11 @@ SAVE_REPORT = (
     "full-world-round-trip-playmode-report.txt"
 )
 MIGRATED_CATALOG = (
-    "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/"
+    "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/"
     "MigratedProducers/MigratedProducerOutcomeContracts.cs"
 )
 MIGRATED_DEFINITION = (
-    "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/"
+    "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/"
     "MigratedProducers/MigratedProducerOutcomeDefinition.cs"
 )
 STABLE_ID = re.compile(r"^[a-z0-9][a-z0-9._:-]*$")
@@ -88,7 +88,7 @@ def binding(
     )
 
 
-BRIDGE = "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/"
+BRIDGE = "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/"
 ENV_RECEIPTS = BRIDGE + "Environment/EnvironmentOutcomeReceipts.cs"
 ENV_ADAPTERS = BRIDGE + "Environment/EnvironmentOutcomeAdapters.cs"
 ENV_DESCRIPTORS = BRIDGE + "Environment/EnvironmentOutcomeDescriptors.cs"

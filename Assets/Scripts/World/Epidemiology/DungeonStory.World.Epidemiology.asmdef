@@ -1,0 +1,6 @@
+{
+  "name": "DungeonStory.World.Epidemiology",
+  "rootNamespace": "DungeonStory.World.Epidemiology",
+  "references": ["DungeonStory.World.Grid"],
+  "autoReferenced": false
+}

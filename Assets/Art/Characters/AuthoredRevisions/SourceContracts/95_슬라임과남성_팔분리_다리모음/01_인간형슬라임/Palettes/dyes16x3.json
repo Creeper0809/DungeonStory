@@ -1,0 +1,553 @@
+{
+  "schema": 1,
+  "name": "Soft pastel shared dyes - all materials - 3 tones v1",
+  "date": "2026-12-01",
+  "status": "shared_game_palette_v1",
+  "color_space": "sRGB 8-bit",
+  "dye_count": 16,
+  "tones_per_dye": 3,
+  "roles_in_order": [
+    "light",
+    "base",
+    "shadow"
+  ],
+  "outline": {
+    "mode": "preserve_existing",
+    "reference_hex": "#1D0B0B",
+    "included_in_three_fabric_colors": false
+  },
+  "source_palette": {
+    "file": "base32.json",
+    "sha256": "664dc3c3bc9cd4b826a520f10585696fa130b71c846c08d48f803bce3c990de0",
+    "modified": false
+  },
+  "rules": {
+    "preserve_source_shading_regions": true,
+    "material": "One shared RGB triplet per dye for cloth, metal, leather and hair_tail; source highlights and folds determine tone IDs.",
+    "palette_limit": "48 dye colors; existing shared32 remains unchanged. Do not quantize these ramps back to shared32.",
+    "interpolation": "discrete lookup, no color interpolation or added dithering",
+    "usage": "The base tone should dominate. Retain authored lighting and folds; do not impose fixed area ratios on existing art.",
+    "original_stocking_rgba": "Original RGBA when dye is -1; optional dye preserves source alpha without dithering."
+  },
+  "dyes": [
+    {
+      "id": "coral_red",
+      "name_ko": "코랄 레드",
+      "lut_row": 0,
+      "colors": {
+        "light": {
+          "hex": "#E0A198",
+          "rgb": [
+            224,
+            161,
+            152
+          ]
+        },
+        "base": {
+          "hex": "#BF797B",
+          "rgb": [
+            191,
+            121,
+            123
+          ]
+        },
+        "shadow": {
+          "hex": "#92546C",
+          "rgb": [
+            146,
+            84,
+            108
+          ]
+        }
+      },
+      "note_ko": "살구빛 밝은 면과 장미빛 그림자"
+    },
+    {
+      "id": "apricot_orange",
+      "name_ko": "살구 오렌지",
+      "lut_row": 1,
+      "colors": {
+        "light": {
+          "hex": "#E8B887",
+          "rgb": [
+            232,
+            184,
+            135
+          ]
+        },
+        "base": {
+          "hex": "#D59A6C",
+          "rgb": [
+            213,
+            154,
+            108
+          ]
+        },
+        "shadow": {
+          "hex": "#A86E5C",
+          "rgb": [
+            168,
+            110,
+            92
+          ]
+        }
+      },
+      "note_ko": "따뜻한 주황 중간톤과 붉은 갈색 그림자"
+    },
+    {
+      "id": "honey_yellow",
+      "name_ko": "허니 옐로",
+      "lut_row": 2,
+      "colors": {
+        "light": {
+          "hex": "#F0D491",
+          "rgb": [
+            240,
+            212,
+            145
+          ]
+        },
+        "base": {
+          "hex": "#D7B867",
+          "rgb": [
+            215,
+            184,
+            103
+          ]
+        },
+        "shadow": {
+          "hex": "#A28C57",
+          "rgb": [
+            162,
+            140,
+            87
+          ]
+        }
+      },
+      "note_ko": "크림빛 밝은 면과 올리브 갈색 그림자"
+    },
+    {
+      "id": "leaf_green",
+      "name_ko": "리프 그린",
+      "lut_row": 3,
+      "colors": {
+        "light": {
+          "hex": "#B6CB92",
+          "rgb": [
+            182,
+            203,
+            146
+          ]
+        },
+        "base": {
+          "hex": "#8EAD74",
+          "rgb": [
+            142,
+            173,
+            116
+          ]
+        },
+        "shadow": {
+          "hex": "#638267",
+          "rgb": [
+            99,
+            130,
+            103
+          ]
+        }
+      },
+      "note_ko": "노란빛 밝은 면과 청록 기운의 그림자"
+    },
+    {
+      "id": "mint_green",
+      "name_ko": "민트 그린",
+      "lut_row": 4,
+      "colors": {
+        "light": {
+          "hex": "#A8CEB6",
+          "rgb": [
+            168,
+            206,
+            182
+          ]
+        },
+        "base": {
+          "hex": "#81B49B",
+          "rgb": [
+            129,
+            180,
+            155
+          ]
+        },
+        "shadow": {
+          "hex": "#56847F",
+          "rgb": [
+            86,
+            132,
+            127
+          ]
+        }
+      },
+      "note_ko": "민트 중간톤과 차분한 청록 그림자"
+    },
+    {
+      "id": "soft_teal",
+      "name_ko": "소프트 청록",
+      "lut_row": 5,
+      "colors": {
+        "light": {
+          "hex": "#9EC4C4",
+          "rgb": [
+            158,
+            196,
+            196
+          ]
+        },
+        "base": {
+          "hex": "#73A3AA",
+          "rgb": [
+            115,
+            163,
+            170
+          ]
+        },
+        "shadow": {
+          "hex": "#517882",
+          "rgb": [
+            81,
+            120,
+            130
+          ]
+        }
+      },
+      "note_ko": "밝은 청록과 푸른 청록 그림자"
+    },
+    {
+      "id": "sky_blue",
+      "name_ko": "스카이 블루",
+      "lut_row": 6,
+      "colors": {
+        "light": {
+          "hex": "#A8C9DD",
+          "rgb": [
+            168,
+            201,
+            221
+          ]
+        },
+        "base": {
+          "hex": "#7EA8C7",
+          "rgb": [
+            126,
+            168,
+            199
+          ]
+        },
+        "shadow": {
+          "hex": "#5B7F9F",
+          "rgb": [
+            91,
+            127,
+            159
+          ]
+        }
+      },
+      "note_ko": "청색을 남긴 밝은 면과 짙은 푸른 그림자"
+    },
+    {
+      "id": "denim_blue",
+      "name_ko": "데님 블루",
+      "lut_row": 7,
+      "colors": {
+        "light": {
+          "hex": "#90ACC7",
+          "rgb": [
+            144,
+            172,
+            199
+          ]
+        },
+        "base": {
+          "hex": "#6E8CAC",
+          "rgb": [
+            110,
+            140,
+            172
+          ]
+        },
+        "shadow": {
+          "hex": "#526584",
+          "rgb": [
+            82,
+            101,
+            132
+          ]
+        }
+      },
+      "note_ko": "푸른 회색 중간톤과 남보라 기운의 그림자"
+    },
+    {
+      "id": "soft_indigo",
+      "name_ko": "소프트 남색",
+      "lut_row": 8,
+      "colors": {
+        "light": {
+          "hex": "#A0A8CE",
+          "rgb": [
+            160,
+            168,
+            206
+          ]
+        },
+        "base": {
+          "hex": "#7D86B3",
+          "rgb": [
+            125,
+            134,
+            179
+          ]
+        },
+        "shadow": {
+          "hex": "#5E638E",
+          "rgb": [
+            94,
+            99,
+            142
+          ]
+        }
+      },
+      "note_ko": "밝은 남색과 보랏빛 그림자"
+    },
+    {
+      "id": "lavender",
+      "name_ko": "라벤더",
+      "lut_row": 9,
+      "colors": {
+        "light": {
+          "hex": "#C3ADD3",
+          "rgb": [
+            195,
+            173,
+            211
+          ]
+        },
+        "base": {
+          "hex": "#A28BBC",
+          "rgb": [
+            162,
+            139,
+            188
+          ]
+        },
+        "shadow": {
+          "hex": "#786E98",
+          "rgb": [
+            120,
+            110,
+            152
+          ]
+        }
+      },
+      "note_ko": "붉은 보라 밝은 면과 푸른 보라 그림자"
+    },
+    {
+      "id": "rose_pink",
+      "name_ko": "로즈 핑크",
+      "lut_row": 10,
+      "colors": {
+        "light": {
+          "hex": "#E0ADC0",
+          "rgb": [
+            224,
+            173,
+            192
+          ]
+        },
+        "base": {
+          "hex": "#C98FA9",
+          "rgb": [
+            201,
+            143,
+            169
+          ]
+        },
+        "shadow": {
+          "hex": "#9D6B89",
+          "rgb": [
+            157,
+            107,
+            137
+          ]
+        }
+      },
+      "note_ko": "장미빛 중간톤과 자주 기운의 그림자"
+    },
+    {
+      "id": "cocoa_brown",
+      "name_ko": "코코아 브라운",
+      "lut_row": 11,
+      "colors": {
+        "light": {
+          "hex": "#C5A58E",
+          "rgb": [
+            197,
+            165,
+            142
+          ]
+        },
+        "base": {
+          "hex": "#A3816D",
+          "rgb": [
+            163,
+            129,
+            109
+          ]
+        },
+        "shadow": {
+          "hex": "#765E59",
+          "rgb": [
+            118,
+            94,
+            89
+          ]
+        }
+      },
+      "note_ko": "따뜻한 갈색 밝은 면과 차분한 적갈색 그림자"
+    },
+    {
+      "id": "sand_beige",
+      "name_ko": "샌드 베이지",
+      "lut_row": 12,
+      "colors": {
+        "light": {
+          "hex": "#DDCBA8",
+          "rgb": [
+            221,
+            203,
+            168
+          ]
+        },
+        "base": {
+          "hex": "#BCA783",
+          "rgb": [
+            188,
+            167,
+            131
+          ]
+        },
+        "shadow": {
+          "hex": "#927C69",
+          "rgb": [
+            146,
+            124,
+            105
+          ]
+        }
+      },
+      "note_ko": "모래색 중간톤과 따뜻한 회갈색 그림자"
+    },
+    {
+      "id": "stone_gray",
+      "name_ko": "스톤 그레이",
+      "lut_row": 13,
+      "colors": {
+        "light": {
+          "hex": "#B8B4B6",
+          "rgb": [
+            184,
+            180,
+            182
+          ]
+        },
+        "base": {
+          "hex": "#959198",
+          "rgb": [
+            149,
+            145,
+            152
+          ]
+        },
+        "shadow": {
+          "hex": "#706E7D",
+          "rgb": [
+            112,
+            110,
+            125
+          ]
+        }
+      },
+      "note_ko": "중성 밝은 면과 보라 기운의 회색 그림자"
+    },
+    {
+      "id": "ivory_white",
+      "name_ko": "아이보리 화이트",
+      "lut_row": 14,
+      "colors": {
+        "light": {
+          "hex": "#F2E6CF",
+          "rgb": [
+            242,
+            230,
+            207
+          ]
+        },
+        "base": {
+          "hex": "#D9CBB1",
+          "rgb": [
+            217,
+            203,
+            177
+          ]
+        },
+        "shadow": {
+          "hex": "#B0A38F",
+          "rgb": [
+            176,
+            163,
+            143
+          ]
+        }
+      },
+      "note_ko": "새하얀 면을 피한 아이보리와 따뜻한 회색 그림자"
+    },
+    {
+      "id": "soft_charcoal",
+      "name_ko": "소프트 블랙",
+      "lut_row": 15,
+      "colors": {
+        "light": {
+          "hex": "#74717B",
+          "rgb": [
+            116,
+            113,
+            123
+          ]
+        },
+        "base": {
+          "hex": "#514E59",
+          "rgb": [
+            81,
+            78,
+            89
+          ]
+        },
+        "shadow": {
+          "hex": "#34323D",
+          "rgb": [
+            52,
+            50,
+            61
+          ]
+        }
+      },
+      "note_ko": "차콜 밝은 면과 먹색 그림자; 검정 원단용"
+    }
+  ],
+  "shared_by": [
+    "cloth",
+    "metal",
+    "leather",
+    "hair_tail"
+  ],
+  "tones_per_material": 3
+}

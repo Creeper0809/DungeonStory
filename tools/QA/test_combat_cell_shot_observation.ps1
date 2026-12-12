@@ -8,18 +8,18 @@ New-Item -ItemType Directory -Path $shotOutput | Out-Null
 Add-Type -AssemblyName Microsoft.CodeAnalysis
 Add-Type -AssemblyName Microsoft.CodeAnalysis.CSharp
 $shotPaths = @(
-    'Assets/Scripts/Services/Foundation/Events/DomainFactValueSyntax.cs',
-    'Assets/Scripts/Services/Foundation/Events/DomainFactContracts.cs',
-    'Assets/Scripts/Services/Foundation/Events/DomainFactDispatcher.cs',
-    'Assets/Scripts/Services/Foundation/PersistentEntityIds.cs',
-    'Assets/Scripts/Services/Foundation/Save/DungeonGameRestoreReport.cs',
-    'Assets/Scripts/Models/Combat/Core/CombatCellShotFact.cs',
-    'Assets/Scripts/Models/Combat/Core/CombatCellShotJournal.cs',
-    'Assets/Scripts/Models/Combat/Core/CharacterCombatCommandModels.cs',
-    'Assets/Scripts/Models/Combat/Core/CharacterCombatCommandAggregateState.cs',
-    'Assets/Scripts/Models/Combat/Core/CharacterCombatCommandPersistence.cs',
-    'Assets/Scripts/Models/Combat/Core/CharacterCombatCommandSaveValidation.cs',
-    'Assets/Scripts/Services/Combat/CombatCellShotSaveJson.cs'
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactValueSyntax.cs',
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactContracts.cs',
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactDispatcher.cs',
+    'Assets/Scripts/old/Services/Foundation/PersistentEntityIds.cs',
+    'Assets/Scripts/old/Services/Foundation/Save/DungeonGameRestoreReport.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CombatCellShotFact.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CombatCellShotJournal.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CharacterCombatCommandModels.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CharacterCombatCommandAggregateState.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CharacterCombatCommandPersistence.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CharacterCombatCommandSaveValidation.cs',
+    'Assets/Scripts/old/Services/Combat/CombatCellShotSaveJson.cs'
 )
 $shotUsings = [Collections.Generic.HashSet[string]]::new()
 $shotMembers = [Collections.Generic.List[string]]::new()
@@ -38,7 +38,7 @@ foreach ($path in $shotPaths) {
     foreach ($using in $root.Usings) { [void]$shotUsings.Add($using.ToString()) }
     foreach ($member in $root.Members) { $shotMembers.Add($member.ToString()) }
 }
-$enumRoot = Read-ShotSource 'Assets/Scripts/Models/Combat/Core/CombatModels.cs'
+$enumRoot = Read-ShotSource 'Assets/Scripts/old/Models/Combat/Core/CombatModels.cs'
 foreach ($name in @('CombatDamageType','CombatFireMode')) {
     $member = @($enumRoot.Members | Where-Object { $_.Identifier.ValueText -eq $name })
     if ($member.Count -ne 1) { throw 'Required exact combat enum missing.' }

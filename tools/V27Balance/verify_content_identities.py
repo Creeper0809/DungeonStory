@@ -25,7 +25,7 @@ RESTORED_R80_MODEL_PATH = (
     "Assets/StreamingAssets/R80/DungeonStoryLlm/DungeonStory-R80-8B-Q4_K_M.gguf"
 )
 BASELINE_PATH = "ProjectSettings/PublishedContentIdentities.json"
-WORK_TYPE_SOURCE_PATH = "Assets/Scripts/Models/Work/WorkTypeId.cs"
+WORK_TYPE_SOURCE_PATH = "Assets/Scripts/old/Models/Work/WorkTypeId.cs"
 ROOT_ASSET_PATH = "Assets/Resources/SO/GameContentCatalog.asset"
 GUID_RE = re.compile(r"[0-9a-f]{32}")
 IDENTIFIER_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")

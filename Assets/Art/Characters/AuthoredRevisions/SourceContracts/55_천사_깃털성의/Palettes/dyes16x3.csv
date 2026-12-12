@@ -1,0 +1,17 @@
+﻿row,id,name,light,base,shadow
+0,coral_red,코랄 레드,#E0A198,#BF797B,#92546C
+1,apricot_orange,살구 오렌지,#E8B887,#D59A6C,#A86E5C
+2,honey_yellow,허니 옐로,#F0D491,#D7B867,#A28C57
+3,leaf_green,리프 그린,#B6CB92,#8EAD74,#638267
+4,mint_green,민트 그린,#A8CEB6,#81B49B,#56847F
+5,soft_teal,소프트 청록,#9EC4C4,#73A3AA,#517882
+6,sky_blue,스카이 블루,#A8C9DD,#7EA8C7,#5B7F9F
+7,denim_blue,데님 블루,#90ACC7,#6E8CAC,#526584
+8,soft_indigo,소프트 남색,#A0A8CE,#7D86B3,#5E638E
+9,lavender,라벤더,#C3ADD3,#A28BBC,#786E98
+10,rose_pink,로즈 핑크,#E0ADC0,#C98FA9,#9D6B89
+11,cocoa_brown,코코아 브라운,#C5A58E,#A3816D,#765E59
+12,sand_beige,샌드 베이지,#DDCBA8,#BCA783,#927C69
+13,stone_gray,스톤 그레이,#B8B4B6,#959198,#706E7D
+14,ivory_white,아이보리 화이트,#F2E6CF,#D9CBB1,#B0A38F
+15,soft_charcoal,소프트 블랙,#74717B,#514E59,#34323D

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebe188fb387499cbf40babbfe62d189, type: 3}
+  m_Name: Finite engineer supplies
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.RaiderSupplySO
+  provisions:
+  - invader: {fileID: 11400000, guid: c6511e76c6772d249912fa06c2f7339a, type: 2}
+    item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    unitsPerMember: 12
+  - invader: {fileID: 11400000, guid: d190de39df8bac649b57eef2f3962569, type: 2}
+    item: {fileID: 11400000, guid: ebab08f2c752c114898e6e3b97480082, type: 2}
+    unitsPerMember: 12
+  - invader: {fileID: 11400000, guid: c6511e76c6772d249912fa06c2f7339a, type: 2}
+    item: {fileID: 11400000, guid: e0184e91c1139744dad2669db0ddb599, type: 2}
+    unitsPerMember: 12

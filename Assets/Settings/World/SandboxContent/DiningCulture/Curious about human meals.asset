@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b11dda7a302442d1ac7fadfc20f0fe91, type: 3}
+  m_Name: Curious about human meals
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Quests.Integration.ResidentMoodEffectSO
+  id: mood:human-meal-curiosity
+  displayName: "\uC778\uAC04\uC758 \uC2DD\uC0AC\uB97C \uAD6C\uACBD\uD568"
+  amount: 0.06
+  seconds: 120

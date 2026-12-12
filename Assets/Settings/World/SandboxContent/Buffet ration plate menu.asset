@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c47aca931cad43d38b69bc2481b699eb, type: 3}
+  m_Name: Buffet ration plate menu
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.DiningMenuSO
+  id: buffet-ration-plate
+  recipe: {fileID: 11400000, guid: 4d14a88aa3064ee5b6cc1c7c2f55ba10, type: 2}
+  price: 2
+  eatSeconds: 2

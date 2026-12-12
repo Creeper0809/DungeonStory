@@ -1,0 +1,297 @@
+{
+  "nativeExports": [
+    {
+      "id": "human-female94",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/94_기본체형_다리모음_발유지/01_다리모음_발유지_기본체형.aseprite",
+      "copy": "SourceCopies/human-female94/01_다리모음_발유지_기본체형.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "human-female94-outfit",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/94_기본체형_다리모음_발유지/02_다리모음_티셔츠코디.aseprite",
+      "copy": "SourceCopies/human-female94-outfit/02_다리모음_티셔츠코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "beastfolk-male96-basic",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/96_남성_어깨와옷윤곽/01_남성_기본/01_기본체형.aseprite",
+      "copy": "SourceCopies/beastfolk-male96-basic/01_기본체형.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "beastfolk-male96-basic-outfit",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/96_남성_어깨와옷윤곽/01_남성_기본/02_코디.aseprite",
+      "copy": "SourceCopies/beastfolk-male96-basic-outfit/02_코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "demon-female",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/103_악마뿔_머리윗면_부착정렬/02_악마_공용코디.aseprite",
+      "copy": "SourceCopies/demon-female/02_악마_공용코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "goblin-female",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/104_고블린_공용바디/01_고블린_공용코디.aseprite",
+      "copy": "SourceCopies/goblin-female/01_고블린_공용코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "demon-male",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/106_남성3종_눈수정/01_남성_기본/01_악마_코디.aseprite",
+      "copy": "SourceCopies/demon-male/01_악마_코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "demon-male-slim106",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/106_남성3종_눈수정/02_남성_slim/01_악마_코디.aseprite",
+      "copy": "SourceCopies/demon-male-slim106/01_악마_코디.aseprite",
+      "canvas": [
+        128,
+        96
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "goblin-male",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/106_남성3종_눈수정/01_남성_기본/02_고블린_코디.aseprite",
+      "copy": "SourceCopies/goblin-male/02_고블린_코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "goblin-male-slim106",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/106_남성3종_눈수정/02_남성_slim/02_고블린_코디.aseprite",
+      "copy": "SourceCopies/goblin-male-slim106/02_고블린_코디.aseprite",
+      "canvas": [
+        128,
+        96
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "slime-male",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/106_남성3종_눈수정/01_남성_기본/03_슬라임_코디.aseprite",
+      "copy": "SourceCopies/slime-male/03_슬라임_코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "slime-male-slim106",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/106_남성3종_눈수정/02_남성_slim/03_슬라임_코디.aseprite",
+      "copy": "SourceCopies/slime-male-slim106/03_슬라임_코디.aseprite",
+      "canvas": [
+        128,
+        96
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "slime-female95",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/01_기본체형.aseprite",
+      "copy": "SourceCopies/slime-female95/01_기본체형.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "slime-female95-outfit",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/02_코디.aseprite",
+      "copy": "SourceCopies/slime-female95-outfit/02_코디.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    },
+    {
+      "id": "slime-blob89",
+      "original": "Z:/01_Project/01_Aseprite/작업물_모음/89_일반슬라임_흑백과피부염색/01_일반슬라임_흑백.aseprite",
+      "copy": "SourceCopies/slime-blob89/01_일반슬라임_흑백.aseprite",
+      "canvas": [
+        128,
+        128
+      ],
+      "nativeCompositeVerified": true
+    }
+  ],
+  "sourcePartDifferences": [
+    {
+      "native": "slime-female95",
+      "layer": "Body",
+      "changedPixels": 9
+    }
+  ],
+  "checks": [
+    {
+      "id": "human-female",
+      "layers": 3,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "beastfolk-female",
+      "layers": 3,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "human-male",
+      "layers": 4,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "beastfolk-male",
+      "layers": 3,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "demon-female",
+      "layers": 7,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "goblin-female",
+      "layers": 6,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "demon-male",
+      "layers": 7,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "goblin-male",
+      "layers": 6,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "slime-male",
+      "layers": 6,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "slime-female",
+      "layers": 2,
+      "outfits": 3,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "slime-young-female",
+      "layers": 2,
+      "outfits": 0,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "slime-young-male",
+      "layers": 2,
+      "outfits": 0,
+      "fullCanvas": true,
+      "binaryAlpha": true,
+      "paletteDataValid": true
+    },
+    {
+      "id": "human-female",
+      "originalNativeCompositeDifferencePixels": 0
+    },
+    {
+      "id": "beastfolk-male",
+      "originalNativeCompositeDifferencePixels": 0
+    },
+    {
+      "id": "demon-female",
+      "originalNativeCompositeDifferencePixels": 0
+    },
+    {
+      "id": "goblin-female",
+      "originalNativeCompositeDifferencePixels": 0
+    },
+    {
+      "id": "demon-male",
+      "originalNativeCompositeDifferencePixels": 0
+    },
+    {
+      "id": "goblin-male",
+      "originalNativeCompositeDifferencePixels": 0
+    }
+  ],
+  "notes": [
+    "Native documents were copied byte-for-byte and exported without source writes.",
+    "Slime -1 selects neutral grayscale RGBA; material4 uses one Hair dye row for body/head.",
+    "95/89 native grayscale208/147/118 -> tone0/1/2; ink7,contour61,gloss245 remain fixed.",
+    "106 slime shared32 labels6/27/26 -> tone0/1/2; other contours/glints remain fixed, Eyes retain RGB.",
+    "Female beastfolk head/tail retain existing authored textures; latest94 torso/clothes replace old revisions.",
+    "Male human uses 106 Shared uncolored human head; male beastfolk uses latest96 native head/back.",
+    "Hidden independent hands remain in SourceCopies and are not forced visible.",
+    "106 slim native and contracts are preserved only; runtime uses128x128 basic.",
+    "Unchanged garments including underwear are inherited by the Unity importer; this manifest replaces only Shirt/Trousers/Shoes.",
+    "Clothing layer data order is Shoes20/Trousers21/Shirt22, matching authored clothing overlap; armor/outerwear remain above these layers.",
+    "Female95 native Body contains the visible gel floor at y120..123,x31..82; no reference or hidden layer was composited.",
+    "106 slime neutrality is an intentional generated color conversion, not byte-identical color preservation; original colored native and Shared/Species contracts remain archived."
+  ]
+}

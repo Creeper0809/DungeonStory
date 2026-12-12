@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Inventory",
+  "rootNamespace": "DungeonStory.World.Inventory",
+  "references": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

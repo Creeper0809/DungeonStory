@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c938462c3d54402b9aafad0a8a6d03b, type: 3}
+  m_Name: Stimulant treatment
+  m_EditorClassIdentifier: DungeonStory.World.Medicine::DungeonStory.World.Content.SurgerySO
+  stages: []
+  id: treatment:stimulant
+  displayName: "\uAC01\uC131\uC81C \uD22C\uC5EC"
+  workSeconds: 6
+  baseSuccess: 1
+  operatorSpeed: {fileID: 0}
+  operatorSuccess: {fileID: 0}
+  effect: {fileID: 11400000, guid: 5f51c0acd5ea6ac43946f40ff34491c4, type: 2}
+  requiredItemCount: 1
+  isFieldAid: 0
+  bedsideCare: 0

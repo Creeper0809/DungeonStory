@@ -93,6 +93,39 @@ class CallerBindingTests(unittest.TestCase):
         manifest = json.loads((bundle / 'manifest.json').read_bytes())
         entry = next(value for value in manifest['supportFiles'] if value['file'] == 'r80_game_bridge.py')
         self.assertEqual(entry['sha256'], hashlib.sha256((bundle / entry['file']).read_bytes()).hexdigest())
+        self.assertEqual((bundle / entry['file']).read_bytes(), Path(__file__).with_name('r80_game_bridge.py').read_bytes())
+
+    def test_trace_write_keeps_full_payload_and_preserves_existing_evidence(self):
+        message = '  공개 사실\n원문 공백과 "인용", 😀를 보존한다.\r\n'
+        payload = dict(messages=[dict(role='user', content=message)],
+                       schema=dict(type='object', properties=dict(name=dict(type='string'))),
+                       constraint=dict(outputRepair=False), values=[None, True, -0.0, 1.25])
+        original = deepcopy(payload)
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'selection-input.json'
+            bridge.write(path, payload)
+            raw = path.read_bytes()
+            captured = json.loads(raw)
+            self.assertEqual(captured, original)
+            self.assertEqual(captured['messages'][0]['content'], message)
+            self.assertEqual(payload, original)
+            self.assertNotIn(b'\n', raw)
+            self.assertIn('공개 사실'.encode('utf8'), raw)
+            with self.assertRaises(FileExistsError):
+                bridge.write(path, dict(replacement=True))
+            self.assertEqual(path.read_bytes(), raw)
+
+    def test_trace_write_surfaces_invalid_json_values(self):
+        cycle = []
+        cycle.append(cycle)
+        cases = [('unsupported', {'value': object()}, TypeError),
+                 ('cycle', cycle, ValueError),
+                 ('surrogate', ['prefix', '\ud800'], UnicodeEncodeError)]
+        with TemporaryDirectory() as temporary:
+            for name, payload, failure in cases:
+                with self.subTest(name=name), self.assertRaises(failure):
+                    bridge.write(Path(temporary) / (name + '.json'), payload)
+        self.assertIs(cycle[0], cycle)
 
     def test_trait_number_exception_uses_only_the_exact_authoritative_name(self):
         from live_module_selection_contract import has_unbound_authored_number as invalid

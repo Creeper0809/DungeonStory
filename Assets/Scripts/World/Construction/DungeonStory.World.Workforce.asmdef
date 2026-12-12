@@ -1,0 +1,18 @@
+{
+  "name": "DungeonStory.World.Workforce",
+  "rootNamespace": "DungeonStory.World.Construction",
+  "references": [
+    "DungeonStory.World.Construction",
+    "DungeonStory.World.Facilities",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.FacilityNetworks",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Hauling",
+    "DungeonStory.World.Custody",
+    "DungeonStory.World.Defense"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

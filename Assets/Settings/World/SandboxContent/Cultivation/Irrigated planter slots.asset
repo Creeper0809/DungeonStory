@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5dd56fb688e4237934bca6c9e9b337c, type: 3}
+  m_Name: Irrigated planter slots
+  m_EditorClassIdentifier: DungeonStory.World.Cultivation.Authoring::DungeonStory.World.Content.CultivationSiteSO
+  facility: {fileID: 11400000, guid: fea3767a56ff0fd4b8812a7fe1bfccb0, type: 2}
+  slots:
+  - key: slot-1
+    offset: {x: 0, y: 0}
+    crops:
+    - {fileID: 11400000, guid: c05837983897f8f42858b391960a8170, type: 2}
+    - {fileID: 11400000, guid: 905707d82430dde4faa097b1090087e2, type: 2}
+  - key: slot-2
+    offset: {x: 1, y: 0}
+    crops:
+    - {fileID: 11400000, guid: c05837983897f8f42858b391960a8170, type: 2}
+    - {fileID: 11400000, guid: 905707d82430dde4faa097b1090087e2, type: 2}
+  - key: slot-3
+    offset: {x: 2, y: 0}
+    crops:
+    - {fileID: 11400000, guid: c05837983897f8f42858b391960a8170, type: 2}
+    - {fileID: 11400000, guid: 905707d82430dde4faa097b1090087e2, type: 2}
+  usesPipeWater: 1
+  autoWater: 1
+  harvestOnGround: 0

@@ -32,9 +32,9 @@
 
 구현 위치:
 
-- `Assets/Scripts/Services/Buildings/SO/BuildingSO.cs`
-- `Assets/Scripts/Models/Buildings/Core/BuildingAbilityContracts.cs`
-- `Assets/Scripts/Services/Buildings/Abilities/BuildingAbilityHandlers.cs`
+- `Assets/Scripts/old/Services/Buildings/SO/BuildingSO.cs`
+- `Assets/Scripts/old/Models/Buildings/Core/BuildingAbilityContracts.cs`
+- `Assets/Scripts/old/Services/Buildings/Abilities/BuildingAbilityHandlers.cs`
 
 ```mermaid
 flowchart LR
@@ -73,9 +73,9 @@ flowchart LR
 
 구현 위치:
 
-- `Assets/Scripts/Models/Economy/Content/ItemDefinitionSO.cs`
-- `Assets/Scripts/Services/Items/ItemDefinitionCatalog.cs`
-- `Assets/Scripts/Services/Items/WorldItemRepository.cs`
+- `Assets/Scripts/old/Models/Economy/Content/ItemDefinitionSO.cs`
+- `Assets/Scripts/old/Services/Items/ItemDefinitionCatalog.cs`
+- `Assets/Scripts/old/Services/Items/WorldItemRepository.cs`
 
 ### 실제 효과
 
@@ -103,8 +103,8 @@ flowchart LR
 
 구현 위치:
 
-- `Assets/Scripts/Models/Work/WorkTypeId.cs`
-- `Assets/Scripts/Services/Character/Work/WorkExecutionRegistry.cs`
+- `Assets/Scripts/old/Models/Work/WorkTypeId.cs`
+- `Assets/Scripts/old/Services/Character/Work/WorkExecutionRegistry.cs`
 
 ```mermaid
 flowchart TD

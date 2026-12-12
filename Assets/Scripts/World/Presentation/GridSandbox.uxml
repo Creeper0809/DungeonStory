@@ -1,0 +1,546 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="GridSandbox.uss" />
+  <ui:Style src="GridPlayHud.uss" />
+  <ui:VisualElement name="conversation-bubbles" class="conversation-bubbles" picking-mode="Ignore" />
+  <ui:Label name="calendar-clock" picking-mode="Ignore" />
+  <ui:VisualElement name="colony-hud" picking-mode="Ignore">
+    <ui:VisualElement name="colonist-strip">
+      <ui:ScrollView mode="Horizontal" horizontal-scroller-visibility="Auto" vertical-scroller-visibility="Hidden"><ui:VisualElement name="colonist-cards" /></ui:ScrollView>
+      <ui:Label name="population-count" />
+    </ui:VisualElement>
+    <ui:ScrollView name="resource-list" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="resource-rows" /></ui:ScrollView>
+    <ui:VisualElement name="hud-alerts"><ui:Label name="colony-alert" /><ui:ScrollView name="event-notifications" mode="Vertical" horizontal-scroller-visibility="Hidden" /></ui:VisualElement>
+  </ui:VisualElement>
+  <ui:VisualElement name="toolbar" class="toolbar">
+    <ui:VisualElement class="hud-primary">
+      <ui:VisualElement class="hud-primary-group">
+        <ui:Button name="work-board-open" text="업무" />
+        <ui:Button name="facility-panel" text="건설" />
+        <ui:Button name="orders-open" text="명령" />
+        <ui:Button name="world-map-open" text="월드맵" />
+      </ui:VisualElement>
+      <ui:Foldout name="trade-panel" text="교역" value="false">
+        <ui:VisualElement name="trade-card">
+          <ui:VisualElement class="trade-titlebar">
+            <ui:VisualElement class="trade-title-rule" picking-mode="Ignore" />
+            <ui:Label text="교역소" class="trade-title" />
+            <ui:VisualElement class="trade-title-rule" picking-mode="Ignore" />
+            <ui:Button name="trade-close" text="닫기" />
+          </ui:VisualElement>
+          <ui:ScrollView name="trade-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:VisualElement class="trade-banner">
+              <ui:VisualElement class="trade-wagon" picking-mode="Ignore" />
+              <ui:VisualElement class="trade-visit">
+                <ui:VisualElement class="trade-line trade-visit-head">
+                  <ui:VisualElement class="trade-choice trade-caravan-choice">
+                    <ui:DropdownField name="trade-caravan" tooltip="방문할 상단 선택" class="trade-select" />
+                    <ui:VisualElement class="trade-chevron" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                  <ui:Label name="trade-state" class="trade-state" />
+                </ui:VisualElement>
+                <ui:VisualElement class="trade-line trade-visit-actions">
+                  <ui:Button name="trade-arrive" text="입구를 골라 호출" />
+                  <ui:Button name="trade-depart" text="상단 보내기" tooltip="아직 인계하지 않은 납품은 취소됩니다." />
+                </ui:VisualElement>
+              </ui:VisualElement>
+              <ui:VisualElement class="trade-wallet">
+                <ui:Label text="금고 잔액" class="trade-caption" />
+                <ui:Label name="trade-balance" class="trade-balance" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="trade-columns">
+              <ui:VisualElement class="trade-column trade-entry">
+                <ui:Label text="거래 주문" class="trade-heading" />
+                <ui:VisualElement class="trade-field-row">
+                  <ui:Label text="거래 품목" class="trade-field-label" />
+                  <ui:VisualElement class="trade-choice">
+                    <ui:DropdownField name="trade-offer" tooltip="거래 품목 선택" class="trade-select" />
+                    <ui:VisualElement class="trade-chevron" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="trade-field-row trade-source-row">
+                  <ui:Label text="출고 창고" class="trade-field-label" />
+                  <ui:VisualElement class="trade-choice">
+                    <ui:DropdownField name="trade-source" tooltip="출고 창고 선택" class="trade-select" />
+                    <ui:VisualElement class="trade-chevron" picking-mode="Ignore" />
+                  </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="trade-field-row trade-stepper">
+                  <ui:Label text="수량" class="trade-field-label" />
+                  <ui:Button name="trade-quantity-minus" text="−" tooltip="수량 줄이기" />
+                  <ui:IntegerField name="trade-units" value="1" tooltip="주문 수량" />
+                  <ui:Button name="trade-quantity-plus" text="+" tooltip="수량 늘리기" />
+                </ui:VisualElement>
+                <ui:Label name="trade-stock" class="trade-stock" />
+              </ui:VisualElement>
+              <ui:VisualElement class="trade-column trade-settlement">
+                <ui:Label text="거래 명세" class="trade-heading" />
+                <ui:VisualElement class="trade-line trade-sum">
+                  <ui:Label text="개당 가격" class="trade-caption" />
+                  <ui:Label name="trade-price" class="trade-price" />
+                </ui:VisualElement>
+                <ui:VisualElement class="trade-line trade-sum trade-grand-total">
+                  <ui:Label text="주문 금액" />
+                  <ui:Label name="trade-total" class="trade-total" />
+                </ui:VisualElement>
+                <ui:VisualElement class="trade-shipment">
+                  <ui:Label name="trade-progress-text" class="trade-progress-caption" />
+                  <ui:VisualElement class="trade-progress-track">
+                    <ui:VisualElement name="trade-progress-fill" />
+                  </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Button name="trade-order" text="거래" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="trade-hint" class="trade-hint" />
+            <ui:Label name="trade-result" class="trade-result" />
+          </ui:ScrollView>
+        </ui:VisualElement>
+      </ui:Foldout>
+      <ui:VisualElement class="hud-primary-group hud-actions">
+        <ui:Button name="map-tools-toggle" text="구획" />
+        <ui:VisualElement name="time-controls">
+        <ui:Button name="pause" text="Ⅱ" tooltip="일시 정지" />
+        <ui:Button name="speed1" text="1×" />
+        <ui:Button name="speed3" text="3×" />
+        <ui:Button name="speed4" text="4×" />
+        </ui:VisualElement>
+        <ui:Foldout name="game-menu" text="메뉴" value="false" class="inspector-section">
+          <ui:Button name="save" text="저장" />
+          <ui:Button name="load" text="불러오기" />
+        </ui:Foldout>
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="tools world-tools">
+      <ui:Button name="select" text="선택" />
+      <ui:Button name="single" text="한 칸" class="sandbox-only" />
+      <ui:Button name="wide" text="두 칸" class="sandbox-only" />
+      <ui:Button name="corner" text="ㄱ자" class="sandbox-only" />
+      <ui:Button name="utility" text="설비" class="sandbox-only" />
+      <ui:Button name="remove" text="철거" />
+      <ui:Button name="floor" text="바닥" />
+      <ui:Button name="wall" text="벽" />
+      <ui:Button name="roof" text="지붕" />
+      <ui:Button name="door" text="문" />
+      <ui:Button name="open-door" text="문 열기" />
+      <ui:DropdownField name="door-blueprint" label="문 종류" class="facility-type" />
+      <ui:DropdownField name="door-profile" label="통행 규칙" class="facility-type" />
+      <ui:LongField name="door-access" label="출입 권한" value="0" class="facility-number sandbox-only" />
+    </ui:VisualElement>
+    <ui:VisualElement class="tools world-tools sandbox-only">
+      <ui:Button name="heater" text="가열" />
+      <ui:Button name="cooler" text="냉각" />
+      <ui:Button name="smoke" text="연기" />
+      <ui:Button name="toxic" text="유독 가스" />
+      <ui:Button name="vent" text="환기" />
+      <ui:Button name="lamp" text="조명" />
+      <ui:Button name="clear-source" text="발생원 제거" />
+      <ui:Button name="cold" text="실외 −10°C" />
+      <ui:Button name="mild" text="실외 20°C" />
+    </ui:VisualElement>
+    <ui:VisualElement class="tools world-tools sandbox-only">
+      <ui:DropdownField name="source-channel" label="발생원" class="facility-type" />
+      <ui:FloatField name="source-rate" label="발생량" value="1" class="facility-number" />
+      <ui:IntegerField name="source-radius" label="반경" value="0" class="facility-number" />
+      <ui:Button name="place-channel-source" text="발생원 배치" />
+      <ui:DropdownField name="gas-channel" label="가스" class="facility-type" />
+      <ui:Button name="show-gas-channel" text="분포 보기" />
+      <ui:FloatField name="outside-gas-value" label="실외" value="0" class="facility-number" />
+      <ui:Button name="set-outside-gas" text="실외 농도 적용" />
+    </ui:VisualElement>
+    <ui:Label name="preservation-notice" class="preservation-notice" enable-rich-text="false" />
+    <ui:Label name="environment" class="environment world-tools sandbox-only" />
+    <ui:VisualElement class="tools world-tools">
+      <ui:DropdownField name="mover-profile" label="이동 대상" class="facility-type sandbox-only" />
+      <ui:Button name="place-mover" text="대상 배치" class="sandbox-only" />
+      <ui:Button name="move-to" text="목적지 지정" class="sandbox-only" />
+      <ui:Button name="stairs" text="계단 연결" />
+      <ui:Button name="slope-right" text="경사 계단 ↗" />
+      <ui:Button name="slope-left" text="경사 계단 ↖" />
+      <ui:Button name="elevator" text="승강기 연결" />
+      <ui:Button name="portal" text="차원문 연결" />
+      <ui:Button name="remove-link" text="연결 해제" />
+      <ui:Label name="movement" class="sandbox-only" />
+    </ui:VisualElement>
+    <ui:VisualElement name="debug-tools" class="tools world-tools">
+      <ui:Label text="환경 조정" />
+      <ui:Button name="debug-temperature" text="온도" />
+      <ui:Button name="debug-smoke" text="연기" />
+      <ui:Button name="debug-toxic" text="유독 가스" />
+      <ui:Button name="debug-light" text="빛" />
+      <ui:Button name="debug-plus1" text="+1" />
+      <ui:Button name="debug-plus10" text="+10" />
+      <ui:Button name="debug-plus100" text="+100" />
+    </ui:VisualElement>
+    <ui:VisualElement name="orders-panel">
+      <ui:VisualElement class="tools"><ui:Label text="명령" class="orders-heading" /><ui:Button name="orders-close" text="×" /></ui:VisualElement>
+      <ui:ScrollView name="orders-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="orders-tiles" /></ui:ScrollView>
+    </ui:VisualElement>
+    <ui:VisualElement name="selection-command-bar">
+      <ui:VisualElement name="resident-command-buttons" />
+      <ui:VisualElement name="facility-command-buttons">
+        <ui:Button name="facility-remove" text="철거" />
+        <ui:Button name="facility-cancel" text="건설 취소" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:ScrollView name="facility-controls" class="facility-controls" mode="Vertical" horizontal-scroller-visibility="Hidden">
+      <ui:VisualElement class="tools inspector-heading">
+        <ui:VisualElement name="selection-title">
+        <ui:Label name="selection-name" enable-rich-text="false" />
+        <ui:Label name="selection-summary" class="selection-summary" enable-rich-text="false" />
+        </ui:VisualElement>
+        <ui:Button name="facility-close" text="×" />
+      </ui:VisualElement>
+      <ui:VisualElement class="inspector-actions">
+      <ui:VisualElement name="character-orders" />
+      <ui:VisualElement name="selection-actions" class="tools">
+        <ui:Button name="facility-inspect" text="선택" />
+        <ui:Button name="facility-next" text="대상 전환" />
+      </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement name="door-settings" style="display: none;">
+        <ui:DropdownField name="door-admission" label="출입" />
+        <ui:Label name="door-legacy" class="status" />
+        <ui:ScrollView name="door-residents" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+        <ui:Label name="door-error" class="status" />
+      </ui:VisualElement>
+      <ui:VisualElement name="inspect-tabs" />
+      <ui:VisualElement name="inspect-pages" />
+      <ui:Foldout name="construction-options" text="새 시설" value="true" class="inspector-section">
+        <ui:VisualElement name="build-categories" />
+        <ui:ScrollView name="build-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="build-tiles" /></ui:ScrollView>
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="facility-definition" class="facility-type sandbox-only" />
+          <ui:Button name="facility-rotate" text="방향: 오른쪽" />
+          <ui:Button name="facility-preview" text="배치 확인" />
+          <ui:Button name="facility-place" text="착공" />
+        </ui:VisualElement>
+      </ui:Foldout>
+      <ui:VisualElement name="shelf-settings" class="tools">
+        <ui:DropdownField name="shelf-item" label="판매품" class="facility-type" />
+        <ui:IntegerField name="shelf-target" label="목표 수량" class="facility-number" tooltip="0으로 설정하면 보충을 중지합니다." />
+        <ui:Button name="shelf-apply" text="적용" />
+      </ui:VisualElement>
+      <ui:VisualElement name="cultivation-settings" style="display: none;">
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="cultivation-slot" label="상세 슬롯" class="facility-type" />
+          <ui:DropdownField name="cultivation-crop" label="작물" class="facility-type" />
+          <ui:Toggle name="cultivation-repeat" label="반복 파종" value="true" />
+          <ui:Button name="cultivation-apply" text="계획 적용" />
+          <ui:Button name="cultivation-clear" text="현재 식물 제거" tooltip="상세 슬롯의 현재 식물만 제거합니다. 선택한 슬롯의 계획은 계획 적용으로 함께 변경합니다." />
+        </ui:VisualElement>
+        <ui:VisualElement class="tools">
+          <ui:Button name="cultivation-select-all" text="슬롯 전체 선택" />
+          <ui:Button name="cultivation-select-none" text="선택 해제" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cultivation-slot-checks" class="tools" />
+        <ui:Label name="cultivation-selection-status" class="status" />
+        <ui:Label name="cultivation-status" class="status" />
+        <ui:Label name="cultivation-message" class="status" />
+      </ui:VisualElement>
+      <ui:VisualElement name="cooling-settings" style="display: none;">
+        <ui:VisualElement class="tools">
+          <ui:DoubleField name="cooling-target" label="목표 온도 ℃" class="facility-number" />
+          <ui:Button name="cooling-apply" text="목표 적용" />
+        </ui:VisualElement>
+        <ui:Label name="cooling-status" class="status" />
+        <ui:Label name="cooling-message" class="status" />
+      </ui:VisualElement>
+      <ui:VisualElement name="drainage-settings">
+        <ui:VisualElement class="tools">
+          <ui:DoubleField name="drainage-start" label="가동 수위 %" class="facility-number" />
+          <ui:DoubleField name="drainage-stop" label="정지 수위 %" class="facility-number" />
+          <ui:Button name="drainage-apply" text="적용" />
+        </ui:VisualElement>
+        <ui:Label name="drainage-status" class="status" />
+        <ui:Label name="drainage-message" class="status" />
+      </ui:VisualElement>
+      <ui:VisualElement name="production-settings">
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="production-recipe-choice" label="생산품" class="facility-type" />
+          <ui:Label name="production-recipe" class="status" />
+          <ui:IntegerField name="production-units" label="수량" class="facility-number" />
+          <ui:Button name="facility-production-add" text="주문 추가" />
+          <ui:Button name="facility-production-cancel" text="현재 주문 취소" />
+        </ui:VisualElement>
+        <ui:Label name="production-status" class="status" />
+        <ui:ScrollView name="production-waiting" mode="Vertical">
+          <ui:Label name="production-queue" class="status" />
+        </ui:ScrollView>
+      </ui:VisualElement>
+      <ui:VisualElement name="research-settings">
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="research-project" label="연구 과제" class="facility-type" />
+          <ui:Button name="facility-research-add" text="연구 예약" />
+          <ui:Button name="facility-research-earlier" text="앞으로" />
+          <ui:Button name="facility-research-later" text="뒤로" />
+          <ui:Button name="facility-research-remove" text="예약 취소" />
+        </ui:VisualElement>
+        <ui:Label name="research-status" class="status" />
+        <ui:Label name="research-queue" class="status" />
+      </ui:VisualElement>
+      <ui:Foldout name="resident-sleep" text="잠자리 · 가족" value="false">
+        <ui:Label name="resident-sleep-status" class="status" enable-rich-text="false" />
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="resident-sleep-place" label="수면 시설" class="facility-type" />
+          <ui:Button name="facility-sleep-assign" text="배정" />
+          <ui:Button name="facility-sleep-clear" text="배정 해제" />
+        </ui:VisualElement>
+        <ui:Label name="resident-pregnancy" class="status" enable-rich-text="false" />
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="resident-romance-other" label="관계 조회" class="facility-type" tooltip="함께 지낸 기록을 볼 상대 주민" />
+          <ui:Label name="resident-romance-history" class="status" enable-rich-text="false" />
+        </ui:VisualElement>
+      </ui:Foldout>
+      <ui:VisualElement name="facility-staff-settings" class="tools">
+        <ui:Label name="facility-staff-mode" class="status" />
+        <ui:Button name="facility-staff-auto" text="고정 해제" tooltip="이 시설의 일감을 허용한 주민이 다시 나눠 맡습니다." />
+      </ui:VisualElement>
+      <ui:VisualElement name="dining-settings">
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="dining-menu" label="요리" class="facility-type" />
+          <ui:IntegerField name="dining-price" label="판매가" class="facility-number" />
+          <ui:Button name="facility-dining-list" text="판매가 적용" tooltip="선택한 요리를 이 가격에 판매합니다." />
+          <ui:Button name="facility-dining-unlist" text="판매 중지" />
+          <ui:DropdownField name="dining-cook" label="담당자" class="facility-type" />
+          <ui:Button name="facility-dining-cook" text="조리사 고정" />
+        </ui:VisualElement>
+        <ui:VisualElement name="buffet-plan" class="tools">
+          <ui:Label text="뷔페 조리" class="buffet-title" />
+          <ui:IntegerField name="buffet-start" label="이하일 때 보충" class="facility-number" tooltip="완성 수량이 이 값 이하가 되면 보충을 시작합니다. 0부터 목표 수량보다 작은 값까지 입력하세요." />
+          <ui:IntegerField name="buffet-target" label="목표 수량" class="facility-number" tooltip="조리 중인 분량을 포함해 이 수량까지 보충합니다." />
+          <ui:Button name="facility-buffet-apply" text="적용" tooltip="선택한 요리를 이 뷔페에서 보충할 요리로 지정합니다." />
+          <ui:Button name="facility-buffet-cancel" text="보충 중지" tooltip="이 뷔페의 조리를 멈추고 예약한 재료를 돌려놓습니다. 조리 설정을 적용하면 보충을 재개합니다." />
+          <ui:Label name="buffet-counts" />
+        </ui:VisualElement>
+        <ui:Label name="dining-status" class="status" />
+      </ui:VisualElement>
+      <ui:VisualElement class="tools">
+        <ui:Label name="raid-notice" class="status" />
+        <ui:Label name="raid-results" class="status" />
+      </ui:VisualElement>
+      <ui:Foldout name="body-inspector" text="건강" value="false">
+        <ui:VisualElement class="tools">
+          <ui:Label name="body-sex" class="status" />
+          <ui:DropdownField name="body-part" label="부위" class="facility-type" />
+          <ui:Toggle name="medical-expanded" text="건강 · 의료" value="false" />
+        </ui:VisualElement>
+        <ui:VisualElement name="medical-panel" style="display: none;">
+          <ui:Label name="health-course" class="status" />
+          <ui:VisualElement name="medical-controls">
+            <ui:VisualElement class="tools">
+              <ui:DropdownField name="medical-procedure" label="처치" class="facility-type" />
+              <ui:DropdownField name="medical-clinician" label="집도의" class="facility-type" />
+              <ui:DropdownField name="medical-supply" label="자재 출처" class="facility-type" />
+            </ui:VisualElement>
+            <ui:VisualElement class="tools">
+              <ui:Button name="facility-medical-start" text="처치 시작" />
+              <ui:Button name="facility-medical-cancel" text="처치 중단" />
+              <ui:Label name="medical-progress" class="status" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="body-status" class="status" />
+        <ui:Foldout name="debug-body-debug-tools" text="개발 도구" value="false" class="sandbox-only">
+          <ui:VisualElement name="body-debug-tools" class="tools">
+            <ui:FloatField name="body-amount" label="HP" value="25" class="facility-number" />
+            <ui:Button name="facility-body-injure" text="Injure" />
+            <ui:Button name="facility-body-treat" text="Treat" />
+            <ui:Button name="facility-body-sever" text="Sever part" tooltip="Remove the selected part and its attached parts." />
+          </ui:VisualElement>
+        </ui:Foldout>
+      </ui:Foldout>
+      <ui:VisualElement name="dungeon-membership">
+        <ui:Label name="membership-state" class="status" enable-rich-text="false" />
+        <ui:VisualElement name="capture-order" class="tools">
+          <ui:DropdownField name="capture-prison" label="감옥" class="facility-type" />
+          <ui:Button name="facility-capture" text="포획해 수감" />
+          <ui:Button name="facility-redirect-prisoner" text="이 감옥으로 호송" />
+          <ui:VisualElement name="escort-orders" class="tools">
+            <ui:DropdownField name="escort-resident" label="담당 주민" class="facility-type" />
+            <ui:Button name="facility-assign-escort" text="호송 맡기기" />
+            <ui:Button name="facility-release-escort" text="담당 해제" />
+            <ui:Button name="facility-auto-escort" text="자동 배정 재개" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="prisoner-orders" class="tools">
+          <ui:Button name="facility-persuade" text="회유" />
+          <ui:Button name="facility-intimidate" text="습격 정보 요구" />
+          <ui:Button name="facility-convert" text="몬스터화 · 권속 편입" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:Foldout name="resident-traits" text="특성" value="false">
+        <ui:ScrollView class="resident-journal-scroll" mode="Vertical">
+          <ui:Label name="resident-trait-list" class="status" enable-rich-text="false" />
+        </ui:ScrollView>
+        <ui:Foldout name="debug-resident-trait-choice" text="개발 도구" value="false" class="sandbox-only">
+          <ui:VisualElement class="tools">
+            <ui:DropdownField name="resident-trait-choice" label="Trait" class="facility-type" />
+            <ui:Button name="facility-trait-gain" text="Grant trait" />
+            <ui:Button name="facility-trait-lose" text="Remove trait" />
+          </ui:VisualElement>
+          <ui:Label name="resident-trait-description" class="status" enable-rich-text="false" />
+        </ui:Foldout>
+      </ui:Foldout>
+      <ui:Foldout name="resident-journal" text="기록 · 소문" value="false">
+        <ui:ScrollView class="resident-journal-scroll" mode="Vertical">
+          <ui:Label name="resident-journal-text" class="status" enable-rich-text="false" />
+        </ui:ScrollView>
+      </ui:Foldout>
+      <ui:Foldout name="shop-operations" text="영업" value="false" class="inspector-section">
+        <ui:VisualElement class="tools">
+          <ui:Button name="facility-shop-cashier" text="계산원 고정" />
+          <ui:Button name="facility-patron-open" text="개점" tooltip="입구를 선택하면 손님이 순차적으로 방문합니다." />
+          <ui:Button name="facility-patron-close" text="입장 중지" tooltip="다음 손님부터 자동 입장을 멈춥니다." />
+          <ui:Button name="facility-shop-close" text="손님 대피" />
+          <ui:Button name="facility-shop-open" text="영업 재개" />
+          <ui:Label name="shop-status" />
+        </ui:VisualElement>
+        <ui:VisualElement name="external-character-picker" class="tools">
+          <ui:DropdownField name="external-character-choice" label="방문객 · 침입자 · 포로" class="facility-type" />
+          <ui:Button name="facility-inspect-external" text="Inspect character" />
+        </ui:VisualElement>
+      </ui:Foldout>
+      <ui:Foldout name="logistics-settings" text="물류 · 채취" value="false" class="inspector-section">
+        <ui:TextField name="facility-item" label="품목" value="ore" class="facility-field" />
+        <ui:IntegerField name="facility-units" label="수량" value="1" class="facility-number" />
+        <ui:Button name="facility-harvest" text="채취 지정" tooltip="채취할 나무나 바위를 선택하세요." />
+        <ui:VisualElement class="tools">
+          <ui:Button name="facility-filter" text="분류 적용" />
+          <ui:IntegerField name="facility-target" label="목표 재고" value="4" class="facility-number" />
+          <ui:FloatField name="facility-rate" label="초당 수량" value="1" class="facility-number" />
+          <ui:Button name="facility-fixed" text="고정 배출" />
+          <ui:Button name="facility-demand" text="목적지 지정" />
+        </ui:VisualElement>
+      </ui:Foldout>
+      <ui:Foldout name="facility-debug" text="개발 도구" value="false" class="inspector-section sandbox-only">
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="invader-kind" label="Invader" class="facility-type" />
+          <ui:Button name="facility-invade" text="Send invader" tooltip="Choose an entry and destination for a breakthrough without a facility objective." />
+          <ui:DropdownField name="raid-objective" label="Raid objective" class="facility-type" />
+          <ui:Button name="facility-raid-target" text="Choose target" tooltip="Use the inspected facility or click a target on the map." />
+          <ui:IntegerField name="raid-count" label="Raiders" value="1" class="facility-number" />
+          <ui:DoubleField name="raid-interval" label="Interval (s)" value="1" class="facility-number" tooltip="Simulation seconds between successive entries." />
+          <ui:Button name="facility-raid-announce" text="Confirm raid" tooltip="Use the selected cell as the entry. Customers evacuate before the first raider enters." />
+        </ui:VisualElement>
+        <ui:VisualElement class="tools">
+          <ui:Button name="facility-supply" text="Place stockpile" tooltip="Place an empty 64-unit stockpile, then add building materials." />
+          <ui:DropdownField name="builder-profile" label="Trade" class="facility-type" />
+          <ui:DropdownField name="worker-profile" label="Resident" class="facility-type" />
+          <ui:DropdownField name="body-plan" label="Body" class="facility-type" tooltip="Body plan for the next resident." />
+          <ui:Button name="facility-worker" text="Place resident" tooltip="Place a resident who can carry four units." />
+          <ui:Button name="facility-worker-pause" text="Pause resident" />
+          <ui:Button name="facility-routine" text="Start routine" tooltip="Let this resident choose work, meals and play according to the world routine." />
+          <ui:Button name="facility-dispatch" text="Manual orders" />
+          <ui:Button name="facility-assign-site" text="Assign worksite" />
+          <ui:Button name="facility-return-cargo" text="Return cargo" />
+          <ui:Label name="facility-crew-status" class="environment" />
+        </ui:VisualElement>
+        <ui:VisualElement class="tools">
+          <ui:DropdownField name="harvest-source" class="facility-type" />
+          <ui:Button name="facility-resource" text="Place resource" />
+          <ui:Button name="facility-add" text="Add item" />
+          <ui:Button name="facility-take" text="Take item" />
+          <ui:TextField name="facility-fluid" label="Fluid" value="water" class="facility-field" />
+          <ui:DropdownField name="fluid-origin" label="Origin" class="facility-type" />
+          <ui:DropdownField name="fluid-quality" label="Quality" class="facility-type" />
+          <ui:Button name="facility-fill" text="Fill" />
+          <ui:Button name="facility-drain" text="Drain" />
+        </ui:VisualElement>
+        <ui:VisualElement class="tools">
+          <ui:TextField name="facility-actor" label="Diner" value="visitor" class="facility-field" />
+          <ui:Button name="facility-reserve" text="Reserve seat" />
+          <ui:Button name="facility-eat" text="Eat meal" />
+          <ui:Button name="facility-release" text="Leave seat" />
+        </ui:VisualElement>
+        <ui:Button name="facility-shop-admit" text="Admit customer" />
+        <ui:IntegerField name="dining-wallet" label="Budget" value="20" class="facility-number" />
+        <ui:Button name="facility-dining-admit" text="Admit diner" tooltip="Select a dish, then click the diner's entrance cell." />
+      </ui:Foldout>
+      <ui:Foldout name="selection-details" text="상세 정보" value="false" class="inspector-section sandbox-only">
+        <ui:Label name="facility-details" class="status" />
+      </ui:Foldout>
+    </ui:ScrollView>
+    <ui:Label name="status" class="status" />
+  </ui:VisualElement>
+  <ui:VisualElement name="work-board-layer" class="work-board-layer">
+    <ui:VisualElement name="work-board" class="work-board">
+      <ui:VisualElement class="work-line work-titlebar">
+        <ui:Label text="주민" class="work-title" />
+        <ui:Button name="work-mode-priority" text="업무" class="work-mode" />
+        <ui:Button name="work-mode-schedule" text="시간표" class="work-mode" />
+        <ui:Label name="work-count" class="work-count" />
+        <ui:Button name="work-board-close" text="닫기" />
+      </ui:VisualElement>
+      <ui:VisualElement class="work-line work-searchbar">
+        <ui:Label text="주민 검색" />
+        <ui:TextField name="work-search" />
+        <ui:Button name="work-select-all" text="전체 선택" />
+        <ui:Label name="work-guide" class="work-guide" />
+      </ui:VisualElement>
+      <ui:VisualElement name="work-head" class="work-line work-head">
+        <ui:Label text="선택" class="work-check" />
+        <ui:Label text="주민" class="work-person" />
+      </ui:VisualElement>
+      <ui:ListView name="work-board-list" fixed-item-height="32" selection-type="None" />
+      <ui:Label name="work-empty" class="work-empty" />
+      <ui:VisualElement class="work-line work-footer">
+        <ui:Label name="work-selected" class="work-selected" />
+        <ui:DropdownField name="work-bulk-kind" tooltip="일괄 변경할 업무" />
+        <ui:DropdownField name="work-bulk-priority" tooltip="적용할 우선순위" />
+        <ui:DropdownField name="work-schedule-slot" class="schedule-control" tooltip="칸에 칠할 일과" />
+        <ui:DropdownField name="work-schedule-start" class="schedule-control" tooltip="일괄 적용 시작 시각" />
+        <ui:DropdownField name="work-schedule-hours" class="schedule-control" tooltip="적용 시간 · 자정을 넘어 이어짐" />
+        <ui:Button name="work-apply" text="선택한 주민에게 적용" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+  <ui:VisualElement name="campaign-layer" class="campaign-layer">
+    <ui:VisualElement name="campaign-window" class="campaign-window">
+      <ui:VisualElement name="campaign-chart" />
+      <ui:VisualElement name="campaign-fortress-viewport" />
+      <ui:VisualElement class="campaign-header">
+        <ui:Button name="campaign-close" text="본거지" />
+        <ui:Button name="campaign-enter-site" text="요새로 이동" />
+        <ui:Label name="campaign-title" class="campaign-title" />
+        <ui:Label name="campaign-map-title" class="campaign-map-title" />
+        <ui:Label name="campaign-phase" class="campaign-phase" />
+        <ui:Label name="campaign-mode" class="campaign-mode" />
+      </ui:VisualElement>
+      <ui:ScrollView name="campaign-sidebar" class="campaign-dock" mode="Vertical" horizontal-scroller-visibility="Hidden">
+        <ui:VisualElement class="campaign-command-row">
+          <ui:Label name="campaign-roster-title" class="campaign-subtitle" />
+          <ui:Label name="campaign-party-count" class="campaign-caption" />
+          <ui:VisualElement name="campaign-mode-choices" class="campaign-choices">
+            <ui:Button name="campaign-mode-direct" text="직접 지휘" class="campaign-entry" />
+            <ui:Button name="campaign-mode-auto" text="자동 공략" class="campaign-entry" />
+          </ui:VisualElement>
+          <ui:VisualElement name="campaign-entries" class="campaign-choices" />
+          <ui:VisualElement name="campaign-orders" class="campaign-choices">
+            <ui:Button name="campaign-order-assault" text="돌파 · 점령" />
+            <ui:Button name="campaign-order-quiet" text="순찰 피해 개문" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="campaign-command-row">
+          <ui:ScrollView name="campaign-roster-scroll" mode="Horizontal" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Auto">
+            <ui:VisualElement name="campaign-roster" />
+          </ui:ScrollView>
+          <ui:Button name="campaign-depart" text="원정대 출정" class="campaign-primary" />
+          <ui:Button name="campaign-deploy" text="선택 대원 투입" class="campaign-primary" />
+          <ui:Button name="campaign-withdraw" text="철수" class="campaign-retreat" />
+        </ui:VisualElement>
+        <ui:Label name="campaign-target-hint" enable-rich-text="false" picking-mode="Ignore" />
+        <ui:Label name="campaign-result" class="campaign-result" />
+        <ui:Foldout name="campaign-details" text="원정 현황" value="false">
+          <ui:Label name="campaign-status" />
+          <ui:VisualElement class="campaign-command-row">
+            <ui:Label name="campaign-gate" />
+            <ui:Label name="campaign-objective" />
+            <ui:Label name="campaign-patrol" />
+            <ui:Label name="campaign-alarm" />
+          </ui:VisualElement>
+        </ui:Foldout>
+      </ui:ScrollView>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

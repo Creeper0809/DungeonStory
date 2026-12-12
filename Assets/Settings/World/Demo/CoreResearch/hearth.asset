@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab686dc0f8904973b04b954b1ea8a0bb, type: 3}
+  m_Name: hearth
+  m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
+  id: research:core-hearth
+  label: "\uC7BF\uBD88\uACFC \uACBD\uC791"
+  requiredWork: 45
+  prerequisites:
+  - {fileID: 11400000, guid: 7dc90e9bf7282f641b18a5fcaa2af150, type: 2}
+  unlockedFacilities:
+  - {fileID: 11400000, guid: a32bde55fb214da41996915ed71f9d5c, type: 2}
+  - {fileID: 11400000, guid: aadbe24a168735543bacd9ba8e444458, type: 2}
+  - {fileID: 11400000, guid: 11c1d3fadca0449ba409c66f7a3203c6, type: 2}
+  - {fileID: 11400000, guid: 095bb839d6839b440965664a35f769c4, type: 2}
+  - {fileID: 11400000, guid: a39f2570e7d7ee44ea9a018d75e3c8e3, type: 2}
+  unlockedRecipes: []
+  samples: []
+  stationTags:
+  - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
+  materialSubmission: 0
+  sample: {fileID: 0}
+  sampleCount: 1

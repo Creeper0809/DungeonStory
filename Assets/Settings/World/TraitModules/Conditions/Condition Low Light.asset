@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b6b87a4ccc1ad47aeef6fdf0165147, type: 3}
+  m_Name: Condition Low Light
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.TraitEnvironmentRangeConditionSO
+  powerScale: 0.55
+  channel: {fileID: 11400000, guid: 3fcaf9931a2defb4dbf32425e81cac5f, type: 2}
+  minimum: 0
+  maximum: 25

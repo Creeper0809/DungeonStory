@@ -42,11 +42,11 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Combat/CharacterBodyHealthRuntime.cs`
-- `Assets/Scripts/Services/Combat/CharacterMedicalRuntime.cs`
-- `Assets/Scripts/Models/Medical/Core/SurgeryAggregateState.cs`
-- `Assets/Scripts/Services/Medical/SurgeryRuntime.cs`
-- `Assets/Scripts/Services/Medical/SurgicalProcedureEffectHandlers.cs`
-- `Assets/Scripts/Services/Medical/SurgicalPatientTransportRuntime.cs`
-- `Assets/Scripts/Services/Medical/SurgicalPartRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/CharacterBodyHealthRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/CharacterMedicalRuntime.cs`
+- `Assets/Scripts/old/Models/Medical/Core/SurgeryAggregateState.cs`
+- `Assets/Scripts/old/Services/Medical/SurgeryRuntime.cs`
+- `Assets/Scripts/old/Services/Medical/SurgicalProcedureEffectHandlers.cs`
+- `Assets/Scripts/old/Services/Medical/SurgicalPatientTransportRuntime.cs`
+- `Assets/Scripts/old/Services/Medical/SurgicalPartRuntime.cs`
 

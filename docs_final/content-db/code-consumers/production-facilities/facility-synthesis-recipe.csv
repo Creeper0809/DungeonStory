@@ -1,8 +1,8 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,services:codex,runtime,structural-type-consumer,Assets/Scripts/Services/Codex/CodexRuntimeApplicationAdapter.cs
-FacilitySynthesisRecipeSO,content-type,,type-reference,services:infrastructure,content-loading,structural-type-consumer,Assets/Scripts/Services/Infrastructure/FacilityRecipeCatalogServices.cs
-FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,services:synthesis,runtime,structural-type-consumer,Assets/Scripts/Services/Synthesis/FacilitySynthesisRuntime.cs
-FacilitySynthesisRecipeSO,content-type,,type-reference,services:synthesis,runtime,structural-type-consumer,Assets/Scripts/Services/Synthesis/FacilitySynthesisSystem.cs
-FacilitySynthesisRecipeSO,content-type,,type-reference,views,player-observation,structural-type-consumer,Assets/Scripts/Views/Synthesis/UI/FacilitySynthesisPanel.cs
-FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,views,player-observation,structural-type-consumer,Assets/Scripts/Views/UI/BuildingFeatureSurfacePresenter.cs
+FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Codex/CodexRuntimeApplicationAdapter.cs
+FacilitySynthesisRecipeSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/FacilityRecipeCatalogServices.cs
+FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Synthesis/FacilitySynthesisRuntime.cs
+FacilitySynthesisRecipeSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Synthesis/FacilitySynthesisSystem.cs
+FacilitySynthesisRecipeSO,content-type,,type-reference,old,player-observation,structural-type-consumer,Assets/Scripts/old/Views/Synthesis/UI/FacilitySynthesisPanel.cs
+FacilitySynthesisRecipeSO,content-type,,type-reference; save-restore-reference,old,player-observation,structural-type-consumer,Assets/Scripts/old/Views/UI/BuildingFeatureSurfacePresenter.cs

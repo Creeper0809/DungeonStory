@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdffa0dfe41142aab45a01dd8bba7945, type: 3}
+  m_Name: Blacksmith workbench
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
+  id: blacksmith-workbench
+  displayName: "\uB300\uC7A5\uC7A5\uC774 \uC791\uC5C5\uB300"
+  buildCategory: "\uC0DD\uC0B0"
+  showInBuildMenu: 1
+  cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  portCells: []
+  layer: 0
+  support: 1
+  providesSupport: 0
+  blocksMovement: 0
+  requiresEnclosedRoom: 0
+  allowsWaterPlacement: 0
+  minimumSaleCondition: 0.8
+  buildSeconds: 4
+  materials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 4
+  - item: {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
+    units: 3
+  stages: []
+  buildConditions: []
+  features:
+  - {fileID: 11400000, guid: 7d97dd70b98177e4fa410b68bbd469d3, type: 2}
+  - {fileID: 11400000, guid: 2d0ce1e72d91f5241aa9174014086b54, type: 2}
+  - {fileID: 11400000, guid: 47025310fe8c5664a967dae9a7cf98fb, type: 2}
+  - {fileID: 11400000, guid: e6b3c55aeb3bf734bb3b602fb6d05160, type: 2}
+  - {fileID: 11400000, guid: fc33163275e0eba46b26465d0ccbca23, type: 2}
+  - {fileID: 11400000, guid: fd9dbe1f483419e45a77ba948c106329, type: 2}
+  - {fileID: 11400000, guid: 7ae718dfedaf6ff41930622400742f99, type: 2}
+  - {fileID: 11400000, guid: b74524fc3a8fe3f4088101161c332e69, type: 2}
+  - {fileID: 11400000, guid: 6d27a23a1b5185746a45a85e996d1e0e, type: 2}
+  - {fileID: 11400000, guid: 53977f7e5e6dd704da3d1ba4eddbaf96, type: 2}
+  - {fileID: 11400000, guid: cbf1121faddb34e4a91c766678755dc4, type: 2}
+  - {fileID: 11400000, guid: 7bb110333ea211147a2fdb7b533ac7fa, type: 2}
+  - {fileID: 11400000, guid: 7f28173af0e64ef46b9542ecbacc0ae3, type: 2}
+  - {fileID: 11400000, guid: f900c24f653a8f041b3ec975ff85fbc6, type: 2}
+  - {fileID: 11400000, guid: 86d1e99890c9f2b42903e3d1ad01d63a, type: 2}
+  - {fileID: 11400000, guid: e20c383ed80741f428ac7f2c2a3300f1, type: 2}
+  - {fileID: 11400000, guid: b63c8f7f1adb52f42a4c19ebebe8e796, type: 2}
+  - {fileID: 11400000, guid: 22cb241cbbb5d32498520162309c0fe8, type: 2}
+  - {fileID: 11400000, guid: ee2e8b4ff1918664bafb9f50f324d623, type: 2}
+  - {fileID: 11400000, guid: 5344a54f5b980854798b90c8b9bd517f, type: 2}
+  - {fileID: 11400000, guid: 550cf6709f6f66d41aec7bce55d646fe, type: 2}
+  - {fileID: 11400000, guid: 385f16014fa3c484e9b74f8868c37142, type: 2}
+  - {fileID: 11400000, guid: 7bd5cee718ad12f4cacb4e4ea058c1ff, type: 2}
+  - {fileID: 11400000, guid: a0f16919262eb6648be2c7b25e3bb0e8, type: 2}
+  - {fileID: 11400000, guid: c07a3b7b9b2257c438e50f67acb3b5d3, type: 2}
+  - {fileID: 11400000, guid: bdb765abed3c14042a4d6fb403a9b176, type: 2}
+  - {fileID: 11400000, guid: 7cbb2b017819a8a49832aab12db44e96, type: 2}
+  - {fileID: 11400000, guid: d67edd4ec5b1ee940a157aa34702f7da, type: 2}
+  - {fileID: 11400000, guid: 0f6f827a9cf41ca4cba6397ec63188c3, type: 2}
+  - {fileID: 11400000, guid: f7aec4ed4cfa4ab4e9bc27444af62c98, type: 2}
+  - {fileID: 11400000, guid: 38a5ff17bfa5c394f9e2aa3a2853b8a3, type: 2}
+  - {fileID: 11400000, guid: ba03f0d89366ca24686b7912fb41165a, type: 2}
+  - {fileID: 11400000, guid: 391c209db1f824847909cb9ea379625b, type: 2}
+  - {fileID: 11400000, guid: b3af4c0588b2c7447bb01392b114b6ec, type: 2}
+  - {fileID: 11400000, guid: ffb9d026d4dc61044a0b0240e4f449cc, type: 2}
+  - {fileID: 11400000, guid: 0cffd48fe97574542bb5afe68b1545a8, type: 2}
+  - {fileID: 11400000, guid: a2afc3e5bc690a74ba92579ca2975c26, type: 2}
+  - {fileID: 11400000, guid: cf679a0d139592c46a91488df9945511, type: 2}
+  - {fileID: 11400000, guid: ecaca032259145b44a0ff62be8ce0477, type: 2}
+  - {fileID: 11400000, guid: 544a708ca55448c418c0725cd69ef4ed, type: 2}
+  - {fileID: 11400000, guid: a2585d162f6dbaa47886ee730a98ccf7, type: 2}
+  - {fileID: 11400000, guid: 2f7a2bc80c371594aaec36713f823113, type: 2}
+  - {fileID: 11400000, guid: e9b56f9f02989e249b1b921f87f66fec, type: 2}
+  - {fileID: 11400000, guid: d6b16973a34ab38448026d38e7bb7684, type: 2}
+  - {fileID: 11400000, guid: 4f6dca849533312428b5fae1ad6cfc25, type: 2}
+  - {fileID: 11400000, guid: f744c63af70ac66418a1a257cdd08dea, type: 2}
+  - {fileID: 11400000, guid: ff657bc61c02aab48997cad4f4bc9738, type: 2}
+  - {fileID: 11400000, guid: ed12ea9f45b11e3428b8008c736be1a9, type: 2}
+  - {fileID: 11400000, guid: 8cb83fcb65b824443a21a89b8f9abe42, type: 2}
+  productionStaffing: 1

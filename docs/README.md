@@ -68,6 +68,7 @@
 
 ## 세부 설계 및 권위 기록
 
+- [금지된 힘·인간 모방·집착 통합 기획](game-design/forbidden-power-and-human-imitation.md): 2026-11-29 대화 기록과 운영 규칙 제안. 감응도·관계별 의존·연구·요구·창조주의 시선·인간 대체 사건의 연결이며 미구현
 - [시스템 콘텐츠 통합 설계](game-design/systemic-content-integration-design.md): 사건과 선택을 실제 상태 변화·실행 기록·후속 반응으로 연결하는 목표 설계
 - [시스템 콘텐츠 상세 카탈로그](game-design/systemic-content-event-catalog.md): 계획된 사건·문화·축제·계약 카탈로그
 - [전략 빌드·연구·시설 포트폴리오](game-design/strategic-build-and-progression-design.md): 체크리스트형 진행을 전략 선택으로 바꾸는 목표 설계

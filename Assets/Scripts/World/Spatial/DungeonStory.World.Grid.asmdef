@@ -1,0 +1,9 @@
+{
+  "name": "DungeonStory.World.Grid",
+  "rootNamespace": "DungeonStory.World",
+  "references": [
+    "Unity.Burst"
+  ],
+  "allowUnsafeCode": true,
+  "autoReferenced": true
+}

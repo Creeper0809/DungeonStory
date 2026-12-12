@@ -33,18 +33,18 @@ EFFECT_PARTS = {
 }
 # Ordered ownership rules. Shared/unknown dependencies deliberately take all groups.
 DOMAIN_RULES = (
-    ("Assets/Scripts/Content/", {"effects"}),
-    ("Assets/Scripts/Services/Character/Core/CharacterAcquiredTrait", {"effects", "character"}),
-    ("Assets/Scripts/Services/Character/", {"character", "effects"}),
-    ("Assets/Scripts/Services/Infrastructure/Environment/", {"core", "crop"}),
-    ("Assets/Scripts/Services/Economy/", {"core", "crop"}),
-    ("Assets/Scripts/Services/Items/", {"core", "crop"}),
-    ("Assets/Scripts/Services/Survival/", {"core", "character"}),
-    ("Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/ProductionCombat/", {"core", "crop"}),
+    ("Assets/Scripts/old/Content/", {"effects"}),
+    ("Assets/Scripts/old/Services/Character/Core/CharacterAcquiredTrait", {"effects", "character"}),
+    ("Assets/Scripts/old/Services/Character/", {"character", "effects"}),
+    ("Assets/Scripts/old/Services/Infrastructure/Environment/", {"core", "crop"}),
+    ("Assets/Scripts/old/Services/Economy/", {"core", "crop"}),
+    ("Assets/Scripts/old/Services/Items/", {"core", "crop"}),
+    ("Assets/Scripts/old/Services/Survival/", {"core", "character"}),
+    ("Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/ProductionCombat/", {"core", "crop"}),
 )
 PRODUCERS = {
-    "Assets/Scripts/Services/Economy/Editor/V27CiEvidenceBatch.cs",
-    "Assets/Scripts/Services/Infrastructure/Editor/DungeonFullWorldRoundTripPlayModeFacade.cs",
+    "Assets/Scripts/old/Services/Economy/Editor/V27CiEvidenceBatch.cs",
+    "Assets/Scripts/old/Services/Infrastructure/Editor/DungeonFullWorldRoundTripPlayModeFacade.cs",
 }
 
 

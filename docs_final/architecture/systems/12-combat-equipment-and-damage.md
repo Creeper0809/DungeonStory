@@ -94,17 +94,17 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Combat/CombatResolutionService.cs`
-- `Assets/Scripts/Services/Combat/CombatEquipmentRuntime.cs`
-- `Assets/Scripts/Services/Combat/CombatEquipmentLoadoutRuntime.cs`
-- `Assets/Scripts/Services/Combat/CombatEquipmentStatProjector.cs`
-- `Assets/Scripts/Services/Items/CombatEquipmentPhysicalMassProjector.cs`
-- `Assets/Scripts/Services/Items/PhysicalItemMassQuery.cs`
-- `Assets/Scripts/Services/Items/EquippedApparelPhysicalMassQuery.cs`
-- `Assets/Scripts/Services/Combat/EquipmentEvolutionRuntime.cs`
-- `Assets/Scripts/Services/Combat/EquipmentEvolutionRules.cs`
-- `Assets/Scripts/Models/Evolution/Equipment/EquipmentEvolutionModels.cs`
-- `Assets/Scripts/Models/Evolution/Core/UsageLedgerCompactor.cs`
-- `Assets/Scripts/Services/Combat/EquipmentModuleRuntime.cs`
-- `Assets/Scripts/Services/Combat/EquipmentMaintenanceRuntime.cs`
-- `Assets/Scripts/Services/Combat/CharacterBodyHealthRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/CombatResolutionService.cs`
+- `Assets/Scripts/old/Services/Combat/CombatEquipmentRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/CombatEquipmentLoadoutRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/CombatEquipmentStatProjector.cs`
+- `Assets/Scripts/old/Services/Items/CombatEquipmentPhysicalMassProjector.cs`
+- `Assets/Scripts/old/Services/Items/PhysicalItemMassQuery.cs`
+- `Assets/Scripts/old/Services/Items/EquippedApparelPhysicalMassQuery.cs`
+- `Assets/Scripts/old/Services/Combat/EquipmentEvolutionRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/EquipmentEvolutionRules.cs`
+- `Assets/Scripts/old/Models/Evolution/Equipment/EquipmentEvolutionModels.cs`
+- `Assets/Scripts/old/Models/Evolution/Core/UsageLedgerCompactor.cs`
+- `Assets/Scripts/old/Services/Combat/EquipmentModuleRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/EquipmentMaintenanceRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/CharacterBodyHealthRuntime.cs`

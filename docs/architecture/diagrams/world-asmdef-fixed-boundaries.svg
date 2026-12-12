@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="865" viewBox="0 0 1450 865" role="img"><style>text{font-family:"Malgun Gothic","Segoe UI",sans-serif}</style><rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="46" y="69" font-size="38" fill="#193047" text-anchor="start" font-weight="700">저장 복원과 약탈 출고의 권한 경계</text>
+<text x="48" y="112" font-size="19" fill="#4d6575" text-anchor="start" font-weight="400">화살표는 실제 확인한 호출 방향입니다. 각 박스의 윗줄은 소속 어셈블리입니다.</text>
+<text x="50" y="169" font-size="20" fill="#193047" text-anchor="start" font-weight="700">진열대 저장을 복원할 때</text>
+<rect x="50" y="185" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="51" y="200" width="4" height="77" rx="2" fill="#336486" stroke="none"/>
+<text x="69" y="210" font-size="14" fill="#336486" text-anchor="start" font-weight="700">Persistence</text>
+<text x="69" y="239" font-size="20" fill="#193047" text-anchor="start" font-weight="700">WorldCheckpoint</text>
+<text x="69" y="263" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">새 월드 후보를 만든 뒤 도메인별 복원 실행</text>
+<path d="M463 239L503 239" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M495 234 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="510" y="185" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="511" y="200" width="4" height="77" rx="2" fill="#426b9d" stroke="none"/>
+<text x="529" y="210" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Facilities</text>
+<text x="529" y="239" font-size="20" fill="#193047" text-anchor="start" font-weight="700">FacilityCheckpoint</text>
+<text x="529" y="263" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">판매품과 재고를 읽고 보충 목표를 복원</text>
+<path d="M923 239L963 239" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M955 234 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="970" y="185" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="971" y="200" width="4" height="77" rx="2" fill="#426b9d" stroke="none"/>
+<text x="989" y="210" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Facilities</text>
+<text x="989" y="239" font-size="20" fill="#193047" text-anchor="start" font-weight="700">FacilitySystem</text>
+<text x="989" y="263" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">최종 판매품·보관 가능 재고·보충 목표 검사</text>
+<text x="989" y="282" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">실패하면 복원 후보를 게시하지 않음</text>
+<text x="50" y="349" font-size="20" fill="#193047" text-anchor="start" font-weight="700">침공자가 물건을 약탈할 때</text>
+<rect x="50" y="365" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="51" y="380" width="4" height="77" rx="2" fill="#327a69" stroke="none"/>
+<text x="69" y="390" font-size="14" fill="#327a69" text-anchor="start" font-weight="700">Defense</text>
+<text x="69" y="419" font-size="20" fill="#193047" text-anchor="start" font-weight="700">RaidObjectiveDefinition</text>
+<text x="69" y="443" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">IRaidTarget에 요청한 수량만 출고 요청</text>
+<path d="M463 419L503 419" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M495 414 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="510" y="365" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="511" y="380" width="4" height="77" rx="2" fill="#327a69" stroke="none"/>
+<text x="529" y="390" font-size="14" fill="#327a69" text-anchor="start" font-weight="700">Defense</text>
+<text x="529" y="419" font-size="20" fill="#193047" text-anchor="start" font-weight="700">IRaidTarget</text>
+<text x="529" y="443" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">RaidFacilityAccess가 제공하는 약탈 계약</text>
+<path d="M923 419L963 419" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M955 414 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="970" y="365" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="971" y="380" width="4" height="77" rx="2" fill="#426b9d" stroke="none"/>
+<text x="989" y="390" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Facilities</text>
+<text x="989" y="419" font-size="20" fill="#193047" text-anchor="start" font-weight="700">RaidFacilityTarget</text>
+<text x="989" y="443" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">시설의 약탈 자격과 품목·재고 상태 확인</text>
+<text x="989" y="462" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">허용된 재고만 출고</text>
+<text x="50" y="529" font-size="20" fill="#193047" text-anchor="start" font-weight="700">주민이 남은 운반 정류장으로 갈 때</text>
+<rect x="50" y="545" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="51" y="560" width="4" height="77" rx="2" fill="#426b9d" stroke="none"/>
+<text x="69" y="570" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Workforce</text>
+<text x="69" y="599" font-size="20" fill="#193047" text-anchor="start" font-weight="700">ConstructionWorker</text>
+<text x="69" y="623" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">예약된 목적지에 도착·납품 요청</text>
+<path d="M463 599L503 599" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M495 594 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="510" y="545" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="511" y="560" width="4" height="77" rx="2" fill="#426b9d" stroke="none"/>
+<text x="529" y="570" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Construction</text>
+<text x="529" y="599" font-size="20" fill="#193047" text-anchor="start" font-weight="700">IWorkDeliveryDestination</text>
+<text x="529" y="623" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">도착 위치, 받을 수 있는 양, 납품 명령</text>
+<path d="M923 599L963 599" fill="none" stroke="#527185" stroke-width="2"/>
+<path d="M955 594 l9 5 -9 5" fill="none" stroke="#527185" stroke-width="2"/>
+<rect x="970" y="545" width="410" height="108" rx="10" fill="#fff" stroke="#ccd9df"/>
+<rect x="971" y="560" width="4" height="77" rx="2" fill="#426b9d" stroke="none"/>
+<text x="989" y="570" font-size="14" fill="#426b9d" text-anchor="start" font-weight="700">Facilities</text>
+<text x="989" y="599" font-size="20" fill="#193047" text-anchor="start" font-weight="700">RestockDemand</text>
+<text x="989" y="623" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">보충 물량과 실제 입고 공간을 확인</text>
+<text x="989" y="642" font-size="15" fill="#4d6575" text-anchor="start" font-weight="400">건설 현장은 ConstructionSite가 처리</text>
+<rect x="50" y="707" width="1330" height="104" rx="11" fill="#e8f2f3" stroke="none"/>
+<text x="72" y="747" font-size="22" fill="#193047" text-anchor="start" font-weight="700">주민은 공급자가 선언한 업무를 사용합니다.</text>
+<text x="73" y="781" font-size="18" fill="#4d6575" text-anchor="start" font-weight="400">ResidentSystem은 IResidentStationWork가 선언한 업무와 도착 조건을 사용합니다. 독립 연구 공급자도 같은 계약을 따릅니다.</text>
+</svg>

@@ -187,19 +187,19 @@ stateDiagram-v2
 
 ## 13. 구현 위치
 
-- `Assets/Scripts/Models/Synthesis/Core/`
-- `Assets/Scripts/Models/FacilityEvolution/Core/`
-- `Assets/Scripts/Models/Evolution/Core/EvolutionHistoryModels.cs`
-- `Assets/Scripts/Models/Evolution/Core/UsageLedgerCompactor.cs`
-- `Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionModels.cs`
-- `Assets/Scripts/Models/Evolution/Equipment/EquipmentEvolutionModels.cs`
-- `Assets/Scripts/Services/FacilityEvolution/FacilityEvolutionRuntime.cs`
-- `Assets/Scripts/Services/FacilityEvolution/FacilityInstanceEvolutionRuntime.cs`
-- `Assets/Scripts/Services/FacilityEvolution/FacilityEvolutionLlmProposalProvider.cs`
-- `Assets/Scripts/Services/Evolution/EvolutionHistoryNarrativeRuntime.cs`
-- `Assets/Scripts/Services/Combat/EquipmentEvolutionRuntime.cs`
-- `Assets/Scripts/Services/Combat/EquipmentEvolutionRules.cs`
-- `Assets/Scripts/Services/Combat/CombatEquipmentStatProjector.cs`
-- `Assets/Scripts/Services/Infrastructure/Registration/DungeonFacilityRegistration.cs`
+- `Assets/Scripts/old/Models/Synthesis/Core/`
+- `Assets/Scripts/old/Models/FacilityEvolution/Core/`
+- `Assets/Scripts/old/Models/Evolution/Core/EvolutionHistoryModels.cs`
+- `Assets/Scripts/old/Models/Evolution/Core/UsageLedgerCompactor.cs`
+- `Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionModels.cs`
+- `Assets/Scripts/old/Models/Evolution/Equipment/EquipmentEvolutionModels.cs`
+- `Assets/Scripts/old/Services/FacilityEvolution/FacilityEvolutionRuntime.cs`
+- `Assets/Scripts/old/Services/FacilityEvolution/FacilityInstanceEvolutionRuntime.cs`
+- `Assets/Scripts/old/Services/FacilityEvolution/FacilityEvolutionLlmProposalProvider.cs`
+- `Assets/Scripts/old/Services/Evolution/EvolutionHistoryNarrativeRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/EquipmentEvolutionRuntime.cs`
+- `Assets/Scripts/old/Services/Combat/EquipmentEvolutionRules.cs`
+- `Assets/Scripts/old/Services/Combat/CombatEquipmentStatProjector.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Registration/DungeonFacilityRegistration.cs`
 
 시설의 세 실행 경로와 플레이 단위는 [시설 합성과 사용 기반 진화](systems/19-facility-synthesis-and-use-based-evolution.md), 장비의 전투 적용은 [전투, 장비와 피해 처리](systems/12-combat-equipment-and-damage.md)에서 이어진다.

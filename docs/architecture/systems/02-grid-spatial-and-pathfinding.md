@@ -28,6 +28,12 @@ flowchart LR
 
 목적지가 없는 도달 가능 영역 탐색은 부모와 비용 맵을 보존해 방문 가능한 시설이나 점유자를 뒤에서 조회할 수 있게 한다. 정확한 한 목적지 탐색과 광범위한 접근성 질의가 같은 결과 형태를 강제로 쓰지 않는 이유다.
 
+## 도달 지형과 방문 자격 조회
+
+기본 `Grid.SearchPath`와 `IGridPathSearchBroker.TryGetSearch`의 결과는 탐색할 때의 방문 가능 목록을 보존한다. 현재 AI 세션·운반 도달 조회와 predicate 경로는 구체 브로커의 `TryGetSearchWithLiveVisitability`를 사용한다. 이 결과도 지형·통행 권한·경로·비용·접근 위치를 캡처하지만, 시설의 일반 방문 자격은 `ContainsVisitableOccupant`, 점유자 경로/비용 또는 전체 방문 목록을 요청할 때 읽는다. 좌표 경로·비용만 필요한 조회는 무관한 시설의 자격을 평가하지 않는다. 실제 actor의 선택·입장·계속 정책은 기존 경로에서 확인한다.
+
+두 결과 모드는 캐시 키로 구분한다. live 조회의 가용성은 현재 값이며 별도 자격 캐시에 보존하지 않는다. 기존 사용자 정의 브로커는 기존 인터페이스 조회를 유지한다. 새 모드의 검색 실패나 예산 거절은 그대로 반환하며 다른 모드로 다시 시도하지 않는다. 변경 시에는 기본 스냅샷·경로/비용·현재 자격 변경·캐시 모드 분리와 요청 대상의 실패를 함께 확인한다.
+
 ## 적용된 최적화
 
 | 구현 | 실제 효과 | 한계 |
@@ -55,10 +61,10 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Models/Grid/Core/Grid.cs`
-- `Assets/Scripts/Models/Grid/Core/GridPathSearchBroker.cs`
-- `Assets/Scripts/Models/Grid/Core/GridSearchWorkspaces.cs`
-- `Assets/Scripts/Models/Grid/Core/GridTraversalHeuristicIndex.cs`
-- `Assets/Scripts/Models/Grid/Core/GridNavigationCost.cs`
-- `Assets/Scripts/Controllers/Grid/System/GridSystemManager.cs`
+- `Assets/Scripts/old/Models/Grid/Core/Grid.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridPathSearchBroker.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridSearchWorkspaces.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridTraversalHeuristicIndex.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridNavigationCost.cs`
+- `Assets/Scripts/old/Controllers/Grid/System/GridSystemManager.cs`
 

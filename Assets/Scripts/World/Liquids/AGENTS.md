@@ -1,0 +1,27 @@
+# DungeonStory.World.Liquids
+
+SurfacePrecipitationSimulation은 같은 표면 원장에서 결빙을 지원하도록 작성된 재질의 ice 물량과 오염질량도 보존한다. TryFreezeSurface는 기존 잔류수분/실제 liquid만 얼리며, 해빙은 실제 온도가 융점보다 높을 때 같은 수분을 되돌린다. 얇은 표면빙의 최대 물량·결빙 속도/온도는 정의가 소유하고, 피복률은 강제 이동 마찰에만 전달한다. 별도 통행 지지나 호수 전체의 얼음 지형을 만들지 않는다. checkpoint v2는 ice와 해빙 잔류수의 오염을 보존하며 v1은 얼음 없는 이전 자료로 읽는다. 정수 유체 인출 전의 미완료 결빙 work는 파생 타이밍으로 복원시 재시작한다.
+
+LiquidSimulation owns finite typed liquid volume, conservative flow, transfer commands and its environment checkpoint. Grid owns solids, boundaries and navigation; this module implements Grid's read-only traversal medium. A lake is never an infinite inventory. ResourceSites supplies new water at its actual source rate.
+
+ILiquidQuery exposes quantities, revisions and a live read-only view of occupied coordinates. The view exposes value coordinates only, never the backing arrays or transfer authority. Gas and rendering visit this sparse view instead of polling dry grid cells. ILiquidTransfer protects the source during a synchronous receiver commit: rejection must leave both endpoints unchanged. Store settled integer volumes, not solver buffers. Rendering reads this state and never advances it. Materials are explicitly registered immutable definitions with positive finite density. Each cell owns one material kind and integer units; dry cells have no kind. Typed deposits reject foreign occupied cells, and expected-kind withdrawals reject before receiver commit. No global default fluid kind exists.
+
+SurfacePrecipitationSimulation owns finite rain input, retained rejected rain and fractional snowmelt, and snow in water-equivalent units. Its separate read-only Query exposes snow depth to rendering. Sky-facing supports are cached by Grid.Revision; active snow falls to the next support after demolition and melts only after water accepts the exact integer volume. Fractional input and melt allowance are checkpointed; unreceivable columns at the world ceiling are counted explicitly as OverflowUnits. SnowThicknessRatio changes display depth only.
+
+NaturalIntakeSource는 지정된 원수 품목 한 종류와 실제 유한 물을 연결한다. 비수영 보행 정책의 CanOccupy로 지지·수심·막힘을 확인한 셀과 WorkArea의 기존 경계·상단 대각 상호작용을 확인하고 도착 시 같은 조건을 다시 검사해 TryWithdraw의 동기 수신 승인에서만 섭취를 적용한다. 주민 욕구·건강과 이동 의도는 소유하지 않는다.
+
+RetainedRainUnits includes final sub-unit snowmelt as surface water credit. Warm snow below one liquid unit changes phase only after its melt allowance covers the remainder; that credit is checkpointed and combines with later rain or melt for whole-unit water deposits. Rejected whole-unit melt remains snow until the liquid owner accepts it.
+
+NaturalIntakeSource의 Collection은 같은 수원 셀의 미수거 물을 공유 예약하며 실제 수거 전에는 물량을 줄이지 않는다. 수신 승인이 성공해야 정확한 수량을 인출한다. 흐름이나 자동펌프 때문에 물이 줄거나 물가가 수영이 필요한 깊이가 되면 예약이 무효화되고 운반 소유자가 해제한다. 직접 음용은 미수거 예약분을 제외한다. 예약은 운반 저장의 원래 source ID와 물량으로 재구성한다.
+
+LiquidSimulation also owns conservative pollution mass on both wet cells and dry open cells. ILiquidPollutionQuery exposes its sparse read-only cells, mass and mass per water unit. Dry residue has zero water concentration until water enters its cell; it then mixes immediately and moves in the exact withdrawn-water fraction. There is no passive removal or decay. Cleaning uses TryRemovePollution; water export passes its pollution mass through the receiver-commit overload. Rejected transfers do not debit either quantity. The liquid checkpoint v2 stores sparse dry/wet pollution and accepts pollution-free v1 checkpoints. Tanks/pipes preserve exported mass in their own fluid lots; Liquids never owns tank state.
+
+TryRemovePollution(cell,mass,receiverCommit)는 실제 폐기물 입고를 수신 승인으로 묶는다. 거절·예외에는 오염을 보존하고 승인 후에만 정확한 질량을 차감한다. 콜백 중 유체 변경·저장을 기존 transfer guard로 막으며 물 수량은 바꾸지 않는다.
+
+TraversalRevision은 기존 마름·수영·완전 침수 경계와 함께 ITraversalMedium.WadingDepthPercent 경계도 추적한다. 얇게 젖은 바닥과 얕은 물 보행 간 전환 시 경로 캐시를 무효화한다.
+
+TryDisplace(source)는 매립 직전 물 전량과 그 물의 오염 질량을 열린 유체 경계로 연결된 셀의 남은 용량으로 보존 이동한다. 위·왼쪽·오른쪽·아래 BFS로 용량을 먼저 확인하고 기존 Transfer/Set으로 적용한다. 가득 찬 셀도 압력을 전달하며 벽·바닥·Blocked 셀은 통과하지 않는다. 용량 부족·잘못된 셀은 물·오염·revision·수출입 원장을 바꾸지 않는다. Grid와 건설/주민 검증은 호출자가 소유하며 이 명령은 지형을 바꾸지 않는다.
+
+B1 density model: same-kind wet components transmit pressure; other kinds block that path. Flow/component and equal-head ties follow stable coordinate order, independently of the sparse wet-list mutation order. A separate density relaxation visits vertical open boundaries in coordinate order and swaps whole parcels only when the upper material is denser. Each cell swaps at most once per solver step. Unequal partial parcels exchange their complete volumes and pollution masses (for example 800 and 200), never an unrepresented mixture. This coarse parcel relaxation is independent of the same-kind flow throughput limit. Equal densities retain their current order. TryDisplace traverses only empty/same-kind cells and preflights all capacity before changing anything.
+
+The published environment channel key `water.depth` reports total occupied liquid depth, independent of kind; it is retained as a stable public identity. Checkpoint v3 records the registered material IDs/densities, each occupied cell's kind and integer units, and wet/dry pollution mass. Earlier versions are explicitly rejected. Restore validates the whole candidate before publishing; flow queues and density-step markers are transient. Kind changes invalidate traversal/source candidates even when the depth band remains unchanged.

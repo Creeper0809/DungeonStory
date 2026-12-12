@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f20203c3579496b9548222b5e3ba693, type: 3}
+  m_Name: Buffet pantry
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityInventorySO
+  transport: 1
+  capacity: 32
+  fluidCapacity: 0
+  offersHauling: 0
+  equipmentReturnPriority: 0
+  initialDispatchItem: {fileID: 0}
+  allowedItems:
+  - {fileID: 11400000, guid: bb6f090185a0c5e4a887780fbaf94b0e, type: 2}
+  - {fileID: 11400000, guid: 1174b6b797365c2448eccb66ffb35069, type: 2}
+  - {fileID: 11400000, guid: 2426290030e344b18c1a4537f3231b98, type: 2}
+  - {fileID: 11400000, guid: 34d6e5211c914a92bb52fce9adb82df8, type: 2}
+  - {fileID: 11400000, guid: c2659fbecd9cb4e4aa63cdcb5b123269, type: 2}
+  - {fileID: 11400000, guid: 06db3be5f35c45f4a87b896e658b845c, type: 2}
+  - {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
+  - {fileID: 11400000, guid: bfdb4540272551646be9a85a22f4eb27, type: 2}
+  - {fileID: 11400000, guid: 53ffcea180cdf4448bb928766f5ffc00, type: 2}
+  - {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+  replenishmentTargets: []
+  beltIn: 4
+  beltOut: 0
+  fluidIn: 0
+  fluidOut: 0

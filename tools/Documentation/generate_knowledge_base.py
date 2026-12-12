@@ -95,6 +95,8 @@ def code_system_for(source_path: str) -> tuple[str, str, str]:
     except ValueError:
         return "unknown", "unknown", "unknown"
     tail = parts[index + 1 :]
+    if tail and tail[0] == "old":
+        tail = tail[1:]
     layer = tail[0] if tail else "Unknown"
     domain = tail[1] if layer in {"Services", "Models"} and len(tail) > 1 else layer
     system = f"{layer.lower()}:{domain.lower()}" if layer in {"Services", "Models"} else domain.lower()

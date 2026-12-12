@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f20203c3579496b9548222b5e3ba693, type: 3}
+  m_Name: Blacksmith inventory
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityInventorySO
+  transport: 1
+  capacity: 32
+  fluidCapacity: 0
+  offersHauling: 1
+  equipmentReturnPriority: 0
+  initialDispatchItem: {fileID: 0}
+  allowedItems:
+  - {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+  - {fileID: 11400000, guid: d7a8baa6d1175fd49b9a1c95a271ee34, type: 2}
+  - {fileID: 11400000, guid: 9619c429c912c2c42966864f5fa3dcd8, type: 2}
+  - {fileID: 11400000, guid: 0b6a8c14e95e578458b6ad0efc5851c5, type: 2}
+  - {fileID: 11400000, guid: f56ad5a9a089f7443bcf066a14438c1f, type: 2}
+  - {fileID: 11400000, guid: dca0794d577e1664d9f8ebf795721a9c, type: 2}
+  - {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
+  - {fileID: 11400000, guid: 76bda49bf8d4cab4392bf554035e6457, type: 2}
+  - {fileID: 11400000, guid: cf34ce3aa5f580f4096ad7101b5fcbd2, type: 2}
+  - {fileID: 11400000, guid: b1998de8ee44ac341a4a4c033e11d932, type: 2}
+  - {fileID: 11400000, guid: b2823d8d269baf24a8440f2d57a78c51, type: 2}
+  - {fileID: 11400000, guid: ab962243f909c2042a7a810e22dc6e26, type: 2}
+  - {fileID: 11400000, guid: 276c57b35bce4314dbf293134587a322, type: 2}
+  - {fileID: 11400000, guid: 8a42b4a79af67a843a09c287065e6bf5, type: 2}
+  - {fileID: 11400000, guid: e98dd23d53607234ca41d93f14a035ce, type: 2}
+  - {fileID: 11400000, guid: e5fefc1606e309e478e0a89474fc32da, type: 2}
+  - {fileID: 11400000, guid: 4d1746a211baeca4e8fb1797e1507b08, type: 2}
+  - {fileID: 11400000, guid: ecf51fd5a3a1b364ab2640677d2889ef, type: 2}
+  - {fileID: 11400000, guid: 2d20be2bb114388439954b48cb9f2bb7, type: 2}
+  - {fileID: 11400000, guid: 508885afa7438684bbb9aab5e56b0687, type: 2}
+  - {fileID: 11400000, guid: fd4588a4524889d408b6ab2d7e3a3de1, type: 2}
+  - {fileID: 11400000, guid: b907ee2e43b08cc49b2d731c57f71502, type: 2}
+  - {fileID: 11400000, guid: 99b442eb0e36f2145b274f6b844b081e, type: 2}
+  - {fileID: 11400000, guid: 3caa24fdcb1ab51479f9e848a55b05f0, type: 2}
+  - {fileID: 11400000, guid: ae956b03943bc2e44ad3dd6d7a7e75fc, type: 2}
+  - {fileID: 11400000, guid: c45e660ecd2a0f84886f6cc645644393, type: 2}
+  - {fileID: 11400000, guid: 905800bf55766774aa6240c3168f93de, type: 2}
+  - {fileID: 11400000, guid: 96c859c23f9e4744ca48b62e8430321f, type: 2}
+  - {fileID: 11400000, guid: 668dc33e5d84e554c82f5a5f04e80cb1, type: 2}
+  - {fileID: 11400000, guid: 1836a876a024ead47ad1ce4dd7798fa3, type: 2}
+  - {fileID: 11400000, guid: a74e273ded42a4548937a29eb4109a81, type: 2}
+  - {fileID: 11400000, guid: 1424ba8d9320db3488fe4f2a71c3642e, type: 2}
+  - {fileID: 11400000, guid: 1652965b4867b0145bd4eebab326f6b9, type: 2}
+  - {fileID: 11400000, guid: b4bffc01618fa0b4b86af5fb3741f3c4, type: 2}
+  - {fileID: 11400000, guid: 8ab228ae91a6ee540837b8a5c9ed7713, type: 2}
+  - {fileID: 11400000, guid: 908a29e3966d1f14ea49e96b6445ee9f, type: 2}
+  - {fileID: 11400000, guid: 05e65086231b52f418db01579d54adb5, type: 2}
+  - {fileID: 11400000, guid: 7de228ea32f6ec54499e8e1f3400b0d9, type: 2}
+  - {fileID: 11400000, guid: f3e5ac649cfb3ac428cbd6ac1e0ff3fd, type: 2}
+  - {fileID: 11400000, guid: 383c23e9512183d4a948ad61e8926f36, type: 2}
+  - {fileID: 11400000, guid: 80214b581549027419489ea6235c5f6e, type: 2}
+  - {fileID: 11400000, guid: 67d201e0bcddd3b47ba598bb33c3b05c, type: 2}
+  - {fileID: 11400000, guid: fed98c4c8f83e9d4e9f3f87f4988895b, type: 2}
+  - {fileID: 11400000, guid: 84e9d16e250705e4498baff3c8b20b5b, type: 2}
+  - {fileID: 11400000, guid: b09010900acbc7645a70fab3ef4a3042, type: 2}
+  - {fileID: 11400000, guid: 9fef67d25116ff7428859e62c43ad184, type: 2}
+  - {fileID: 11400000, guid: b4fea2495a936d644a1573f41294f4da, type: 2}
+  - {fileID: 11400000, guid: 2be4bba29657b5848956db211cd1839c, type: 2}
+  replenishmentTargets:
+  - item: {fileID: 11400000, guid: d7a8baa6d1175fd49b9a1c95a271ee34, type: 2}
+    units: 8
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 4
+  - item: {fileID: 11400000, guid: 9619c429c912c2c42966864f5fa3dcd8, type: 2}
+    units: 2
+  beltIn: 15
+  beltOut: 0
+  fluidIn: 0
+  fluidOut: 0

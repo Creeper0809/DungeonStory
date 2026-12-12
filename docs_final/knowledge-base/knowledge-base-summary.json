@@ -2,16 +2,16 @@
   "architecture_mapped_code_file_count": 168,
   "architecture_source_link_count": 179,
   "architecture_system_count": 19,
-  "code_source_file_count": 4053,
-  "code_system_count": 76,
+  "code_source_file_count": 5592,
+  "code_system_count": 78,
   "content_impact_type_count": 75,
-  "content_source_digest": "a9414c81410f6300a2d01111a0c04ec51ab990295bc5a8ef5d41fba7410db6f2",
+  "content_source_digest": "cdcb874470615d600f699395a025451841405abb22c7903a5df3b179069c3867",
   "document_broken_link_count": 0,
   "document_count": 74,
   "implementation_status_count": 37,
-  "observation_code_file_count": 1522,
-  "persistence_code_file_count": 578,
+  "observation_code_file_count": 1855,
+  "persistence_code_file_count": 663,
   "research_unlock_relation_count": 938,
   "state_authority_count": 36,
-  "system_content_relation_count": 347
+  "system_content_relation_count": 78
 }

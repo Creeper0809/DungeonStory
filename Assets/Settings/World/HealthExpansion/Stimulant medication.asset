@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32e7568d1faa400988f5143f1990b80f, type: 3}
+  m_Name: Stimulant medication
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyMedicationSO
+  id: medication:stimulant
+  label: "\uAC01\uC131\uC81C"
+  item: {fileID: 11400000, guid: 5001740c19890ab4bbb2f786570987ef, type: 2}
+  oral: 1
+  ingredients:
+  - substance: {fileID: 11400000, guid: 613200ddad8f1bc4f9a87425376363bd, type: 2}
+    amount: 1

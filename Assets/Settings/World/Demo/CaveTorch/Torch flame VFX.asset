@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e056226b107484f4787c58505554fc01, type: 3}
+  m_Name: Torch flame VFX
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.FacilityFlameStyleSO
+  frames:
+  - {fileID: 21300000, guid: 2a9ce999cafbd5b489ea2772956efcc4, type: 2}
+  - {fileID: 21300000, guid: 8b9fa26a1fb81ed429888934e5d588ae, type: 2}
+  - {fileID: 21300000, guid: a38d863be3a31534a8f971ebc2bd76a2, type: 2}
+  - {fileID: 21300000, guid: 15ca8f82cbf598e4a8df49306a565ca3, type: 2}
+  - {fileID: 21300000, guid: 317f4bcf0c9711e4385c1dc8a1d2695d, type: 2}
+  - {fileID: 21300000, guid: f316a6676881b9d4bb693211ce4cff2c, type: 2}
+  - {fileID: 21300000, guid: 5e8ab00862658c548956b3060a464fdc, type: 2}
+  - {fileID: 21300000, guid: 1ee3ab8a193a8d844ba9212f5bdc1308, type: 2}
+  - {fileID: 21300000, guid: e29816c23a15deb40966b81bd6a0a3e1, type: 2}
+  - {fileID: 21300000, guid: 93b3b708be5793b40b24edf3c643608c, type: 2}
+  - {fileID: 21300000, guid: 361be4c114598964da83a8c4916b6679, type: 2}
+  - {fileID: 21300000, guid: b116082f060cbea4d9e04f6e65c18c3b, type: 2}
+  glow: {fileID: 21300000, guid: 1a3e25c0f87ab9843b6ad002f60fe0c1, type: 2}
+  basePixels: {x: 0, y: 70}
+  framesPerSecond: 12
+  emberInterval: 0.17
+  smokeInterval: 0.4
+  glowOpacity: 0.14

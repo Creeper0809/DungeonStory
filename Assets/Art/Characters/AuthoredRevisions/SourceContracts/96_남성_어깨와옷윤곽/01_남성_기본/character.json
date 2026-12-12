@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "art_revision": 96,
+  "source_revision": 95,
+  "id": "male_basic",
+  "canvas": [
+    128,
+    128
+  ],
+  "anchor_top_left_px": [
+    55.5,
+    124
+  ],
+  "pivot_bottom_left_normalized": [
+    0.43359375,
+    0.03125
+  ],
+  "native_slice_integer_pivot": [
+    55,
+    124
+  ],
+  "native_pivot_residual_px": [
+    0.5,
+    0
+  ],
+  "method": "local shoulder contour and short side-plane edits; original head, neck core and lower body preserved",
+  "head_back_exact": true,
+  "feet_retained": true,
+  "height_scaled": false,
+  "body_one_layer": true,
+  "hands_independent": true,
+  "skin_shared_parameter": null,
+  "editor_palette": "shared32",
+  "current_static_pose_only": true,
+  "animation_produced": false,
+  "unity_tested": false,
+  "all_clothing_adapted": false
+}

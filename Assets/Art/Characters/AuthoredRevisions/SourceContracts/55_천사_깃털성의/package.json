@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "catalogs": {
+    "bodies": "Catalog/bodies.json",
+    "items": "Catalog/items.json",
+    "pieces": "Catalog/pieces.json",
+    "scenes": "Catalog/scenes.json",
+    "materials": "Catalog/materials.json",
+    "expressions": "Catalog/expressions.json",
+    "anchors": "Catalog/anchor-contract.json"
+  },
+  "revision": "55_20261202",
+  "scope": "Dedicated angel clothing for human basic female/male; source54 bodies and angel attachments preserved",
+  "source_package": "54_천사_전용의상",
+  "body_ids": [
+    "female_legacy128",
+    "male_legacy128"
+  ],
+  "ready_item_ids": 26,
+  "ready_body_variants": 28,
+  "render_parts": 36,
+  "current_pose_only": true,
+  "shared_base_colors": 32,
+  "shared_dye_colors": 48,
+  "angel_items": [
+    "angel_wings",
+    "angel_halo"
+  ],
+  "angel_variants": 4,
+  "angel_render_parts": 6,
+  "quick_start_files": [
+    "여성_기본_천사깃털성의.aseprite",
+    "남성_기본_천사깃털성의.aseprite"
+  ],
+  "original_human_outfit_files": [
+    "여성_기본_수녀.aseprite",
+    "남성_기본_성기사.aseprite"
+  ],
+  "light": "screen-upper-left-front",
+  "human_basic_only": true,
+  "replaces_full_package52": false,
+  "user_appearance_approved": false,
+  "user_style_approved": false,
+  "readme": "먼저읽기.md",
+  "new_outfit_items": [
+    "seraph_female_shoes",
+    "seraph_female_dress",
+    "seraph_female_mantle",
+    "seraph_male_tunic",
+    "seraph_male_sandals",
+    "seraph_male_feather_panels",
+    "seraph_male_mantle"
+  ],
+  "new_outfit_variants": 7,
+  "new_outfit_render_parts": 7,
+  "original_angel_files": [
+    "여성_기본_천사전용의상.aseprite",
+    "남성_기본_천사전용의상.aseprite"
+  ]
+}

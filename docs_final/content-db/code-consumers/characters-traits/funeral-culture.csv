@@ -1,4 +1,4 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-FuneralCultureSO,content-type,,type-reference,models:species,runtime,structural-type-consumer,Assets/Scripts/Models/Species/Core/CharacterSpeciesDefinitionSO.cs
-FuneralCultureSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/FuneralFestivalRuntime.cs
-FuneralCultureSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
+FuneralCultureSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Models/Species/Core/CharacterSpeciesDefinitionSO.cs
+FuneralCultureSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/FuneralFestivalRuntime.cs
+FuneralCultureSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs

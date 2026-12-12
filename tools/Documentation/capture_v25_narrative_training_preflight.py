@@ -213,9 +213,9 @@ class Capture:
         environment = self.ready()
         self.command("recompile_status")
         focused_sources = {relative: digest(self.project / relative) for relative in (
-            "Assets/Scripts/Services/Character/AI/Editor/V25NarrativeInferenceDebugScenarios.cs",
-            "Assets/Scripts/Services/Character/AI/Editor/CharacterProgressionDebugScenarios.cs",
-            "Assets/Scripts/Services/FacilityEvolution/Editor/FacilityEvolutionDebugScenarios.cs")}
+            "Assets/Scripts/old/Services/Character/AI/Editor/V25NarrativeInferenceDebugScenarios.cs",
+            "Assets/Scripts/old/Services/Character/AI/Editor/CharacterProgressionDebugScenarios.cs",
+            "Assets/Scripts/old/Services/FacilityEvolution/Editor/FacilityEvolutionDebugScenarios.cs")}
         write_json(self.qa / "environment.json", {"editor": environment, "python": sys.version,
             "executable": sys.executable, "captureToolHash": digest(__file__),
             "focusedSourceHashes": focused_sources,

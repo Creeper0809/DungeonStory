@@ -20,12 +20,27 @@ namespace BehaviorDesigner.Runtime
         private Task dungeonStoryRuntimeRoot;
         private GameObject dungeonStoryRuntimeActor;
         private bool dungeonStoryRuntimeTreeAwake;
+        private global::CharacterPhysicsCallbackPolicy dungeonStoryPhysicsCallbacks;
+        private bool dungeonStoryDirectPhysicsConfigured;
 
         public bool UseDungeonStoryManualRuntime => useDungeonStoryManualRuntime;
         public string DungeonStoryBranch => dungeonStoryBranch;
         public string DungeonStoryTask => dungeonStoryTask;
         public string DungeonStoryStatus => dungeonStoryStatus;
         public int DungeonStoryTickCount => dungeonStoryTickCount;
+
+        public void DungeonStoryConfigurePhysicsCallbacks(bool usesDirectDecisionPipeline = false)
+        {
+            dungeonStoryPhysicsCallbacks ??= new global::CharacterPhysicsCallbackPolicy();
+            dungeonStoryPhysicsCallbacks.Apply(this, GetBehaviorSource()?.RootTask, usesDirectDecisionPipeline);
+            dungeonStoryDirectPhysicsConfigured = usesDirectDecisionPipeline;
+        }
+
+        public void DungeonStoryEnsurePhysicsCallbacks(bool usesDirectDecisionPipeline)
+        {
+            if (usesDirectDecisionPipeline && dungeonStoryDirectPhysicsConfigured) return;
+            DungeonStoryConfigurePhysicsCallbacks(usesDirectDecisionPipeline);
+        }
 
         public void DungeonStoryRecordDirectTick(
             global::CharacterActor actor,
@@ -63,6 +78,8 @@ namespace BehaviorDesigner.Runtime
 
         public void DungeonStoryReloadExternalBehaviorForRuntime()
         {
+            dungeonStoryPhysicsCallbacks?.Restore();
+            dungeonStoryDirectPhysicsConfigured = false;
             if (Application.isPlaying && ExecutionStatus == TaskStatus.Running)
             {
                 DisableBehavior();
@@ -435,6 +452,7 @@ namespace BehaviorDesigner.Runtime
 
             bool rebuildAwake = !ReferenceEquals(dungeonStoryRuntimeRoot, rootTask);
             dungeonStoryRuntimeRoot = rootTask;
+            DungeonStoryConfigurePhysicsCallbacks();
             BindDungeonStoryTaskTree(rootTask, actor, rebuildAwake || !dungeonStoryRuntimeTreeAwake);
             dungeonStoryRuntimeActor = actor.gameObject;
             dungeonStoryRuntimeTreeAwake = true;

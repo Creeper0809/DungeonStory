@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$syntaxSource = Join-Path $PSScriptRoot '../../Assets/Scripts/Services/Foundation/Events/DomainFactValueSyntax.cs'
+$syntaxSource = Join-Path $PSScriptRoot '../../Assets/Scripts/old/Services/Foundation/Events/DomainFactValueSyntax.cs'
 $syntaxSource = (Resolve-Path -LiteralPath $syntaxSource).Path
 Add-Type -Path $syntaxSource
 $script:syntaxChecks = 0

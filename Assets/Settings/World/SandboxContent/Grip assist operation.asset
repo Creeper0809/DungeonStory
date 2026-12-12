@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c938462c3d54402b9aafad0a8a6d03b, type: 3}
+  m_Name: Grip assist operation
+  m_EditorClassIdentifier: DungeonStory.World.Medicine::DungeonStory.World.Content.SurgerySO
+  id: surgery:fit-grip-assist
+  displayName: "\uC190 \uBCF4\uAC15 \uC7A5\uCE58 \uC774\uC2DD"
+  workSeconds: 6
+  baseSuccess: 0.9
+  operatorSpeed: {fileID: 11400000, guid: 3e35c219dbe6f6e4794e29f06834012e, type: 2}
+  operatorSuccess: {fileID: 11400000, guid: 83811345d679b7940949141d5af4f495, type: 2}
+  effect: {fileID: 11400000, guid: 35474625cdf8a4048ba927e287e9ebf9, type: 2}

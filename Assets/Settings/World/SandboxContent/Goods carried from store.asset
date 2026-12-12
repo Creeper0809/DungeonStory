@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09aefb8b3df459286a4e626777a1fab, type: 3}
+  m_Name: Goods carried from store
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentRumorTopicSO
+  id: rumor:store-plunder
+  source: {fileID: 11400000, guid: 1335127fde18b0a4a8853440ea8eea3f, type: 2}
+  witnesses: {fileID: 11400000, guid: 42d3e8cd13f9c4b44895e240ee5cd13f, type: 2}
+  relay: {fileID: 11400000, guid: c315dbe7a9345934cb9ae7de08d92055, type: 2}
+  claimText: {fileID: 11400000, guid: 56de35f41a9717143b900b261e46142e, type: 2}
+  emoticon: "😅"

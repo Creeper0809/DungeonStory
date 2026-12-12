@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcc0326dfc574ebd8bac5ea76fb9d68e, type: 3}
+  m_Name: Encounters
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.EncounterSettingsSO
+  relations: {fileID: 11400000, guid: a39a377944299dc4ab18a0a3a25bc10b, type: 2}
+  policies:
+  - {fileID: 11400000, guid: 3c6a79e704cb7354a95daf5ae1dc636c, type: 2}
+  - {fileID: 11400000, guid: 49194f6dd4fe2f8409a8313eaa5ba320, type: 2}
+  - {fileID: 11400000, guid: 30dde29bdfd467d47991405bb4484fdb, type: 2}
+  - {fileID: 11400000, guid: bde7bce60a24d9447a4c1ecb23aca4cf, type: 2}
+  - {fileID: 11400000, guid: 1189509c972bae245ba42ef09a66e654, type: 2}
+  - {fileID: 11400000, guid: 60de1e806e5ab5f44a0816cfb766b87c, type: 2}

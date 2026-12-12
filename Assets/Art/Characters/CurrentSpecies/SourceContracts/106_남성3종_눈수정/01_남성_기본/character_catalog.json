@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "body_type": "basic",
+  "canvas": [
+    128,
+    128
+  ],
+  "foot_anchor": [
+    55.5,
+    124
+  ],
+  "clothes_offset": [
+    0,
+    0
+  ],
+  "body_source": "Shared/Base/Body.png",
+  "species": {
+    "demon": "Species/demon.json",
+    "goblin": "Species/goblin.json",
+    "slime": "Species/slime.json"
+  }
+}

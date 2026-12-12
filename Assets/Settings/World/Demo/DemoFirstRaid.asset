@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f20cbd9b7544ae2a83e2296f457ff58, type: 3}
+  m_Name: DemoFirstRaid
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.FirstRaidSO
+  minimumPeaceSeconds: 1200
+  maximumPeaceSeconds: 0
+  readinessHoldSeconds: 60
+  recheckSeconds: 5
+  firstWave: 1
+  warningSeconds: 180
+  recoverySeconds: 600
+  shelteredBedsPerResident: 1
+  foodMealsPerResident: 1
+  armedResidents: 1

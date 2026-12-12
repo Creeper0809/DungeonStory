@@ -1,0 +1,17 @@
+{
+  "underwearEquipmentIds": [
+    "gear:underwear",
+    "gear:bra"
+  ],
+  "excludeUpperUnderwearForSex": [
+    "male"
+  ],
+  "upperUnderwearAppearances": [
+    "Assets/Settings/World/SandboxContent/Equipment/Appearance/Bra gear-underwear 1b38408173ba4d641859e69fbf6c02ff.asset",
+    "Assets/Settings/World/SandboxContent/Equipment/Appearance/Bra gear-underwear be43793d0ce17c44a8f7a5454598e838.asset"
+  ],
+  "naturalBodyForms": [
+    "slime/young-female",
+    "slime/young-male"
+  ]
+}

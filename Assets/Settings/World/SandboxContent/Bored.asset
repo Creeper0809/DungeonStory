@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac305a2f84047eebbbdb7b02517a608, type: 3}
+  m_Name: Bored
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentDistressSO
+  id: distress:fun-low
+  displayName: "\uC2EC\uC2EC\uD568"
+  signal: {fileID: 11400000, guid: edbe33f6bd401e74c89164943014f562, type: 2}
+  unmetAt: 0.65
+  severeAt: 0.65
+  recoveredAt: 0.1
+  secondsPerEvent: 30
+  durationSeconds: 120
+  moodLoss: 0.06
+  stackLimit: 1
+  recoveryActivity: {fileID: 0}

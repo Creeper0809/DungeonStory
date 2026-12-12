@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Campaign",
+  "rootNamespace": "DungeonStory.World.Campaign",
+  "references": ["DungeonStory.World.Expeditions", "DungeonStory.World.Defense", "DungeonStory.World.Grid"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

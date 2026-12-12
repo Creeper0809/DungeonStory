@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ededca7f97e24b47aafc477764bcf984, type: 3}
+  m_Name: weapon_matchlock-long-gun equipment
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.EquipmentDefinitionSO
+  id: weapon:matchlock-long-gun
+  label: "\uD654\uC2B9 \uC7A5\uCD1D"
+  item: {fileID: 11400000, guid: 1836a876a024ead47ad1ce4dd7798fa3, type: 2}
+  layer: {fileID: 11400000, guid: efea76a93e4ca284f817180328f98a6a, type: 2}
+  mounts:
+  - kind: {fileID: 11400000, guid: 4894a48c007e1364589a17fd3eefa86e, type: 2}
+    count: 2
+    minimumFunction: 0.25
+  protectionKinds: []
+  features:
+  - {fileID: 11400000, guid: 526922e177bd13f44ad0ea4f50ec27e0, type: 2}
+  - {fileID: 11400000, guid: ae8a8e237bf5b244cb1e0bfa3dadaf3c, type: 2}
+  wearSeconds: 2.5
+  occupiesMounts: 1

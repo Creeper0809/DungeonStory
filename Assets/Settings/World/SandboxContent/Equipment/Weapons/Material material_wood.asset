@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b5395b93f3a4428bf3757ee18103c16, type: 3}
+  m_Name: Material material_wood
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.WeaponMaterialSO
+  id: material:wood
+  item: {fileID: 11400000, guid: c8df1875b50b7f440a30ff497952745b, type: 2}
+  damage: 0.8500000238418579
+  penetration: 0.550000011920929
+  durability: 0.6499999761581421
+  weight: 0.550000011920929
+  value: 0.550000011920929
