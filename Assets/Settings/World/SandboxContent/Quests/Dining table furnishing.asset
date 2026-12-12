@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eae89b45558a41da9e935aa991db0042, type: 3}
+  m_Name: Dining table furnishing
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityFurnishingSO
+  interiorLocalCell: {x: 0, y: 0}
+  tags:
+  - {fileID: 11400000, guid: bee9b1ef5219e9740bd55008ae7f5a0a, type: 2}
+  attachmentSlots:
+  - id: cloth
+    allowedItems:
+    - {fileID: 11400000, guid: 8316f5c6a5a180540a753a9fc2620e52, type: 2}
+    tags:
+    - {fileID: 11400000, guid: 49d96513a41711147bac250591d3cab6, type: 2}
+    ownership: 0
+    displayOffset: {x: 0, y: -0.08}
+    displayDepth: 0.113
+    alignment: 1
+  - id: vase
+    allowedItems:
+    - {fileID: 11400000, guid: 2e3a0d165f2806447b9b984c7d2110c2, type: 2}
+    tags:
+    - {fileID: 11400000, guid: 02dded60895f8284a9ae47542aa5bf6e, type: 2}
+    ownership: 0
+    displayOffset: {x: 0.2, y: -0.03125}
+    displayDepth: 0.119
+    alignment: 0

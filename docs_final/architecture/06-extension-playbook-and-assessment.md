@@ -233,23 +233,23 @@ flowchart LR
 
 | 주제 | 위치 |
 |---|---|
-| Composition Root | `Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs` |
-| 등록 모듈 | `Assets/Scripts/Services/Infrastructure/Registration/` |
-| Port와 Adapter | `Assets/Scripts/Services/Infrastructure/BuildingCraftWorkAdapters.cs` |
-| 콘텐츠 Catalog Facade | `Assets/Scripts/Services/Items/GameContentCatalog.cs` |
-| 건물 능력 | `Assets/Scripts/Models/Buildings/Core/BuildingAbilityContracts.cs` |
-| 건물 능력 dispatcher | `Assets/Scripts/Services/Buildings/Abilities/BuildingAbilityHandlers.cs` |
-| 아이템 feature | `Assets/Scripts/Models/Economy/Content/ItemDefinitionSO.cs` |
-| 작업 registry | `Assets/Scripts/Services/Character/Work/WorkExecutionRegistry.cs` |
-| 생산 aggregate | `Assets/Scripts/Models/Production/Core/ProductionAggregateState.cs` |
-| 물리 아이템 Repository | `Assets/Scripts/Services/Items/WorldItemRepository.cs` |
-| Event Bus | `Assets/Scripts/Services/Foundation/Events/GameEventBus.cs` |
-| 사건 resolution | `Assets/Scripts/Services/Run/V20ContentResolutionService.cs` |
-| Presenter registry | `Assets/Scripts/Views/UI/Core/PresentationPrimitives.cs` |
-| Save registry와 aggregate root | `Assets/Scripts/Services/Foundation/Save/DungeonSaveSections.cs` |
-| JSON Save Template Method | `Assets/Scripts/Services/Infrastructure/Core/Save/DungeonJsonSaveSection.cs` |
-| 물리 인계 outbox | `Assets/Scripts/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs` |
-| durable commit pipeline | `Assets/Scripts/Services/Infrastructure/Save/DungeonDurableSaveCommitCoordinator.cs` |
+| Composition Root | `Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs` |
+| 등록 모듈 | `Assets/Scripts/old/Services/Infrastructure/Registration/` |
+| Port와 Adapter | `Assets/Scripts/old/Services/Infrastructure/BuildingCraftWorkAdapters.cs` |
+| 콘텐츠 Catalog Facade | `Assets/Scripts/old/Services/Items/GameContentCatalog.cs` |
+| 건물 능력 | `Assets/Scripts/old/Models/Buildings/Core/BuildingAbilityContracts.cs` |
+| 건물 능력 dispatcher | `Assets/Scripts/old/Services/Buildings/Abilities/BuildingAbilityHandlers.cs` |
+| 아이템 feature | `Assets/Scripts/old/Models/Economy/Content/ItemDefinitionSO.cs` |
+| 작업 registry | `Assets/Scripts/old/Services/Character/Work/WorkExecutionRegistry.cs` |
+| 생산 aggregate | `Assets/Scripts/old/Models/Production/Core/ProductionAggregateState.cs` |
+| 물리 아이템 Repository | `Assets/Scripts/old/Services/Items/WorldItemRepository.cs` |
+| Event Bus | `Assets/Scripts/old/Services/Foundation/Events/GameEventBus.cs` |
+| 사건 resolution | `Assets/Scripts/old/Services/Run/V20ContentResolutionService.cs` |
+| Presenter registry | `Assets/Scripts/old/Views/UI/Core/PresentationPrimitives.cs` |
+| Save registry와 aggregate root | `Assets/Scripts/old/Services/Foundation/Save/DungeonSaveSections.cs` |
+| JSON Save Template Method | `Assets/Scripts/old/Services/Infrastructure/Core/Save/DungeonJsonSaveSection.cs` |
+| 물리 인계 outbox | `Assets/Scripts/old/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs` |
+| durable commit pipeline | `Assets/Scripts/old/Services/Infrastructure/Save/DungeonDurableSaveCommitCoordinator.cs` |
 
 ## 14. 진화 콘텐츠 확장 절차와 평가
 

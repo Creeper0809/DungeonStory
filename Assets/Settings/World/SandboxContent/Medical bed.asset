@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdffa0dfe41142aab45a01dd8bba7945, type: 3}
+  m_Name: Medical bed
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
+  id: medical-bed
+  displayName: "\uBCD1\uC0C1"
+  buildCategory: "\uC758\uB8CC"
+  cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  portCells: []
+  layer: 0
+  support: 1
+  providesSupport: 0
+  blocksMovement: 0
+  requiresEnclosedRoom: 0
+  allowsWaterPlacement: 0
+  buildSeconds: 1
+  materials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 2
+  stages: []
+  buildConditions: []
+  features:
+  - {fileID: 11400000, guid: 0af55a25fe1d193419050fc7d39531a8, type: 2}
+  - {fileID: 11400000, guid: af6bd2e29e8e5024c8feedaaff255cba, type: 2}
+  productionStaffing: 0

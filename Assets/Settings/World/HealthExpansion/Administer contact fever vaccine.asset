@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc928d92ac37455ab54583d321e0fb73, type: 3}
+  m_Name: Administer contact fever vaccine
+  m_EditorClassIdentifier: DungeonStory.World.Medicine::DungeonStory.World.Content.VaccinationEffectSO
+  vaccine: {fileID: 11400000, guid: a4fbc626a4b62b74e874ff809c939bdf, type: 2}
+  medicalSupply: {fileID: 11400000, guid: 22786b717c9c868419f54037a9aba289, type: 2}

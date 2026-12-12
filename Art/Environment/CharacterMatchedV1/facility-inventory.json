@@ -1,0 +1,453 @@
+[
+  {
+    "id": "water-purifier",
+    "name": "정수기",
+    "asset": "Assets/Settings/World/WaterCycle/Water purifier.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/04-water.png",
+    "row": 2,
+    "column": 2
+  },
+  {
+    "id": "shore-water-collector",
+    "name": "물 채집대",
+    "asset": "Assets/Settings/World/WaterCycle/Shore collector.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/04-water.png",
+    "row": 2,
+    "column": 3,
+    "note": "Legacy definition only; not re-enabled in gameplay."
+  },
+  {
+    "id": "water-boiling-stove",
+    "name": "물 끓임 화덕",
+    "asset": "Assets/Settings/World/WaterCycle/Boiling stove.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/04-water.png",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "id": "area-lamp",
+    "name": "구역등",
+    "asset": "Assets/Settings/World/SandboxContent/AreaLamp.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/06-power-storage.png",
+    "row": 1,
+    "column": 2
+  },
+  {
+    "id": "drainage-pump",
+    "name": "배수펌프",
+    "asset": "Assets/Settings/World/Drainage/Drainage pump.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/04-water.png",
+    "row": 1,
+    "column": 2
+  },
+  {
+    "id": "drainage-outlet",
+    "name": "배출구",
+    "asset": "Assets/Settings/World/Drainage/Drainage outlet.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/04-water.png",
+    "row": 1,
+    "column": 3
+  },
+  {
+    "id": "bed",
+    "name": "침대",
+    "asset": "Assets/Settings/World/SandboxContent/Bed.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 1,
+    "column": 1
+  },
+  {
+    "id": "commons-table",
+    "name": "공용 식탁",
+    "asset": "Assets/Settings/World/SandboxContent/CommonsTable.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "id": "demo-terrain-pump",
+    "name": "취수 펌프",
+    "asset": "Assets/Settings/World/Demo/NaturalTerrain/TerrainPump.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/04-water.png",
+    "row": 1,
+    "column": 1
+  },
+  {
+    "id": "demo-site-extractor",
+    "name": "광맥 추출기",
+    "asset": "Assets/Settings/World/Demo/NaturalTerrain/SiteExtractor.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 3,
+    "column": 2
+  },
+  {
+    "id": "demo-start-storage",
+    "name": "보관 창고",
+    "asset": "Assets/Settings/World/Demo/DemoStorage.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/06-power-storage.png",
+    "row": 2,
+    "column": 2
+  },
+  {
+    "id": "demo-commons-table",
+    "name": "공용 식탁",
+    "asset": "Assets/Settings/World/Demo/DemoCommons.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "id": "medicine-cabinet",
+    "name": "약품 수령함",
+    "asset": "Assets/Settings/World/HealthExpansion/Medicine cabinet.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 3,
+    "column": 3
+  },
+  {
+    "id": "burst-turret",
+    "name": "연발 포탑",
+    "asset": "Assets/Settings/World/SandboxContent/Burst turret.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 1,
+    "column": 2
+  },
+  {
+    "id": "burst-entry-trap",
+    "name": "연발 입구 함정",
+    "asset": "Assets/Settings/World/SandboxContent/Burst entry trap.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 2,
+    "column": 2
+  },
+  {
+    "id": "buffet-counter",
+    "name": "뷔페 배식대",
+    "asset": "Assets/Settings/World/SandboxContent/Buffet counter.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 1,
+    "column": 3
+  },
+  {
+    "id": "dungeon-core",
+    "name": "던전 핵",
+    "asset": "Assets/Settings/World/SandboxContent/Dungeon core.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/06-power-storage.png",
+    "row": 3,
+    "column": 1
+  },
+  {
+    "id": "drinking-tank",
+    "name": "식수통",
+    "asset": "Assets/Settings/World/SandboxContent/DrinkingTank.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 3,
+    "column": 2
+  },
+  {
+    "id": "double-bed",
+    "name": "더블 침대",
+    "asset": "Assets/Settings/World/SandboxContent/Double bed.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 1,
+    "column": 2
+  },
+  {
+    "id": "wooden-fire-cabinet",
+    "name": "목재 보관함",
+    "asset": "Assets/Settings/World/SandboxContent/Fire/Wooden cabinet.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/06-power-storage.png",
+    "row": 2,
+    "column": 3
+  },
+  {
+    "id": "water-sprinkler",
+    "name": "스프링클러",
+    "asset": "Assets/Settings/World/SandboxContent/Fire/Water sprinkler head.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/06-power-storage.png",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "id": "soil-planter",
+    "name": "토양 재배대",
+    "asset": "Assets/Settings/World/SandboxContent/Cultivation/Soil planter.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 3,
+    "column": 1
+  },
+  {
+    "id": "entry-trap",
+    "name": "입구 함정",
+    "asset": "Assets/Settings/World/SandboxContent/Entry trap.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "id": "room-cooler",
+    "name": "방 냉각기",
+    "asset": "Assets/Settings/World/SandboxContent/Cultivation/Room cooler.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 3,
+    "column": 3
+  },
+  {
+    "id": "mushroom-bed",
+    "name": "버섯 재배대",
+    "asset": "Assets/Settings/World/SandboxContent/Cultivation/Mushroom bed.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 2,
+    "column": 3
+  },
+  {
+    "id": "irrigated-planter",
+    "name": "관개 재배대",
+    "asset": "Assets/Settings/World/SandboxContent/Cultivation/Irrigated planter.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 3,
+    "column": 2
+  },
+  {
+    "id": "food-disposal",
+    "name": "음식물 처리기",
+    "asset": "Assets/Settings/World/SandboxContent/Cultivation/Food disposal.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 3,
+    "column": 3
+  },
+  {
+    "id": "wood-generator",
+    "name": "목재 발전기",
+    "asset": "Assets/Settings/World/SandboxContent/WoodGenerator.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/06-power-storage.png",
+    "row": 1,
+    "column": 1
+  },
+  {
+    "id": "wired-worklight",
+    "name": "유선 작업등",
+    "asset": "Assets/Settings/World/SandboxContent/Wired worklight.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/06-power-storage.png",
+    "row": 1,
+    "column": 3
+  },
+  {
+    "id": "watch-turret",
+    "name": "감시 포탑",
+    "asset": "Assets/Settings/World/SandboxContent/Watch turret.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 1,
+    "column": 1
+  },
+  {
+    "id": "washbasin",
+    "name": "세면대",
+    "asset": "Assets/Settings/World/SandboxContent/Washbasin.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 3,
+    "column": 1
+  },
+  {
+    "id": "unattended-buffet",
+    "name": "무인 뷔페",
+    "asset": "Assets/Settings/World/SandboxContent/Unattended buffet.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 2,
+    "column": 2
+  },
+  {
+    "id": "trap:thermal-spray",
+    "name": "열 분사 함정",
+    "asset": "Assets/Settings/World/SandboxContent/Traps/Tunable thermal spray.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 3,
+    "column": 2
+  },
+  {
+    "id": "trap:stone-frame",
+    "name": "돌틀 함정",
+    "asset": "Assets/Settings/World/SandboxContent/Traps/Tunable stone trap.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 3,
+    "column": 3
+  },
+  {
+    "id": "toilet",
+    "name": "화장실",
+    "asset": "Assets/Settings/World/SandboxContent/Toilet.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 2,
+    "column": 3
+  },
+  {
+    "id": "medical-bed",
+    "name": "병상",
+    "asset": "Assets/Settings/World/SandboxContent/Medical bed.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 1,
+    "column": 3
+  },
+  {
+    "id": "staffed-smelting-kiln",
+    "name": "작업자 제련로",
+    "asset": "Assets/Settings/World/SandboxContent/Staffed smelting kiln.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 1,
+    "column": 2
+  },
+  {
+    "id": "smelting-kiln",
+    "name": "제련로",
+    "asset": "Assets/Settings/World/SandboxContent/SmeltingKiln.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 1,
+    "column": 1
+  },
+  {
+    "id": "shop-shelf",
+    "name": "진열대",
+    "asset": "Assets/Settings/World/SandboxContent/Shop shelf.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 1,
+    "column": 1
+  },
+  {
+    "id": "shop-checkout",
+    "name": "계산대",
+    "asset": "Assets/Settings/World/SandboxContent/Shop checkout.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 1,
+    "column": 2
+  },
+  {
+    "id": "shock-plate",
+    "name": "충격 발판",
+    "asset": "Assets/Settings/World/SandboxContent/Shock plate.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 3,
+    "column": 1
+  },
+  {
+    "id": "room-guard",
+    "name": "방 경비 장치",
+    "asset": "Assets/Settings/World/SandboxContent/Room guard.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 1,
+    "column": 3
+  },
+  {
+    "id": "room-discharge-trap",
+    "name": "방 배출 함정",
+    "asset": "Assets/Settings/World/SandboxContent/Room discharge trap.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/05-defense.png",
+    "row": 2,
+    "column": 3
+  },
+  {
+    "id": "restaurant-kitchen",
+    "name": "식당 주방",
+    "asset": "Assets/Settings/World/SandboxContent/Restaurant kitchen.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/02-shops-cultivation.png",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "id": "tailoring-workbench",
+    "name": "재봉 작업대",
+    "asset": "Assets/Settings/World/SandboxContent/Outfitting/Tailoring workbench.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 1,
+    "column": 3
+  },
+  {
+    "id": "research-bench",
+    "name": "연구대",
+    "asset": "Assets/Settings/World/SandboxContent/Research bench.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 3,
+    "column": 1
+  },
+  {
+    "id": "blacksmith-workbench",
+    "name": "대장장이 작업대",
+    "asset": "Assets/Settings/World/SandboxContent/Outfitting/Blacksmith workbench.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 2,
+    "column": 1
+  },
+  {
+    "id": "quest:dining-table",
+    "name": "장식 식탁",
+    "asset": "Assets/Settings/World/SandboxContent/Quests/Quest dining table.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/01-living-medical-v2.png",
+    "row": 2,
+    "column": 2
+  },
+  {
+    "id": "quest:furnishing-bench",
+    "name": "장식품 작업대",
+    "asset": "Assets/Settings/World/SandboxContent/Quests/Furnishing workbench.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 2,
+    "column": 2
+  },
+  {
+    "id": "prison-workshop",
+    "name": "포로 작업장",
+    "asset": "Assets/Settings/World/SandboxContent/Prison workshop.asset",
+    "status": "concept-only; pixel-grid/palette/state layers not production-validated",
+    "sheet": "concepts/03-production-v2.png",
+    "row": 2,
+    "column": 3
+  }
+]

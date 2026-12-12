@@ -1,37 +1,41 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-CropDefinitionSO,content-type,,type-reference,models:economy,content-loading,structural-type-consumer,Assets/Scripts/Models/Economy/Content/CropGenomeDefinitionSO.cs
-CropDefinitionSO,content-type,,type-reference,models:economy,content-loading,structural-type-consumer,Assets/Scripts/Models/Economy/Content/EmptyResourceEconomyContentCatalog.cs
-CropDefinitionSO,content-type,,type-reference,models:economy,content-loading,structural-type-consumer,Assets/Scripts/Models/Economy/Content/ResourceEconomyModels.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,models:economy,runtime,structural-type-consumer,Assets/Scripts/Models/Economy/Core/CropPlotModels.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:combat,runtime,structural-type-consumer,Assets/Scripts/Services/Combat/CharacterMedicalSupplyDestinationRuntimeDebugScenarios.cs
-CropDefinitionSO,content-type,,type-reference,services:combat,runtime,structural-type-consumer,Assets/Scripts/Services/Combat/CharacterMedicalSupplyOutboxDebugScenarios.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CertifiedSeedFacilityOutputCapacityContributor.cs
-CropDefinitionSO,content-type,,type-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CertifiedSeedPresentationObserver.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CertifiedSeedRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CertifiedSeedSpecialThroughputContributor.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropCycleInputRequirementAuthority.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropEcologyRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropHarvestOutputMaximumAuthority.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropHarvestReachableMaximumWitnessAuthority.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropHarvestSpecialThroughputContributor.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotCycleReceiptRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotCycleSelectionRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotHarvestRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotInputRequirementsQuery.cs
-CropDefinitionSO,content-type,,type-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotPhysicalInputRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,persistence,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotPhysicalSaveValidator.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,persistence,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotSaveCodec.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,persistence,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotSaveContract.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,persistence,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotSnapshotProjector.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/CropPlotSowRuntime.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/Planning/ResourceEconomyForecastService.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/ProductionOutputClearanceExecutableDescriptorRegistry.cs
-CropDefinitionSO,content-type,,type-reference,services:economy,content-loading,structural-type-consumer,Assets/Scripts/Services/Economy/ResourceEconomyContentCatalog.cs
-CropDefinitionSO,content-type,,type-reference,services:economy,runtime,structural-type-consumer,Assets/Scripts/Services/Economy/V27EmbeddedWorkValueCalculator.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:infrastructure,persistence,structural-type-consumer,Assets/Scripts/Services/Infrastructure/Environment/EnvironmentalWorkwearProductionOutputRestoreCapabilityValidatorDebugScenarios.cs
-CropDefinitionSO,content-type,,type-reference,services:infrastructure,content-loading,structural-type-consumer,Assets/Scripts/Services/Infrastructure/ResearchRewardCatalogAdapter.cs
-CropDefinitionSO,content-type,,type-reference; save-restore-reference,services:infrastructure,persistence,structural-type-consumer,Assets/Scripts/Services/Infrastructure/Save/DungeonCropSaveReferenceValidation.cs
-CropDefinitionSO,content-type,,type-reference,views,player-observation,structural-type-consumer,Assets/Scripts/Views/Buildings/UI/CropPlotBuildingPanelPresenter.cs
-CropDefinitionSO,stable-id,crop:cave-mushroom,stable-id-literal,services:economy,runtime,exact-literal-consumer,Assets/Scripts/Services/Economy/CropPlotRuntime.cs
-CropDefinitionSO,stable-id,crop:twilight-grain,stable-id-literal,services:economy,runtime,exact-literal-consumer,Assets/Scripts/Services/Economy/CropPlotRuntime.cs
+CropDefinitionSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CropDefinitionSO.cs
+CropDefinitionSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CultivationCatalogSO.cs
+CropDefinitionSO,content-type,,type-reference,world,content-loading,structural-type-consumer,Assets/Scripts/World/Content/Cultivation/CultivationSiteSO.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,world,runtime,structural-type-consumer,Assets/Scripts/World/Verification/Player/LateDungeonScenarioSO.cs
+CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Economy/Content/CropGenomeDefinitionSO.cs
+CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Economy/Content/EmptyResourceEconomyContentCatalog.cs
+CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Models/Economy/Content/ResourceEconomyModels.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Models/Economy/Core/CropPlotModels.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Combat/CharacterMedicalSupplyDestinationRuntimeDebugScenarios.cs
+CropDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Combat/CharacterMedicalSupplyOutboxDebugScenarios.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CertifiedSeedFacilityOutputCapacityContributor.cs
+CropDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CertifiedSeedPresentationObserver.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CertifiedSeedRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CertifiedSeedSpecialThroughputContributor.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropCycleInputRequirementAuthority.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropEcologyRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropHarvestOutputMaximumAuthority.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropHarvestReachableMaximumWitnessAuthority.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropHarvestSpecialThroughputContributor.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotCycleReceiptRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotCycleSelectionRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotHarvestRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotInputRequirementsQuery.cs
+CropDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotPhysicalInputRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotPhysicalSaveValidator.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotSaveCodec.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotSaveContract.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotSnapshotProjector.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/CropPlotSowRuntime.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/Planning/ResourceEconomyForecastService.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/ProductionOutputClearanceExecutableDescriptorRegistry.cs
+CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Economy/ResourceEconomyContentCatalog.cs
+CropDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Economy/V27EmbeddedWorkValueCalculator.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/Environment/EnvironmentalWorkwearProductionOutputRestoreCapabilityValidatorDebugScenarios.cs
+CropDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/ResearchRewardCatalogAdapter.cs
+CropDefinitionSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/Save/DungeonCropSaveReferenceValidation.cs
+CropDefinitionSO,content-type,,type-reference,old,player-observation,structural-type-consumer,Assets/Scripts/old/Views/Buildings/UI/CropPlotBuildingPanelPresenter.cs
+CropDefinitionSO,stable-id,crop:cave-mushroom,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Economy/CropPlotRuntime.cs
+CropDefinitionSO,stable-id,crop:twilight-grain,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Economy/CropPlotRuntime.cs

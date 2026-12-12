@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab686dc0f8904973b04b954b1ea8a0bb, type: 3}
+  m_Name: shelter
+  m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
+  id: research:core-shelter
+  label: "\uAC70\uCC98\uC640 \uBE44\uCD95"
+  requiredWork: 30
+  prerequisites: []
+  unlockedFacilities:
+  - {fileID: 11400000, guid: 5dbbbba495cafa64da523240782bd212, type: 2}
+  - {fileID: 11400000, guid: 049a77ad2bec4d5fa7b245bf872726ee, type: 2}
+  - {fileID: 11400000, guid: 32627e02edff73f4b8c8a47a054310d8, type: 2}
+  - {fileID: 11400000, guid: 8911d74642ac88847bf187ab5b0a6881, type: 2}
+  - {fileID: 11400000, guid: 370d6c0dcd5b4094ea2bd7ceab9a2ee9, type: 2}
+  - {fileID: 11400000, guid: ec7ec00254c55a040bf6eb55be404f38, type: 2}
+  - {fileID: 11400000, guid: 04e96d7e32116854dbf209eb1761dd33, type: 2}
+  - {fileID: 11400000, guid: f4a8ab178a204b4498189ebc1d67a092, type: 2}
+  - {fileID: 11400000, guid: 53762e805a8cd034cb656cfe114c8377, type: 2}
+  - {fileID: 11400000, guid: 37ac42ec4f41c8f46b5d34109afee95f, type: 2}
+  unlockedRecipes: []
+  samples: []
+  stationTags:
+  - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
+  materialSubmission: 0
+  sample: {fileID: 0}
+  sampleCount: 1

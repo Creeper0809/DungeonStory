@@ -1,0 +1,614 @@
+{
+  "female_legacy128_human_base": {
+    "mode": "current",
+    "body_id": "female_legacy128",
+    "items": [
+      "legacy_341"
+    ],
+    "native": "여성_기본_인간형.aseprite",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "male_legacy128_human_base": {
+    "mode": "current",
+    "body_id": "male_legacy128",
+    "items": [
+      "male_underwear"
+    ],
+    "native": "남성_기본_인간형.aseprite",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "female_legacy128_nun": {
+    "mode": "current",
+    "body_id": "female_legacy128",
+    "items": [
+      "nun_footwear",
+      "nun_robe",
+      "nun_headwear"
+    ],
+    "native": "여성_기본_수녀.aseprite",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "male_legacy128_paladin": {
+    "mode": "current",
+    "body_id": "male_legacy128",
+    "items": [
+      "paladin_leg_armor",
+      "paladin_boots",
+      "paladin_armor",
+      "paladin_tabard",
+      "paladin_circlet"
+    ],
+    "native": "남성_기본_성기사.aseprite",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "female_legacy128_angel_nun": {
+    "id": "female_legacy128_angel_nun",
+    "mode": "current",
+    "body_id": "female_legacy128",
+    "items": [
+      "nun_footwear",
+      "nun_robe",
+      "nun_headwear",
+      "angel_wings",
+      "angel_halo"
+    ],
+    "native": "여성_기본_천사수녀.aseprite",
+    "source_scene": "female_legacy128_nun",
+    "current_pose_only": true,
+    "art_revision": 53,
+    "angel_parts": [
+      "angel_wings",
+      "angel_halo"
+    ],
+    "preview": "Preview/female_legacy128_angel_nun.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "male_legacy128_angel_paladin": {
+    "id": "male_legacy128_angel_paladin",
+    "mode": "current",
+    "body_id": "male_legacy128",
+    "items": [
+      "paladin_leg_armor",
+      "paladin_boots",
+      "paladin_armor",
+      "paladin_tabard",
+      "paladin_circlet",
+      "angel_wings",
+      "angel_halo"
+    ],
+    "native": "남성_기본_천사성기사.aseprite",
+    "source_scene": "male_legacy128_paladin",
+    "current_pose_only": true,
+    "art_revision": 53,
+    "angel_parts": [
+      "angel_wings",
+      "angel_halo"
+    ],
+    "preview": "Preview/male_legacy128_angel_paladin.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "female_legacy128_angel_base54": {
+    "id": "female_legacy128_angel_base54",
+    "mode": "current",
+    "body_id": "female_legacy128",
+    "items": [
+      "legacy_341",
+      "angel_wings",
+      "angel_halo"
+    ],
+    "current_pose_only": true,
+    "label": "천사 의상 해제 기준 · 인간 몸/속옷/날개/헤일로",
+    "art_revision": 54,
+    "preview": "Preview/female_legacy128_angel_base54.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "female_legacy128_angel_outfit54": {
+    "id": "female_legacy128_angel_outfit54",
+    "mode": "current",
+    "body_id": "female_legacy128",
+    "items": [
+      "legacy_341",
+      "angel_wings",
+      "angel_halo",
+      "angel_female_shoes",
+      "angel_female_dress",
+      "angel_female_mantle"
+    ],
+    "source_baseline_scene": "female_legacy128_angel_base54",
+    "native": "여성_기본_천사전용의상.aseprite",
+    "current_pose_only": true,
+    "outfit_items": [
+      "angel_female_shoes",
+      "angel_female_dress",
+      "angel_female_mantle"
+    ],
+    "art_revision": 54,
+    "preview": "Preview/female_legacy128_angel_outfit54.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "male_legacy128_angel_base54": {
+    "id": "male_legacy128_angel_base54",
+    "mode": "current",
+    "body_id": "male_legacy128",
+    "items": [
+      "male_underwear",
+      "angel_wings",
+      "angel_halo"
+    ],
+    "current_pose_only": true,
+    "label": "천사 의상 해제 기준 · 인간 몸/속옷/날개/헤일로",
+    "art_revision": 54,
+    "preview": "Preview/male_legacy128_angel_base54.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "male_legacy128_angel_outfit54": {
+    "id": "male_legacy128_angel_outfit54",
+    "mode": "current",
+    "body_id": "male_legacy128",
+    "items": [
+      "male_underwear",
+      "angel_wings",
+      "angel_halo",
+      "angel_male_trousers",
+      "angel_male_boots",
+      "angel_male_cuirass",
+      "angel_male_sash"
+    ],
+    "source_baseline_scene": "male_legacy128_angel_base54",
+    "native": "남성_기본_천사전용의상.aseprite",
+    "current_pose_only": true,
+    "outfit_items": [
+      "angel_male_trousers",
+      "angel_male_boots",
+      "angel_male_cuirass",
+      "angel_male_sash"
+    ],
+    "art_revision": 54,
+    "preview": "Preview/male_legacy128_angel_outfit54.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "female_legacy128_seraph_base55": {
+    "id": "female_legacy128_seraph_base55",
+    "mode": "current",
+    "body_id": "female_legacy128",
+    "items": [
+      "legacy_341",
+      "angel_wings",
+      "angel_halo"
+    ],
+    "current_pose_only": true,
+    "label": "천사 의상 해제 기준 · 인간 몸/속옷/날개/헤일로",
+    "art_revision": 55,
+    "preview": "Preview/female_legacy128_seraph_base55.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "female_legacy128_seraph_outfit55": {
+    "id": "female_legacy128_seraph_outfit55",
+    "mode": "current",
+    "body_id": "female_legacy128",
+    "items": [
+      "legacy_341",
+      "angel_wings",
+      "angel_halo",
+      "seraph_female_shoes",
+      "seraph_female_dress",
+      "seraph_female_mantle"
+    ],
+    "source_baseline_scene": "female_legacy128_seraph_base55",
+    "native": "여성_기본_천사깃털성의.aseprite",
+    "current_pose_only": true,
+    "outfit_items": [
+      "seraph_female_shoes",
+      "seraph_female_dress",
+      "seraph_female_mantle"
+    ],
+    "art_revision": 55,
+    "preview": "Preview/female_legacy128_seraph_outfit55.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "male_legacy128_seraph_base55": {
+    "id": "male_legacy128_seraph_base55",
+    "mode": "current",
+    "body_id": "male_legacy128",
+    "items": [
+      "male_underwear",
+      "angel_wings",
+      "angel_halo"
+    ],
+    "current_pose_only": true,
+    "label": "천사 의상 해제 기준 · 인간 몸/속옷/날개/헤일로",
+    "art_revision": 55,
+    "preview": "Preview/male_legacy128_seraph_base55.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  },
+  "male_legacy128_seraph_outfit55": {
+    "id": "male_legacy128_seraph_outfit55",
+    "mode": "current",
+    "body_id": "male_legacy128",
+    "items": [
+      "male_underwear",
+      "angel_wings",
+      "angel_halo",
+      "seraph_male_tunic",
+      "seraph_male_sandals",
+      "seraph_male_feather_panels",
+      "seraph_male_mantle"
+    ],
+    "source_baseline_scene": "male_legacy128_seraph_base55",
+    "native": "남성_기본_천사깃털성의.aseprite",
+    "current_pose_only": true,
+    "outfit_items": [
+      "seraph_male_tunic",
+      "seraph_male_sandals",
+      "seraph_male_feather_panels",
+      "seraph_male_mantle"
+    ],
+    "art_revision": 55,
+    "preview": "Preview/male_legacy128_seraph_outfit55.png",
+    "grounding": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "registration_anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "ground_extension_px": 0,
+      "visual_root_offset_up_px": 0,
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "world_pixel_bounds": [
+        -55.5,
+        -4,
+        72.5,
+        124
+      ],
+      "apply_original_cel_offset": false
+    }
+  }
+}

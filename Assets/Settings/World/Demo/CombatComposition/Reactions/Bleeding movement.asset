@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1afc32dd55e884a41b406b1ad31fe642, type: 3}
+  m_Name: Bleeding movement
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.CombatReactionSO
+  id: combat-reaction:bleeding-movement
+  eventKind: 2
+  eventTag: {fileID: 0}
+  priority: 0
+  conditions:
+  - {fileID: 11400000, guid: 15c65ecbbff09654a9b3d03518d1f5e3, type: 2}
+  costs: []
+  effects:
+  - {fileID: 11400000, guid: 6941ed5351f1efd4c801873e33ef8991, type: 2}
+  radius: 0
+  maximumTargets: 1
+  hostileOnly: 1

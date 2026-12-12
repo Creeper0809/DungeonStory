@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7b960ebe036407191a28f31a5b8536f, type: 3}
+  m_Name: Clean outlet transfer
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityLiquidTransferSO
+  fluid: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
+  sourceOffset: {x: 0, y: 0}
+  outletOffset: {x: 1, y: -1}
+  unitsPerSecond: 20
+  terrainOutlet: 1
+  source: 1
+  origin: {fileID: 0}
+  quality: {fileID: 0}

@@ -25,10 +25,10 @@ flowchart LR
 
 구현 위치:
 
-- `Assets/Scripts/Models/Work/WorkTypeId.cs`
-- `Assets/Scripts/Services/Foundation/PersistentEntityIds.cs`
-- `Assets/Scripts/Services/Foundation/ItemDefinitionId.cs`
-- `Assets/Scripts/Models/FacilityEvolution/Core/FacilityEvolutionIds.cs`
+- `Assets/Scripts/old/Models/Work/WorkTypeId.cs`
+- `Assets/Scripts/old/Services/Foundation/PersistentEntityIds.cs`
+- `Assets/Scripts/old/Services/Foundation/ItemDefinitionId.cs`
+- `Assets/Scripts/old/Models/FacilityEvolution/Core/FacilityEvolutionIds.cs`
 
 이 기법은 API가 요구하는 식별자 종류를 구분하고, 정규화와 동일성 규칙을 한곳에 두며, 저장과 이벤트에서 안정 ID를 공통 언어로 사용하게 한다. 일부 ID 카탈로그는 정적 목록이므로 새 종류가 자동 발견되는 것은 아니며, 모든 문자열 경계가 typed ID로 전환된 것도 아니다.
 
@@ -40,8 +40,8 @@ flowchart LR
 
 구현 위치:
 
-- `Assets/Scripts/Models/Production/Core/ProductionAggregateState.cs`
-- `Assets/Scripts/Models/Production/Core/ProductionBillModels.cs`
+- `Assets/Scripts/old/Models/Production/Core/ProductionAggregateState.cs`
+- `Assets/Scripts/old/Models/Production/Core/ProductionBillModels.cs`
 
 ```mermaid
 stateDiagram-v2
@@ -64,9 +64,9 @@ stateDiagram-v2
 
 구현 위치:
 
-- `Assets/Scripts/Services/Items/WorldItemRepository.cs`
-- `Assets/Scripts/Services/Items/ItemTransferService.cs`
-- `Assets/Scripts/Services/Items/WorldItemStackRuntime.cs`
+- `Assets/Scripts/old/Services/Items/WorldItemRepository.cs`
+- `Assets/Scripts/old/Services/Items/ItemTransferService.cs`
+- `Assets/Scripts/old/Services/Items/WorldItemStackRuntime.cs`
 
 Repository는 저장 방식과 인덱스를 호출부에서 숨기고, 아이템 변경 시 캐시와 revision을 함께 갱신하며, 생산과 건설이 별도 수량 권위를 만들지 않게 한다. 반면 물리 stack 저장소가 생산 및 물류의 여러 pending ledger까지 보유해 책임 범위가 넓다. 새 원장이 계속 늘면 하위 authority 분리를 검토해야 한다.
 

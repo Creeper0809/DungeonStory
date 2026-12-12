@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e359c17e8664d5496f04e72714d7e30, type: 3}
+  m_Name: Construction duty
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentActivitySO
+  id: activity:work
+  displayName: "\uC791\uC5C5"
+  action: {fileID: 11400000, guid: fc8c7960587ef2843a4b93e4eb5e0eb8, type: 2}
+  baseScore: -0.5
+  factors:
+  - {fileID: 11400000, guid: a19bed6e1a2990e4cb8b5c418a5b7628, type: 2}
+  urgentSignal: {fileID: 0}
+  urgentAt: 0.8
+  survivalCare: 0
+  survivalPriorityAt: 0.5

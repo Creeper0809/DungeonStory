@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "id": "goblin",
+  "base_body": "female94",
+  "skin_palette_lookup": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    21,
+    8,
+    9,
+    3,
+    24,
+    12,
+    24,
+    25,
+    25,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "hair_palette_lookup": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "eye_palette_lookup": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    21,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "layers": [
+    {
+      "name": "Hand_far",
+      "rgba": "Shared/Base/Hand_far.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": false
+    },
+    {
+      "name": "Face",
+      "rgba": "Shared/Base/Face.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Body",
+      "rgba": "Shared/Base/Body.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Shoes",
+      "rgba": "Shared/Clothes/Shoes.png",
+      "palette_mode": "fixed",
+      "role": "clothing",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Ankle_skin",
+      "rgba": "Parts/goblin/Ankle_skin.png",
+      "palette_mode": "fixed",
+      "role": "clothing",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Pants",
+      "rgba": "Shared/Clothes/Pants.png",
+      "palette_mode": "fixed",
+      "role": "clothing",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Top",
+      "rgba": "Shared/Clothes/Top.png",
+      "palette_mode": "fixed",
+      "role": "clothing",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Hair",
+      "rgba": "Shared/Base/Hair.png",
+      "palette_mode": "hair",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Eyes",
+      "rgba": "Shared/Base/Eyes.png",
+      "palette_mode": "eye",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Ear_near",
+      "rgba": "Parts/goblin/Ear_near.png",
+      "palette_mode": "fixed",
+      "role": "species_part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Fang",
+      "rgba": "Parts/goblin/Fang.png",
+      "palette_mode": "fixed",
+      "role": "species_part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": true
+    },
+    {
+      "name": "Hand_near",
+      "rgba": "Shared/Base/Hand_near.png",
+      "palette_mode": "skin",
+      "role": "part",
+      "offset": [
+        0,
+        0
+      ],
+      "default_visible": false
+    }
+  ],
+  "canvas": [
+    128,
+    128
+  ],
+  "foot_anchor": [
+    55.5,
+    124
+  ],
+  "shade_merge_note": "Shared32 has two greens; source pairs 11/13 and 14/15 share visible output shades. Source palette labels remain in Shared/Base."
+}

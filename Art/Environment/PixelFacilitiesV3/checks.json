@@ -1,0 +1,281 @@
+{
+  "assets": [
+    {
+      "file": "sprites\\bed.png",
+      "size": [
+        166,
+        106
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\brace-left.png",
+      "size": [
+        64,
+        48
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\brace-right.png",
+      "size": [
+        64,
+        48
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\cabinet.png",
+      "size": [
+        78,
+        132
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\chair.png",
+      "size": [
+        46,
+        76
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\floor-repeat.png",
+      "size": [
+        160,
+        36
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\lamp.png",
+      "size": [
+        40,
+        54
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\partition-door-closed.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\partition-door-open.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\shelf.png",
+      "size": [
+        108,
+        48
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\table-dressed.png",
+      "size": [
+        124,
+        80
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\table.png",
+      "size": [
+        124,
+        80
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\timber-column.png",
+      "size": [
+        26,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "sprites\\wall-repeat.png",
+      "size": [
+        320,
+        128
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 8837
+    },
+    {
+      "file": "layers\\bed-cover.png",
+      "size": [
+        166,
+        106
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\bed-frame.png",
+      "size": [
+        166,
+        106
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\bed-front.png",
+      "size": [
+        166,
+        106
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\bed-linen.png",
+      "size": [
+        166,
+        106
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\door-closed-front.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\door-closed-leaf.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\door-closed-rear.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\door-open-front.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\door-open-leaf.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\door-open-rear.png",
+      "size": [
+        48,
+        196
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\table-frame.png",
+      "size": [
+        124,
+        80
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    },
+    {
+      "file": "layers\\table-runner.png",
+      "size": [
+        124,
+        80
+      ],
+      "off_palette": 0,
+      "partial_alpha": 0,
+      "outside_source_actor_colors": 0
+    }
+  ],
+  "source_actor_opaque_pixels_preserved": [
+    4354,
+    4354
+  ],
+  "native_actor_scale": 1,
+  "preview_scale": 2,
+  "detail_scale": 4,
+  "resampling": "nearest",
+  "open_passage_clear": true,
+  "door_comparison_scale_xy": [
+    3,
+    3
+  ],
+  "floor_surface_depth_px": 24,
+  "imagegen_used": false,
+  "unity_applied": false,
+  "color_reference": "source actor colors for props; shared-palette #514e59 for rear-wall joints"
+}

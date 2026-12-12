@@ -46,11 +46,11 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Models/Research/Core/ResearchQueueSystem.cs`
-- `Assets/Scripts/Models/Research/Core/ResearchUnlockBundleDefinitionSO.cs`
-- `Assets/Scripts/Services/Infrastructure/BlueprintResearchRuntime.cs`
-- `Assets/Scripts/Services/Infrastructure/BlueprintResearchProjectCoordinator.cs`
-- `Assets/Scripts/Services/Infrastructure/BlueprintResearchSaveSection.cs`
-- `Assets/Scripts/Services/Infrastructure/Core/MetaProgressionRuntime.cs`
-- `Assets/Scripts/Services/Meta/MetaRuntimeApplicationAdapter.cs`
+- `Assets/Scripts/old/Models/Research/Core/ResearchQueueSystem.cs`
+- `Assets/Scripts/old/Models/Research/Core/ResearchUnlockBundleDefinitionSO.cs`
+- `Assets/Scripts/old/Services/Infrastructure/BlueprintResearchRuntime.cs`
+- `Assets/Scripts/old/Services/Infrastructure/BlueprintResearchProjectCoordinator.cs`
+- `Assets/Scripts/old/Services/Infrastructure/BlueprintResearchSaveSection.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Core/MetaProgressionRuntime.cs`
+- `Assets/Scripts/old/Services/Meta/MetaRuntimeApplicationAdapter.cs`
 

@@ -14,10 +14,10 @@
 
 구현 위치:
 
-- `Assets/Scripts/Services/Foundation/DungeonStory.Foundation.asmdef`
-- `Assets/Scripts/Models/Production/Core/DungeonStory.Production.asmdef`
-- `Assets/Scripts/Services/Infrastructure/Core/DungeonStory.Infrastructure.asmdef`
-- `Assets/Scripts/Views/UI/Core/DungeonStory.Presentation.asmdef`
+- `Assets/Scripts/old/Services/Foundation/DungeonStory.Foundation.asmdef`
+- `Assets/Scripts/old/Models/Production/Core/DungeonStory.Production.asmdef`
+- `Assets/Scripts/old/Services/Infrastructure/Core/DungeonStory.Infrastructure.asmdef`
+- `Assets/Scripts/old/Views/UI/Core/DungeonStory.Presentation.asmdef`
 
 ```mermaid
 flowchart BT
@@ -82,8 +82,8 @@ sequenceDiagram
 
 구현 위치:
 
-- `Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs`
-- `Assets/Scripts/Services/Infrastructure/Registration/`
+- `Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Registration/`
 
 ### 사용된 기법
 
@@ -128,9 +128,9 @@ DI는 의존성을 없애지 않고 보이게 만든다. 생성자 인수가 지
 
 구현 위치:
 
-- `Assets/Scripts/Services/Infrastructure/BuildingCraftWorkAdapters.cs`
-- `Assets/Scripts/Services/Economy/ProductionBillSceneFacade.cs`
-- `Assets/Scripts/Services/Items/GameContentCatalog.cs`
+- `Assets/Scripts/old/Services/Infrastructure/BuildingCraftWorkAdapters.cs`
+- `Assets/Scripts/old/Services/Economy/ProductionBillSceneFacade.cs`
+- `Assets/Scripts/old/Services/Items/GameContentCatalog.cs`
 
 ### 실제 효과
 
@@ -149,9 +149,9 @@ DI는 의존성을 없애지 않고 보이게 만든다. 생성자 인수가 지
 
 구현 위치:
 
-- `Assets/Scripts/Services/Grid/Building/GridBuildingObjectFactory.cs`
-- `Assets/Scripts/Services/Offense/EnemyEncounterFactory.cs`
-- `Assets/Scripts/Services/Invasion/InvasionIntruderFactory.cs`
+- `Assets/Scripts/old/Services/Grid/Building/GridBuildingObjectFactory.cs`
+- `Assets/Scripts/old/Services/Offense/EnemyEncounterFactory.cs`
+- `Assets/Scripts/old/Services/Invasion/InvasionIntruderFactory.cs`
 
 ## 6. 구현별 효과와 비용
 

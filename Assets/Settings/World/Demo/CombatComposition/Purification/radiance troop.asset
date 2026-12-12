@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2a39353837342c8b846d78967406809, type: 3}
+  m_Name: radiance troop
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.InvaderBlueprintSO
+  id: combat-invader:purification-radiance
+  movement: {fileID: 11400000, guid: 69c7baf8b77f3b6409a7e9dba6dfa90c, type: 2}
+  environmentSources:
+  - {fileID: 11400000, guid: 1d17faff7676e054dac4143ea8b9f522, type: 2}
+  breach: {fileID: 11400000, guid: ebfb43fc06d540f419c076288a8eb4f2, type: 2}
+  siege: {fileID: 0}
+  capture: {fileID: 0}
+  durability: {fileID: 11400000, guid: b6908a03a5ca1474e9cc35abf54881c1, type: 2}
+  humanTraining: {fileID: 0}
+  risk: {fileID: 11400000, guid: 1d25bf78f7f0a9e4bb94b0ce74382213, type: 2}
+  species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  equipment:
+  - {fileID: 11400000, guid: 0377c477d4f1ee94f8137ceb76db11b9, type: 2}
+  - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+  - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}

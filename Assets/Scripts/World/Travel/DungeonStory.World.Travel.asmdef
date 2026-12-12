@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Travel",
+  "rootNamespace": "DungeonStory.World.Travel",
+  "references": ["DungeonStory.World.WorldMap"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

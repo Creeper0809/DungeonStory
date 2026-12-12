@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fed127bf76fa4efb8d0e5a226333d75f, type: 3}
+  m_Name: weapon_rune-bow spec
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.WeaponSpecSO
+  id: weapon:rune-bow
+  attacks:
+  - {fileID: 11400000, guid: 7650751123ca3954ea53d1213bcebf1d, type: 2}
+  ranges:
+  - band: 1
+    accuracy: 0.9200000166893005
+    damage: 1
+  - band: 2
+    accuracy: 1.100000023841858
+    damage: 1.0800000429153442
+  - band: 3
+    accuracy: 0.8999999761581421
+    damage: 1
+  ammunition:
+  - {fileID: 11400000, guid: 54827258ebe5c84468c42324384c70ab, type: 2}
+  - {fileID: 11400000, guid: d76cfc8eeeb1bb446844f406bc6771af, type: 2}
+  - {fileID: 11400000, guid: 53d150bbcd6e4754d94c0bf08f4ded13, type: 2}
+  - {fileID: 11400000, guid: 2fa825157f4206e4c8e67fe33591c25b, type: 2}
+  - {fileID: 11400000, guid: 0b1d0141ee4529445a7179fcd585b7b7, type: 2}
+  - {fileID: 11400000, guid: 67f26f22281392d4998f2e521989613e, type: 2}
+  - {fileID: 11400000, guid: 33638b563b6b4644cb9c2e0c170b4d67, type: 2}
+  defaultMaterial: {fileID: 11400000, guid: 124aa26da0b6ef3489af370957b870a1, type: 2}
+  maximumRange: 24
+  reloadSeconds: 1.0499999523162842
+  maximumMisfireChance: 0
+  smokeExposure: 0
+  manaCost: 10
+  dischargeGas: {fileID: 0}
+  maximumDurability: 100
+  growthBaseMultiplier: 0.8799999952316284
+  magazineCapacity: 1
+  modes: 3
+  traits: 0
+  gunpowder: 0
+  minimumWeaponHoldSeconds: 1.5
+  weaponSwitchAdvantage: 0.25
+  burstRounds: 3
+  additionalRoundDamage: 0.55
+  poweredMultiplier: 1.15
+  depletedMultiplier: 0.75
+  powerCost: 5
+  armorWearMultiplier: 1.75
+  suppressionMultiplier: 1.75
+  shotgunDamage:
+  - band: 0
+    multiplier: 1.2
+  - band: 1
+    multiplier: 1.1
+  - band: 2
+    multiplier: 0.65
+  - band: 3
+    multiplier: 0.35
+  - band: 4
+    multiplier: 0.35

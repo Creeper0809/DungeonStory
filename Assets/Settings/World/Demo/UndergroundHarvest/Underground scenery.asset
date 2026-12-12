@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5d1a6d3c8f243e9bc6bcec766146099, type: 3}
+  m_Name: Underground scenery
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.UndergroundSceneryProfileSO
+  dryMoss:
+  - {fileID: -2073639522351673586, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: 2626268781065738071, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: -5806598328451783822, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  wetMoss:
+  - {fileID: 8065304511125903241, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: -7995795324930150887, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  gravel:
+  - {fileID: 542693532834719697, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: -7193375800039110011, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: -8602718278166482010, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  ceiling:
+  - {fileID: 4502004228991361572, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: 7803170810562360515, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: 2040461679332498899, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: -8226944130964378825, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  - {fileID: -1468223028140017586, guid: 0fc92293095505d4ca579b17cf112fb1, type: 3}
+  walls:
+  - {fileID: 11400000, guid: 7cb80a1aa10a22542b886192280ff8c0, type: 2}
+  - {fileID: 11400000, guid: 7a692793cc6b037418eabcf28c458f92, type: 2}
+  - {fileID: 11400000, guid: d26080749519f094b9911ea8ddebd096, type: 2}
+  - {fileID: 11400000, guid: 25a806a567a7c27458144fc9667b2878, type: 2}
+  - {fileID: 11400000, guid: c569e89e7b15a9e4a9af9926059150c6, type: 2}
+  - {fileID: 11400000, guid: 9ff1337121dc671468a36d7f2da2c41d, type: 2}
+  - {fileID: 11400000, guid: 8592d9c4f226c36498c1a4325b40557e, type: 2}
+  - {fileID: 11400000, guid: c434d0d74e86f3142816d7d41edf924b, type: 2}
+  floors:
+  - {fileID: 11400000, guid: 1576effca30eeef4f8c1a4ed3a91f628, type: 2}
+  - {fileID: 11400000, guid: 0409f10eb2811fc4fafcda9b2944796f, type: 2}
+  - {fileID: 11400000, guid: aef4c1ef53022e1419a67e3bc459ff20, type: 2}
+  - {fileID: 11400000, guid: 6cc231343b6006f419af1947c241ed9a, type: 2}
+  wallColumns: 4
+  pixelsPerCell: 64
+  dryMossDensity: 0.32
+  wetMossDensity: 0.5
+  gravelDensity: 0.42
+  ceilingDensity: 0.48
+  wetDepth: 0.025
+  dryTint: {r: 1, g: 1, b: 1, a: 1}
+  wetTint: {r: 1, g: 1, b: 1, a: 1}
+  rockTint: {r: 1, g: 1, b: 1, a: 1}

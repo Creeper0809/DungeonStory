@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88f5aefc2c7f5524891f4b0c0f5b7c90, type: 3}
+  m_Name: Plank crossing
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.SiegePlankSO
+  id: siege:plank-crossing
+  requiredTool: {fileID: 0}
+  maximumLength: 4
+  secondsPerCell: 5
+  hitPoints: 100
+  materials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    unitsPerCell: 2
+  recoveryMaterials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    unitsPerCell: 1
+  recoverySecondsPerCell: 2
+  deck: {fileID: 11400000, guid: 14cc9818797a05744bf6755b26959881, type: 2}

@@ -27,11 +27,11 @@ RUNTIME_SERVICES = (
     "IGameplayOutcomeEvidenceUseTransaction",
 )
 SURFACES = {
-    "Assets/Scripts/Views/UI/CodexFeatureSurfacePresenter.cs": "GetGlobalPage",
-    "Assets/Scripts/Views/UI/CharacterSummaryInfo.cs": "GetEntityPage",
-    "Assets/Scripts/Views/UI/BuildingSummaryInfo.cs": "GetEntityPage",
-    "Assets/Scripts/Services/Items/ItemPileInfoPanel.cs": "GetEntityPage",
-    "Assets/Scripts/Services/Offense/OffenseExpeditionPanel.cs": "GetExpeditionPage",
+    "Assets/Scripts/old/Views/UI/CodexFeatureSurfacePresenter.cs": "GetGlobalPage",
+    "Assets/Scripts/old/Views/UI/CharacterSummaryInfo.cs": "GetEntityPage",
+    "Assets/Scripts/old/Views/UI/BuildingSummaryInfo.cs": "GetEntityPage",
+    "Assets/Scripts/old/Services/Items/ItemPileInfoPanel.cs": "GetEntityPage",
+    "Assets/Scripts/old/Services/Offense/OffenseExpeditionPanel.cs": "GetExpeditionPage",
 }
 
 
@@ -68,7 +68,7 @@ class CompositionVerifierTests(unittest.TestCase):
             for index in range(72)
         ]
         self.write(
-            "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayActionLogCatalog.cs",
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayActionLogCatalog.cs",
             "public static class GameplayActionLogCatalog {\n"
             "public static object Definitions = new[] {\n"
             + "\n".join(typed + migrated)
@@ -78,7 +78,7 @@ class CompositionVerifierTests(unittest.TestCase):
             f"Kind{index:03d} = {index + 1}," for index in range(72)
         ]
         self.write(
-            "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/"
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/"
             "MigratedProducers/MigratedProducerOutcomeContracts.cs",
             "public enum MigratedProducerOutcomeKind {\n"
             + "\n".join(enum_members)
@@ -87,7 +87,7 @@ class CompositionVerifierTests(unittest.TestCase):
 
     def write_module_factory(self) -> None:
         self.write(
-            "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayActionLogModule.cs",
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayActionLogModule.cs",
             """
 public sealed class GameplayActionLogDefinition {
  public static GameplayActionLogDefinition Typed<TAdapter,TDescriptor,TPolicy>(string group) {
@@ -122,7 +122,7 @@ public static class GameplayActionLogRegistration {
 
     def write_registry(self) -> None:
         self.write(
-            "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayOutcomeRegistry.cs",
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayOutcomeRegistry.cs",
             """
 public sealed class GameplayOutcomeRegistry {
  public static GameplayOutcomeRegistry FromModules(IEnumerable<IGameplayActionLogModule> modules) {
@@ -153,7 +153,7 @@ public sealed class GameplayOutcomeRegistry {
             for index in range(77)
         )
         self.write(
-            "Assets/Scripts/Services/Infrastructure/Registration/"
+            "Assets/Scripts/old/Services/Infrastructure/Registration/"
             "DungeonFoundationRegistration.cs",
             "public static class Foundation {\n"
             " public static void RegisterDungeonFoundation(IContainerBuilder builder) {\n"
@@ -165,14 +165,14 @@ public sealed class GameplayOutcomeRegistry {
             " }\n}\n",
         )
         self.write(
-            "Assets/Scripts/Services/Infrastructure/Registration/AllOutcomeRegistration.cs",
+            "Assets/Scripts/old/Services/Infrastructure/Registration/AllOutcomeRegistration.cs",
             "public static class AllOutcomes {\n"
             " public static void RegisterAllGameplayOutcomes(IContainerBuilder builder) {\n"
             + group_calls
             + "\n }\n}\n",
         )
         self.write(
-            "Assets/Scripts/Services/Infrastructure/Registration/"
+            "Assets/Scripts/old/Services/Infrastructure/Registration/"
             "DungeonPresentationRegistration.cs",
             "public static class Presentation {\n"
             " public static void RegisterDungeonPresentation(IContainerBuilder builder) {\n"
@@ -180,7 +180,7 @@ public sealed class GameplayOutcomeRegistry {
             + "\n }\n}\n",
         )
         self.write(
-            "Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs",
+            "Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs",
             "public sealed class DungeonRuntimeLifetimeScope {\n"
             " protected override void Configure(IContainerBuilder builder) {\n"
             "  builder.RegisterDungeonFoundation();\n"
@@ -189,7 +189,7 @@ public sealed class GameplayOutcomeRegistry {
             " }\n}\n",
         )
         self.write(
-            "Assets/Scripts/Services/Infrastructure/DungeonPreparationLifetimeScope.cs",
+            "Assets/Scripts/old/Services/Infrastructure/DungeonPreparationLifetimeScope.cs",
             "public sealed class DungeonPreparationLifetimeScope {\n"
             " protected override void Configure(IContainerBuilder builder) {\n"
             "  builder.RegisterDungeonFoundation();\n"
@@ -206,7 +206,7 @@ public sealed class GameplayOutcomeRegistry {
                 f"void Render() {{ outcomes.{method}(); }}\n",
             )
         self.write(
-            "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/Presentation/"
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/Presentation/"
             "GameplayOutcomePresentationQuery.cs",
             "public Page GetExpeditionPage() { return query.GetForOperation(operationId); }\n",
         )
@@ -231,9 +231,9 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_distinct_preparation_and_runtime_service_registrations_are_valid(self) -> None:
         preparation = self.root / (
-            "Assets/Scripts/Services/Infrastructure/DungeonPreparationLifetimeScope.cs"
+            "Assets/Scripts/old/Services/Infrastructure/DungeonPreparationLifetimeScope.cs"
         )
-        runtime = self.root / "Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs"
+        runtime = self.root / "Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs"
         self.assertIn("IGameplayOutcomeNarrativeEvidenceQuery", preparation.read_text(encoding="utf-8"))
         self.assertIn("RegisterDungeonPresentation", runtime.read_text(encoding="utf-8"))
         result = self.run_verifier()
@@ -241,7 +241,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_missing_module_group_call_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Infrastructure/Registration/AllOutcomeRegistration.cs"
+            "Assets/Scripts/old/Services/Infrastructure/Registration/AllOutcomeRegistration.cs"
         )
         path.write_text(
             path.read_text(encoding="utf-8").replace(
@@ -253,7 +253,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_duplicate_module_group_call_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Infrastructure/Registration/AllOutcomeRegistration.cs"
+            "Assets/Scripts/old/Services/Infrastructure/Registration/AllOutcomeRegistration.cs"
         )
         source = path.read_text(encoding="utf-8")
         path.write_text(
@@ -268,7 +268,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_unknown_module_group_call_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Infrastructure/Registration/AllOutcomeRegistration.cs"
+            "Assets/Scripts/old/Services/Infrastructure/Registration/AllOutcomeRegistration.cs"
         )
         source = path.read_text(encoding="utf-8")
         path.write_text(
@@ -282,7 +282,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_mismatched_module_identity_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayActionLogCatalog.cs"
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayActionLogCatalog.cs"
         )
         path.write_text(
             path.read_text(encoding="utf-8").replace(
@@ -294,7 +294,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_missing_module_factory_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayActionLogModule.cs"
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayActionLogModule.cs"
         )
         path.write_text(
             path.read_text(encoding="utf-8").replace(
@@ -306,7 +306,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_missing_from_modules_registry_route_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Infrastructure/Registration/"
+            "Assets/Scripts/old/Services/Infrastructure/Registration/"
             "DungeonFoundationRegistration.cs"
         )
         path.write_text(
@@ -318,7 +318,7 @@ public sealed class GameplayOutcomeRegistry {
         self.assert_failure("module collection is not routed through FromModules")
 
     def test_unreachable_group_registration_extension_fails(self) -> None:
-        path = self.root / "Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs"
+        path = self.root / "Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs"
         path.write_text(
             path.read_text(encoding="utf-8").replace(
                 "  builder.RegisterAllGameplayOutcomes();\n", ""
@@ -329,7 +329,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_same_scope_duplicate_service_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Infrastructure/Registration/"
+            "Assets/Scripts/old/Services/Infrastructure/Registration/"
             "DungeonPresentationRegistration.cs"
         )
         source = path.read_text(encoding="utf-8")
@@ -345,7 +345,7 @@ public sealed class GameplayOutcomeRegistry {
         )
 
     def test_missing_ui_query_call_fails(self) -> None:
-        path = self.root / "Assets/Scripts/Services/Items/ItemPileInfoPanel.cs"
+        path = self.root / "Assets/Scripts/old/Services/Items/ItemPileInfoPanel.cs"
         path.write_text(
             "private IGameplayOutcomePresentationQuery outcomes;\n",
             encoding="utf-8",
@@ -354,7 +354,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_missing_expedition_operation_route_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/Presentation/"
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/Presentation/"
             "GameplayOutcomePresentationQuery.cs"
         )
         path.write_text(
@@ -365,7 +365,7 @@ public sealed class GameplayOutcomeRegistry {
 
     def test_core_content_branch_fails(self) -> None:
         path = self.root / (
-            "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayOutcomeRegistry.cs"
+            "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayOutcomeRegistry.cs"
         )
         path.write_text(
             path.read_text(encoding="utf-8")
@@ -375,7 +375,7 @@ public sealed class GameplayOutcomeRegistry {
         self.assert_failure("core declares a concrete outcome type literal")
 
     def test_diagnostic_leak_fails(self) -> None:
-        path = self.root / "Assets/Scripts/Views/UI/BuildingSummaryInfo.cs"
+        path = self.root / "Assets/Scripts/old/Views/UI/BuildingSummaryInfo.cs"
         path.write_text(
             "private IGameplayOutcomePresentationQuery outcomes;\n"
             "void Render() { outcomes.GetEntityPage(); var leak = page.DiagnosticCode; }\n",

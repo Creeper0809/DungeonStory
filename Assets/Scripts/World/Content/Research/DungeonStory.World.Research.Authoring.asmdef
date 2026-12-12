@@ -1,0 +1,11 @@
+{
+  "name": "DungeonStory.World.Research.Authoring",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Research",
+    "DungeonStory.World.Facilities",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Residents"
+  ],
+  "autoReferenced": false
+}

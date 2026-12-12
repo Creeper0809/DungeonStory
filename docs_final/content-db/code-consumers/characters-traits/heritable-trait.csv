@@ -1,7 +1,9 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-HeritableTraitDefinitionSO,content-type,,type-reference,services:character,content-loading,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeCatalog.cs
-HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeContracts.cs
-HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeRuntime.cs
-HeritableTraitDefinitionSO,content-type,,type-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/HeritableTraitRuntimeEffects.cs
-HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,services:offense,runtime,structural-type-consumer,Assets/Scripts/Services/Offense/EnemyIndividualRuntime.cs
+HeritableTraitDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeCatalog.cs
+HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeContracts.cs
+HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeRuntime.cs
+HeritableTraitDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/HeritableTraitEffectQueryReference.cs
+HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/HeritableTraitQueryOptimizationVerifier.cs
+HeritableTraitDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/HeritableTraitRuntimeEffects.cs
+HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+HeritableTraitDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Offense/EnemyIndividualRuntime.cs

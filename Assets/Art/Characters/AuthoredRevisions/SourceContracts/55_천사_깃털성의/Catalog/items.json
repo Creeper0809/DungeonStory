@@ -1,0 +1,1121 @@
+{
+  "legacy_341": {
+    "id": "legacy_341",
+    "name": "차콜 베이직 브리프",
+    "slot": "briefs",
+    "order": 0,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ],
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "legacy_341_female_legacy128",
+            "occlusion": "Items/legacy_341/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0
+      }
+    },
+    "legacy_source_replaced_by_latest": true
+  },
+  "male_underwear": {
+    "id": "male_underwear",
+    "name": "남성 드로어즈",
+    "slot": "briefs",
+    "order": 0,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ],
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "male_underwear_male_legacy128",
+            "occlusion": "Items/male_underwear/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0
+      }
+    }
+  },
+  "nun_footwear": {
+    "id": "nun_footwear",
+    "name": "nun_footwear",
+    "slot": "shoes",
+    "order": 4000,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "nun_footwear_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/nun_footwear/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "nun_robe": {
+    "id": "nun_robe",
+    "name": "nun_robe",
+    "slot": "top",
+    "order": 6500,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "nun_robe_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/nun_robe/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "nun_headwear": {
+    "id": "nun_headwear",
+    "name": "nun_headwear",
+    "slot": "head",
+    "order": 10000,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "nun_headwear_female_legacy128",
+            "phase": "after_head",
+            "occlusion": "Items/nun_headwear/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ],
+        "head_occlusion": "Items/nun_headwear/female_legacy128/head_occlusion.png",
+        "back_occlusion": "Items/nun_headwear/female_legacy128/back_occlusion.png"
+      }
+    }
+  },
+  "paladin_leg_armor": {
+    "id": "paladin_leg_armor",
+    "name": "paladin_leg_armor",
+    "slot": "bottom",
+    "order": 3000,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "paladin_leg_armor_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/paladin_leg_armor/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "paladin_boots": {
+    "id": "paladin_boots",
+    "name": "paladin_boots",
+    "slot": "shoes",
+    "order": 3500,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "paladin_boots_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/paladin_boots/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "paladin_armor": {
+    "id": "paladin_armor",
+    "name": "paladin_armor",
+    "slot": "armor",
+    "order": 6500,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "paladin_armor_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/paladin_armor/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "paladin_tabard": {
+    "id": "paladin_tabard",
+    "name": "paladin_tabard",
+    "slot": "tabard",
+    "order": 6600,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "paladin_tabard_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/paladin_tabard/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "paladin_circlet": {
+    "id": "paladin_circlet",
+    "name": "paladin_circlet",
+    "slot": "head",
+    "order": 10000,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "pieces": [
+          {
+            "piece": "paladin_circlet_male_legacy128",
+            "phase": "after_head",
+            "occlusion": "Items/paladin_circlet/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "angel_wings": {
+    "id": "angel_wings",
+    "name": "천사 날개",
+    "slot": "backwear",
+    "order": -1000,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_wings_female_legacy128_far",
+            "phase": "under_back"
+          },
+          {
+            "piece": "angel_wings_female_legacy128_near",
+            "phase": "under_back"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_wings/female_legacy128/complete.png",
+        "native": "Editor/female_legacy128/Attachments/angel_wings.aseprite",
+        "art_revision": 53,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      },
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_wings_male_legacy128_far",
+            "phase": "under_back"
+          },
+          {
+            "piece": "angel_wings_male_legacy128_near",
+            "phase": "under_back"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_wings/male_legacy128/complete.png",
+        "native": "Editor/male_legacy128/Attachments/angel_wings.aseprite",
+        "art_revision": 53,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "generation": "ComfyUI plus local pixel cleanup",
+    "light": "screen-upper-left-front",
+    "art_revision": 53,
+    "dye_control": "item_dyes supports an independent color row per attachment"
+  },
+  "angel_halo": {
+    "id": "angel_halo",
+    "name": "헤일로",
+    "slot": "halo",
+    "order": 12000,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_halo_female_legacy128_halo",
+            "phase": "after_head"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_halo/female_legacy128/complete.png",
+        "native": "Editor/female_legacy128/Attachments/angel_halo.aseprite",
+        "art_revision": 53,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      },
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_halo_male_legacy128_halo",
+            "phase": "after_head"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_halo/male_legacy128/complete.png",
+        "native": "Editor/male_legacy128/Attachments/angel_halo.aseprite",
+        "art_revision": 53,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "generation": "ComfyUI plus local pixel cleanup",
+    "light": "screen-upper-left-front",
+    "art_revision": 53,
+    "dye_control": "item_dyes supports an independent color row per attachment"
+  },
+  "angel_female_shoes": {
+    "id": "angel_female_shoes",
+    "name": "angel_female_shoes",
+    "slot": "shoes",
+    "order": 3500,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_female_shoes_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/angel_female_shoes/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_female_shoes/female_legacy128/rgba.png",
+        "native": "Editor/female_legacy128/AngelOutfit/angel_female_shoes.aseprite",
+        "art_revision": 54,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 54,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "angel_female_dress": {
+    "id": "angel_female_dress",
+    "name": "angel_female_dress",
+    "slot": "top",
+    "order": 5000,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_female_dress_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/angel_female_dress/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_female_dress/female_legacy128/rgba.png",
+        "native": "Editor/female_legacy128/AngelOutfit/angel_female_dress.aseprite",
+        "art_revision": 54,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 54,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "angel_female_mantle": {
+    "id": "angel_female_mantle",
+    "name": "angel_female_mantle",
+    "slot": "outerwear",
+    "order": 6500,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_female_mantle_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/angel_female_mantle/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_female_mantle/female_legacy128/rgba.png",
+        "native": "Editor/female_legacy128/AngelOutfit/angel_female_mantle.aseprite",
+        "art_revision": 54,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 54,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "angel_male_trousers": {
+    "id": "angel_male_trousers",
+    "name": "angel_male_trousers",
+    "slot": "bottom",
+    "order": 3000,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_male_trousers_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/angel_male_trousers/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_male_trousers/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/AngelOutfit/angel_male_trousers.aseprite",
+        "art_revision": 54,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 54,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "angel_male_boots": {
+    "id": "angel_male_boots",
+    "name": "angel_male_boots",
+    "slot": "shoes",
+    "order": 3500,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_male_boots_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/angel_male_boots/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_male_boots/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/AngelOutfit/angel_male_boots.aseprite",
+        "art_revision": 54,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 54,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "angel_male_cuirass": {
+    "id": "angel_male_cuirass",
+    "name": "angel_male_cuirass",
+    "slot": "top",
+    "order": 6500,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_male_cuirass_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/angel_male_cuirass/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_male_cuirass/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/AngelOutfit/angel_male_cuirass.aseprite",
+        "art_revision": 54,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 54,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "angel_male_sash": {
+    "id": "angel_male_sash",
+    "name": "angel_male_sash",
+    "slot": "outerwear",
+    "order": 6600,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "angel_male_sash_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/angel_male_sash/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/angel_male_sash/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/AngelOutfit/angel_male_sash.aseprite",
+        "art_revision": 54,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 54,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "seraph_female_shoes": {
+    "id": "seraph_female_shoes",
+    "name": "seraph_female_shoes",
+    "slot": "shoes",
+    "order": 3500,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "seraph_female_shoes_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/seraph_female_shoes/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/seraph_female_shoes/female_legacy128/rgba.png",
+        "native": "Editor/female_legacy128/SeraphOutfit/seraph_female_shoes.aseprite",
+        "art_revision": 55,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 55,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "seraph_female_dress": {
+    "id": "seraph_female_dress",
+    "name": "seraph_female_dress",
+    "slot": "top",
+    "order": 5000,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "seraph_female_dress_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/seraph_female_dress/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/seraph_female_dress/female_legacy128/rgba.png",
+        "native": "Editor/female_legacy128/SeraphOutfit/seraph_female_dress.aseprite",
+        "art_revision": 55,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 55,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "seraph_female_mantle": {
+    "id": "seraph_female_mantle",
+    "name": "seraph_female_mantle",
+    "slot": "outerwear",
+    "order": 6500,
+    "variants": {
+      "female_legacy128": {
+        "body_id": "female_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "seraph_female_mantle_female_legacy128",
+            "phase": "front",
+            "occlusion": "Items/seraph_female_mantle/female_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/seraph_female_mantle/female_legacy128/rgba.png",
+        "native": "Editor/female_legacy128/SeraphOutfit/seraph_female_mantle.aseprite",
+        "art_revision": 55,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 55,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "seraph_male_tunic": {
+    "id": "seraph_male_tunic",
+    "name": "seraph_male_tunic",
+    "slot": "top",
+    "order": 3000,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "seraph_male_tunic_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/seraph_male_tunic/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/seraph_male_tunic/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/SeraphOutfit/seraph_male_tunic.aseprite",
+        "art_revision": 55,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 55,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "seraph_male_sandals": {
+    "id": "seraph_male_sandals",
+    "name": "seraph_male_sandals",
+    "slot": "shoes",
+    "order": 3500,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "seraph_male_sandals_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/seraph_male_sandals/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/seraph_male_sandals/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/SeraphOutfit/seraph_male_sandals.aseprite",
+        "art_revision": 55,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 55,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "seraph_male_feather_panels": {
+    "id": "seraph_male_feather_panels",
+    "name": "seraph_male_feather_panels",
+    "slot": "bottom",
+    "order": 6500,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "seraph_male_feather_panels_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/seraph_male_feather_panels/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/seraph_male_feather_panels/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/SeraphOutfit/seraph_male_feather_panels.aseprite",
+        "art_revision": 55,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 55,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  },
+  "seraph_male_mantle": {
+    "id": "seraph_male_mantle",
+    "name": "seraph_male_mantle",
+    "slot": "outerwear",
+    "order": 6600,
+    "variants": {
+      "male_legacy128": {
+        "body_id": "male_legacy128",
+        "compatibility": "ready",
+        "runtime_mode": "current",
+        "pieces": [
+          {
+            "piece": "seraph_male_mantle_male_legacy128",
+            "phase": "front",
+            "occlusion": "Items/seraph_male_mantle/male_legacy128/occlusion.png"
+          }
+        ],
+        "ground_extension_px": 0,
+        "complete_preview": "Items/seraph_male_mantle/male_legacy128/rgba.png",
+        "native": "Editor/male_legacy128/SeraphOutfit/seraph_male_mantle.aseprite",
+        "art_revision": 55,
+        "canvas": [
+          128,
+          128
+        ],
+        "anchor_top_left_px": [
+          55.5,
+          124
+        ],
+        "pivot_bottom_left_normalized": [
+          0.43359375,
+          0.03125
+        ],
+        "offset_px": [
+          0,
+          0
+        ]
+      }
+    },
+    "art_revision": 55,
+    "light": "screen-upper-left-front",
+    "generation": "ComfyUI plus local pixel cleanup"
+  }
+}

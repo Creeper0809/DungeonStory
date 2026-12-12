@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fed127bf76fa4efb8d0e5a226333d75f, type: 3}
+  m_Name: weapon_shotgun spec
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.WeaponSpecSO
+  id: weapon:shotgun
+  attacks:
+  - {fileID: 11400000, guid: acea36fa2f251a54e9bd0f39c8c904ba, type: 2}
+  ranges:
+  - band: 0
+    accuracy: 0.8999999761581421
+    damage: 1.350000023841858
+  - band: 1
+    accuracy: 1.2000000476837158
+    damage: 1.2799999713897705
+  - band: 2
+    accuracy: 0.3400000035762787
+    damage: 0.7200000286102295
+  ammunition:
+  - {fileID: 11400000, guid: bb2631190109cab4bb9801ea8410685e, type: 2}
+  - {fileID: 11400000, guid: c834437213d092b42b81b1871f803176, type: 2}
+  defaultMaterial: {fileID: 11400000, guid: 124aa26da0b6ef3489af370957b870a1, type: 2}
+  maximumRange: 12
+  reloadSeconds: 8
+  maximumMisfireChance: 0.20000000298023224
+  smokeExposure: 10
+  manaCost: 0
+  dischargeGas: {fileID: 11400000, guid: 849e663f90c82c446a0492050fa7eb59, type: 2}
+  maximumDurability: 100
+  growthBaseMultiplier: 1
+  magazineCapacity: 1
+  modes: 5
+  traits: 2
+  gunpowder: 1
+  minimumWeaponHoldSeconds: 1.5
+  weaponSwitchAdvantage: 0.25
+  burstRounds: 3
+  additionalRoundDamage: 0.55
+  poweredMultiplier: 1.15
+  depletedMultiplier: 0.75
+  powerCost: 5
+  armorWearMultiplier: 1.75
+  suppressionMultiplier: 1.75
+  shotgunDamage:
+  - band: 0
+    multiplier: 1.2
+  - band: 1
+    multiplier: 1.1
+  - band: 2
+    multiplier: 0.65
+  - band: 3
+    multiplier: 0.35
+  - band: 4
+    multiplier: 0.35

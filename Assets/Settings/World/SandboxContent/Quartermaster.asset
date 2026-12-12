@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a9b59ee425a4853a6b23db1952ae235, type: 3}
+  m_Name: Quartermaster
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentTraitSO
+  id: trait:quartermaster
+  label: "\uBCF4\uAE09 \uACBD\uD5D8"
+  description: 
+  effects: []
+  conditionalEffects:
+  - condition: {fileID: 11400000, guid: c265ec4fec274df5ad220487c69c9edc, type: 2}
+    effects:
+    - {fileID: 11400000, guid: 19b7e5045336492988fb6a92558aa05e, type: 2}
+  - condition: {fileID: 11400000, guid: 53dc9518e2fc48dfa86b24c321963ccb, type: 2}
+    effects:
+    - {fileID: 11400000, guid: 743e6207c9e343c2901df8d8f1dc6b17, type: 2}

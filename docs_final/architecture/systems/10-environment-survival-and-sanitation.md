@@ -47,10 +47,10 @@ source 반경 적용과 전체 필드 step은 셀 수와 source 수에 영향을
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Infrastructure/Environment/ClimateRuntime.cs`
-- `Assets/Scripts/Services/Infrastructure/Environment/EnvironmentalFieldRuntime.cs`
-- `Assets/Scripts/Services/Infrastructure/Environment/CharacterEnvironmentRuntime.cs`
-- `Assets/Scripts/Services/Survival/CharacterDeprivationRuntime.cs`
-- `Assets/Scripts/Services/Survival/WorldFilthRuntime.cs`
-- `Assets/Scripts/Services/Survival/WorldWaterRuntime.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Environment/ClimateRuntime.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Environment/EnvironmentalFieldRuntime.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Environment/CharacterEnvironmentRuntime.cs`
+- `Assets/Scripts/old/Services/Survival/CharacterDeprivationRuntime.cs`
+- `Assets/Scripts/old/Services/Survival/WorldFilthRuntime.cs`
+- `Assets/Scripts/old/Services/Survival/WorldWaterRuntime.cs`
 

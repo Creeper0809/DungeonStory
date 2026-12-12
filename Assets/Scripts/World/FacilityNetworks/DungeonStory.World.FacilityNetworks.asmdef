@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.FacilityNetworks",
+  "rootNamespace": "DungeonStory.World.Industry",
+  "references": ["DungeonStory.World.Grid"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

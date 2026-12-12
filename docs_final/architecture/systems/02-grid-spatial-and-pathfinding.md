@@ -55,10 +55,10 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Models/Grid/Core/Grid.cs`
-- `Assets/Scripts/Models/Grid/Core/GridPathSearchBroker.cs`
-- `Assets/Scripts/Models/Grid/Core/GridSearchWorkspaces.cs`
-- `Assets/Scripts/Models/Grid/Core/GridTraversalHeuristicIndex.cs`
-- `Assets/Scripts/Models/Grid/Core/GridNavigationCost.cs`
-- `Assets/Scripts/Controllers/Grid/System/GridSystemManager.cs`
+- `Assets/Scripts/old/Models/Grid/Core/Grid.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridPathSearchBroker.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridSearchWorkspaces.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridTraversalHeuristicIndex.cs`
+- `Assets/Scripts/old/Models/Grid/Core/GridNavigationCost.cs`
+- `Assets/Scripts/old/Controllers/Grid/System/GridSystemManager.cs`
 

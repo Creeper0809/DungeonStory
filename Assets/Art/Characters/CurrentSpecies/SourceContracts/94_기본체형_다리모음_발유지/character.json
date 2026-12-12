@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "art_revision": 94,
+  "source_art_revision": 93,
+  "body_id": "female_legacy_closed_legs_trial",
+  "canvas": [
+    128,
+    128
+  ],
+  "protected_top_region": [
+    0,
+    0,
+    128,
+    70
+  ],
+  "source_upper_pixels_and_positions_exact": true,
+  "anchor_top_left_px": [
+    55.5,
+    124
+  ],
+  "pivot_bottom_left_normalized": [
+    0.43359375,
+    0.03125
+  ],
+  "native_slice_integer_pivot": [
+    55,
+    124
+  ],
+  "native_pivot_residual_px": [
+    0.5,
+    0
+  ],
+  "previous_anchor_top_left_px": [
+    55.5,
+    124
+  ],
+  "height_reduction_px": 0,
+  "source_upper_translation_px": [
+    0,
+    0
+  ],
+  "head_offset_px": [
+    0,
+    0
+  ],
+  "outfit_offset_px": [
+    0,
+    0
+  ],
+  "body_layers": 1,
+  "hands_independent": true,
+  "shoes_present": true,
+  "hand_pixels_and_positions_preserved": true,
+  "outfit": "existing93 ivory tee unchanged; original trousers and shoes follow inward-shifted legs",
+  "palette": "Palettes/shared32.json",
+  "method": "original leg/foot pixels shifted inward with integer row offsets; joint overlap outlines locally cleaned; no whole-character resizing or generation",
+  "animation_produced": false,
+  "dye_data_updated": false,
+  "all_equipment_adapted": false,
+  "unity_tested": false,
+  "user_appearance_approval": false
+}

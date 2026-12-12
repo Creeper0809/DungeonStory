@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Fire",
+  "rootNamespace": "DungeonStory.World.Fire",
+  "references": ["DungeonStory.World.Grid"],
+  "noEngineReferences": true,
+  "autoReferenced": false
+}

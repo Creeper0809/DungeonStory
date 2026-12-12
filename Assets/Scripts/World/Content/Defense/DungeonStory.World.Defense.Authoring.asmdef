@@ -1,0 +1,15 @@
+{
+  "name": "DungeonStory.World.Defense.Authoring",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Defense",
+    "DungeonStory.World.Construction",
+    "DungeonStory.World.Construction.Authoring",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Combat"
+  ],
+  "autoReferenced": false
+}

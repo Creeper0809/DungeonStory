@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1940" height="1518" viewBox="0 0 1940 1518" role="img" aria-labelledby="title desc"><title id="title">시설 생산 주문과 뷔페 보충</title><desc id="desc">주민 배정, 제작 지시, 공통 배치 예약과 재고 처리를 현재 어셈블리별로 묶은 클래스 다이어그램.</desc><defs>
+<marker id="normal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#566e78" stroke="#566e78"/></marker>
+<marker id="batch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#1c7450" stroke="#1c7450"/></marker>
+<marker id="contract" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 " fill="white" stroke="#8159a1"/></marker>
+<marker id="indirect" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#566e78" stroke="#566e78"/></marker>
+</defs>
+<rect x="0" y="0" width="1940" height="1518" rx="0" fill="#fafbf9" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1940" height="8" rx="0" fill="#193d40" stroke="none" stroke-width="1"/>
+<text x="34" y="57" font-family="'Malgun Gothic', 'Segoe UI'" font-size="40" font-weight="700" fill="#193640">시설 생산 주문과 뷔페 보충</text>
+<text x="34" y="94" font-family="'Malgun Gothic', 'Segoe UI'" font-size="20" font-weight="400" fill="#405967">주민이 작업을 맡은 뒤, 가공 주문과 뷔페 보충 계획이 공통 제작 코드에서 재료를 예약하고 소비하는 경로</text>
+<path d="M1080 49h36" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="1124" y="55" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">호출·참조</text>
+<path d="M1238 49h36" fill="none" stroke="#566e78" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round" marker-end="url(#indirect)"/>
+<text x="1282" y="55" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">중간 경유</text>
+<path d="M1393 49h36" fill="none" stroke="#8159a1" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round" marker-end="url(#contract)"/>
+<text x="1437" y="55" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">인터페이스 구현</text>
+<path d="M1627 49h36" fill="none" stroke="#1c7450" stroke-width="3.2"  stroke-linejoin="round" marker-end="url(#batch)"/>
+<text x="1671" y="55" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#1c7450">공통 배치 경로</text>
+<rect x="32" y="120" width="658" height="167" rx="13" fill="#f4f0fa" stroke="#705586" stroke-width="1.8"/>
+<text x="52" y="153" font-family="Consolas, 'Malgun Gothic'" font-size="23" font-weight="700" fill="#705586">DungeonStory.World.Residents</text>
+<text x="52" y="176" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">주민의 업무 선택과 도착 보고</text>
+<rect x="710" y="120" width="1198" height="167" rx="13" fill="#edf4fc" stroke="#355f8a" stroke-width="1.8"/>
+<text x="730" y="153" font-family="Consolas, 'Malgun Gothic'" font-size="23" font-weight="700" fill="#355f8a">DungeonStory.World.Presentation</text>
+<text x="730" y="176" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">플레이어가 시설 패널에서 지시를 등록하거나 취소한다.</text>
+<rect x="32" y="349" width="1118" height="762" rx="13" fill="#fff7eb" stroke="#9b652d" stroke-width="1.8"/>
+<text x="52" y="382" font-family="Consolas, 'Malgun Gothic'" font-size="23" font-weight="700" fill="#9b652d">DungeonStory.World.Runtime</text>
+<text x="52" y="405" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">시설 정의·인스턴스와 업무 담당자 조립</text>
+<rect x="1170" y="349" width="738" height="762" rx="13" fill="#edf7f4" stroke="#257166" stroke-width="1.8"/>
+<text x="1190" y="382" font-family="Consolas, 'Malgun Gothic'" font-size="23" font-weight="700" fill="#257166">DungeonStory.World.Shops</text>
+<text x="1190" y="405" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">상점 작업 배정과 뷔페의 보충 정책</text>
+<rect x="32" y="1171" width="1118" height="281" rx="13" fill="#e9f4ec" stroke="#216c48" stroke-width="1.8"/>
+<text x="52" y="1204" font-family="Consolas, 'Malgun Gothic'" font-size="23" font-weight="700" fill="#216c48">DungeonStory.World.Production</text>
+<text x="52" y="1227" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">제련과 뷔페가 공유하는 배치 수명</text>
+<rect x="1170" y="1171" width="738" height="281" rx="13" fill="#eef3f7" stroke="#43647b" stroke-width="1.8"/>
+<text x="1190" y="1204" font-family="Consolas, 'Malgun Gothic'" font-size="23" font-weight="700" fill="#43647b">DungeonStory.World.Inventory</text>
+<text x="1190" y="1227" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">재료·입고 여유 예약과 실물 교환</text>
+<path d="M300 210H345" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M300 258H319V240H345" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M58 475H18V301H490V259" fill="none" stroke="#8159a1" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round" marker-end="url(#contract)"/>
+<path d="M895 265V317H577V429" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="635" y="309" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">품목·목표량 등록</text>
+<path d="M1660 265V429" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="1671" y="324" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">메뉴·보충 수량 적용</text>
+<path d="M310 430V418H1370V430" fill="none" stroke="#566e78" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round" marker-end="url(#indirect)"/>
+<text x="877" y="413" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">조리·계산 담당자에게 위임</text>
+<path d="M206 527V607" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="216" y="569" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">가공 업무 위임</text>
+<path d="M365 654H431" fill="none" stroke="#566e78" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round" marker-end="url(#indirect)"/>
+<path d="M580 528V607" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="591" y="568" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">시설 ID로 조회</text>
+<path d="M740 477H802" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M1498 477H1557" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M1714 528V607" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="1725" y="567" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">조리대별 계획</text>
+<path d="M1558 657H1500" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M1124 668H1190" fill="none" stroke="#8159a1" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round" marker-end="url(#contract)"/>
+<path d="M804 648H742" fill="none" stroke="#566e78" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round" marker-end="url(#indirect)"/>
+<path d="M567 708V801" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="578" y="765" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">가공 큐 실행</text>
+<path d="M740 862H802" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M203 901V970" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<text x="214" y="940" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#405967">SO 컴파일</text>
+<path d="M434 695H382V1009H367" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M588 901V970" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M740 1014H803" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M1724 708V801" fill="none" stroke="#566e78" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round" marker-end="url(#indirect)"/>
+<path d="M1558 504H1521V746H1345V801" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M434 859H402V1138H465V1261" fill="none" stroke="#1c7450" stroke-width="3.2"  stroke-linejoin="round" marker-end="url(#batch)"/>
+<text x="84" y="1133" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#1c7450">가공 · 시작 / 완료 / 취소</text>
+<path d="M740 691H770V1123H584V1261" fill="none" stroke="#1c7450" stroke-width="3.2"  stroke-linejoin="round" marker-end="url(#batch)"/>
+<text x="600" y="1150" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#1c7450">뷔페 · 시작</text>
+<path d="M1880 667H1894V1156H684V1261" fill="none" stroke="#1c7450" stroke-width="3.2"  stroke-linejoin="round" marker-end="url(#batch)"/>
+<text x="1342" y="1149" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#1c7450">뷔페 · 목표 변경 / 완료 / 취소</text>
+<path d="M1059 900H1138V1239H980V1261" fill="none" stroke="#8159a1" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round" marker-end="url(#contract)"/>
+<text x="958" y="1233" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#8159a1">시설 레시피가 구현</text>
+<path d="M726 1334H799" fill="none" stroke="#1c7450" stroke-width="3.2"  stroke-linejoin="round" marker-end="url(#batch)"/>
+<path d="M1124 1322H1190" fill="none" stroke="#566e78" stroke-width="2" stroke-dasharray="3 5" stroke-linejoin="round" marker-end="url(#indirect)"/>
+<path d="M1496 1333H1553" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M1716 1371V1397" fill="none" stroke="#566e78" stroke-width="2"  stroke-linejoin="round" marker-end="url(#normal)"/>
+<path d="M475 1387V1440H1524V1353H1552" fill="none" stroke="#1c7450" stroke-width="3.2"  stroke-linejoin="round" marker-end="url(#batch)"/>
+<text x="970" y="1433" font-family="'Malgun Gothic', 'Segoe UI'" font-size="15" font-weight="600" fill="#1c7450">주문이 보유한 예약표로 완료·해제</text>
+<rect x="54" y="190" width="246" height="40" rx="8" fill="#ffffff" stroke="#705586" stroke-width="1.5"/>
+<text x="68" y="219" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ResidentSystem</text>
+<rect x="54" y="238" width="246" height="40" rx="8" fill="#ffffff" stroke="#705586" stroke-width="1.5"/>
+<text x="68" y="267" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ResidentStationDuty</text>
+<rect x="346" y="182" width="319" height="77" rx="8" fill="#ffffff" stroke="#705586" stroke-width="1.5"/>
+<text x="360" y="211" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">IResidentStationWork</text>
+<path d="M347 222h317" stroke="#705586" opacity=".3"/>
+<text x="360" y="245" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TryClaimStation · ReportPresence</text>
+<rect x="737" y="181" width="554" height="84" rx="8" fill="#ffffff" stroke="#355f8a" stroke-width="1.5"/>
+<text x="751" y="210" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">GridProductionPanel</text>
+<path d="M738 221h552" stroke="#355f8a" opacity=".3"/>
+<text x="751" y="244" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">생산품·수량 → 주문 추가 / 현재 주문 취소</text>
+<rect x="1320" y="181" width="563" height="84" rx="8" fill="#ffffff" stroke="#355f8a" stroke-width="1.5"/>
+<text x="1334" y="210" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">GridDiningPanel</text>
+<path d="M1321 221h561" stroke="#355f8a" opacity=".3"/>
+<text x="1334" y="244" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">메뉴·시작량·목표량 → 보충 계획 적용 / 중지</text>
+<rect x="58" y="430" width="307" height="97" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="72" y="459" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">WorldStationWork</text>
+<path d="M59 470h305" stroke="#9b652d" opacity=".3"/>
+<text x="72" y="493" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">업무 키로 담당자 선택</text>
+<text x="72" y="516" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">중복 배정 검사 · 소유자에게 위임</text>
+<rect x="434" y="430" width="306" height="97" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="448" y="459" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">FacilitySystem</text>
+<path d="M435 470h304" stroke="#9b652d" opacity=".3"/>
+<text x="448" y="493" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TryQueueProduction</text>
+<text x="448" y="516" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TryCancelProduction</text>
+<rect x="804" y="430" width="320" height="97" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="818" y="459" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ProductionOrderView</text>
+<path d="M805 470h318" stroke="#9b652d" opacity=".3"/>
+<text x="818" y="493" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">선두 주문의 품목·목표·완료</text>
+<text x="818" y="516" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">작업 중 수량과 남은 수량</text>
+<rect x="1192" y="430" width="306" height="97" rx="8" fill="#ffffff" stroke="#257166" stroke-width="1.5"/>
+<text x="1206" y="459" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ShopSimulation</text>
+<path d="M1193 470h304" stroke="#257166" opacity=".3"/>
+<text x="1206" y="493" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">조리·계산 업무 담당</text>
+<text x="1206" y="516" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">배정·도착을 ShopSystem에 전달</text>
+<rect x="1558" y="430" width="322" height="97" rx="8" fill="#ffffff" stroke="#257166" stroke-width="1.5"/>
+<text x="1572" y="459" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ShopSystem</text>
+<path d="M1559 470h320" stroke="#257166" opacity=".3"/>
+<text x="1572" y="493" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TrySetBuffetPlan</text>
+<text x="1572" y="516" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TryCancelBuffetPlan</text>
+<rect x="58" y="608" width="307" height="100" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="72" y="637" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ProductionStationWork</text>
+<path d="M59 648h305" stroke="#9b652d" opacity=".3"/>
+<text x="72" y="671" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">가공 작업자 선점·도착 처리</text>
+<text x="72" y="694" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">작업자 이탈·복원 배정 확인</text>
+<rect x="434" y="608" width="306" height="100" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="448" y="637" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">FacilityNode</text>
+<path d="M435 648h304" stroke="#9b652d" opacity=".3"/>
+<text x="448" y="671" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">설비별 전력·재고 연결</text>
+<text x="448" y="694" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">뷔페 TryStartPreparation</text>
+<rect x="804" y="608" width="320" height="100" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="818" y="637" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ShopFacilityAccess</text>
+<path d="M805 648h318" stroke="#9b652d" opacity=".3"/>
+<text x="818" y="671" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">IRestaurantFacilities 구현</text>
+<text x="818" y="694" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">주방 ID와 메뉴로 시설에 연결</text>
+<rect x="1192" y="608" width="306" height="100" rx="8" fill="#ffffff" stroke="#257166" stroke-width="1.5"/>
+<text x="1206" y="637" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">IRestaurantFacilities</text>
+<path d="M1193 648h304" stroke="#257166" opacity=".3"/>
+<text x="1206" y="671" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TryStartPreparation</text>
+<text x="1206" y="694" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">재고 조회 · 주방에 시작 요청</text>
+<rect x="1558" y="608" width="322" height="100" rx="8" fill="#ffffff" stroke="#257166" stroke-width="1.5"/>
+<text x="1572" y="637" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">DiningKitchen</text>
+<path d="M1559 648h320" stroke="#257166" opacity=".3"/>
+<text x="1572" y="671" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">보충 시점·조리 시간·목표 변경</text>
+<text x="1572" y="694" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">Plan / Batch로 제작 주문 보유</text>
+<rect x="58" y="802" width="307" height="98" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="72" y="831" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">FacilityBlueprintSO</text>
+<path d="M59 842h305" stroke="#9b652d" opacity=".3"/>
+<text x="72" y="865" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">features에 레시피 SO 등록</text>
+<text x="72" y="888" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">productionStaffing으로 인력 설정</text>
+<rect x="434" y="802" width="306" height="98" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="448" y="831" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">FacilityProduction</text>
+<path d="M435 842h304" stroke="#9b652d" opacity=".3"/>
+<text x="448" y="865" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">레시피별 주문을 등록 순서로 처리</text>
+<text x="448" y="888" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">전력·작업자 상태로 진행 결정</text>
+<rect x="804" y="802" width="320" height="98" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="818" y="831" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">FacilityRecipe</text>
+<path d="M805 842h318" stroke="#9b652d" opacity=".3"/>
+<text x="818" y="865" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">레시피 키·재료·산출물·시간</text>
+<text x="818" y="888" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">한 배치의 재고 교환을 요청</text>
+<rect x="1192" y="802" width="306" height="98" rx="8" fill="#ffffff" stroke="#257166" stroke-width="1.5"/>
+<text x="1206" y="831" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">BuffetPlanSnapshot</text>
+<path d="M1193 842h304" stroke="#257166" opacity=".3"/>
+<text x="1206" y="865" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">Ready · InProgress · Remaining</text>
+<text x="1206" y="888" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">완성·조리 중·추가로 시작할 수량</text>
+<rect x="1558" y="802" width="322" height="98" rx="8" fill="#ffffff" stroke="#257166" stroke-width="1.5"/>
+<text x="1572" y="831" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">DiningKitchenSave</text>
+<path d="M1559 842h320" stroke="#257166" opacity=".3"/>
+<text x="1572" y="865" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">메뉴·목표·보충 중지 여부</text>
+<text x="1572" y="888" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">조리 경과 시간·예약 여부</text>
+<rect x="58" y="971" width="307" height="83" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="72" y="1000" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">FacilityDefinition</text>
+<path d="M59 1011h305" stroke="#9b652d" opacity=".3"/>
+<text x="72" y="1034" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">시설별 레시피 목록과 인력 조건</text>
+<rect x="434" y="971" width="306" height="83" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="448" y="1000" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">SavedProductionQueue</text>
+<path d="M435 1011h304" stroke="#9b652d" opacity=".3"/>
+<text x="448" y="1034" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">주문 순서·선두 완료량·담당자</text>
+<rect x="804" y="971" width="320" height="83" rx="8" fill="#ffffff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="818" y="1000" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">SavedProductionEntry</text>
+<path d="M805 1011h318" stroke="#9b652d" opacity=".3"/>
+<text x="818" y="1034" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">recipe · units</text>
+<text x="1195" y="974" font-family="'Malgun Gothic', 'Segoe UI'" font-size="21" font-weight="700" fill="#257166">뷔페 목표를 바꾸면</text>
+<text x="1195" y="1009" font-family="'Malgun Gothic', 'Segoe UI'" font-size="20" font-weight="400" fill="#193640">완성 1개 + 조리 중 1개일 때</text>
+<text x="1195" y="1039" font-family="'Malgun Gothic', 'Segoe UI'" font-size="19" font-weight="400" fill="#193640">목표 2개 → 조리 유지     /     목표 1개 → 재료 예약 해제</text>
+<rect x="66" y="1262" width="660" height="125" rx="8" fill="#ffffff" stroke="#216c48" stroke-width="1.5"/>
+<text x="80" y="1291" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">ProductionOrder</text>
+<path d="M67 1302h658" stroke="#216c48" opacity=".3"/>
+<text x="80" y="1325" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TryStart · Finish · Cancel · ReviseTarget</text>
+<text x="80" y="1348" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">재고 예약표와 작업 중 수량을 함께 소유한다.</text>
+<text x="80" y="1371" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">재고가 완료·해제를 거절하면 오류를 내고 수량을 유지한다.</text>
+<rect x="800" y="1262" width="324" height="110" rx="8" fill="#ffffff" stroke="#216c48" stroke-width="1.5"/>
+<text x="814" y="1291" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">IProductionRecipe</text>
+<path d="M801 1302h322" stroke="#216c48" opacity=".3"/>
+<text x="814" y="1325" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">UnitsPerBatch · TryReserve</text>
+<text x="814" y="1348" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">한 배치의 생산량과 예약 계약</text>
+<rect x="1192" y="1262" width="304" height="110" rx="8" fill="#ffffff" stroke="#43647b" stroke-width="1.5"/>
+<text x="1206" y="1291" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">StockExchange</text>
+<path d="M1193 1302h302" stroke="#43647b" opacity=".3"/>
+<text x="1206" y="1325" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">TryReserve</text>
+<text x="1206" y="1348" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">재료와 추가 입고 공간 예약</text>
+<rect x="1554" y="1262" width="326" height="110" rx="8" fill="#ffffff" stroke="#43647b" stroke-width="1.5"/>
+<text x="1568" y="1291" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">StockExchange.Reservation</text>
+<path d="M1555 1302h324" stroke="#43647b" opacity=".3"/>
+<text x="1568" y="1325" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">Consume · Release</text>
+<text x="1568" y="1348" font-family="'Malgun Gothic', 'Segoe UI'" font-size="16" font-weight="400" fill="#405967">한 번 발급된 재고 예약표</text>
+<rect x="1554" y="1398" width="326" height="40" rx="8" fill="#ffffff" stroke="#43647b" stroke-width="1.5"/>
+<text x="1568" y="1427" font-family="Consolas, 'Malgun Gothic'" font-size="22" font-weight="700" fill="#193640">StockInventory</text>
+<rect x="32" y="1466" width="1876" height="39" rx="7" fill="#193d40" stroke="none" stroke-width="1"/>
+<text x="51" y="1493" font-family="'Malgun Gothic', 'Segoe UI'" font-size="18" font-weight="400" fill="white">검증한 시설    가마  smelting-kiln / staffed-smelting-kiln                         뷔페  buffet-counter / unattended-buffet</text>
+<path d="M198 802V783" fill="none" stroke="#566e78" stroke-width="2" marker-end="url(#normal)"/>
+<rect x="58" y="740" width="307" height="41" rx="8" fill="#fff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="72" y="768" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#193640">FacilityRecipeSO</text>
+<path d="M58 1080H44V498H56" fill="none" stroke="#566e78" stroke-width="2" marker-end="url(#normal)"/>
+<rect x="58" y="1064" width="307" height="38" rx="8" fill="#fff" stroke="#9b652d" stroke-width="1.5"/>
+<text x="72" y="1090" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#193640">GridWorld</text>
+<text x="201" y="1089" font-family="Malgun Gothic" font-size="16" fill="#405967">업무 담당자 등록</text>
+</svg>
+

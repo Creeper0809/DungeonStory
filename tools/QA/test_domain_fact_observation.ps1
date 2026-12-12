@@ -3,43 +3,43 @@ Add-Type -AssemblyName Microsoft.CodeAnalysis
 Add-Type -AssemblyName Microsoft.CodeAnalysis.CSharp
 $observationRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $observationPaths = @(
-    'Assets/Scripts/Services/Foundation/Events/DomainFactValueSyntax.cs',
-    'Assets/Scripts/Services/Foundation/Events/DomainFactContracts.cs',
-    'Assets/Scripts/Services/Foundation/Events/DomainFactDispatcher.cs',
-    'Assets/Scripts/Services/Foundation/DomainFailure.cs',
-    'Assets/Scripts/Services/Foundation/CanonicalSemanticDigestBuilder.cs',
-    'Assets/Scripts/Services/Foundation/RuntimeArchitectureAttributes.cs',
-    'Assets/Scripts/Services/Foundation/Time/GameSimulationTimeRules.cs',
-    'Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayOutcomeIdentifiers.cs',
-    'Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayDomainFactPairProof.cs',
-    'Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayPostCommitFactObserver.cs',
-    'Assets/Scripts/Services/Foundation/PersistentEntityIds.cs',
-    'Assets/Scripts/Services/Items/PhysicalItemDisposedFact.cs',
-    'Assets/Scripts/Services/Items/PhysicalItemSourceFactSaveCodec.cs',
-    'Assets/Scripts/Models/Items/Core/PhysicalItemDispositionSourceFact.cs',
-    'Assets/Scripts/Models/Environment/Core/EnvironmentalFireResourceRecord.cs',
-    'Assets/Scripts/Services/Infrastructure/Environment/EnvironmentalFireResourceFact.cs',
-    'Assets/Scripts/Services/Infrastructure/Environment/EnvironmentalFireResourceTransaction.cs',
-    'Assets/Scripts/Services/Combat/CharacterHealingFactData.cs',
-    'Assets/Scripts/Services/Combat/CharacterHealingFact.cs',
-    'Assets/Scripts/Services/Combat/CharacterFatalityFactData.cs',
-    'Assets/Scripts/Services/Combat/CharacterFatalityFact.cs',
-    'Assets/Scripts/Models/CoreSession/ServiceSessionContracts.cs',
-    'Assets/Scripts/Models/CoreSession/ServiceModeChangedFact.cs',
-    'Assets/Scripts/Models/CoreSession/ServiceSessionTerminalFact.cs',
-    'Assets/Scripts/Models/ServiceRooms/Core/ServiceSessionAggregate.cs',
-    'Assets/Scripts/Models/Buildings/Core/FacilityVandalismFacts.cs',
-    'Assets/Scripts/Models/Environment/Core/EnvironmentalFireDomain.cs',
-    'Assets/Scripts/Models/Environment/Core/EnvironmentalFireDamageFact.cs',
-    'Assets/Scripts/Models/Environment/Core/EnvironmentalFireActionFacts.cs',
-    'Assets/Scripts/Services/Infrastructure/Environment/EnvironmentalFireRuntime.cs',
-    'Assets/Scripts/Models/Species/Core/ReproductionCommandIdentity.cs',
-    'Assets/Scripts/Models/Species/Core/ReproductionTransitionFact.cs',
-    'Assets/Scripts/Models/Species/Core/ReproductionDomain.cs',
-    'Assets/Scripts/Models/Survival/Core/CharacterWaterConsumptionFacts.cs',
-    'Assets/Scripts/Services/Survival/CharacterWaterConsumedFact.cs',
-    'Assets/Scripts/Services/Narrative/GameplayOutcomes/Editor/GameplayDomainFactPairProofDebugScenarios.cs',
-    'Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/Environment/Editor/DomainFactDispatcherSmokeScenarios.cs'
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactValueSyntax.cs',
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactContracts.cs',
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactDispatcher.cs',
+    'Assets/Scripts/old/Services/Foundation/DomainFailure.cs',
+    'Assets/Scripts/old/Services/Foundation/CanonicalSemanticDigestBuilder.cs',
+    'Assets/Scripts/old/Services/Foundation/RuntimeArchitectureAttributes.cs',
+    'Assets/Scripts/old/Services/Foundation/Time/GameSimulationTimeRules.cs',
+    'Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayOutcomeIdentifiers.cs',
+    'Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayDomainFactPairProof.cs',
+    'Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayPostCommitFactObserver.cs',
+    'Assets/Scripts/old/Services/Foundation/PersistentEntityIds.cs',
+    'Assets/Scripts/old/Services/Items/PhysicalItemDisposedFact.cs',
+    'Assets/Scripts/old/Services/Items/PhysicalItemSourceFactSaveCodec.cs',
+    'Assets/Scripts/old/Models/Items/Core/PhysicalItemDispositionSourceFact.cs',
+    'Assets/Scripts/old/Models/Environment/Core/EnvironmentalFireResourceRecord.cs',
+    'Assets/Scripts/old/Services/Infrastructure/Environment/EnvironmentalFireResourceFact.cs',
+    'Assets/Scripts/old/Services/Infrastructure/Environment/EnvironmentalFireResourceTransaction.cs',
+    'Assets/Scripts/old/Services/Combat/CharacterHealingFactData.cs',
+    'Assets/Scripts/old/Services/Combat/CharacterHealingFact.cs',
+    'Assets/Scripts/old/Services/Combat/CharacterFatalityFactData.cs',
+    'Assets/Scripts/old/Services/Combat/CharacterFatalityFact.cs',
+    'Assets/Scripts/old/Models/CoreSession/ServiceSessionContracts.cs',
+    'Assets/Scripts/old/Models/CoreSession/ServiceModeChangedFact.cs',
+    'Assets/Scripts/old/Models/CoreSession/ServiceSessionTerminalFact.cs',
+    'Assets/Scripts/old/Models/ServiceRooms/Core/ServiceSessionAggregate.cs',
+    'Assets/Scripts/old/Models/Buildings/Core/FacilityVandalismFacts.cs',
+    'Assets/Scripts/old/Models/Environment/Core/EnvironmentalFireDomain.cs',
+    'Assets/Scripts/old/Models/Environment/Core/EnvironmentalFireDamageFact.cs',
+    'Assets/Scripts/old/Models/Environment/Core/EnvironmentalFireActionFacts.cs',
+    'Assets/Scripts/old/Services/Infrastructure/Environment/EnvironmentalFireRuntime.cs',
+    'Assets/Scripts/old/Models/Species/Core/ReproductionCommandIdentity.cs',
+    'Assets/Scripts/old/Models/Species/Core/ReproductionTransitionFact.cs',
+    'Assets/Scripts/old/Models/Species/Core/ReproductionDomain.cs',
+    'Assets/Scripts/old/Models/Survival/Core/CharacterWaterConsumptionFacts.cs',
+    'Assets/Scripts/old/Services/Survival/CharacterWaterConsumedFact.cs',
+    'Assets/Scripts/old/Services/Narrative/GameplayOutcomes/Editor/GameplayDomainFactPairProofDebugScenarios.cs',
+    'Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/Environment/Editor/DomainFactDispatcherSmokeScenarios.cs'
 )
 $observationUsings = [Collections.Generic.HashSet[string]]::new()
 $observationMembers = [Collections.Generic.List[string]]::new()
@@ -64,9 +64,9 @@ foreach ($path in $observationPaths) {
 }
 # The neutral death event is compiled exactly; its Unity actor/witness discovery factory is not.
 foreach ($selection in @(
-    @{ Path='Assets/Scripts/Services/Character/Core/CharacterDeathEvent.cs'; Names=@('CharacterDeathEvent') },
-    @{ Path='Assets/Scripts/Models/CoreSession/ExternalInfluenceContracts.cs'; Names=@('CoreGridCell') },
-    @{ Path='Assets/Scripts/Models/Species/Core/GriefTraumaDomain.cs'; Names=@('CharacterDeathCauseCode','CharacterLifeDeathRecord') }
+    @{ Path='Assets/Scripts/old/Services/Character/Core/CharacterDeathEvent.cs'; Names=@('CharacterDeathEvent') },
+    @{ Path='Assets/Scripts/old/Models/CoreSession/ExternalInfluenceContracts.cs'; Names=@('CoreGridCell') },
+    @{ Path='Assets/Scripts/old/Models/Species/Core/GriefTraumaDomain.cs'; Names=@('CharacterDeathCauseCode','CharacterLifeDeathRecord') }
 )) {
     $selectedRoot = Read-ObservationSource $selection.Path -SkipUsings
     $selectedTypes = @($selectedRoot.Members | Where-Object { $selection.Names -contains $_.Identifier.ValueText })
@@ -75,18 +75,18 @@ foreach ($selection in @(
 }
 # Exact production declarations are selected, not replaced by test implementations.
 # Unity/ledger-dependent delivery reconciliation is deliberately outside this pure smoke.
-$hashRoot = Read-ObservationSource 'Assets/Scripts/Models/AI/Core/V25NarrativeInferenceContracts.cs'
+$hashRoot = Read-ObservationSource 'Assets/Scripts/old/Models/AI/Core/V25NarrativeInferenceContracts.cs'
 $hash = @($hashRoot.Members | Where-Object { $_.Identifier.ValueText -eq 'NarrativeInferenceHash' })
 if ($hash.Count -ne 1) { throw 'Expected the exact production hash declaration.' }
 $observationMembers.Add($hash[0].ToString())
-$queryRoot = Read-ObservationSource 'Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayDomainFactDeliveryQuery.cs'
+$queryRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayDomainFactDeliveryQuery.cs'
 $query = @($queryRoot.Members | Where-Object { $_.Identifier.ValueText -eq 'GameplayDomainFactDeliveryQuery' })
 $parser = @($query[0].Members | Where-Object { $_.Identifier.ValueText -eq 'TryReadKey' })
 if ($parser.Count -ne 1) { throw 'Expected the exact production opaque-key parser.' }
 $observationMembers.Add('internal static class GameplayDomainFactDeliveryQuery {' + $parser[0].ToString() + '}')
 # The production enum members are unchanged; only Unity's assembly-move metadata
 # is omitted in this non-Unity host. No substitute water/domain implementation.
-$waterRoot = Read-ObservationSource 'Assets/Scripts/Models/Survival/Core/SurvivalPrimitives.cs' -SkipUsings
+$waterRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Survival/Core/SurvivalPrimitives.cs' -SkipUsings
 $waterEnum = @($waterRoot.Members | Where-Object { $_.Identifier.ValueText -eq 'WorldWaterQuality' })
 if ($waterEnum.Count -ne 1) { throw 'Expected the exact production water-quality enum.' }
 $emptyAttributes = [Activator]::CreateInstance([Microsoft.CodeAnalysis.SyntaxList[Microsoft.CodeAnalysis.CSharp.Syntax.AttributeListSyntax]])
@@ -124,43 +124,43 @@ namespace VContainer
 '@)
 # Select the exact item receipt/kind declarations without compiling their Unity
 # services, and derive the fire-resource constants from the production adapter.
-$physicalReceiptRoot = Read-ObservationSource 'Assets/Scripts/Services/Items/PhysicalItemBatchDispositionService.cs' -SkipUsings
+$physicalReceiptRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Items/PhysicalItemBatchDispositionService.cs' -SkipUsings
 $physicalReceipts = @($physicalReceiptRoot.Members | Where-Object {
     @('PhysicalItemBatchDispositionReceipt', 'IPhysicalItemBatchDispositionService') -contains $_.Identifier.ValueText
 })
 if ($physicalReceipts.Count -ne 2) { throw 'Expected the exact physical batch-disposition receipt/service declarations.' }
 foreach ($member in $physicalReceipts) { $observationMembers.Add($member.ToString()) }
-$physicalTransformRoot = Read-ObservationSource 'Assets/Scripts/Services/Items/PhysicalItemTransformService.cs' -SkipUsings
+$physicalTransformRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Items/PhysicalItemTransformService.cs' -SkipUsings
 $physicalTransformInputs = @($physicalTransformRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'PhysicalItemTransformInput'
 })
 if ($physicalTransformInputs.Count -ne 1) { throw 'Expected the exact physical transform-input declaration.' }
 $observationMembers.Add($physicalTransformInputs[0].ToString())
-$physicalEffectRoot = Read-ObservationSource 'Assets/Scripts/Services/Items/PhysicalItemDispositionEffectContracts.cs' -SkipUsings
+$physicalEffectRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Items/PhysicalItemDispositionEffectContracts.cs' -SkipUsings
 $physicalEffects = @($physicalEffectRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'IPhysicalItemDispositionEffect'
 })
 if ($physicalEffects.Count -ne 1) { throw 'Expected the exact physical disposition-effect interface.' }
 $observationMembers.Add($physicalEffects[0].ToString())
-$saveSectionRoot = Read-ObservationSource 'Assets/Scripts/Services/Foundation/Save/DungeonSaveSections.cs' -SkipUsings
+$saveSectionRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Foundation/Save/DungeonSaveSections.cs' -SkipUsings
 $restoreParticipants = @($saveSectionRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'IDungeonRestoreTransactionParticipant'
 })
 if ($restoreParticipants.Count -ne 1) { throw 'Expected the exact restore transaction-participant interface.' }
 $observationMembers.Add($restoreParticipants[0].ToString())
-$aggregatePreflightRoot = Read-ObservationSource 'Assets/Scripts/Services/Infrastructure/Save/DungeonAggregateReferencePreflight.cs' -SkipUsings
+$aggregatePreflightRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Infrastructure/Save/DungeonAggregateReferencePreflight.cs' -SkipUsings
 $restoreHooks = @($aggregatePreflightRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'IDungeonSaveRestoreCompletedHook'
 })
 if ($restoreHooks.Count -ne 1) { throw 'Expected the exact restore-completed hook interface.' }
 $observationMembers.Add($restoreHooks[0].ToString())
-$physicalRestoreRoot = Read-ObservationSource 'Assets/Scripts/Models/Items/Core/PhysicalItemRestoreContracts.cs' -SkipUsings
+$physicalRestoreRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Items/Core/PhysicalItemRestoreContracts.cs' -SkipUsings
 $physicalKinds = @($physicalRestoreRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'PhysicalItemDispositionKind'
 })
 if ($physicalKinds.Count -ne 1) { throw 'Expected the exact physical item disposition-kind enum.' }
 $observationMembers.Add($physicalKinds[0].ToString())
-$fireAdapterRoot = Read-ObservationSource 'Assets/Scripts/Services/Infrastructure/Environment/EnvironmentalFireApplicationAdapters.cs' -SkipUsings
+$fireAdapterRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Infrastructure/Environment/EnvironmentalFireApplicationAdapters.cs' -SkipUsings
 $fireAdapters = @($fireAdapterRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'EnvironmentalFireWorldAdapter'
 })
@@ -175,19 +175,19 @@ $observationMembers.Add('public sealed class EnvironmentalFireWorldAdapter {' +
     (($fireConstants | ForEach-Object { $_.ToString() }) -join [Environment]::NewLine) + '}')
 # The full engine-free fire domain and exact runtime are compiled above. Only
 # the global character-command enum and VContainer attribute need extraction.
-$characterIdentityRoot = Read-ObservationSource 'Assets/Scripts/Services/Foundation/CharacterIdentityRules.cs' -SkipUsings
+$characterIdentityRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Foundation/CharacterIdentityRules.cs' -SkipUsings
 $characterCommandOrigins = @($characterIdentityRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'CharacterCommandOrigin'
 })
 if ($characterCommandOrigins.Count -ne 1) { throw 'Expected the exact production character-command origin enum.' }
 $observationMembers.Add($characterCommandOrigins[0].ToString())
-$calendarRoot = Read-ObservationSource 'Assets/Scripts/Models/CoreSession/CoreSessionContracts.cs' -SkipUsings
+$calendarRoot = Read-ObservationSource 'Assets/Scripts/old/Models/CoreSession/CoreSessionContracts.cs' -SkipUsings
 $calendarContracts = @($calendarRoot.Members | Where-Object {
     @('TimeOfDay', 'Season', 'GameCalendarRules', 'CalendarDateTime', 'IGameCalendar') -contains $_.Identifier.ValueText
 })
 if ($calendarContracts.Count -ne 5) { throw 'Expected the exact production game-calendar contracts.' }
 foreach ($member in $calendarContracts) { $observationMembers.Add($member.ToString()) }
-$randomRoot = Read-ObservationSource 'Assets/Scripts/Services/Foundation/Random/RandomStreamProvider.cs' -SkipUsings
+$randomRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Foundation/Random/RandomStreamProvider.cs' -SkipUsings
 $randomContracts = @($randomRoot.DescendantNodes() | Where-Object {
     $_ -is [Microsoft.CodeAnalysis.CSharp.Syntax.BaseTypeDeclarationSyntax] -and
         @(
@@ -204,7 +204,7 @@ $observationMembers.Add('namespace DungeonStory.Foundation {' +
 # Compile the exact engine-free reproduction aggregate/process. Its dependency
 # declarations are selected from production files; only Unity serialization/move
 # attributes are omitted from this pure C# host.
-$lifeContractsRoot = Read-ObservationSource 'Assets/Scripts/Models/Species/Core/LifeSimulationContracts.cs' -SkipUsings
+$lifeContractsRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Species/Core/LifeSimulationContracts.cs' -SkipUsings
 $reproductionContracts = @($lifeContractsRoot.Members | Where-Object {
     @('ReproductionMode', 'ReproductionPhaseKind', 'ReproductionPhaseDefinition') -contains $_.Identifier.ValueText
 })
@@ -214,11 +214,11 @@ foreach ($member in $reproductionContracts) {
     $source = $source -replace '\[Min\(1\)\]\s*', ''
     $observationMembers.Add($source)
 }
-$speciesRoot = Read-ObservationSource 'Assets/Scripts/Models/Species/Core/CharacterSpeciesDefinitionSO.cs' -SkipUsings
+$speciesRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Species/Core/CharacterSpeciesDefinitionSO.cs' -SkipUsings
 $speciesId = @($speciesRoot.Members | Where-Object { $_.Identifier.ValueText -eq 'CharacterSpeciesId' })
 if ($speciesId.Count -ne 1) { throw 'Expected the exact production character-species ID declaration.' }
 $observationMembers.Add($speciesId[0].WithAttributeLists($emptyAttributes).ToString())
-$kinshipRoot = Read-ObservationSource 'Assets/Scripts/Models/Species/Core/KinshipDomain.cs' -SkipUsings
+$kinshipRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Species/Core/KinshipDomain.cs' -SkipUsings
 $kinshipDependencies = @($kinshipRoot.Members | Where-Object {
     @('KinshipRestriction', 'CharacterTombstoneSaveData', 'IKinshipQuery') -contains $_.Identifier.ValueText
 })
@@ -226,19 +226,19 @@ if ($kinshipDependencies.Count -ne 3) { throw 'Expected the exact production rep
 foreach ($member in $kinshipDependencies) { $observationMembers.Add($member.ToString()) }
 # Select the exact knowledge DTO declarations and their two neutral dependencies.
 # Unity's assembly-move attribute is omitted from the enum in this pure host.
-$knowledgeRoot = Read-ObservationSource 'Assets/Scripts/Models/Research/Core/KnowledgeCompletionFacts.cs'
+$knowledgeRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Research/Core/KnowledgeCompletionFacts.cs'
 $knowledgeTypes = @($knowledgeRoot.Members | Where-Object {
     @('KnowledgeCompletionExperienceData', 'KnowledgeCompletionFactData') -contains $_.Identifier.ValueText
 })
 if ($knowledgeTypes.Count -ne 2) { throw 'Expected the exact production knowledge-completion DTO declarations.' }
 foreach ($member in $knowledgeTypes) { $observationMembers.Add($member.ToString()) }
-$seedRoot = Read-ObservationSource 'Assets/Scripts/Models/Economy/Core/CertifiedSeedCompletionFactData.cs'
+$seedRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Economy/Core/CertifiedSeedCompletionFactData.cs'
 $seedTypes = @($seedRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'CertifiedSeedCompletionFactData'
 })
 if ($seedTypes.Count -ne 1) { throw 'Expected the exact production certified-seed completion DTO declaration.' }
 $observationMembers.Add($seedTypes[0].ToString())
-$outputPublicationRoot = Read-ObservationSource 'Assets/Scripts/Services/Foundation/ProductionOutputCapabilityContracts.cs'
+$outputPublicationRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Foundation/ProductionOutputCapabilityContracts.cs'
 $outputPublicationTypes = @($outputPublicationRoot.Members | Where-Object {
     @(
         'ProductionDomainPublishedStackSaveData',
@@ -250,7 +250,7 @@ if ($outputPublicationTypes.Count -ne 3) {
     throw 'Expected the exact production output-publication DTO declarations.'
 }
 foreach ($member in $outputPublicationTypes) { $observationMembers.Add($member.ToString()) }
-$medicalRoot = Read-ObservationSource 'Assets/Scripts/Services/Combat/CharacterMedicalProcedureFactData.cs'
+$medicalRoot = Read-ObservationSource 'Assets/Scripts/old/Services/Combat/CharacterMedicalProcedureFactData.cs'
 $medicalTypes = @($medicalRoot.Members | Where-Object {
     @(
         'CharacterMedicalProcedureKind',
@@ -263,19 +263,19 @@ $medicalTypes = @($medicalRoot.Members | Where-Object {
 })
 if ($medicalTypes.Count -ne 6) { throw 'Expected the exact production medical fact DTO declarations.' }
 foreach ($member in $medicalTypes) { $observationMembers.Add($member.ToString()) }
-$medicalSupplyRoot = Read-ObservationSource 'Assets/Scripts/Models/Medical/Core/CharacterMedicalSupplyPolicy.cs' -SkipUsings
+$medicalSupplyRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Medical/Core/CharacterMedicalSupplyPolicy.cs' -SkipUsings
 $medicalSupplyKind = @($medicalSupplyRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'CharacterMedicalSupplyKind'
 })
 if ($medicalSupplyKind.Count -ne 1) { throw 'Expected the exact production medical supply-kind enum.' }
 $observationMembers.Add($medicalSupplyKind[0].WithAttributeLists($emptyAttributes).ToString())
-$itemRoot = Read-ObservationSource 'Assets/Scripts/Models/Items/Core/ItemPrimitives.cs' -SkipUsings
+$itemRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Items/Core/ItemPrimitives.cs' -SkipUsings
 $itemTypes = @($itemRoot.Members | Where-Object {
     @('PhysicalItemBatchDispositionSaveData', 'PhysicalItemDispositionSourceFactSaveData') -contains $_.Identifier.ValueText
 })
 if ($itemTypes.Count -ne 2) { throw 'Expected the exact production physical-disposition DTO declarations.' }
 foreach ($member in $itemTypes) { $observationMembers.Add($member.ToString()) }
-$knowledgeContractRoot = Read-ObservationSource 'Assets/Scripts/Models/Research/Core/KnowledgeResidueContracts.cs' -SkipUsings
+$knowledgeContractRoot = Read-ObservationSource 'Assets/Scripts/old/Models/Research/Core/KnowledgeResidueContracts.cs' -SkipUsings
 $knowledgeUse = @($knowledgeContractRoot.Members | Where-Object { $_.Identifier.ValueText -eq 'KnowledgeResidueUse' })
 if ($knowledgeUse.Count -ne 1) { throw 'Expected the exact production knowledge-residue use enum.' }
 $observationMembers.Add($knowledgeUse[0].WithAttributeLists($emptyAttributes).ToString())

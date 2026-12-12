@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Hauling",
+  "rootNamespace": "DungeonStory.World.Hauling",
+  "references": ["DungeonStory.World.Grid", "DungeonStory.World.Inventory"],
+  "noEngineReferences": true,
+  "autoReferenced": false
+}

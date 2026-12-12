@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Quests",
+  "rootNamespace": "DungeonStory.World.Quests",
+  "references": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

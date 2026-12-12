@@ -1,0 +1,3146 @@
+{
+  "schemaVersion": 1,
+  "pixelsPerUnit": 128,
+  "entries": [
+    {
+      "id": "human-female94",
+      "label": "인간 여성 기본 94",
+      "sourceRevision": 94,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "human-female94/Export/preview.png",
+      "sourcePath": "human-female94/01_다리모음_발유지_기본체형.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/94_기본체형_다리모음_발유지/01_다리모음_발유지_기본체형.aseprite",
+      "sourceContractsPath": "SourceContracts/94_기본체형_다리모음_발유지",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-001.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Face",
+          "name": "Face",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-002.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-004.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-005.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-006.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "HumanHead",
+          "name": "HumanHead",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "human-female94/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "Dye data has not been updated for revision94.",
+      "sex": "female",
+      "species": "human",
+      "isOutfit": false
+    },
+    {
+      "id": "human-female94-outfit",
+      "label": "인간 여성 티셔츠 94",
+      "sourceRevision": 94,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "human-female94-outfit/Export/preview.png",
+      "sourcePath": "human-female94-outfit/02_다리모음_티셔츠코디.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/94_기본체형_다리모음_발유지/02_다리모음_티셔츠코디.aseprite",
+      "sourceContractsPath": "SourceContracts/94_기본체형_다리모음_발유지",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-001.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Face",
+          "name": "Face",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-002.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-005.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-006.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "HumanHead",
+          "name": "HumanHead",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "human-female94-outfit/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "One authored outfit only; no general equipment fitting.",
+      "sex": "female",
+      "species": "human",
+      "isOutfit": true
+    },
+    {
+      "id": "beastfolk-male96-basic",
+      "label": "수인 남성 basic 기본 96",
+      "sourceRevision": 96,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "beastfolk-male96-basic/Export/preview.png",
+      "sourcePath": "beastfolk-male96-basic/01_기본체형.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/96_남성_어깨와옷윤곽/01_남성_기본/01_기본체형.aseprite",
+      "sourceContractsPath": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Back",
+          "name": "Back",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-002.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-004.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-005.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-006.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Head",
+          "name": "Head",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "No separate human alternative native exists in revision96. Skin dye data is not updated.",
+      "sex": "male",
+      "species": "beastfolk",
+      "isOutfit": false
+    },
+    {
+      "id": "beastfolk-male96-basic-outfit",
+      "label": "수인 남성 basic 코디 96",
+      "sourceRevision": 96,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "beastfolk-male96-basic-outfit/Export/preview.png",
+      "sourcePath": "beastfolk-male96-basic-outfit/02_코디.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/96_남성_어깨와옷윤곽/01_남성_기본/02_코디.aseprite",
+      "sourceContractsPath": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Back",
+          "name": "Back",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-002.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-005.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-006.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Head",
+          "name": "Head",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-basic-outfit/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "No separate human alternative native exists in revision96. Skin dye data is not updated.",
+      "sex": "male",
+      "species": "beastfolk",
+      "isOutfit": true
+    },
+    {
+      "id": "beastfolk-male96-slim",
+      "label": "수인 남성 slim 기본 96",
+      "sourceRevision": 96,
+      "canvasWidth": 128,
+      "canvasHeight": 96,
+      "pivotX": 0.515625,
+      "pivotY": 0.041666666666666664,
+      "previewPath": "beastfolk-male96-slim/Export/preview.png",
+      "sourcePath": "beastfolk-male96-slim/01_기본체형.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/96_남성_어깨와옷윤곽/02_남성_slim/01_기본체형.aseprite",
+      "sourceContractsPath": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Back",
+          "name": "Back",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-002.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-004.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-005.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-006.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Head",
+          "name": "Head",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "No separate human alternative native exists in revision96. Skin dye data is not updated.",
+      "sex": "male",
+      "species": "beastfolk",
+      "isOutfit": false
+    },
+    {
+      "id": "beastfolk-male96-slim-outfit",
+      "label": "수인 남성 slim 코디 96",
+      "sourceRevision": 96,
+      "canvasWidth": 128,
+      "canvasHeight": 96,
+      "pivotX": 0.515625,
+      "pivotY": 0.041666666666666664,
+      "previewPath": "beastfolk-male96-slim-outfit/Export/preview.png",
+      "sourcePath": "beastfolk-male96-slim-outfit/02_코디.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/96_남성_어깨와옷윤곽/02_남성_slim/02_코디.aseprite",
+      "sourceContractsPath": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Back",
+          "name": "Back",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-002.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-005.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-006.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Head",
+          "name": "Head",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "beastfolk-male96-slim-outfit/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "No separate human alternative native exists in revision96. Skin dye data is not updated.",
+      "sex": "male",
+      "species": "beastfolk",
+      "isOutfit": true
+    },
+    {
+      "id": "slime-female95",
+      "label": "인간형 슬라임 여성 기본 95",
+      "sourceRevision": 95,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "slime-female95/Export/preview.png",
+      "sourcePath": "slime-female95/01_기본체형.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/01_기본체형.aseprite",
+      "sourceContractsPath": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Back",
+          "name": "Back",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-002.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-004.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-005.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-006.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Head",
+          "name": "Head",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "slime-female95/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "Body, Head and both hands share skin_dye_row; grayscale is an editing representation.",
+      "sex": "female",
+      "species": "slime",
+      "isOutfit": false
+    },
+    {
+      "id": "slime-female95-outfit",
+      "label": "인간형 슬라임 여성 코디 95",
+      "sourceRevision": 95,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "slime-female95-outfit/Export/preview.png",
+      "sourcePath": "slime-female95-outfit/02_코디.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/02_코디.aseprite",
+      "sourceContractsPath": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Back",
+          "name": "Back",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-002.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Pants",
+          "name": "Pants",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Shoes",
+          "name": "Shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-005.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Top",
+          "name": "Top",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-006.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Head",
+          "name": "Head",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "slime-female95-outfit/Export/layer-008.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "Body, Head and both hands share skin_dye_row; grayscale is an editing representation.",
+      "sex": "female",
+      "species": "slime",
+      "isOutfit": true
+    },
+    {
+      "id": "demon97",
+      "label": "악마 97",
+      "sourceRevision": 97,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.42578125,
+      "pivotY": 0.03125,
+      "previewPath": "demon97/Export/preview.png",
+      "sourcePath": "demon97/01_악마_팔분리_다리모음.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/97_악마_붉은피부_팔분리_다리모음/01_악마_팔분리_다리모음.aseprite",
+      "sourceContractsPath": "SourceContracts/97_악마_붉은피부_팔분리_다리모음",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Tail",
+          "name": "Tail",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "demon97/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_far",
+          "name": "Hand_far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "demon97/Export/layer-002.png",
+          "reference": false,
+          "visible": false
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "demon97/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Head",
+          "name": "Head",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "demon97/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Hand_near",
+          "name": "Hand_near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "demon97/Export/layer-005.png",
+          "reference": false,
+          "visible": false
+        }
+      ],
+      "notes": "Only skin uses shared32; hair, eyes and tail retain original RGB. No opposite-sex native or equipment fitting supplied.",
+      "sex": "unspecified",
+      "species": "demon",
+      "isOutfit": false
+    },
+    {
+      "id": "slime-blob89",
+      "label": "일반 슬라임 89",
+      "sourceRevision": 89,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.48828125,
+      "pivotY": 0.03125,
+      "previewPath": "slime-blob89/Export/preview.png",
+      "sourcePath": "slime-blob89/01_일반슬라임_흑백.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/89_일반슬라임_흑백과피부염색/01_일반슬라임_흑백.aseprite",
+      "sourceContractsPath": "SourceContracts/89_일반슬라임_흑백과피부염색",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Body",
+          "name": "Body",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "slime-blob89/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "Eyes_fixed",
+          "name": "Eyes_fixed",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "slime-blob89/Export/layer-002.png",
+          "reference": false,
+          "visible": true
+        }
+      ],
+      "notes": "Independent blob form; no humanoid clothes. Grayscale editing composite; skin contract supplies runtime colors.",
+      "sex": "unspecified",
+      "species": "slime",
+      "isOutfit": false
+    },
+    {
+      "id": "angel-female55-outfit",
+      "label": "인간형 천사 여성 깃털 성의 55",
+      "sourceRevision": 55,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "angel-female55-outfit/Export/preview.png",
+      "sourcePath": "angel-female55-outfit/여성_기본_천사깃털성의.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/55_천사_깃털성의/여성_기본_천사깃털성의.aseprite",
+      "sourceContractsPath": "SourceContracts/55_천사_깃털성의",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "천사 날개 · far",
+          "name": "천사 날개 · far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "천사 날개 · near",
+          "name": "천사 날개 · near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-002.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "뒤 파츠",
+          "name": "뒤 파츠",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "몸",
+          "name": "몸",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "차콜 베이직 브리프",
+          "name": "차콜 베이직 브리프",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-005.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "seraph_female_shoes",
+          "name": "seraph_female_shoes",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-006.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "seraph_female_dress",
+          "name": "seraph_female_dress",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "seraph_female_mantle",
+          "name": "seraph_female_mantle",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-008.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "머리",
+          "name": "머리",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 9,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-009.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "헤일로",
+          "name": "헤일로",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 10,
+          "parentCompositionSupported": true,
+          "path": "angel-female55-outfit/Export/layer-010.png",
+          "reference": false,
+          "visible": true
+        }
+      ],
+      "notes": "Authored complete outfit; original pre-armless body. Independent layers remain available; do not fit this costume to revision94/96 automatically.",
+      "sex": "female",
+      "species": "angel",
+      "isOutfit": true
+    },
+    {
+      "id": "angel-male55-outfit",
+      "label": "인간형 천사 남성 깃털 성의 55",
+      "sourceRevision": 55,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "previewPath": "angel-male55-outfit/Export/preview.png",
+      "sourcePath": "angel-male55-outfit/남성_기본_천사깃털성의.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/55_천사_깃털성의/남성_기본_천사깃털성의.aseprite",
+      "sourceContractsPath": "SourceContracts/55_천사_깃털성의",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "천사 날개 · far",
+          "name": "천사 날개 · far",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "천사 날개 · near",
+          "name": "천사 날개 · near",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-002.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "뒤 파츠",
+          "name": "뒤 파츠",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "몸",
+          "name": "몸",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "남성 드로어즈",
+          "name": "남성 드로어즈",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 5,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-005.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "seraph_male_tunic",
+          "name": "seraph_male_tunic",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 6,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-006.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "seraph_male_sandals",
+          "name": "seraph_male_sandals",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 7,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-007.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "seraph_male_feather_panels",
+          "name": "seraph_male_feather_panels",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 8,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-008.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "seraph_male_mantle",
+          "name": "seraph_male_mantle",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 9,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-009.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "머리",
+          "name": "머리",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 10,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-010.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "헤일로",
+          "name": "헤일로",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 11,
+          "parentCompositionSupported": true,
+          "path": "angel-male55-outfit/Export/layer-011.png",
+          "reference": false,
+          "visible": true
+        }
+      ],
+      "notes": "Authored complete outfit; original pre-armless body. Independent layers remain available; do not fit this costume to revision94/96 automatically.",
+      "sex": "male",
+      "species": "angel",
+      "isOutfit": true
+    },
+    {
+      "id": "ophanim56",
+      "label": "오파님 56",
+      "sourceRevision": 56,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "previewPath": "ophanim56/Export/preview.png",
+      "sourcePath": "ophanim56/오파님_눈박힌겹바퀴.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/56_성경기반_인외천사/오파님_눈박힌겹바퀴.aseprite",
+      "sourceContractsPath": "SourceContracts/56_성경기반_인외천사",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "바퀴 뒤면",
+          "name": "바퀴 뒤면",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "ophanim56/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "뒤 테두리 눈",
+          "name": "뒤 테두리 눈",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "ophanim56/Export/layer-002.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "바퀴 앞면",
+          "name": "바퀴 앞면",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "ophanim56/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "앞 테두리 눈",
+          "name": "앞 테두리 눈",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 4,
+          "parentCompositionSupported": true,
+          "path": "ophanim56/Export/layer-004.png",
+          "reference": false,
+          "visible": true
+        }
+      ],
+      "notes": "Independent nonhuman unit; virtual ground hover pivot; no human body or clothing slots.",
+      "sex": "unspecified",
+      "species": "angel",
+      "isOutfit": false
+    },
+    {
+      "id": "seraph56",
+      "label": "스랍 56",
+      "sourceRevision": 56,
+      "canvasWidth": 128,
+      "canvasHeight": 128,
+      "pivotX": 0.5,
+      "pivotY": 0.03125,
+      "previewPath": "seraph56/Export/preview.png",
+      "sourcePath": "seraph56/스랍_여섯날개.aseprite",
+      "originalSourcePath": "Z:/01_Project/01_Aseprite/작업물_모음/56_성경기반_인외천사/스랍_여섯날개.aseprite",
+      "sourceContractsPath": "SourceContracts/56_성경기반_인외천사",
+      "layers": [
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "비행 날개 둘",
+          "name": "비행 날개 둘",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 1,
+          "parentCompositionSupported": true,
+          "path": "seraph56/Export/layer-001.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "발을 가린 날개 둘",
+          "name": "발을 가린 날개 둘",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 2,
+          "parentCompositionSupported": true,
+          "path": "seraph56/Export/layer-002.png",
+          "reference": false,
+          "visible": true
+        },
+        {
+          "blendMode": "3",
+          "celOpacity": 255,
+          "layerPath": "얼굴을 가린 날개 둘",
+          "name": "얼굴을 가린 날개 둘",
+          "normalBlend": true,
+          "opacity": 255,
+          "order": 3,
+          "parentCompositionSupported": true,
+          "path": "seraph56/Export/layer-003.png",
+          "reference": false,
+          "visible": true
+        }
+      ],
+      "notes": "Independent nonhuman unit; virtual ground hover pivot; no human body or clothing slots.",
+      "sex": "unspecified",
+      "species": "angel",
+      "isOutfit": false
+    }
+  ],
+  "textures": [
+    {
+      "path": "angel-female55-outfit/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-009.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/layer-010.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-female55-outfit/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-009.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-010.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/layer-011.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "angel-male55-outfit/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-basic-outfit/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "beastfolk-male96-slim-outfit/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "demon97/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "demon97/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "demon97/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "demon97/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "demon97/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "demon97/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "human-female94-outfit/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "ophanim56/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "ophanim56/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "ophanim56/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "ophanim56/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "ophanim56/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "seraph56/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "seraph56/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "seraph56/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "seraph56/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-blob89/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-blob89/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-blob89/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-001.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-002.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-003.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-004.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-005.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-006.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-007.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/layer-008.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "slime-female95-outfit/Export/preview.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/female_legacy128/back/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/female_legacy128/back/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/female_legacy128/body/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/female_legacy128/body/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/female_legacy128/head/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/female_legacy128/head/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/male_legacy128/back/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/male_legacy128/back/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/male_legacy128/body/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/male_legacy128/body/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/male_legacy128/head/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Bodies/male_legacy128/head/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_dress/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_dress/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_dress/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_mantle/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_mantle/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_mantle/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_shoes/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_shoes/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_female_shoes/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_halo/female_legacy128/complete.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_halo/female_legacy128/halo/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_halo/female_legacy128/halo/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_halo/male_legacy128/complete.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_halo/male_legacy128/halo/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_halo/male_legacy128/halo/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_boots/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_boots/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_boots/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_cuirass/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_cuirass/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_cuirass/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_sash/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_sash/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_sash/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_trousers/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_trousers/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_male_trousers/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/female_legacy128/complete.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/female_legacy128/far/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/female_legacy128/far/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/female_legacy128/near/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/female_legacy128/near/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/male_legacy128/complete.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/male_legacy128/far/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/male_legacy128/far/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/male_legacy128/near/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/angel_wings/male_legacy128/near/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/legacy_341/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/legacy_341/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/legacy_341/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/male_underwear/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/male_underwear/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/male_underwear/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_footwear/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_footwear/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_footwear/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_headwear/female_legacy128/back_occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_headwear/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_headwear/female_legacy128/head_occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_headwear/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_headwear/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_robe/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_robe/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/nun_robe/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_armor/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_armor/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_armor/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_boots/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_boots/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_boots/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_circlet/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_circlet/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_circlet/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_leg_armor/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_leg_armor/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_leg_armor/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_tabard/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_tabard/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/paladin_tabard/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_dress/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_dress/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_dress/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_mantle/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_mantle/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_mantle/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_shoes/female_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_shoes/female_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_female_shoes/female_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_feather_panels/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_feather_panels/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_feather_panels/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_mantle/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_mantle/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_mantle/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_sandals/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_sandals/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_sandals/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_tunic/male_legacy128/data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_tunic/male_legacy128/occlusion.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Items/seraph_male_tunic/male_legacy128/rgba.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Palettes/base32.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Palettes/dyes16x3.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Palettes/dyes48x1.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Palettes/shared80.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/55_천사_깃털성의/Palettes/팔레트_미리보기.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/composite-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/composite.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/eyes_back-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/eyes_back.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/eyes_front-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/eyes_front.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/ring_back-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/ring_back.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/ring_front-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/ophanim/Parts/ring_front.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/composite-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/composite.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/Parts/wings_face-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/Parts/wings_face.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/Parts/wings_flight-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/Parts/wings_flight.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/Parts/wings_lower-data.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Creatures/seraph/Parts/wings_lower.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Palettes/base32.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Palettes/dyes16x3.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Palettes/dyes48x1.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Palettes/shared80.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/56_성경기반_인외천사/Palettes/팔레트_미리보기.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Dye/fixed_colors.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Dye/skin_mask.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Dye/tone_index.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Palettes/base32.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Palettes/dyes16x3.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Palettes/dyes48x1.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Parts/Body_grayscale.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Parts/Eyes_fixed.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Parts/slime_grayscale.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/89_일반슬라임_흑백과피부염색/Parts/slime_grayscale_cropped.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Hands/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Hands/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/Body.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/Face.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/HumanHead.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/Pants.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/Shoes.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/94_기본체형_다리모음_발유지/Parts/Top.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Body/fixed_colors.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Body/skin_mask.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Body/tone_index.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Hand_far/fixed_colors.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Hand_far/skin_mask.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Hand_far/tone_index.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Hand_near/fixed_colors.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Hand_near/skin_mask.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Hand_near/tone_index.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Head/fixed_colors.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Head/skin_mask.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Dye/Head/tone_index.png",
+      "isData": true,
+      "sRGB": false
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Hands/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Hands/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Palettes/base32.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Palettes/dyes16x3.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Palettes/dyes48x1.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Back.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Body.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Head.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Pants.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Shoes.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/95_슬라임과남성_팔분리_다리모음/01_인간형슬라임/Parts/Top.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Hands/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Hands/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Back.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Body.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Head.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Pants.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Shoes.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/01_남성_기본/Parts/Top.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Hands/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Hands/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Back.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Body.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Head.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Pants.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Shoes.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/96_남성_어깨와옷윤곽/02_남성_slim/Parts/Top.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Hands/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Hands/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Parts/Arm_far_original.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Parts/Arm_near_original.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Parts/Body.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Parts/Hand_far.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Parts/Hand_near.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Parts/Head.png",
+      "isData": false,
+      "sRGB": true
+    },
+    {
+      "path": "SourceContracts/97_악마_붉은피부_팔분리_다리모음/Parts/Tail.png",
+      "isData": false,
+      "sRGB": true
+    }
+  ]
+}

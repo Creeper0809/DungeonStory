@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.Encounters",
+  "rootNamespace": "DungeonStory.World.Encounters",
+  "references": ["DungeonStory.World.Travel", "DungeonStory.World.WorldMap"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

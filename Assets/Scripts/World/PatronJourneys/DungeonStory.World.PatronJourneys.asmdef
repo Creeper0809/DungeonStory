@@ -1,0 +1,6 @@
+{
+  "name": "DungeonStory.World.PatronJourneys",
+  "rootNamespace": "DungeonStory.World.PatronJourneys",
+  "references": ["DungeonStory.World.Travel", "DungeonStory.World.WorldMap"],
+  "autoReferenced": false
+}

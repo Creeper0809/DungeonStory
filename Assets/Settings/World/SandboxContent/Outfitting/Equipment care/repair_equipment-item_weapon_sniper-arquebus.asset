@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf823080a2618a546849df25eb852bdd, type: 3}
+  m_Name: repair_equipment-item_weapon_sniper-arquebus
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityItemServiceSO
+  id: outfitting:repair:equipment-item:weapon:sniper-arquebus
+  item: {fileID: 11400000, guid: a74e273ded42a4548937a29eb4109a81, type: 2}
+  dismantle: 0
+  belowCondition: 0.5
+  restoredCondition: 1
+  seconds: 20
+  inputs:
+  - item: {fileID: 11400000, guid: cf34ce3aa5f580f4096ad7101b5fcbd2, type: 2}
+    units: 1
+  outputs: []

@@ -19,67 +19,67 @@
 
 | 주제 | 주요 코드 영역·타입 |
 |---|---|
-| composition root | `Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs`, 런타임 registration module들 |
-| 공통 기반 | `Assets/Scripts/Services/Foundation/`, aggregate store, clock, random stream, event bus, path broker |
-| 콘텐츠 카탈로그 | `Assets/Scripts/Content/GameContentCatalogSO.cs`, `ResourceGameContentCatalog` |
-| presentation | `Assets/Scripts/Views/`와 `Assets/Scripts/Views/UI/Core/`의 presenter·projection·factory |
+| composition root | `Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs`, 런타임 registration module들 |
+| 공통 기반 | `Assets/Scripts/old/Services/Foundation/`, aggregate store, clock, random stream, event bus, path broker |
+| 콘텐츠 카탈로그 | `Assets/Scripts/old/Content/GameContentCatalogSO.cs`, `ResourceGameContentCatalog` |
+| presentation | `Assets/Scripts/old/Views/`와 `Assets/Scripts/old/Views/UI/Core/`의 presenter·projection·factory |
 
 ## 건물·방·환경
 
 | 주제 | 주요 코드 |
 |---|---|
-| 건물 정의 | `Assets/Scripts/Services/Buildings/SO/BuildingSO.cs` |
+| 건물 정의 | `Assets/Scripts/old/Services/Buildings/SO/BuildingSO.cs` |
 | 건물 ability | `BuildingAbilityCollection`과 건물별 ability handler |
-| 방 | `Assets/Scripts/Models/Rooms/Core/`, `Assets/Scripts/Services/Infrastructure/Rooms/` |
-| 환경 | `Assets/Scripts/Models/Environment/Core/`, `Assets/Scripts/Services/Infrastructure/Environment/` |
-| 전기·유체·컨베이어 | `Assets/Scripts/Services/Infrastructure/Industrial/` |
-| 시설 합성 | `Assets/Scripts/Models/Synthesis/`, `Assets/Scripts/Services/Synthesis/` |
-| 시설 진화 | `Assets/Scripts/Models/FacilityEvolution/`, `Assets/Scripts/Services/FacilityEvolution/` |
+| 방 | `Assets/Scripts/old/Models/Rooms/Core/`, `Assets/Scripts/old/Services/Infrastructure/Rooms/` |
+| 환경 | `Assets/Scripts/old/Models/Environment/Core/`, `Assets/Scripts/old/Services/Infrastructure/Environment/` |
+| 전기·유체·컨베이어 | `Assets/Scripts/old/Services/Infrastructure/Industrial/` |
+| 시설 합성 | `Assets/Scripts/old/Models/Synthesis/`, `Assets/Scripts/old/Services/Synthesis/` |
+| 시설 진화 | `Assets/Scripts/old/Models/FacilityEvolution/`, `Assets/Scripts/old/Services/FacilityEvolution/` |
 
 ## 아이템·생산·경제
 
 | 주제 | 주요 코드 |
 |---|---|
-| 아이템 작성 | `Assets/Scripts/Models/Economy/Content/ItemDefinitionSO.cs`, `ItemDefinitionCatalogSO.cs` |
-| 공통 아이템 투영 | `Assets/Scripts/Models/Economy/Content/DungeonItemDefinition.cs` |
+| 아이템 작성 | `Assets/Scripts/old/Models/Economy/Content/ItemDefinitionSO.cs`, `ItemDefinitionCatalogSO.cs` |
+| 공통 아이템 투영 | `Assets/Scripts/old/Models/Economy/Content/DungeonItemDefinition.cs` |
 | 물리 아이템 | `WorldItemRepository`, `ItemTransferService`와 관련 persistence/validation |
-| canonical 질량 | `Assets/Scripts/Models/Items/Core/PhysicalMassContracts.cs`, `Assets/Scripts/Services/Items/PhysicalItemMassQuery.cs`, 장비·의복 mass projector |
+| canonical 질량 | `Assets/Scripts/old/Models/Items/Core/PhysicalMassContracts.cs`, `Assets/Scripts/old/Services/Items/PhysicalItemMassQuery.cs`, 장비·의복 mass projector |
 | 운반과 목적지 질량 입고 | `CharacterCarryInventory`, `WorldItemHaulPlanningService`, `WarehouseMassAdmissionService`, `FacilityBufferMassAdmissionService` |
-| 생산 | `Assets/Scripts/Models/Economy/Content/ProductionBillRuntime.cs`, 생산 aggregate·output capability 계열 |
+| 생산 | `Assets/Scripts/old/Models/Economy/Content/ProductionBillRuntime.cs`, 생산 aggregate·output capability 계열 |
 | 생산 출력 질량과 buffer | `ProductionOutputBufferCapacityProjector`, `ProductionMassExplanationCapabilityRegistry` |
-| 농업 | `Assets/Scripts/Services/Economy/CropPlotRuntime.cs`, 작물 ecology/transaction 계열 |
-| 축산 | `Assets/Scripts/Services/Economy/Husbandry/` |
+| 농업 | `Assets/Scripts/old/Services/Economy/CropPlotRuntime.cs`, 작물 ecology/transaction 계열 |
+| 축산 | `Assets/Scripts/old/Services/Economy/Husbandry/` |
 | treasury | 고용·임금·조달·계약·overclock·reforge와 `economy.treasury` save section |
 
 ## 캐릭터·AI·건강
 
 | 주제 | 주요 코드 |
 |---|---|
-| 캐릭터 모델 | `Assets/Scripts/Models/Characters/` |
-| 캐릭터 응용·AI | `Assets/Scripts/Services/Character/` |
-| 식사·물질 | `Assets/Scripts/Models/Survival/Core/CharacterConsumablesRuntime.cs` |
-| 신체 건강 | `Assets/Scripts/Services/Combat/CharacterBodyHealthRuntime.cs` |
-| 의료 | `Assets/Scripts/Services/Combat/CharacterMedicalRuntime.cs` |
-| 수술·질병·번식 | `Assets/Scripts/Models/Medical/`, `Assets/Scripts/Services/Medical/`와 인구 건강·번식 도메인 |
-| 야생동물 | `Assets/Scripts/Models/Wildlife/`, `Assets/Scripts/Services/Wildlife/` |
+| 캐릭터 모델 | `Assets/Scripts/old/Models/Characters/` |
+| 캐릭터 응용·AI | `Assets/Scripts/old/Services/Character/` |
+| 식사·물질 | `Assets/Scripts/old/Models/Survival/Core/CharacterConsumablesRuntime.cs` |
+| 신체 건강 | `Assets/Scripts/old/Services/Combat/CharacterBodyHealthRuntime.cs` |
+| 의료 | `Assets/Scripts/old/Services/Combat/CharacterMedicalRuntime.cs` |
+| 수술·질병·번식 | `Assets/Scripts/old/Models/Medical/`, `Assets/Scripts/old/Services/Medical/`와 인구 건강·번식 도메인 |
+| 야생동물 | `Assets/Scripts/old/Models/Wildlife/`, `Assets/Scripts/old/Services/Wildlife/` |
 
 ## 연구·전투·캠페인
 
 | 주제 | 주요 코드 |
 |---|---|
-| 연구 정의 | `Assets/Scripts/Models/Research/Core/ResearchProjectSO.cs` |
-| 연구 상태·조율 | `Assets/Scripts/Services/Infrastructure/BlueprintResearch*.cs` |
-| 침입 | `Assets/Scripts/Models/Invasion/Core/`, `Assets/Scripts/Services/Invasion/` |
-| 원정·공격 | `Assets/Scripts/Models/Offense/Core/`, `Assets/Scripts/Services/Offense/` |
-| 세력 | `Assets/Scripts/Models/Factions/Core/`, `Assets/Scripts/Services/Factions/` |
-| 캠페인 콘텐츠 | `V20CampaignRuntime`, `V20ContentResolutionService`, `Assets/Scripts/Content/` |
+| 연구 정의 | `Assets/Scripts/old/Models/Research/Core/ResearchProjectSO.cs` |
+| 연구 상태·조율 | `Assets/Scripts/old/Services/Infrastructure/BlueprintResearch*.cs` |
+| 침입 | `Assets/Scripts/old/Models/Invasion/Core/`, `Assets/Scripts/old/Services/Invasion/` |
+| 원정·공격 | `Assets/Scripts/old/Models/Offense/Core/`, `Assets/Scripts/old/Services/Offense/` |
+| 세력 | `Assets/Scripts/old/Models/Factions/Core/`, `Assets/Scripts/old/Services/Factions/` |
+| 캠페인 콘텐츠 | `V20CampaignRuntime`, `V20ContentResolutionService`, `Assets/Scripts/old/Content/` |
 | 메타 진행 | `MetaProgressionRuntime`과 run lifecycle 계열 |
 
 ## 저장·검증
 
 | 주제 | 주요 코드 |
 |---|---|
-| save orchestration | `Assets/Scripts/Services/Infrastructure/Core/Save/`와 도메인 save section |
+| save orchestration | `Assets/Scripts/old/Services/Infrastructure/Core/Save/`와 도메인 save section |
 | aggregate restore | aggregate root store와 restore staging/participant 계열 |
 | 물리 검증 | custody, capacity, WIP, destination drain, outbox validation 계열 |
 | 물리 아이템 질량 복원 | `PhysicalItemsSaveSection`, `PhysicalItemSaveValidation`, `PhysicalItemMassQuery` |

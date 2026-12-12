@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aab7d7b462b840e40a2b8b88c5b577da, type: 3}
+  m_Name: GridSandbox
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Authoring.GridDefinitionSO
+  cellRegions: []
+  terrainGeneration: {fileID: 0}
+  content: {fileID: 11400000, guid: f9de6b6d6e9ab8842b5e2c2261a9869a, type: 2}
+  appearance: {fileID: 11400000, guid: 194ca5025e9f4a30ae551ab62139b7a6, type: 2}
+  stairways:
+  - {fileID: 11400000, guid: 50df4e749d8f8a74fb7dc021800dab88, type: 2}
+  - {fileID: 11400000, guid: 40bf032d3c7c12940abbf4cb5126ce4e, type: 2}
+  outdoorTemperature: 20
+  outdoorLight: 70
+  sandboxSettings: {fileID: 11400000, guid: d7829a0ccdb17f84f8afff50e14b8e28, type: 2}
+  livingParticles: {fileID: 11400000, guid: 5bf09602d413c50409c93c438845b7d6, type: 2}
+  weaponEffects: {fileID: 11400000, guid: 0adf885f0629d4b4ab4bcb7ec83e3ce3, type: 2}
+  characterAppearance: {fileID: 11400000, guid: 0afc3fd63ef30874d860ed52514627da, type: 2}
+  traversalProfiles:
+  - {fileID: 11400000, guid: da60ea86d27c4b845bf30239e9dff14a, type: 2}
+  - {fileID: 11400000, guid: 189538d41ca23cf48a6f608a1411f65d, type: 2}
+  doorProfiles:
+  - {fileID: 11400000, guid: 414ccddb6e47bec48a306e081b3d563d, type: 2}
+  builderProfiles:
+  - {fileID: 11400000, guid: 1797c1eb33f9bcc45a783b0f03239923, type: 2}
+  outdoorGases: []
+  width: 12
+  floorCount: 3
+  cellsPerFloor: 3
+  cellWidth: 1
+  cellHeight: 1
+  terrain: 0
+  area: 0

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using DungeonStory.World.Authoring;
+using DungeonStory.World.Content;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -495,6 +497,7 @@ public static class ContentIdentityProtection
         var registered = current.assets.SelectMany(asset => asset.fields)
             .Where(field => field.path.StartsWith("@registration:", StringComparison.Ordinal))
             .Select(field => field.value).ToHashSet(StringComparer.Ordinal);
+        HashSet<string> worldContent = null;
         foreach (AssetRecord record in current.assets)
         {
             string assetPath = AssetDatabase.GUIDToAssetPath(record.guid);
@@ -509,7 +512,11 @@ public static class ContentIdentityProtection
                 continue;
             }
             if (!registered.Contains(record.guid))
-                errors.Add($"Unregistered draft '{assetPath}' cannot be published.");
+            {
+                worldContent ??= ReferencedWorldContent(baseline);
+                if (!worldContent.Contains(record.guid))
+                    errors.Add($"Unregistered draft '{assetPath}' cannot be published.");
+            }
             foreach (FieldRecord field in record.fields)
                 if (string.IsNullOrWhiteSpace(field.value))
                     errors.Add($"New identity '{assetPath}.{field.path}' cannot be empty.");
@@ -520,6 +527,34 @@ public static class ContentIdentityProtection
                 errors.AddRange(definitionErrors.Select(value => assetPath + ": " + value));
         }
         return errors;
+    }
+
+    // World definitions are independent publication roots. Only assets actually reachable
+    // from a published grid, an enabled build scene, or a runtime Resources asset qualify.
+    // Unity includes Resources without a serialized scene reference. Editor-only resources
+    // and unassigned assets outside those roots remain unpublished.
+    private static HashSet<string> ReferencedWorldContent(Snapshot baseline)
+    {
+        var roots = baseline.assets.Where(row => row.typeName == typeof(GridDefinitionSO).FullName)
+            .Select(row => AssetDatabase.GUIDToAssetPath(row.guid))
+            .Concat(EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path))
+            .Concat(AssetDatabase.GetAllAssetPaths().Where(path =>
+                path.StartsWith("Assets/", StringComparison.Ordinal) &&
+                path.Contains("/Resources/", StringComparison.Ordinal) &&
+                !path.Contains("/Editor/", StringComparison.Ordinal) &&
+                !AssetDatabase.IsValidFolder(path)))
+            .Where(path => !string.IsNullOrEmpty(path)).Distinct(StringComparer.Ordinal).ToArray();
+        var guids = new HashSet<string>(StringComparer.Ordinal);
+        if (roots.Length == 0) return guids;
+        foreach (string path in AssetDatabase.GetDependencies(roots, true))
+        {
+            var type = AssetDatabase.GetMainAssetTypeAtPath(path);
+            if (type != null && typeof(ScriptableObject).IsAssignableFrom(type) &&
+                (IdentityFields(type).Any(field => field.IsDefined(typeof(WorldContentIdentityAttribute), false)) ||
+                 type.Assembly.GetName().Name.StartsWith("DungeonStory.World.", StringComparison.Ordinal)))
+                guids.Add(AssetDatabase.AssetPathToGUID(path));
+        }
+        return guids;
     }
 
     private static IReadOnlyList<string> ValidatePreservedRecord(
@@ -917,7 +952,7 @@ public static class ContentIdentityProtection
                              | BindingFlags.NonPublic
                              | BindingFlags.DeclaredOnly)
                          .Where(field => !field.IsStatic
-                             && field.GetCustomAttribute<ContentIdentityAttribute>(false) != null)
+                             && (field.IsDefined(typeof(ContentIdentityAttribute), false) || field.IsDefined(typeof(WorldContentIdentityAttribute), false)))
                          .OrderBy(field => field.Name, StringComparer.Ordinal))
             {
                 yield return field;

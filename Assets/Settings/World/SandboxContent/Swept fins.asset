@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0216217f8264535affb85f00322edbd, type: 3}
+  m_Name: Swept fins
+  m_EditorClassIdentifier: DungeonStory.World.Actors::DungeonStory.World.Content.MonsterAdornmentSO
+  strokes:
+  - start: {x: 0.072, y: 0.13}
+    end: {x: 0.3, y: 0.035}
+    width: 0.075
+    mirror: 1
+    useBodyColor: 1
+    color:
+      serializedVersion: 2
+      rgba: 0
+  - start: {x: 0.09, y: 0.115}
+    end: {x: 0.26, y: -0.1}
+    width: 0.04
+    mirror: 1
+    useBodyColor: 0
+    color:
+      serializedVersion: 2
+      rgba: 4285133785

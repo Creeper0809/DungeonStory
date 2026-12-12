@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.TerrainGeneration",
+  "rootNamespace": "DungeonStory.World.TerrainGeneration",
+  "references": ["DungeonStory.World.Grid"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

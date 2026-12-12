@@ -1,0 +1,10 @@
+{
+  "name": "DungeonStory.World.Research",
+  "rootNamespace": "DungeonStory.World.Research",
+  "references": [
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Grid"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

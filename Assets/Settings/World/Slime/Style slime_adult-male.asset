@@ -1,0 +1,1442 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab5d0064ce68c6b4eb3e8e36582af5e1, type: 3}
+  m_Name: Style slime_adult-male
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.CharacterVisualStyleSO
+  species: {fileID: 11400000, guid: 7743f6e66a5ef2647a192eaaea691da4, type: 2}
+  form: slime/adult-male
+  palette: {fileID: 11400000, guid: d3b8cd07a8b10134f9adf6dc0595e9fb, type: 2}
+  wetness: {fileID: 11400000, guid: 48063b3f89f76864ab9cb7995111cdd5, type: 2}
+  bodyOpacity: 0.9
+  liquidStrength: 0.9
+  liquidFlowSpeed: 0.8
+  liquidBubbles: 0.55
+  digestion: {fileID: 11400000, guid: 4df919392d98f0940aecd776acc128dc, type: 2}
+  pivot: {x: 0.43359375, y: 0.03125}
+  displayScale: 2
+  sourceFacesLeft: 1
+  mouthHeight: 0.75
+  mouthForwardPixels: 14
+  body:
+  - rgba: {fileID: 2800000, guid: 16a84a74effc0a5498e1b6d1511b2d00, type: 3}
+    data: {fileID: 2800000, guid: 5332173d3e793e54aa5a865714cb1e87, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: e32a962555139604992f49279e324258, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 5316d1a7a4c99674bb1d01de0918778f, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 3
+    requiredSlot: {fileID: 11400000, guid: caf735e1d3b15204a9e6bca7ca4d02a1, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  - rgba: {fileID: 2800000, guid: f5c263fdd5c8eae46a4a18311fe8e321, type: 3}
+    data: {fileID: 2800000, guid: 7a85acd02d0d171499c8fa88e195504d, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: 7ad6a358b7dd2cf49bf79b1991718b06, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 5316d1a7a4c99674bb1d01de0918778f, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 3
+    requiredSlot: {fileID: 11400000, guid: caf735e1d3b15204a9e6bca7ca4d02a1, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  - rgba: {fileID: 2800000, guid: 36d7c8b42af88834a8bdaf338563f91f, type: 3}
+    data: {fileID: 2800000, guid: bcaec6ca37b306042bef72e77fdd43e9, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: f159ddc664f7d5f49b666b6501d97859, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 3
+    requiredSlot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  - rgba: {fileID: 2800000, guid: 1ef690fed9b58c646a956317ab79fe2e, type: 3}
+    data: {fileID: 2800000, guid: b7232d74d8615614cbbb378d437ca6be, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: 005497a8fa3489946926b2564d058965, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 6
+    requiredSlot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  - rgba: {fileID: 2800000, guid: 98c8fcce3adb65148aa64bd0fbe27568, type: 3}
+    data: {fileID: 2800000, guid: ec70dd37d12f64d4fbaafd174c615f4f, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: 9ad93034c2297964ca50cf590584dea9, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 6
+    requiredSlot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  - rgba: {fileID: 2800000, guid: 99517f59f61b5f14cb47604e81e51e7f, type: 3}
+    data: {fileID: 2800000, guid: 0c6367c9e1473ef489c2b50fa05f3f19, type: 3}
+    occlusion: {fileID: 0}
+    effects: {fileID: 2800000, guid: f840d1b024ad32541a4733f26955a960, type: 3}
+    occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
+    wetSurface: 
+    occlusionAlpha: 0
+    stage: 6
+    requiredSlot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+    keepShapeWhenOtherPartsMissing: 1
+  outfits:
+  - equipment: {fileID: 11400000, guid: 77414e9213447304ebd9164e59c5322c, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 95dfc80bebe9d5d4fb03f9a23c2fb33b, type: 3}
+      data: {fileID: 2800000, guid: 687fbbea8dcbee846840feb942893381, type: 3}
+      occlusion: {fileID: 2800000, guid: f63e667d13c346547a74f10e164a4c10, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 4
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks:
+    - group: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
+      texture: {fileID: 2800000, guid: 73607a7a2d11b1d4295f37b808495cd5, type: 3}
+      alpha: 0
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 6c98dd912ec3c834bba39d7373b3f970, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: f7a0753055a44d141b8a93bffb57fdd2, type: 3}
+      data: {fileID: 2800000, guid: 540bf5b4fd60db44c9671ffeb147c766, type: 3}
+      occlusion: {fileID: 2800000, guid: 6bdcc8b0b7e50bb42b44d98c34980cbe, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 4
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks:
+    - group: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
+      texture: {fileID: 2800000, guid: d61fccca0b5ea504c9bdad991090c1ae, type: 3}
+      alpha: 0
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 02acbff17baea374480bf8d674a599e2, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 473dabf85eb00f943bd07cba8d5b1c18, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 9caf0dac46c8ce341a411c2b9ecf41a9, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 2c17995a117a3e74c9e01bb237c34ae2, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 6e9f2705ffc5e7b41ae9783b6f1b4619, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 0ed87b6ddfb8f66489705af2891941f4, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 4af254b005f0b2b4ab0ab31427bf6b1d, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: a49c5848082973d40981b4bba9e7ee3d, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: b9224f1e79e70874eabe370d7ab8c4b3, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: ea431612ba8ec414f9f777ae2dd8c7f4, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 123faa368d6dc844f9b1f5757417f6d0, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 8e1984a48f594034688d1e8ff7e2eea3, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 2dbf9dcf9d8b2fd4e89504c0ed3e2481, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 3518daea6421f21488e35ca7d303522e, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 03b995bb98f2d444ba6d47e26657087b, type: 2}
+    rainBlocking: 0
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 2
+    layers:
+    - rgba: {fileID: 2800000, guid: b0b553f56ab8b894b88654e29f1c5a23, type: 2}
+      data: {fileID: 2800000, guid: 181cf960fe5eab34392c57f20ed0029f, type: 2}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: shield-face
+      occlusionAlpha: 0
+      stage: 8
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: b3006ab3a5ded8a4d9110d7766064ffb, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 7fb2f1b5b142cca4a8dc366cc13f2b75, type: 3}
+      data: {fileID: 2800000, guid: 822287c982f0718499311fd53b961422, type: 3}
+      occlusion: {fileID: 2800000, guid: 54bd173f6e97b0f47b57ea9e133e5edd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: bfddf1e7d5b89334da514cd11f96da67, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0.65
+    wetTransmission: 0.2
+    clipping: 1
+    layers:
+    - rgba: {fileID: 2800000, guid: 5e398739876798b49a855e20603bc197, type: 3}
+      data: {fileID: 2800000, guid: 39eb419c74494ae46b429226f19685af, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 4
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 1d78f42e048f54e4cb3c7ab225c5978a, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0.8
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: d583098384676c548bd5f0f4809314ed, type: 3}
+      data: {fileID: 2800000, guid: 00b617b456a7b594dab0efda54ba3b4e, type: 3}
+      occlusion: {fileID: 2800000, guid: 01226347030ec544a8bb297d92cf273b, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: lower
+      occlusionAlpha: 0
+      stage: 4
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    - rgba: {fileID: 2800000, guid: de39af113de33df438a20c7d4df0b4fa, type: 3}
+      data: {fileID: 2800000, guid: d7521dc9d6c07e84fb143f516b29a044, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: upper
+      occlusionAlpha: 0
+      stage: 4
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 140e9553803ba5347886d73a55d0d4b9, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 436c9eef9c396d34c8e6e17a523938ca, type: 3}
+      data: {fileID: 2800000, guid: e642abc610d7a924ca55746b3cec465a, type: 3}
+      occlusion: {fileID: 2800000, guid: e1b6c81a5dbd08d4f900e2eca3c2aa1e, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: f982978534ceb9041a62c4437ce69db4, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 11c410018ff613b49abb40ce60b868ea, type: 3}
+      data: {fileID: 2800000, guid: 34f71716749bb2f4ab48d097ff8d29bd, type: 3}
+      occlusion: {fileID: 2800000, guid: 16b1c2c0934db084c8ed5489cce6bf10, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: f30ca0c8a62f78d43b9d33e1fd7b67ee, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: efd0a681408c0e1499bf25c73651317c, type: 3}
+      data: {fileID: 2800000, guid: 60b1fb86d7e35ac4d95773246f22330a, type: 3}
+      occlusion: {fileID: 2800000, guid: d7746835203444d4083ee1671dee94c8, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: cdecfbbb92d96fe4493e90e2ef1f426f, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 92c3932dd38f533468f19f9da88e1b10, type: 3}
+      data: {fileID: 2800000, guid: 60d358c30b25ac84891649bf219b4d3f, type: 3}
+      occlusion: {fileID: 2800000, guid: 347842f346d59c84bbd6951c1a348fd1, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 5f8d2366d24062c44a016dedcd1419af, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 38f24d7f09deba345b5927c216f27f6a, type: 3}
+      data: {fileID: 2800000, guid: 96381cc5d932b11438856ee91f06e2ad, type: 3}
+      occlusion: {fileID: 2800000, guid: a7226d428c1d5684eaf8b71a6e5759c2, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 2b561015815ed4640a7b78e23fb4cbce, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: cf8bae1e34414c343aa428456777ffba, type: 3}
+      data: {fileID: 2800000, guid: 008d76ca6aba5224591b1a6205e3fdd4, type: 3}
+      occlusion: {fileID: 2800000, guid: a28e5931882913343a8d0ba8c0d24e2f, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 2594b6fe48053fd4f8d85e48c8e1e837, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 76a2c6ad3c30db946a47131ad24d6d07, type: 3}
+      data: {fileID: 2800000, guid: 1cea147f8cb5ab44f88f8c11d101032d, type: 3}
+      occlusion: {fileID: 2800000, guid: 4d872f8a61a65ea4db1b5c48b229dd20, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 2e70e2500e1ca7a4783cc654e90807bd, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: c2c063141685ee24d93f2327bd646191, type: 3}
+      data: {fileID: 2800000, guid: eb859df1a7e621044bf95760326dbdcd, type: 3}
+      occlusion: {fileID: 2800000, guid: 96ef26ecbba21ca4abf7da4ae274d33f, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 6b7abb928c9f1f749986927c45020301, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: a01e73769670f2f4d9a28dbbd41d393c, type: 3}
+      data: {fileID: 2800000, guid: 98e419b4b8f122046872b5a002557f4e, type: 3}
+      occlusion: {fileID: 2800000, guid: c30a5695c9c52394c9b7af4638d25c92, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 4bbd39c08383ab143b126037e0843375, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 035f169f54717dc48b3879c24c371b3f, type: 3}
+      data: {fileID: 2800000, guid: da6eb05bff423cf43aeef98b3fcb47b3, type: 3}
+      occlusion: {fileID: 2800000, guid: f1db7586ce190c84f993f174eb7421dd, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 9f5fb432c33991b4b96cfee6c23d3f74, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 6651865ee0189a4438c44ebbb700d96b, type: 3}
+      data: {fileID: 2800000, guid: beab0a9f4f26a6043a858656f204de63, type: 3}
+      occlusion: {fileID: 2800000, guid: a971696e00ca56d49b0ace3ab4e123b5, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 5c7915082fe3e7e40a97d8f9e324cca9, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 6651865ee0189a4438c44ebbb700d96b, type: 3}
+      data: {fileID: 2800000, guid: beab0a9f4f26a6043a858656f204de63, type: 3}
+      occlusion: {fileID: 2800000, guid: a971696e00ca56d49b0ace3ab4e123b5, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 8c0ed48001111054aa9dd676e8df56dc, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 2cbd85512f303904293382be44ef0daf, type: 3}
+      data: {fileID: 2800000, guid: ec997bda06029894aa4732737f757061, type: 3}
+      occlusion: {fileID: 2800000, guid: 4ac31e787a8034140ba1a174ba1b914d, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: e22798b8e249ffa4d8d075505378f15e, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 4ffa1cc384dbd2f439f1285e57019a41, type: 3}
+      data: {fileID: 2800000, guid: 19a9c072823b5ea4c92700c3c97420fe, type: 3}
+      occlusion: {fileID: 2800000, guid: b5cadd8391c39744e808d0b0c9cf163e, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: db687ab7ec43d9441a69375d5fb726e2, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 6716389d99242ef4daa52d183759c750, type: 3}
+      data: {fileID: 2800000, guid: 7ec540c3c43ef504cb458bc802aa3411, type: 3}
+      occlusion: {fileID: 2800000, guid: 403f80c0d0038824a9092e2d2ff6743b, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: d7a340a4bdf395348989ed85572bcd52, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: ae1076911ba15a447b85844e019644da, type: 3}
+      data: {fileID: 2800000, guid: b03578cd4ff59074f91d56fdf457a538, type: 3}
+      occlusion: {fileID: 2800000, guid: c107041ad915c74429c6c5a213b92842, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 7bde714353b5f6645b6692fc7e634154, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 17dccf147611fb848b44ba38180c614f, type: 3}
+      data: {fileID: 2800000, guid: 823e00d8897e7de4ea6da46c71b8e080, type: 3}
+      occlusion: {fileID: 2800000, guid: 157673ca3f368564eaf5ab7f5f02e583, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: a4be42d3bc2c0c34da8aa7dae719002c, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 254cbf01cbd96cf43bf7f44e9e177e35, type: 3}
+      data: {fileID: 2800000, guid: ebe13fb1838b3c0479be0179a06ced07, type: 3}
+      occlusion: {fileID: 2800000, guid: 6d76036d6de8c5249bd316ab641c7e55, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 3a24105b9000976409a70dba12b82625, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 37fe93889ff8eec48a1ce0653a453a89, type: 3}
+      data: {fileID: 2800000, guid: 80b3482b78dd54e41b3d189125a2b3aa, type: 3}
+      occlusion: {fileID: 2800000, guid: 9e975aee2e2db2845b5e24b03fb8dbd3, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 6041eb769c4b0c246835e9b09ada4690, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 46e03231eddb0db4295e3fd0f05aaaf7, type: 3}
+      data: {fileID: 2800000, guid: f5ced7c6972ccf842b1bfa26c334d5ea, type: 3}
+      occlusion: {fileID: 2800000, guid: f86d02f052d96174bb455fc574164fdc, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 486be967b3dcd984bb50544d0531efb5, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 189038978126e6a41bd9a05d16fdf0d7, type: 3}
+      data: {fileID: 2800000, guid: 7c0db95d76a444846b4bb0be6abb6708, type: 3}
+      occlusion: {fileID: 2800000, guid: dc0590247c693754e897c07db12229c4, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 4383e3977b677f744a122b05d37b4683, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: b12c05f048b39a94c83a5a6b852a76dd, type: 3}
+      data: {fileID: 2800000, guid: 8e797586c95b38344a4a7c15f81f533e, type: 3}
+      occlusion: {fileID: 2800000, guid: 9465e356e24d4ab4bac1b1c9f4831100, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 9ac9c99259bdafd41a0c462b0e21b6d3, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: f547bc079226ac84a97839756fc5a007, type: 3}
+      data: {fileID: 2800000, guid: 7ef852b4c84e032438c131de41b17e2d, type: 3}
+      occlusion: {fileID: 2800000, guid: 84a29e6839e230e44b97558c139a1066, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 289b6ecc33dfd0e49a496f7d1404f0c3, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 178c53f2c661c174ca2f8ddb6297c204, type: 3}
+      data: {fileID: 2800000, guid: 2a0e71d7634e7fc4fad8db2b73db8ff2, type: 3}
+      occlusion: {fileID: 2800000, guid: cd6e06b9d20b98e4199a06d163498f73, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: f2ce6cb534382e9438352d506fd94b2e, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: f0394bdc6a628f54580d6f213b73e230, type: 3}
+      data: {fileID: 2800000, guid: a3f93faccbb2ab1429b70a3dd9f744d9, type: 3}
+      occlusion: {fileID: 2800000, guid: 513e230ccff9346499cdc6e3c51bf303, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 714b55cc0d5017f438602e0f543e52b6, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: c1ec9117a623d114fad244ca86d5ff40, type: 3}
+      data: {fileID: 2800000, guid: ca62ff7ce6c1b06488350fb1842ba7b9, type: 3}
+      occlusion: {fileID: 2800000, guid: dbf57c3e7bb6e1e468a870f5b5d0f989, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: f7009d88eb595bc4ab914f2798ed3fa5, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: c1ec9117a623d114fad244ca86d5ff40, type: 3}
+      data: {fileID: 2800000, guid: ca62ff7ce6c1b06488350fb1842ba7b9, type: 3}
+      occlusion: {fileID: 2800000, guid: dbf57c3e7bb6e1e468a870f5b5d0f989, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 8c53aee1be1198d419ef2c3c9a53287c, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: cf4dbaf7cdc9aad4983b9cd81fb1e50c, type: 3}
+      data: {fileID: 2800000, guid: b8dce13c11df95949bd134c4bc2b9160, type: 3}
+      occlusion: {fileID: 2800000, guid: 5494ee543ec39b742bb37385c5f6a331, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: a94cb841cb50192459029099d1f35910, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 0426b65074d4a6140bc96eea339a66e9, type: 3}
+      data: {fileID: 2800000, guid: 77020c9a3d6e4d4449781300e4632e92, type: 3}
+      occlusion: {fileID: 2800000, guid: 0e11860c6c9db574ab1d20e3f13c8175, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 110d337cff7c758419d4f48f3414433c, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: fe66120f138441441b87f6b535b69437, type: 3}
+      data: {fileID: 2800000, guid: 2d437f42e8fa2a6439385bc6521366bf, type: 3}
+      occlusion: {fileID: 2800000, guid: b2b0f3efd60fd48458c77dd7f0b9d6b5, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: e193338577180374b8d3fd084fbd7098, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 916e8744efbb1454599604cc124d05cf, type: 3}
+      data: {fileID: 2800000, guid: 9acc21a369ef27c4781cdc414681dc8d, type: 3}
+      occlusion: {fileID: 2800000, guid: ddc7642d26f7c7448b304deee724787a, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 3bd2cbd88a0edf3489104053f4158720, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 0
+    layers:
+    - rgba: {fileID: 2800000, guid: 5e8315fb97f6b6d4d868a1a856fa7cdb, type: 3}
+      data: {fileID: 2800000, guid: 4397f83acbb59ba48ac045e2e4a9e3db, type: 3}
+      occlusion: {fileID: 2800000, guid: 776bbda6bc6e2604a836bded0d8568a5, type: 3}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 7
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 3a1a5500e8315cd48a5d810318e745c8, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0.6
+    wetTransmission: 0
+    clipping: 1
+    layers:
+    - rgba: {fileID: 2800000, guid: a47aee1619b50ac498bbdd2e1fde8c1f, type: 3}
+      data: {fileID: 2800000, guid: 908e1aa16aa19ff4481544eb7a8faa1f, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 4
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 57894b6d89fbbff4fa421c844e98f254, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0.3
+    wetTransmission: 0
+    clipping: 1
+    layers:
+    - rgba: {fileID: 2800000, guid: 3403e0f96d8ea5441bb157400db483bc, type: 3}
+      data: {fileID: 2800000, guid: 551c8cc9a1ec19d4fa7781913643f6a8, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 4
+      requiredSlot: {fileID: 0}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 44af0965f062ff5479b0169c3f4153a0, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 1
+    layers:
+    - rgba: {fileID: 2800000, guid: 30e7e68aed99ce64f819ff6b11af58b2, type: 3}
+      data: {fileID: 2800000, guid: 40a3083d0fa6642429dc4c7fa0a4a3b6, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 8
+      requiredSlot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+      keepShapeWhenOtherPartsMissing: 1
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: df85f10bcd53da44da15e906c675548e, type: 2}
+    rainBlocking: 0.85
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 1
+    layers:
+    - rgba: {fileID: 2800000, guid: 0206a81d53e577b48901e95b8cd2fa53, type: 3}
+      data: {fileID: 2800000, guid: 6336a62fadb2b1842973dd94bb21e0c3, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 8
+      requiredSlot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+      keepShapeWhenOtherPartsMissing: 1
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 8de4a8c269839904f943992a31601cc2, type: 2}
+    rainBlocking: 0
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 1
+    layers:
+    - rgba: {fileID: 2800000, guid: f0970afdcb4ab4c4a850e274706bc5d0, type: 3}
+      data: {fileID: 2800000, guid: 91c4f0e0f81951a4f9ab5332046637b8, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface: 
+      occlusionAlpha: 0
+      stage: 9
+      requiredSlot: {fileID: 11400000, guid: caf735e1d3b15204a9e6bca7ca4d02a1, type: 2}
+      keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  missingRegions:
+  - slot: {fileID: 11400000, guid: caf735e1d3b15204a9e6bca7ca4d02a1, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}
+  - slot: {fileID: 11400000, guid: e9e2040ce8b2b3d4397e655719370c8e, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}
+  - slot: {fileID: 11400000, guid: 0aad05fea953e5c46b1228bc9c7949e1, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}
+  - slot: {fileID: 11400000, guid: 4a4dd9bfaf9b96547bc27e0720fda0bf, type: 2}
+    outline:
+    - {x: 0, y: 0}
+    - {x: 128, y: 0}
+    - {x: 128, y: 128}
+    - {x: 0, y: 128}

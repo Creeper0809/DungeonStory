@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397c1ea28abb4f19b6cdf8f2e628c77e, type: 3}
+  m_Name: Capital garrison
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.GarrisonProfileSO
+  units:
+  - id: unit:lower-road
+    postEntryId: lower-road
+    count: 2
+    equipment:
+    - {fileID: 11400000, guid: 0b6a8c14e95e578458b6ad0efc5851c5, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: c862a29646aa8f149a8939b52d5aefd3, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  - id: unit:upper-path
+    postEntryId: upper-path
+    count: 2
+    equipment:
+    - {fileID: 11400000, guid: 0b6a8c14e95e578458b6ad0efc5851c5, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: c862a29646aa8f149a8939b52d5aefd3, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  - id: combat-unit:purification-arson
+    postEntryId: lower-road
+    count: 2
+    equipment:
+    - {fileID: 11400000, guid: 87b0774bf25b66c459500ffe3da141bd, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: 99eef7e5feaeca6478ba40667915e225, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  - id: combat-unit:purification-radiance
+    postEntryId: lower-road
+    count: 2
+    equipment:
+    - {fileID: 11400000, guid: 0377c477d4f1ee94f8137ceb76db11b9, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: 0d3b80e7f548972428a53734af3b7eb7, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  - id: combat-unit:purification-interference
+    postEntryId: lower-road
+    count: 2
+    equipment:
+    - {fileID: 11400000, guid: e50db072da713cd4ea9f10ec994e0174, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: ebf2b4b289ce1ca458b7616bc3683712, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  - id: combat-unit:purification-capture
+    postEntryId: lower-road
+    count: 2
+    equipment:
+    - {fileID: 11400000, guid: 58e3b6061000d9b438dd7d93579c7bf2, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: 1d573518c8177d141a6d0626f95f926f, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  - id: combat-unit:shield
+    postEntryId: lower-road
+    count: 2
+    equipment:
+    - {fileID: 11400000, guid: 0b6a8c14e95e578458b6ad0efc5851c5, type: 2}
+    - {fileID: 11400000, guid: 5e18219db4d9b0246b8ad5824f9714ad, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: 4fec2e085d5949342b1d832fc7e70e5c, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  - id: combat-unit:engineer
+    postEntryId: lower-road
+    count: 1
+    equipment:
+    - {fileID: 11400000, guid: c45e660ecd2a0f84886f6cc645644393, type: 2}
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    equipmentCapacity: 25
+    recruitment: {fileID: 11400000, guid: 8c10e5133f1fb5041a3cc790f3d69535, type: 2}
+    species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}

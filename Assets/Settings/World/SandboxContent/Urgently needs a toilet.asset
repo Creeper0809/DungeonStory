@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac305a2f84047eebbbdb7b02517a608, type: 3}
+  m_Name: Urgently needs a toilet
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentDistressSO
+  id: distress:excretion-critical
+  displayName: "\uBC30\uBCC0\uC774 \uB108\uBB34 \uAE09\uD568"
+  signal: {fileID: 11400000, guid: 88368d796b5e68d42ba9fae367107ec4, type: 2}
+  unmetAt: 0.85
+  severeAt: 0.85
+  recoveredAt: 0.1
+  secondsPerEvent: 30
+  durationSeconds: 120
+  moodLoss: 0.06
+  stackLimit: 1
+  recoveryActivity: {fileID: 11400000, guid: ac3040b3bf0170d499b74b9aea742bde, type: 2}
+  breakdowns:
+  - {fileID: 11400000, guid: ca21ee9d774b2a24a9226bd788de08bd, type: 2}
+  - {fileID: 11400000, guid: cfdb4c3a87eb57c4bb1b1001266c4404, type: 2}
+  - {fileID: 11400000, guid: 064815049cd9bc544baade402fea0314, type: 2}

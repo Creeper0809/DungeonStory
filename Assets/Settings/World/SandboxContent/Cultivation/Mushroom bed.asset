@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdffa0dfe41142aab45a01dd8bba7945, type: 3}
+  m_Name: Mushroom bed
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
+  id: mushroom-bed
+  displayName: "\uBC84\uC12F \uC7AC\uBC30\uB300"
+  buildCategory: "\uC0DD\uC0B0"
+  cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  portCells: []
+  layer: 0
+  support: 1
+  providesSupport: 0
+  blocksMovement: 0
+  requiresEnclosedRoom: 0
+  allowsWaterPlacement: 0
+  buildSeconds: 3
+  materials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 3
+  stages: []
+  buildConditions: []
+  features:
+  - {fileID: 11400000, guid: 0be6fb4044f4eb24d9ff4a5c0137219b, type: 2}
+  productionStaffing: 0

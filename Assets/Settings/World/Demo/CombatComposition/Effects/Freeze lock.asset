@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 912779f54b25fe3458732da38a984a5e, type: 3}
+  m_Name: Freeze lock
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.CombatStatusEffectSO
+  amount:
+    constant: 1
+    eventScale: 0
+    consumedScale: 0
+  status: {fileID: 11400000, guid: c4261af8df32d7d4aa684f67c7527d75, type: 2}

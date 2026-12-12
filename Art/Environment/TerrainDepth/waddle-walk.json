@@ -1,0 +1,16 @@
+{
+  "kind": "Python original-art walk study, not Unity capture",
+  "fps": 30,
+  "seconds": 9,
+  "maxBodyLiftPixels": 2,
+  "maxWeightOffsetPixels": 1,
+  "stepSeconds": 0.5,
+  "bodyPixelsPreserved": true,
+  "scaling": false,
+  "rotation": false,
+  "shear": false,
+  "motion": "integer translation and exact horizontal mirror; separate original tail",
+  "limitation": "standing leg poses remain; stylized bobbing travel, not articulated gait",
+  "runtimeIntegrated": false,
+  "all270GifSamplesVerified": true
+}

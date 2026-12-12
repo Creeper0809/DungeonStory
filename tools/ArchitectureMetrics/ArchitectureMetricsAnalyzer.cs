@@ -55,9 +55,9 @@ internal static class ArchitectureMetricsAnalyzer
     private static readonly HashSet<string> ApprovedSessionMutationOwners =
         new HashSet<string>(StringComparer.Ordinal)
         {
-            "Assets/Scripts/Models/GameData/GameSessionState.cs",
-            "Assets/Scripts/Services/Infrastructure/GameRuntimeServices.cs",
-            "Assets/Scripts/Services/Infrastructure/GameSessionRuntimeServices.cs"
+            "Assets/Scripts/old/Models/GameData/GameSessionState.cs",
+            "Assets/Scripts/old/Services/Infrastructure/GameRuntimeServices.cs",
+            "Assets/Scripts/old/Services/Infrastructure/GameSessionRuntimeServices.cs"
         };
 
     // The architectural limit concerns injected collaborators on operational

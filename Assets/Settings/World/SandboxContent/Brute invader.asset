@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2a39353837342c8b846d78967406809, type: 3}
+  m_Name: Brute invader
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.InvaderBlueprintSO
+  id: invader:brute
+  movement: {fileID: 11400000, guid: 8839caecfe90b364b9417ce53bb6262d, type: 2}
+  breach: {fileID: 11400000, guid: ebfb43fc06d540f419c076288a8eb4f2, type: 2}
+  durability: {fileID: 11400000, guid: b9fc0e4768a2e844bb0a776bdd715c02, type: 2}
+  humanTraining: {fileID: 0}
+  species: {fileID: 11400000, guid: cd542cded62f18e4aaa804d7e610d0cb, type: 2}
+  equipment: []

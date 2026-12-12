@@ -1,0 +1,3203 @@
+{
+  "pixelsPerCell": 64,
+  "sideClearancePixels": 8,
+  "atlas": "facilities.png",
+  "sprites": [
+    {
+      "name": "facility-grid-0",
+      "width": 192,
+      "height": 128,
+      "x": 0,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-1",
+      "width": 192,
+      "height": 128,
+      "x": 256,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-2",
+      "width": 128,
+      "height": 192,
+      "x": 512,
+      "y": 1600
+    },
+    {
+      "name": "facility-grid-3",
+      "width": 128,
+      "height": 192,
+      "x": 768,
+      "y": 1600
+    },
+    {
+      "name": "facility-grid-4",
+      "width": 128,
+      "height": 192,
+      "x": 1024,
+      "y": 1600
+    },
+    {
+      "name": "facility-grid-5",
+      "width": 64,
+      "height": 64,
+      "x": 1280,
+      "y": 1728
+    },
+    {
+      "name": "facility-grid-6",
+      "width": 64,
+      "height": 64,
+      "x": 1536,
+      "y": 1728
+    },
+    {
+      "name": "facility-grid-7",
+      "width": 192,
+      "height": 128,
+      "x": 1792,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-8",
+      "width": 192,
+      "height": 128,
+      "x": 2048,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-9",
+      "width": 128,
+      "height": 128,
+      "x": 2304,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-10",
+      "width": 128,
+      "height": 128,
+      "x": 2560,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-11",
+      "width": 192,
+      "height": 128,
+      "x": 2816,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-12",
+      "width": 192,
+      "height": 128,
+      "x": 3072,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-13",
+      "width": 192,
+      "height": 128,
+      "x": 3328,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-14",
+      "width": 192,
+      "height": 128,
+      "x": 3584,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-15",
+      "width": 192,
+      "height": 128,
+      "x": 3840,
+      "y": 1664
+    },
+    {
+      "name": "facility-grid-16",
+      "width": 192,
+      "height": 128,
+      "x": 0,
+      "y": 1408
+    },
+    {
+      "name": "facility-grid-17",
+      "width": 192,
+      "height": 192,
+      "x": 256,
+      "y": 1344
+    },
+    {
+      "name": "facility-grid-18",
+      "width": 192,
+      "height": 192,
+      "x": 512,
+      "y": 1344
+    },
+    {
+      "name": "facility-grid-19",
+      "width": 192,
+      "height": 192,
+      "x": 768,
+      "y": 1344
+    },
+    {
+      "name": "facility-grid-20",
+      "width": 192,
+      "height": 128,
+      "x": 1024,
+      "y": 1408
+    },
+    {
+      "name": "facility-grid-21",
+      "width": 192,
+      "height": 128,
+      "x": 1280,
+      "y": 1408
+    },
+    {
+      "name": "facility-grid-22",
+      "width": 128,
+      "height": 192,
+      "x": 1536,
+      "y": 1344
+    },
+    {
+      "name": "facility-grid-23",
+      "width": 128,
+      "height": 192,
+      "x": 1792,
+      "y": 1344
+    },
+    {
+      "name": "facility-grid-24",
+      "width": 192,
+      "height": 128,
+      "x": 2048,
+      "y": 1408
+    },
+    {
+      "name": "facility-grid-25",
+      "width": 192,
+      "height": 128,
+      "x": 2304,
+      "y": 1408
+    },
+    {
+      "name": "facility-grid-26",
+      "width": 192,
+      "height": 64,
+      "x": 2560,
+      "y": 1472
+    },
+    {
+      "name": "facility-grid-27",
+      "width": 192,
+      "height": 64,
+      "x": 2816,
+      "y": 1472
+    },
+    {
+      "name": "facility-grid-28",
+      "width": 192,
+      "height": 128,
+      "x": 3072,
+      "y": 1408
+    },
+    {
+      "name": "facility-grid-29",
+      "width": 192,
+      "height": 128,
+      "x": 3328,
+      "y": 1408
+    },
+    {
+      "name": "facility-grid-30",
+      "width": 128,
+      "height": 192,
+      "x": 3584,
+      "y": 1344
+    },
+    {
+      "name": "facility-grid-31",
+      "width": 128,
+      "height": 192,
+      "x": 3840,
+      "y": 1344
+    },
+    {
+      "name": "facility-grid-32",
+      "width": 128,
+      "height": 128,
+      "x": 0,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-33",
+      "width": 128,
+      "height": 128,
+      "x": 256,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-34",
+      "width": 192,
+      "height": 128,
+      "x": 512,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-35",
+      "width": 192,
+      "height": 128,
+      "x": 768,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-36",
+      "width": 192,
+      "height": 128,
+      "x": 1024,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-37",
+      "width": 192,
+      "height": 128,
+      "x": 1280,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-38",
+      "width": 192,
+      "height": 128,
+      "x": 1536,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-39",
+      "width": 192,
+      "height": 128,
+      "x": 1792,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-40",
+      "width": 128,
+      "height": 128,
+      "x": 2048,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-41",
+      "width": 128,
+      "height": 128,
+      "x": 2304,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-42",
+      "width": 192,
+      "height": 64,
+      "x": 2560,
+      "y": 1216
+    },
+    {
+      "name": "facility-grid-43",
+      "width": 192,
+      "height": 64,
+      "x": 2816,
+      "y": 1216
+    },
+    {
+      "name": "facility-grid-44",
+      "width": 256,
+      "height": 128,
+      "x": 3072,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-45",
+      "width": 256,
+      "height": 128,
+      "x": 3328,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-46",
+      "width": 192,
+      "height": 128,
+      "x": 3584,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-47",
+      "width": 192,
+      "height": 128,
+      "x": 3840,
+      "y": 1152
+    },
+    {
+      "name": "facility-grid-48",
+      "width": 192,
+      "height": 64,
+      "x": 0,
+      "y": 960
+    },
+    {
+      "name": "facility-grid-49",
+      "width": 192,
+      "height": 64,
+      "x": 256,
+      "y": 960
+    },
+    {
+      "name": "facility-grid-50",
+      "width": 192,
+      "height": 128,
+      "x": 512,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-51",
+      "width": 192,
+      "height": 128,
+      "x": 768,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-52",
+      "width": 192,
+      "height": 128,
+      "x": 1024,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-53",
+      "width": 192,
+      "height": 192,
+      "x": 1280,
+      "y": 832
+    },
+    {
+      "name": "facility-grid-54",
+      "width": 192,
+      "height": 192,
+      "x": 1536,
+      "y": 832
+    },
+    {
+      "name": "facility-grid-55",
+      "width": 192,
+      "height": 192,
+      "x": 1792,
+      "y": 832
+    },
+    {
+      "name": "facility-grid-56",
+      "width": 128,
+      "height": 64,
+      "x": 2048,
+      "y": 960
+    },
+    {
+      "name": "facility-grid-57",
+      "width": 128,
+      "height": 64,
+      "x": 2304,
+      "y": 960
+    },
+    {
+      "name": "facility-grid-58",
+      "width": 192,
+      "height": 128,
+      "x": 2560,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-59",
+      "width": 192,
+      "height": 128,
+      "x": 2816,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-60",
+      "width": 192,
+      "height": 128,
+      "x": 3072,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-61",
+      "width": 192,
+      "height": 128,
+      "x": 3328,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-62",
+      "width": 192,
+      "height": 128,
+      "x": 3584,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-63",
+      "width": 192,
+      "height": 128,
+      "x": 3840,
+      "y": 896
+    },
+    {
+      "name": "facility-grid-64",
+      "width": 192,
+      "height": 128,
+      "x": 0,
+      "y": 640
+    },
+    {
+      "name": "facility-grid-65",
+      "width": 192,
+      "height": 192,
+      "x": 256,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-66",
+      "width": 192,
+      "height": 192,
+      "x": 512,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-67",
+      "width": 128,
+      "height": 128,
+      "x": 768,
+      "y": 640
+    },
+    {
+      "name": "facility-grid-68",
+      "width": 192,
+      "height": 128,
+      "x": 1024,
+      "y": 640
+    },
+    {
+      "name": "facility-grid-69",
+      "width": 192,
+      "height": 128,
+      "x": 1280,
+      "y": 640
+    },
+    {
+      "name": "facility-grid-70",
+      "width": 192,
+      "height": 128,
+      "x": 1536,
+      "y": 640
+    },
+    {
+      "name": "facility-grid-71",
+      "width": 256,
+      "height": 192,
+      "x": 1792,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-72",
+      "width": 256,
+      "height": 192,
+      "x": 2048,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-73",
+      "width": 256,
+      "height": 192,
+      "x": 2304,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-74",
+      "width": 256,
+      "height": 192,
+      "x": 2560,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-75",
+      "width": 192,
+      "height": 192,
+      "x": 2816,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-76",
+      "width": 192,
+      "height": 192,
+      "x": 3072,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-77",
+      "width": 192,
+      "height": 192,
+      "x": 3328,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-78",
+      "width": 192,
+      "height": 192,
+      "x": 3584,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-79",
+      "width": 192,
+      "height": 192,
+      "x": 3840,
+      "y": 576
+    },
+    {
+      "name": "facility-grid-80",
+      "width": 192,
+      "height": 192,
+      "x": 0,
+      "y": 320
+    },
+    {
+      "name": "facility-grid-81",
+      "width": 192,
+      "height": 128,
+      "x": 256,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-82",
+      "width": 192,
+      "height": 128,
+      "x": 512,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-83",
+      "width": 192,
+      "height": 64,
+      "x": 768,
+      "y": 448
+    },
+    {
+      "name": "facility-grid-84",
+      "width": 192,
+      "height": 64,
+      "x": 1024,
+      "y": 448
+    },
+    {
+      "name": "facility-grid-85",
+      "width": 128,
+      "height": 128,
+      "x": 1280,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-86",
+      "width": 128,
+      "height": 128,
+      "x": 1536,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-87",
+      "width": 192,
+      "height": 192,
+      "x": 1792,
+      "y": 320
+    },
+    {
+      "name": "facility-grid-88",
+      "width": 192,
+      "height": 192,
+      "x": 2048,
+      "y": 320
+    },
+    {
+      "name": "facility-grid-89",
+      "width": 192,
+      "height": 128,
+      "x": 2304,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-90",
+      "width": 192,
+      "height": 128,
+      "x": 2560,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-91",
+      "width": 192,
+      "height": 128,
+      "x": 2816,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-92",
+      "width": 192,
+      "height": 128,
+      "x": 3072,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-93",
+      "width": 192,
+      "height": 128,
+      "x": 3328,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-94",
+      "width": 192,
+      "height": 128,
+      "x": 3584,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-95",
+      "width": 192,
+      "height": 128,
+      "x": 3840,
+      "y": 384
+    },
+    {
+      "name": "facility-grid-96",
+      "width": 192,
+      "height": 128,
+      "x": 0,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-97",
+      "width": 192,
+      "height": 128,
+      "x": 256,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-98",
+      "width": 192,
+      "height": 128,
+      "x": 512,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-99",
+      "width": 192,
+      "height": 128,
+      "x": 768,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-100",
+      "width": 192,
+      "height": 128,
+      "x": 1024,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-101",
+      "width": 192,
+      "height": 128,
+      "x": 1280,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-102",
+      "width": 192,
+      "height": 128,
+      "x": 1536,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-103",
+      "width": 192,
+      "height": 128,
+      "x": 1792,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-104",
+      "width": 192,
+      "height": 128,
+      "x": 2048,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-105",
+      "width": 192,
+      "height": 128,
+      "x": 2304,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-106",
+      "width": 192,
+      "height": 128,
+      "x": 2560,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-107",
+      "width": 64,
+      "height": 64,
+      "x": 2816,
+      "y": 192
+    },
+    {
+      "name": "facility-grid-108",
+      "width": 64,
+      "height": 128,
+      "x": 3072,
+      "y": 128
+    },
+    {
+      "name": "facility-grid-109",
+      "width": 64,
+      "height": 128,
+      "x": 3328,
+      "y": 128
+    }
+  ],
+  "facilities": [
+    {
+      "id": "water-purifier",
+      "definition": "Assets/Settings/World/WaterCycle/Water purifier.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-0"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-1"
+        }
+      ]
+    },
+    {
+      "id": "water-boiling-stove",
+      "definition": "Assets/Settings/World/WaterCycle/Boiling stove.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "width": 2,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-2"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-3"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-4"
+        }
+      ]
+    },
+    {
+      "id": "area-lamp",
+      "definition": "Assets/Settings/World/SandboxContent/AreaLamp.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 32.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-5"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-6"
+        }
+      ]
+    },
+    {
+      "id": "drainage-pump",
+      "definition": "Assets/Settings/World/Drainage/Drainage pump.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-7"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-8"
+        }
+      ]
+    },
+    {
+      "id": "drainage-outlet",
+      "definition": "Assets/Settings/World/Drainage/Drainage outlet.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "width": 2,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-9"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-10"
+        }
+      ]
+    },
+    {
+      "id": "bed",
+      "definition": "Assets/Settings/World/SandboxContent/Bed.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-11"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-12"
+        },
+        {
+          "field": "occupiedForeground",
+          "sprite": "facility-grid-13"
+        }
+      ]
+    },
+    {
+      "id": "commons-table",
+      "definition": "Assets/Settings/World/SandboxContent/CommonsTable.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-14"
+        }
+      ]
+    },
+    {
+      "id": "groundwater-pump",
+      "definition": "Assets/Settings/World/Demo/NaturalTerrain/GroundwaterPump.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-15"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-16"
+        }
+      ]
+    },
+    {
+      "id": "demo-terrain-pump",
+      "definition": "Assets/Settings/World/Demo/NaturalTerrain/TerrainPump.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-15"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-16"
+        }
+      ]
+    },
+    {
+      "id": "demo-site-extractor",
+      "definition": "Assets/Settings/World/Demo/NaturalTerrain/SiteExtractor.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "width": 3,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-17"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-18"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-19"
+        }
+      ]
+    },
+    {
+      "id": "demo-start-storage",
+      "definition": "Assets/Settings/World/Demo/DemoStorage.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-20"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-21"
+        }
+      ]
+    },
+    {
+      "id": "demo-commons-table",
+      "definition": "Assets/Settings/World/Demo/DemoCommons.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-14"
+        }
+      ]
+    },
+    {
+      "id": "medicine-cabinet",
+      "definition": "Assets/Settings/World/HealthExpansion/Medicine cabinet.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "width": 2,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-22"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-23"
+        }
+      ]
+    },
+    {
+      "id": "burst-turret",
+      "definition": "Assets/Settings/World/SandboxContent/Burst turret.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-24"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-25"
+        }
+      ]
+    },
+    {
+      "id": "burst-entry-trap",
+      "definition": "Assets/Settings/World/SandboxContent/Burst entry trap.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "width": 3,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-26"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-27"
+        }
+      ]
+    },
+    {
+      "id": "buffet-counter",
+      "definition": "Assets/Settings/World/SandboxContent/Buffet counter.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-28"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-29"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-stone",
+      "definition": "Assets/Settings/World/Demo/DemoDungeonStone.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "width": 2,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-30"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-31"
+        }
+      ]
+    },
+    {
+      "id": "dungeon-core",
+      "definition": "Assets/Settings/World/SandboxContent/Dungeon core.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "width": 2,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-30"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-31"
+        }
+      ]
+    },
+    {
+      "id": "drinking-tank",
+      "definition": "Assets/Settings/World/SandboxContent/DrinkingTank.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "width": 2,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-32"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-33"
+        }
+      ]
+    },
+    {
+      "id": "double-bed",
+      "definition": "Assets/Settings/World/SandboxContent/Double bed.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-34"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-35"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-36"
+        },
+        {
+          "field": "occupiedForeground",
+          "sprite": "facility-grid-37"
+        }
+      ]
+    },
+    {
+      "id": "wooden-fire-cabinet",
+      "definition": "Assets/Settings/World/SandboxContent/Fire/Wooden cabinet.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-38"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-39"
+        }
+      ]
+    },
+    {
+      "id": "water-sprinkler",
+      "definition": "Assets/Settings/World/SandboxContent/Fire/Water sprinkler head.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "width": 2,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 64,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-40"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-41"
+        }
+      ]
+    },
+    {
+      "id": "soil-planter",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Soil planter.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "width": 3,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-42"
+        }
+      ]
+    },
+    {
+      "id": "entry-trap",
+      "definition": "Assets/Settings/World/SandboxContent/Entry trap.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "width": 3,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-26"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-43"
+        }
+      ]
+    },
+    {
+      "id": "room-cooler",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Room cooler.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "width": 2,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 128.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-44"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-45"
+        }
+      ]
+    },
+    {
+      "id": "mushroom-bed",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Mushroom bed.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-46"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-47"
+        }
+      ]
+    },
+    {
+      "id": "irrigated-planter",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Irrigated planter.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "width": 3,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-48"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-49"
+        }
+      ]
+    },
+    {
+      "id": "food-disposal",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Food disposal.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-50"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-51"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-52"
+        }
+      ]
+    },
+    {
+      "id": "wood-generator",
+      "definition": "Assets/Settings/World/SandboxContent/WoodGenerator.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "width": 3,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-53"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-54"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-55"
+        }
+      ]
+    },
+    {
+      "id": "wired-worklight",
+      "definition": "Assets/Settings/World/SandboxContent/Wired worklight.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "width": 2,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-56"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-57"
+        }
+      ]
+    },
+    {
+      "id": "watch-turret",
+      "definition": "Assets/Settings/World/SandboxContent/Watch turret.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-58"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-59"
+        }
+      ]
+    },
+    {
+      "id": "washbasin",
+      "definition": "Assets/Settings/World/SandboxContent/Washbasin.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-60"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-61"
+        }
+      ]
+    },
+    {
+      "id": "unattended-buffet",
+      "definition": "Assets/Settings/World/SandboxContent/Unattended buffet.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-28"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-29"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-62"
+        }
+      ]
+    },
+    {
+      "id": "trap:thermal-spray",
+      "definition": "Assets/Settings/World/SandboxContent/Traps/Tunable thermal spray.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-63"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-64"
+        }
+      ]
+    },
+    {
+      "id": "trap:stone-frame",
+      "definition": "Assets/Settings/World/SandboxContent/Traps/Tunable stone trap.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "width": 3,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-65"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-66"
+        }
+      ]
+    },
+    {
+      "id": "toilet",
+      "definition": "Assets/Settings/World/SandboxContent/Toilet.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "width": 2,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-67"
+        }
+      ]
+    },
+    {
+      "id": "medical-bed",
+      "definition": "Assets/Settings/World/SandboxContent/Medical bed.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-68"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-69"
+        },
+        {
+          "field": "occupiedForeground",
+          "sprite": "facility-grid-70"
+        }
+      ]
+    },
+    {
+      "id": "staffed-smelting-kiln",
+      "definition": "Assets/Settings/World/SandboxContent/Staffed smelting kiln.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "width": 4,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 128.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-71"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-72"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-73"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-74"
+        }
+      ]
+    },
+    {
+      "id": "smelting-kiln",
+      "definition": "Assets/Settings/World/SandboxContent/SmeltingKiln.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "width": 3,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-75"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-76"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-77"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-78"
+        }
+      ]
+    },
+    {
+      "id": "shop-shelf",
+      "definition": "Assets/Settings/World/SandboxContent/Shop shelf.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        }
+      ],
+      "width": 3,
+      "height": 3,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-79"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-80"
+        }
+      ]
+    },
+    {
+      "id": "shop-checkout",
+      "definition": "Assets/Settings/World/SandboxContent/Shop checkout.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-81"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-82"
+        }
+      ]
+    },
+    {
+      "id": "shock-plate",
+      "definition": "Assets/Settings/World/SandboxContent/Shock plate.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "width": 3,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-83"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-84"
+        }
+      ]
+    },
+    {
+      "id": "room-guard",
+      "definition": "Assets/Settings/World/SandboxContent/Room guard.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        }
+      ],
+      "width": 2,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-85"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-86"
+        }
+      ]
+    },
+    {
+      "id": "room-discharge-trap",
+      "definition": "Assets/Settings/World/SandboxContent/Room discharge trap.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-87"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-88"
+        }
+      ]
+    },
+    {
+      "id": "restaurant-kitchen",
+      "definition": "Assets/Settings/World/SandboxContent/Restaurant kitchen.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-89"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-90"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-91"
+        },
+        {
+          "field": "foreground",
+          "sprite": "facility-grid-92"
+        }
+      ]
+    },
+    {
+      "id": "tailoring-workbench",
+      "definition": "Assets/Settings/World/SandboxContent/Outfitting/Tailoring workbench.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-93"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-94"
+        }
+      ]
+    },
+    {
+      "id": "research-bench",
+      "definition": "Assets/Settings/World/SandboxContent/Research bench.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-95"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-96"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-97"
+        }
+      ]
+    },
+    {
+      "id": "blacksmith-workbench",
+      "definition": "Assets/Settings/World/SandboxContent/Outfitting/Blacksmith workbench.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-98"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-99"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-100"
+        }
+      ]
+    },
+    {
+      "id": "quest:dining-table",
+      "definition": "Assets/Settings/World/SandboxContent/Quests/Quest dining table.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-101"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-102"
+        }
+      ]
+    },
+    {
+      "id": "quest:furnishing-bench",
+      "definition": "Assets/Settings/World/SandboxContent/Quests/Furnishing workbench.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-103"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-104"
+        }
+      ]
+    },
+    {
+      "id": "prison-workshop",
+      "definition": "Assets/Settings/World/SandboxContent/Prison workshop.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-105"
+        },
+        {
+          "field": "contents",
+          "sprite": "facility-grid-106"
+        }
+      ]
+    },
+    {
+      "id": "flush-toilet",
+      "definition": "Assets/Settings/World/Sewage/Flush toilet.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "width": 2,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-67"
+        }
+      ]
+    },
+    {
+      "id": "sewage-treatment",
+      "definition": "Assets/Settings/World/Sewage/Sewage treatment.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "width": 3,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-0"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-1"
+        }
+      ]
+    },
+    {
+      "id": "treated-water-outlet",
+      "definition": "Assets/Settings/World/Sewage/Treated water outlet.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        }
+      ],
+      "width": 2,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 64.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-9"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-10"
+        }
+      ]
+    },
+    {
+      "id": "shore-water-collector",
+      "definition": "Assets/Settings/World/WaterCycle/Shore collector.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "pixelsPerCell": 64,
+      "floorX": 32.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-107"
+        }
+      ]
+    },
+    {
+      "id": "cave-torch",
+      "definition": "Assets/Settings/World/Demo/CaveTorch/Cave torch.asset",
+      "oldCells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "width": 1,
+      "height": 2,
+      "pixelsPerCell": 64,
+      "floorX": 32.0,
+      "floorY": 0,
+      "layers": [
+        {
+          "field": "body",
+          "sprite": "facility-grid-108"
+        },
+        {
+          "field": "activity",
+          "sprite": "facility-grid-109"
+        }
+      ]
+    }
+  ]
+}

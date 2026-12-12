@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eee1167ba7b45ebb23ac65bc68966fd, type: 3}
+  m_Name: Fit Work hand
+  m_EditorClassIdentifier: DungeonStory.World.Medicine::DungeonStory.World.Content.FitImplantEffectSO
+  implant: {fileID: 11400000, guid: af0b9e44da808874cad966fda5acf6b1, type: 2}
+  component: {fileID: 11400000, guid: da2d5c62eee69a54791cf10d95b4f32d, type: 2}

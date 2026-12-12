@@ -1,0 +1,12 @@
+{
+  "name": "DungeonStory.World.Residents",
+  "rootNamespace": "DungeonStory.World.Residents",
+  "references": [
+    "DungeonStory.World.Relationships",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.CharacterOrders"
+  ],
+  "autoReferenced": true
+}

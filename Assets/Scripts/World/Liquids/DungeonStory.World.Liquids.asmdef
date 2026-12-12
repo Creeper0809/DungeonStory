@@ -1,0 +1,6 @@
+{
+  "name": "DungeonStory.World.Liquids",
+  "rootNamespace": "DungeonStory.World.Liquids",
+  "references": ["DungeonStory.World.Grid"],
+  "autoReferenced": false
+}

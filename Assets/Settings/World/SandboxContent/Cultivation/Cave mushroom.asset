@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2ab26ada3254f6788876fd4b9aa7346, type: 3}
+  m_Name: Cave mushroom
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
+  id: food:cave-mushroom
+  displayName: "\uB3D9\uAD74 \uBC84\uC12F"
+  handling: 0
+  unitMassGrams: 500
+  tags:
+  - {fileID: 11400000, guid: 02adc01fb85db6946bb17e5939b90751, type: 2}
+  appearance: {fileID: 11400000, guid: 689d8b432486e5248ac89dd73e868767, type: 2}
+  preservation: {fileID: 11400000, guid: 8457f07d2637d3c49bc65c00c480ec62, type: 2}

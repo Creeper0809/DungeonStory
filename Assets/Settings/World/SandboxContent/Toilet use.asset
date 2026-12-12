@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d37761cf23c4578b3039bae22b9eb6a, type: 3}
+  m_Name: Toilet use
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentFacilityUseSO
+  facilityTag: {fileID: 11400000, guid: cf991d1f592965a4bb6514d7b6f33dbe, type: 2}
+  supplyTag: {fileID: 0}
+  need: {fileID: 11400000, guid: 786110c8e88de404197a8466c790bf16, type: 2}
+  hygieneUse: 0
+  hasHygieneContact: 1
+  hygieneContact: 0
+  usesSleepingPlace: 0
+  reliefPerformance: {fileID: 0}
+  seconds: 3.5
+  maximumTravelSeconds: 36
+  relief: 0.75
+  emergencyAlternative: 1
+  emergencyKind: 1
+  emergencyBelow: 0.2
+  emergencySeconds: 6
+  emergencyRelief: 0.85
+  emergencyResource: {fileID: 0}
+  emergencyUnits: 8
+  hygiene: {fileID: 11400000, guid: 57233c11ac6b9b847b9915b50c514523, type: 2}
+  hygieneCost: 0.08
+  moodCost: 0.02
+  moodSeconds: 120
+  discomfortLabel: "\uC57C\uC678\uC5D0\uC11C \uBC30\uBCC0"

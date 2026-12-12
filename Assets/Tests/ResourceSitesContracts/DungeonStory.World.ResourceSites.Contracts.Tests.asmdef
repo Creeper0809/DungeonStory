@@ -1,0 +1,26 @@
+{
+  "name": "DungeonStory.World.ResourceSites.Contracts.Tests",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Facilities",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Production",
+    "DungeonStory.World.ResourceSites",
+    "DungeonStory.World.Liquids",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Construction",
+    "DungeonStory.World.Composition",
+    "DungeonStory.World.Persistence",
+    "DungeonStory.World.Admissions",
+    "DungeonStory.World.Hauling"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

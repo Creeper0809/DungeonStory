@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a55bb7a53e24f2e91a67e499c140d36, type: 3}
+  m_Name: Weapon weapon-falchion 9c3b8eb48e87f294f9e0adc930ab81da
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.EquipmentAppearanceSO
+  equipment: {fileID: 11400000, guid: 2594b6fe48053fd4f8d85e48c8e1e837, type: 2}
+  rig: {fileID: 11400000, guid: 9c3b8eb48e87f294f9e0adc930ab81da, type: 2}
+  pieces:
+  - slot: {fileID: 0}
+    sprite: {fileID: 9143362822445346885, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    offset: {x: 0.04, y: 0.14}
+    scale: {x: 1, y: 1}
+    band: 30
+    selectedMountOnly: 0
+    mountIndex: 0

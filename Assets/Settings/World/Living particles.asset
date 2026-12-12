@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf900f4e7c097f24390369fd0403259e, type: 3}
+  m_Name: Living particles
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.WorldParticleStyleSO
+  capacityPerKind: 256
+  pixelsPerCell: 64
+  steamPerSecond: 6
+  soil:
+    color: {r: 0.72, g: 0.6, b: 0.45, a: 0.84}
+    count: 4
+    lifetime: 0.65
+    sizePixels: {x: 4, y: 7}
+    horizontalSpeed: {x: -0.45, y: 0.45}
+    upwardSpeed: {x: 0.3, y: 0.55}
+    gravity: 0.7
+    sizeOverLifetime: {x: 0.75, y: 1.5}
+  floor:
+    color: {r: 0.6, g: 0.56, b: 0.55, a: 0.35}
+    count: 1
+    lifetime: 0.35
+    sizePixels: {x: 1, y: 2}
+    horizontalSpeed: {x: -0.12, y: 0.12}
+    upwardSpeed: {x: 0.15, y: 0.3}
+    gravity: 1.7
+    sizeOverLifetime: {x: 1, y: 0.35}
+  snow:
+    color: {r: 0.7, g: 0.82, b: 0.87, a: 0.8}
+    count: 4
+    lifetime: 0.65
+    sizePixels: {x: 2, y: 4}
+    horizontalSpeed: {x: -0.3, y: 0.3}
+    upwardSpeed: {x: 0.3, y: 0.55}
+    gravity: 1.6
+    sizeOverLifetime: {x: 1, y: 0.35}
+  splash:
+    color: {r: 0.49, g: 0.71, b: 0.77, a: 0.8}
+    count: 4
+    lifetime: 0.5
+    sizePixels: {x: 1, y: 3}
+    horizontalSpeed: {x: -0.35, y: 0.35}
+    upwardSpeed: {x: 0.35, y: 0.7}
+    gravity: 2.8
+    sizeOverLifetime: {x: 1, y: 0.35}
+  steam:
+    color: {r: 0.83, g: 0.81, b: 0.75, a: 0.42}
+    count: 1
+    lifetime: 1.25
+    sizePixels: {x: 4, y: 7}
+    horizontalSpeed: {x: -0.05, y: 0.09}
+    upwardSpeed: {x: 0.22, y: 0.4}
+    gravity: 0
+    sizeOverLifetime: {x: 0.7, y: 1.4}

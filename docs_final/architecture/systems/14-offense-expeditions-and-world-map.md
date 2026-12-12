@@ -56,9 +56,9 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Offense/OffenseWorldMapRuntime.cs`
-- `Assets/Scripts/Services/Offense/OffenseExpeditionRuntime.cs`
-- `Assets/Scripts/Services/Offense/Strategic/OffenseTravelAndDecisionRuntime.cs`
-- `Assets/Scripts/Services/Offense/Strategic/OffenseCommandBattleDirector.cs`
-- `Assets/Scripts/Services/Offense/OffenseReturnArrivalRuntime.cs`
-- `Assets/Scripts/Services/Offense/Strategic/OffenseWorldStateSaveCodec.cs`
+- `Assets/Scripts/old/Services/Offense/OffenseWorldMapRuntime.cs`
+- `Assets/Scripts/old/Services/Offense/OffenseExpeditionRuntime.cs`
+- `Assets/Scripts/old/Services/Offense/Strategic/OffenseTravelAndDecisionRuntime.cs`
+- `Assets/Scripts/old/Services/Offense/Strategic/OffenseCommandBattleDirector.cs`
+- `Assets/Scripts/old/Services/Offense/OffenseReturnArrivalRuntime.cs`
+- `Assets/Scripts/old/Services/Offense/Strategic/OffenseWorldStateSaveCodec.cs`

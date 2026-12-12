@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d37761cf23c4578b3039bae22b9eb6a, type: 3}
+  m_Name: Washbasin use
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentFacilityUseSO
+  facilityTag: {fileID: 11400000, guid: 5947058932771294f8b86302680fa6dd, type: 2}
+  supplyTag: {fileID: 11400000, guid: 4857a4cdf8d547e45aca73778191768d, type: 2}
+  need: {fileID: 0}
+  hygieneUse: 2
+  hasHygieneContact: 0
+  hygieneContact: 0
+  usesSleepingPlace: 0
+  reliefPerformance: {fileID: 0}
+  seconds: 20
+  relief: 0.45
+  emergencyAlternative: 1
+  emergencyKind: 2
+  emergencyBelow: 0.2
+  emergencySeconds: 6
+  emergencyRelief: 0.5
+  emergencyResource: {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+  emergencyUnits: 1
+  hygiene: {fileID: 0}
+  hygieneCost: 0
+  moodCost: 0.02
+  moodSeconds: 120
+  discomfortLabel: "\uBB3C\uAC00\uC5D0\uC11C \uAC04\uC774 \uC138\uCC99"

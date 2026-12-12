@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1afc32dd55e884a41b406b1ad31fe642, type: 3}
+  m_Name: Fear threshold
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.CombatReactionSO
+  id: combat-reaction:fear-threshold
+  eventKind: 1
+  eventTag: {fileID: 11400000, guid: f9338e75b03a1434eade766839dc5c1a, type: 2}
+  priority: 10
+  conditions:
+  - {fileID: 11400000, guid: c9285b5e64832124c9ad9718f4d99734, type: 2}
+  costs:
+  - status: {fileID: 11400000, guid: 45ce673640aef3b4688c3a6708c3bb67, type: 2}
+    amount: 2
+  effects:
+  - {fileID: 11400000, guid: 4abc3f487ef54fe4d8b0790157e1d8ea, type: 2}
+  radius: 0
+  maximumTargets: 1
+  hostileOnly: 1

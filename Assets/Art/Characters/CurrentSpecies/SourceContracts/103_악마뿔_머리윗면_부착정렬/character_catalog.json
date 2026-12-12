@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "base_body": "female94",
+  "canvas": [
+    128,
+    128
+  ],
+  "foot_anchor_px": [
+    55.5,
+    124
+  ],
+  "unity_normalized_pivot": [
+    0.43359375,
+    0.03125
+  ],
+  "light": "Existing94 upper-left light clusters; no body repaint.",
+  "palette": "Palettes/shared32.json",
+  "clothing_offset": [
+    0,
+    0
+  ],
+  "species": {
+    "human": "Species/human.json",
+    "demon": "Species/demon.json",
+    "vampire": "Species/vampire.json"
+  },
+  "clothes": {
+    "Shoes": {
+      "rgba": "Shared/Clothes/Shoes.png",
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "58359997b1230cd3239f546441771a1f059bdc942e4f4fce9fdd27232350dc2c"
+    },
+    "Pants": {
+      "rgba": "Shared/Clothes/Pants.png",
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "76413a5a63cefc08b6524f3bf6c85bebc6dd0849181df6b7fe76c2993f7e2761"
+    },
+    "Top": {
+      "rgba": "Shared/Clothes/Top.png",
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "9693e1902780640429f3db06b9947d8bd0d8a88803e3ebc614048fb8ba4f8e6d"
+    }
+  },
+  "art_revision": 103,
+  "change": "Only demon horn placement revised to the skull cap; all non-horn layers unchanged."
+}

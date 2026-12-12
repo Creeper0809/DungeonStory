@@ -1,0 +1,10 @@
+{
+  "name": "DungeonStory.World.Fire.Authoring",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Fire",
+    "DungeonStory.World.ContentDefinitions"
+  ],
+  "noEngineReferences": false,
+  "autoReferenced": false
+}

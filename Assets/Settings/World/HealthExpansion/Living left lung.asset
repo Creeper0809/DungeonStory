@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bced730ed28e48b4a27f846623241f88, type: 3}
+  m_Name: Living left lung
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyImplantSO
+  id: implant:living-left-lung
+  label: "\uC67C\uCABD \uD3D0"
+  replacesMissing: 1
+  capacity: {fileID: 11400000, guid: c3c873b2d975ef74c968418314a54257, type: 2}
+  outputFactor: 1
+  graftPolicy: {fileID: 11400000, guid: 1238c2e356f98074cadb6fce8f53b677, type: 2}

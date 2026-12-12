@@ -1,0 +1,22 @@
+{
+  "base_colors": 32,
+  "dye_rows": 16,
+  "tones_per_dye": 3,
+  "shared_by": [
+    "cloth",
+    "metal",
+    "leather",
+    "hair_tail"
+  ],
+  "tone_order": [
+    "light",
+    "base",
+    "shadow"
+  ],
+  "material_specific_colors": false,
+  "rgb_space": "sRGB8",
+  "dye_texture": "dyes48x1.png",
+  "default_dye_row": -1,
+  "note": "All materials use the exact same three RGB values for a dye row. Material IDs select independent dye parameters only.",
+  "combined_editing_palette": "shared80.gpl"
+}

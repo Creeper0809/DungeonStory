@@ -1,0 +1,215 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90881658917d492baa447532ee1ef387, type: 3}
+  m_Name: LateDungeonLaunch
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.DemoScenarioSO
+  deposits:
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 64
+      y: 9
+      width: 8
+      height: 6
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 37
+      y: 9
+      width: 2
+      height: 3
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 72
+      y: 9
+      width: 8
+      height: 2
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 74
+      y: 11
+      width: 6
+      height: 4
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 72
+      y: 13
+      width: 2
+      height: 2
+    units: 2
+  - source: {fileID: 11400000, guid: dfd3c90adb2cca14ab214ce4e5629e1e, type: 2}
+    bounds:
+      x: 72
+      y: 11
+      width: 2
+      height: 2
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 0
+      y: 0
+      width: 80
+      height: 6
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 0
+      y: 6
+      width: 34
+      height: 2
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 36
+      y: 6
+      width: 44
+      height: 2
+    units: 2
+  - source: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+    bounds:
+      x: 0
+      y: 8
+      width: 80
+      height: 1
+    units: 2
+  - source: {fileID: 11400000, guid: dfd3c90adb2cca14ab214ce4e5629e1e, type: 2}
+    bounds:
+      x: 34
+      y: 6
+      width: 2
+      height: 2
+    units: 2
+  generatedRock: {fileID: 11400000, guid: 10554fe1e76bcbe4cae7a9598ab8e0f9, type: 2}
+  undergroundHarvests:
+  - {fileID: 11400000, guid: 2a04a2af855899049b8611bd4f5ce0e0, type: 2}
+  - {fileID: 11400000, guid: fa83a033c151bb845ad30f84431df877, type: 2}
+  - {fileID: 11400000, guid: b4943fef1c8fdbf48bc1eb6a8507aeaf, type: 2}
+  grid: {fileID: 11400000, guid: 8f5b0eeec9ca2454d9418fcfdaa1e511, type: 2}
+  partyCount: 3
+  centerStartingSettlement: 1
+  initialLandMargin: 18
+  mapWidths: 80000000c000000000010000
+  undergroundDepths: 180000003000000048000000
+  names:
+  - "\uD558\uB9B0"
+  - "\uB3C4\uC724"
+  - "\uC11C\uC544"
+  - "\uC774\uC548"
+  - "\uB098\uB9B0"
+  - "\uD0DC\uC624"
+  - "\uC720\uB9AC"
+  - "\uC2DC\uC628"
+  - "\uB77C\uC628"
+  - "\uC18C\uD558"
+  - "\uD574\uC194"
+  - "\uC5F0\uC6B0"
+  skills:
+  - proficiency: {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    label: "\uC694\uB9AC"
+    minimum: 0
+    maximum: 400
+  - proficiency: {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    label: "\uAC74\uC124"
+    minimum: 0
+    maximum: 400
+  - proficiency: {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    label: "\uC81C\uC791"
+    minimum: 0
+    maximum: 400
+  - proficiency: {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    label: "\uC758\uD559"
+    minimum: 0
+    maximum: 400
+  - proficiency: {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    label: "\uD559\uBB38"
+    minimum: 0
+    maximum: 400
+  - proficiency: {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    label: "\uC0AC\uAD50"
+    minimum: 0
+    maximum: 400
+  - proficiency: {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    label: "\uADFC\uC811 \uC804\uD22C"
+    minimum: 0
+    maximum: 400
+  rooms: []
+  doors: []
+  facilities:
+  - id: demo-dungeon-stone
+    definition: {fileID: 11400000, guid: 6eb68fa069dbf24499072ecdba358935, type: 2}
+    cell: {x: 8, y: 9}
+    stock:
+    - item: {fileID: 11400000, guid: 34d6e5211c914a92bb52fce9adb82df8, type: 2}
+      count: 54
+    - item: {fileID: 11400000, guid: 1174b6b797365c2448eccb66ffb35069, type: 2}
+      count: 36
+  naturalResources:
+  - source: {fileID: 11400000, guid: 5bbae391e61b265408ebd2f8b816c942, type: 2}
+    cell: {x: 39, y: 9}
+    units: 12
+  - source: {fileID: 11400000, guid: f95d0042e406b9e4ea5470853b44b7c6, type: 2}
+    cell: {x: 41, y: 9}
+    units: 4
+  - source: {fileID: 11400000, guid: 5bbae391e61b265408ebd2f8b816c942, type: 2}
+    cell: {x: 44, y: 9}
+    units: 16
+  - source: {fileID: 11400000, guid: f95d0042e406b9e4ea5470853b44b7c6, type: 2}
+    cell: {x: 47, y: 9}
+    units: 12
+  - source: {fileID: 11400000, guid: 5bbae391e61b265408ebd2f8b816c942, type: 2}
+    cell: {x: 50, y: 9}
+    units: 12
+  - source: {fileID: 11400000, guid: 5bbae391e61b265408ebd2f8b816c942, type: 2}
+    cell: {x: 54, y: 9}
+    units: 20
+  - source: {fileID: 11400000, guid: f95d0042e406b9e4ea5470853b44b7c6, type: 2}
+    cell: {x: 57, y: 9}
+    units: 16
+  - source: {fileID: 11400000, guid: 5bbae391e61b265408ebd2f8b816c942, type: 2}
+    cell: {x: 60, y: 9}
+    units: 16
+  - source: {fileID: 11400000, guid: 8098ebe81c4e7f5448d3a31ebf8f3b22, type: 2}
+    cell: {x: 40, y: 9}
+    units: 8
+  - source: {fileID: 11400000, guid: 8098ebe81c4e7f5448d3a31ebf8f3b22, type: 2}
+    cell: {x: 42, y: 9}
+    units: 8
+  - source: {fileID: 11400000, guid: 8098ebe81c4e7f5448d3a31ebf8f3b22, type: 2}
+    cell: {x: 45, y: 9}
+    units: 8
+  spawnCells:
+  - {x: 2, y: 9}
+  - {x: 4, y: 9}
+  - {x: 6, y: 9}
+  bagCapacity: 12
+  personalEquipment:
+  - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+  - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+  - {fileID: 11400000, guid: 4bae95d344408f24998987217fb11e65, type: 2}
+  - {fileID: 11400000, guid: c4cf34056680ca34ab5a1aaccaf912aa, type: 2}
+  startingSpecies:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 11400000, guid: 7743f6e66a5ef2647a192eaaea691da4, type: 2}
+  speciesLoadouts:
+  - species: {fileID: 11400000, guid: 7743f6e66a5ef2647a192eaaea691da4, type: 2}
+    items:
+    - {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
+    - {fileID: 11400000, guid: c786f63a17968f4479002f3905ce54d1, type: 2}
+    - {fileID: 11400000, guid: 4bae95d344408f24998987217fb11e65, type: 2}
+    - {fileID: 11400000, guid: c4cf34056680ca34ab5a1aaccaf912aa, type: 2}
+  gameScene: Demo
+  titleScene: DemoTitle
+  saveDirectory: Demo
+  saveFileName: late-dungeon-qa.json

@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1350" viewBox="0 0 1800 1350"><rect width="100%" height="100%" fill="#f6f8fb" />
+<text x="36" y="56" font-family="Malgun Gothic, sans-serif" font-size="32" font-weight="700" fill="#21374a">퀘스트 설계 — 진행·보상 원장과 게임 연결 분리</text>
+<text x="36" y="91" font-family="Malgun Gothic, sans-serif" font-size="19" font-weight="400" fill="#21374a">설계안 · 사각형은 타입/계약, 바깥 상자는 asmdef · 실선: 호출/보유 · 점선: 관찰/계약 구현 · 신규 타입 포함</text>
+<rect x="30" y="118" width="1100" height="160" rx="10" fill="#edf3fb" stroke="#365f8b" stroke-width="2" />
+<text x="48" y="153" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#365f8b">World.Presentation (기존)</text>
+<text x="48" y="183" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">UI는 수락·포기·수령 명령과 불변 진행 조회만 사용</text>
+<rect x="55" y="192" width="300" height="66" rx="6" fill="white" stroke="#365f8b" stroke-width="2" />
+<text x="68" y="223" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#365f8b">QuestPanel (신규)</text>
+<text x="395" y="221" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#21374a">진행도 setter · 강제 완료 · 재고 직접 변경 없음</text>
+<rect x="1160" y="118" width="610" height="160" rx="10" fill="#f0f1f4" stroke="#596578" stroke-width="2" />
+<text x="1178" y="153" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#596578">World.Composition / Persistence</text>
+<text x="1178" y="183" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">월드별 생성·연결·틱 순서 / 소유자 체크포인트 결합</text>
+<text x="1180" y="223" font-family="Malgun Gothic, sans-serif" font-size="19" font-weight="400" fill="#21374a">판정 · 수량 · 보상 규칙을 추가하지 않음</text>
+<rect x="30" y="330" width="850" height="600" rx="10" fill="#e8f4ee" stroke="#25705c" stroke-width="2" />
+<text x="48" y="365" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#25705c">World.Quests (신규 · Unity 참조 없음)</text>
+<text x="48" y="395" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">진행과 지급 상태의 단일 소유자</text>
+<rect x="55" y="410" width="380" height="98" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="68" y="441" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">IQuestCommands</text>
+<text x="68" y="471" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">TryAccept · TryAbandon</text>
+<text x="68" y="497" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">TryClaimRewards</text>
+<rect x="475" y="410" width="380" height="98" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="488" y="441" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">IQuestQuery</text>
+<text x="488" y="471" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">불변 퀘스트/목표/보상 조회</text>
+<text x="488" y="497" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">거절 사유 · revision</text>
+<rect x="55" y="564" width="380" height="100" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="68" y="595" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">QuestTracker [internal]</text>
+<text x="68" y="625" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">제안·수락·활성 수명</text>
+<text x="68" y="651" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">관련 목표의 갱신 예약</text>
+<rect x="475" y="564" width="380" height="100" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="488" y="595" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">QuestInstance [internal]</text>
+<text x="488" y="625" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">단계·누적값·기한</text>
+<text x="488" y="651" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">보상별 지급 여부</text>
+<rect x="55" y="733" width="380" height="138" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="68" y="764" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">확장 계약</text>
+<text x="68" y="794" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">QuestCondition</text>
+<text x="68" y="820" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">QuestObjective</text>
+<text x="68" y="846" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">QuestReward</text>
+<rect x="475" y="733" width="380" height="138" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="488" y="764" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">불변 실행 정의 / 조회 값</text>
+<text x="488" y="794" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">SO에서 컴파일한 조건과 목표</text>
+<text x="488" y="820" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">외부 상태를 복제하지 않음</text>
+<text x="488" y="846" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">변경 가능한 참조를 반환하지 않음</text>
+<polyline points="205,258 205,305 45,305 45,455 55,455" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="55,455 45,450 45,460" fill="#526f81" />
+<text x="222" y="313" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#526f81">명령</text>
+<polyline points="240,508 240,564" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="240,564 234.92042906904368,554.2430558494278 245.07957093095632,554.2430558494278" fill="#526f81" />
+<polyline points="435,610 475,610" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="475,610 465.2430558494279,615.0795709309563 465.2430558494279,604.9204290690437" fill="#526f81" />
+<text x="439" y="597" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#526f81">보유</text>
+<polyline points="665,564 665,508" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="665,508 670.0795709309563,517.7569441505722 659.9204290690437,517.7569441505722" fill="#526f81" />
+<text x="683" y="548" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#526f81">조회</text>
+<polyline points="665,664 665,733" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="665,733 659.9204290690437,723.2430558494278 670.0795709309563,723.2430558494278" fill="#526f81" />
+<polyline points="240,664 240,733" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="240,733 234.92042906904368,723.2430558494278 245.07957093095632,723.2430558494278" fill="#526f81" />
+<rect x="920" y="330" width="850" height="600" rx="10" fill="#f4eefa" stroke="#77539a" stroke-width="2" />
+<text x="938" y="365" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#77539a">World.Quests.Integration (신규)</text>
+<text x="938" y="395" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">SO 정의 + 이 게임의 공급자 연결 · 진행 원장은 두지 않음</text>
+<rect x="945" y="410" width="800" height="92" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="958" y="441" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">QuestDefinitionSO</text>
+<text x="958" y="471" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">조건 · 단계별 목표 · 실패 · 기한 · 보상 · 기록 관계</text>
+<rect x="945" y="540" width="250" height="102" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="958" y="571" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">QuestConditionSO</text>
+<text x="958" y="601" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">선행 연구 / 주민 존재</text>
+<text x="958" y="627" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">AND · OR · NOT</text>
+<rect x="1215" y="540" width="260" height="102" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="1228" y="571" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">QuestObjectiveSO</text>
+<text x="1228" y="601" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">제작 / 건설 / 인계</text>
+<text x="1228" y="627" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">현재 상태 / 누적 사건</text>
+<rect x="1495" y="540" width="250" height="102" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="1508" y="571" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">QuestRewardSO</text>
+<text x="1508" y="601" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">물품 / 기분 / 해금</text>
+<text x="1508" y="627" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">소유자 명령 선택</text>
+<rect x="945" y="730" width="800" height="145" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="958" y="761" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">공급자별 internal 어댑터</text>
+<text x="958" y="791" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기존 사건 → 필요한 불변 결과 / 현재 상태 조회</text>
+<text x="958" y="817" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">보상 → 해당 소유자의 원자적 명령</text>
+<text x="958" y="843" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">월드별 구독 · 종료 시 해제 · 전역 정적 버스 없음</text>
+<polyline points="1070,502 1070,540" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1070,540 1064.9204290690436,530.2430558494278 1075.0795709309564,530.2430558494278" fill="#526f81" />
+<polyline points="1070,642 1070,730" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1070,730 1064.9204290690436,720.2430558494278 1075.0795709309564,720.2430558494278" fill="#526f81" />
+<polyline points="1345,502 1345,540" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1345,540 1339.9204290690436,530.2430558494278 1350.0795709309564,530.2430558494278" fill="#526f81" />
+<polyline points="1345,642 1345,730" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1345,730 1339.9204290690436,720.2430558494278 1350.0795709309564,720.2430558494278" fill="#526f81" />
+<polyline points="1620,502 1620,540" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1620,540 1614.9204290690436,530.2430558494278 1625.0795709309564,530.2430558494278" fill="#526f81" />
+<polyline points="1620,642 1620,730" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1620,730 1614.9204290690436,720.2430558494278 1625.0795709309564,720.2430558494278" fill="#526f81" />
+<polyline points="945,800 900,800 900,900 245,900 245,871" fill="none" stroke="#77539a" stroke-width="3" stroke-dasharray="8 6" />
+<polygon points="245,871 250.07957093095632,880.7569441505722 239.92042906904368,880.7569441505722" fill="#77539a" />
+<text x="530" y="893" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#77539a">계약 구현·주입</text>
+<rect x="30" y="1010" width="1740" height="215" rx="10" fill="#fff4e8" stroke="#9b662e" stroke-width="2" />
+<text x="48" y="1045" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#9b662e">기존 상태 소유자 — Quests를 참조하지 않음</text>
+<text x="48" y="1075" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">확정 결과를 알림 / 필요한 질문과 명령은 기존 공개 API로 제공</text>
+<rect x="55" y="1095" width="395" height="100" rx="6" fill="white" stroke="#9b662e" stroke-width="2" />
+<text x="68" y="1126" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#9b662e">Facilities / Workforce</text>
+<text x="68" y="1156" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">제작·실제 시공·납품 완료</text>
+<text x="68" y="1182" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">Build 완료 알림은 보완 필요</text>
+<rect x="475" y="1095" width="395" height="100" rx="6" fill="white" stroke="#9b662e" stroke-width="2" />
+<text x="488" y="1126" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#9b662e">Inventory</text>
+<text x="488" y="1156" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">실물·수량·출입고 예약</text>
+<text x="488" y="1182" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">입고 불가 보상은 대기</text>
+<rect x="895" y="1095" width="395" height="100" rx="6" fill="white" stroke="#9b662e" stroke-width="2" />
+<text x="908" y="1126" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#9b662e">Expeditions / Travel</text>
+<text x="908" y="1156" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">답사 완료·도착</text>
+<text x="908" y="1182" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">대상/여행 관계로 구분</text>
+<rect x="1315" y="1095" width="430" height="100" rx="6" fill="white" stroke="#9b662e" stroke-width="2" />
+<text x="1328" y="1126" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#9b662e">Residents / Research</text>
+<text x="1328" y="1156" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기분·개인 기록 / 해금 권위</text>
+<text x="1328" y="1182" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">일지 문장으로 진행 계산 안 함</text>
+<polyline points="1090,1010 1090,875" fill="none" stroke="#25705c" stroke-width="3" stroke-dasharray="8 6" />
+<polygon points="1090,875 1095.0795709309564,884.7569441505722 1084.9204290690436,884.7569441505722" fill="#25705c" />
+<text x="1098" y="967" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#25705c">완료 사실 관찰</text>
+<polyline points="1450,875 1450,1010" fill="none" stroke="#77539a" stroke-width="3" />
+<polygon points="1450,1010 1444.9204290690436,1000.2430558494278 1455.0795709309564,1000.2430558494278" fill="#77539a" />
+<text x="1460" y="967" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#77539a">조회·보상 명령</text>
+<text x="38" y="1280" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#21374a">asmdef 방향: Integration → Quests + 필요한 기존 도메인. Composition은 연결만 수행.</text>
+<text x="38" y="1313" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">보상 일부 지급 후 실패: 지급한 항목은 보존하고 남은 항목만 재시도. 복원 알림을 새 성과로 집계하지 않음.</text>
+</svg>

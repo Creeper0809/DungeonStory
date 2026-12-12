@@ -1,0 +1,2769 @@
+{
+  "pixelsPerCell": 64,
+  "facilities": [
+    {
+      "id": "water-purifier",
+      "definition": "Assets/Settings/World/WaterCycle/Water purifier.asset",
+      "pixelsPerCell": 64,
+      "floorX": 92.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "water-purifier__body",
+      "activity": "water-purifier__activity",
+      "shadowWidth": 2.0,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "water-boiling-stove",
+      "definition": "Assets/Settings/World/WaterCycle/Boiling stove.asset",
+      "pixelsPerCell": 64,
+      "floorX": 94.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "water-boiling-stove__body",
+      "activity": "water-boiling-stove__activity",
+      "foreground": "water-boiling-stove__foreground",
+      "shadowWidth": 1.46875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "area-lamp",
+      "definition": "Assets/Settings/World/SandboxContent/AreaLamp.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 90,
+      "mountY": 0.25,
+      "bedPose": false,
+      "activitySource": 2,
+      "activityLiftPixels": 0,
+      "body": "area-lamp__body",
+      "activity": "area-lamp__activity",
+      "shadowWidth": 0,
+      "shadowDepth": 0
+    },
+    {
+      "id": "drainage-pump",
+      "definition": "Assets/Settings/World/Drainage/Drainage pump.asset",
+      "pixelsPerCell": 64,
+      "floorX": 88.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "drainage-pump__body",
+      "activity": "drainage-pump__activity",
+      "shadowWidth": 1.875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "drainage-outlet",
+      "definition": "Assets/Settings/World/Drainage/Drainage outlet.asset",
+      "pixelsPerCell": 64,
+      "floorX": 107.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "drainage-outlet__body",
+      "activity": "drainage-outlet__activity",
+      "shadowWidth": 1.09375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "bed",
+      "definition": "Assets/Settings/World/SandboxContent/Bed.asset",
+      "pixelsPerCell": 64,
+      "floorX": 97.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": true,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "bed__body",
+      "foreground": "bed__foreground",
+      "shadowWidth": 2.125,
+      "shadowDepth": 0.125,
+      "occupiedForeground": "bed__occupiedForeground"
+    },
+    {
+      "id": "commons-table",
+      "definition": "Assets/Settings/World/SandboxContent/CommonsTable.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "commons-table__body",
+      "shadowWidth": 1.640625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "demo-terrain-pump",
+      "definition": "Assets/Settings/World/Demo/NaturalTerrain/TerrainPump.asset",
+      "pixelsPerCell": 64,
+      "floorX": 102.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "demo-terrain-pump__body",
+      "activity": "demo-terrain-pump__activity",
+      "shadowWidth": 1.5,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "demo-site-extractor",
+      "definition": "Assets/Settings/World/Demo/NaturalTerrain/SiteExtractor.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "ore-extractor__body",
+      "contents": "ore-extractor__contents",
+      "activity": "ore-extractor__activity",
+      "shadowWidth": 1.625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "demo-start-storage",
+      "definition": "Assets/Settings/World/Demo/DemoStorage.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "demo-start-storage__body",
+      "contents": "demo-start-storage__contents",
+      "shadowWidth": 1.96875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "demo-commons-table",
+      "definition": "Assets/Settings/World/Demo/DemoCommons.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "commons-table__body",
+      "shadowWidth": 1.640625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "medicine-cabinet",
+      "definition": "Assets/Settings/World/HealthExpansion/Medicine cabinet.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "medicine-cabinet__body",
+      "contents": "medicine-cabinet__contents",
+      "shadowWidth": 1.0625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "burst-turret",
+      "definition": "Assets/Settings/World/SandboxContent/Burst turret.asset",
+      "pixelsPerCell": 64,
+      "floorX": 110.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 0,
+      "activityLiftPixels": 0,
+      "body": "burst-turret__body",
+      "activity": "burst-turret__activity",
+      "shadowWidth": 1.734375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "burst-entry-trap",
+      "definition": "Assets/Settings/World/SandboxContent/Burst entry trap.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 0,
+      "activityLiftPixels": 0,
+      "body": "burst-entry-trap__body",
+      "activity": "burst-entry-trap__activity",
+      "shadowWidth": 1.921875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "buffet-counter",
+      "definition": "Assets/Settings/World/SandboxContent/Buffet counter.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "buffet-counter__body",
+      "contents": "buffet-counter__contents",
+      "shadowWidth": 2.234375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "dungeon-core",
+      "definition": "Assets/Settings/World/SandboxContent/Dungeon core.asset",
+      "pixelsPerCell": 64,
+      "floorX": 95.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 5,
+      "activityLiftPixels": 0,
+      "body": "dungeon-core__body",
+      "activity": "dungeon-core__activity",
+      "shadowWidth": 1.359375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "drinking-tank",
+      "definition": "Assets/Settings/World/SandboxContent/DrinkingTank.asset",
+      "pixelsPerCell": 64,
+      "floorX": 101.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "drinking-tank__body",
+      "activity": "drinking-tank__activity",
+      "shadowWidth": 1.375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "double-bed",
+      "definition": "Assets/Settings/World/SandboxContent/Double bed.asset",
+      "pixelsPerCell": 64,
+      "floorX": 97.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": true,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "double-bed__body",
+      "contents": "double-bed__contents",
+      "foreground": "double-bed__foreground",
+      "shadowWidth": 2.234375,
+      "shadowDepth": 0.125,
+      "occupiedForeground": "double-bed__occupiedForeground"
+    },
+    {
+      "id": "wooden-fire-cabinet",
+      "definition": "Assets/Settings/World/SandboxContent/Fire/Wooden cabinet.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "wooden-fire-cabinet__body",
+      "contents": "wooden-fire-cabinet__contents",
+      "shadowWidth": 1.859375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "water-sprinkler",
+      "definition": "Assets/Settings/World/SandboxContent/Fire/Water sprinkler head.asset",
+      "pixelsPerCell": 64,
+      "floorX": 95.5,
+      "floorY": 99,
+      "mountY": 0.234375,
+      "bedPose": false,
+      "activitySource": 4,
+      "activityLiftPixels": 0,
+      "body": "water-sprinkler__body",
+      "activity": "water-sprinkler__activity",
+      "shadowWidth": 0,
+      "shadowDepth": 0
+    },
+    {
+      "id": "soil-planter",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Soil planter.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 1,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "soil-planter__body",
+      "contents": "soil-planter__contents",
+      "shadowWidth": 2.125,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "entry-trap",
+      "definition": "Assets/Settings/World/SandboxContent/Entry trap.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 0,
+      "activityLiftPixels": 0,
+      "body": "entry-trap__body",
+      "activity": "entry-trap__activity",
+      "shadowWidth": 1.921875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "room-cooler",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Room cooler.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "room-cooler__body",
+      "activity": "room-cooler__activity",
+      "shadowWidth": 1.25,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "mushroom-bed",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Mushroom bed.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 1,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "mushroom-bed__body",
+      "contents": "mushroom-bed__contents",
+      "shadowWidth": 2.125,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "irrigated-planter",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Irrigated planter.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 1,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "irrigated-planter__body",
+      "contents": "irrigated-planter__contents",
+      "activity": "irrigated-planter__activity",
+      "shadowWidth": 2.328125,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "food-disposal",
+      "definition": "Assets/Settings/World/SandboxContent/Cultivation/Food disposal.asset",
+      "pixelsPerCell": 64,
+      "floorX": 105.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "food-disposal__body",
+      "contents": "food-disposal__contents",
+      "activity": "food-disposal__activity",
+      "shadowWidth": 2.0,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "wood-generator",
+      "definition": "Assets/Settings/World/SandboxContent/WoodGenerator.asset",
+      "pixelsPerCell": 64,
+      "floorX": 102.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "wood-generator__body",
+      "contents": "wood-generator__contents",
+      "activity": "wood-generator__activity",
+      "shadowWidth": 2.0625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "wired-worklight",
+      "definition": "Assets/Settings/World/SandboxContent/Wired worklight.asset",
+      "pixelsPerCell": 64,
+      "floorX": 118.5,
+      "floorY": 90,
+      "mountY": 0.015625,
+      "bedPose": false,
+      "activitySource": 2,
+      "activityLiftPixels": 0,
+      "body": "wired-worklight__body",
+      "activity": "wired-worklight__activity",
+      "shadowWidth": 0,
+      "shadowDepth": 0
+    },
+    {
+      "id": "watch-turret",
+      "definition": "Assets/Settings/World/SandboxContent/Watch turret.asset",
+      "pixelsPerCell": 64,
+      "floorX": 113.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 0,
+      "activityLiftPixels": 0,
+      "body": "watch-turret__body",
+      "activity": "watch-turret__activity",
+      "shadowWidth": 1.8125,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "washbasin",
+      "definition": "Assets/Settings/World/SandboxContent/Washbasin.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 3,
+      "activityLiftPixels": 0,
+      "body": "washbasin__body",
+      "activity": "washbasin__activity",
+      "shadowWidth": 1.5,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "unattended-buffet",
+      "definition": "Assets/Settings/World/SandboxContent/Unattended buffet.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "unattended-buffet__body",
+      "contents": "unattended-buffet__contents",
+      "foreground": "unattended-buffet__foreground",
+      "shadowWidth": 2.234375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "trap:thermal-spray",
+      "definition": "Assets/Settings/World/SandboxContent/Traps/Tunable thermal spray.asset",
+      "pixelsPerCell": 64,
+      "floorX": 102.5,
+      "floorY": 1,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "trap-thermal-spray__body",
+      "activity": "trap-thermal-spray__activity",
+      "shadowWidth": 1.8125,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "trap:stone-frame",
+      "definition": "Assets/Settings/World/SandboxContent/Traps/Tunable stone trap.asset",
+      "pixelsPerCell": 64,
+      "floorX": 97.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "trap-stone-frame__body",
+      "activity": "trap-stone-frame__activity",
+      "shadowWidth": 1.71875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "toilet",
+      "definition": "Assets/Settings/World/SandboxContent/Toilet.asset",
+      "pixelsPerCell": 64,
+      "floorX": 102.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "toilet__body",
+      "shadowWidth": 1.28125,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "medical-bed",
+      "definition": "Assets/Settings/World/SandboxContent/Medical bed.asset",
+      "pixelsPerCell": 64,
+      "floorX": 100.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": true,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "medical-bed__body",
+      "foreground": "medical-bed__foreground",
+      "shadowWidth": 2.21875,
+      "shadowDepth": 0.125,
+      "occupiedForeground": "medical-bed__occupiedForeground"
+    },
+    {
+      "id": "staffed-smelting-kiln",
+      "definition": "Assets/Settings/World/SandboxContent/Staffed smelting kiln.asset",
+      "pixelsPerCell": 64,
+      "floorX": 83.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "staffed-smelting-kiln__body",
+      "contents": "staffed-smelting-kiln__contents",
+      "activity": "staffed-smelting-kiln__activity",
+      "foreground": "staffed-smelting-kiln__foreground",
+      "shadowWidth": 1.75,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "smelting-kiln",
+      "definition": "Assets/Settings/World/SandboxContent/SmeltingKiln.asset",
+      "pixelsPerCell": 64,
+      "floorX": 94.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "smelting-kiln__body",
+      "contents": "smelting-kiln__contents",
+      "activity": "smelting-kiln__activity",
+      "foreground": "smelting-kiln__foreground",
+      "shadowWidth": 1.46875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "shop-shelf",
+      "definition": "Assets/Settings/World/SandboxContent/Shop shelf.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "shop-shelf__body",
+      "contents": "shop-shelf__contents",
+      "shadowWidth": 1.84375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "shop-checkout",
+      "definition": "Assets/Settings/World/SandboxContent/Shop checkout.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "shop-checkout__body",
+      "contents": "shop-checkout__contents",
+      "shadowWidth": 2.015625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "shock-plate",
+      "definition": "Assets/Settings/World/SandboxContent/Shock plate.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 0,
+      "activityLiftPixels": 0,
+      "body": "shock-plate__body",
+      "activity": "shock-plate__activity",
+      "shadowWidth": 1.921875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "room-guard",
+      "definition": "Assets/Settings/World/SandboxContent/Room guard.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.5,
+      "floorY": 79,
+      "mountY": -0.015625,
+      "bedPose": false,
+      "activitySource": 0,
+      "activityLiftPixels": 0,
+      "body": "room-guard__body",
+      "activity": "room-guard__activity",
+      "shadowWidth": 0,
+      "shadowDepth": 0
+    },
+    {
+      "id": "room-discharge-trap",
+      "definition": "Assets/Settings/World/SandboxContent/Room discharge trap.asset",
+      "pixelsPerCell": 64,
+      "floorX": 91.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 0,
+      "activityLiftPixels": 0,
+      "body": "room-discharge-trap__body",
+      "activity": "room-discharge-trap__activity",
+      "shadowWidth": 1.5625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "restaurant-kitchen",
+      "definition": "Assets/Settings/World/SandboxContent/Restaurant kitchen.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "restaurant-kitchen__body",
+      "contents": "restaurant-kitchen__contents",
+      "activity": "restaurant-kitchen__activity",
+      "foreground": "restaurant-kitchen__foreground",
+      "shadowWidth": 2.234375,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "tailoring-workbench",
+      "definition": "Assets/Settings/World/SandboxContent/Outfitting/Tailoring workbench.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "tailoring-workbench__body",
+      "contents": "tailoring-workbench__contents",
+      "shadowWidth": 1.640625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "research-bench",
+      "definition": "Assets/Settings/World/SandboxContent/Research bench.asset",
+      "pixelsPerCell": 64,
+      "floorX": 97.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "research-bench__body",
+      "contents": "research-bench__contents",
+      "activity": "research-bench__activity",
+      "shadowWidth": 1.671875,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "blacksmith-workbench",
+      "definition": "Assets/Settings/World/SandboxContent/Outfitting/Blacksmith workbench.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "blacksmith-workbench__body",
+      "contents": "blacksmith-workbench__contents",
+      "activity": "blacksmith-workbench__activity",
+      "shadowWidth": 1.640625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "quest:dining-table",
+      "definition": "Assets/Settings/World/SandboxContent/Quests/Quest dining table.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 0,
+      "body": "decorated-table__body",
+      "contents": "decorated-table__contents",
+      "shadowWidth": 1.640625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "quest:furnishing-bench",
+      "definition": "Assets/Settings/World/SandboxContent/Quests/Furnishing workbench.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "quest-furnishing-bench__body",
+      "contents": "quest-furnishing-bench__contents",
+      "shadowWidth": 1.640625,
+      "shadowDepth": 0.125
+    },
+    {
+      "id": "prison-workshop",
+      "definition": "Assets/Settings/World/SandboxContent/Prison workshop.asset",
+      "pixelsPerCell": 64,
+      "floorX": 96.0,
+      "floorY": 0,
+      "mountY": 0,
+      "bedPose": false,
+      "activitySource": 1,
+      "activityLiftPixels": 1,
+      "body": "prison-workshop__body",
+      "contents": "prison-workshop__contents",
+      "shadowWidth": 1.640625,
+      "shadowDepth": 0.125
+    }
+  ],
+  "atlases": [
+    {
+      "file": "facilities-0.png",
+      "sprites": [
+        {
+          "name": "water-purifier__body",
+          "x": 0,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "water-purifier__activity",
+          "x": 192,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "water-boiling-stove__body",
+          "x": 384,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "water-boiling-stove__activity",
+          "x": 576,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "water-boiling-stove__foreground",
+          "x": 768,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "area-lamp__body",
+          "x": 960,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "area-lamp__activity",
+          "x": 1152,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "drainage-pump__body",
+          "x": 1344,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "drainage-pump__activity",
+          "x": 1536,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "drainage-outlet__body",
+          "x": 1728,
+          "y": 1600,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "drainage-outlet__activity",
+          "x": 0,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "bed__body",
+          "x": 192,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "bed__foreground",
+          "x": 384,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "commons-table__body",
+          "x": 576,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "demo-terrain-pump__body",
+          "x": 768,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "demo-terrain-pump__activity",
+          "x": 960,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "ore-extractor__body",
+          "x": 1152,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "ore-extractor__contents",
+          "x": 1344,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "ore-extractor__activity",
+          "x": 1536,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "demo-start-storage__body",
+          "x": 1728,
+          "y": 1440,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "demo-start-storage__contents",
+          "x": 0,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "medicine-cabinet__body",
+          "x": 192,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "medicine-cabinet__contents",
+          "x": 384,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "burst-turret__body",
+          "x": 576,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "burst-turret__activity",
+          "x": 768,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "burst-entry-trap__body",
+          "x": 960,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "burst-entry-trap__activity",
+          "x": 1152,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "buffet-counter__body",
+          "x": 1344,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "buffet-counter__contents",
+          "x": 1536,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "dungeon-core__body",
+          "x": 1728,
+          "y": 1280,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "dungeon-core__activity",
+          "x": 0,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "drinking-tank__body",
+          "x": 192,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "drinking-tank__activity",
+          "x": 384,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "double-bed__body",
+          "x": 576,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "double-bed__contents",
+          "x": 768,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "double-bed__foreground",
+          "x": 960,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "wooden-fire-cabinet__body",
+          "x": 1152,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "wooden-fire-cabinet__contents",
+          "x": 1344,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "water-sprinkler__body",
+          "x": 1536,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "water-sprinkler__activity",
+          "x": 1728,
+          "y": 1120,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "soil-planter__body",
+          "x": 0,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "soil-planter__contents",
+          "x": 192,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "entry-trap__body",
+          "x": 384,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "entry-trap__activity",
+          "x": 576,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "room-cooler__body",
+          "x": 768,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "room-cooler__activity",
+          "x": 960,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "mushroom-bed__body",
+          "x": 1152,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "mushroom-bed__contents",
+          "x": 1344,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "irrigated-planter__body",
+          "x": 1536,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "irrigated-planter__contents",
+          "x": 1728,
+          "y": 960,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "irrigated-planter__activity",
+          "x": 0,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "food-disposal__body",
+          "x": 192,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "food-disposal__contents",
+          "x": 384,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "food-disposal__activity",
+          "x": 576,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "wood-generator__body",
+          "x": 768,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "wood-generator__contents",
+          "x": 960,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "wood-generator__activity",
+          "x": 1152,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "wired-worklight__body",
+          "x": 1344,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "wired-worklight__activity",
+          "x": 1536,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "watch-turret__body",
+          "x": 1728,
+          "y": 800,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "watch-turret__activity",
+          "x": 0,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "washbasin__body",
+          "x": 192,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "washbasin__activity",
+          "x": 384,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "unattended-buffet__body",
+          "x": 576,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "unattended-buffet__contents",
+          "x": 768,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "unattended-buffet__foreground",
+          "x": 960,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "trap-thermal-spray__body",
+          "x": 1152,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "trap-thermal-spray__activity",
+          "x": 1344,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "trap-stone-frame__body",
+          "x": 1536,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "trap-stone-frame__activity",
+          "x": 1728,
+          "y": 640,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "toilet__body",
+          "x": 0,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "medical-bed__body",
+          "x": 192,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "medical-bed__foreground",
+          "x": 384,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "staffed-smelting-kiln__body",
+          "x": 576,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "staffed-smelting-kiln__contents",
+          "x": 768,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "staffed-smelting-kiln__activity",
+          "x": 960,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "staffed-smelting-kiln__foreground",
+          "x": 1152,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "smelting-kiln__body",
+          "x": 1344,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "smelting-kiln__contents",
+          "x": 1536,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "smelting-kiln__activity",
+          "x": 1728,
+          "y": 480,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "smelting-kiln__foreground",
+          "x": 0,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "shop-shelf__body",
+          "x": 192,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "shop-shelf__contents",
+          "x": 384,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "shop-checkout__body",
+          "x": 576,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "shop-checkout__contents",
+          "x": 768,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "shock-plate__body",
+          "x": 960,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "shock-plate__activity",
+          "x": 1152,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "room-guard__body",
+          "x": 1344,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "room-guard__activity",
+          "x": 1536,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "room-discharge-trap__body",
+          "x": 1728,
+          "y": 320,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "room-discharge-trap__activity",
+          "x": 0,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "restaurant-kitchen__body",
+          "x": 192,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "restaurant-kitchen__contents",
+          "x": 384,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "restaurant-kitchen__activity",
+          "x": 576,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "restaurant-kitchen__foreground",
+          "x": 768,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "tailoring-workbench__body",
+          "x": 960,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "tailoring-workbench__contents",
+          "x": 1152,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "research-bench__body",
+          "x": 1344,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "research-bench__contents",
+          "x": 1536,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "research-bench__activity",
+          "x": 1728,
+          "y": 160,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "blacksmith-workbench__body",
+          "x": 0,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "blacksmith-workbench__contents",
+          "x": 192,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "blacksmith-workbench__activity",
+          "x": 384,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "decorated-table__body",
+          "x": 576,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "decorated-table__contents",
+          "x": 768,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "quest-furnishing-bench__body",
+          "x": 960,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "quest-furnishing-bench__contents",
+          "x": 1152,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "prison-workshop__body",
+          "x": 1344,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "prison-workshop__contents",
+          "x": 1536,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        }
+      ]
+    },
+    {
+      "file": "occupied-bed-covers.png",
+      "sprites": [
+        {
+          "name": "bed__occupiedForeground",
+          "x": 0,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "double-bed__occupiedForeground",
+          "x": 192,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        },
+        {
+          "name": "medical-bed__occupiedForeground",
+          "x": 384,
+          "y": 0,
+          "width": 192,
+          "height": 160
+        }
+      ]
+    }
+  ],
+  "terrain": [
+    {
+      "file": "PixelFacilitiesV3__layers__door-closed-front.png",
+      "source": "Art/Environment/PixelFacilitiesV3/layers/door-closed-front.png",
+      "sprites": [
+        {
+          "name": "door-closed-front",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__layers__door-closed-leaf.png",
+      "source": "Art/Environment/PixelFacilitiesV3/layers/door-closed-leaf.png",
+      "sprites": [
+        {
+          "name": "door-closed-leaf",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__layers__door-closed-rear.png",
+      "source": "Art/Environment/PixelFacilitiesV3/layers/door-closed-rear.png",
+      "sprites": [
+        {
+          "name": "door-closed-rear",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__layers__door-open-front.png",
+      "source": "Art/Environment/PixelFacilitiesV3/layers/door-open-front.png",
+      "sprites": [
+        {
+          "name": "door-open-front",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__layers__door-open-leaf.png",
+      "source": "Art/Environment/PixelFacilitiesV3/layers/door-open-leaf.png",
+      "sprites": [
+        {
+          "name": "door-open-leaf",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__layers__door-open-rear.png",
+      "source": "Art/Environment/PixelFacilitiesV3/layers/door-open-rear.png",
+      "sprites": [
+        {
+          "name": "door-open-rear",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__sprites__floor-repeat.png",
+      "source": "Art/Environment/PixelFacilitiesV3/sprites/floor-repeat.png",
+      "sprites": [
+        {
+          "name": "floor-repeat-0",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 36
+        },
+        {
+          "name": "floor-repeat-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 36
+        },
+        {
+          "name": "floor-repeat-2",
+          "x": 128,
+          "y": 0,
+          "width": 32,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__sprites__partition-door-closed.png",
+      "source": "Art/Environment/PixelFacilitiesV3/sprites/partition-door-closed.png",
+      "sprites": [
+        {
+          "name": "partition-door-closed",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "PixelFacilitiesV3__sprites__partition-door-open.png",
+      "source": "Art/Environment/PixelFacilitiesV3/sprites/partition-door-open.png",
+      "sprites": [
+        {
+          "name": "partition-door-open",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 196
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__layers__edge-trees.png",
+      "source": "Art/Environment/TerrainDepth/layers/edge-trees.png",
+      "sprites": [
+        {
+          "name": "edge-trees",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 432
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__layers__far-ridges.png",
+      "source": "Art/Environment/TerrainDepth/layers/far-ridges.png",
+      "sprites": [
+        {
+          "name": "far-ridges",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 768
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__layers__ground-preview.png",
+      "source": "Art/Environment/TerrainDepth/layers/ground-preview.png",
+      "sprites": [
+        {
+          "name": "ground-preview",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 432
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__layers__middle-woods.png",
+      "source": "Art/Environment/TerrainDepth/layers/middle-woods.png",
+      "sprites": [
+        {
+          "name": "middle-woods",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 432
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__layers__near-forest.png",
+      "source": "Art/Environment/TerrainDepth/layers/near-forest.png",
+      "sprites": [
+        {
+          "name": "near-forest",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 768
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__layers__sky.png",
+      "source": "Art/Environment/TerrainDepth/layers/sky.png",
+      "sprites": [
+        {
+          "name": "sky",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 432
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__cliff-left.png",
+      "source": "Art/Environment/TerrainDepth/tiles/cliff-left.png",
+      "sprites": [
+        {
+          "name": "cliff-left",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__cliff-right.png",
+      "source": "Art/Environment/TerrainDepth/tiles/cliff-right.png",
+      "sprites": [
+        {
+          "name": "cliff-right",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 128
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__deep-rock.png",
+      "source": "Art/Environment/TerrainDepth/tiles/deep-rock.png",
+      "sprites": [
+        {
+          "name": "deep-rock-0-0",
+          "x": 0,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "deep-rock-1-0",
+          "x": 64,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "deep-rock-0-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "deep-rock-1-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__grass-soil-0.png",
+      "source": "Art/Environment/TerrainDepth/tiles/grass-soil-0.png",
+      "sprites": [
+        {
+          "name": "grass-soil-0-0-0",
+          "x": 0,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-0-1-0",
+          "x": 64,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-0-0-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-0-1-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__grass-soil-1.png",
+      "source": "Art/Environment/TerrainDepth/tiles/grass-soil-1.png",
+      "sprites": [
+        {
+          "name": "grass-soil-1-0-0",
+          "x": 0,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-1-1-0",
+          "x": 64,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-1-0-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-1-1-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__grass-soil-2.png",
+      "source": "Art/Environment/TerrainDepth/tiles/grass-soil-2.png",
+      "sprites": [
+        {
+          "name": "grass-soil-2-0-0",
+          "x": 0,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-2-1-0",
+          "x": 64,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-2-0-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-2-1-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__grass-soil-3.png",
+      "source": "Art/Environment/TerrainDepth/tiles/grass-soil-3.png",
+      "sprites": [
+        {
+          "name": "grass-soil-3-0-0",
+          "x": 0,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-3-1-0",
+          "x": 64,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-3-0-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "grass-soil-3-1-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__rear-wall.png",
+      "source": "Art/Environment/TerrainDepth/tiles/rear-wall.png",
+      "sprites": [
+        {
+          "name": "rear-wall-0",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "name": "rear-wall-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "name": "rear-wall-2",
+          "x": 128,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "name": "rear-wall-3",
+          "x": 192,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "name": "rear-wall-4",
+          "x": 256,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__structural-wall.png",
+      "source": "Art/Environment/TerrainDepth/tiles/structural-wall.png",
+      "sprites": [
+        {
+          "name": "structural-wall",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__tiles__subsoil.png",
+      "source": "Art/Environment/TerrainDepth/tiles/subsoil.png",
+      "sprites": [
+        {
+          "name": "subsoil-0-0",
+          "x": 0,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "subsoil-1-0",
+          "x": 64,
+          "y": 64,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "subsoil-0-1",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "name": "subsoil-1-1",
+          "x": 64,
+          "y": 0,
+          "width": 64,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__dead-tree-trunk.png",
+      "source": "Art/Environment/TerrainDepth/trees/dead-tree-trunk.png",
+      "sprites": [
+        {
+          "name": "dead-tree-trunk",
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 224
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__dead-tree.png",
+      "source": "Art/Environment/TerrainDepth/trees/dead-tree.png",
+      "sprites": [
+        {
+          "name": "dead-tree",
+          "x": 0,
+          "y": 0,
+          "width": 148,
+          "height": 224
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__oak-short-crown.png",
+      "source": "Art/Environment/TerrainDepth/trees/oak-short-crown.png",
+      "sprites": [
+        {
+          "name": "oak-short-crown",
+          "x": 0,
+          "y": 0,
+          "width": 188,
+          "height": 202
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__oak-short-trunk.png",
+      "source": "Art/Environment/TerrainDepth/trees/oak-short-trunk.png",
+      "sprites": [
+        {
+          "name": "oak-short-trunk",
+          "x": 0,
+          "y": 0,
+          "width": 188,
+          "height": 202
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__oak-short.png",
+      "source": "Art/Environment/TerrainDepth/trees/oak-short.png",
+      "sprites": [
+        {
+          "name": "oak-short",
+          "x": 0,
+          "y": 0,
+          "width": 188,
+          "height": 202
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__oak-tall-crown.png",
+      "source": "Art/Environment/TerrainDepth/trees/oak-tall-crown.png",
+      "sprites": [
+        {
+          "name": "oak-tall-crown",
+          "x": 0,
+          "y": 0,
+          "width": 224,
+          "height": 292
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__oak-tall-trunk.png",
+      "source": "Art/Environment/TerrainDepth/trees/oak-tall-trunk.png",
+      "sprites": [
+        {
+          "name": "oak-tall-trunk",
+          "x": 0,
+          "y": 0,
+          "width": 224,
+          "height": 292
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__oak-tall.png",
+      "source": "Art/Environment/TerrainDepth/trees/oak-tall.png",
+      "sprites": [
+        {
+          "name": "oak-tall",
+          "x": 0,
+          "y": 0,
+          "width": 224,
+          "height": 292
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__pine-short-crown.png",
+      "source": "Art/Environment/TerrainDepth/trees/pine-short-crown.png",
+      "sprites": [
+        {
+          "name": "pine-short-crown",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 179
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__pine-short-trunk.png",
+      "source": "Art/Environment/TerrainDepth/trees/pine-short-trunk.png",
+      "sprites": [
+        {
+          "name": "pine-short-trunk",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 179
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__pine-short.png",
+      "source": "Art/Environment/TerrainDepth/trees/pine-short.png",
+      "sprites": [
+        {
+          "name": "pine-short",
+          "x": 0,
+          "y": 0,
+          "width": 128,
+          "height": 179
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__pine-tall-crown.png",
+      "source": "Art/Environment/TerrainDepth/trees/pine-tall-crown.png",
+      "sprites": [
+        {
+          "name": "pine-tall-crown",
+          "x": 0,
+          "y": 0,
+          "width": 182,
+          "height": 286
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__pine-tall-trunk.png",
+      "source": "Art/Environment/TerrainDepth/trees/pine-tall-trunk.png",
+      "sprites": [
+        {
+          "name": "pine-tall-trunk",
+          "x": 0,
+          "y": 0,
+          "width": 182,
+          "height": 286
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__pine-tall.png",
+      "source": "Art/Environment/TerrainDepth/trees/pine-tall.png",
+      "sprites": [
+        {
+          "name": "pine-tall",
+          "x": 0,
+          "y": 0,
+          "width": 182,
+          "height": 286
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__sapling-crown.png",
+      "source": "Art/Environment/TerrainDepth/trees/sapling-crown.png",
+      "sprites": [
+        {
+          "name": "sapling-crown",
+          "x": 0,
+          "y": 0,
+          "width": 110,
+          "height": 133
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__sapling-trunk.png",
+      "source": "Art/Environment/TerrainDepth/trees/sapling-trunk.png",
+      "sprites": [
+        {
+          "name": "sapling-trunk",
+          "x": 0,
+          "y": 0,
+          "width": 110,
+          "height": 133
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__sapling.png",
+      "source": "Art/Environment/TerrainDepth/trees/sapling.png",
+      "sprites": [
+        {
+          "name": "sapling",
+          "x": 0,
+          "y": 0,
+          "width": 110,
+          "height": 133
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__stump-trunk.png",
+      "source": "Art/Environment/TerrainDepth/trees/stump-trunk.png",
+      "sprites": [
+        {
+          "name": "stump-trunk",
+          "x": 0,
+          "y": 0,
+          "width": 82,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__trees__stump.png",
+      "source": "Art/Environment/TerrainDepth/trees/stump.png",
+      "sprites": [
+        {
+          "name": "stump",
+          "x": 0,
+          "y": 0,
+          "width": 82,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "file": "structural-wall-repeat.png",
+      "source": "Art/Environment/TerrainDepth/tiles/structural-wall.png",
+      "sprites": [
+        {
+          "name": "structural-wall-repeat",
+          "x": 0,
+          "y": 0,
+          "width": 16,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "file": "TerrainDepth__layers__near-meadow.png",
+      "source": "Art/Environment/TerrainDepth/layers/near-meadow.png",
+      "sprites": [
+        {
+          "name": "near-meadow",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 78
+        }
+      ]
+    }
+  ],
+  "sourceLayers": [
+    {
+      "name": "water-purifier__body",
+      "source": "Art/Environment/FacilitySet/sprites/water-purifier/body.png"
+    },
+    {
+      "name": "water-purifier__activity",
+      "source": "Art/Environment/FacilitySet/sprites/water-purifier/activity.png"
+    },
+    {
+      "name": "water-boiling-stove__body",
+      "source": "Art/Environment/FacilitySet/sprites/water-boiling-stove/body.png"
+    },
+    {
+      "name": "water-boiling-stove__activity",
+      "source": "Art/Environment/FacilitySet/sprites/water-boiling-stove/activity.png"
+    },
+    {
+      "name": "water-boiling-stove__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/water-boiling-stove/foreground.png"
+    },
+    {
+      "name": "area-lamp__body",
+      "source": "Art/Environment/FacilitySet/sprites/area-lamp/body.png"
+    },
+    {
+      "name": "area-lamp__activity",
+      "source": "Art/Environment/FacilitySet/sprites/area-lamp/activity.png"
+    },
+    {
+      "name": "drainage-pump__body",
+      "source": "Art/Environment/FacilitySet/sprites/drainage-pump/body.png"
+    },
+    {
+      "name": "drainage-pump__activity",
+      "source": "Art/Environment/FacilitySet/sprites/drainage-pump/activity.png"
+    },
+    {
+      "name": "drainage-outlet__body",
+      "source": "Art/Environment/FacilitySet/sprites/drainage-outlet/body.png"
+    },
+    {
+      "name": "drainage-outlet__activity",
+      "source": "Art/Environment/FacilitySet/sprites/drainage-outlet/activity.png"
+    },
+    {
+      "name": "bed__body",
+      "source": "Art/Environment/FacilitySet/sprites/bed/body.png"
+    },
+    {
+      "name": "bed__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/bed/foreground.png"
+    },
+    {
+      "name": "commons-table__body",
+      "source": "Art/Environment/FacilitySet/sprites/commons-table/body.png"
+    },
+    {
+      "name": "demo-terrain-pump__body",
+      "source": "Art/Environment/FacilitySet/sprites/demo-terrain-pump/body.png"
+    },
+    {
+      "name": "demo-terrain-pump__activity",
+      "source": "Art/Environment/FacilitySet/sprites/demo-terrain-pump/activity.png"
+    },
+    {
+      "name": "ore-extractor__body",
+      "source": "Art/Environment/FacilitySet/sprites/ore-extractor/body.png"
+    },
+    {
+      "name": "ore-extractor__contents",
+      "source": "Art/Environment/FacilitySet/sprites/ore-extractor/contents.png"
+    },
+    {
+      "name": "ore-extractor__activity",
+      "source": "Art/Environment/FacilitySet/sprites/ore-extractor/activity.png"
+    },
+    {
+      "name": "demo-start-storage__body",
+      "source": "Art/Environment/FacilitySet/sprites/demo-start-storage/body.png"
+    },
+    {
+      "name": "demo-start-storage__contents",
+      "source": "Art/Environment/FacilitySet/sprites/demo-start-storage/contents.png"
+    },
+    {
+      "name": "medicine-cabinet__body",
+      "source": "Art/Environment/FacilitySet/sprites/medicine-cabinet/body.png"
+    },
+    {
+      "name": "medicine-cabinet__contents",
+      "source": "Art/Environment/FacilitySet/sprites/medicine-cabinet/contents.png"
+    },
+    {
+      "name": "burst-turret__body",
+      "source": "Art/Environment/FacilitySet/sprites/burst-turret/body.png"
+    },
+    {
+      "name": "burst-turret__activity",
+      "source": "Art/Environment/FacilitySet/sprites/burst-turret/activity.png"
+    },
+    {
+      "name": "burst-entry-trap__body",
+      "source": "Art/Environment/FacilitySet/sprites/burst-entry-trap/body.png"
+    },
+    {
+      "name": "burst-entry-trap__activity",
+      "source": "Art/Environment/FacilitySet/sprites/burst-entry-trap/activity.png"
+    },
+    {
+      "name": "buffet-counter__body",
+      "source": "Art/Environment/FacilitySet/sprites/buffet-counter/body.png"
+    },
+    {
+      "name": "buffet-counter__contents",
+      "source": "Art/Environment/FacilitySet/sprites/buffet-counter/contents.png"
+    },
+    {
+      "name": "dungeon-core__body",
+      "source": "Art/Environment/FacilitySet/sprites/dungeon-core/body.png"
+    },
+    {
+      "name": "dungeon-core__activity",
+      "source": "Art/Environment/FacilitySet/sprites/dungeon-core/activity.png"
+    },
+    {
+      "name": "drinking-tank__body",
+      "source": "Art/Environment/FacilitySet/sprites/drinking-tank/body.png"
+    },
+    {
+      "name": "drinking-tank__activity",
+      "source": "Art/Environment/FacilitySet/sprites/drinking-tank/activity.png"
+    },
+    {
+      "name": "double-bed__body",
+      "source": "Art/Environment/FacilitySet/sprites/double-bed/body.png"
+    },
+    {
+      "name": "double-bed__contents",
+      "source": "Art/Environment/FacilitySet/sprites/double-bed/contents.png"
+    },
+    {
+      "name": "double-bed__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/double-bed/foreground.png"
+    },
+    {
+      "name": "wooden-fire-cabinet__body",
+      "source": "Art/Environment/FacilitySet/sprites/wooden-fire-cabinet/body.png"
+    },
+    {
+      "name": "wooden-fire-cabinet__contents",
+      "source": "Art/Environment/FacilitySet/sprites/wooden-fire-cabinet/contents.png"
+    },
+    {
+      "name": "water-sprinkler__body",
+      "source": "Art/Environment/FacilitySet/sprites/water-sprinkler/body.png"
+    },
+    {
+      "name": "water-sprinkler__activity",
+      "source": "Art/Environment/FacilitySet/sprites/water-sprinkler/activity.png"
+    },
+    {
+      "name": "soil-planter__body",
+      "source": "Art/Environment/FacilitySet/sprites/soil-planter/body.png"
+    },
+    {
+      "name": "soil-planter__contents",
+      "source": "Art/Environment/FacilitySet/sprites/soil-planter/contents.png"
+    },
+    {
+      "name": "entry-trap__body",
+      "source": "Art/Environment/FacilitySet/sprites/entry-trap/body.png"
+    },
+    {
+      "name": "entry-trap__activity",
+      "source": "Art/Environment/FacilitySet/sprites/entry-trap/activity.png"
+    },
+    {
+      "name": "room-cooler__body",
+      "source": "Art/Environment/FacilitySet/sprites/room-cooler/body.png"
+    },
+    {
+      "name": "room-cooler__activity",
+      "source": "Art/Environment/FacilitySet/sprites/room-cooler/activity.png"
+    },
+    {
+      "name": "mushroom-bed__body",
+      "source": "Art/Environment/FacilitySet/sprites/mushroom-bed/body.png"
+    },
+    {
+      "name": "mushroom-bed__contents",
+      "source": "Art/Environment/FacilitySet/sprites/mushroom-bed/contents.png"
+    },
+    {
+      "name": "irrigated-planter__body",
+      "source": "Art/Environment/FacilitySet/sprites/irrigated-planter/body.png"
+    },
+    {
+      "name": "irrigated-planter__contents",
+      "source": "Art/Environment/FacilitySet/sprites/irrigated-planter/contents.png"
+    },
+    {
+      "name": "irrigated-planter__activity",
+      "source": "Art/Environment/FacilitySet/sprites/irrigated-planter/activity.png"
+    },
+    {
+      "name": "food-disposal__body",
+      "source": "Art/Environment/FacilitySet/sprites/food-disposal/body.png"
+    },
+    {
+      "name": "food-disposal__contents",
+      "source": "Art/Environment/FacilitySet/sprites/food-disposal/contents.png"
+    },
+    {
+      "name": "food-disposal__activity",
+      "source": "Art/Environment/FacilitySet/sprites/food-disposal/activity.png"
+    },
+    {
+      "name": "wood-generator__body",
+      "source": "Art/Environment/FacilitySet/sprites/wood-generator/body.png"
+    },
+    {
+      "name": "wood-generator__contents",
+      "source": "Art/Environment/FacilitySet/sprites/wood-generator/contents.png"
+    },
+    {
+      "name": "wood-generator__activity",
+      "source": "Art/Environment/FacilitySet/sprites/wood-generator/activity.png"
+    },
+    {
+      "name": "wired-worklight__body",
+      "source": "Art/Environment/FacilitySet/sprites/wired-worklight/body.png"
+    },
+    {
+      "name": "wired-worklight__activity",
+      "source": "Art/Environment/FacilitySet/sprites/wired-worklight/activity.png"
+    },
+    {
+      "name": "watch-turret__body",
+      "source": "Art/Environment/FacilitySet/sprites/watch-turret/body.png"
+    },
+    {
+      "name": "watch-turret__activity",
+      "source": "Art/Environment/FacilitySet/sprites/watch-turret/activity.png"
+    },
+    {
+      "name": "washbasin__body",
+      "source": "Art/Environment/FacilitySet/sprites/washbasin/body.png"
+    },
+    {
+      "name": "washbasin__activity",
+      "source": "Art/Environment/FacilitySet/sprites/washbasin/activity.png"
+    },
+    {
+      "name": "unattended-buffet__body",
+      "source": "Art/Environment/FacilitySet/sprites/unattended-buffet/body.png"
+    },
+    {
+      "name": "unattended-buffet__contents",
+      "source": "Art/Environment/FacilitySet/sprites/unattended-buffet/contents.png"
+    },
+    {
+      "name": "unattended-buffet__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/unattended-buffet/foreground.png"
+    },
+    {
+      "name": "trap-thermal-spray__body",
+      "source": "Art/Environment/FacilitySet/sprites/trap-thermal-spray/body.png"
+    },
+    {
+      "name": "trap-thermal-spray__activity",
+      "source": "Art/Environment/FacilitySet/sprites/trap-thermal-spray/activity.png"
+    },
+    {
+      "name": "trap-stone-frame__body",
+      "source": "Art/Environment/FacilitySet/sprites/trap-stone-frame/body.png"
+    },
+    {
+      "name": "trap-stone-frame__activity",
+      "source": "Art/Environment/FacilitySet/sprites/trap-stone-frame/activity.png"
+    },
+    {
+      "name": "toilet__body",
+      "source": "Art/Environment/FacilitySet/sprites/toilet/body.png"
+    },
+    {
+      "name": "medical-bed__body",
+      "source": "Art/Environment/FacilitySet/sprites/medical-bed/body.png"
+    },
+    {
+      "name": "medical-bed__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/medical-bed/foreground.png"
+    },
+    {
+      "name": "staffed-smelting-kiln__body",
+      "source": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/body.png"
+    },
+    {
+      "name": "staffed-smelting-kiln__contents",
+      "source": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/contents.png"
+    },
+    {
+      "name": "staffed-smelting-kiln__activity",
+      "source": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/activity.png"
+    },
+    {
+      "name": "staffed-smelting-kiln__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/staffed-smelting-kiln/foreground.png"
+    },
+    {
+      "name": "smelting-kiln__body",
+      "source": "Art/Environment/FacilitySet/sprites/smelting-kiln/body.png"
+    },
+    {
+      "name": "smelting-kiln__contents",
+      "source": "Art/Environment/FacilitySet/sprites/smelting-kiln/contents.png"
+    },
+    {
+      "name": "smelting-kiln__activity",
+      "source": "Art/Environment/FacilitySet/sprites/smelting-kiln/activity.png"
+    },
+    {
+      "name": "smelting-kiln__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/smelting-kiln/foreground.png"
+    },
+    {
+      "name": "shop-shelf__body",
+      "source": "Art/Environment/FacilitySet/sprites/shop-shelf/body.png"
+    },
+    {
+      "name": "shop-shelf__contents",
+      "source": "Art/Environment/FacilitySet/sprites/shop-shelf/contents.png"
+    },
+    {
+      "name": "shop-checkout__body",
+      "source": "Art/Environment/FacilitySet/sprites/shop-checkout/body.png"
+    },
+    {
+      "name": "shop-checkout__contents",
+      "source": "Art/Environment/FacilitySet/sprites/shop-checkout/contents.png"
+    },
+    {
+      "name": "shock-plate__body",
+      "source": "Art/Environment/FacilitySet/sprites/shock-plate/body.png"
+    },
+    {
+      "name": "shock-plate__activity",
+      "source": "Art/Environment/FacilitySet/sprites/shock-plate/activity.png"
+    },
+    {
+      "name": "room-guard__body",
+      "source": "Art/Environment/FacilitySet/sprites/room-guard/body.png"
+    },
+    {
+      "name": "room-guard__activity",
+      "source": "Art/Environment/FacilitySet/sprites/room-guard/activity.png"
+    },
+    {
+      "name": "room-discharge-trap__body",
+      "source": "Art/Environment/FacilitySet/sprites/room-discharge-trap/body.png"
+    },
+    {
+      "name": "room-discharge-trap__activity",
+      "source": "Art/Environment/FacilitySet/sprites/room-discharge-trap/activity.png"
+    },
+    {
+      "name": "restaurant-kitchen__body",
+      "source": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/body.png"
+    },
+    {
+      "name": "restaurant-kitchen__contents",
+      "source": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/contents.png"
+    },
+    {
+      "name": "restaurant-kitchen__activity",
+      "source": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/activity.png"
+    },
+    {
+      "name": "restaurant-kitchen__foreground",
+      "source": "Art/Environment/FacilitySet/sprites/restaurant-kitchen/foreground.png"
+    },
+    {
+      "name": "tailoring-workbench__body",
+      "source": "Art/Environment/FacilitySet/sprites/tailoring-workbench/body.png"
+    },
+    {
+      "name": "tailoring-workbench__contents",
+      "source": "Art/Environment/FacilitySet/sprites/tailoring-workbench/contents.png"
+    },
+    {
+      "name": "research-bench__body",
+      "source": "Art/Environment/FacilitySet/sprites/research-bench/body.png"
+    },
+    {
+      "name": "research-bench__contents",
+      "source": "Art/Environment/FacilitySet/sprites/research-bench/contents.png"
+    },
+    {
+      "name": "research-bench__activity",
+      "source": "Art/Environment/FacilitySet/sprites/research-bench/activity.png"
+    },
+    {
+      "name": "blacksmith-workbench__body",
+      "source": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/body.png"
+    },
+    {
+      "name": "blacksmith-workbench__contents",
+      "source": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/contents.png"
+    },
+    {
+      "name": "blacksmith-workbench__activity",
+      "source": "Art/Environment/FacilitySet/sprites/blacksmith-workbench/activity.png"
+    },
+    {
+      "name": "decorated-table__body",
+      "source": "Art/Environment/FacilitySet/sprites/decorated-table/body.png"
+    },
+    {
+      "name": "decorated-table__contents",
+      "source": "Art/Environment/FacilitySet/sprites/decorated-table/contents.png"
+    },
+    {
+      "name": "quest-furnishing-bench__body",
+      "source": "Art/Environment/FacilitySet/sprites/quest-furnishing-bench/body.png"
+    },
+    {
+      "name": "quest-furnishing-bench__contents",
+      "source": "Art/Environment/FacilitySet/sprites/quest-furnishing-bench/contents.png"
+    },
+    {
+      "name": "prison-workshop__body",
+      "source": "Art/Environment/FacilitySet/sprites/prison-workshop/body.png"
+    },
+    {
+      "name": "prison-workshop__contents",
+      "source": "Art/Environment/FacilitySet/sprites/prison-workshop/contents.png"
+    },
+    {
+      "name": "bed__occupiedForeground",
+      "source": "Art/Environment/FacilitySet/sprites/bed/occupiedForeground.png"
+    },
+    {
+      "name": "double-bed__occupiedForeground",
+      "source": "Art/Environment/FacilitySet/sprites/double-bed/occupiedForeground.png"
+    },
+    {
+      "name": "medical-bed__occupiedForeground",
+      "source": "Art/Environment/FacilitySet/sprites/medical-bed/occupiedForeground.png"
+    }
+  ]
+}

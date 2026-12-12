@@ -61,6 +61,7 @@ MonoBehaviour:
     - rid: 7737211921440178744
     - rid: 7737211921440178745
     - rid: 7737211921440178746
+    - rid: 3397754105223708674
   width: 1
   height: 1
   layer: 1
@@ -76,6 +77,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 3397754105223708674
+      type: {class: BuildingThermalEmitterAbility, ns: , asm: DungeonStory.Environment}
+      data:
+        abilityId: BuildingThermalEmitterAbility
+        mode: 0
+        targetTemperatureC: 34
+        playerConfigurable: 0
+        minimumTargetTemperatureC: -20
+        maximumTargetTemperatureC: 45
+        degreesPerSecond: 3
+        radius: 3
+        requiresPower: 0
+        exhaustOffset: {x: 1, y: 0}
+        exhaustHeatMultiplier: 1.15
     - rid: 7737211921440178739
       type: {class: BuildingFacilityPartAbility, ns: , asm: DungeonStory.Buildings}
       data:

@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "coordinate_system": "top-left pixel-edge coordinates; integer image pixel (x,y) occupies [x,x+1] by [y,y+1]",
+  "game_root": "bare-body ground anchor, shared by every render piece and data/mask of the same body",
+  "resample_or_shift_images": false,
+  "pixels_per_unit_policy": "Use one shared project PPU for both human basic bodies; PPU is chosen by the game, not by this asset package.",
+  "bodies": {
+    "female_legacy128": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "pivot_bottom_left_px": [
+        55.5,
+        4
+      ],
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "native_slice_pivot_integer_hint": [
+        55,
+        124
+      ],
+      "native_slice_pivot_residual_px": [
+        0.5,
+        0
+      ],
+      "source_body_rgba": "Z:\\01_Project\\01_Aseprite\\작업물_모음\\36_기존체형_종아리명암면정리\\Bodies\\legacy128\\body.png",
+      "source_body_sha256": "ec001ac0958c3a452b5a2d5d0aae55c8a7d855d1a1b6425e34fd8db785d4bcca",
+      "source_native": "Z:\\01_Project\\01_Aseprite\\작업물_모음\\36_기존체형_종아리명암면정리\\기존체형_몸통합_캐릭터.aseprite",
+      "source_native_sha256": "7e9bea2f42598477c14528760b3014f9ac91421b75cf27797922c8c37e20837f",
+      "opaque_body_bbox": [
+        31,
+        36,
+        76,
+        124
+      ],
+      "ground_check": {
+        "last_opaque_pixel_row": 123,
+        "ground_y_pixel_edge": 124,
+        "anchor_y_matches_ground": true,
+        "last_three_rows": [
+          {
+            "y": 121,
+            "opaque_x": [
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65
+            ]
+          },
+          {
+            "y": 122,
+            "opaque_x": [
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65
+            ]
+          },
+          {
+            "y": 123,
+            "opaque_x": [
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          }
+        ]
+      },
+      "x_anchor_policy": "Preserve established shared body root, not per-frame or per-item opaque bounds center",
+      "supported_legacy_aliases": [
+        "legacy128"
+      ]
+    },
+    "male_legacy128": {
+      "canvas": [
+        128,
+        128
+      ],
+      "anchor_top_left_px": [
+        55.5,
+        124
+      ],
+      "pivot_bottom_left_px": [
+        55.5,
+        4
+      ],
+      "pivot_bottom_left_normalized": [
+        0.43359375,
+        0.03125
+      ],
+      "native_slice_pivot_integer_hint": [
+        55,
+        124
+      ],
+      "native_slice_pivot_residual_px": [
+        0.5,
+        0
+      ],
+      "source_body_rgba": "Z:\\01_Project\\01_Aseprite\\작업물_모음\\46_남성바지_주름과명암수정\\Bodies\\male_legacy128\\body.png",
+      "source_body_sha256": "c8e61eb95fef7b21eebedada782e553a429a9cfe1ca8d3314332697b271e0caf",
+      "source_native": "Z:\\01_Project\\01_Aseprite\\작업물_모음\\46_남성바지_주름과명암수정\\Bodies\\male_legacy128\\character.aseprite",
+      "source_native_sha256": "1ed6992df6afe11867ef8c068fb8c299fe2c2b3ea9a187d045191db628505067",
+      "opaque_body_bbox": [
+        31,
+        35,
+        76,
+        124
+      ],
+      "ground_check": {
+        "last_opaque_pixel_row": 123,
+        "ground_y_pixel_edge": 124,
+        "anchor_y_matches_ground": true,
+        "last_three_rows": [
+          {
+            "y": 121,
+            "opaque_x": [
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74
+            ]
+          },
+          {
+            "y": 122,
+            "opaque_x": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74
+            ]
+          },
+          {
+            "y": 123,
+            "opaque_x": [
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73
+            ]
+          }
+        ]
+      },
+      "x_anchor_policy": "Preserve established shared body root, not per-frame or per-item opaque bounds center",
+      "supported_legacy_aliases": [
+        "male_legacy128"
+      ]
+    }
+  },
+  "item_variant_rule": "Every variant inherits exactly its body canvas and anchor, including head, tail, clothes, equipment and data masks. Never derive pivot from a part bounding box.",
+  "legacy_equipment_rule": "legacy128 equipment uses female_legacy128 anchor on original full128 canvas; slim98 is a different deprecated body, not a slim128x96 fallback.",
+  "unity_conversion": "pivot = (anchor_x / canvas_width, 1 - anchor_y / canvas_height)",
+  "render_world_position": "For pixel center (x+0.5,y+0.5): ((x+0.5-anchor_x)/PPU,(anchor_y-y-0.5)/PPU). Root is ground position.",
+  "flip_policy": {
+    "preferred": "Mirror the complete assembled character around the shared root; all layers and data masks mirror together. Keep anchor unchanged in source assets.",
+    "baked_mirror": "If preflipping pixels within width W, use anchor_x_new=W-anchor_x; y unchanged.",
+    "warning": "Do not mirror only RGBA while leaving data/masks unchanged. Do not mix root transform mirroring with baked pivot correction."
+  },
+  "aseprite_slice": {
+    "name": "GameFootAnchor",
+    "bounds": "entire canvas",
+    "native_pivot": "Integer-only Point; floor exact anchor for UI hint",
+    "authoritative_exact_anchor": "JSON catalog and slice.data.anchor_top_left_px",
+    "fractional_precision": "legacy x55.5 is represented as native55 plus0.5 residual; do not silently round the game origin",
+    "pixels_layers_and_existing_user_metadata": "preserved"
+  },
+  "fitted_variants_only": true,
+  "texture_canvas_policy": "Keep every RGBA/data/mask at its full body canvas. Do not trim or resize exported game textures independently.",
+  "footwear_grounding": {
+    "registration_anchor_is_unchanged": true,
+    "rule": "assembly ground y = registration y + maximum equipped ground_extension_px",
+    "split_renderer_visual_root_offset_up_px": "maximum equipped ground_extension_px",
+    "affected_variants": [
+      "school_shoes/female_slim128x96",
+      "casual_shoes/female_slim128x96"
+    ],
+    "ground_extension_px": 1,
+    "bare_anchor_y": 92,
+    "equipped_anchor_y": 93,
+    "do_not_shift_individual_parts": true
+  },
+  "source_contract": "52_전체의상_공통광원/Catalog/anchor-contract.json",
+  "angel_attachment_bounds_do_not_change_anchor": true
+}

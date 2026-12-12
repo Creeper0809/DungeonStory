@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ba60c0f492f4d47aaae5c3772e95624, type: 3}
+  m_Name: Grain preservation
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.PerishabilityProfileSO
+  id: preservation:grain-preservation
+  lifetimeSeconds: 1800
+  temperatureRates:
+  - temperature: -5
+    rate: 0
+  - temperature: 4
+    rate: 0.1
+  - temperature: 20
+    rate: 1
+  - temperature: 35
+    rate: 2

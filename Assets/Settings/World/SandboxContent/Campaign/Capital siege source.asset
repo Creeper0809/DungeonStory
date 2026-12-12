@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42450805cbdf4133b82552259776d667, type: 3}
+  m_Name: Capital siege source
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.RaidSourceSO
+  id: raid-source:capital-siege
+  route: {fileID: 11400000, guid: fd22ac72769e7d1439bce603a0094988, type: 2}
+  invader: {fileID: 11400000, guid: fb2dfb8fc0d9d8d4797219e3dada6e35, type: 2}
+  objective: {fileID: 11400000, guid: e032537db113edf4abdee6f8f9fd7e9f, type: 2}
+  recruitment: {fileID: 11400000, guid: 8c10e5133f1fb5041a3cc790f3d69535, type: 2}
+  entry: {x: 0, y: 0}
+  count: 2
+  preparationWork: 90
+  admissionInterval: 1
+  initialDelay: 360
+  repeatInterval: 300
+  retryInterval: 2
+  basePreparationRate: 0.5
+  maximumPreparationRate: 1
+  retainedGuards: 0

@@ -1,0 +1,11 @@
+{
+  "name": "DungeonStory.World.ContentDefinitions",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Combat",
+    "DungeonStory.World.Exploration"
+  ],
+  "autoReferenced": true
+}

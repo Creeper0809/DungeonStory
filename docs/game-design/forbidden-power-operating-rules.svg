@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1180" viewBox="0 0 1680 1180"><rect width="1680" height="1180" fill="#F4F7F9"/>
+<text x="46" y="72" font-family="Malgun Gothic, sans-serif" font-size="42" font-weight="700" fill="#17313D">금지된 힘: 효용 · 요구 · 통제권</text>
+<text x="48" y="117" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="400" fill="#526B78">2026-11-29 설계 구체화 / 수치는 단일 작업의 조정용 예제 / Unity 측정값 아님</text>
+<rect x="44" y="160" width="492" height="834" rx="14" fill="#FFFFFF" stroke="#286B55" stroke-width="2"/>
+<rect x="45" y="161" width="490" height="80" rx="14" fill="#E9F4EF" stroke="#286B55" stroke-width="2"/>
+<rect x="594" y="160" width="492" height="834" rx="14" fill="#FFFFFF" stroke="#4B6288" stroke-width="2"/>
+<rect x="595" y="161" width="490" height="80" rx="14" fill="#EDF1F8" stroke="#4B6288" stroke-width="2"/>
+<rect x="1144" y="160" width="492" height="834" rx="14" fill="#FFFFFF" stroke="#935A40" stroke-width="2"/>
+<rect x="1145" y="161" width="490" height="80" rx="14" fill="#F9EEE9" stroke="#935A40" stroke-width="2"/>
+<text x="66" y="210" font-family="Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#286B55">1. 순간 이득과 장기 비용</text>
+<text x="616" y="210" font-family="Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#4B6288">2. 의미 있는 변화에서 요구</text>
+<text x="1166" y="210" font-family="Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#935A40">3. 제한된 명령 간섭</text>
+<text x="68" y="292" font-family="Malgun Gothic, sans-serif" font-size="24" font-weight="400" fill="#526B78">일반 의수 1.00 기준</text>
+<text x="68" y="339" font-family="Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#286B55">억제 0.90 / 개방 최대 1.80</text>
+<text x="68" y="379" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="400" fill="#17313D">R 30에서 억제 → 10에서 재개</text>
+<text x="68" y="412" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">회복: 평상 업무 0.10 / 의료 0.30</text>
+<polyline points="110,610.0 486,610.0" fill="none" stroke="#DCE5E9" stroke-width="1"/>
+<text x="68" y="618.0" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">0.5</text>
+<polyline points="110,565.0 486,565.0" fill="none" stroke="#DCE5E9" stroke-width="1"/>
+<text x="68" y="573.0" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">1.0</text>
+<polyline points="110,520.0 486,520.0" fill="none" stroke="#DCE5E9" stroke-width="1"/>
+<text x="68" y="528.0" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">1.5</text>
+<polyline points="110,475.0 486,475.0" fill="none" stroke="#DCE5E9" stroke-width="1"/>
+<text x="68" y="483.0" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">2.0</text>
+<polyline points="110.0,493.0 222.8,493.0 335.6,517.3 429.59999999999997,574.0 486.0,614.5" fill="none" stroke="#286B55" stroke-width="4"/>
+<text x="98.0" y="685" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">0</text>
+<text x="210.8" y="685" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">30</text>
+<text x="323.6" y="685" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">60</text>
+<text x="417.59999999999997" y="685" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">85</text>
+<text x="474.0" y="685" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#526B78">100</text>
+<text x="240" y="717" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#526B78">감응도 R</text>
+<text x="68" y="755" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="700" fill="#17313D">안전 운용 평균        0.9818</text>
+<text x="68" y="800" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="700" fill="#17313D">의료 지원 부분 평균   1.0444</text>
+<text x="68" y="844" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#526B78">의료 시간·수혜자 중단을 차감한 예제.</text>
+<text x="68" y="876" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#526B78">약품 제작·운반·접근 등은 추가 비용.</text>
+<text x="68" y="928" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#286B55">짧은 위기에 강하고, 회복이 필요하다.</text>
+<rect x="618" y="270" width="442" height="108" rx="10" fill="#F6F8FC" stroke="#4B6288" stroke-width="2"/>
+<text x="636" y="310" font-family="Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#4B6288">증상과 행동 변화</text>
+<text x="636" y="345" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">상태 표시 / 실제 휴식·치료·접촉</text>
+<polyline points="838,378 838,407" fill="none" stroke="#4B6288" stroke-width="3"/>
+<polygon points="838,407 831,395 845,395" fill="#4B6288"/>
+<rect x="618" y="410" width="442" height="108" rx="10" fill="#F6F8FC" stroke="#4B6288" stroke-width="2"/>
+<text x="636" y="450" font-family="Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#4B6288">새로운 사실이 생김</text>
+<text x="636" y="485" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">실제 이별 예정 / 정보 발견 / 성취</text>
+<polyline points="838,518 838,547" fill="none" stroke="#4B6288" stroke-width="3"/>
+<polygon points="838,547 831,535 845,535" fill="#4B6288"/>
+<rect x="618" y="550" width="442" height="108" rx="10" fill="#F6F8FC" stroke="#4B6288" stroke-width="2"/>
+<text x="636" y="590" font-family="Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#4B6288">수락 · 거절 · 보류</text>
+<text x="636" y="625" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">건강 부담 유지 / 실제 작업으로 효과</text>
+<polyline points="838,658 838,687" fill="none" stroke="#4B6288" stroke-width="3"/>
+<polygon points="838,687 831,675 845,675" fill="#4B6288"/>
+<rect x="618" y="690" width="442" height="108" rx="10" fill="#F6F8FC" stroke="#4B6288" stroke-width="2"/>
+<text x="636" y="730" font-family="Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#4B6288">처리 기록 후 다음 사실 대기</text>
+<text x="636" y="765" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">같은 단계 반복 제안·보상 없음</text>
+<text x="618" y="864" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#526B78">일상 만남은 자동 운영으로 처리.</text>
+<text x="618" y="903" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#526B78">다수 요청은 목록에서 묶어 표시.</text>
+<text x="618" y="942" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#4B6288">모달 연쇄와 반복 심부름을 막는다.</text>
+<text x="1168" y="292" font-family="Malgun Gothic, sans-serif" font-size="24" font-weight="700" fill="#935A40">개방 + R 85↑ + 원본 D 60↑</text>
+<text x="1168" y="330" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="400" fill="#935A40">시선 사건 + 유효한 개별 요구</text>
+<rect x="1168" y="359" width="442" height="108" rx="10" fill="#FDF8F5" stroke="#935A40" stroke-width="2"/>
+<text x="1186" y="399" font-family="Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#935A40">예고 30게임초</text>
+<text x="1186" y="434" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">일시정지 / 억제 / 연구 중단 가능</text>
+<polyline points="1388,467 1388,496" fill="none" stroke="#935A40" stroke-width="3"/>
+<polygon points="1388,496 1381,484 1395,484" fill="#935A40"/>
+<rect x="1168" y="499" width="442" height="108" rx="10" fill="#FDF8F5" stroke="#935A40" stroke-width="2"/>
+<text x="1186" y="539" font-family="Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#935A40">명령 경계에서 한 번 확정</text>
+<text x="1186" y="574" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">원인: 강제 수락 / 자발적 선택과 구분</text>
+<polyline points="1388,607 1388,636" fill="none" stroke="#935A40" stroke-width="3"/>
+<polygon points="1388,636 1381,624 1395,624" fill="#935A40"/>
+<rect x="1168" y="639" width="442" height="108" rx="10" fill="#FDF8F5" stroke="#935A40" stroke-width="2"/>
+<text x="1186" y="679" font-family="Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#935A40">가상 커서 연출 약 1.5초</text>
+<text x="1186" y="714" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#17313D">게임 시간 정지 / 연출 생략 가능</text>
+<text x="1168" y="811" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="400" fill="#526B78">한 시선 사건에 전역 강제 수락 1회.</text>
+<text x="1168" y="850" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="400" fill="#526B78">강한 커서 연출은 최초 발견에 집중.</text>
+<text x="1168" y="900" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#526B78">OS 포인터·다른 앱은 조작하지 않는다.</text>
+<text x="1168" y="942" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#935A40">최종 경로는 강제 확정하지 않는다.</text>
+<rect x="44" y="1032" width="1592" height="106" rx="14" fill="#E6EDF1" stroke="#6B8491" stroke-width="2"/>
+<text x="70" y="1079" font-family="Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#17313D">운영 비용은 실제 사용에서 발생하고, 퀘스트는 그 결과와 선택을 다룬다.</text>
+<text x="70" y="1120" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="400" fill="#526B78">구현 전 검토: 비용 포함 비교 · 동일 요구 재발 방지 · 강제 수락 원인 · 취소·저장 복원의 중복 방지</text>
+</svg>

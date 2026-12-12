@@ -25,8 +25,8 @@ Infrastructure와 Services의 응용 클래스가 유스케이스 순서를 조�
 
 구현 위치:
 
-- `Assets/Scripts/Services/Foundation/Events/GameEventBus.cs`
-- `Assets/Scripts/Services/Run/V20CampaignApplicationAdapter.cs`
+- `Assets/Scripts/old/Services/Foundation/Events/GameEventBus.cs`
+- `Assets/Scripts/old/Services/Run/V20CampaignApplicationAdapter.cs`
 
 ```mermaid
 sequenceDiagram
@@ -73,7 +73,7 @@ flowchart TD
 
 구현 위치:
 
-- `Assets/Scripts/Services/Run/V20ContentResolutionService.cs`
+- `Assets/Scripts/old/Services/Run/V20ContentResolutionService.cs`
 
 기존 `V20ContentEffectKind`와 요구 조건을 조합하는 사건은 데이터 정의 중심으로 확장할 수 있다. 계절, 사회, 세력과 인물 사건이 같은 사전 검증 및 결과 발행 절차를 이용한다.
 
@@ -91,8 +91,8 @@ Feature Surface 화면은 탭별 Presenter를 `IFeatureSurfaceTabPresenter`로 �
 
 구현 위치:
 
-- `Assets/Scripts/Views/UI/Core/PresentationPrimitives.cs`
-- `Assets/Scripts/Services/Infrastructure/Registration/DungeonPresentationRegistration.cs`
+- `Assets/Scripts/old/Views/UI/Core/PresentationPrimitives.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Registration/DungeonPresentationRegistration.cs`
 
 ```mermaid
 flowchart LR

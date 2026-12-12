@@ -71,14 +71,14 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Run/V20ContentResolutionService.cs`
-- `Assets/Scripts/Services/Run/V20CampaignRuntime.cs`
-- `Assets/Scripts/Services/Factions/FactionRuntime.cs`
-- `Assets/Scripts/Services/Recruitment/RegularCustomerRuntime.cs`
-- `Assets/Scripts/Services/Recruitment/SettlementPopulationCapacityRuntime.cs`
-- `Assets/Scripts/Services/Captivity/CaptivityRuntime.cs`
-- `Assets/Scripts/Services/Captivity/MinionSettlementSocialRuntime.cs`
-- `Assets/Scripts/Services/Character/Core/CharacterSettlementStandingQuery.cs`
-- `Assets/Scripts/Models/Characters/CharacterSettlementStanding.cs`
-- `Assets/Scripts/Services/Captivity/WildlifeCaptureRuntime.cs`
-- `Assets/Scripts/Services/Captivity/CircusRuntime.cs`
+- `Assets/Scripts/old/Services/Run/V20ContentResolutionService.cs`
+- `Assets/Scripts/old/Services/Run/V20CampaignRuntime.cs`
+- `Assets/Scripts/old/Services/Factions/FactionRuntime.cs`
+- `Assets/Scripts/old/Services/Recruitment/RegularCustomerRuntime.cs`
+- `Assets/Scripts/old/Services/Recruitment/SettlementPopulationCapacityRuntime.cs`
+- `Assets/Scripts/old/Services/Captivity/CaptivityRuntime.cs`
+- `Assets/Scripts/old/Services/Captivity/MinionSettlementSocialRuntime.cs`
+- `Assets/Scripts/old/Services/Character/Core/CharacterSettlementStandingQuery.cs`
+- `Assets/Scripts/old/Models/Characters/CharacterSettlementStanding.cs`
+- `Assets/Scripts/old/Services/Captivity/WildlifeCaptureRuntime.cs`
+- `Assets/Scripts/old/Services/Captivity/CircusRuntime.cs`

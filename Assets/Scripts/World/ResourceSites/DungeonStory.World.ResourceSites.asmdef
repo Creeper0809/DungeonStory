@@ -1,0 +1,8 @@
+{
+  "name": "DungeonStory.World.ResourceSites",
+  "rootNamespace": "DungeonStory.World.ResourceSites",
+  "references": [
+    "DungeonStory.World.Grid"
+  ],
+  "autoReferenced": false
+}

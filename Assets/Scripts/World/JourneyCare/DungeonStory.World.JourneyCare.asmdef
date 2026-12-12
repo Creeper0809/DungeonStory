@@ -1,0 +1,7 @@
+{
+  "name": "DungeonStory.World.JourneyCare",
+  "rootNamespace": "DungeonStory.World.JourneyCare",
+  "references": ["DungeonStory.World.Travel", "DungeonStory.World.Inventory"],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

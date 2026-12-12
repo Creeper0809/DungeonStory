@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f214e3b65b2b4ad987c31a768c2213d8, type: 3}
+  m_Name: Cultivation catalog
+  m_EditorClassIdentifier: DungeonStory.World.Cultivation.Authoring::DungeonStory.World.Content.CultivationCatalogSO
+  crops:
+  - {fileID: 11400000, guid: a6e408dd24d079348935bb77fd131d84, type: 2}
+  - {fileID: 11400000, guid: c05837983897f8f42858b391960a8170, type: 2}
+  - {fileID: 11400000, guid: 905707d82430dde4faa097b1090087e2, type: 2}
+  sites:
+  - {fileID: 11400000, guid: 4103c5c4e3518bb4289e80ab2ce0d3cb, type: 2}
+  - {fileID: 11400000, guid: 8a62c4199bdee274f8aee8283cf93c68, type: 2}
+  - {fileID: 11400000, guid: ca5e85a5443bbe64bb3d4f8449b9494f, type: 2}

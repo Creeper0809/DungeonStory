@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "name": "Shared Game 32 - Soft Pastel From Base16",
+  "count": 32,
+  "colors": [
+    {
+      "index": 0,
+      "name": "검정",
+      "hex": "#080609",
+      "rgb": [
+        8,
+        6,
+        9
+      ],
+      "previous_rgb": [
+        8,
+        6,
+        9
+      ]
+    },
+    {
+      "index": 1,
+      "name": "짙은 먹색",
+      "hex": "#1d0b0b",
+      "rgb": [
+        29,
+        11,
+        11
+      ],
+      "previous_rgb": [
+        30,
+        10,
+        11
+      ]
+    },
+    {
+      "index": 2,
+      "name": "갈색 외곽선",
+      "hex": "#341c1a",
+      "rgb": [
+        52,
+        28,
+        26
+      ],
+      "previous_rgb": [
+        53,
+        27,
+        25
+      ]
+    },
+    {
+      "index": 3,
+      "name": "차콜",
+      "hex": "#3f3b3c",
+      "rgb": [
+        63,
+        59,
+        60
+      ],
+      "previous_rgb": [
+        63,
+        59,
+        60
+      ]
+    },
+    {
+      "index": 4,
+      "name": "회색",
+      "hex": "#796c6d",
+      "rgb": [
+        121,
+        108,
+        109
+      ],
+      "previous_rgb": [
+        121,
+        108,
+        109
+      ]
+    },
+    {
+      "index": 5,
+      "name": "밝은 회색",
+      "hex": "#a6a3a4",
+      "rgb": [
+        166,
+        163,
+        164
+      ],
+      "previous_rgb": [
+        166,
+        163,
+        164
+      ]
+    },
+    {
+      "index": 6,
+      "name": "은색",
+      "hex": "#cdd1d2",
+      "rgb": [
+        205,
+        209,
+        210
+      ],
+      "previous_rgb": [
+        205,
+        209,
+        210
+      ]
+    },
+    {
+      "index": 7,
+      "name": "흰색",
+      "hex": "#fdf3ed",
+      "rgb": [
+        253,
+        243,
+        237
+      ],
+      "previous_rgb": [
+        253,
+        243,
+        237
+      ]
+    },
+    {
+      "index": 8,
+      "name": "짙은 빨강",
+      "hex": "#762b24",
+      "rgb": [
+        118,
+        43,
+        36
+      ],
+      "previous_rgb": [
+        130,
+        25,
+        21
+      ]
+    },
+    {
+      "index": 9,
+      "name": "붉은 그림자",
+      "hex": "#994d42",
+      "rgb": [
+        153,
+        77,
+        66
+      ],
+      "previous_rgb": [
+        165,
+        66,
+        54
+      ]
+    },
+    {
+      "index": 10,
+      "name": "피부 그림자",
+      "hex": "#a46c5f",
+      "rgb": [
+        164,
+        108,
+        95
+      ],
+      "previous_rgb": [
+        171,
+        104,
+        89
+      ]
+    },
+    {
+      "index": 11,
+      "name": "산호색",
+      "hex": "#d18779",
+      "rgb": [
+        209,
+        135,
+        121
+      ],
+      "previous_rgb": [
+        221,
+        128,
+        111
+      ]
+    },
+    {
+      "index": 12,
+      "name": "살구 분홍",
+      "hex": "#e69989",
+      "rgb": [
+        230,
+        153,
+        137
+      ],
+      "previous_rgb": [
+        243,
+        145,
+        126
+      ]
+    },
+    {
+      "index": 13,
+      "name": "피부 중간색",
+      "hex": "#efaf9e",
+      "rgb": [
+        239,
+        175,
+        158
+      ],
+      "previous_rgb": [
+        248,
+        171,
+        150
+      ]
+    },
+    {
+      "index": 14,
+      "name": "밝은 피부",
+      "hex": "#f5c1af",
+      "rgb": [
+        245,
+        193,
+        175
+      ],
+      "previous_rgb": [
+        251,
+        190,
+        170
+      ]
+    },
+    {
+      "index": 15,
+      "name": "피부 기본색",
+      "hex": "#fad6c3",
+      "rgb": [
+        250,
+        214,
+        195
+      ],
+      "previous_rgb": [
+        253,
+        213,
+        192
+      ]
+    },
+    {
+      "index": 16,
+      "name": "짙은 갈색",
+      "hex": "#55291b",
+      "rgb": [
+        85,
+        41,
+        27
+      ],
+      "previous_rgb": [
+        90,
+        37,
+        20
+      ]
+    },
+    {
+      "index": 17,
+      "name": "갈색",
+      "hex": "#7c492e",
+      "rgb": [
+        124,
+        73,
+        46
+      ],
+      "previous_rgb": [
+        131,
+        69,
+        34
+      ]
+    },
+    {
+      "index": 18,
+      "name": "황갈색",
+      "hex": "#ae6b42",
+      "rgb": [
+        174,
+        107,
+        66
+      ],
+      "previous_rgb": [
+        186,
+        99,
+        41
+      ]
+    },
+    {
+      "index": 19,
+      "name": "금색",
+      "hex": "#e3ad60",
+      "rgb": [
+        227,
+        173,
+        96
+      ],
+      "previous_rgb": [
+        240,
+        168,
+        47
+      ]
+    },
+    {
+      "index": 20,
+      "name": "주황",
+      "hex": "#e4a46c",
+      "rgb": [
+        228,
+        164,
+        108
+      ],
+      "previous_rgb": [
+        241,
+        158,
+        79
+      ]
+    },
+    {
+      "index": 21,
+      "name": "노랑",
+      "hex": "#f7d789",
+      "rgb": [
+        247,
+        215,
+        137
+      ],
+      "previous_rgb": [
+        255,
+        213,
+        107
+      ]
+    },
+    {
+      "index": 22,
+      "name": "빨강",
+      "hex": "#bf5a4e",
+      "rgb": [
+        191,
+        90,
+        78
+      ],
+      "previous_rgb": [
+        213,
+        65,
+        54
+      ]
+    },
+    {
+      "index": 23,
+      "name": "장미색",
+      "hex": "#a55865",
+      "rgb": [
+        165,
+        88,
+        101
+      ],
+      "previous_rgb": [
+        177,
+        77,
+        97
+      ]
+    },
+    {
+      "index": 24,
+      "name": "짙은 초록",
+      "hex": "#406942",
+      "rgb": [
+        64,
+        105,
+        66
+      ],
+      "previous_rgb": [
+        56,
+        107,
+        59
+      ]
+    },
+    {
+      "index": 25,
+      "name": "초록",
+      "hex": "#8fc26c",
+      "rgb": [
+        143,
+        194,
+        108
+      ],
+      "previous_rgb": [
+        128,
+        200,
+        69
+      ]
+    },
+    {
+      "index": 26,
+      "name": "청회색",
+      "hex": "#567d95",
+      "rgb": [
+        86,
+        125,
+        149
+      ],
+      "previous_rgb": [
+        80,
+        126,
+        153
+      ]
+    },
+    {
+      "index": 27,
+      "name": "파랑",
+      "hex": "#609dcc",
+      "rgb": [
+        96,
+        157,
+        204
+      ],
+      "previous_rgb": [
+        76,
+        158,
+        217
+      ]
+    },
+    {
+      "index": 28,
+      "name": "남색",
+      "hex": "#2c3d6a",
+      "rgb": [
+        44,
+        61,
+        106
+      ],
+      "previous_rgb": [
+        40,
+        59,
+        115
+      ]
+    },
+    {
+      "index": 29,
+      "name": "짙은 보라",
+      "hex": "#493359",
+      "rgb": [
+        73,
+        51,
+        89
+      ],
+      "previous_rgb": [
+        75,
+        49,
+        94
+      ]
+    },
+    {
+      "index": 30,
+      "name": "보라",
+      "hex": "#846aa9",
+      "rgb": [
+        132,
+        106,
+        169
+      ],
+      "previous_rgb": [
+        135,
+        101,
+        181
+      ]
+    },
+    {
+      "index": 31,
+      "name": "분홍",
+      "hex": "#db93a9",
+      "rgb": [
+        219,
+        147,
+        169
+      ],
+      "previous_rgb": [
+        229,
+        140,
+        168
+      ]
+    }
+  ],
+  "required_basic_colors": {
+    "빨강": 22,
+    "주황": 20,
+    "노랑": 21,
+    "초록": 25,
+    "파랑": 27,
+    "남색": 28,
+    "보라": 30,
+    "검정": 0,
+    "흰색": 7
+  },
+  "policy": "Use the same32 palette for both characters; keep the nine basic hue families.",
+  "method": "Start from folder16. Preserve OKLab lightness and hue. Compress chroma globally as C/(1+2.2*C), except neutral C<=0.025. No white blend or lightness lift."
+}

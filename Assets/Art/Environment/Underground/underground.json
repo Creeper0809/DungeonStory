@@ -1,0 +1,179 @@
+{
+  "sprites": [
+    {
+      "name": "wall-0",
+      "x": 2,
+      "y": 446,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "wall-1",
+      "x": 70,
+      "y": 446,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "wall-2",
+      "x": 138,
+      "y": 446,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "wall-3",
+      "x": 206,
+      "y": 446,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "wall-4",
+      "x": 274,
+      "y": 446,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "wall-5",
+      "x": 342,
+      "y": 446,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "wall-6",
+      "x": 410,
+      "y": 446,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "wall-7",
+      "x": 2,
+      "y": 378,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "name": "floor-0",
+      "x": 70,
+      "y": 414,
+      "width": 64,
+      "height": 28
+    },
+    {
+      "name": "floor-1",
+      "x": 138,
+      "y": 414,
+      "width": 64,
+      "height": 28
+    },
+    {
+      "name": "floor-2",
+      "x": 206,
+      "y": 414,
+      "width": 64,
+      "height": 28
+    },
+    {
+      "name": "floor-3",
+      "x": 274,
+      "y": 414,
+      "width": 64,
+      "height": 28
+    },
+    {
+      "name": "crag-0",
+      "x": 342,
+      "y": 417,
+      "width": 56,
+      "height": 25
+    },
+    {
+      "name": "stalactite-0",
+      "x": 402,
+      "y": 385,
+      "width": 64,
+      "height": 57
+    },
+    {
+      "name": "crag-1",
+      "x": 2,
+      "y": 349,
+      "width": 56,
+      "height": 25
+    },
+    {
+      "name": "stalactite-1",
+      "x": 62,
+      "y": 317,
+      "width": 64,
+      "height": 57
+    },
+    {
+      "name": "crag-2",
+      "x": 130,
+      "y": 349,
+      "width": 56,
+      "height": 25
+    },
+    {
+      "name": "stalactite-2",
+      "x": 190,
+      "y": 317,
+      "width": 64,
+      "height": 57
+    },
+    {
+      "name": "root-0",
+      "x": 258,
+      "y": 319,
+      "width": 64,
+      "height": 55
+    },
+    {
+      "name": "moss-0",
+      "x": 326,
+      "y": 358,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "name": "wet-moss-0",
+      "x": 382,
+      "y": 358,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "name": "root-1",
+      "x": 438,
+      "y": 319,
+      "width": 64,
+      "height": 55
+    },
+    {
+      "name": "moss-1",
+      "x": 2,
+      "y": 297,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "name": "wet-moss-1",
+      "x": 58,
+      "y": 297,
+      "width": 52,
+      "height": 16
+    },
+    {
+      "name": "shelf-fungus",
+      "x": 114,
+      "y": 285,
+      "width": 47,
+      "height": 28
+    }
+  ]
+}

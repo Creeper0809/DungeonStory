@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac305a2f84047eebbbdb7b02517a608, type: 3}
+  m_Name: Filthy
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentDistressSO
+  id: distress:hygiene-critical
+  displayName: "\uBAB8\uC774 \uB354\uB7EC\uC6C0"
+  signal: {fileID: 11400000, guid: 07ee3ee7e097c864cbfb19d58e32b622, type: 2}
+  unmetAt: 0.85
+  severeAt: 0.85
+  recoveredAt: 0.1
+  secondsPerEvent: 30
+  durationSeconds: 120
+  moodLoss: 0
+  stackLimit: 1
+  recoveryActivity: {fileID: 11400000, guid: 613bec7b71ed81443889c2ed0b7d14ac, type: 2}
+  breakdowns:
+  - {fileID: 11400000, guid: 2b4bc2fcde32c864682cab623bd6c4f5, type: 2}
+  - {fileID: 11400000, guid: bcb715765fa94d946a5788abf9147e10, type: 2}
+  - {fileID: 11400000, guid: 4b142afe4e6f1314c812f220dbfa782d, type: 2}

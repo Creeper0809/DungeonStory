@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a10f4003aac436ebf72b35b257c04bd, type: 3}
+  m_Name: Hunger burden
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.NeedBurdenSO
+  id: burden:hunger
+  need: {fileID: 11400000, guid: 8a584a224308da74981e30462f2473a5, type: 2}
+  satisfactionBelow: 0.2
+  acutePerSecond: 0.04
+  acuteLimit: 4
+  recoveryPerSecond: 0.12
+  permanentAfterSeconds: 90
+  permanentPerSecond: 0.01
+  permanentLimit: 4
+  treatAcute: 0
+  treatLasting: 0

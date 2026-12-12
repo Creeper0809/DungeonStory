@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "body_canvas": [
+    128,
+    128
+  ],
+  "anchor_top_left_px": [
+    55.5,
+    124
+  ],
+  "coordinate_system": "x right, y down; pixel-edge coordinates",
+  "default_visible": false,
+  "hands": {
+    "Hand_far": {
+      "image": "Hands/Hand_far.png",
+      "canvas_image": "Parts/Hand_far.png",
+      "size": [
+        5,
+        8
+      ],
+      "source_crop": [
+        31,
+        69,
+        36,
+        77
+      ],
+      "placement_top_left_px": [
+        28,
+        66
+      ],
+      "wrist_local_px": [
+        2,
+        0
+      ],
+      "wrist_body_px": [
+        30,
+        66
+      ],
+      "sorting": "behind_body",
+      "pose": "original_relaxed_hand",
+      "grip_pose_produced": false
+    },
+    "Hand_near": {
+      "image": "Hands/Hand_near.png",
+      "canvas_image": "Parts/Hand_near.png",
+      "size": [
+        9,
+        8
+      ],
+      "source_crop": [
+        67,
+        72,
+        76,
+        80
+      ],
+      "placement_top_left_px": [
+        69,
+        65
+      ],
+      "wrist_local_px": [
+        1,
+        1
+      ],
+      "wrist_body_px": [
+        70,
+        66
+      ],
+      "sorting": "in_front_of_clothes",
+      "pose": "original_relaxed_hand",
+      "grip_pose_produced": false
+    }
+  },
+  "art_revision": 94
+}

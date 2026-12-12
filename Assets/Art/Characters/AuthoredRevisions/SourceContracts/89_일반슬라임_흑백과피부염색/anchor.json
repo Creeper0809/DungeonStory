@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "asset_id": "ordinary_slime_blob",
+  "reference_scale_body_id": "slim98",
+  "canvas": [
+    128,
+    128
+  ],
+  "sprite_bbox_xyxy": [
+    42,
+    86,
+    100,
+    124
+  ],
+  "sprite_size_px": [
+    58,
+    38
+  ],
+  "anchor_top_left_px": [
+    62.5,
+    124
+  ],
+  "pivot_bottom_left_normalized": [
+    0.48828125,
+    0.03125
+  ],
+  "native_slice_pivot_integer_hint": [
+    62,
+    124
+  ],
+  "native_slice_pivot_residual_px": [
+    0.5,
+    0
+  ],
+  "ground_y_pixel_edge": 124,
+  "offset_px": [
+    0,
+    0
+  ],
+  "placement_baked": true,
+  "body_part_layer_count": 1,
+  "humanoid": false,
+  "animation_frames": 1,
+  "clothing_rig_compatible": false,
+  "palette": "Palettes/grayscale6.json",
+  "source_case": "Generation/blob_v1",
+  "art_revision": 89,
+  "user_appearance_approval": false,
+  "source_art_revision": 88,
+  "palette_purpose": "neutral shading working texture; game color comes from unchanged shared32 fixed colors and shared48 dyes",
+  "eye_layer_count": 1,
+  "skin_dye_tones": 3,
+  "skin_contract": "Dye/skin_contract.json"
+}

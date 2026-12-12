@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f045339c51154cb28ba58296d0de9099, type: 3}
+  m_Name: Wound contact illness
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.WoundIllnessSO
+  id: illness:hygiene-wound-contact
+  label: "\uC704\uC0DD \uC0C1\uCC98 \uAC10\uC5FC"
+  affectedCapacity: {fileID: 11400000, guid: c683975dc9380fe42bb3d97cd77c4320, type: 2}
+  recoveryPerformance: {fileID: 11400000, guid: 90bde8a51522b1f4fa33ce1d2911a855, type: 2}
+  trigger: {fileID: 11400000, guid: 00f03a4ab67c0404189da6832763a45f, type: 2}
+  capacityFactor: 0.85

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 701be4c7707d488db9ff51acb4757a7c, type: 3}
+  m_Name: Supply economy
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.FortEconomyProfileSO
+  capacity: 64
+  production:
+  - id: elite-weapons
+    inputs: []
+    outputs:
+    - item: {fileID: 11400000, guid: 1424ba8d9320db3488fe4f2a71c3642e, type: 2}
+      units: 1
+    seconds: 600
+    target: 8
+    recruitment: {fileID: 0}
+    manpower: 0
+  - id: siege-weapons
+    inputs: []
+    outputs:
+    - item: {fileID: 11400000, guid: c45e660ecd2a0f84886f6cc645644393, type: 2}
+      units: 1
+    seconds: 900
+    target: 4
+    recruitment: {fileID: 0}
+    manpower: 0

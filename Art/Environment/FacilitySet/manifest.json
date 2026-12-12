@@ -1,0 +1,1377 @@
+{
+  "definitions": 50,
+  "uniqueArtSets": 49,
+  "paletteViolations": [],
+  "alpha": "binary 0/255",
+  "sourceActorPixelsPreserved": true,
+  "nativeCanvas": [
+    192,
+    160
+  ],
+  "integration": "Art only; placement footprint, pivots and runtime layer binding require Unity integration.",
+  "facilities": [
+    {
+      "id": "water-purifier",
+      "name": "정수기",
+      "sourceAsset": "Assets/Settings/World/WaterCycle/Water purifier.asset",
+      "artKey": "water-purifier",
+      "group": "water",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/water-purifier/body.png",
+        "activity": "sprites/water-purifier/activity.png"
+      },
+      "preview": "sprites/water-purifier/active.png"
+    },
+    {
+      "id": "shore-water-collector",
+      "name": "물 채집대",
+      "sourceAsset": "Assets/Settings/World/WaterCycle/Shore collector.asset",
+      "artKey": "shore-water-collector",
+      "group": "water",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": true,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/shore-water-collector/body.png",
+        "activity": "sprites/shore-water-collector/activity.png"
+      },
+      "preview": "sprites/shore-water-collector/active.png"
+    },
+    {
+      "id": "water-boiling-stove",
+      "name": "물 끓임 화덕",
+      "sourceAsset": "Assets/Settings/World/WaterCycle/Boiling stove.asset",
+      "artKey": "water-boiling-stove",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/water-boiling-stove/body.png",
+        "activity": "sprites/water-boiling-stove/activity.png",
+        "foreground": "sprites/water-boiling-stove/foreground.png"
+      },
+      "preview": "sprites/water-boiling-stove/active.png"
+    },
+    {
+      "id": "area-lamp",
+      "name": "구역등",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/AreaLamp.asset",
+      "artKey": "area-lamp",
+      "group": "utilities",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": null,
+      "mount": "ceiling",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/area-lamp/body.png",
+        "activity": "sprites/area-lamp/activity.png"
+      },
+      "preview": "sprites/area-lamp/active.png"
+    },
+    {
+      "id": "drainage-pump",
+      "name": "배수펌프",
+      "sourceAsset": "Assets/Settings/World/Drainage/Drainage pump.asset",
+      "artKey": "drainage-pump",
+      "group": "water",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/drainage-pump/body.png",
+        "activity": "sprites/drainage-pump/activity.png"
+      },
+      "preview": "sprites/drainage-pump/active.png"
+    },
+    {
+      "id": "drainage-outlet",
+      "name": "배출구",
+      "sourceAsset": "Assets/Settings/World/Drainage/Drainage outlet.asset",
+      "artKey": "drainage-outlet",
+      "group": "water",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/drainage-outlet/body.png",
+        "activity": "sprites/drainage-outlet/activity.png"
+      },
+      "preview": "sprites/drainage-outlet/active.png"
+    },
+    {
+      "id": "bed",
+      "name": "침대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Bed.asset",
+      "artKey": "bed",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/bed/body.png",
+        "foreground": "sprites/bed/foreground.png",
+        "occupiedForeground": "sprites/bed/occupiedForeground.png"
+      },
+      "preview": "sprites/bed/active.png"
+    },
+    {
+      "id": "commons-table",
+      "name": "공용 식탁",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/CommonsTable.asset",
+      "artKey": "commons-table",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/commons-table/body.png"
+      },
+      "preview": "sprites/commons-table/active.png"
+    },
+    {
+      "id": "demo-terrain-pump",
+      "name": "취수 펌프",
+      "sourceAsset": "Assets/Settings/World/Demo/NaturalTerrain/TerrainPump.asset",
+      "artKey": "demo-terrain-pump",
+      "group": "water",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/demo-terrain-pump/body.png",
+        "activity": "sprites/demo-terrain-pump/activity.png"
+      },
+      "preview": "sprites/demo-terrain-pump/active.png"
+    },
+    {
+      "id": "demo-site-extractor",
+      "name": "광맥 추출기",
+      "sourceAsset": "Assets/Settings/World/Demo/NaturalTerrain/SiteExtractor.asset",
+      "artKey": "ore-extractor",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/ore-extractor/body.png",
+        "contents": "sprites/ore-extractor/contents.png",
+        "activity": "sprites/ore-extractor/activity.png"
+      },
+      "preview": "sprites/ore-extractor/active.png"
+    },
+    {
+      "id": "demo-start-storage",
+      "name": "보관 창고",
+      "sourceAsset": "Assets/Settings/World/Demo/DemoStorage.asset",
+      "artKey": "demo-start-storage",
+      "group": "utilities",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/demo-start-storage/body.png",
+        "contents": "sprites/demo-start-storage/contents.png"
+      },
+      "preview": "sprites/demo-start-storage/active.png"
+    },
+    {
+      "id": "demo-commons-table",
+      "name": "공용 식탁",
+      "sourceAsset": "Assets/Settings/World/Demo/DemoCommons.asset",
+      "artKey": "commons-table",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/commons-table/body.png"
+      },
+      "preview": "sprites/commons-table/active.png"
+    },
+    {
+      "id": "medicine-cabinet",
+      "name": "약품 수령함",
+      "sourceAsset": "Assets/Settings/World/HealthExpansion/Medicine cabinet.asset",
+      "artKey": "medicine-cabinet",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/medicine-cabinet/body.png",
+        "contents": "sprites/medicine-cabinet/contents.png"
+      },
+      "preview": "sprites/medicine-cabinet/active.png"
+    },
+    {
+      "id": "burst-turret",
+      "name": "연발 포탑",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Burst turret.asset",
+      "artKey": "burst-turret",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/burst-turret/body.png",
+        "activity": "sprites/burst-turret/activity.png"
+      },
+      "preview": "sprites/burst-turret/active.png"
+    },
+    {
+      "id": "burst-entry-trap",
+      "name": "연발 입구 함정",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Burst entry trap.asset",
+      "artKey": "burst-entry-trap",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/burst-entry-trap/body.png",
+        "activity": "sprites/burst-entry-trap/activity.png"
+      },
+      "preview": "sprites/burst-entry-trap/active.png"
+    },
+    {
+      "id": "buffet-counter",
+      "name": "뷔페 배식대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Buffet counter.asset",
+      "artKey": "buffet-counter",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/buffet-counter/body.png",
+        "contents": "sprites/buffet-counter/contents.png"
+      },
+      "preview": "sprites/buffet-counter/active.png"
+    },
+    {
+      "id": "dungeon-core",
+      "name": "던전 핵",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Dungeon core.asset",
+      "artKey": "dungeon-core",
+      "group": "utilities",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/dungeon-core/body.png",
+        "activity": "sprites/dungeon-core/activity.png"
+      },
+      "preview": "sprites/dungeon-core/active.png"
+    },
+    {
+      "id": "drinking-tank",
+      "name": "식수통",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/DrinkingTank.asset",
+      "artKey": "drinking-tank",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/drinking-tank/body.png",
+        "activity": "sprites/drinking-tank/activity.png"
+      },
+      "preview": "sprites/drinking-tank/active.png"
+    },
+    {
+      "id": "double-bed",
+      "name": "더블 침대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Double bed.asset",
+      "artKey": "double-bed",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/double-bed/body.png",
+        "contents": "sprites/double-bed/contents.png",
+        "foreground": "sprites/double-bed/foreground.png",
+        "occupiedForeground": "sprites/double-bed/occupiedForeground.png"
+      },
+      "preview": "sprites/double-bed/active.png"
+    },
+    {
+      "id": "wooden-fire-cabinet",
+      "name": "목재 보관함",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Fire/Wooden cabinet.asset",
+      "artKey": "wooden-fire-cabinet",
+      "group": "utilities",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/wooden-fire-cabinet/body.png",
+        "contents": "sprites/wooden-fire-cabinet/contents.png"
+      },
+      "preview": "sprites/wooden-fire-cabinet/active.png"
+    },
+    {
+      "id": "water-sprinkler",
+      "name": "스프링클러",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Fire/Water sprinkler head.asset",
+      "artKey": "water-sprinkler",
+      "group": "water",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": null,
+      "mount": "ceiling",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/water-sprinkler/body.png",
+        "activity": "sprites/water-sprinkler/activity.png"
+      },
+      "preview": "sprites/water-sprinkler/active.png"
+    },
+    {
+      "id": "soil-planter",
+      "name": "토양 재배대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Cultivation/Soil planter.asset",
+      "artKey": "soil-planter",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/soil-planter/body.png",
+        "contents": "sprites/soil-planter/contents.png"
+      },
+      "preview": "sprites/soil-planter/active.png"
+    },
+    {
+      "id": "entry-trap",
+      "name": "입구 함정",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Entry trap.asset",
+      "artKey": "entry-trap",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/entry-trap/body.png",
+        "activity": "sprites/entry-trap/activity.png"
+      },
+      "preview": "sprites/entry-trap/active.png"
+    },
+    {
+      "id": "room-cooler",
+      "name": "방 냉각기",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Cultivation/Room cooler.asset",
+      "artKey": "room-cooler",
+      "group": "utilities",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/room-cooler/body.png",
+        "activity": "sprites/room-cooler/activity.png"
+      },
+      "preview": "sprites/room-cooler/active.png"
+    },
+    {
+      "id": "mushroom-bed",
+      "name": "버섯 재배대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Cultivation/Mushroom bed.asset",
+      "artKey": "mushroom-bed",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/mushroom-bed/body.png",
+        "contents": "sprites/mushroom-bed/contents.png"
+      },
+      "preview": "sprites/mushroom-bed/active.png"
+    },
+    {
+      "id": "irrigated-planter",
+      "name": "관개 재배대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Cultivation/Irrigated planter.asset",
+      "artKey": "irrigated-planter",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/irrigated-planter/body.png",
+        "contents": "sprites/irrigated-planter/contents.png",
+        "activity": "sprites/irrigated-planter/activity.png"
+      },
+      "preview": "sprites/irrigated-planter/active.png"
+    },
+    {
+      "id": "food-disposal",
+      "name": "음식물 처리기",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Cultivation/Food disposal.asset",
+      "artKey": "food-disposal",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/food-disposal/body.png",
+        "contents": "sprites/food-disposal/contents.png",
+        "activity": "sprites/food-disposal/activity.png"
+      },
+      "preview": "sprites/food-disposal/active.png"
+    },
+    {
+      "id": "wood-generator",
+      "name": "목재 발전기",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/WoodGenerator.asset",
+      "artKey": "wood-generator",
+      "group": "utilities",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/wood-generator/body.png",
+        "contents": "sprites/wood-generator/contents.png",
+        "activity": "sprites/wood-generator/activity.png"
+      },
+      "preview": "sprites/wood-generator/active.png"
+    },
+    {
+      "id": "wired-worklight",
+      "name": "유선 작업등",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Wired worklight.asset",
+      "artKey": "wired-worklight",
+      "group": "utilities",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": null,
+      "mount": "ceiling",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/wired-worklight/body.png",
+        "activity": "sprites/wired-worklight/activity.png"
+      },
+      "preview": "sprites/wired-worklight/active.png"
+    },
+    {
+      "id": "watch-turret",
+      "name": "감시 포탑",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Watch turret.asset",
+      "artKey": "watch-turret",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/watch-turret/body.png",
+        "activity": "sprites/watch-turret/activity.png"
+      },
+      "preview": "sprites/watch-turret/active.png"
+    },
+    {
+      "id": "washbasin",
+      "name": "세면대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Washbasin.asset",
+      "artKey": "washbasin",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/washbasin/body.png",
+        "activity": "sprites/washbasin/activity.png"
+      },
+      "preview": "sprites/washbasin/active.png"
+    },
+    {
+      "id": "unattended-buffet",
+      "name": "무인 뷔페",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Unattended buffet.asset",
+      "artKey": "unattended-buffet",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/unattended-buffet/body.png",
+        "contents": "sprites/unattended-buffet/contents.png",
+        "foreground": "sprites/unattended-buffet/foreground.png"
+      },
+      "preview": "sprites/unattended-buffet/active.png"
+    },
+    {
+      "id": "trap:thermal-spray",
+      "name": "열 분사 함정",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Traps/Tunable thermal spray.asset",
+      "artKey": "trap-thermal-spray",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/trap-thermal-spray/body.png",
+        "activity": "sprites/trap-thermal-spray/activity.png"
+      },
+      "preview": "sprites/trap-thermal-spray/active.png"
+    },
+    {
+      "id": "trap:stone-frame",
+      "name": "돌틀 함정",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Traps/Tunable stone trap.asset",
+      "artKey": "trap-stone-frame",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/trap-stone-frame/body.png",
+        "activity": "sprites/trap-stone-frame/activity.png"
+      },
+      "preview": "sprites/trap-stone-frame/active.png"
+    },
+    {
+      "id": "toilet",
+      "name": "화장실",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Toilet.asset",
+      "artKey": "toilet",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/toilet/body.png"
+      },
+      "preview": "sprites/toilet/active.png"
+    },
+    {
+      "id": "medical-bed",
+      "name": "병상",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Medical bed.asset",
+      "artKey": "medical-bed",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/medical-bed/body.png",
+        "foreground": "sprites/medical-bed/foreground.png",
+        "occupiedForeground": "sprites/medical-bed/occupiedForeground.png"
+      },
+      "preview": "sprites/medical-bed/active.png"
+    },
+    {
+      "id": "staffed-smelting-kiln",
+      "name": "작업자 제련로",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Staffed smelting kiln.asset",
+      "artKey": "staffed-smelting-kiln",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/staffed-smelting-kiln/body.png",
+        "contents": "sprites/staffed-smelting-kiln/contents.png",
+        "activity": "sprites/staffed-smelting-kiln/activity.png",
+        "foreground": "sprites/staffed-smelting-kiln/foreground.png"
+      },
+      "preview": "sprites/staffed-smelting-kiln/active.png"
+    },
+    {
+      "id": "smelting-kiln",
+      "name": "제련로",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/SmeltingKiln.asset",
+      "artKey": "smelting-kiln",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/smelting-kiln/body.png",
+        "contents": "sprites/smelting-kiln/contents.png",
+        "activity": "sprites/smelting-kiln/activity.png",
+        "foreground": "sprites/smelting-kiln/foreground.png"
+      },
+      "preview": "sprites/smelting-kiln/active.png"
+    },
+    {
+      "id": "shop-shelf",
+      "name": "진열대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Shop shelf.asset",
+      "artKey": "shop-shelf",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/shop-shelf/body.png",
+        "contents": "sprites/shop-shelf/contents.png"
+      },
+      "preview": "sprites/shop-shelf/active.png"
+    },
+    {
+      "id": "shop-checkout",
+      "name": "계산대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Shop checkout.asset",
+      "artKey": "shop-checkout",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/shop-checkout/body.png",
+        "contents": "sprites/shop-checkout/contents.png"
+      },
+      "preview": "sprites/shop-checkout/active.png"
+    },
+    {
+      "id": "shock-plate",
+      "name": "충격 발판",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Shock plate.asset",
+      "artKey": "shock-plate",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/shock-plate/body.png",
+        "activity": "sprites/shock-plate/activity.png"
+      },
+      "preview": "sprites/shock-plate/active.png"
+    },
+    {
+      "id": "room-guard",
+      "name": "방 경비 장치",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Room guard.asset",
+      "artKey": "room-guard",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": null,
+      "mount": "ceiling",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/room-guard/body.png",
+        "activity": "sprites/room-guard/activity.png"
+      },
+      "preview": "sprites/room-guard/active.png"
+    },
+    {
+      "id": "room-discharge-trap",
+      "name": "방 배출 함정",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Room discharge trap.asset",
+      "artKey": "room-discharge-trap",
+      "group": "defense",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/room-discharge-trap/body.png",
+        "activity": "sprites/room-discharge-trap/activity.png"
+      },
+      "preview": "sprites/room-discharge-trap/active.png"
+    },
+    {
+      "id": "restaurant-kitchen",
+      "name": "식당 주방",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Restaurant kitchen.asset",
+      "artKey": "restaurant-kitchen",
+      "group": "shops",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/restaurant-kitchen/body.png",
+        "contents": "sprites/restaurant-kitchen/contents.png",
+        "activity": "sprites/restaurant-kitchen/activity.png",
+        "foreground": "sprites/restaurant-kitchen/foreground.png"
+      },
+      "preview": "sprites/restaurant-kitchen/active.png"
+    },
+    {
+      "id": "tailoring-workbench",
+      "name": "재봉 작업대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Outfitting/Tailoring workbench.asset",
+      "artKey": "tailoring-workbench",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/tailoring-workbench/body.png",
+        "contents": "sprites/tailoring-workbench/contents.png"
+      },
+      "preview": "sprites/tailoring-workbench/active.png"
+    },
+    {
+      "id": "research-bench",
+      "name": "연구대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Research bench.asset",
+      "artKey": "research-bench",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/research-bench/body.png",
+        "contents": "sprites/research-bench/contents.png",
+        "activity": "sprites/research-bench/activity.png"
+      },
+      "preview": "sprites/research-bench/active.png"
+    },
+    {
+      "id": "blacksmith-workbench",
+      "name": "대장장이 작업대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Outfitting/Blacksmith workbench.asset",
+      "artKey": "blacksmith-workbench",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/blacksmith-workbench/body.png",
+        "contents": "sprites/blacksmith-workbench/contents.png",
+        "activity": "sprites/blacksmith-workbench/activity.png"
+      },
+      "preview": "sprites/blacksmith-workbench/active.png"
+    },
+    {
+      "id": "quest:dining-table",
+      "name": "장식 식탁",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Quests/Quest dining table.asset",
+      "artKey": "decorated-table",
+      "group": "living",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/decorated-table/body.png",
+        "contents": "sprites/decorated-table/contents.png"
+      },
+      "preview": "sprites/decorated-table/active.png"
+    },
+    {
+      "id": "quest:furnishing-bench",
+      "name": "장식품 작업대",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Quests/Furnishing workbench.asset",
+      "artKey": "quest-furnishing-bench",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/quest-furnishing-bench/body.png",
+        "contents": "sprites/quest-furnishing-bench/contents.png"
+      },
+      "preview": "sprites/quest-furnishing-bench/active.png"
+    },
+    {
+      "id": "prison-workshop",
+      "name": "포로 작업장",
+      "sourceAsset": "Assets/Settings/World/SandboxContent/Prison workshop.asset",
+      "artKey": "prison-workshop",
+      "group": "production",
+      "canvasPixels": [
+        192,
+        160
+      ],
+      "floorBaselinePixelY": 160,
+      "mount": "floor",
+      "sourceCellOffsets": [
+        [
+          0,
+          0
+        ]
+      ],
+      "legacyDefinition": false,
+      "unityImported": false,
+      "layers": {
+        "body": "sprites/prison-workshop/body.png",
+        "contents": "sprites/prison-workshop/contents.png"
+      },
+      "preview": "sprites/prison-workshop/active.png"
+    }
+  ]
+}

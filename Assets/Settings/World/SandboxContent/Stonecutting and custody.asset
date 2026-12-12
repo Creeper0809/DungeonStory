@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 966f70c6c34e42afa1f9cc4e158aa012, type: 3}
+  m_Name: Stonecutting and custody
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityPrisonSO
+  places: 2
+  interviewsForConsent: 2
+  interviewInterval: 2
+  workSeconds: 3
+  surrenderHealth: 0.5
+  monsterForm: {fileID: 11400000, guid: 210f916e9998f1a4792e66dba1fc1979, type: 2}
+  inputs:
+  - item: {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
+    units: 1
+  product:
+    item: {fileID: 11400000, guid: a03384e3e4ad6c645a73f2619e4f7d8f, type: 2}
+    units: 1
+  workPerformance: {fileID: 11400000, guid: 771230edf264363488629c8cc5414211, type: 2}
+  carryPerformance: {fileID: 11400000, guid: 3a0fa9bd68f0dd94fbf742f7767bb5b5, type: 2}
+  secondaryWorkSkill: {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}

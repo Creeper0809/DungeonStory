@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b551cb999d584574bdc47bd1aaacb75a, type: 3}
+  m_Name: Campaign
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.CampaignScenarioSO
+  map: {fileID: 11400000, guid: 8cc053181e6aa144ab724e411e119d5a, type: 2}
+  sources:
+  - {fileID: 11400000, guid: a98c05c34ccb9d7409d6d2bb05541264, type: 2}
+  - {fileID: 11400000, guid: 722578f4cedf81043a97477f972dec5d, type: 2}
+  - {fileID: 11400000, guid: f7a0f9c13d011094c9d95b7822a7ea1f, type: 2}
+  - {fileID: 11400000, guid: 12cb567fbdae5714ba73bca2236dcd6f, type: 2}
+  effects:
+  - {fileID: 11400000, guid: 94c8703386d45b541880c3ab0ca7cba2, type: 2}
+  goals:
+  - {fileID: 11400000, guid: 6ef880f7f64e7284a85a7cf32c1b4f7c, type: 2}
+  pacing: {fileID: 11400000, guid: 91c8ebc8b4baaa243b038dacb733dab7, type: 2}
+  firstRaid: {fileID: 11400000, guid: 221347a55e63e93409b58f345de37f63, type: 2}
+  awareness: {fileID: 11400000, guid: 3d6dddf72d190db4bba843ae0f57949a, type: 2}

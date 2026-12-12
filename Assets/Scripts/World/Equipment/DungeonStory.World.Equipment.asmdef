@@ -1,0 +1,12 @@
+{
+  "name": "DungeonStory.World.Equipment",
+  "rootNamespace": "DungeonStory.World.Equipment",
+  "references": [
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Hauling",
+    "DungeonStory.World.Combat"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

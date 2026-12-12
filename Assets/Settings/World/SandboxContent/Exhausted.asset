@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac305a2f84047eebbbdb7b02517a608, type: 3}
+  m_Name: Exhausted
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentDistressSO
+  id: distress:sleep-critical
+  displayName: "\uD0C8\uC9C4\uD560 \uB9CC\uD07C \uD53C\uACE4\uD568"
+  signal: {fileID: 11400000, guid: 30b694f3fc9b69345a6dbc3ed35f6b1c, type: 2}
+  unmetAt: 0.85
+  severeAt: 0.85
+  recoveredAt: 0.1
+  secondsPerEvent: 30
+  durationSeconds: 120
+  moodLoss: 0.07000001
+  stackLimit: 1
+  recoveryActivity: {fileID: 11400000, guid: e05c025f1987ef44b90e0019361013fd, type: 2}
+  breakdowns:
+  - {fileID: 11400000, guid: b979ffce17889244d878a3865b4ab185, type: 2}
+  - {fileID: 11400000, guid: 5a91769b64af67e459fad0b401cd1472, type: 2}
+  - {fileID: 11400000, guid: 0122ba623bf42aa4ba2fde927a2a2a06, type: 2}

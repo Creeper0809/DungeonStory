@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "species": {
+    "human": "Species/human.json",
+    "goblin": "Species/goblin.json"
+  },
+  "canvas": [
+    128,
+    128
+  ],
+  "foot_anchor": [
+    55.5,
+    124
+  ],
+  "body_source": "Shared/Base/Body.png",
+  "clothing_offset": [
+    0,
+    0
+  ]
+}

@@ -51,10 +51,10 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Grid/Building/GridBuildingRuntime.cs`
-- `Assets/Scripts/Services/Grid/Building/ConstructionSite.cs`
-- `Assets/Scripts/Services/Grid/Building/ConstructionSafetyPlanner.cs`
-- `Assets/Scripts/Services/Buildings/SO/BuildingSO.cs`
-- `Assets/Scripts/Services/Buildings/Abilities/BuildingAbility.cs`
-- `Assets/Scripts/Models/Rooms/Core/RoomDetectionDomain.cs`
-- `Assets/Scripts/Models/Rooms/Core/RoomStateRestore.cs`
+- `Assets/Scripts/old/Services/Grid/Building/GridBuildingRuntime.cs`
+- `Assets/Scripts/old/Services/Grid/Building/ConstructionSite.cs`
+- `Assets/Scripts/old/Services/Grid/Building/ConstructionSafetyPlanner.cs`
+- `Assets/Scripts/old/Services/Buildings/SO/BuildingSO.cs`
+- `Assets/Scripts/old/Services/Buildings/Abilities/BuildingAbility.cs`
+- `Assets/Scripts/old/Models/Rooms/Core/RoomDetectionDomain.cs`
+- `Assets/Scripts/old/Models/Rooms/Core/RoomStateRestore.cs`

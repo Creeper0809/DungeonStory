@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdffa0dfe41142aab45a01dd8bba7945, type: 3}
+  m_Name: Restaurant kitchen
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
+  id: restaurant-kitchen
+  displayName: "\uC870\uB9AC\uB300"
+  buildCategory: "\uC601\uC5C5"
+  showInBuildMenu: 1
+  cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  - {x: 0, y: 1}
+  - {x: 1, y: 1}
+  - {x: 2, y: 1}
+  portCells: []
+  layer: 0
+  support: 1
+  providesSupport: 0
+  blocksMovement: 0
+  requiresEnclosedRoom: 0
+  allowsWaterPlacement: 0
+  minimumSaleCondition: 0.8
+  buildSeconds: 1
+  materials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 2
+  stages: []
+  buildConditions: []
+  features:
+  - {fileID: 11400000, guid: 122d86bd4d5d4e74856ae2cce4bcae35, type: 2}
+  - {fileID: 11400000, guid: 709d244c25dc45c4a02682aaaf00c60e, type: 2}
+  - {fileID: 11400000, guid: 648bd4421d3636548aa89445344ae335, type: 2}
+  - {fileID: 11400000, guid: eccf3628bb0bdd44f9e63e7713a6ee4d, type: 2}
+  - {fileID: 11400000, guid: fb5243a980865ed44a3ca0962c1a7962, type: 2}
+  - {fileID: 11400000, guid: cc0dbd45abddadd47a471f15e5671273, type: 2}
+  - {fileID: 11400000, guid: 841e02a0354e445bb0559fb5c9eaf410, type: 2}
+  - {fileID: 11400000, guid: 4d14a88aa3064ee5b6cc1c7c2f55ba10, type: 2}
+  - {fileID: 11400000, guid: df18edb6ce912c845a498fbc6642c8dd, type: 2}
+  - {fileID: 11400000, guid: b9b6bf3396b072745a9e3a2a98debbd5, type: 2}
+  - {fileID: 11400000, guid: 8c11549610a4841449467f8bd47d59f7, type: 2}
+  - {fileID: 11400000, guid: f391984fb01365841b543e4ae1b75d03, type: 2}
+  - {fileID: 11400000, guid: daf472c0fa79cb1479159aa93c52b662, type: 2}
+  - {fileID: 11400000, guid: b28d2aa2e3dcbe540822c524e7f82ae4, type: 2}
+  - {fileID: 11400000, guid: bcfc22e70dc390a4b874005c2bf44ebf, type: 2}
+  - {fileID: 11400000, guid: de6a5383b0fecf346a0c0020dfba5ace, type: 2}
+  productionStaffing: 0

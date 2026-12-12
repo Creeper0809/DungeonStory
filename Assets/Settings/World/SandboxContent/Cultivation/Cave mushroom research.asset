@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab686dc0f8904973b04b954b1ea8a0bb, type: 3}
+  m_Name: Cave mushroom research
+  m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
+  id: cultivar:cave-mushroom
+  label: "\uB3D9\uAD74\uBC84\uC12F \uC7AC\uBC30"
+  requiredWork: 60
+  prerequisites: []
+  unlockedFacilities: []
+  unlockedRecipes: []
+  samples:
+  - item: {fileID: 11400000, guid: 0744d84e91872f149a3bcfcaf4f3fbf9, type: 2}
+    units: 1
+  stationTags:
+  - {fileID: 11400000, guid: e5278367546bb4e47955a5f3178d955b, type: 2}
+  materialSubmission: 0
+  sample: {fileID: 0}
+  sampleCount: 0

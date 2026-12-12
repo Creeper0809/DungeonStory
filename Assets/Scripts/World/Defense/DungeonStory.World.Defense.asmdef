@@ -1,0 +1,13 @@
+{
+  "name": "DungeonStory.World.Defense",
+  "rootNamespace": "DungeonStory.World.Industry",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Combat"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

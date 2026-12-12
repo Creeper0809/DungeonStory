@@ -51,11 +51,11 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Character/Work/WorkExecutionRegistry.cs`
-- `Assets/Scripts/Services/Character/Work/WorkTargetSelector.cs`
-- `Assets/Scripts/Services/Character/Work/WorkTaskExecutor.cs`
-- `Assets/Scripts/Services/Character/Work/WorkOrderAggregateState.cs`
-- `Assets/Scripts/Services/Character/Work/WorkOrderMaterialOutbox.cs`
-- `Assets/Scripts/Models/Work/WorkTypeId.cs`
-- `Assets/Scripts/Models/Work/WorkTargetCandidate.cs`
+- `Assets/Scripts/old/Services/Character/Work/WorkExecutionRegistry.cs`
+- `Assets/Scripts/old/Services/Character/Work/WorkTargetSelector.cs`
+- `Assets/Scripts/old/Services/Character/Work/WorkTaskExecutor.cs`
+- `Assets/Scripts/old/Services/Character/Work/WorkOrderAggregateState.cs`
+- `Assets/Scripts/old/Services/Character/Work/WorkOrderMaterialOutbox.cs`
+- `Assets/Scripts/old/Models/Work/WorkTypeId.cs`
+- `Assets/Scripts/old/Models/Work/WorkTargetCandidate.cs`
 

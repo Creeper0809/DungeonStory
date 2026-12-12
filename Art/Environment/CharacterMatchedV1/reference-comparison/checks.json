@@ -1,0 +1,41 @@
+{
+  "source": "Z:\\01_Project\\01_Aseprite\\작업물_모음\\52_전체의상_공통광원\\Previews\\current_male_legacy128.png",
+  "native_size": [
+    128,
+    128
+  ],
+  "scale": 2,
+  "interpolation": "NEAREST",
+  "source_unchanged": true,
+  "exported_png_verified": true,
+  "placements": [
+    {
+      "placement": "bedroom",
+      "position": [
+        350,
+        292
+      ],
+      "verified_opaque_pixels": 17416,
+      "mismatches": 0
+    },
+    {
+      "placement": "dining",
+      "position": [
+        800,
+        292
+      ],
+      "verified_opaque_pixels": 17416,
+      "mismatches": 0
+    },
+    {
+      "placement": "door",
+      "position": [
+        275,
+        112
+      ],
+      "verified_opaque_pixels": 17416,
+      "mismatches": 0
+    }
+  ],
+  "unity_capture": false
+}

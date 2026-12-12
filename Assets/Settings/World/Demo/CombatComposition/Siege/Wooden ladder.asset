@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8892f61420f1f364b93b89cb16ec5069, type: 3}
+  m_Name: Wooden ladder
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.SiegeClimbSO
+  id: siege:wooden-ladder
+  requiredTool: {fileID: 0}
+  maximumLength: 6
+  secondsPerCell: 6
+  hitPoints: 75
+  materials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    unitsPerCell: 2
+  recoveryMaterials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    unitsPerCell: 1
+  recoverySecondsPerCell: 2
+  traversalCentisecondsPerCell: 120

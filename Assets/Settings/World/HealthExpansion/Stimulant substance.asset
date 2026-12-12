@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003399ff385146dbbbde525deaeb8b27, type: 3}
+  m_Name: Stimulant substance
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodySubstanceSO
+  id: substance:stimulant
+  label: "\uAC01\uC131 \uC131\uBD84"
+  clearancePerSecond: 0.02
+  effectiveDose: 1
+  toxicDose: 4
+  toleranceGainPerSecond: 0.004
+  toleranceRecoveryPerSecond: 0.001
+  dependenceGainPerSecond: 0.003
+  dependenceRecoveryPerSecond: 0.0005
+  immuneResponseFactor: 1
+  withdrawalThreshold: 0.2
+  active:
+  - capacity: {fileID: 11400000, guid: c683975dc9380fe42bb3d97cd77c4320, type: 2}
+    factor: 1.25
+  withdrawal:
+  - capacity: {fileID: 11400000, guid: c683975dc9380fe42bb3d97cd77c4320, type: 2}
+    factor: 0.7
+  toxicity:
+  - capacity: {fileID: 11400000, guid: 92a16e341f2ffcf4a8198ae87a210151, type: 2}
+    factor: 0.5

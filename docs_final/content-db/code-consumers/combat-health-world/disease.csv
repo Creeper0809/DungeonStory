@@ -1,9 +1,9 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-DiseaseDefinitionSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/PopulationHealthRuntime.cs
-DiseaseDefinitionSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-DiseaseDefinitionSO,content-type,,type-reference,services:run,content-loading,structural-type-consumer,Assets/Scripts/Services/Run/V20StoryContentCatalog.cs
-DiseaseDefinitionSO,stable-id,condition:core-corrosion,stable-id-literal,views,player-observation,exact-literal-consumer,Assets/Scripts/Views/UI/CharacterSummaryPopulationPresenter.cs
-DiseaseDefinitionSO,stable-id,disease:blood-wasting,stable-id-literal,services:character,runtime,exact-literal-consumer,Assets/Scripts/Services/Character/PopulationHealthRuntime.cs
-DiseaseDefinitionSO,stable-id,disease:gut-rot,stable-id-literal,services:character,runtime,exact-literal-consumer,Assets/Scripts/Services/Character/PopulationHealthRuntime.cs
-DiseaseDefinitionSO,stable-id,disease:mana-pox,stable-id-literal,services:infrastructure,runtime,exact-literal-consumer,Assets/Scripts/Services/Infrastructure/Rooms/RoomEnvironmentExperienceAdapter.cs
-DiseaseDefinitionSO,stable-id,disease:slime-blight,stable-id-literal,services:character,runtime,exact-literal-consumer,Assets/Scripts/Services/Character/SpeciesRuntime.cs
+DiseaseDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/PopulationHealthRuntime.cs
+DiseaseDefinitionSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+DiseaseDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Run/V20StoryContentCatalog.cs
+DiseaseDefinitionSO,stable-id,condition:core-corrosion,stable-id-literal,old,player-observation,exact-literal-consumer,Assets/Scripts/old/Views/UI/CharacterSummaryPopulationPresenter.cs
+DiseaseDefinitionSO,stable-id,disease:blood-wasting,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Character/PopulationHealthRuntime.cs
+DiseaseDefinitionSO,stable-id,disease:gut-rot,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Character/PopulationHealthRuntime.cs
+DiseaseDefinitionSO,stable-id,disease:mana-pox,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Infrastructure/Rooms/RoomEnvironmentExperienceAdapter.cs
+DiseaseDefinitionSO,stable-id,disease:slime-blight,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Character/SpeciesRuntime.cs

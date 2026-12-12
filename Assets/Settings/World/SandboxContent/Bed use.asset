@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d37761cf23c4578b3039bae22b9eb6a, type: 3}
+  m_Name: Bed use
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentFacilityUseSO
+  facilityTag: {fileID: 11400000, guid: 914465437f5204d4aad0b1b22f5cd250, type: 2}
+  supplyTag: {fileID: 0}
+  need: {fileID: 11400000, guid: 18cd55dbda1e3bb49b4e54e3de5ac5ae, type: 2}
+  usesSleepingPlace: 1
+  reliefPerformance: {fileID: 11400000, guid: 969d5d0c26ef68d49bfbdac5e6f08cd6, type: 2}
+  seconds: 50
+  relief: 0.35
+  emergencyAlternative: 1
+  emergencyKind: 0
+  emergencyBelow: 0.2
+  emergencySeconds: 60
+  emergencyRelief: 0.55
+  emergencyResource: {fileID: 0}
+  emergencyUnits: 1
+  hygiene: {fileID: 11400000, guid: 57233c11ac6b9b847b9915b50c514523, type: 2}
+  hygieneCost: 0.04
+  moodCost: 0.03
+  moodSeconds: 120
+  discomfortLabel: "\uBC14\uB2E5\uC5D0\uC11C \uC7A0"

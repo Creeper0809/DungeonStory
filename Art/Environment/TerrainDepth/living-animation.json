@@ -1,0 +1,22 @@
+{
+  "kind": "Python coordinate-animation art study; not Unity gameplay",
+  "fps": 30,
+  "seconds": 9,
+  "samples": 270,
+  "gifTiming": "30/30/40ms centisecond cadence",
+  "loopBoundaryEqual": true,
+  "palettePreserved": true,
+  "feetAndTreeRootsFixed": true,
+  "camera": "stationary; resource trees share ground coordinates",
+  "effects": [
+    "rigid crown translation",
+    "rigid authored tail translation",
+    "fixed native-pixel fire poses",
+    "rigid rising steam"
+  ],
+  "deformation": false,
+  "scaling": false,
+  "rotation": false,
+  "originalTailRecompositionVerified": true,
+  "runtimePerformanceMeasured": false
+}

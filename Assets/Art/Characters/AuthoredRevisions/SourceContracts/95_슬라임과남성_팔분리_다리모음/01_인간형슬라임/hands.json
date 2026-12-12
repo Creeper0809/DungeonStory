@@ -1,0 +1,52 @@
+{
+  "Hand_far": {
+    "image": "Hands/Hand_far.png",
+    "canvas_image": "Parts/Hand_far.png",
+    "size": [
+      5,
+      8
+    ],
+    "source_crop": null,
+    "placement_top_left_px": [
+      28,
+      66
+    ],
+    "wrist_local_px": [
+      2,
+      0
+    ],
+    "wrist_body_px": [
+      30,
+      66
+    ],
+    "sorting": "behind_body",
+    "pose": "shared_relaxed_hand",
+    "grip_pose_produced": false,
+    "source": "female94 independent hand silhouette adapted to slime ramps"
+  },
+  "Hand_near": {
+    "image": "Hands/Hand_near.png",
+    "canvas_image": "Parts/Hand_near.png",
+    "size": [
+      9,
+      8
+    ],
+    "source_crop": null,
+    "placement_top_left_px": [
+      69,
+      65
+    ],
+    "wrist_local_px": [
+      1,
+      1
+    ],
+    "wrist_body_px": [
+      70,
+      66
+    ],
+    "sorting": "in_front_of_clothes",
+    "pose": "shared_relaxed_hand",
+    "grip_pose_produced": false,
+    "source": "female94 independent hand silhouette adapted to slime ramps"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "palette": "Assets/Art/Characters/Aseprite/shared/Palettes/base32.png",
+  "canvas": [
+    40,
+    40
+  ],
+  "atlas": [
+    120,
+    160
+  ],
+  "light": "upper-left",
+  "outlinePixels": 1,
+  "antialias": false,
+  "quantityVariants": 3,
+  "colorsUsed": 18
+}

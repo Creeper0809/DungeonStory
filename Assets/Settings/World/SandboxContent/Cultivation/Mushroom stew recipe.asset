@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 334cc7bc225943d08e810274c2fc1fc1, type: 3}
+  m_Name: Mushroom stew recipe
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
+  recipeKey: cultivation-mushroom-stew
+  seconds: 5
+  inputs:
+  - item: {fileID: 11400000, guid: c2659fbecd9cb4e4aa63cdcb5b123269, type: 2}
+    units: 2
+  - item: {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+    units: 1
+  outputs:
+  - item: {fileID: 11400000, guid: bfdb4540272551646be9a85a22f4eb27, type: 2}
+    units: 1
+  fluid: {fileID: 0}
+  capturedPollutionMass: 0
+  treatedQuality: {fileID: 0}
+  purificationUnitsPerSecond: 0
+  capturedPollutionCapacity: 0
+  fluidUnits: 0

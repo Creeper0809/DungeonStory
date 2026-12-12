@@ -8,8 +8,8 @@
 
 구현 위치:
 
-- `Assets/Scripts/Services/Foundation/Save/DungeonSaveSections.cs`
-- `Assets/Scripts/Services/Infrastructure/DungeonGameSaveService.cs`
+- `Assets/Scripts/old/Services/Foundation/Save/DungeonSaveSections.cs`
+- `Assets/Scripts/old/Services/Infrastructure/DungeonGameSaveService.cs`
 
 적용된 구조는 Plugin/Registry, 의존 그래프의 위상 정렬, fail-loud validation이다. 새 도메인은 중앙 저장 DTO에 필드를 계속 추가하지 않고 별도 섹션으로 참여한다. 섹션별 버전과 복원 순서를 독립적으로 정의할 수 있고, 중앙 서비스는 구체 도메인 형식을 몰라도 전체 저장을 조율한다.
 
@@ -36,7 +36,7 @@ flowchart TD
 
 구현 위치:
 
-- `Assets/Scripts/Services/Infrastructure/Core/Save/DungeonJsonSaveSection.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Core/Save/DungeonJsonSaveSection.cs`
 
 ## 3. Staged Restore와 Unit of Work 유사 구조
 
@@ -96,8 +96,8 @@ sequenceDiagram
 
 구현 위치:
 
-- `Assets/Scripts/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs`
-- `Assets/Scripts/Models/Production/Core/ProductionFacilityDestructiveDrainContracts.cs`
+- `Assets/Scripts/old/Services/Items/ProductionPhysicalCustodyDrainOutbox.cs`
+- `Assets/Scripts/old/Models/Production/Core/ProductionFacilityDestructiveDrainContracts.cs`
 
 ```mermaid
 stateDiagram-v2
@@ -134,7 +134,7 @@ stateDiagram-v2
 
 구현 위치:
 
-- `Assets/Scripts/Services/Infrastructure/Save/DungeonDurableSaveCommitCoordinator.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Save/DungeonDurableSaveCommitCoordinator.cs`
 
 메모리의 JSON 생성과 파일 교체는 서로 다른 단계다. outbox 완료 기록을 너무 일찍 지우면 crash 후 실제 효과를 재판정할 근거를 잃는다. 이 coordinator는 직렬화와 durable commit 이후 정리를 분리한다.
 

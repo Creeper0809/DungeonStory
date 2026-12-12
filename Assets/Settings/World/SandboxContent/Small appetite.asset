@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a9b59ee425a4853a6b23db1952ae235, type: 3}
+  m_Name: Small appetite
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentTraitSO
+  id: trait:small-appetite
+  label: "\uC18C\uC2DD\uAC00"
+  description: 
+  effects:
+  - {fileID: 11400000, guid: 28edf5c16e4d434f9d7768ab2b0b5e9e, type: 2}
+  - {fileID: 11400000, guid: ef19db77207141d9ad8e86aafd693df5, type: 2}
+  conditionalEffects: []

@@ -3,8 +3,28 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import query_knowledge_base as query
+from knowledge_manifest import expand_source_specs
+
+
+class KnowledgeSourceTests(unittest.TestCase):
+    def test_build_outputs_do_not_change_the_authored_guid_inventory(self) -> None:
+        with TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            specs = [{"name": "guid", "root": "Assets", "patterns": ["**/*.meta"]}]
+            kept = ["Assets/code.py.meta", "Assets/AddressableAssetsData/Windows/group.asset.meta",
+                    "Assets/Materials/addressables_content_state.bin.meta"]
+            generated = ["Assets/__pycache__.meta", "Assets/__pycache__/code.pyc.meta",
+                         "Assets/AddressableAssetsData/Windows/addressables_content_state.bin.meta"]
+            for name in kept + generated:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("guid", encoding="utf-8")
+            rows = expand_source_specs(root, specs)
+            self.assertEqual(sorted(kept), [row["path"] for row in rows])
 
 
 class QueryKnowledgeBaseTests(unittest.TestCase):

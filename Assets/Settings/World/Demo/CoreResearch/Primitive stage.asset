@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ca61a944beed334ea3827debd443c0c, type: 3}
+  m_Name: Primitive stage
+  m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchStageSO
+  id: stage:primitive
+  label: "\uC6D0\uC2DC"
+  previous: {fileID: 0}
+  entryProject: {fileID: 0}
+  projects:
+  - {fileID: 11400000, guid: 7dc90e9bf7282f641b18a5fcaa2af150, type: 2}
+  - {fileID: 11400000, guid: 307a086cce9958e469f35520567e9ca6, type: 2}
+  - {fileID: 11400000, guid: 0da07ebc2a8ffd54caa5a916c4a77f11, type: 2}
+  - {fileID: 11400000, guid: eb40fc8ba5ae9554c9dde7861d20e1b5, type: 2}
+  - {fileID: 11400000, guid: 066fbb01f85e5104f8f6a6083a636a06, type: 2}
+  - {fileID: 11400000, guid: 10541f649c6375840b86fed2300a330b, type: 2}

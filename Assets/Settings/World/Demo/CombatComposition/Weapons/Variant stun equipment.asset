@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ededca7f97e24b47aafc477764bcf984, type: 3}
+  m_Name: Variant stun equipment
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.EquipmentDefinitionSO
+  id: combat-gear:variant-stun
+  label: "\uAE30\uC808 \uAC80"
+  item: {fileID: 11400000, guid: fed98c4c8f83e9d4e9f3f87f4988895b, type: 2}
+  layer: {fileID: 11400000, guid: efea76a93e4ca284f817180328f98a6a, type: 2}
+  mounts:
+  - kind: {fileID: 11400000, guid: 4894a48c007e1364589a17fd3eefa86e, type: 2}
+    count: 1
+    minimumFunction: 0.25
+  protectionKinds: []
+  features:
+  - {fileID: 11400000, guid: ff4301119b689024d8a3199fd428fab3, type: 2}
+  - {fileID: 11400000, guid: ae8a8e237bf5b244cb1e0bfa3dadaf3c, type: 2}
+  wearSeconds: 2.5
+  occupiesMounts: 1

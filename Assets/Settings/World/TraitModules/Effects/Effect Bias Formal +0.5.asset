@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43ed925b8f365c64e9a0ce5c38a4bc24, type: 3}
+  m_Name: Effect Bias Formal +0.5
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentPersonalityBiasTraitSO
+  powerValue: 0.05
+  minimumExperienceIntensity: 0
+  axis: {fileID: 11400000, guid: 78c233e00d98e0d48a970ac6e0758ca0, type: 2}
+  delta: 0.5

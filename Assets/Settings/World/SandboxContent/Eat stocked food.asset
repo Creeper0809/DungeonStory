@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667f94d38952417aa69bf9ed52edc9b9, type: 3}
+  m_Name: Eat stocked food
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentMealSO
+  foodTag: {fileID: 11400000, guid: 02adc01fb85db6946bb17e5939b90751, type: 2}
+  need: {fileID: 11400000, guid: 8a584a224308da74981e30462f2473a5, type: 2}
+  countsAsMeal: 1
+  eatingSeconds: 3
+  providesNutrition: 1
+  completedEvent: {fileID: 11400000, guid: 65ce86acdc925564282de4cd473fc8ff, type: 2}
+  relief: 0.65
+  naturalItem: {fileID: 0}
+  naturalUnits: 1
+  naturalBelow: 0.2
+  naturalPollutionExposureScale: 4
+  allowGroundFood: 1
+  preferDirectPickup: 0
+  maximumDiningSeconds: 55
+  groundFoodBelow: 0.2
+  groundFoodMoodCost: 0.02
+  groundFoodMoodSeconds: 120

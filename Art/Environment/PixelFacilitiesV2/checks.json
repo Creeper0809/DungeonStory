@@ -1,0 +1,119 @@
+{
+  "assets": [
+    {
+      "file": "sprites\\bed.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\chair.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\floor-repeat.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\partition-door-closed.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\partition-door-open.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\table-dressed.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\table.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\wall-pillar.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "sprites\\wall-repeat.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-cover.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-frame.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-front.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\bed-linen.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\partition-closed-front.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\partition-closed-leaf.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\partition-closed-rear.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\partition-open-front.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\partition-open-leaf.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\partition-open-rear.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\table-frame.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    },
+    {
+      "file": "layers\\table-runner.png",
+      "off_palette": 0,
+      "partial_alpha": 0
+    }
+  ],
+  "character_opaque_pixels_preserved_per_copy": [
+    4354,
+    4354,
+    4354
+  ],
+  "door_is_partition": true,
+  "open_passage_has_no_wallpaper": true,
+  "opening_height_px": 136,
+  "imagegen_used": false,
+  "unity_applied": false
+}

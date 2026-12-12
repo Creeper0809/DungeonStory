@@ -191,7 +191,7 @@ MonoBehaviour:
         serviceHubTag: service:lodging
         supportedProcessIds:
         - service:lodging:rest
-        baseCapacity: 1
+        baseCapacity: 2
         allowedModes: 7
         allowInternalStaffDirectUse: 1
         paymentPolicy: 2

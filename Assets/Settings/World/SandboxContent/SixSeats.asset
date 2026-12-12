@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b6b8537efd64d2191a1a0248ab0b192, type: 3}
+  m_Name: SixSeats
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilitySeatsSO
+  count: 6
+  serviceTag: {fileID: 0}
+  mealTags:
+  - {fileID: 11400000, guid: 02adc01fb85db6946bb17e5939b90751, type: 2}
+  medicalBed: 0

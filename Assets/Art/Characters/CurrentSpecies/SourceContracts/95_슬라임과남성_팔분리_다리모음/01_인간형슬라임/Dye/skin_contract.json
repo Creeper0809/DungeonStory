@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "canvas": [
+    128,
+    128
+  ],
+  "body_id": "slime_female_legacy128_closed_legs_trial",
+  "art_revision": 95,
+  "source_art_revision": 91,
+  "shared_parameter": "skin_dye_row",
+  "parameter_scope": "one selection per character shared by Body, Head, Hand_far and Hand_near",
+  "allowed_rows": [
+    0,
+    15
+  ],
+  "lut": "../Palettes/dyes48x1.png",
+  "lut_rows": 16,
+  "tones_per_row": 3,
+  "tone_order": [
+    "light",
+    "base",
+    "shadow"
+  ],
+  "tone_fixed_or_transparent": 255,
+  "mask_semantics": "255=dye; 0=fixed or transparent",
+  "source_tone_mapping": {
+    "6": 0,
+    "27": 1,
+    "26": 2
+  },
+  "fixed_common32_mapping": {
+    "eye_and_ink": 0,
+    "dark_contour": 3,
+    "strong_gloss": 7
+  },
+  "parts": {
+    "Body": {
+      "grayscale": "../Parts/Body.png",
+      "mask": "Body/skin_mask.png",
+      "tone_index": "Body/tone_index.png",
+      "fixed_colors": "Body/fixed_colors.png",
+      "parameter": "skin_dye_row",
+      "offset_px": [
+        0,
+        0
+      ]
+    },
+    "Head": {
+      "grayscale": "../Parts/Head.png",
+      "mask": "Head/skin_mask.png",
+      "tone_index": "Head/tone_index.png",
+      "fixed_colors": "Head/fixed_colors.png",
+      "parameter": "skin_dye_row",
+      "offset_px": [
+        0,
+        0
+      ]
+    },
+    "Hand_far": {
+      "grayscale": "../Parts/Hand_far.png",
+      "mask": "Hand_far/skin_mask.png",
+      "tone_index": "Hand_far/tone_index.png",
+      "fixed_colors": "Hand_far/fixed_colors.png",
+      "parameter": "skin_dye_row",
+      "offset_px": [
+        0,
+        0
+      ]
+    },
+    "Hand_near": {
+      "grayscale": "../Parts/Hand_near.png",
+      "mask": "Hand_near/skin_mask.png",
+      "tone_index": "Hand_near/tone_index.png",
+      "fixed_colors": "Hand_near/fixed_colors.png",
+      "parameter": "skin_dye_row",
+      "offset_px": [
+        0,
+        0
+      ]
+    }
+  },
+  "layer_order": [
+    "Hand_far",
+    "Body",
+    "clothing",
+    "Head",
+    "Hand_near"
+  ],
+  "lookup": "mask ? LUT[skin_dye_row*3 + tone] : fixed_colors",
+  "sampling": "Point, Clamp; tone_index and mask imported as non-sRGB data, no compression or mipmaps",
+  "alpha": "per-part grayscale alpha; do not force opacity outside the sprite",
+  "original_geometry_preserved": false,
+  "arbitrary_rgb_multiply_used": false,
+  "gray_palette_is_runtime_dye_steps": false
+}

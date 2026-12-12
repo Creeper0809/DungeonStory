@@ -1,0 +1,28 @@
+{
+  "method": "Pillow RGB to L; 0.299R + 0.587G + 0.114B, 8-bit",
+  "autocontrast": false,
+  "exposure_adjustment": false,
+  "pixel_scale": "nearest integer",
+  "sample_gray_values_0_to_255": {
+    "wall_face": 112,
+    "wall_joint": 80,
+    "wall_highlight": 164,
+    "actor_outline": 35,
+    "vest_and_wood": 85,
+    "pants_light": 169,
+    "pants_shadow": 88,
+    "shirt_light": 245,
+    "hair_main": 180
+  },
+  "source_art_modified": false,
+  "wall_value_distribution": {
+    "before": {
+      "gray_stddev": 25.75,
+      "pixels_at_least_160_percent": 5.52
+    },
+    "after": {
+      "gray_stddev": 13.34,
+      "pixels_at_least_160_percent": 0.14
+    }
+  }
+}

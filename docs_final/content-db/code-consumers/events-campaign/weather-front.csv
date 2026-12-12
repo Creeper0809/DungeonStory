@@ -1,13 +1,15 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-WeatherFrontDefinitionSO,content-type,,type-reference,content,content-loading,structural-type-consumer,Assets/Scripts/Content/SeasonalWorldEventDefinitionSO.cs
-WeatherFrontDefinitionSO,content-type,,type-reference,models:offense,runtime,structural-type-consumer,Assets/Scripts/Models/Offense/Core/OffenseDecisionCardSO.cs
-WeatherFrontDefinitionSO,content-type,,type-reference; save-restore-reference,services:infrastructure,runtime,structural-type-consumer,Assets/Scripts/Services/Infrastructure/Environment/ClimateRuntime.cs
-WeatherFrontDefinitionSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-WeatherFrontDefinitionSO,content-type,,type-reference,services:run,content-loading,structural-type-consumer,Assets/Scripts/Services/Run/V20StoryContentCatalog.cs
-WeatherFrontDefinitionSO,stable-id,weather:clear,stable-id-literal,models:coresession,runtime,exact-literal-consumer,Assets/Scripts/Models/CoreSession/ClimateDomain.cs
-WeatherFrontDefinitionSO,stable-id,weather:clear,stable-id-literal,views,player-observation,exact-literal-consumer,Assets/Scripts/Views/UI/UIManager.cs
-WeatherFrontDefinitionSO,stable-id,weather:cold-snap,stable-id-literal,views,player-observation,exact-literal-consumer,Assets/Scripts/Views/UI/UIManager.cs
-WeatherFrontDefinitionSO,stable-id,weather:fog,stable-id-literal,views,player-observation,exact-literal-consumer,Assets/Scripts/Views/UI/UIManager.cs
-WeatherFrontDefinitionSO,stable-id,weather:heatwave,stable-id-literal,views,player-observation,exact-literal-consumer,Assets/Scripts/Views/UI/UIManager.cs
-WeatherFrontDefinitionSO,stable-id,weather:rain,stable-id-literal,views,player-observation,exact-literal-consumer,Assets/Scripts/Views/UI/UIManager.cs
-WeatherFrontDefinitionSO,stable-id,weather:storm,stable-id-literal,views,player-observation,exact-literal-consumer,Assets/Scripts/Views/UI/UIManager.cs
+WeatherFrontDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Content/SeasonalWorldEventDefinitionSO.cs
+WeatherFrontDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Models/Offense/Core/OffenseDecisionCardSO.cs
+WeatherFrontDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/Environment/ClimateRuntime.cs
+WeatherFrontDefinitionSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+WeatherFrontDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Run/V20StoryContentCatalog.cs
+WeatherFrontDefinitionSO,stable-id,weather:clear,stable-id-literal,world,runtime,exact-literal-consumer,Assets/Scripts/World/Environment/WeatherPattern.cs
+WeatherFrontDefinitionSO,stable-id,weather:clear,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/CoreSession/ClimateDomain.cs
+WeatherFrontDefinitionSO,stable-id,weather:clear,stable-id-literal,old,player-observation,exact-literal-consumer,Assets/Scripts/old/Views/UI/UIManager.cs
+WeatherFrontDefinitionSO,stable-id,weather:cold-snap,stable-id-literal,old,player-observation,exact-literal-consumer,Assets/Scripts/old/Views/UI/UIManager.cs
+WeatherFrontDefinitionSO,stable-id,weather:fog,stable-id-literal,old,player-observation,exact-literal-consumer,Assets/Scripts/old/Views/UI/UIManager.cs
+WeatherFrontDefinitionSO,stable-id,weather:heatwave,stable-id-literal,old,player-observation,exact-literal-consumer,Assets/Scripts/old/Views/UI/UIManager.cs
+WeatherFrontDefinitionSO,stable-id,weather:rain,stable-id-literal,world,runtime,exact-literal-consumer,Assets/Scripts/World/Environment/WeatherPattern.cs
+WeatherFrontDefinitionSO,stable-id,weather:rain,stable-id-literal,old,player-observation,exact-literal-consumer,Assets/Scripts/old/Views/UI/UIManager.cs
+WeatherFrontDefinitionSO,stable-id,weather:storm,stable-id-literal,old,player-observation,exact-literal-consumer,Assets/Scripts/old/Views/UI/UIManager.cs

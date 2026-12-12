@@ -127,12 +127,19 @@ docs/dev/*
 !docs/game-design/
 docs/game-design/*
 !docs/game-design/whole-game-balance-baseline.md
+!docs/game-design/emergency-self-care-and-breakdown.md
+!docs/game-design/world-resident-rumors.md
 !docs/game-design/v27-balance-critical-approvals.json
 !docs/game-design/v27-balance-market-review-decisions.json
 !docs/game-design/systemic-content-integration-design.md
 !docs/game-design/systemic-content-event-catalog.md
 !docs/game-design/strategic-build-and-progression-design.md
 !docs/game-design/reference-game-design-synthesis.md
+!docs/game-design/forbidden-power-and-human-imitation.md
+!docs/game-design/forbidden-power-and-human-imitation.png
+!docs/game-design/forbidden-power-and-human-imitation.svg
+!docs/game-design/forbidden-power-operating-rules.png
+!docs/game-design/forbidden-power-operating-rules.svg
 !docs/game-design/content/
 docs/game-design/content/*
 !docs/game-design/content/item-in-game-descriptions.ko.json
@@ -164,4 +171,11 @@ __pycache__/
 /findings.md
 /progress.md
 /.codex/
+/.codex-attachments/
+__pycache__.meta
 *.slnx
+
+# R80 native Python extensions are required runtime files.
+!Assets/StreamingAssets/R80/DungeonStoryLlm/python/**/*.pyd
+# The exact model is restored from the tracked LFS parts before opening Unity.
+/Assets/StreamingAssets/R80/DungeonStoryLlm/DungeonStory-R80-8B-Q4_K_M.gguf

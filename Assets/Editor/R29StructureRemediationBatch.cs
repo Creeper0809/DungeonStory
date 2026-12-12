@@ -275,6 +275,9 @@ public static class R29StructureRemediationBatch
         { throw new InvalidOperationException("Query consumed water."); }
         public bool TryAdd(BuildableObject b, WorldWaterQuality q, float amount, out float accepted)
         { throw new InvalidOperationException("Query added water."); }
+        public bool TryRequestManualContainerSupply(BuildableObject b, string id, float amount,
+            out int requested, out DomainFailure failure)
+        { throw new InvalidOperationException("Query requested manual water."); }
         public bool TryConsumeManualContainer(BuildableObject b, string id, float amount, out DomainFailure failure)
         { throw new InvalidOperationException("Query consumed manual water."); }
         public bool TryAddWastewater(BuildableObject b, float amount, out float accepted, out DomainFailure failure)

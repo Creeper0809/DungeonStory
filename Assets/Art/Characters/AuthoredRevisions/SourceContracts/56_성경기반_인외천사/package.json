@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "revision": "56_20261202",
+  "scope": "two independent nonhuman static creature prototypes",
+  "source_palette_package": "55_천사_깃털성의",
+  "creature_ids": [
+    "ophanim",
+    "seraph"
+  ],
+  "render_parts": 7,
+  "native_files": 9,
+  "canvas": [
+    128,
+    128
+  ],
+  "anchor_top_left_px": [
+    64,
+    124
+  ],
+  "anchor_kind": "virtual_ground_hover",
+  "human_body_fit": false,
+  "user_art_approved": false,
+  "unity_gpu_animation_tested": false,
+  "reference_notes_sha256": "1938445ab47970252f2d1f542eb9f0bb571e3334bc27bf6f1c5c58b3fa788415"
+}

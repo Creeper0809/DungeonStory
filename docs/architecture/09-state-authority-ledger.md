@@ -1,4 +1,4 @@
-# 09. 상태 권위 원장
+﻿# 09. 상태 권위 원장
 
 ## 게임 사실과 경험 평가 (2026-10-09)
 
@@ -8,6 +8,7 @@
 - [환경 관찰기](../../Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/Environment/EnvironmentalExperienceObserver.cs)는 실제 체력/피해/단위와 관찰 구간으로 판단한다. 원본 salience/pin/문구/첫 발생만으로 강렬함을 만들지 않는다. 지원하지 않는 결과는 명시적 미평가다.
 - 경험 묶음은 결정적으로 재생되는 조회 결과다. 원본을 삭제/병합하거나 인과 부모를 만들어 내지 않으며, 대표 사실1건을 생성 입력으로 고른다. 명시적 원장 부모만 맥락에 추가한다.
 - [binding DTO](../../Assets/Scripts/Models/Evolution/Core/GameplayOutcomeEvidenceBindingSnapshot.cs)의 schema4는 정책v3·행동별 관찰기·분류·중요도·한국어 이유·사용한 metric/fact/role ID를 원본과 별도로 고정한다. v2에서 판단 점수는 유지하고 모듈/observer 신원이 달라져 정책 버전을 올렸다. clone/JSON/hash/권위 검사가 이를 보존한다. 알 수 없는 정책을 재해석하거나 구 저장 migration을 추가하지 않는다.
+- schema3 이상은 평가된 중요도를 요청에 고정한다. 이후 보관/주의도 `subjectSalience`만 감쇠해도 원래 요청과 binding을 재작성하거나 폐기하지 않는다. 원본 신원·사실·상태·typed 근거·anchor·영향 사용 횟수/revision의 변경은 계속 거절한다. schema1/2의 salience 일치 조건과 저장/해시 형식은 유지한다.
 - 현행 등록 타입 전체에 환경1+세계47+생애29+migrated72 규칙을 명시한다. 실제 registry와 목록/테스트 집합이 일치하는지 격리 실행에서 검사한다. 누락 근거는 미평가 사유로 남기고, 처리/예약 실패는 개인 경험 아님으로 구분한다. 새 타입 누락은 생산 조회 조립에서 거절한다.
 - 실제 연결: 원장 → [조회/선택](../../Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/Presentation/GameplayOutcomeNarrativeEvidenceQuery.cs) → binding → 공개 입력/공식 중요도. 개인 경험 아님은 대표 선택에서 제외하되 명시적 인과 부모 맥락과 원장은 보존한다. legacy 근거/발현 게이트·외부 학습 데이터 재추출은 별도 범위다. 실행 상태와 증거는 progress.md를 따른다.
 

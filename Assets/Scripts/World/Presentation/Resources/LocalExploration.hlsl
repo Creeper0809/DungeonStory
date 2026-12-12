@@ -1,0 +1,142 @@
+﻿#ifndef DUNGEON_LOCAL_EXPLORATION_INCLUDED
+#define DUNGEON_LOCAL_EXPLORATION_INCLUDED
+TEXTURE2D(_DungeonLocalKnowledge); SAMPLER(sampler_DungeonLocalKnowledge);
+float4x4 _DungeonLocalWorldToCell;
+float4 _DungeonLocalKnowledgeSize;
+float _DungeonLocalKnowledgeEnabled;
+#include "DungeonLighting.hlsl"
+TEXTURE2D(_DungeonVisibilityHeights); SAMPLER(sampler_DungeonVisibilityHeights);
+// Height lookup origin/scale, flat landscape height, world-to-cell height scale.
+float4 _DungeonVisibilityLandscape;
+// Outdoor light, visibility threshold, authored terrain lip depth.
+float4 _DungeonVisibilityOutside;
+// Native pixel density (x/y), edge softness, fully clear light.
+float4 _DungeonVisibilityStyle;
+// R: unknown 0; remembered interior/exterior 127/96; visible interior/exterior 255/224.
+// G: authored cutaway lip depth below this supported air cell, in logical cells.
+struct DungeonVisibilityCell
+{
+    float light, warm, known, open, exterior, lip;
+    uint edges;
+};
+DungeonVisibilityCell DungeonReadVisibilityCell(int2 cell)
+{
+    DungeonVisibilityCell result=(DungeonVisibilityCell)0;
+    if(all(cell>=0) && all(cell<(int2)_DungeonLocalKnowledgeSize.xy))
+    {
+        float4 light=LOAD_TEXTURE2D(_DungeonLightField,cell);
+        float4 knowledge=LOAD_TEXTURE2D(_DungeonLocalKnowledge,cell);
+        result.light=light.r; result.warm=light.g; result.open=light.a;
+        result.known=step(.75,knowledge.r); result.lip=knowledge.g;
+        result.edges=(uint)round(light.b*255);
+        result.exterior=light.a*step(light.g,.5);
+    }
+    else
+    {
+        float height=_DungeonVisibilityLandscape.z;
+        if(_DungeonVisibilityLandscape.y>0)
+            height=SAMPLE_TEXTURE2D_LOD(_DungeonVisibilityHeights,sampler_DungeonVisibilityHeights,
+                float2((cell.x+.5-_DungeonVisibilityLandscape.x)*_DungeonVisibilityLandscape.y,.5),0).r*_DungeonVisibilityLandscape.w;
+        result.open=step(height,cell.y+.5);
+        result.exterior=result.open;
+        result.light=result.open*_DungeonVisibilityOutside.x;
+        result.known=result.open;
+        result.lip=result.open*(cell.y-1<height ? _DungeonVisibilityOutside.z:0);
+    }
+    return result;
+}
+bool DungeonSurfaceOwner(float2 p,out float2 owner)
+{
+    owner=p;
+    if(_DungeonLocalKnowledgeEnabled<.5)return false;
+    int2 above=(int2)floor(p)+int2(0,1);
+    DungeonVisibilityCell surface=DungeonReadVisibilityCell(above);
+    if(surface.known<.5 || surface.light<_DungeonVisibilityOutside.y || surface.lip<=0 || p.y<above.y-surface.lip)return false;
+    owner.y=above.y+.01;
+    return true;
+}
+// One surface rule for playable cells and generated scenery. The storage adapter above
+// is the only place which distinguishes them. Walls gate light from both directions.
+float DungeonSurfaceVisibility(float2 p,out half3 incident)
+{
+    incident=0;
+    if(_DungeonLocalKnowledgeEnabled<.5)return 1;
+    p=(floor(p*_DungeonVisibilityStyle.xy)+.5)/_DungeonVisibilityStyle.xy;
+    float2 owner;
+    if(DungeonSurfaceOwner(p,owner))p=owner;
+    int2 cell=(int2)floor(p);
+    DungeonVisibilityCell center=DungeonReadVisibilityCell(cell);
+    if(center.open>.5)
+    {
+        if(center.exterior>.5)return 1;
+        if(center.known<.5)return 0;
+        float distanceToDark=1;
+        [unroll] for(int y=-1;y<=1;y++)
+        [unroll] for(int x=-1;x<=1;x++)
+        {
+            int2 nearCell=cell+int2(x,y);
+            DungeonVisibilityCell near=DungeonReadVisibilityCell(nearCell);
+            if(near.known>.5)continue;
+            if(y<0 && DungeonReadVisibilityCell(nearCell+int2(0,1)).lip>0)continue;
+            float2 delta=max(max(nearCell-p,p-nearCell-1),0);
+            distanceToDark=min(distanceToDark,length(delta));
+        }
+        float4 response;
+        incident=DungeonLightAtCell(half3(1,1,1),p,response);
+        float visibility=smoothstep(0,_DungeonVisibilityStyle.z,distanceToDark)*smoothstep(0,_DungeonVisibilityStyle.w,response.z);
+        return floor(visibility*16+.5)/16;
+    }
+    float visibility=0;
+    [unroll] for(int y=-1;y<=1;y++)
+    [unroll] for(int x=-1;x<=1;x++)
+    {
+        if(x==0 && y==0)continue;
+        int2 nearCell=cell+int2(x,y);
+        DungeonVisibilityCell source=DungeonReadVisibilityCell(nearCell);
+        if(source.open<.5 || source.known<.5 || source.light<_DungeonVisibilityOutside.y)continue;
+        uint xEdge=x<0?1u:2u,yEdge=y<0?4u:8u;
+        uint oppositeX=x<0?2u:1u,oppositeY=y<0?8u:4u;
+        if((x!=0 && ((center.edges & xEdge)!=0u || (source.edges & oppositeX)!=0u)) ||
+            (y!=0 && ((center.edges & yEdge)!=0u || (source.edges & oppositeY)!=0u)))continue;
+        if(x!=0 && y!=0)
+        {
+            DungeonVisibilityCell horizontal=DungeonReadVisibilityCell(cell+int2(x,0));
+            DungeonVisibilityCell vertical=DungeonReadVisibilityCell(cell+int2(0,y));
+            if((horizontal.edges & yEdge)!=0u || (vertical.edges & xEdge)!=0u)continue;
+        }
+        float2 delta=max(max(nearCell-p,p-nearCell-1),0);
+        float reach=1-smoothstep(.15,1,length(delta));
+        visibility=max(visibility,reach*smoothstep(0,_DungeonVisibilityStyle.w,source.light));
+        half3 sunshine=half3(1+_DungeonDayLook.x*.35,1+_DungeonDayLook.x*.1,1-_DungeonDayLook.x);
+        half3 tint=lerp(_DungeonDarkTint.rgb,lerp(sunshine,_DungeonWarmTint.rgb,source.warm),saturate(source.light));
+        incident=max(incident,tint*reach);
+    }
+    return floor(visibility*16+.5)/16;
+}
+bool DungeonKnowledgeIsKnownExterior(float3 world)
+{
+    if(_DungeonLocalKnowledgeEnabled<.5) return false;
+    float2 cell=mul(_DungeonLocalWorldToCell,float4(world,1)).xy;
+    if(any(cell<0) || any(cell>=_DungeonLocalKnowledgeSize.xy)) return false;
+    float state=LOAD_TEXTURE2D(_DungeonLocalKnowledge,(int2)floor(cell)).r;
+    return (state>.3 && state<.45) || (state>.8 && state<.95);
+}
+void DungeonKnowledgeClipCell(float2 cell)
+{
+    if(_DungeonLocalKnowledgeEnabled<.5) return;
+    // Backgrounds outside the logical map are independent of local knowledge.
+    if(any(cell<0) || any(cell>=_DungeonLocalKnowledgeSize.xy)) return;
+    float visible=LOAD_TEXTURE2D(_DungeonLocalKnowledge,(int2)floor(cell)).r;
+    clip(visible-.75);
+}
+void DungeonKnowledgeClip(float3 world)
+{
+    DungeonKnowledgeClipCell(mul(_DungeonLocalWorldToCell,float4(world,1)).xy);
+}
+void DungeonFloorKnowledgeClip(float3 world)
+{
+    float2 cell=mul(_DungeonLocalWorldToCell,float4(world,1)).xy,owner;
+    DungeonSurfaceOwner(cell,owner);
+    DungeonKnowledgeClipCell(owner);
+}
+#endif

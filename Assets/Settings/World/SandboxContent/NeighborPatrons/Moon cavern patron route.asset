@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aab455cf34d47eab25108f59411d58b, type: 3}
+  m_Name: Moon cavern patron route
+  m_EditorClassIdentifier: DungeonStory.World.Campaign.Authoring::DungeonStory.World.Content.PatronRouteSO
+  id: patron-route:moon-cavern
+  label: "\uB2EC\uBE5B \uB3D9\uAD74 \uB9C8\uC744 \uBC29\uBB38\uAE38"
+  settlement: {fileID: 11400000, guid: 45d2fb9a1bb5868458e1b3f5ff1d8e6d, type: 2}
+  origin: {fileID: 11400000, guid: 1cd6324602ad86d4abb2644de84a69d8, type: 2}
+  party: {fileID: 11400000, guid: e80ff52bea7b1ce45aa4ff6a34390c79, type: 2}
+  interval: 90
+  partySize: 1
+  wallet: 100
+  maxItems: 1
+  maxActiveParties: 1
+  admissionWaitSeconds: 30

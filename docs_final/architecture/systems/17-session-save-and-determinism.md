@@ -70,13 +70,13 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs`
-- `Assets/Scripts/Services/Infrastructure/Registration/DungeonSaveRegistration.cs`
-- `Assets/Scripts/Services/Foundation/Save/DungeonSaveSections.cs`
-- `Assets/Scripts/Services/Infrastructure/Core/Save/DungeonJsonSaveSection.cs`
-- `Assets/Scripts/Services/Infrastructure/DungeonGameSaveService.cs`
-- `Assets/Scripts/Services/Infrastructure/DungeonAutosaveService.cs`
-- `Assets/Scripts/Services/Foundation/Save/DungeonDurableSaveCommitContracts.cs`
-- `Assets/Scripts/Services/Items/PhysicalItemsSaveSection.cs`
-- `Assets/Scripts/Services/Items/PhysicalItemSaveValidation.cs`
-- `Assets/Scripts/Services/Items/PhysicalItemMassQuery.cs`
+- `Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Registration/DungeonSaveRegistration.cs`
+- `Assets/Scripts/old/Services/Foundation/Save/DungeonSaveSections.cs`
+- `Assets/Scripts/old/Services/Infrastructure/Core/Save/DungeonJsonSaveSection.cs`
+- `Assets/Scripts/old/Services/Infrastructure/DungeonGameSaveService.cs`
+- `Assets/Scripts/old/Services/Infrastructure/DungeonAutosaveService.cs`
+- `Assets/Scripts/old/Services/Foundation/Save/DungeonDurableSaveCommitContracts.cs`
+- `Assets/Scripts/old/Services/Items/PhysicalItemsSaveSection.cs`
+- `Assets/Scripts/old/Services/Items/PhysicalItemSaveValidation.cs`
+- `Assets/Scripts/old/Services/Items/PhysicalItemMassQuery.cs`

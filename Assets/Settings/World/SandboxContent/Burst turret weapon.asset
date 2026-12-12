@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b93c56d3dd4716ba62c442210575b1, type: 3}
+  m_Name: Burst turret weapon
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityTurretSO
+  area: {fileID: 11400000, guid: f3875f89ee537274e832cbec9d28256f, type: 2}
+  trigger: {fileID: 11400000, guid: ad2edad55dd957449960f4ed2a15f623, type: 2}
+  target: {fileID: 11400000, guid: dbd890a4fabe7634fa3365a4b303326a, type: 2}
+  attack: {fileID: 11400000, guid: 99cf447845782c646aefc6636d058c7d, type: 2}
+  legacySensor: {fileID: 0}

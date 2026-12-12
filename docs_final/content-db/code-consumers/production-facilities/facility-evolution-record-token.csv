@@ -1,14 +1,14 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference,models:evolution,runtime,structural-type-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference,services:facilityevolution,runtime,structural-type-consumer,Assets/Scripts/Services/FacilityEvolution/FacilityEvolutionRecordEventRecorder.cs
-FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference,services:infrastructure,content-loading,structural-type-consumer,Assets/Scripts/Services/Infrastructure/FacilityRecipeCatalogServices.cs
-FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,CleanServiceStreak,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,FrequentBrawls,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,GuardRallyPoint,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,HighMeatConsumption,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,HighTurnoverService,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,IntruderBloodied,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,MercenaryHangout,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,NoblePatronage,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
-FacilityEvolutionRecordTokenDefinitionSO,stable-id,OutlawRumor,stable-id-literal,models:evolution,runtime,exact-literal-consumer,Assets/Scripts/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/FacilityEvolution/FacilityEvolutionRecordEventRecorder.cs
+FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/FacilityRecipeCatalogServices.cs
+FacilityEvolutionRecordTokenDefinitionSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,CleanServiceStreak,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,FrequentBrawls,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,GuardRallyPoint,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,HighMeatConsumption,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,HighTurnoverService,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,IntruderBloodied,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,MercenaryHangout,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,NoblePatronage,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs
+FacilityEvolutionRecordTokenDefinitionSO,stable-id,OutlawRumor,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Models/Evolution/Facility/FacilityEvolutionTerms.cs

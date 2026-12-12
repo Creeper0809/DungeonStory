@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "canvas": [
+    128,
+    128
+  ],
+  "pivot_top_left_px": [
+    54.5,
+    124
+  ],
+  "ground_y": 124,
+  "offset": [
+    0,
+    0
+  ],
+  "note": "This demon has its own source proportions; not fitted to all existing outfits."
+}

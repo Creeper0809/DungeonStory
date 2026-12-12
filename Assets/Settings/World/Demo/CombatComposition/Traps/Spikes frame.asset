@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39a941e0c2e54ef2bb458a1952b68754, type: 3}
+  m_Name: Spikes frame
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.TrapFrameSO
+  id: combat-trap:spikes
+  slots: []
+  fixedEffects:
+  - {fileID: 11400000, guid: 5dc99ff49558c664091b277ae4711d6e, type: 2}
+  - {fileID: 11400000, guid: 2c2dd37e7247f66438996e8e7104e961, type: 2}
+  maximumMassGrams: 20000
+  maximumOutput: 32
+  rearmSeconds: 1
+  requiresPower: 0
+  area: {fileID: 11400000, guid: 11ed9589e40b43f4f89bc8317d6ebf42, type: 2}
+  trigger: {fileID: 11400000, guid: 131181d9d7f70b148a9801ad2cfb30a8, type: 2}
+  target: {fileID: 11400000, guid: e570233d651a7674da39c6a8ca492ecb, type: 2}
+  eligibility: {fileID: 11400000, guid: 7cf67ac6c0170564db09b307e4b7fb0f, type: 2}
+  allowedAreas: []
+  allowedTriggers:
+  - {fileID: 11400000, guid: d09e53eec10a39848acbe95fe60d56b7, type: 2}
+  allowedTargets:
+  - {fileID: 11400000, guid: 82b440d1a65b96744b974f197ba454e3, type: 2}
+  allowedEligibility: []
+  allowedPayloads: []

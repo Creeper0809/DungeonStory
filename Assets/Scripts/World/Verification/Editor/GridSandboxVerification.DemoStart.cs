@@ -1,0 +1,1289 @@
+using DungeonStory.World.Runtime;
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using DungeonStory.Tests.WorldContracts;
+using DungeonStory.World.Content;
+using DungeonStory.World.Presentation;
+using DungeonStory.World.Spatial;
+using DungeonStory.World.WorldMap;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+using Object = UnityEngine.Object;
+using MouseButton = UnityEngine.InputSystem.LowLevel.MouseButton;
+
+namespace DungeonStory.World.Editor
+{
+    public static partial class GridSandboxVerification
+    {
+        private const string DemoProofKey = "DungeonStory.DemoStartProof";
+        private static IEnumerator demoProof;
+        private static string demoError;
+
+        public static void VerifyDemoStartContracts()
+        {
+            RequireBatch();
+            SettlementSelectionContractTests.Verify();
+            CharacterOriginContractTests.SameOriginPreservesCreationValuesAndCheckpoint();
+            CharacterOriginContractTests.UnknownSkillRejectsBeforeCreatingActorOrWorker();
+            CharacterOriginContractTests.OriginOwnsItsInputAndRejectsInvalidEntries();
+            NewGameDraftContractTests.Verify();
+            EditorSceneManager.OpenScene("Assets/Scenes/GridSandbox.unity");
+            DemoSceneAuthoring.CreateAssets();
+            Assert.That(EditorApplication.ExecuteMenuItem("DungeonStory/Content/Append New Published Identities"), Is.True);
+            File.WriteAllText(EvidencePath("demo-contracts.txt"), "PASS settlement validation, selected-home checkpoint, seeded character creation, locked rerolls and command rejection.\n");
+        }
+
+        public static void RequestDemoStartPlay()
+        {
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PREPARED_BUFFET") == "1")
+            { RequestPreparedBuffet(); return; }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_COOKING_FACILITIES") == "1")
+            {
+                RequestCookingFacilities();
+                return;
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CURRENT_SPECIES") == "1")
+            {
+                RequestCurrentSpeciesArtwork();
+                return;
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_DOUBLE_BED_ART") == "1")
+            {
+                VerifyDoubleBedArtwork();
+                return;
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PLUMBED_HYGIENE") != null)
+            {
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PLUMBED_HYGIENE") == "review")
+                {
+                    PlumbedHygieneAuthoring.RepairServiceContracts();
+                    HygieneContentAuthoring.RepairContacts();
+                    Assert.That(EditorApplication.ExecuteMenuItem("DungeonStory/Content/Append New Published Identities"), Is.True);
+                    VerifyOverfittingContracts(EvidencePath("hygiene-review-contracts.txt"), new[] {
+                        typeof(PlumbedHygieneContractTests), typeof(FoodExposureContractTests),
+                        typeof(ReviewEquipmentPossessionTests), typeof(FacilityAuditRegressionTests),
+                        typeof(HygieneRegressionContractTests), typeof(HygieneWorldContractTests),
+                        typeof(MedicalRequestContractTests), typeof(ResidentFacilityNeedTests),
+                        typeof(FacilityServiceEligibilityTests), typeof(ResidentBreakdownEpisodeTests),
+                        typeof(EquipmentPolicyContractTests), typeof(EquipmentSalesContractTests),
+                        typeof(ItemMaintenanceContractTests), typeof(JourneyCareContractTests)
+                    });
+                    EditorApplication.Exit(0); return;
+                }
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PLUMBED_HYGIENE") != "play")
+                    PlumbedHygieneAuthoring.Install();
+                Assert.That(EditorApplication.ExecuteMenuItem("DungeonStory/Content/Append New Published Identities"), Is.True);
+                string plumbingMode=System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PLUMBED_HYGIENE");
+                if(plumbingMode!="play")
+                    VerifyOverfittingContracts(EvidencePath("plumbed-hygiene-contracts.txt"), (plumbingMode=="all" || plumbingMode=="verifyall")
+                        ? new[] { typeof(PlumbedHygieneContractTests),typeof(HygieneWorldContractTests),typeof(MedicalRequestContractTests),typeof(ResidentFacilityNeedTests),typeof(FacilityServiceEligibilityTests) }
+                        : new[] { typeof(PlumbedHygieneContractTests) });
+                if(plumbingMode=="contracts" || plumbingMode=="all") { EditorApplication.Exit(0); return; }
+
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HYGIENE_EQUIPMENT") != null)
+            {
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_COMPACT_HYGIENE") == "art")
+                    CompactHygieneAuthoring.Apply();
+                else
+                {
+                    UnifiedUnderwearAuthoring.Install();
+                    HygieneContentAuthoring.Install();
+                    EquipmentCareContentAuthoring.Install();
+                }
+                Assert.That(EditorApplication.ExecuteMenuItem("DungeonStory/Content/Append New Published Identities"), Is.True);
+                var hygieneChecks = new[] {
+                    typeof(EquipmentPolicyContractTests), typeof(ItemMaintenanceContractTests), typeof(FoodExposureContractTests),
+                    typeof(HygieneWorldContractTests), typeof(ItemServiceWorldContractTests), typeof(EquipmentSalesContractTests), typeof(EquipmentComfortContractTests), typeof(DraftedEquipmentWorldContractTests), typeof(AutomaticProductionWorldTests), typeof(EquipmentWalkingWorldContractTests), typeof(MedicalRequestContractTests) };
+                string selectedChecks = System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HYGIENE_EQUIPMENT_CHECKS");
+                if (!string.IsNullOrEmpty(selectedChecks))
+                {
+                    var names = selectedChecks.Split(',');
+                    hygieneChecks = hygieneChecks.Where(check => names.Contains(check.Name)).ToArray();
+                    Assert.That(hygieneChecks.Length, Is.EqualTo(names.Length), "Unknown hygiene/equipment contract fixture.");
+                }
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HYGIENE_EQUIPMENT") != "play")
+                    VerifyOverfittingContracts(EvidencePath("hygiene-equipment-contracts.txt"), hygieneChecks);
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HYGIENE_EQUIPMENT") == "contracts")
+                { EditorApplication.Exit(0); return; }
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH") != null)
+            {
+                DungeonCoreResearchAuthoring.Install();
+                Assert.That(EditorApplication.ExecuteMenuItem("DungeonStory/Content/Append New Published Identities"), Is.True);
+                VerifyOverfittingContracts(EvidencePath("core-research-contracts.txt"), new[] {
+                    typeof(CoreResearchProgressionContractTests), typeof(ResearchContractTests), typeof(MultiResearchMaterialsContractTests), typeof(ResearchUnlockGrantContractTests) });
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH") == "contracts")
+                { EditorApplication.Exit(0); return; }
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FRAME_GAS_CONTRACTS") == "1")
+            {
+                VerifyOverfittingContracts(EvidencePath("frame-gas-contracts.txt"), new[] {
+                    typeof(BoundedNavigationRoutesTests), typeof(CargoBreakdownRecoveryTests),
+                    typeof(NavigationRoutesTests), typeof(ResidentBreakdownEpisodeTests),
+                    typeof(DiningBreakdownPickupTests), typeof(DeferredBreakdownSelectionTests)
+                });
+                FrameRegressionVisualVerification.RunSliced(EvidencePath("sliced-sky-contracts.txt"));
+                FrameRegressionVisualVerification.RunItemBuffers(EvidencePath("item-buffer-contracts.txt"));
+                EditorApplication.Exit(0);
+                return;
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FLUID_RECIPES") == "1")
+                VerifyFluidRecipeContracts(EvidencePath("fluid-recipe-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PAID_INFORMATION") == "1")
+                VerifyPaidInformationContracts(EvidencePath("paid-information-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_DEFINITION_ASSEMBLY") == "1")
+                VerifyDefinitionAssemblyContracts(EvidencePath("definition-assembly-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BOUNDARY_MAINTENANCE") == "1")
+                VerifyBoundaryMaintenanceContracts(EvidencePath("boundary-maintenance-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BOUNDARY_PROFILES") == "1")
+                VerifyBoundaryProfileContracts(EvidencePath("boundary-profile-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_MULTI_WEAPONS") == "1")
+                VerifyMultiWeaponContracts(EvidencePath("multi-weapon-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_REGISTERED_WORK") == "1")
+                VerifyRegisteredWorkContracts(EvidencePath("registered-work-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BREAKDOWN_FOLLOWUPS") == "1")
+                VerifyBreakdownFollowupContracts(EvidencePath("breakdown-followup-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SERVICE_DOORS") == "1")
+                VerifyServiceDoorContracts(EvidencePath("service-door-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WEAPON_PARAMETERS") == "1")
+                VerifyWeaponParameterContracts(EvidencePath("weapon-parameter-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_MULTI_CARAVANS") == "1")
+                VerifyMultiCaravanContracts(EvidencePath("multi-caravan-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_DISPATCH_PORTS") == "1")
+                VerifyDispatchPortContracts(EvidencePath("dispatch-port-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_LEGACY_AUTHORING") == "1")
+                LegacyAuthoringLayoutVerification.Verify(EvidencePath("legacy-authoring-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_ATLAS_IMPORTERS") == "1")
+                PixelAtlasImportVerification.Verify(EvidencePath("atlas-import-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_ASSEMBLY_BOUNDARY") == "1")
+                OverfittingAssemblyVerification.Verify(EvidencePath("assembly-boundaries.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FIRE_ITEMS") == "1")
+                OverfittingRemediationVerification.VerifyFireWorkItems(EvidencePath("fire-item-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_RESEARCH_MATERIALS") == "1")
+                OverfittingRemediationVerification.VerifyResearchMaterials(EvidencePath("research-material-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_MULTI_LIQUIDS") == "1")
+                OverfittingRemediationVerification.VerifyMultiLiquids(EvidencePath("multi-liquid-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_VISUAL_METADATA") == "1")
+                OverfittingRemediationVerification.VerifyVisualMetadata(EvidencePath("visual-metadata-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CUSTOM_ACTIVITIES") == "1")
+                OverfittingRemediationVerification.VerifyCustomActivities(EvidencePath("custom-activity-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SPECIES_SEX") == "1")
+                OverfittingRemediationVerification.VerifySpeciesSex(EvidencePath("species-sex-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WORLD_SITES") == "1")
+                OverfittingRemediationVerification.VerifyWorldSites(EvidencePath("world-site-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_REGIONAL_WORLD") == "1")
+                OverfittingRemediationVerification.VerifyRegionalWorld(EvidencePath("regional-world-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_EXPEDITION_DEFEAT") == "1")
+                OverfittingRemediationVerification.VerifyExpeditionDefeat(EvidencePath("expedition-defeat-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_OVERFITTING_GATES") == "1")
+                OverfittingRemediationVerification.VerifyA3Gates(EvidencePath("a3-gate-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_OVERFITTING_OBJECTIVES") == "1")
+                OverfittingRemediationVerification.VerifyA3Objectives(EvidencePath("a3-objective-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_OVERFITTING_GENERATION") == "1")
+                OverfittingRemediationVerification.VerifyA3Generation(EvidencePath("a3-generation-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_OVERFITTING_SPECIES") == "1")
+                OverfittingRemediationVerification.VerifyA3Species(EvidencePath("a3-species-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_OVERFITTING_GAS") == "1")
+                OverfittingRemediationVerification.VerifyA3Gases(EvidencePath("a3-gas-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_OVERFITTING_A1") == "1")
+                OverfittingRemediationVerification.VerifyA1(EvidencePath("a1-contracts.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BOUNDARY_REFACTOR") == "1")
+                BoundaryRefactorVerification.Verify(EvidencePath("boundary-refactor.txt"));
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FACILITY_GRID") == "1")
+                FacilityGridAuthoring.Apply();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FIRST_HOSPITALITY") == "1")
+            {
+                EnsureBoundaryConstructionContent();
+                EnsureStarterWeaponContent();
+                CultivationContentAuthoring.ExtendDefaultHarvestWindow();
+                CultivationContentAuthoring.BalanceGrainMealIngredients();
+                CultivationContentAuthoring.BalanceDefaultSummerExposure();
+                var summerCrops = new CultivationContractTests();
+                summerCrops.AuthoredSunGrainSurvivesWateredSummerDayAndNightButDiesInExtremeHeat(false);
+                summerCrops.AuthoredSunGrainSurvivesWateredSummerDayAndNightButDiesInExtremeHeat(true);
+                File.WriteAllText(EvidencePath("summer-crop-contracts.txt"), "PASS actual authored grain survives 600-second summer day/night after one watering; extreme heat still kills without harvest output.\n");
+                DungeonStoneStartAuthoring.SetSixDayStartingRations();
+                FirstRaidContentAuthoring.RequireReadinessForDemoFirstRaid();
+                ImmersionContentAuthoring.FinishDemoFloodRefugeAtSafeGround();
+                WorldDefenseAssetSetup.RepairScoutSwimmingContent();
+                RecedingWaterTraversalTests.Verify();
+                var traversalContracts = new TacticalControlTests();
+                traversalContracts.RetargetingMidStridePreservesPhysicalProgressAndWaitsForRealArrival(false);
+                traversalContracts.RetargetingMidStridePreservesPhysicalProgressAndWaitsForRealArrival(true);
+                traversalContracts.CancelledStrideCannotCrossANewWallAndResumesAfterTheRealEdgeReopens();
+                File.WriteAllText(EvidencePath("receding-move-contracts.txt"), "PASS receding surface replans the same directed goal; blocked goal fails; valid cancelled strides and restore retain physical progress.\n");
+                WorldEntranceContractTests.Verify();
+                RaidObjectiveContractTests.BlockedScheduledEntryKeepsItsPlaceAndDoesNotRetargetARebuiltCore();
+                File.WriteAllText(EvidencePath("raid-entrance-contracts.txt"), "PASS valid arrival with blocked interior target, blocked exterior rejection, save/restore and route reopening.\n");
+                FacilityWaterPlacementContractTests.Verify();
+                GroundHaulRoutingContractTests.RunDirectGroundDeliveryContracts();
+                File.WriteAllText(EvidencePath("food-water-contracts.txt"), "PASS direct ground delivery/reservation/cancellation/restore and water placement permissions.\n");
+                var travellerContracts = new CustomerExperienceContractTests();
+                travellerContracts.TravellerOfferPrecedesIdentityTransferAndDuplicateAdmissionIsRejected();
+                travellerContracts.TravellerWithoutOfferOrWithRejectedTransferDoesNotCreateAVisit();
+                FirstRaidContractTests.Verify();
+                ResidentEvacuationTests.VerifyFloodRefugeTermination();
+                File.WriteAllText(EvidencePath("flood-refuge-contracts.txt"), "PASS authored refuge completion, persistent origin water, movement checkpoint and normal activity resumption.\n");
+                File.WriteAllText(EvidencePath("traveller-first-raid-contracts.txt"), "PASS traveller offer/identity ordering, rejection/retry/duplicate admission and first raid state contracts.\n");
+                RaisedProductionApproachTests.Verify();
+                BoundaryWorkAreaTests.VerifyHorizontalConstructionClearance();
+                File.WriteAllText(EvidencePath("safe-boundary-work-contracts.txt"), "PASS height 2/3 construction clearance, torso intersection rejection, side-wall rejection and candidate/arrival agreement.\n");
+                File.WriteAllText(EvidencePath("raised-production-contracts.txt"), "PASS raised workshop actual resident production and input/output conservation; excessive height and blocking wall reject without consumption.\n");
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_FIRST_HOSPITALITY_REUSE_CONTRACTS") != "1")
+                {
+                FirstRaidContractTests.Verify();
+                RoomEnclosureTests.Verify();
+                new ResidentBreakdownEpisodeTests().SettlementQueriesUseAuthoredMealAndSleepingActivities();
+                BoundaryConstructionTests.Verify();
+                MultiCellWorkAreaTests.Verify();
+                RaisedBuffetApproachTests.Verify();
+                NaturalWaterCollectionTests.VerifyWadingBanks();
+                EvacuationDiningTests.Verify();
+                NaturalHarvestReachTests.Verify();
+                RecedingWaterTraversalTests.Verify();
+                BoundaryWorkAreaTests.VerticalFaceAcceptsBothSidesWithinBodyHeightAndRejectsDistantStands();
+                BoundaryWorkAreaTests.HorizontalFaceAcceptsReachToRoofAndStandingAboveIt();
+                BoundaryWorkAreaTests.InterveningBoundaryRejectsWorkDespiteFaceBeingWithinReach(BoundaryKind.Floor);
+                BoundaryWorkAreaTests.InterveningBoundaryRejectsWorkDespiteFaceBeingWithinReach(BoundaryKind.Roof);
+                BoundaryWorkAreaTests.WallBetweenDistantStandAndFaceDoesNotGrantReachAndAirNeedsSupport();
+                BoundaryWorkAreaTests.CandidateEnumerationAndArrivalUseSameRule(BoundaryAxis.Vertical, 6);
+                BoundaryWorkAreaTests.CandidateEnumerationAndArrivalUseSameRule(BoundaryAxis.Horizontal, 4);
+                BoundaryWorkAreaTests.RestrictedAndExcludedStandsPreserveBoundaryReachChecks();
+                BoundaryWorkAreaTests.DefaultAndCellWorkAreasKeepExistingCandidates();
+                File.WriteAllText(EvidencePath("boundary-contracts.txt"), "PASS boundary delivery/work/cancel, boundary/body-height reach, multi-cell construction and restock/pickup conservation, natural harvest/ground pickup and receding-water traversal contracts.\n");
+                }
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CHARACTER_PATH") == "1")
+                DungeonStory.Tests.WorldContracts.NavigationRoutesTests.MovementPathQueryCopiesOnlyRemainingStepsWithoutChangingMovement();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_MAP_SIZE") == "1")
+            {
+                DungeonStory.Tests.WorldContracts.NewGameDraftContractTests.MapSizeSurvivesSelectionAndRerollWithoutChangingDefaults();
+                File.WriteAllLines(EvidencePath("map-size-contracts.txt"), GenerationSelectionVerification.VerifyMapSizeOptions());
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CENTERED_LANDSCAPE") == "1")
+            {
+                DungeonStoneStartAuthoring.Install();
+                var land = new DungeonStory.World.Contracts.Tests.TerrainStartLandContractTests();
+                foreach (int width in new[] { 128, 192 })
+                    foreach (int seed in new[] { 61429, 73911 })
+                        land.DryLandMargin_ReservesConnectedBuildingGroundAndNearbyWater(seed, width);
+                land.DryLandMargin_RejectsInsufficientLandAndLakeSpace();
+                File.WriteAllText(EvidencePath("starter-land-contracts.txt"), "PASS flat supported starting land, nearby water, one-cell shore approaches, deterministic generation and insufficient-space rejection.\n");
+                var tests = new DungeonStory.World.Contracts.Tests.TerrainGenerationContractTests();
+                tests.CenteredStart_GeneratesBothSidesAndPreservesDryFootprint(61429, 128);
+                tests.CenteredStart_GeneratesBothSidesAndPreservesDryFootprint(73911, 192);
+                tests.StartingFootprint_PreservesAuthoredAreaAndSupport(CellArea.Interior);
+                tests.StartingFootprint_PreservesAuthoredAreaAndSupport(CellArea.Exterior);
+                tests.ZeroResourceCounts_KeepTerrainWithoutAddingSitesOrWater();
+                File.WriteAllText(EvidencePath("center-contracts.txt"), "PASS central start on two seeds/dimensions, both-side water/ore, dry support, walkable approaches, repeatability, indoor/outdoor and zero resources.\n");
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_STONE_START") == "1")
+            {
+                DungeonStoneStartAuthoring.Install();
+                var contracts = new DungeonStory.World.Contracts.Tests.TerrainGenerationContractTests();
+                contracts.StartingFootprint_PreservesAuthoredAreaAndSupport(CellArea.Exterior);
+                contracts.StartingFootprint_PreservesAuthoredAreaAndSupport(CellArea.Interior);
+                File.WriteAllText(EvidencePath("start-area-contracts.txt"), "PASS outdoor/indoor start area, supporting ground, legacy default and blocked-area rejection.\n");
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_GROUNDWATER") is "1" or "frequency") { GroundwaterGenerationAuthoring.Install(); VerifyGroundwaterContracts(); }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_TORCH_VFX")=="1")TorchVfxAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SLOPED_STAIRS") == "1")
+            {
+                SlopedStairAuthoring.Install();
+                new DungeonStory.Tests.ExplorationContracts.LocalExplorationContractTests()
+                    .LightingVisibilityShowsOnlyExposedSolidFaceAndKeepsRockAndDarkSpaceBehindUnknown();
+                DungeonStory.Tests.WorldContracts.SlopedStairTests.ConnectedSlopesWalkBothWaysWithoutJumpAndRestore(1);
+                DungeonStory.Tests.WorldContracts.SlopedStairTests.ConnectedSlopesWalkBothWaysWithoutJumpAndRestore(-1);
+                DungeonStory.Tests.WorldContracts.SlopedStairTests.SlopeRejectsLongLinksAndReplacesNaturalHop();
+                DungeonStory.Tests.WorldContracts.SlopedStairTests.ActorWalkingCostControlsPathPruning(7,15);
+                DungeonStory.Tests.WorldContracts.SlopedStairTests.ActorWalkingCostControlsPathPruning(50,100);
+                DungeonStory.Tests.WorldContracts.SlopedStairTests.ActorWalkingCostControlsPathPruning(200,400);
+                DungeonStory.Tests.WorldContracts.NavigationRoutesTests.StairShaftOpensOnlyItsFloorAndRejectsIntermediateObstructions();
+                File.WriteAllText(EvidencePath("slope-contracts.txt"), "PASS both directions, connected support, no jump, duration, headroom, duplicate/rejected geometry, remove and restore.\n");
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_UNDERGROUND_ART") == "1") UndergroundArtAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_EXPLORATION") == "1")
+            {
+                LocalExplorationAuthoring.Install();
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CAVE_TORCH") == "1") CaveTorchAuthoring.Install();
+                VerifyLocalExplorationContracts();
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CANOPY_EDGE") == "1") BackdropGroveAuthoring.SoftenOriginalSkyline();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_RESTORE_FOREST") == "1") BackdropGroveAuthoring.RestoreOriginalForest();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_GROVE_VARIATION") == "1") BackdropGroveAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CAVERNS") == "1") DemoCavernAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SEEDED_BACKDROP") == "1") BackdropLandscapeAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FOREST_SCENERY") == "1") ForestSceneryAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FOOD_SELF_SUFFICIENCY") == "1")
+            {
+                CultivationWaterAuthoring.ApplyNaturalWaterForBatch();
+                var cropWater = new DungeonStory.Tests.WorldContracts.CultivationContractTests();
+                cropWater.WateringConsumesRawItemOrPipeFluidAccordingToSiteAndPreservesOtherWater(false);
+                cropWater.WateringConsumesRawItemOrPipeFluidAccordingToSiteAndPreservesOtherWater(true);
+                DungeonStory.Tests.WorldContracts.NavigationRoutesTests.SingleDoorOpeningPreservesRoomsAccessAndActorHeight();
+                DungeonStory.Tests.WorldContracts.NavigationRoutesTests.ActorHeightRejectsLowCeilingsAndLiveUpperWalls();
+                DungeonStory.Tests.WorldContracts.RestockBeltTests.StorageTargetsFeedConsumersWhileRetainingTransferAndReservationBoundaries("raw-water");
+                DungeonStory.Tests.WorldContracts.RestockBeltTests.StorageTargetsFeedConsumersWhileRetainingTransferAndReservationBoundaries("food:grain");
+                File.WriteAllText(EvidencePath("water-contracts.txt"), "PASS manual raw-water and pipe fluid inputs, no substitution, refill and item conservation.\n");
+                File.WriteAllText(EvidencePath("door-contracts.txt"), "PASS single authored door opening, rooms, access, taller body and low ceiling rejection.\n");
+                File.WriteAllText(EvidencePath("stock-contracts.txt"), "PASS raw-water/grain warehouse-to-consumer stock, reservations, cancellation, retained working stock and surplus recovery.\n");
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_WATER_FIXATION_CHECK")=="1")
+            {
+                ResidentBreakdownEpisodeTests.VerifyWaterSourceReevaluation();
+                File.WriteAllText(EvidencePath("water-fixation-contracts.txt"), "PASS exhausted source reselection, physical travel, reload, water conservation and no free recovery without water.\n");
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_DEMO_DAILY_BUDGET")=="1")
+                WorldCalendarAuthoring.ApplyDemoDailyConsumption();
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_DEMO_ROUTE_CHECK")=="1")
+            {
+                NavigationRoutesTests.VerifyCostOnlyQueries();
+                NavigationRoutesTests.WorkSelectionSkipsBlockedCandidatesAndRechecksAfterCancellationAndWallChange();
+                NavigationRoutesTests.RejectedPartialWorkStepCanBeCancelledAndRedirectedWithoutMovingThroughTheBlockedEdge();
+                NavigationRoutesTests.ActivityFacilitySelectionUsesTheActualRouteAndExcludesUnreachableCandidates();
+                NavigationRoutesTests.ActivityFacilitySelectionDoesNotReplaceAnAssignedWorkRouteOrItsMaterialReservation();
+                new WaterNavigationContractTests().SurfaceWetnessKeepsWalkingSpeedAndWadingInvalidatesTheRoute();
+                File.WriteAllText(EvidencePath("care-route-contracts.txt"), "PASS route-cost service selection, in-progress work and reservation preservation, thin wetness and wading cache invalidation.\n");
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_CUSTOMER_INTAKE_CHECK")=="1")
+            {
+                CustomerIntakeTests.Verify();
+                File.WriteAllText(EvidencePath("customer-intake-contracts.txt"), "PASS customer urgent stock intake, dining continuity, cancellation/reload conservation and peaceful rescue.\n");
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_STAFF_ROUTE_CHECK")=="1")
+            {
+                NearestCookStationTests.Verify();
+                File.WriteAllText(EvidencePath("staff-route-contracts.txt"), "PASS nearest reachable cooking station, unreachable alternative, cancellation preserves food and seats.\n");
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_STORED_DRINK_INSTALL")=="1")
+            {
+                PrimitiveCareAuthoring.ConnectStoredDrinkPickup();
+                var drinkTests = new PrimitiveCareTakeoverTests();
+                drinkTests.StoredDrinkingWaterWithoutAServiceSeatMovesAndConsumesOneSafeUnit(false);
+                drinkTests.StoredDrinkingWaterWithoutAServiceSeatMovesAndConsumesOneSafeUnit(true);
+                drinkTests.StoredDrinkCancellationReleasesItsReservationAndReloadConsumesItOnce();
+                File.WriteAllText(EvidencePath("stored-drink-contracts.txt"), "PASS safe stock drinking: facility and stockpile approach, one unit, cancellation and checkpoint restart conservation.\n");
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BREAKDOWN_EPISODES")=="1")
+            {
+                PrimitiveCareAuthoring.Install(); SanitationAuthoring.Install(); ResidentBreakdownAuthoring.Install();
+                Assert.That(EditorApplication.ExecuteMenuItem("DungeonStory/Content/Append New Published Identities"),Is.True);
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PRIMITIVE_OPERATING")=="1")
+            { PrimitiveCareAuthoring.Install(); SanitationAuthoring.Install(); CheckPrimitiveCareContracts(); }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_LIVING_PARTICLES")=="1")
+                LivingParticleAuthoring.Install();
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_COOKING_SURFACE")=="1")
+                DiningLifeAuthoring.UpdateCookingSurfaces();
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WORKPIECES")=="1" &&
+               System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CHARACTER_MOTION")!="1")
+            {
+                WorksiteVisualAuthoring.Install();
+                ProductionOrderTests.PausedOperatorLeavesCompletionToTheArrivingCoworker();
+                if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WORKPIECE_QUEUE")=="1")
+                {
+                    BuffetPlanTests.InterruptedCookingPreservesItsBatchAcrossJsonReload(false);
+                    BuffetPlanTests.InterruptedCookingPreservesItsBatchAcrossJsonReload(true);
+                    ResearchContractTests.ResumeTokenKeepsExactQueuedResearchAndRejectsCancelledGeneration();
+                    new CultivationContractTests().ResumeTokenRetainsProgressAndRejectsChangedCropOperation();
+                    InformationOfficeTests.ResumeTokenRetainsSessionAndRejectsReplacementRequest();
+                    ProductionOrderTests.YieldedWorkerHaulsThenResumesStoredBatch(false);
+                    ProductionOrderTests.YieldedWorkerHaulsThenResumesStoredBatch(true);
+                    new CharacterOrdersTests().YieldedDirectiveRestoresWithoutInterruptingReplacementWork(false);
+                    new CharacterOrdersTests().YieldedDirectiveRestoresWithoutInterruptingReplacementWork(true);
+                    new CharacterOrdersTests().NewDirectiveAtTheSameStationCapturesItsOwnWorkAndResumesExactlyThatWork();
+                    new CharacterOrdersTests().LegacyDeferredIdentityIsRecoveredOrFailsWithoutInterruptingReplacementWork(false);
+                    new CharacterOrdersTests().LegacyDeferredIdentityIsRecoveredOrFailsWithoutInterruptingReplacementWork(true);
+                    ProductionOrderTests.DragOrderIsStableAndInvalidCommandsAreAtomic();
+                    ProductionOrderTests.ProductionOrderIdentitySurvivesReloadAndRejectsDuplicates();
+                    ProductionOrderTests.DesignatedWorkerArrivesBeforeYieldAndPendingSavePreservesWork(false);
+                    ProductionOrderTests.DesignatedWorkerArrivesBeforeYieldAndPendingSavePreservesWork(true);
+                    ProductionOrderTests.StoredWorkpiecesResumeCancelAndRestoreIndependently();
+                    MixedProductionOrderTests.MissingInputsDoNotBlockReadyRequests();
+                    MixedProductionOrderTests.AutomaticWorkpieceWaitsForManualRequestThenResumes();
+                    MixedProductionOrderTests.RestoredMixedQueueUsesEachRecipe(false);
+                    File.WriteAllText(EvidencePath("station-resumption-contracts.txt"), "PASS cooking interruption/transfer/cancel/JSON and stock conservation; automatic and directed haul-then-resume before same-priority new haul; exact production IDs and invalid duplicate rejection; research/cultivation/information identity/claim/replacement/save contracts; bound directive identity, temporary refusal, legacy recovery and safe failure.\n");
+                }
+                var queued = ProductionOrderTests.CreateStaffedScene();
+                Assert.That(queued.Facilities.TryQueueProduction("kiln",3),Is.True);
+                Assert.That(queued.Facilities.TryQueueProduction("kiln",2),Is.True);
+                ProductionOrderTests.ReachSecondBatch(queued);
+                Assert.That(DungeonStory.World.Persistence.GridWorldPersistence.TryRestoreForSceneReload(
+                    DungeonStory.World.Persistence.GridWorldPersistence.CaptureForSceneReload(queued),queued,out queued,out var queueError),Is.True,queueError);
+                Assert.That(queued.Facilities.TryCancelProduction("kiln"),Is.True);
+                ProductionOrderTests.FinishSecondOrder(queued);
+                new CharacterOrdersTests().ProductionDirectiveReleasesOnlyTheWorkerWhenCancelled();
+                File.WriteAllText(EvidencePath("workpiece-contracts.txt"),"PASS retained batch handover, unassigned checkpoint, explicit cancellation/stock release, completion journal and directed-work cancellation.\n");
+            }
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SWIMMING")=="1")SwimmingContentAuthoring.Configure();
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SLIME_SURFACES")=="1")SlimeSpeciesAuthoring.UpdateContactAppearance();
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SLIME_LIQUID")=="1")SlimeLiquidAuthoring.Install();
+            else if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_DINING_LIFE")=="1")DiningLifeAuthoring.Install();
+            if(System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CARRIED_ART")=="1")CarriedGoodsAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CURRENT_BODIES") == "1") CurrentCharacterBodyAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SLIME") == "1") SlimeSpeciesAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_LIVING_DETAILS") == "1") AuthorLivingDetailContent();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUTHOR_DOOR_ART") == "1") PixelEnvironmentAuthoring.ImportDoorPoses();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUTHOR_STATE_DETAILS") == "1") AuthorStateDetailContent();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUTHOR_PERSONAL_CARE") == "1") PersonalCareContentAuthoring.Ensure();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUTHOR_PIXEL_WALK") == "1")
+                AsepriteCharacterAuthoring.TuneSharedPixelWalk();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BEDSIDE_LAYERS") == "1")
+                PixelEnvironmentAuthoring.AlignExistingBedArtworkPoses();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_REUSE_VISUAL_CONTENT") != "1")
+            {
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CHARACTER_WETNESS") == "1") CharacterWetnessAuthoring.Install();
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WATER_DETAILS") == "1") CharacterWetnessAuthoring.RefineWaterDetails();
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CLOTHING_LAYERS") == "1") UnderwearLayersAuthoring.Install();
+            }
+            RequireBatch();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BLACK_SINEW") == "1") VerifyBlackSinewContracts();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_PIXEL_ENVIRONMENT_AUTHOR") == "1")
+                PixelEnvironmentAuthoring.Install();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_HEALTH_AUTHOR") == "1")
+            {
+                HealthExpansionAuthoring.Install();
+                HealthExpansionVerification.VerifyAutomaticMedication();
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HEALTH_EXPANSION") == "1" &&
+                System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_HEALTH_VERIFY") == "1") HealthExpansionVerification.VerifyMedicalRequests();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_MANUAL_WATER") == "1") VerifyManualWaterContracts();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_DRAINAGE") == "1" &&
+                System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_DRAINAGE_SKIP_CONTRACTS") != "1")
+                VerifyDrainageContracts();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WATER_CYCLE") == "1")
+            {
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WATER_CYCLE_SKIP_CONTRACTS") != "1")
+                    VerifyWaterCycleContracts();
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WATER_CYCLE_CONTRACT_ONLY") == "1")
+                { Finish(true, "WATER_CYCLE_CONTRACTS=PASS"); return; }
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CALENDAR_COST_ONLY") == "1")
+            {
+                VerifyCalendarCost(); Finish(true, "CALENDAR_COST diagnostic complete; see calendar-cost.txt."); return;
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_LIQUID_TERRAIN") == "1")
+            {
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_LIQUID_SKIP_CONTRACTS") != "1")
+                    VerifyNaturalEnvironmentContracts();
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_LIQUID_CONTRACT_ONLY") == "1")
+                { Finish(true, "NATURAL_ENVIRONMENT_CONTRACTS=PASS"); return; }
+            }
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CROP_WATER_DAY") == "1") CultivationWaterAuthoring.ApplyNaturalWaterForBatch();
+            if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CROP_ART") == "1") CropStageArtAuthoring.Install();
+            bool textOnly = System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PLUMBED_HYGIENE") != null || System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_UI_TEXT_ONLY") == "1" || System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH") != null || System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HYGIENE_EQUIPMENT") != null;
+            if (textOnly && System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_EXCAVATION") == "1")
+            {
+                ExcavationContractTests.RunAll();
+                DemoSceneAuthoring.EnsureExcavationTerrain();
+                DemoSceneAuthoring.EnsureUndergroundTerrain();
+                Assert.That(EditorApplication.ExecuteMenuItem("DungeonStory/Content/Append New Published Identities"), Is.True);
+                File.WriteAllText(EvidencePath("excavation-contracts.txt"), "PASS excavation public contracts.\n");
+            }
+            if (textOnly && System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_NATURAL_RESOURCES") == "1")
+            { DemoSceneAuthoring.EnsureNaturalResources(); DemoSceneAuthoring.EnsureStartingServices(); }
+            if (textOnly && (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CALENDAR") == "1" || System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WEATHER_SCHEDULE") == "1")) WorldCalendarAuthoring.EnsureAssets();
+            if (textOnly && System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HEALTH_MAP") == "1") ConfigureHealthStatusParts();
+            SessionState.SetBool(DemoProofKey + ".textOnly", textOnly);
+            if (!textOnly)
+            {
+                WorldHudContentAuthoring.Apply();
+                ResidentMoodTests.BreakdownMatchesMoodAndPreservesEventsThroughRestore();
+                VerifyDemoStartContracts();
+            }
+            SessionState.SetBool(ActiveKey, false);
+            SessionState.SetBool(DemoProofKey, true);
+            SessionState.SetFloat(DemoProofKey + ".start", (float)EditorApplication.timeSinceStartup);
+            EditorSceneManager.OpenScene("Assets/Scenes/DemoTitle.unity");
+            EditorApplication.isPlaying = true;
+        }
+
+        [InitializeOnLoadMethod]
+        private static void InstallDemoProof()
+        { EditorApplication.update -= ObserveDemoProof; EditorApplication.update += ObserveDemoProof; }
+        private static void ObserveDemoProof()
+        {
+            if (!SessionState.GetBool(DemoProofKey, false)) return;
+            try
+            {
+                // Four 20 Hz clips write 2,700 PNGs; keep a bounded capture-I/O budget.
+                // The sinew film includes 100 real/game seconds of exposure plus a cancelled
+                // operation, a restored retry, material delivery, treatment and removal.
+                // Run-05 reached treatment at 168 game seconds before the old 180s UI limit.
+                // Eighteen bounded 4x clips include three long sleep/collapse scenes.
+                // Cave route includes a normal night of sleep and several real material trips.
+                double deadline = System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PLUMBED_HYGIENE") != null ? 900 : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HYGIENE_EQUIPMENT") != null ? 900 : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH") != null ? 900 : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FIRST_HOSPITALITY")=="1" ? 900 : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CAVE_TORCH")=="1" ? 450 :
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_TERRAIN_HAUL")=="1" ? 300 :
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FOOD_SELF_SUFFICIENCY")=="1" ? 1500 :
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CROP_ART")=="1" ? 600 :
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_QA_DEMO_OPERATION")=="1" ? 1200 :
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BREAKDOWN_EPISODES")=="1" ? 480 :
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_GAMEPLAY_FILM") == "1" ? 600 :
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BLACK_SINEW") == "1" ? 300 :
+                    // 90s operation + 15s combat + 300 game seconds at 4x + scene/load/capture overhead.
+                    System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PRIMITIVE_OPERATING") == "1" ? 300 : 180;
+                if (EditorApplication.timeSinceStartup - SessionState.GetFloat(DemoProofKey + ".start", 0) > deadline)
+                    throw new TimeoutException("Demo start verification timed out.");
+                if (!EditorApplication.isPlaying) return;
+                if (demoProof == null) { Application.logMessageReceived += DemoLog; demoProof = SessionState.GetBool(DemoProofKey + ".textOnly", false) ? CapturePlayerText() : CaptureDemoStart(); }
+                if (demoError != null) throw new InvalidOperationException(demoError);
+                if (demoProof.MoveNext()) return;
+                EndDemoProof(true, System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HYGIENE_EQUIPMENT") != null
+                    ? "HYGIENE_EQUIPMENT=PASS controlled Demo stations, actual residents, physical wear/return/service and JSON restoration; see hygiene-equipment-play.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH") != null
+                    ? "CORE_RESEARCH=PASS actual Demo core research, physical upgrade, cancellation and JSON restoration; see core-research-play.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CHARACTER_PATH")=="1"
+                    ? "CHARACTER_PATH=PASS actual selection, movement, redirection, arrival and deselection; see character-path.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_MAP_SIZE")=="1"
+                    ? "MAP_SIZE=PASS actual UI selection, generated dimensions, central settlement and cross-size restore; see map-size.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CENTERED_LANDSCAPE")=="1"
+                    ? "CENTERED_LANDSCAPE=PASS actual new game, center and edge renders, instant camera coverage, save restoration; see landscape.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_STONE_START")=="1"
+                    ? "STONE_START=PASS actual fresh game, rations, gathering, storage, construction and restore; see stone-start.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BREAKDOWN_EPISODES")=="1"
+                    ? "BREAKDOWN_EPISODES=CAPTURED 18 real host variants; see breakdown-episodes/observations.txt and per-clip traces. Functional assertions are separate."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SEWAGE") == "1"
+                    ? "SEWAGE=PASS actual water/pollutant conservation, cancellation, power loss, restore and clean discharge; see sewage.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_PRIMITIVE_OPERATING") == "1"
+                    ? "PRIMITIVE_OPERATING=PASS; see primitive-care.txt, primitive-contracts.txt and autonomous-operation.txt for actual results and scoped operating observations."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_GAMEPLAY_FILM") == "1"
+                    ? "GAMEPLAY_FILM=PASS; see gameplay-film/results.txt for the selected scenes and continuous frame traces."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_NEAR_MEADOW") == "1"
+                    ? "NEAR_MEADOW=PASS; see near-meadow-checks.txt and actual game captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CAMERA_ZOOM") == "1"
+                    ? "CAMERA_ZOOM=PASS; see zoom-checks.txt for wheel, cursor anchor, UI blocking and zoom limits."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BEDSIDE_LAYERS") == "1"
+                    ? "BEDSIDE_LAYERS=PASS actual bedside procedure; inspect bedside-working.png and continuous frames."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BLACK_SINEW") == "1"
+                    ? "BLACK_SINEW=PASS; see black-sinew-outcome.txt and actual captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HEALTH_EXPANSION") == "1"
+                    ? "HEALTH_EXPANSION=PASS; see health-play.txt and actual captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_DRAINAGE") == "1"
+                    ? "DRAINAGE=PASS; see drainage-contracts.txt, drainage-play.txt and actual captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WATER_CYCLE") == "1"
+                    ? "WATER_CYCLE=PASS; see water-treatment-play.txt or precipitation-play.txt and actual captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_LIQUID_TERRAIN") == "1"
+                    ? "NATURAL_WATER=PASS; see water-play.txt and actual Demo captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_EXCAVATION") == "1"
+                    ? "EXCAVATION=PASS; see excavation.txt and actual Demo captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_NATURAL_RESOURCES") == "1"
+                    ? "NATURAL_RESOURCES=PASS; see natural-resources.txt and actual Demo captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WEATHER_MIST") == "1"
+                    ? "WEATHER_MIST=PASS; see weather-mist.txt and actual Demo captures."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_WEATHER_SCHEDULE") == "1"
+                    ? "WEATHER_SCHEDULE=PASS; see weather-schedule.txt and actual Demo PNGs."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CALENDAR") == "1"
+                    ? "CALENDAR=PASS actual Demo clock, daylight, seasons, pause/speed/save; see calendar.txt and calendar PNGs."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SILHOUETTE_EDITOR") == "only"
+                    ? "SILHOUETTE_EDITOR=PASS; see silhouette-editor.txt and actual Editor panel PNG."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CONTENT_EDITOR") == "only"
+                    ? "CONTENT_EDITOR=PASS; see content-editor.txt and actual Editor panel PNG."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_HEALTH_MAP") == "1"
+                    ? "HEALTH_MAP=PASS actual Demo health UI; see health-map.txt and health PNGs."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_STAIR_CLEARANCE") == "1"
+                    ? "STAIR_CLEARANCE=PASS actual loaded stairs traversal; see stairs.txt and frames."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CUSTOMER_OUTLINE") == "1"
+                    ? "CUSTOMER_OUTLINE=PASS restored actual Demo customers and selection; see customer-outline.txt and PNGs."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_ENEMY_OUTLINE") == "1"
+                    ? "ENEMY_OUTLINE=PASS actual ally/hostile display and selection; see enemy-outline.txt and PNGs."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SWIMMING") == "1"
+                    ? "SWIMMING=PASS actual transit/leisure, cancellation, JSON resume and water conservation; see swimming.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_OVERFITTING_A1") == "1"
+                    ? "OVERFITTING_A1=PASS public contracts, authored scenario settings, actual new Demo and movement/save restore; see a1-contracts.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_BOUNDARY_REFACTOR") == "1"
+                    ? "BOUNDARY_REFACTOR=PASS actual assembly boundaries, safe art install, public creation contracts, new Demo and previous-save restore; see boundary-refactor.txt."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_ROOF_JOINT") == "1"
+                    ? "ROOF_JOINT=PASS actual left/right/T junctions and roof remove/restore; see roof-joint screenshots."
+                    : System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_FACILITY_GRID") == "1"
+                    ? "FACILITY_GRID=PASS native64 art, occupied shape, placement rejection, save restore and actual Demo screenshots."
+                    : SessionState.GetBool(DemoProofKey + ".textOnly", false)
+                    ? "PLAYER_TEXT=PASS actual health/social UI labels, stable dropdown IDs and sleeping assignment; QHD UI capture."
+                    : "DEMO_START_PLAY=PASS title, non-origin settlement, locked reroll, preview-to-live roster, dedicated save and continue.");
+            }
+            catch (Exception error) { EndDemoProof(false, error.ToString()); }
+        }
+        private static void DemoLog(string condition, string stack, LogType type)
+        { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) demoError = condition + "\n" + stack; }
+        private static void EndDemoProof(bool passed, string detail)
+        {
+            SessionState.SetBool(DemoProofKey, false); Application.logMessageReceived -= DemoLog;
+            (demoProof as IDisposable)?.Dispose(); demoProof = null;
+            File.WriteAllText(EvidencePath("demo-start-play.txt"), detail);
+            Finish(passed, detail);
+        }
+
+        private static IEnumerator CaptureDemoStart()
+        {
+            var savedPath = Path.Combine(Application.persistentDataPath, "Demo", "world.grid.gz");
+            byte[] existingSave = File.Exists(savedPath) ? File.ReadAllBytes(savedPath) : null;
+            try
+            {
+                for (int i = 0; i < 25; i++) yield return null;
+                var document = Object.FindFirstObjectByType<DemoStartFlow>().GetComponent<UIDocument>();
+                BindDemoCapture(document);
+                for (int i = 0; i < 20; i++) yield return null;
+                SaveDemoUi("demo-title.png");
+                var root = document.rootVisualElement;
+                void Click(string name)
+                {
+                    var button = root.Q<Button>(name);
+                    Assert.That(button, Is.Not.Null, name); Assert.That(button.enabledInHierarchy, Is.True, name);
+                    using var submit = NavigationSubmitEvent.GetPooled(); submit.target = button; button.SendEvent(submit);
+                }
+                Click("new-game");
+                Assert.That(root.Q("seed-screen").style.display.value, Is.EqualTo(DisplayStyle.Flex));
+                root.Q<TextField>("seed-field").value = "bad-seed"; Click("generate-map");
+                Assert.That(root.Q("map-screen").style.display.value, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q<Label>("seed-error").text, Is.Not.Empty);
+                Click("back-title"); Click("new-game");
+                root.Q<TextField>("seed-field").value = "61429";
+                for (int i = 0; i < 10; i++) yield return null;
+                SaveDemoUi("demo-seed.png");
+                root.Q<TextField>("seed-field").value = "61429"; Click("generate-map");
+                for (int i = 0; i < 15; i++) yield return null;
+                var catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/Demo/DemoCatalog.asset");
+                var region = catalog.CreateRegion(61429);
+                var home = region.Cells.Select(c => c.Cell).First(c => c != region.Home && region.CanSettleAt(c, out _));
+                var chart = root.Q("map-chart");
+                Assert.That(region.Area.IsRectangular, Is.True);
+                Assert.That(chart.worldBound.xMin, Is.EqualTo(root.worldBound.xMin).Within(1));
+                Assert.That(chart.worldBound.yMin, Is.EqualTo(root.worldBound.yMin).Within(1));
+                Assert.That(chart.worldBound.width, Is.EqualTo(root.worldBound.width).Within(1));
+                Assert.That(chart.worldBound.height, Is.EqualTo(root.worldBound.height).Within(1));
+                Assert.That(root.Q("seed-screen").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                // UI automation uses the documented axial projection; game selection still handles the actual pointer event.
+                float w = chart.contentRect.width, h = chart.contentRect.height;
+                float size = Mathf.Max(w / (Mathf.Sqrt(3) * 2 * region.Area.HalfColumns), h / (3 * region.Area.HalfRows - 1));
+                foreach (float x in new[] { 1f, w - 1 })
+                    foreach (float y in new[] { 1f, h - 1 })
+                    {
+                        using var corner = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 0, mousePosition = chart.LocalToWorld(new Vector2(x, y)) });
+                        corner.target = chart; chart.SendEvent(corner);
+                        Assert.That(root.Q<Label>("map-selection").text, Is.Not.EqualTo("지역 밖"), "Viewport corners must have real selectable terrain.");
+                    }
+                var local = new Vector2(w * .5f + Mathf.Sqrt(3) * (home.Q + home.R * .5f - .25f) * size, h * .5f + home.R * 1.5f * size);
+                using (var down = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 0, mousePosition = chart.LocalToWorld(local) }))
+                { down.target = chart; chart.SendEvent(down); }
+                Assert.That(root.Q<Button>("choose-residents").enabledInHierarchy, Is.True, root.Q<Label>("map-error").text);
+                for (int i = 0; i < 10; i++) yield return null;
+                var info = root.Q("map-selection-panel").worldBound;
+                Assert.That(info.xMin, Is.LessThan(w * .1f));
+                Assert.That(info.yMin, Is.GreaterThan(h * .45f));
+                Assert.That(info.yMax, Is.LessThan(root.Q("back-seed").worldBound.yMin));
+                SaveDemoUi("demo-settlement.png");
+                Click("back-seed");
+                Assert.That(root.Q<TextField>("seed-field").value, Is.EqualTo("61429"));
+                Click("generate-map");
+                for (int i = 0; i < 10; i++) yield return null;
+                using (var down = PointerDownEvent.GetPooled(new Event { type = EventType.MouseDown, button = 0, mousePosition = chart.LocalToWorld(local) }))
+                { down.target = chart; chart.SendEvent(down); }
+                Click("choose-residents");
+                for (int i = 0; i < 15; i++) yield return null;
+                Assert.That(root.Q<Label>("start-error").text, Is.Empty);
+                root.Q<Toggle>("lock-resident").value = true;
+                var before = root.Q<ScrollView>("resident-details").Query<Label>().ToList().Select(l => l.text).ToArray();
+                Click("reroll-all");
+                CollectionAssert.AreEqual(before, root.Q<ScrollView>("resident-details").Query<Label>().ToList().Select(l => l.text).ToArray());
+                string name = root.Q<Label>("resident-name").text;
+                var displayed = root.Q<ScrollView>("resident-details").Query<Label>().ToList()
+                    .Where(l => l.name != null && l.name.StartsWith("skill-", StringComparison.Ordinal))
+                    .ToDictionary(l => l.name.Substring(6), l => double.Parse(l.text.Replace(" XP", "")));
+                for (int i = 0; i < 15; i++) yield return null;
+                SaveDemoUi("demo-residents.png");
+                var details = root.Q<ScrollView>("resident-details");
+                details.scrollOffset = new Vector2(0, 10000);
+                for (int i = 0; i < 10; i++) yield return null;
+                Assert.That(details.contentViewport.worldBound.yMax, Is.LessThanOrEqualTo(root.Q("reroll-one").worldBound.yMin), "Character details must not cover their controls.");
+                int residentCount = root.Query<Button>(className: "resident-card").ToList().Count;
+                Assert.That(root.Q("team-comparison").Query<Label>().ToList().Count, Is.GreaterThan(displayed.Count * residentCount), "The roster must display all residents and authored skills.");
+                Assert.That(root.Query<Image>().ToList().Count, Is.GreaterThanOrEqualTo(residentCount + 1), "Real character sprites must appear in the roster and inspector.");
+                SaveDemoUi("demo-resident-details.png");
+                ReleaseDemoCapture(); Click("begin-game");
+                while (SceneManager.GetActiveScene().name != "Demo") yield return null;
+                for (int i = 0; i < 20; i++) yield return null;
+                host = Object.FindFirstObjectByType<GridWorldBehaviour>();
+                Assert.That(host.World, Is.Not.Null);
+                Assert.That(host.World.Campaign.Region.Home, Is.EqualTo(home));
+                foreach (var pair in displayed)
+                { Assert.That(host.World.TryReadProficiency(name, pair.Key, out var value), Is.True); Assert.That(value, Is.EqualTo(pair.Value)); }
+                Assert.That(host.World.Residents.GetTraits(name), Is.Not.Null);
+                host.SetSimulationSpeed(0);
+                document = host.GetComponent<UIDocument>(); root = document.rootVisualElement;
+                BindDemoCapture(document);
+                for (int i = 0; i < 25; i++) yield return null;
+                SaveDemoGame("demo-gameplay.png");
+                foreach (var step in VerifyDemoPlayHud(root, Click)) yield return step;
+                var tools = host.GetComponent<GridSandboxTools>();
+                Assert.That(tools.SaveCheckpoint(), Is.True, tools.LastPersistenceError);
+                ReleaseDemoCapture(); root.Q<Foldout>("game-menu").value = true; Click("demo-return-title");
+                while (SceneManager.GetActiveScene().name != "DemoTitle") yield return null;
+                for (int i = 0; i < 20; i++) yield return null;
+                document = Object.FindFirstObjectByType<DemoStartFlow>().GetComponent<UIDocument>(); root = document.rootVisualElement;
+                Click("continue-game");
+                while (SceneManager.GetActiveScene().name != "Demo") yield return null;
+                for (int i = 0; i < 25; i++) yield return null;
+                host = Object.FindFirstObjectByType<GridWorldBehaviour>();
+                Assert.That(host.World.Campaign.Region.Home, Is.EqualTo(home));
+                foreach (var pair in displayed)
+                { Assert.That(host.World.TryReadProficiency(name, pair.Key, out var value), Is.True); Assert.That(value, Is.EqualTo(pair.Value)); }
+                File.WriteAllText(EvidencePath("demo-selected-start.txt"), "seed=61429\nhome=" + home + "\nresident=" + name + "\n" + string.Join("\n", displayed.Select(p => p.Key + "=" + p.Value)));
+                root = host.GetComponent<UIDocument>().rootVisualElement;
+                root.Q<Foldout>("game-menu").value = true;
+                Click("demo-return-title");
+                while (SceneManager.GetActiveScene().name != "DemoTitle") yield return null;
+                for (int i = 0; i < 20; i++) yield return null;
+                byte[] damaged = System.Text.Encoding.UTF8.GetBytes("invalid-demo-save");
+                File.WriteAllBytes(savedPath, damaged);
+                root = Object.FindFirstObjectByType<DemoStartFlow>().GetComponent<UIDocument>().rootVisualElement;
+                Click("continue-game");
+                while (SceneManager.GetActiveScene().name != "Demo") yield return null;
+                for (int i = 0; i < 25; i++) yield return null;
+                host = Object.FindFirstObjectByType<GridWorldBehaviour>(); root = host.GetComponent<UIDocument>().rootVisualElement;
+                Assert.That(root.Q<Button>("demo-return-title"), Is.Null);
+                Click("demo-return-unsaved");
+                while (SceneManager.GetActiveScene().name != "DemoTitle") yield return null;
+                CollectionAssert.AreEqual(damaged, File.ReadAllBytes(savedPath), "Failed restoration must preserve the original slot.");
+            }
+            finally
+            {
+                ReleaseDemoCapture();
+                if (existingSave != null) File.WriteAllBytes(savedPath, existingSave);
+                else if (File.Exists(savedPath)) File.Delete(savedPath);
+            }
+        }
+        private static IEnumerable VerifyDemoPlayHud(VisualElement root, Action<string> Click)
+        {
+            Assert.That(root.ClassListContains("play-hud"), Is.True);
+            Assert.That(root.Q<Foldout>("game-menu").value, Is.False);
+            Click("facility-panel");
+            for (int i = 0; i < 10; i++) yield return null;
+            Assert.That(root.Q<Foldout>("construction-options").value, Is.True);
+            Assert.That(root.Q("facility-debug").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(root.Q("facility-controls").worldBound.height, Is.LessThanOrEqualTo(491));
+            Assert.That(root.Q("facility-controls").worldBound.width, Is.LessThan(root.worldBound.width / 2));
+            Assert.That(root.Q<Button>("build-bed").text, Is.EqualTo("침대"));
+            Assert.That(root.Q<ScrollView>("build-scroll").contentViewport.worldBound.yMax,
+                Is.LessThanOrEqualTo(root.Q("facility-rotate").worldBound.yMin + 1));
+            Click("build-bed");
+            Assert.That(root.Q<DropdownField>("facility-definition").value, Is.EqualTo("bed"));
+            SaveDemoGame("demo-construction.png");
+            Click("facility-preview");
+            Assert.That(root.Q<Label>("status").text, Does.Contain("위치"));
+            Click("facility-close");
+            for (int i = 0; i < 6; i++) yield return null;
+            var camera = host.WorldCamera;
+            var oldTarget = camera.targetTexture;
+            var background = InputSystem.settings.backgroundBehavior;
+            var editorInput = InputSystem.settings.editorInputBehaviorInPlayMode;
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            var mouse = InputSystem.AddDevice<Mouse>("DemoHudQA");
+            try
+            {
+                camera.targetTexture = uiTarget;
+                var worker = host.World.Construction.Workforce.WorkerSnapshots[0];
+                var position = host.GetComponent<GridFacilityView>().GetDisplayedWorkerPosition(worker, 0);
+                var screen = camera.WorldToScreenPoint(host.Coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(position.x, position.y, 0)));
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = screen }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left));
+                for (int i = 0; i < 6; i++) yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = screen });
+                for (int i = 0; i < 12; i++) yield return null;
+                Assert.That(root.Q<Label>("selection-name").text, Is.EqualTo(host.World.CharacterDisplayName(worker.Id)));
+                Assert.That(root.Q<Foldout>("construction-options").value, Is.False);
+                Assert.That(root.Q("inspect-page-health").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q("character-orders").Contains(root.Q("directed-selection")), Is.True);
+                Assert.That(root.Q("directed-selection").resolvedStyle.position, Is.EqualTo(Position.Relative));
+                Assert.That(root.Q("directed-selection").worldBound.xMax, Is.LessThanOrEqualTo(root.Q("selection-actions").worldBound.xMin + 1));
+                Assert.That(root.Q("raid-notice").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q<Button>("inspect-tab-equipment").text, Is.EqualTo("장비"));
+                var inspection = root.Q<ScrollView>("facility-controls");
+                var tabs = root.Q("inspect-tabs");
+                float tabsBottom = tabs.worldBound.yMax;
+                void CheckTabs()
+                {
+                    Assert.That(inspection.worldBound.width / root.worldBound.width, Is.LessThanOrEqualTo(.30f));
+                    Assert.That(inspection.worldBound.height / root.worldBound.height, Is.LessThanOrEqualTo(.62f));
+                    Assert.That(tabs.parent, Is.SameAs(inspection));
+                    Assert.That(inspection.contentContainer.Contains(tabs), Is.False);
+                    Assert.That(tabs.worldBound.yMin, Is.GreaterThanOrEqualTo(inspection.contentViewport.worldBound.yMax - 1));
+                    Assert.That(tabs.worldBound.yMax, Is.EqualTo(tabsBottom).Within(1));
+                }
+                CheckTabs();
+                Assert.That(root.Q("debug-body-debug-tools").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Click("directed-draft");
+                Assert.That(host.World.CharacterOrderQuery.IsDrafted(worker.Id), Is.True);
+                Click("directed-draft");
+                Assert.That(host.World.CharacterOrderQuery.IsDrafted(worker.Id), Is.False);
+                foreach (var step in VerifyCommandTiles(root, Click, mouse, camera, worker.Id, position)) yield return step;
+                SaveDemoGame("demo-resident-inspector.png");
+                var other = host.World.Construction.Workforce.WorkerSnapshots[1];
+                Click("colonist-" + other.Id);
+                for (int i = 0; i < 10; i++) yield return null;
+                Assert.That(root.Q<Label>("selection-name").text, Is.EqualTo(host.World.CharacterDisplayName(other.Id)));
+                Click("inspect-tab-needs");
+                for (int i = 0; i < 6; i++) yield return null;
+                Assert.That(root.Q("inspect-page-needs").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(root.Q("inspect-page-info").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q("mood-details").Contains(root.Q("resident-mood")), Is.True);
+                Assert.That(root.Q("inspect-page-info").Q<ProgressBar>(), Is.Null);
+                CheckTabs();
+                for (int i = 0; i < host.World.Residents.NeedCount; i++)
+                {
+                    string need = host.World.Residents.GetNeedId(i);
+                    Assert.That(host.World.Residents.TryReadSatisfaction(other.Id, need, out var satisfaction), Is.True);
+                    Assert.That(root.Q<ProgressBar>("need-" + need).value, Is.EqualTo((float)satisfaction * 100).Within(1));
+                    Assert.That(root.Q<ProgressBar>("need-" + need).Q(className: "unity-progress-bar__progress").worldBound.height, Is.GreaterThan(5));
+                }
+                SaveDemoGame("demo-resident-needs.png");
+                var positive = AssetDatabase.LoadAssetAtPath<DungeonStory.World.Quests.Integration.ResidentMoodEffectSO>(
+                    "Assets/Settings/World/SandboxContent/DiningCulture/Happy with picture book dining.asset").Compile();
+                var negative = AssetDatabase.LoadAssetAtPath<DungeonStory.World.Quests.Integration.ResidentMoodEffectSO>(
+                    "Assets/Settings/World/SandboxContent/DiningCulture/Uneasy under watching eyes.asset").Compile();
+                Assert.That(host.World.Residents.TryApplyMoodEffect(other.Id, "hud-positive", positive, out _), Is.True);
+                Assert.That(host.World.Residents.TryApplyMoodEffect(other.Id, "hud-negative", negative, out _), Is.True);
+                float moodRefreshAt = Time.realtimeSinceStartup + .3f;
+                while (Time.realtimeSinceStartup < moodRefreshAt) yield return null;
+                var reasons = root.Q("mood-causes").Query<Label>().ToList();
+                Assert.That(reasons.Any(label => label.text == positive.Label), Is.True);
+                Assert.That(reasons.Any(label => label.text == negative.Label), Is.True);
+                Assert.That(host.World.Residents.TryRead(other.Id, out var currentMood), Is.True);
+                Assert.That(root.Q<ProgressBar>("resident-mood").value, Is.EqualTo((float)currentMood.Mood * 100).Within(.01));
+                SaveDemoGame("demo-mood-effects-controlled.png");
+                Click("inspect-tab-health");
+                for (int i = 0; i < 6; i++) yield return null;
+                Assert.That(root.Q("inspect-page-health").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(root.Q("inspect-page-needs").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                CheckTabs();
+                SaveDemoGame("demo-resident-health.png");
+                Assert.That(root.Q("inspect-tab-work"), Is.Null);
+                Assert.That(root.Q("resident-work-priorities"), Is.Null);
+                Assert.That(root.Q("equipment-detail-open"), Is.Null);
+                Assert.That(host.World.TryGrantStartingEquipmentForSetup(other.Id, new[] {
+                    "equipment-item:clothing:underwear", EquipmentWorldTests.Shirt,
+                    "equipment-item:armor:cuirass", "equipment-item:clothing:coat" }), Is.True);
+                var wardrobe = host.World.EquipmentQuery.ReadLoadout(other.Id);
+                string shirt = wardrobe.Single(w => w.Definition.Item == EquipmentWorldTests.Shirt).Instance;
+                Click("inspect-tab-equipment");
+                for (int i = 0; i < 6; i++) yield return null;
+                Assert.That(root.Q("inspect-page-equipment").Contains(root.Q("equipment-panel")), Is.True);
+                Assert.That(root.Q("equipment-panel").resolvedStyle.position, Is.EqualTo(Position.Relative));
+                Assert.That(root.Q("equipment-actor").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q("equipment-weapon-controls").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q<DropdownField>("equipment-worn"), Is.Null);
+                Assert.That(root.Q("equipment-current").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Query<Button>(className: "equipment-item-select").ToList().Count, Is.EqualTo(wardrobe.Count));
+                string torso = wardrobe.Single(w => w.Instance == shirt).Bindings[0].Slot;
+                Click("equipment-slot-" + torso);
+                Click("equipment-item-" + shirt);
+                Assert.That(root.Q("equipment-item-" + shirt).parent.ClassListContains("equipment-selected"), Is.True);
+                Assert.That(root.Q("equipment-slot-" + torso).ClassListContains("equipment-selected"), Is.True);
+                for (int i = 0; i < 6; i++) yield return null;
+                CheckTabs();
+                SaveDemoGame("demo-resident-equipment.png");
+                Assert.That(root.Q("equipment-figure").worldBound.yMax, Is.LessThanOrEqualTo(root.Q("equipment-list").worldBound.yMin));
+                Assert.That(root.Q("equipment-figure").worldBound.xMax, Is.LessThanOrEqualTo(inspection.worldBound.xMax));
+                Assert.That(root.Q("equipment-list").worldBound.xMax, Is.LessThanOrEqualTo(inspection.worldBound.xMax));
+                Assert.That(root.Q("equipment-list").Q<Label>().resolvedStyle.fontSize, Is.EqualTo(13));
+                Assert.That(root.Q("equipment-fitting").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q("equipment-fitting-actions").worldBound.yMax, Is.LessThanOrEqualTo(inspection.contentViewport.worldBound.yMax));
+                Assert.That(root.Query<Label>(className: "equipment-item-detail").ToList().Count(label => label.resolvedStyle.display == DisplayStyle.Flex), Is.EqualTo(1));
+                File.WriteAllText(EvidencePath("inspector-width.txt"), $"QHD panel {inspection.worldBound.size}, root {root.worldBound.size}; equipment label 13 UI px.\n");
+                inspection.verticalScroller.value = inspection.verticalScroller.highValue;
+                for (int i = 0; i < 6; i++) yield return null;
+                CheckTabs();
+                SaveDemoGame("demo-bottom-tabs-scrolled.png");
+                Click("inspect-tab-needs");
+                for (int i = 0; i < 6; i++) yield return null;
+                CheckTabs();
+                Assert.That(inspection.scrollOffset.y, Is.EqualTo(0).Within(1));
+                Click("inspect-tab-equipment");
+                for (int i = 0; i < 6; i++) yield return null;
+                CheckTabs();
+                Click("equipment-unequip");
+                CollectionAssert.AreEquivalent(wardrobe.Where(w => w.Instance != shirt).Select(w => w.Instance),
+                    host.World.EquipmentQuery.ReadLoadout(other.Id).Select(w => w.Instance));
+                Assert.That(root.Q("equipment-item-" + shirt), Is.Null);
+                for (int i = 0; i < 6; i++) yield return null;
+                SaveDemoGame("demo-equipment-after-unequip.png");
+                Click("equipment-fitting-toggle");
+                for (int i = 0; i < 4; i++) yield return null;
+                root.Q<DropdownField>("equipment-candidate").value = shirt;
+                Click("equipment-equip");
+                Assert.That(host.World.EquipmentQuery.TryReadTask(other.Id, out _), Is.True);
+                Click("equipment-cancel");
+                Assert.That(host.World.EquipmentQuery.TryReadTask(other.Id, out _), Is.False);
+                Assert.That(host.World.IndividualItems.TryRead(shirt, out var returned) && !returned.Reserved, Is.True);
+                Click("equipment-fitting-toggle");
+                var armed = host.World.Construction.Workforce.WorkerSnapshots[2];
+                Assert.That(host.World.TryGrantStartingEquipmentForSetup(armed.Id, new[] { "equipment-item:weapon:greatsword" }), Is.True);
+                Click("colonist-" + armed.Id);
+                for (int i = 0; i < 6; i++) yield return null;
+                Click("inspect-tab-equipment");
+                for (int i = 0; i < 6; i++) yield return null;
+                var sword = host.World.EquipmentQuery.ReadLoadout(armed.Id).Single(w => w.Definition.Item == "equipment-item:weapon:greatsword");
+                Assert.That(sword.Bindings.Count, Is.EqualTo(2));
+                Click("equipment-item-" + sword.Instance);
+                foreach (var binding in sword.Bindings)
+                {
+                    Assert.That(root.Q("equipment-slot-" + binding.Slot).ClassListContains("equipment-selected"), Is.True);
+                    Click("equipment-slot-" + binding.Slot);
+                    Assert.That(root.Q("equipment-item-" + sword.Instance).parent.ClassListContains("equipment-selected"), Is.True);
+                }
+                Assert.That(root.Query<Button>(className: "equipment-item-select").ToList().Count,
+                    Is.EqualTo(host.World.EquipmentQuery.ReadLoadout(armed.Id).Count));
+                for (int i = 0; i < 6; i++) yield return null;
+                SaveDemoGame("demo-equipment-two-handed.png");
+                Click("equipment-unequip");
+                Assert.That(host.World.EquipmentQuery.ReadLoadout(armed.Id), Is.Empty);
+                Assert.That(root.Q<Label>("equipment-empty"), Is.Not.Null);
+                Assert.That(root.Q("equipment-unequip"), Is.Null);
+                Click("colonist-" + other.Id);
+                for (int i = 0; i < 6; i++) yield return null;
+                Click("inspect-tab-equipment");
+                for (int i = 0; i < 6; i++) yield return null;
+                Click("equipment-policy-open");
+                for (int i = 0; i < 6; i++) yield return null;
+                Assert.That(root.Q("equipment-policy-panel").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(root.Q("equipment-panel").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Click("equipment-policy-close");
+                float equipmentRefreshAt = Time.realtimeSinceStartup + .3f;
+                while (Time.realtimeSinceStartup < equipmentRefreshAt) yield return null;
+                Assert.That(root.Q("equipment-panel").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Click("equipment-open");
+                for (int i = 0; i < 4; i++) yield return null;
+                Assert.That(root.Q("inspect-page-equipment").Contains(root.Q("equipment-panel")), Is.False);
+                Click("equipment-close");
+                Click("inspect-tab-info");
+                Assert.That(root.Q("equipment-panel").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Click("work-board-open");
+                for (int i = 0; i < 8; i++) yield return null;
+                var workCell = root.Q("work-row-" + other.Id).Q<Button>("work-construction");
+                int priority = host.World.Residents.WorkPriority(other.Id, DungeonStory.World.Residents.ResidentWorkKinds.Construction);
+                using (var submit = NavigationSubmitEvent.GetPooled()) { submit.target = workCell; workCell.SendEvent(submit); }
+                Assert.That(host.World.Residents.WorkPriority(other.Id, DungeonStory.World.Residents.ResidentWorkKinds.Construction),
+                    Is.EqualTo((priority + 1) % (DungeonStory.World.Residents.ResidentWorkKinds.MaximumPriority + 1)));
+                Click("work-board-close");
+                Click("facility-panel");
+                for (int i = 0; i < 10; i++) yield return null;
+                Assert.That(root.Q<Foldout>("construction-options").value, Is.True);
+                Assert.That(root.Q("construction-options").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(root.Q<Label>("selection-summary").text, Is.EqualTo("건설"));
+                Click("facility-close");
+                for (int i = 0; i < 6; i++) yield return null;
+                Assert.That(root.Q("facility-controls").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            }
+            finally
+            {
+                camera.targetTexture = oldTarget;
+                InputSystem.RemoveDevice(mouse);
+                InputSystem.settings.backgroundBehavior = background;
+                InputSystem.settings.editorInputBehaviorInPlayMode = editorInput;
+            }
+            root.Q<Foldout>("game-menu").value = true;
+            for (int i = 0; i < 6; i++) yield return null;
+            SaveDemoGame("demo-game-menu.png");
+            Click("save");
+            Assert.That(host.GetComponent<GridSandboxTools>().LastPersistenceError, Is.Null);
+            Assert.That(root.Q<Foldout>("game-menu").value, Is.False);
+            root.Q<Foldout>("game-menu").value = true; Click("load");
+            Assert.That(host.GetComponent<GridSandboxTools>().LastPersistenceError, Is.Null);
+            Assert.That(root.Q<Foldout>("game-menu").value, Is.False);
+            var qhd = uiTarget;
+            var fullHd = new RenderTexture(1920, 1080, 24); fullHd.Create();
+            try
+            {
+                uiTarget = fullHd; capturedPanel.targetTexture = fullHd;
+                for (int i = 0; i < 10; i++) yield return null;
+                Assert.That(root.Q("toolbar").worldBound.xMax, Is.LessThanOrEqualTo(root.worldBound.xMax));
+                Click("colonist-" + host.World.Construction.Workforce.WorkerSnapshots[1].Id);
+                for (int i = 0; i < 6; i++) yield return null;
+                Click("inspect-tab-equipment");
+                for (int i = 0; i < 6; i++) yield return null;
+                var inspection1080 = root.Q<ScrollView>("facility-controls");
+                Assert.That(inspection1080.worldBound.width / root.worldBound.width, Is.LessThanOrEqualTo(.30f));
+                Assert.That(root.Q("equipment-list").worldBound.xMax, Is.LessThanOrEqualTo(inspection1080.worldBound.xMax));
+                SaveDemoGame("demo-resident-equipment-1080.png");
+                File.AppendAllText(EvidencePath("inspector-width.txt"), $"1080p panel/root {inspection1080.worldBound.width}/{root.worldBound.width} = {inspection1080.worldBound.width / root.worldBound.width:P2}.\n");
+                float bottom1080 = root.Q("inspect-tabs").worldBound.yMax;
+                inspection1080.verticalScroller.value = inspection1080.verticalScroller.highValue;
+                for (int i = 0; i < 6; i++) yield return null;
+                Assert.That(root.Q("inspect-tabs").worldBound.yMax, Is.EqualTo(bottom1080).Within(1));
+                Assert.That(root.Q("inspect-tabs").worldBound.yMin, Is.GreaterThanOrEqualTo(inspection1080.contentViewport.worldBound.yMax - 1));
+                SaveDemoGame("demo-bottom-tabs-1080.png");
+                Click("facility-close");
+                root.Q<Foldout>("game-menu").value = true;
+                for (int i = 0; i < 4; i++) yield return null;
+                SaveDemoGame("demo-game-menu-1080.png");
+                root.Q<Foldout>("game-menu").value = false;
+            }
+            finally { uiTarget = qhd; capturedPanel.targetTexture = qhd; fullHd.Release(); Object.DestroyImmediate(fullHd); }
+            foreach (var step in CaptureCharacterNameColors(root,Click)) yield return step;
+            File.WriteAllText(EvidencePath("demo-hud.txt"), "PASS QHD build palette, resident selection, needs and mood, health tab, equipment paper doll/list selection, layered unequip/request/cancel, two-hand single-row selection, empty loadout, policy/modal transitions, work-board-only priorities, drafting, menu save/reload and 1080p layout.\n");
+        }
+        private static IEnumerable CaptureCharacterNameColors(VisualElement root, Action<string> click)
+        {
+            var original=host.World; var mapping=host.Coordinates;
+            IEnumerable Refresh() { float until=Time.realtimeSinceStartup+.65f; while(Time.realtimeSinceStartup<until) yield return null; }
+            void Check(string id, Color color)
+            {
+                var label=root.Q<Label>("selection-name");
+                Assert.That(label.text,Is.EqualTo(host.World.CharacterDisplayName(id)));
+                Assert.That(label.text,Does.Not.Contain(":"));
+                Assert.That(label.resolvedStyle.color,Is.EqualTo(color));
+                Assert.That(root.Q("character-allegiance"),Is.Null);
+            }
+            try
+            {
+                string resident=original.Construction.Workforce.WorkerSnapshots[0].Id;
+                click("colonist-"+resident);
+                foreach(var step in Refresh()) yield return step;
+                Check(resident,Color.white); SaveDemoGame("name-resident.png");
+                var visitors=CharacterRecruitmentTests.ReturningPatronBeforeArrival();
+                host.ReplaceWorld(visitors,mapping);
+                click("facility-close");
+                foreach(var step in Refresh()) yield return step;
+                Assert.That(visitors.Facilities.TryDepositItem("shelf","drinking-water",1),Is.True);
+                Assert.That(visitors.Shops.TryAdmit(new CellCoord(0,0),10,1),Is.True);
+                foreach(var step in Refresh()) yield return step;
+                var cue=GameObject.Find("HUD event audio");
+                Assert.That(cue,Is.Not.Null,"A live recruitment offer should emit one audio cue.");
+                Assert.That(Object.FindFirstObjectByType<AudioListener>(),Is.Not.Null);
+                var guest=visitors.Shops.Customers.Single().CharacterId;
+                string guestName=visitors.CharacterDisplayName(guest);
+                var saved=visitors.CaptureCheckpoint(false);
+                Assert.That(DungeonStory.World.Runtime.GridWorld.TryRecreate(saved,visitors,null,out var restored,out var failure),Is.True,failure);
+                Assert.That(restored.CharacterDisplayName(guest),Is.EqualTo(guestName));
+                var letter=root.Q<Button>("patron-offer-"+guest);
+                Assert.That(letter,Is.Not.Null);
+                Assert.That(letter.worldBound.xMin,Is.GreaterThan(root.worldBound.width*.7f));
+                SaveDemoGame("recruitment-notification.png");
+                Assert.That(root.Q("patron-offer"),Is.Null);
+                Assert.That(root.Q("facility-recruit"),Is.Null);
+                host.SetSimulationSpeed(3);
+                click("patron-offer-"+guest);
+                Assert.That(host.SimulationSpeed,Is.EqualTo(0));
+                foreach(var step in Refresh()) yield return step;
+                var popup=root.Q("event-popup-overlay");
+                Assert.That(popup.resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(root.Q("toolbar").ClassListContains("industry-active"),Is.False,"The event must not open the character inspector.");
+                Assert.That(root.Q<Label>("event-popup-name").text,Is.EqualTo(guestName));
+                string text=root.Q<Label>("event-popup-details").text;
+                Assert.That(visitors.Patrons.TryRead(guest,out var patron),Is.True);
+                var labels=AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/Demo/DemoCatalog.asset");
+                string originName=labels.DungeonDisplayName(patron.OriginId);
+                if (patron.HomeSite!=null && visitors.Campaign.Region.TryGetSite(patron.HomeSite,out var home)) originName=home.Label;
+                Assert.That(text,Does.Contain(originName));
+                Assert.That(text,Does.Contain(labels.ItemDisplayName(patron.FavoriteItemId)));
+                Assert.That(text,Does.Not.Contain("dungeon:"));
+                Assert.That(text,Does.Not.Contain("stew"));
+                var bounds=root.Q("event-popup").worldBound;
+                Assert.That(bounds.xMin,Is.GreaterThan(0));
+                Assert.That(bounds.xMax,Is.LessThan(root.worldBound.width));
+                Assert.That(bounds.yMax,Is.LessThan(root.worldBound.height));
+                SaveDemoGame("recruitment-popup.png");
+                Assert.That(root.panel.Pick(new Vector2(10,10)),Is.SameAs(popup),"The modal background must intercept clicks outside the dialog.");
+                click("event-popup-close");
+                Assert.That(host.SimulationSpeed,Is.EqualTo(3)); host.SetSimulationSpeed(0);
+                Assert.That(visitors.Patrons.AvailableOffers.Count,Is.EqualTo(1));
+                click("patron-offer-"+guest);
+                using(var escape=KeyDownEvent.GetPooled('\0',KeyCode.Escape,EventModifiers.None)) root.Q("event-popup").SendEvent(escape);
+                Assert.That(popup.style.display.value,Is.EqualTo(DisplayStyle.None));
+                Assert.That(visitors.Patrons.AvailableOffers.Count,Is.EqualTo(1));
+                click("patron-offer-"+guest);
+                click("event-popup-decline");
+                foreach(var step in Refresh()) yield return step;
+                Assert.That(root.Q<Button>("patron-offer-"+guest),Is.Null);
+                Assert.That(popup.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
+                Assert.That(visitors.Residents.TryRead(guest,out _),Is.False);
+                host.ReplaceWorld(restored,mapping); visitors=restored;
+                foreach(var step in Refresh()) yield return step;
+                Assert.That(root.Query<Button>(className:"event-letter").ToList().Count,Is.EqualTo(1));
+                click("patron-offer-"+guest);
+                click("event-popup-accept");
+                foreach(var step in Refresh()) yield return step;
+                Assert.That(visitors.Residents.TryRead(guest,out _),Is.True);
+                Assert.That(visitors.CharacterDisplayName(guest),Is.EqualTo(guestName));
+                Assert.That(root.Q<Button>("patron-offer-"+guest),Is.Null);
+                Assert.That(popup.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
+                Assert.That(DungeonStory.World.Runtime.GridWorld.TryRecreate(visitors.CaptureCheckpoint(false),visitors,null,out var recruited,out failure),Is.True,failure);
+                Assert.That(recruited.CharacterDisplayName(guest),Is.EqualTo(guestName));
+                Assert.That(recruited.TryReadKinOrigin(guest,out var originAfter,out var favoriteAfter),Is.True);
+                Assert.That(originAfter,Is.EqualTo(patron.OriginId)); Assert.That(favoriteAfter,Is.EqualTo(patron.FavoriteItemId));
+                SaveDemoGame("recruitment-accepted.png");
+                click("colonist-"+guest);
+                foreach(var step in Refresh()) yield return step;
+                Check(guest,Color.white); SaveDemoGame("name-recruited.png");
+                var enemies=CharacterRecruitmentTests.WoundedRaiderOutsidePrison();
+                host.ReplaceWorld(enemies,mapping);
+                click("facility-close"); click("facility-panel");
+                foreach(var step in Refresh()) yield return step;
+                string enemy=enemies.Defense.ReadInvader(0).CharacterId;
+                root.Q<DropdownField>("external-character-choice").value=enemy;
+                click("facility-inspect-external");
+                foreach(var step in Refresh()) yield return step;
+                Check(enemy,new Color(1,105/255f,105/255f)); SaveDemoGame("name-enemy.png");
+                File.WriteAllText(EvidencePath("name-colors.txt"),"PASS display names, settlement and item labels; live right-side offer/audio; click opens standalone popup without inspector; modal pauses and blocks map; close/Esc preserve offer; decline/accept close popup and remove letter; reload restores one offer and preserves name before/after recruitment; resident white, visitor blue, hostile red.\n");
+            }
+            finally { host.ReplaceWorld(original,mapping); }
+        }
+        private static IEnumerable VerifyCommandTiles(VisualElement root, Action<string> click, Mouse mouse,
+            Camera camera, string resident, Vector2 position)
+        {
+            IEnumerable Tap(Vector2 screen, MouseButton button = MouseButton.Left)
+            {
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = screen }.WithButton(button));
+                for (int i=0;i<6;i++) yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = screen });
+                float until=Time.realtimeSinceStartup+.25f;
+                while (Time.realtimeSinceStartup<until) yield return null;
+            }
+            Vector2 At(CellCoord cell) => camera.WorldToScreenPoint(host.Coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(cell.X+.5f,cell.Y+.5f,0)));
+            var draft=root.Q<Button>("directed-draft");
+            Assert.That(draft.parent.name, Is.EqualTo("resident-command-buttons"));
+            Assert.That(root.Q<ScrollView>("facility-controls").Contains(draft), Is.False);
+            Assert.That(root.Q("selection-command-bar").worldBound.xMin,
+                Is.GreaterThanOrEqualTo(root.Q("facility-controls").worldBound.xMax));
+            var center=draft.worldBound.center;
+            float scale=uiTarget.width/root.worldBound.width;
+            var picked=root.panel.Pick(center);
+            Assert.That(picked==draft || draft.Contains(picked), Is.True);
+            // RenderTexture panels use explicit UI event routing; game-world input still goes through InputSystem.
+            using (var down=PointerDownEvent.GetPooled(new Event { type=EventType.MouseDown,button=0,mousePosition=center })) picked.SendEvent(down);
+            using (var up=PointerUpEvent.GetPooled(new Event { type=EventType.MouseUp,button=0,mousePosition=center })) picked.SendEvent(up);
+            foreach (var step in Tap(new Vector2(center.x*scale,uiTarget.height-center.y*scale))) yield return step;
+            Assert.That(host.World.CharacterOrderQuery.IsDrafted(resident), Is.True, "Tile click must issue only once and not select the map behind it.");
+            Assert.That(root.Q<Label>("status").text, Is.Empty);
+
+            var target=new CellCoord((int)position.x+3,(int)position.y);
+            foreach (var step in Tap(At(target),MouseButton.Right)) yield return step;
+            Assert.That(root.Q("directed-menu").ClassListContains("directed-hidden"), Is.False);
+            click("directed-order-0");
+            for (int i=0;i<8;i++) yield return null;
+            Assert.That(host.World.CharacterOrderQuery.TryRead(resident,out var order) && order.CanCancel, Is.True);
+            Assert.That(root.Q("directed-command-cancel").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(root.Q<Label>("status").text, Is.Empty);
+            SaveDemoGame("demo-selected-commands.png");
+            click("directed-command-cancel");
+            Assert.That(host.World.CharacterOrderQuery.TryRead(resident,out order) && order.CanCancel, Is.False);
+            Assert.That(root.Q<Label>("status").text, Is.Empty);
+            click("directed-draft");
+
+            click("orders-open");
+            for (int i=0;i<8;i++) yield return null;
+            Assert.That(root.Q("orders-panel").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(root.Q<Button>("orders-direct").enabledSelf, Is.True);
+            var ground=host.World.Construction.Ground;
+            var sources=ground.HarvestDefinitions;
+            Assert.That(sources.Count, Is.GreaterThanOrEqualTo(2));
+            var first=target; var second=new CellCoord(target.X+2,target.Y);
+            Assert.That(ground.TryAddNode(first,sources[0].Id,5), Is.True);
+            Assert.That(ground.TryAddNode(second,sources[1].Id,7), Is.True);
+            click("orders-harvest-"+sources[0].Id);
+            foreach (var step in Tap(At(first))) yield return step;
+            Assert.That(ground.TryReadNode(first,out var node) && node.OrderedUnits==5, Is.True);
+            foreach (var step in Tap(At(first))) yield return step;
+            Assert.That(ground.TryReadNode(first,out node) && node.OrderedUnits==5, Is.True, "Repeated designation must not duplicate work.");
+            foreach (var step in Tap(At(second))) yield return step;
+            Assert.That(ground.TryReadNode(second,out node) && node.OrderedUnits==0, Is.True, "Wrong resource tool must not designate it.");
+            Assert.That(root.Q<Label>("status").text, Is.Not.Empty);
+            click("orders-harvest-"+sources[1].Id);
+            foreach (var step in Tap(At(second))) yield return step;
+            Assert.That(ground.TryReadNode(second,out node) && node.OrderedUnits==7, Is.True);
+            Assert.That(root.Q<Label>("status").text, Is.Empty, "Success must clear the previous error without a confirmation message.");
+            SaveDemoGame("demo-work-commands.png");
+            click("orders-direct");
+            foreach (var step in Tap(At(target))) yield return step;
+            Assert.That(root.Q("directed-menu").ClassListContains("directed-hidden"), Is.False, "Priority tile must open the existing object command menu.");
+            click("orders-close");
+            Assert.That(root.Q("directed-menu").ClassListContains("directed-hidden"), Is.True);
+            click("orders-open"); click("orders-cancel");
+            CellCoord? site=null;
+            for (int y=0;y<host.World.Grid.Height && !site.HasValue;y++)
+                for (int x=0;x<host.World.Grid.Width && !site.HasValue;x++)
+                {
+                    var cell=new CellCoord(x,y); var point=At(cell);
+                    if (point.x<uiTarget.width*.25f || point.x>uiTarget.width*.75f || point.y<uiTarget.height*.4f || point.y>uiTarget.height*.8f) continue;
+                    if (host.World.Construction.TryStart("hud-cancel-site","bed",cell,0,out _)) site=cell;
+                }
+            Assert.That(site.HasValue, Is.True, "Fixture needs a visible buildable cell.");
+            foreach (var step in Tap(At(site.Value))) yield return step;
+            Assert.That(host.World.Construction.SiteSnapshots.Any(s=>s.Id=="hud-cancel-site"), Is.False);
+            Assert.That(root.Q<Label>("status").text, Is.Empty);
+            click("orders-close");
+            Assert.That(host.World.Construction.TryStart("hud-selected-cancel","bed",site.Value,0,out _), Is.True);
+            foreach (var step in Tap(At(site.Value))) yield return step;
+            Assert.That(root.Q<Button>("facility-cancel").parent.name, Is.EqualTo("facility-command-buttons"));
+            Assert.That(root.Q<Button>("facility-cancel").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            SaveDemoGame("demo-facility-commands.png");
+            click("facility-cancel");
+            Assert.That(host.World.Construction.SiteSnapshots.Any(s=>s.Id=="hud-selected-cancel"), Is.False);
+            click("orders-close"); click("colonist-"+resident);
+            for (int i=0;i<8;i++) yield return null;
+            File.WriteAllText(EvidencePath("command-bars.txt"), "PASS selected tile actual pointer click, draft and cancel, existing right-click and priority menu, two resource types, duplicate/wrong-source rejection and construction cancellation.\n");
+        }
+        private static void BindDemoCapture(UIDocument document)
+        {
+            capturedPanel = document.panelSettings; previousUiTarget = capturedPanel.targetTexture;
+            uiTarget = new RenderTexture(2560, 1440, 24); uiTarget.Create(); capturedPanel.targetTexture = uiTarget;
+        }
+        private static void ReleaseDemoCapture()
+        {
+            if (capturedPanel != null) capturedPanel.targetTexture = previousUiTarget;
+            capturedPanel = null;
+            if (uiTarget != null) { uiTarget.Release(); Object.DestroyImmediate(uiTarget); uiTarget = null; }
+        }
+        private static void SaveDemoUi(string file)
+        { ClearDemoUiTarget(); RenderOffscreenPanels(); WriteDemoTexture(uiTarget, file); }
+        private static void ClearDemoUiTarget()
+        {
+            var previous = RenderTexture.active;
+            try { RenderTexture.active = uiTarget; GL.Clear(true, true, Color.clear); }
+            finally { RenderTexture.active = previous; }
+        }
+        private static void SaveDemoGame(string file)
+        {
+            int width = uiTarget.width, height = uiTarget.height;
+            var target = new RenderTexture(width, height, 24); target.Create();
+            var previous = host.WorldCamera.targetTexture;
+            try
+            {
+                host.WorldCamera.targetTexture = target;
+                UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(host.WorldCamera,
+                    new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = target });
+                ClearDemoUiTarget(); RenderOffscreenPanels();
+                // Composite the actual transparent HUD over the actual scene camera.
+                var old = RenderTexture.active;
+                var scene = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                var ui = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                try
+                {
+                    RenderTexture.active = target; scene.ReadPixels(new Rect(0, 0, width, height), 0, 0); scene.Apply();
+                    RenderTexture.active = uiTarget; ui.ReadPixels(new Rect(0, 0, width, height), 0, 0); ui.Apply();
+                    var pixels = scene.GetPixels32(); var overlay = ui.GetPixels32();
+                    for (int i = 0; i < pixels.Length; i++)
+                    { float a = overlay[i].a / 255f; pixels[i] = Color.Lerp(pixels[i], overlay[i], a); }
+                    scene.SetPixels32(pixels); scene.Apply(); File.WriteAllBytes(EvidencePath(file), scene.EncodeToPNG());
+                }
+                finally { RenderTexture.active = old; Object.DestroyImmediate(scene); Object.DestroyImmediate(ui); }
+            }
+            finally { host.WorldCamera.targetTexture = previous; target.Release(); Object.DestroyImmediate(target); }
+        }
+        private static void WriteDemoTexture(RenderTexture target, string file)
+        {
+            var previous = RenderTexture.active;
+            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGBA32, false);
+            try
+            { RenderTexture.active = target; pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0); pixels.Apply(); File.WriteAllBytes(EvidencePath(file), pixels.EncodeToPNG()); }
+            finally { RenderTexture.active = previous; Object.DestroyImmediate(pixels); }
+        }
+    }
+}

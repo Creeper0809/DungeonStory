@@ -1,14 +1,14 @@
 {
   "artifact_kind": "dungeonstory-system-knowledge-base",
   "generator": "tools/Documentation/generate_knowledge_base.py",
-  "output_digest": "ef6bf2dded0c6bb4c57eee4235473dbe17733d03f75c5e5d7a5f9fdb045db999",
-  "output_file_count": 90,
-  "output_files_manifest_sha256": "475e4faae50e8a5c0eb0779bd8dc899ef42e3da078e91c670993f72f59ed6dff",
+  "output_digest": "072409f3e85f80f935f6d48fcde932f95a846fa78af47041ef1df2766fe2de36",
+  "output_file_count": 92,
+  "output_files_manifest_sha256": "09d9d1b646d841cc4fef77388993cbecbafcc40efb9bf45afc39775a2160c004",
   "output_root": "docs_final/knowledge-base",
   "schema_version": 1,
-  "source_digest": "7046afbf33b9d8d2c371e346e9beb433a8829bb475a8fa920442ee827ea6506d",
-  "source_file_count": 4177,
-  "source_files_manifest_sha256": "179b43e7a9ed3ba270a795676107a0b3ab151f9b1e5cf227967e300e7d2bccc8",
+  "source_digest": "d20727cad80ae09110d5443fd4864cff2ce7a7f448634cf7b8a023d1f2c9e8d8",
+  "source_file_count": 5748,
+  "source_files_manifest_sha256": "cb1dc115fa4ce9f55f50efc9a003a4cc437b7a5339fa28a010d4940a4134d5ae",
   "source_specs": [
     {
       "name": "csharp-implementation",
@@ -71,17 +71,17 @@
     "architecture_mapped_code_file_count": 168,
     "architecture_source_link_count": 179,
     "architecture_system_count": 19,
-    "code_source_file_count": 4021,
-    "code_system_count": 76,
+    "code_source_file_count": 5592,
+    "code_system_count": 78,
     "content_impact_type_count": 75,
-    "content_source_digest": "aaaf2922100eb94e6982337221fab80cba8936742e1d7503b1467db6fc41bc75",
+    "content_source_digest": "31bab8452678e9a8165dce984f3d824c8e606068754fc2958d6a45c9ccb05712",
     "document_broken_link_count": 0,
     "document_count": 74,
     "implementation_status_count": 37,
-    "observation_code_file_count": 1500,
-    "persistence_code_file_count": 566,
+    "observation_code_file_count": 1856,
+    "persistence_code_file_count": 663,
     "research_unlock_relation_count": 938,
     "state_authority_count": 36,
-    "system_content_relation_count": 348
+    "system_content_relation_count": 78
   }
 }

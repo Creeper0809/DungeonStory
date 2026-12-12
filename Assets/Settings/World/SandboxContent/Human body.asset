@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd6a0f5ab32e4a31b6425a5a38a458ea, type: 3}
+  m_Name: Human body
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyPlanSO
+  id: body:human
+  femaleShare: 0.5
+  sexGeneration: 0
+  pregnancy: {fileID: 11400000, guid: 6549c21b4a1ca1943a5132258001ee43, type: 2}
+  slots:
+  - {fileID: 11400000, guid: 98df3d72696c35c4bb095ca71699da77, type: 2}
+  - {fileID: 11400000, guid: 6c983b38bf7cbb74a8dd4120532287eb, type: 2}
+  - {fileID: 11400000, guid: 076950e493eb0f84283a7411031b0b16, type: 2}
+  - {fileID: 11400000, guid: c2de18727fe0c634bb81044d033ee0c7, type: 2}
+  - {fileID: 11400000, guid: 12e675ecdd71adf4187d9b85979413a6, type: 2}
+  - {fileID: 11400000, guid: a128492efb7750d4aba6397f5a3dc0ee, type: 2}
+  - {fileID: 11400000, guid: 37cd5251610b3cb48b778db17d8a862d, type: 2}
+  - {fileID: 11400000, guid: 6785b9bf53b720f4cbbe3d61675c0298, type: 2}
+  - {fileID: 11400000, guid: 814beaf52a6499a43a6728c2c2cfd10b, type: 2}
+  - {fileID: 11400000, guid: ddffbd48eedbd664f947a5768c42de61, type: 2}
+  - {fileID: 11400000, guid: cfcd1c094b9d2dd4f9964d33d1c12922, type: 2}
+  - {fileID: 11400000, guid: b54807991d6be7a43ad0729a06f0be6c, type: 2}
+  - {fileID: 11400000, guid: 08c4f505b1cade045a8d696f7aedc1c2, type: 2}
+  - {fileID: 11400000, guid: fe454cba37585b74d9825f6e79889341, type: 2}
+  - {fileID: 11400000, guid: e9f26e5a87bec634ca63ff07e54e5f9d, type: 2}
+  - {fileID: 11400000, guid: 8db7e7e78895ec142a8aa1d7dabd4675, type: 2}
+  - {fileID: 11400000, guid: 368dc14e2fb4bcb41a4fce8a881b06b5, type: 2}
+  - {fileID: 11400000, guid: d6d8ca42c5d67b54fa9b66c6f861729c, type: 2}
+  capacities:
+  - capacity: {fileID: 11400000, guid: c683975dc9380fe42bb3d97cd77c4320, type: 2}
+    baseline: 2
+  - capacity: {fileID: 11400000, guid: 92a16e341f2ffcf4a8198ae87a210151, type: 2}
+    baseline: 1
+  - capacity: {fileID: 11400000, guid: 1499809234474b34f857619e9c6b9ffe, type: 2}
+    baseline: 2
+  - capacity: {fileID: 11400000, guid: c3c873b2d975ef74c968418314a54257, type: 2}
+    baseline: 2
+  - capacity: {fileID: 11400000, guid: b957e233b5b55ed429234179cc4af91d, type: 2}
+    baseline: 1
+  - capacity: {fileID: 11400000, guid: 4def6a536873d6145a43ca2c9d1ecb2b, type: 2}
+    baseline: 1
+  - capacity: {fileID: 11400000, guid: 6f06b861965e2854c90665069c604cb1, type: 2}
+    baseline: 2
+  - capacity: {fileID: 11400000, guid: 9f5b3d90f36c93c43ac95b059d0cbb03, type: 2}
+    baseline: 2
+  - capacity: {fileID: 11400000, guid: b328a1295a5c762489917655cf1d69e6, type: 2}
+    baseline: 1
+  - capacity: {fileID: 11400000, guid: 013cef21b1dd1bc49a9e648f60185a9c, type: 2}
+    baseline: 1.6
+  - capacity: {fileID: 11400000, guid: b9fff5e58b8b3604db174813c81a100b, type: 2}
+    baseline: 1
+  - capacity: {fileID: 11400000, guid: e9c3b664618ca814fb41f4abaff30d9a, type: 2}
+    baseline: 1
+  - capacity: {fileID: 11400000, guid: 2fa8fae8ea3e833438b08ee77b1a9ab3, type: 2}
+    baseline: 2
+  - capacity: {fileID: 11400000, guid: 3047c1c60e99c1d49a2b82880312944b, type: 2}
+    baseline: 1
+  burdens:
+  - slot: {fileID: 11400000, guid: b54807991d6be7a43ad0729a06f0be6c, type: 2}
+    rule: {fileID: 11400000, guid: b46ddf8c506a6d84ca5f00bf21a92882, type: 2}
+  - slot: {fileID: 11400000, guid: ddffbd48eedbd664f947a5768c42de61, type: 2}
+    rule: {fileID: 11400000, guid: 7d924592df0588c4695de55dff106b88, type: 2}
+  - slot: {fileID: 11400000, guid: cfcd1c094b9d2dd4f9964d33d1c12922, type: 2}
+    rule: {fileID: 11400000, guid: 7d924592df0588c4695de55dff106b88, type: 2}
+  biology: {fileID: 11400000, guid: 8c342001e59e75a43be05a6f8ff70cf4, type: 2}
+  nativeTissues:
+  - slot: {fileID: 11400000, guid: 37cd5251610b3cb48b778db17d8a862d, type: 2}
+    implant: {fileID: 11400000, guid: 12607c3cbd9f9b040b24e5053a7b85f1, type: 2}
+  physiology: {fileID: 11400000, guid: 7566c98401d76484f8030690aa9bd48b, type: 2}
+  aging: {fileID: 11400000, guid: e8ffaa11042624142b3b5e406032e20a, type: 2}
+  woundMending: {fileID: 11400000, guid: 6ef2786fcd3567f479d49bc08cb7f8b6, type: 2}
+  healthProfile: {fileID: 11400000, guid: 18671351d6ac00d4eb0311d53f262ec7, type: 2}
+  woundIllnesses:
+  - {fileID: 11400000, guid: e21770ff3d36a854dbee9f54a91cb911, type: 2}
+  - {fileID: 11400000, guid: 6a733b3b654d3d74d95eaa9eb5ff5cd7, type: 2}
+  - {fileID: 11400000, guid: 70ce7169151ca3244aa6fed3d50d1dbc, type: 2}
+  - {fileID: 11400000, guid: d7fae19752e740d47bdfefae8f63e9b4, type: 2}
+  - {fileID: 11400000, guid: d5b0dbb24e221844a9d7cb93a80596f4, type: 2}
+  - {fileID: 11400000, guid: e14c711861e481448951209aa8f05e13, type: 2}
+  - {fileID: 11400000, guid: 77ac44056ea86c148b522a19c619a02f, type: 2}
+  - {fileID: 11400000, guid: ef55b57c69c7d394ca0372b4fde05ec8, type: 2}
+  implants:
+  - implant: {fileID: 11400000, guid: af0b9e44da808874cad966fda5acf6b1, type: 2}
+    slots:
+    - {fileID: 11400000, guid: fe454cba37585b74d9825f6e79889341, type: 2}
+    - {fileID: 11400000, guid: 8db7e7e78895ec142a8aa1d7dabd4675, type: 2}
+  - implant: {fileID: 11400000, guid: 53ba2db12a6c89e4091d492518ed04e5, type: 2}
+    slots:
+    - {fileID: 11400000, guid: fe454cba37585b74d9825f6e79889341, type: 2}
+    - {fileID: 11400000, guid: 8db7e7e78895ec142a8aa1d7dabd4675, type: 2}
+  - implant: {fileID: 11400000, guid: 12607c3cbd9f9b040b24e5053a7b85f1, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 37cd5251610b3cb48b778db17d8a862d, type: 2}
+  - implant: {fileID: 11400000, guid: ca1bb4fc9e89adb468828f2d98196570, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 08c4f505b1cade045a8d696f7aedc1c2, type: 2}
+    - {fileID: 11400000, guid: e9f26e5a87bec634ca63ff07e54e5f9d, type: 2}

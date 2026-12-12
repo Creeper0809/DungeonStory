@@ -1,0 +1,15 @@
+{
+  "name": "DungeonStory.World.MedicalCare",
+  "rootNamespace": "DungeonStory.World.Runtime",
+  "references": [
+    "DungeonStory.World.Medicine",
+    "DungeonStory.World.Facilities",
+    "DungeonStory.World.Workforce",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Hauling",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.Residents",
+    "DungeonStory.World.Grid"
+  ],
+  "autoReferenced": false
+}

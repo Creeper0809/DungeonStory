@@ -1,0 +1,17 @@
+{
+  "0": "fixed",
+  "1": "cloth",
+  "2": "metal",
+  "3": "leather",
+  "4": "hair_tail",
+  "encoding": [
+    "R=base32 index0..31 or255 passthrough",
+    "G=material0..4",
+    "B=shade0light/1base/2shadow",
+    "A=source alpha"
+  ],
+  "dye_row": "-1 original;0..15 shared LUT",
+  "original_palette": "Palettes/base32.png",
+  "dye_palette": "Palettes/dyes48x1.png",
+  "path_base": "package root"
+}

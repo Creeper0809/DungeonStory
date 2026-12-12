@@ -21,29 +21,29 @@ EXPECTED_TYPED_MODULES = 77
 EXPECTED_MIGRATED_MODULES = 72
 
 CATALOG = Path(
-    "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayActionLogCatalog.cs"
+    "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayActionLogCatalog.cs"
 )
 MODULE_FACTORY = Path(
-    "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayActionLogModule.cs"
+    "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayActionLogModule.cs"
 )
 REGISTRY = Path(
-    "Assets/Scripts/Services/Narrative/GameplayOutcomes/GameplayOutcomeRegistry.cs"
+    "Assets/Scripts/old/Services/Narrative/GameplayOutcomes/GameplayOutcomeRegistry.cs"
 )
 FOUNDATION_REGISTRATION = Path(
-    "Assets/Scripts/Services/Infrastructure/Registration/DungeonFoundationRegistration.cs"
+    "Assets/Scripts/old/Services/Infrastructure/Registration/DungeonFoundationRegistration.cs"
 )
 RUNTIME_SCOPE = Path(
-    "Assets/Scripts/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs"
+    "Assets/Scripts/old/Services/Infrastructure/DungeonRuntimeLifetimeScope.cs"
 )
 PREPARATION_SCOPE = Path(
-    "Assets/Scripts/Services/Infrastructure/DungeonPreparationLifetimeScope.cs"
+    "Assets/Scripts/old/Services/Infrastructure/DungeonPreparationLifetimeScope.cs"
 )
 PRESENTATION_QUERY = Path(
-    "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/Presentation/"
+    "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/Presentation/"
     "GameplayOutcomePresentationQuery.cs"
 )
 MIGRATED_CONTRACTS = Path(
-    "Assets/Scripts/Services/Narrative/GameplayOutcomeBridges/MigratedProducers/"
+    "Assets/Scripts/old/Services/Narrative/GameplayOutcomeBridges/MigratedProducers/"
     "MigratedProducerOutcomeContracts.cs"
 )
 
@@ -93,11 +93,11 @@ RUNTIME_ONLY_SERVICES = (
 SCOPED_SERVICES = COMMON_SCOPE_SERVICES + RUNTIME_ONLY_SERVICES
 
 REQUIRED_UI_SURFACES = {
-    "Assets/Scripts/Views/UI/CodexFeatureSurfacePresenter.cs": "GetGlobalPage",
-    "Assets/Scripts/Views/UI/CharacterSummaryInfo.cs": "GetEntityPage",
-    "Assets/Scripts/Views/UI/BuildingSummaryInfo.cs": "GetEntityPage",
-    "Assets/Scripts/Services/Items/ItemPileInfoPanel.cs": "GetEntityPage",
-    "Assets/Scripts/Services/Offense/OffenseExpeditionPanel.cs": "GetExpeditionPage",
+    "Assets/Scripts/old/Views/UI/CodexFeatureSurfacePresenter.cs": "GetGlobalPage",
+    "Assets/Scripts/old/Views/UI/CharacterSummaryInfo.cs": "GetEntityPage",
+    "Assets/Scripts/old/Views/UI/BuildingSummaryInfo.cs": "GetEntityPage",
+    "Assets/Scripts/old/Services/Items/ItemPileInfoPanel.cs": "GetEntityPage",
+    "Assets/Scripts/old/Services/Offense/OffenseExpeditionPanel.cs": "GetExpeditionPage",
 }
 
 NON_CODE = re.compile(
@@ -510,7 +510,7 @@ def main() -> int:
                     f"found {preparation_counts[service]}"
                 )
 
-    core_root = Path("Assets/Scripts/Services/Narrative/GameplayOutcomes")
+    core_root = Path("Assets/Scripts/old/Services/Narrative/GameplayOutcomes")
     for path, source in sorted(sources.items(), key=lambda item: str(item[0])):
         if core_root not in (path, *path.parents):
             continue

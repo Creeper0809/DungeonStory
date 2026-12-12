@@ -1,0 +1,13 @@
+{
+  "name": "DungeonStory.World.Construction",
+  "rootNamespace": "DungeonStory.World.Construction",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Actors",
+    "DungeonStory.World.FacilityNetworks",
+    "DungeonStory.World.Hauling",
+    "DungeonStory.World.Inventory"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

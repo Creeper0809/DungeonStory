@@ -1,0 +1,13 @@
+{
+  "name": "DungeonStory.World.Trade",
+  "rootNamespace": "DungeonStory.World.Trade",
+  "references": [
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Workforce",
+    "DungeonStory.World.Inventory",
+    "DungeonStory.World.Travel",
+    "DungeonStory.World.WorldMap"
+  ],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

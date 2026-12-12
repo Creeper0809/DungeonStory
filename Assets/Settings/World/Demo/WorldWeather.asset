@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 345bb9de2abf7224ca303ad1a8991952, type: 3}
+  m_Name: WorldWeather
+  m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.WeatherProfileSO
+  cycleMinutes: 1440
+  minimumPrecipitationMinutes: 120
+  maximumPrecipitationMinutes: 360
+  transitionMinutes: 30
+  precipitationProbability: 0.35
+  minimumIntensity: 0.35
+  maximumIntensity: 1
+  overcastLightMultiplier: 0.55
+  snowTemperature: 0
+  clearWeather: {fileID: 11400000, guid: 6dfbde5fafe44b544b866df786001df8, type: 2}
+  choices:
+  - warmWeather: {fileID: 11400000, guid: 4f4460ad70189d046916ee9f945c3d5f, type: 2}
+    coldWeather: {fileID: 11400000, guid: 1465f9ff45df2e9408e45ca211be5910, type: 2}
+    weight: 1

@@ -1,7 +1,7 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-CombatArmorSO,content-type,,type-reference; save-restore-reference,services:combat,runtime,structural-type-consumer,Assets/Scripts/Services/Combat/CombatEquipmentLoadoutRuntime.cs
-CombatArmorSO,content-type,,type-reference; save-restore-reference,services:combat,persistence,structural-type-consumer,Assets/Scripts/Services/Combat/CombatEquipmentRestoreBuilder.cs
-CombatArmorSO,content-type,,type-reference; save-restore-reference,services:combat,runtime,structural-type-consumer,Assets/Scripts/Services/Combat/EquipmentEvolutionRules.cs
-CombatArmorSO,content-type,,type-reference,services:infrastructure,persistence,structural-type-consumer,Assets/Scripts/Services/Infrastructure/Save/DungeonEquipmentSaveReferenceValidation.cs
-CombatArmorSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-CombatArmorSO,content-type,,type-reference; save-restore-reference,services:offense,runtime,structural-type-consumer,Assets/Scripts/Services/Offense/EnemyIndividualRuntime.cs
+CombatArmorSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Combat/CombatEquipmentLoadoutRuntime.cs
+CombatArmorSO,content-type,,type-reference; save-restore-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Combat/CombatEquipmentRestoreBuilder.cs
+CombatArmorSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Combat/EquipmentEvolutionRules.cs
+CombatArmorSO,content-type,,type-reference,old,persistence,structural-type-consumer,Assets/Scripts/old/Services/Infrastructure/Save/DungeonEquipmentSaveReferenceValidation.cs
+CombatArmorSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+CombatArmorSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Offense/EnemyIndividualRuntime.cs

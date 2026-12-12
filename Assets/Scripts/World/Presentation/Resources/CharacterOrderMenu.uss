@@ -1,0 +1,48 @@
+.directed-selection, .directed-menu {
+    -unity-font: url("/Assets/Font/Maplestory Light.ttf");
+    font-size: 14px;
+    position: absolute;
+    max-width: 95%;
+    padding: 10px;
+    background-color: rgba(18, 34, 42, 0.97);
+    color: rgb(205, 221, 211);
+    border-left-width: 2px;
+    border-left-color: rgb(187, 153, 96);
+    border-radius: 5px;
+}
+.directed-selection { left: 12px; top: 96px; width: 280px; }
+.directed-selection.directed-embedded {
+    position: relative; left: 0; top: 0; width: auto; max-width: 100%;
+    padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0);
+    flex-direction: row; align-items: center; margin-bottom: 8px;
+}
+.directed-embedded .directed-title { display: none; }
+.directed-embedded .directed-text { flex-grow: 1; margin: 0; }
+.directed-embedded .directed-action { width: auto; min-width: 64px; }
+.directed-menu { width: 310px; max-height: 90%; }
+.directed-title { color: rgb(236, 205, 146); -unity-font-style: bold; white-space: normal; margin-bottom: 5px; }
+.directed-text { white-space: normal; margin-top: 4px; margin-bottom: 4px; }
+.directed-rows { flex-shrink: 1; min-height: 0; }
+.directed-action {
+    white-space: normal;
+    -unity-text-align: middle-left;
+    min-height: 30px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding: 6px 8px;
+    background-color: rgb(35, 54, 60);
+    color: rgb(225, 231, 214);
+    border-width: 1px;
+    border-color: rgb(92, 111, 102);
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+.directed-action:hover { background-color: rgb(52, 73, 74); border-color: rgb(187, 153, 96); }
+.directed-action:active { background-color: rgb(65, 82, 75); }
+.directed-action:disabled { color: rgb(151, 163, 156); background-color: rgb(28, 42, 48); }
+.directed-reason { color: rgb(215, 178, 151); font-size: 12px; white-space: normal; margin-left: 8px; margin-bottom: 5px; }
+.directed-draft { margin-top: 8px; border-color: rgb(187, 153, 96); }
+.directed-drafted { background-color: rgb(75, 53, 43); color: rgb(255, 218, 164); }
+.directed-cancel { border-color: rgb(151, 113, 87); }
+.directed-hidden { display: none; }
+

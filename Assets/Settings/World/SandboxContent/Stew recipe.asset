@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 334cc7bc225943d08e810274c2fc1fc1, type: 3}
+  m_Name: Stew recipe
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
+  seconds: 2
+  inputs:
+  - item: {fileID: 11400000, guid: bb6f090185a0c5e4a887780fbaf94b0e, type: 2}
+    units: 1
+  - item: {fileID: 11400000, guid: 1174b6b797365c2448eccb66ffb35069, type: 2}
+    units: 1
+  outputs:
+  - item: {fileID: 11400000, guid: 2426290030e344b18c1a4537f3231b98, type: 2}
+    units: 1
+  fluid: {fileID: 0}
+  fluidUnits: 0

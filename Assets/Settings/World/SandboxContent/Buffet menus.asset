@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db1c13f31cd746c6931925aadea90b17, type: 3}
+  m_Name: Buffet menus
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityKitchenSO
+  menus: []
+  servingTargets:
+  - menu: {fileID: 11400000, guid: 5aec4719d7284625bd3e2c792a71fcba, type: 2}
+    portions: 3
+  - menu: {fileID: 11400000, guid: 3eebc41adceb4e7a93a27854f0a69db3, type: 2}
+    portions: 2
+  - menu: {fileID: 11400000, guid: 1d5b2db47741321479d57821a1ee306b, type: 2}
+    portions: 1
+  - menu: {fileID: 11400000, guid: 1496dbfd23a39b448a82bddffed1596b, type: 2}
+    portions: 1
+  preparesFood: 0

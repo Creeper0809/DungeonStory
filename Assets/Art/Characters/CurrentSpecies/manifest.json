@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": 1,
+  "pixelsPerUnit": 128,
+  "entries": [
+    {
+      "id": "human-female",
+      "species": "human",
+      "sex": "female",
+      "form": "human/female_legacy128",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/human_female_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/human_female_legacy128 style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/human species.asset",
+      "speciesLabel": "인간",
+      "sourcePath": "SourceCopies/human-female94/01_다리모음_발유지_기본체형.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/human-female/Face.png",
+          "dataPath": "Runtime/human-female/Face-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/human-female/Body.png",
+          "dataPath": "Runtime/human-female/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/human-female/Head.png",
+          "dataPath": "Runtime/human-female/Head-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/human-female/Head-effects.png"
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/Shoes.png",
+              "dataPath": "Runtime/human-female/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/Pants.png",
+              "dataPath": "Runtime/human-female/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/Top.png",
+              "dataPath": "Runtime/human-female/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beastfolk-female",
+      "species": "beastfolk",
+      "sex": "female",
+      "form": "beastfolk/female_legacy128",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/beastfolk_female_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/beastfolk_female_legacy128 style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/beastfolk species.asset",
+      "speciesLabel": "수인",
+      "sourcePath": "SourceCopies/human-female94/01_다리모음_발유지_기본체형.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/beastfolk-female/Back.png",
+          "dataPath": "Runtime/beastfolk-female/Back-data.png",
+          "stage": 1,
+          "group": "Back",
+          "slot": "torso",
+          "effects": "Runtime/beastfolk-female/Back-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/beastfolk-female/Body.png",
+          "dataPath": "Runtime/beastfolk-female/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/beastfolk-female/Head.png",
+          "dataPath": "Runtime/beastfolk-female/Head-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/beastfolk-female/Head-effects.png"
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-female/Shoes.png",
+              "dataPath": "Runtime/beastfolk-female/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-female/Pants.png",
+              "dataPath": "Runtime/beastfolk-female/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-female/Top.png",
+              "dataPath": "Runtime/beastfolk-female/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "human-male",
+      "species": "human",
+      "sex": "male",
+      "form": "human/male_legacy128",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/human_male_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/human_male_legacy128 style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/human species.asset",
+      "speciesLabel": "인간",
+      "sourcePath": "SourceCopies/beastfolk-male96-basic/01_기본체형.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/human-male/Body.png",
+          "dataPath": "Runtime/human-male/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/human-male/Face.png",
+          "dataPath": "Runtime/human-male/Face-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/human-male/Hair.png",
+          "dataPath": "Runtime/human-male/Hair-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/human-male/Hair-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/human-male/Eyes.png",
+          "dataPath": "Runtime/human-male/Eyes-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/Pants.png",
+              "dataPath": "Runtime/human-male/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/Shoes.png",
+              "dataPath": "Runtime/human-male/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/Top.png",
+              "dataPath": "Runtime/human-male/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beastfolk-male",
+      "species": "beastfolk",
+      "sex": "male",
+      "form": "beastfolk/male_legacy128",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/beastfolk_male_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/beastfolk_male_legacy128 style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/beastfolk species.asset",
+      "speciesLabel": "수인",
+      "sourcePath": "SourceCopies/beastfolk-male96-basic/01_기본체형.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/beastfolk-male/Back.png",
+          "dataPath": "Runtime/beastfolk-male/Back-data.png",
+          "stage": 1,
+          "group": "Back",
+          "slot": "torso",
+          "effects": "Runtime/beastfolk-male/Back-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/beastfolk-male/Body.png",
+          "dataPath": "Runtime/beastfolk-male/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/beastfolk-male/Head.png",
+          "dataPath": "Runtime/beastfolk-male/Head-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/beastfolk-male/Head-effects.png"
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-male/Pants.png",
+              "dataPath": "Runtime/beastfolk-male/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-male/Shoes.png",
+              "dataPath": "Runtime/beastfolk-male/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-male/Top.png",
+              "dataPath": "Runtime/beastfolk-male/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demon-female",
+      "species": "demon",
+      "sex": "female",
+      "form": "demon/female",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/human_female_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/demon_female current style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/demon species.asset",
+      "speciesLabel": "악마",
+      "sourcePath": "SourceCopies/demon-female/02_악마_공용코디.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/demon-female/Tail.png",
+          "dataPath": "Runtime/demon-female/Tail-data.png",
+          "stage": 1,
+          "group": "Back",
+          "slot": "torso",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-female/Face.png",
+          "dataPath": "Runtime/demon-female/Face-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-female/Body.png",
+          "dataPath": "Runtime/demon-female/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-female/Horns_far.png",
+          "dataPath": "Runtime/demon-female/Horns_far-data.png",
+          "stage": 5,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-female/Hair.png",
+          "dataPath": "Runtime/demon-female/Hair-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/demon-female/Hair-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/demon-female/Eyes.png",
+          "dataPath": "Runtime/demon-female/Eyes-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-female/Horns_near.png",
+          "dataPath": "Runtime/demon-female/Horns_near-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/demon-female/Shoes.png",
+              "dataPath": "Runtime/demon-female/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/demon-female/Pants.png",
+              "dataPath": "Runtime/demon-female/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/demon-female/Top.png",
+              "dataPath": "Runtime/demon-female/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goblin-female",
+      "species": "goblin",
+      "sex": "female",
+      "form": "goblin/female",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/human_female_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/goblin_female current style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/goblin species.asset",
+      "speciesLabel": "고블린",
+      "sourcePath": "SourceCopies/goblin-female/01_고블린_공용코디.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/goblin-female/Face.png",
+          "dataPath": "Runtime/goblin-female/Face-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-female/Body.png",
+          "dataPath": "Runtime/goblin-female/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-female/Hair.png",
+          "dataPath": "Runtime/goblin-female/Hair-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/goblin-female/Hair-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/goblin-female/Eyes.png",
+          "dataPath": "Runtime/goblin-female/Eyes-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-female/Ear_near.png",
+          "dataPath": "Runtime/goblin-female/Ear_near-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-female/Fang.png",
+          "dataPath": "Runtime/goblin-female/Fang-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/goblin-female/Shoes.png",
+              "dataPath": "Runtime/goblin-female/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/goblin-female/Ankle_skin.png",
+              "dataPath": "Runtime/goblin-female/Ankle_skin-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/goblin-female/Pants.png",
+              "dataPath": "Runtime/goblin-female/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/goblin-female/Top.png",
+              "dataPath": "Runtime/goblin-female/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demon-male",
+      "species": "demon",
+      "sex": "male",
+      "form": "demon/male",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/human_male_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/demon_male current style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/demon species.asset",
+      "speciesLabel": "악마",
+      "sourcePath": "SourceCopies/demon-male/01_악마_코디.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/demon-male/Tail.png",
+          "dataPath": "Runtime/demon-male/Tail-data.png",
+          "stage": 1,
+          "group": "Back",
+          "slot": "torso",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-male/Body.png",
+          "dataPath": "Runtime/demon-male/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-male/Face.png",
+          "dataPath": "Runtime/demon-male/Face-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-male/Horns_far.png",
+          "dataPath": "Runtime/demon-male/Horns_far-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-male/Hair.png",
+          "dataPath": "Runtime/demon-male/Hair-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/demon-male/Hair-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/demon-male/Eyes.png",
+          "dataPath": "Runtime/demon-male/Eyes-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/demon-male/Horns_near.png",
+          "dataPath": "Runtime/demon-male/Horns_near-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/demon-male/Pants.png",
+              "dataPath": "Runtime/demon-male/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/demon-male/Shoes.png",
+              "dataPath": "Runtime/demon-male/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/demon-male/Top.png",
+              "dataPath": "Runtime/demon-male/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goblin-male",
+      "species": "goblin",
+      "sex": "male",
+      "form": "goblin/male",
+      "templateStyle": "Assets/Settings/World/CharacterAppearance/human_male_legacy128 style.asset",
+      "stylePath": "Assets/Settings/World/CharacterAppearance/goblin_male current style.asset",
+      "speciesPath": "Assets/Settings/World/CharacterAppearance/goblin species.asset",
+      "speciesLabel": "고블린",
+      "sourcePath": "SourceCopies/goblin-male/02_고블린_코디.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/goblin-male/Body.png",
+          "dataPath": "Runtime/goblin-male/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-male/Face.png",
+          "dataPath": "Runtime/goblin-male/Face-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-male/Hair.png",
+          "dataPath": "Runtime/goblin-male/Hair-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": "Runtime/goblin-male/Hair-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/goblin-male/Eyes.png",
+          "dataPath": "Runtime/goblin-male/Eyes-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-male/Ear_near.png",
+          "dataPath": "Runtime/goblin-male/Ear_near-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        },
+        {
+          "rgbaPath": "Runtime/goblin-male/Fang.png",
+          "dataPath": "Runtime/goblin-male/Fang-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "head",
+          "effects": ""
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/goblin-male/Pants.png",
+              "dataPath": "Runtime/goblin-male/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/goblin-male/Shoes.png",
+              "dataPath": "Runtime/goblin-male/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/goblin-male/Top.png",
+              "dataPath": "Runtime/goblin-male/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slime-male",
+      "species": "slime",
+      "sex": "male",
+      "form": "slime/adult-male",
+      "templateStyle": "Assets/Settings/World/Slime/Style slime_adult-male.asset",
+      "stylePath": "Assets/Settings/World/Slime/Style slime_adult-male.asset",
+      "speciesPath": "Assets/Settings/World/Slime/Slime species.asset",
+      "speciesLabel": "슬라임",
+      "sourcePath": "SourceCopies/slime-male/03_슬라임_코디.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/slime-male/Body.png",
+          "dataPath": "Runtime/slime-male/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "envelope",
+          "effects": "Runtime/slime-male/Body-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-male/Body_glints.png",
+          "dataPath": "Runtime/slime-male/Body_glints-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "envelope",
+          "effects": "Runtime/slime-male/Body_glints-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-male/Face.png",
+          "dataPath": "Runtime/slime-male/Face-data.png",
+          "stage": 3,
+          "group": "Head",
+          "slot": "core",
+          "effects": "Runtime/slime-male/Face-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-male/Hair.png",
+          "dataPath": "Runtime/slime-male/Hair-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "core",
+          "effects": "Runtime/slime-male/Hair-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-male/Head_glints.png",
+          "dataPath": "Runtime/slime-male/Head_glints-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "core",
+          "effects": "Runtime/slime-male/Head_glints-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-male/Eyes.png",
+          "dataPath": "Runtime/slime-male/Eyes-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "core",
+          "effects": "Runtime/slime-male/Eyes-effects.png"
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/slime-male/Pants.png",
+              "dataPath": "Runtime/slime-male/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/slime-male/Shoes.png",
+              "dataPath": "Runtime/slime-male/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/slime-male/Top.png",
+              "dataPath": "Runtime/slime-male/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slime-female",
+      "species": "slime",
+      "sex": "female",
+      "form": "slime/adult-female",
+      "templateStyle": "Assets/Settings/World/Slime/Style slime_adult-female.asset",
+      "stylePath": "Assets/Settings/World/Slime/Style slime_adult-female.asset",
+      "speciesPath": "Assets/Settings/World/Slime/Slime species.asset",
+      "speciesLabel": "슬라임",
+      "sourcePath": "SourceCopies/slime-female95/01_기본체형.aseprite",
+      "pivotX": 0.43359375,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/slime-female/Body.png",
+          "dataPath": "Runtime/slime-female/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "envelope",
+          "effects": "Runtime/slime-female/Body-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-female/Head.png",
+          "dataPath": "Runtime/slime-female/Head-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "core",
+          "effects": "Runtime/slime-female/Head-effects.png"
+        }
+      ],
+      "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Trousers.asset",
+          "equipmentOrder": 21,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/slime-female/Pants.png",
+              "dataPath": "Runtime/slime-female/Pants-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
+          "equipmentOrder": 20,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/slime-female/Shoes.png",
+              "dataPath": "Runtime/slime-female/Shoes-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shirt.asset",
+          "equipmentOrder": 22,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/slime-female/Top.png",
+              "dataPath": "Runtime/slime-female/Top-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slime-young-female",
+      "species": "slime",
+      "sex": "female",
+      "form": "slime/young-female",
+      "templateStyle": "Assets/Settings/World/Slime/Style slime_young-female.asset",
+      "stylePath": "Assets/Settings/World/Slime/Style slime_young-female.asset",
+      "speciesPath": "Assets/Settings/World/Slime/Slime species.asset",
+      "speciesLabel": "슬라임",
+      "sourcePath": "SourceCopies/slime-blob89/01_일반슬라임_흑백.aseprite",
+      "pivotX": 0.48828125,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/slime-young-female/Body.png",
+          "dataPath": "Runtime/slime-young-female/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "envelope",
+          "effects": "Runtime/slime-young-female/Body-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-young-female/Eyes_fixed.png",
+          "dataPath": "Runtime/slime-young-female/Eyes_fixed-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "core",
+          "effects": "Runtime/slime-young-female/Eyes_fixed-effects.png"
+        }
+      ],
+      "outfits": []
+    },
+    {
+      "id": "slime-young-male",
+      "species": "slime",
+      "sex": "male",
+      "form": "slime/young-male",
+      "templateStyle": "Assets/Settings/World/Slime/Style slime_young-male.asset",
+      "stylePath": "Assets/Settings/World/Slime/Style slime_young-male.asset",
+      "speciesPath": "Assets/Settings/World/Slime/Slime species.asset",
+      "speciesLabel": "슬라임",
+      "sourcePath": "SourceCopies/slime-blob89/01_일반슬라임_흑백.aseprite",
+      "pivotX": 0.48828125,
+      "pivotY": 0.03125,
+      "layers": [
+        {
+          "rgbaPath": "Runtime/slime-young-male/Body.png",
+          "dataPath": "Runtime/slime-young-male/Body-data.png",
+          "stage": 3,
+          "group": "Body",
+          "slot": "envelope",
+          "effects": "Runtime/slime-young-male/Body-effects.png"
+        },
+        {
+          "rgbaPath": "Runtime/slime-young-male/Eyes_fixed.png",
+          "dataPath": "Runtime/slime-young-male/Eyes_fixed-data.png",
+          "stage": 6,
+          "group": "Head",
+          "slot": "core",
+          "effects": "Runtime/slime-young-male/Eyes_fixed-effects.png"
+        }
+      ],
+      "outfits": []
+    }
+  ]
+}

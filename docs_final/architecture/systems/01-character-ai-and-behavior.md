@@ -65,11 +65,11 @@ flowchart LR
 
 ## 구현 위치
 
-- `Assets/Scripts/Services/Character/AI/CharacterAiScheduler.cs`
-- `Assets/Scripts/Services/Character/AI/CharacterAiDecisionPipeline.cs`
-- `Assets/Scripts/Services/Character/AI/AIActionRuntime.cs`
-- `Assets/Scripts/Services/Character/AI/AIBrain.cs`
-- `Assets/Scripts/Services/Character/AI/AIBrainCandidateCommitter.cs`
-- `Assets/Scripts/Services/Character/AI/CharacterAiFailureMemory.cs`
-- `Assets/Scripts/Models/AI/Core/AIBrainPathSearchSession.cs`
-- `Assets/Scripts/Services/Character/AI/CharacterAiPerformanceRecorder.cs`
+- `Assets/Scripts/old/Services/Character/AI/CharacterAiScheduler.cs`
+- `Assets/Scripts/old/Services/Character/AI/CharacterAiDecisionPipeline.cs`
+- `Assets/Scripts/old/Services/Character/AI/AIActionRuntime.cs`
+- `Assets/Scripts/old/Services/Character/AI/AIBrain.cs`
+- `Assets/Scripts/old/Services/Character/AI/AIBrainCandidateCommitter.cs`
+- `Assets/Scripts/old/Services/Character/AI/CharacterAiFailureMemory.cs`
+- `Assets/Scripts/old/Models/AI/Core/AIBrainPathSearchSession.cs`
+- `Assets/Scripts/old/Services/Character/AI/CharacterAiPerformanceRecorder.cs`

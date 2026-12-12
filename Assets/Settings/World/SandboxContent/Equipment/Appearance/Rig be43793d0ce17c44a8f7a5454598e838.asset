@@ -1,0 +1,256 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3d7b4ac7c9a496d84adfb6629afbb18, type: 3}
+  m_Name: Rig be43793d0ce17c44a8f7a5454598e838
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.CharacterRenderRigSO
+  bodyPlan: {fileID: 11400000, guid: be43793d0ce17c44a8f7a5454598e838, type: 2}
+  medicalStatusSlot: {fileID: 11400000, guid: 4a3d49395f4fb404b95a6c68a36f4529, type: 2}
+  bodyPieces:
+  - slot: {fileID: 11400000, guid: 8d97a5a3f81cc7747a94cb4784ee2690, type: 2}
+    sprite: {fileID: -2807040697154132090, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: 0, y: 0.83}
+    scale: {x: 1, y: 1}
+    band: 10
+  - slot: {fileID: 11400000, guid: 4a3d49395f4fb404b95a6c68a36f4529, type: 2}
+    sprite: {fileID: 4381393634400072629, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: 0, y: 0.48}
+    scale: {x: 1, y: 1}
+    band: 10
+  - slot: {fileID: 11400000, guid: c5c4c2020d26b564cb907abe264a0f15, type: 2}
+    sprite: {fileID: 1941894848042605908, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: -0.16, y: 0.12}
+    scale: {x: 1, y: 1}
+    band: 5
+  - slot: {fileID: 11400000, guid: 264b6498e13685d49a22abaa04d4eba2, type: 2}
+    sprite: {fileID: 1941894848042605908, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: -0.096, y: 0.12}
+    scale: {x: 1, y: 1}
+    band: 5
+  - slot: {fileID: 11400000, guid: b06238e0855545b46a493e729bca9a2d, type: 2}
+    sprite: {fileID: 1941894848042605908, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: -0.032, y: 0.12}
+    scale: {x: 1, y: 1}
+    band: 5
+  - slot: {fileID: 11400000, guid: 754b14035b3369046acfc786c1b4cc67, type: 2}
+    sprite: {fileID: 1941894848042605908, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: 0.032, y: 0.12}
+    scale: {x: 1, y: 1}
+    band: 5
+  - slot: {fileID: 11400000, guid: a861afa9f50aee648b81315db4fe6533, type: 2}
+    sprite: {fileID: 1941894848042605908, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: 0.096, y: 0.12}
+    scale: {x: 1, y: 1}
+    band: 5
+  - slot: {fileID: 11400000, guid: 10228309f03dc3f46b298bf6992de009, type: 2}
+    sprite: {fileID: 1941894848042605908, guid: 9e9ace1fbdcbe12499ca939630e04b8a, type: 2}
+    position: {x: 0.16, y: 0.12}
+    scale: {x: 1, y: 1}
+    band: 5
+  anchors:
+  - slot: {fileID: 11400000, guid: 8d97a5a3f81cc7747a94cb4784ee2690, type: 2}
+    position: {x: 0, y: 0.83}
+  - slot: {fileID: 11400000, guid: 4a3d49395f4fb404b95a6c68a36f4529, type: 2}
+    position: {x: 0, y: 0.48}
+  - slot: {fileID: 11400000, guid: c5c4c2020d26b564cb907abe264a0f15, type: 2}
+    position: {x: -0.16, y: 0.12}
+  - slot: {fileID: 11400000, guid: 264b6498e13685d49a22abaa04d4eba2, type: 2}
+    position: {x: -0.096, y: 0.12}
+  - slot: {fileID: 11400000, guid: b06238e0855545b46a493e729bca9a2d, type: 2}
+    position: {x: -0.032, y: 0.12}
+  - slot: {fileID: 11400000, guid: 754b14035b3369046acfc786c1b4cc67, type: 2}
+    position: {x: 0.032, y: 0.12}
+  - slot: {fileID: 11400000, guid: a861afa9f50aee648b81315db4fe6533, type: 2}
+    position: {x: 0.096, y: 0.12}
+  - slot: {fileID: 11400000, guid: 10228309f03dc3f46b298bf6992de009, type: 2}
+    position: {x: 0.16, y: 0.12}
+  healthCanvas: {x: 128, y: 256}
+  healthOutline:
+  - {x: 64, y: 14}
+  - {x: 52, y: 17}
+  - {x: 43, y: 28}
+  - {x: 40, y: 43}
+  - {x: 42, y: 57}
+  - {x: 49, y: 68}
+  - {x: 53, y: 74}
+  - {x: 48, y: 78}
+  - {x: 44, y: 89}
+  - {x: 45, y: 97}
+  - {x: 24, y: 83}
+  - {x: 8, y: 61}
+  - {x: 4, y: 65}
+  - {x: 19, y: 93}
+  - {x: 42, y: 110}
+  - {x: 43, y: 119}
+  - {x: 22, y: 125}
+  - {x: 7, y: 150}
+  - {x: 11, y: 154}
+  - {x: 29, y: 137}
+  - {x: 47, y: 132}
+  - {x: 47, y: 149}
+  - {x: 51, y: 158}
+  - {x: 34, y: 178}
+  - {x: 25, y: 216}
+  - {x: 30, y: 228}
+  - {x: 35, y: 224}
+  - {x: 34, y: 213}
+  - {x: 43, y: 187}
+  - {x: 56, y: 174}
+  - {x: 60, y: 184}
+  - {x: 64, y: 189}
+  - {x: 68, y: 184}
+  - {x: 72, y: 174}
+  - {x: 85, y: 187}
+  - {x: 94, y: 213}
+  - {x: 93, y: 224}
+  - {x: 98, y: 228}
+  - {x: 103, y: 216}
+  - {x: 94, y: 178}
+  - {x: 77, y: 158}
+  - {x: 81, y: 149}
+  - {x: 81, y: 132}
+  - {x: 99, y: 137}
+  - {x: 117, y: 154}
+  - {x: 121, y: 150}
+  - {x: 106, y: 125}
+  - {x: 85, y: 119}
+  - {x: 86, y: 110}
+  - {x: 109, y: 93}
+  - {x: 124, y: 65}
+  - {x: 120, y: 61}
+  - {x: 104, y: 83}
+  - {x: 83, y: 97}
+  - {x: 84, y: 89}
+  - {x: 80, y: 78}
+  - {x: 75, y: 74}
+  - {x: 79, y: 68}
+  - {x: 86, y: 57}
+  - {x: 88, y: 43}
+  - {x: 85, y: 28}
+  - {x: 76, y: 17}
+  healthRegions:
+  - slot: {fileID: 11400000, guid: 8d97a5a3f81cc7747a94cb4784ee2690, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 64, y: 14}
+    - {x: 52, y: 17}
+    - {x: 43, y: 28}
+    - {x: 40, y: 43}
+    - {x: 42, y: 57}
+    - {x: 49, y: 68}
+    - {x: 53, y: 74}
+    - {x: 75, y: 74}
+    - {x: 79, y: 68}
+    - {x: 86, y: 57}
+    - {x: 88, y: 43}
+    - {x: 85, y: 28}
+    - {x: 76, y: 17}
+  - slot: {fileID: 11400000, guid: 4a3d49395f4fb404b95a6c68a36f4529, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 53, y: 74}
+    - {x: 48, y: 78}
+    - {x: 44, y: 89}
+    - {x: 45, y: 97}
+    - {x: 42, y: 110}
+    - {x: 43, y: 119}
+    - {x: 47, y: 132}
+    - {x: 47, y: 149}
+    - {x: 51, y: 158}
+    - {x: 56, y: 174}
+    - {x: 60, y: 184}
+    - {x: 64, y: 189}
+    - {x: 68, y: 184}
+    - {x: 72, y: 174}
+    - {x: 77, y: 158}
+    - {x: 81, y: 149}
+    - {x: 81, y: 132}
+    - {x: 85, y: 119}
+    - {x: 86, y: 110}
+    - {x: 83, y: 97}
+    - {x: 84, y: 89}
+    - {x: 80, y: 78}
+    - {x: 75, y: 74}
+  - slot: {fileID: 11400000, guid: c5c4c2020d26b564cb907abe264a0f15, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 45, y: 97}
+    - {x: 24, y: 83}
+    - {x: 8, y: 61}
+    - {x: 4, y: 65}
+    - {x: 19, y: 93}
+    - {x: 42, y: 110}
+  - slot: {fileID: 11400000, guid: b06238e0855545b46a493e729bca9a2d, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 43, y: 119}
+    - {x: 22, y: 125}
+    - {x: 7, y: 150}
+    - {x: 11, y: 154}
+    - {x: 29, y: 137}
+    - {x: 47, y: 132}
+  - slot: {fileID: 11400000, guid: a861afa9f50aee648b81315db4fe6533, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 51, y: 158}
+    - {x: 34, y: 178}
+    - {x: 25, y: 216}
+    - {x: 30, y: 228}
+    - {x: 35, y: 224}
+    - {x: 34, y: 213}
+    - {x: 43, y: 187}
+    - {x: 56, y: 174}
+  - slot: {fileID: 11400000, guid: 264b6498e13685d49a22abaa04d4eba2, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 86, y: 110}
+    - {x: 109, y: 93}
+    - {x: 124, y: 65}
+    - {x: 120, y: 61}
+    - {x: 104, y: 83}
+    - {x: 83, y: 97}
+  - slot: {fileID: 11400000, guid: 754b14035b3369046acfc786c1b4cc67, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 81, y: 132}
+    - {x: 99, y: 137}
+    - {x: 117, y: 154}
+    - {x: 121, y: 150}
+    - {x: 106, y: 125}
+    - {x: 85, y: 119}
+  - slot: {fileID: 11400000, guid: 10228309f03dc3f46b298bf6992de009, type: 2}
+    internalOverlay: 0
+    outline:
+    - {x: 72, y: 174}
+    - {x: 85, y: 187}
+    - {x: 94, y: 213}
+    - {x: 93, y: 224}
+    - {x: 98, y: 228}
+    - {x: 103, y: 216}
+    - {x: 94, y: 178}
+    - {x: 77, y: 158}
+  - slot: {fileID: 11400000, guid: bd39fe4432096c348a9c7973436d2852, type: 2}
+    internalOverlay: 1
+    outline:
+    - {x: 64, y: 32}
+    - {x: 58, y: 28}
+    - {x: 52, y: 31}
+    - {x: 50, y: 38}
+    - {x: 53, y: 44}
+    - {x: 59, y: 46}
+    - {x: 60, y: 54}
+    - {x: 64, y: 58}
+    - {x: 68, y: 54}
+    - {x: 69, y: 46}
+    - {x: 75, y: 44}
+    - {x: 78, y: 38}
+    - {x: 76, y: 31}
+    - {x: 70, y: 28}

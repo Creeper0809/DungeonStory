@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 334cc7bc225943d08e810274c2fc1fc1, type: 3}
+  m_Name: Make spear
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
+  recipeKey: outfitting:spear
+  seconds: 6
+  inputs:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 2
+  - item: {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
+    units: 1
+  outputs:
+  - item: {fileID: 11400000, guid: 76bda49bf8d4cab4392bf554035e6457, type: 2}
+    units: 1
+  fluid: {fileID: 0}
+  capturedPollutionMass: 0
+  treatedQuality: {fileID: 0}
+  purificationUnitsPerSecond: 0
+  capturedPollutionCapacity: 0
+  fluidUnits: 0

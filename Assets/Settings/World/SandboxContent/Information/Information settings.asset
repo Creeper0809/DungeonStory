@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926128d5048d4403864047ec89dc6cbf, type: 3}
+  m_Name: Information settings
+  m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.InformationSettingsSO
+  methods:
+  - {fileID: 11400000, guid: e96d8a662ddde9f41bd14144e4a456a8, type: 2}
+  - {fileID: 11400000, guid: 1b6dcfe3e9cecf740a670f75f4a832f0, type: 2}
+  - {fileID: 11400000, guid: 4dffd7efab67a514592a1f0e8b5503c3, type: 2}
+  - {fileID: 11400000, guid: 1ad7e69dbee36d445bc7cddb9f596430, type: 2}
+  profiles:
+  - {fileID: 11400000, guid: 04448546430fd36439dce4336bdecb28, type: 2}
+  - {fileID: 11400000, guid: a16a34a0bd92e5e44bf4cd8c24192fbe, type: 2}
+  - {fileID: 11400000, guid: c2574219f08c2814085f72ea9ef6e8bd, type: 2}
+  - {fileID: 11400000, guid: 927d250fffa34f848aa313c052ec29db, type: 2}
+  - {fileID: 11400000, guid: 11f02ac8198e4414d9de98b7c56e2604, type: 2}
+  initialRadius: 1
+  startingSites:
+  - {fileID: 11400000, guid: f475ed3b359c44d6996f3fce76aca81d, type: 2}

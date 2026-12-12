@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1350" viewBox="0 0 1800 1350"><rect width="100%" height="100%" fill="#f6f8fb" />
+<rect x="435" y="118" width="1335" height="278" rx="10" fill="#f4eefa" stroke="#77539a" stroke-width="2" /><text x="36" y="56" font-family="Malgun Gothic, sans-serif" font-size="32" font-weight="700" fill="#21374a">함정 튜닝 설계 — 기존 방어 실행과 물품·피해·환경 권위 재사용</text>
+<text x="36" y="91" font-family="Malgun Gothic, sans-serif" font-size="19" font-weight="400" fill="#21374a">설계안 · 사각형은 타입/계약, 바깥 상자는 asmdef · 신규/변경 예정 포함 · 화살표는 실행 데이터/명령의 방향</text>
+<rect x="30" y="118" width="400" height="278" rx="10" fill="#f4eefa" stroke="#77539a" stroke-width="2" />
+<text x="48" y="153" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#77539a">World.Facilities (기존)</text>
+<text x="48" y="183" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기존 시설 정의와 방어 feature</text>
+<rect x="55" y="208" width="360" height="102" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="68" y="239" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">FacilityBlueprintSO</text>
+<text x="68" y="269" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기존 FacilityTurretSO로 연결</text>
+<text x="68" y="295" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">물리 시설과 방어 기능</text>
+<rect x="450" y="208" width="365" height="135" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="463" y="239" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">TrapFrameSO (신규)</text>
+<text x="463" y="269" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">슬롯·기구·중량·출력 한도</text>
+<text x="463" y="295" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">DefenseArea / Trigger / Target</text>
+<text x="463" y="321" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">대상 자격 Eligibility</text>
+<rect x="850" y="208" width="390" height="135" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="863" y="239" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">TrapPayloadSO (신규)</text>
+<text x="863" y="269" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">WorldItemSO / 유체 관계</text>
+<text x="863" y="295" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기존 중량·태그·공유 소재</text>
+<text x="863" y="321" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">소비형 / 장착형 / 회수형</text>
+<rect x="1275" y="208" width="470" height="135" rx="6" fill="white" stroke="#77539a" stroke-width="2" />
+<text x="1288" y="239" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#77539a">TrapEffectSO (신규)</text>
+<text x="1288" y="269" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">신체 타격 · 열 · 가스 · 발화</text>
+<text x="1288" y="295" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기존 동작 조합은 SO 작성</text>
+<text x="1288" y="321" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">새 동작은 재사용 가능한 전략 추가</text>
+<polyline points="415,257 450,257" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="450,257 440.2430558494279,262.0795709309563 440.2430558494279,251.92042906904368" fill="#526f81" />
+<polyline points="815,257 850,257" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="850,257 840.2430558494278,262.0795709309563 840.2430558494278,251.92042906904368" fill="#526f81" />
+<polyline points="1240,257 1275,257" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1275,257 1265.243055849428,262.0795709309563 1265.243055849428,251.92042906904368" fill="#526f81" />
+<rect x="30" y="452" width="1050" height="497" rx="10" fill="#e8f4ee" stroke="#25705c" stroke-width="2" />
+<text x="48" y="487" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#25705c">World.Defense (기존 · 필요한 실행 책임 분리)</text>
+<text x="48" y="517" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">습격 계획은 기존 소유자에 유지 · 방어시설 실행을 같은 모듈 내부로 분리</text>
+<rect x="55" y="535" width="460" height="98" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="68" y="566" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">IDefenseTuning (신규)</text>
+<text x="68" y="596" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">TryConfigure · TrySetArmed</text>
+<text x="68" y="622" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">Preview · 불변 조회</text>
+<rect x="555" y="535" width="500" height="98" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="568" y="566" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">DefenseEmplacementController</text>
+<text x="568" y="596" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">실제 후보 → 발동 → 입력 확정</text>
+<text x="568" y="622" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기존 Tower / Fire 실행 책임</text>
+<rect x="55" y="726" width="460" height="146" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="68" y="757" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">DefenseEmplacement [internal]</text>
+<text x="68" y="787" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">선택/실제 적용 설정 · 슬롯 관계</text>
+<text x="68" y="813" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">무장 · 쿨다운 · 재무장 상태</text>
+<text x="68" y="839" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">재고 수량 사본은 저장하지 않음</text>
+<rect x="555" y="726" width="500" height="146" rx="6" fill="white" stroke="#25705c" stroke-width="2" />
+<text x="568" y="757" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#25705c">제한된 외부 계약</text>
+<text x="568" y="787" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">IDefenseOccupants: 인물/위치/자격</text>
+<text x="568" y="813" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">IDefensePayloadSupply: 입력 예약</text>
+<text x="568" y="839" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">IDefenseEffects: 기존 효과 적용</text>
+<polyline points="635,396 635,430 795,430 795,535" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="795,535 789.9204290690437,525.2430558494278 800.0795709309563,525.2430558494278" fill="#526f81" />
+<text x="840" y="433" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#526f81">불변 정의로 컴파일</text>
+<polyline points="515,580 555,580" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="555,580 545.2430558494278,585.0795709309563 545.2430558494278,574.9204290690437" fill="#526f81" />
+<polyline points="555,610 535,610 535,800 515,800" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="515,800 524.7569441505722,794.9204290690437 524.7569441505722,805.0795709309563" fill="#526f81" />
+<polyline points="805,633 805,726" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="805,726 799.9204290690437,716.2430558494278 810.0795709309563,716.2430558494278" fill="#526f81" />
+<rect x="1120" y="452" width="650" height="497" rx="10" fill="#fff4e8" stroke="#9b662e" stroke-width="2" />
+<text x="1138" y="487" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#9b662e">World.Facilities (기존)</text>
+<text x="1138" y="517" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">시설의 전력·운영 상태와 기존 보충 경로 연결</text>
+<rect x="1145" y="535" width="600" height="104" rx="6" fill="white" stroke="#9b662e" stroke-width="2" />
+<text x="1158" y="566" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#9b662e">FacilityDefenseSupply [internal·신규]</text>
+<text x="1158" y="596" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">IDefenseEmplacement / 공급 계약 구현</text>
+<text x="1158" y="622" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">실제 시설 재고와 가동 상태에 제한된 접근</text>
+<rect x="1145" y="726" width="600" height="146" rx="6" fill="white" stroke="#9b662e" stroke-width="2" />
+<text x="1158" y="757" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#9b662e">FacilityReplenishment (기존)</text>
+<text x="1158" y="787" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">충전물 부족 → 보충 일감</text>
+<text x="1158" y="813" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">기존 Hauling + Workforce가 운반</text>
+<text x="1158" y="839" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">다른 주민 예약 · 입고 공간 · 무게 유지</text>
+<polyline points="1145,580 1080,580 1080,800 1055,800" fill="none" stroke="#9b662e" stroke-width="3" stroke-dasharray="8 6" />
+<polygon points="1055,800 1064.756944150572,794.9204290690437 1064.756944150572,805.0795709309563" fill="#9b662e" />
+<text x="1093" y="682" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#9b662e">계약 제공</text>
+<polyline points="1445,639 1445,726" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="1445,726 1439.9204290690436,716.2430558494278 1450.0795709309564,716.2430558494278" fill="#526f81" />
+<rect x="30" y="1010" width="1740" height="215" rx="10" fill="#edf3fb" stroke="#365f8b" stroke-width="2" />
+<text x="48" y="1045" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#365f8b">기존 상태 소유자 — 튜닝이 직접 상태를 덮어쓰지 않음</text>
+<text x="48" y="1075" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">표적 역할이 달라도 동일 캐릭터/신체와 같은 물품 원장을 사용</text>
+<rect x="55" y="1090" width="385" height="106" rx="6" fill="white" stroke="#365f8b" stroke-width="2" />
+<text x="68" y="1121" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#365f8b">Inventory</text>
+<text x="68" y="1151" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">StockReservation / StockExchange</text>
+<text x="68" y="1177" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">실물·수량·예약·소비·반환</text>
+<rect x="470" y="1090" width="400" height="106" rx="6" fill="white" stroke="#365f8b" stroke-width="2" />
+<text x="483" y="1121" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#365f8b">Combat / Actors</text>
+<text x="483" y="1151" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">공통 피해 계산·방어·신체</text>
+<text x="483" y="1177" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">함정별 별도 HP 없음</text>
+<rect x="900" y="1090" width="400" height="106" rx="6" fill="white" stroke="#365f8b" stroke-width="2" />
+<text x="913" y="1121" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#365f8b">Grid / Fire</text>
+<text x="913" y="1151" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">방 온도·가스 확산 / 발화</text>
+<text x="913" y="1177" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">실제 발생량만 명령으로 전달</text>
+<rect x="1330" y="1090" width="415" height="106" rx="6" fill="white" stroke="#365f8b" stroke-width="2" />
+<text x="1343" y="1121" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#365f8b">Residents / Custody 등</text>
+<text x="1343" y="1151" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">소속·허가·실제 위치 권위</text>
+<text x="1343" y="1177" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">탈출 판정은 Custody 책임</text>
+<polyline points="710,872 710,1010" fill="none" stroke="#526f81" stroke-width="3" />
+<polygon points="710,1010 704.9204290690437,1000.2430558494278 715.0795709309563,1000.2430558494278" fill="#526f81" />
+<text x="725" y="931" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#526f81">피해/효과 명령</text>
+<polyline points="1445,872 1445,978 250,978 250,1010" fill="none" stroke="#9b662e" stroke-width="3" />
+<polygon points="250,1010 244.92042906904368,1000.2430558494278 255.07957093095632,1000.2430558494278" fill="#9b662e" />
+<text x="65" y="962" font-family="Malgun Gothic, sans-serif" font-size="17" font-weight="400" fill="#9b662e">기존 예약과 물량 처리</text>
+<text x="38" y="1280" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#21374a">UI는 설정 명령과 미리보기만 호출. Composition은 계약 연결. 새 World.Traps asmdef는 추가하지 않음.</text>
+<text x="38" y="1313" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">재진입은 실제 이동에서 판정. 방 구조 변경·저장 복원은 진입 사건이 아님. 설정 변경으로 쿨다운을 지우지 않음.</text>
+<text x="453" y="153" font-family="Malgun Gothic, sans-serif" font-size="23" font-weight="700" fill="#77539a">World.Defense.Authoring (기존 · 확장)</text><text x="453" y="184" font-family="Malgun Gothic, sans-serif" font-size="18" font-weight="400" fill="#21374a">틀의 허용 범위 안에서 재료·충전량·발동 옵션을 조립</text></svg>

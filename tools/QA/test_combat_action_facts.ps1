@@ -15,13 +15,13 @@ Add-Type -AssemblyName Microsoft.CodeAnalysis
 Add-Type -AssemblyName Microsoft.CodeAnalysis.CSharp
 
 $actionPaths = @(
-    'Assets/Scripts/Services/Foundation/Events/DomainFactValueSyntax.cs',
-    'Assets/Scripts/Services/Foundation/Events/DomainFactContracts.cs',
-    'Assets/Scripts/Services/Foundation/Events/DomainFactDispatcher.cs',
-    'Assets/Scripts/Services/Foundation/PersistentEntityIds.cs',
-    'Assets/Scripts/Models/Combat/Core/CombatActionEvidence.cs',
-    'Assets/Scripts/Models/Combat/Core/CombatActionFact.cs',
-    'Assets/Scripts/Models/Combat/Core/CombatActionPendingState.cs'
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactValueSyntax.cs',
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactContracts.cs',
+    'Assets/Scripts/old/Services/Foundation/Events/DomainFactDispatcher.cs',
+    'Assets/Scripts/old/Services/Foundation/PersistentEntityIds.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CombatActionEvidence.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CombatActionFact.cs',
+    'Assets/Scripts/old/Models/Combat/Core/CombatActionPendingState.cs'
 )
 $actionUsings = [Collections.Generic.HashSet[string]]::new()
 $actionMembers = [Collections.Generic.List[string]]::new()
@@ -55,7 +55,7 @@ foreach ($path in $actionPaths) {
     }
 }
 
-$combatRoot = Read-ActionSource 'Assets/Scripts/Models/Combat/Core/CombatModels.cs'
+$combatRoot = Read-ActionSource 'Assets/Scripts/old/Models/Combat/Core/CombatModels.cs'
 [void]$actionUsings.Add('using UnityEngine.Scripting.APIUpdating;')
 foreach ($name in @(
     'CombatDamageType',
@@ -69,7 +69,7 @@ foreach ($name in @(
     $actionMembers.Add($member[0].ToString())
 }
 
-$originRoot = Read-ActionSource 'Assets/Scripts/Services/Foundation/CharacterIdentityRules.cs'
+$originRoot = Read-ActionSource 'Assets/Scripts/old/Services/Foundation/CharacterIdentityRules.cs'
 $origin = @($originRoot.Members | Where-Object {
     $_.Identifier.ValueText -eq 'CharacterCommandOrigin'
 })

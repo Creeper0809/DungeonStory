@@ -1,16 +1,17 @@
 ﻿content_type,scope,stable_id,evidence_kinds,system,code_role,confidence,source_path
-ProficiencyDefinitionSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeAggregate.cs
-ProficiencyDefinitionSO,content-type,,type-reference,services:character,content-loading,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeCatalog.cs
-ProficiencyDefinitionSO,content-type,,type-reference; save-restore-reference,services:character,runtime,structural-type-consumer,Assets/Scripts/Services/Character/CharacterNarrativeContracts.cs
-ProficiencyDefinitionSO,content-type,,type-reference; save-restore-reference,services:items,content-loading,structural-type-consumer,Assets/Scripts/Services/Items/ContentReferenceCatalog.cs
-ProficiencyDefinitionSO,content-type,,type-reference,views,player-observation,structural-type-consumer,Assets/Scripts/Views/UI/CharacterSummaryShellPresenter.cs
-ProficiencyDefinitionSO,stable-id,proficiency:construction-engineering,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:crafting,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:crafting,stable-id-literal,services:run,runtime,exact-literal-consumer,Assets/Scripts/Services/Run/Wim040ObservedLifeEventReceiptDebugFixture.cs
-ProficiencyDefinitionSO,stable-id,proficiency:fieldwork,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:food-production,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:medicine,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:melee-combat,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:ranged-combat,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:scholarship,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
-ProficiencyDefinitionSO,stable-id,proficiency:social,stable-id-literal,services:foundation,runtime,exact-literal-consumer,Assets/Scripts/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeAggregate.cs
+ProficiencyDefinitionSO,content-type,,type-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeCatalog.cs
+ProficiencyDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/CharacterNarrativeContracts.cs
+ProficiencyDefinitionSO,content-type,,type-reference; save-restore-reference,old,runtime,structural-type-consumer,Assets/Scripts/old/Services/Character/HeritableTraitQueryOptimizationVerifier.cs
+ProficiencyDefinitionSO,content-type,,type-reference; save-restore-reference,old,content-loading,structural-type-consumer,Assets/Scripts/old/Services/Items/ContentReferenceCatalog.cs
+ProficiencyDefinitionSO,content-type,,type-reference,old,player-observation,structural-type-consumer,Assets/Scripts/old/Views/UI/CharacterSummaryShellPresenter.cs
+ProficiencyDefinitionSO,stable-id,proficiency:construction-engineering,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:crafting,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:crafting,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Run/Wim040ObservedLifeEventReceiptDebugFixture.cs
+ProficiencyDefinitionSO,stable-id,proficiency:fieldwork,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:food-production,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:medicine,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:melee-combat,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:ranged-combat,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:scholarship,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs
+ProficiencyDefinitionSO,stable-id,proficiency:social,stable-id-literal,old,runtime,exact-literal-consumer,Assets/Scripts/old/Services/Foundation/CharacterProficiencyPrimitives.cs

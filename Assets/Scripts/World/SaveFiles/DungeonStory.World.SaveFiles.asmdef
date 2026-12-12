@@ -1,0 +1,11 @@
+{
+  "name": "DungeonStory.World.SaveFiles",
+  "rootNamespace": "DungeonStory.World.Persistence",
+  "references": [
+    "DungeonStory.World.Composition",
+    "DungeonStory.World.Grid",
+    "DungeonStory.World.Persistence",
+    "DungeonStory.World.Admissions"
+  ],
+  "autoReferenced": false
+}

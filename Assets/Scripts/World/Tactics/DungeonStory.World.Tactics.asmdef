@@ -1,0 +1,10 @@
+{
+  "name": "DungeonStory.World.Tactics",
+  "rootNamespace": "DungeonStory.World.Tactics",
+  "references": [
+    "DungeonStory.World.Combat",
+    "DungeonStory.World.Grid"
+  ],
+  "noEngineReferences": true,
+  "autoReferenced": false
+}

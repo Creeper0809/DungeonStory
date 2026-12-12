@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59b5e0f708424a79aa916f09cd7b5712, type: 3}
+  m_Name: Allied allegiance
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.TraitAllegianceConditionSO
+  allegiance: 0

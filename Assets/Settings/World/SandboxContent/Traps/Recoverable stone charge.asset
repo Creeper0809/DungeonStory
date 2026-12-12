@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 645d8c9105f9447fafc15e661ac1c688, type: 3}
+  m_Name: Recoverable stone charge
+  m_EditorClassIdentifier: DungeonStory.World.Defense.Authoring::DungeonStory.World.Content.TrapPayloadSO
+  id: trap:recoverable-stone
+  item: {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
+  fluid: 0
+  compatibleFeatures:
+  - {fileID: 11400000, guid: a23e1a3a64e289c448df4013a2ea8e0c, type: 2}
+  disposition: 1
+  material: {fileID: 11400000, guid: a2edc91808167be4dbd93c59eeaa21c6, type: 2}
+  effects:
+  - {fileID: 11400000, guid: 87de3cc324170e942abb23325c7032cc, type: 2}

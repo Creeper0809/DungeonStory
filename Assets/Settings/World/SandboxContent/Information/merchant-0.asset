@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d28bc9013c646b98f27d67105f63754, type: 3}
+  m_Name: merchant-0
+  m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.InformationProfileSO
+  guestOrigin: {fileID: 0}
+  merchant: {fileID: 11400000, guid: e3ccf3ae37e44c7a96acb93b3c294408, type: 2}
+  knownSites:
+  - {fileID: 11400000, guid: 09accf1ba597bcf43a200403cdc0ec37, type: 2}
+  sharesRaidPlans: 1

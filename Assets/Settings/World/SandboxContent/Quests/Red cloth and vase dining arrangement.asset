@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37566f684c934db7ac492edf43f779ac, type: 3}
+  m_Name: Red cloth and vase dining arrangement
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.RoomArrangementSO
+  requirements:
+  - key: four-seat-table
+    facility: {fileID: 11400000, guid: 5be6f06586e4dc449aa866422bf1ff37, type: 2}
+    tags: []
+    count: 1
+    minimumUsableSeats: 4
+    related:
+    - key: red-cloth
+      tags:
+      - {fileID: 11400000, guid: 49d96513a41711147bac250591d3cab6, type: 2}
+      item: {fileID: 11400000, guid: 8316f5c6a5a180540a753a9fc2620e52, type: 2}
+      facility: {fileID: 0}
+      count: 1
+      minimumUsableSeats: 0
+      relation: 2
+    - key: table-vase
+      tags:
+      - {fileID: 11400000, guid: 02dded60895f8284a9ae47542aa5bf6e, type: 2}
+      item: {fileID: 11400000, guid: 2e3a0d165f2806447b9b984c7d2110c2, type: 2}
+      facility: {fileID: 0}
+      count: 1
+      minimumUsableSeats: 0
+      relation: 2

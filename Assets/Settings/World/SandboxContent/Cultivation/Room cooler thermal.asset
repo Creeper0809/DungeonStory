@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2debed90e7a4aeaaf87c1c5d4263c74, type: 3}
+  m_Name: Room cooler thermal
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.ThermalControlSO
+  minimumTarget: -10
+  maximumTarget: 20
+  defaultTarget: 4
+  restartMargin: 1
+  coolingPerSecond: 20
+  operatingHeatPerSecond: 5
+  powerDemand: 40
+  intake: {x: -1, y: 0}
+  exhaust: {x: 1, y: 0}
