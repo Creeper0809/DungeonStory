@@ -171,6 +171,8 @@ __pycache__/
 /findings.md
 /progress.md
 /.codex/
+/.codex-attachments/
+__pycache__.meta
 *.slnx
 
 # R80 native Python extensions are required runtime files.

@@ -49,6 +49,15 @@ namespace DungeonStory.World.Editor
             { var p=new Placement{name=name,blueprint=blueprints[id],cell=new Vector2Int(x,y)};placements.Add(p);return p; }
             Stock Stock(string item,int initial,int target)=>new(){item=items[item],initial=initial,target=target};
             Plan Plan(string product,int low,int high)=>new(){product=items[product],low=low,high=high};
+            // These local buffers produce for their own serving line. A full
+            // restaurant across the map must not put a remote kitchen on hold.
+            Plan LocalPlan(string product,int low,int high,FacilityRecipeSO recipe)
+            {
+                var plan=Plan(product,low,high);
+                plan.scope=DungeonStory.World.Production.ProductionStockScope.Facility;
+                plan.recipe=recipe;
+                return plan;
+            }
             void Light(string name,int x,int y)=>Put(name,"cave-torch",x,y);
 
             // Shaft envelopes precede rooms: room doors replace their side walls at each landing.
@@ -66,10 +75,15 @@ namespace DungeonStory.World.Editor
             Room("던전석 중앙홀",130,64,42,8);
             Room("동쪽 밭길",176,64,80,5,false);
             Room("농장 취수 둑",256,64,40,5,false);rooms[^1].floor=false;
-            Room("벌목장 연결 다리",264,64,16,3,false);
+            Room("벌목장 교량 식당",264,64,16,5);rooms[^1].connectServices=true;
+            Room("동문 급수 단",260,64,4,4,false);
+            Room("벌목장 발전실",280,64,25);
+            Light("발전실 등",288,64);
             Suites("여관 객실",72,26,35,41,47,53,59,65,71,86);
             Room("상층 주민실",86,72,46);
-            Room("서쪽 옥상 경작지",22,78,82,5,false);
+            Room("서쪽 옥상 경작지",22,78,65,5,false);
+            Room("옥상 수확 식당",87,78,13,5);rooms[^1].connectServices=true;
+            Room("동쪽 옥상 종묘장",100,78,11,5,false);
             Room("의무실",26,58,36);
             Room("중앙 주방",62,58,36);
             Room("식량 저장고",104,58,32);
@@ -109,9 +123,9 @@ namespace DungeonStory.World.Editor
             for(int i=0;i<3;i++)
             {
                 var buffet=Put("중앙 배식대 "+(i+1),i==2?"unattended-buffet":"buffet-counter",i==2?65:30+i*15,64);
-                buffet.menu="buffet-cultivation-grain-ration";buffet.price=3;buffet.displayLow=9;buffet.displayHigh=12;
+                buffet.menu="buffet-cultivation-grain-ration";buffet.price=3;buffet.displayLow=16;buffet.displayHigh=24;
                 buffet.serviceGroup="접객 식당";
-                buffet.stock=new[]{Stock("food:grain-ration",5,0)};
+                buffet.stock=new[]{Stock("food:grain-ration",24,0)};
             }
             Put("주 계산대","shop-checkout",35,64).serviceGroup="접객 식당";
             Put("보조 계산대","shop-checkout",70,64).serviceGroup="접객 식당";
@@ -124,47 +138,44 @@ namespace DungeonStory.World.Editor
             for(int i=0;i<8;i++)
             {
                 if(i==6)continue; // The western farm room uses this bay for its own serving counter.
-                bool water=i<3 || i==7;
-                var kitchen=Put("조리대 "+(i+1),water && i!=2?"water-purifier":"restaurant-kitchen",i==1?125:i<5?65+i*4:194+(i-5)*4,58);
-                kitchen.stock=water && i!=2?new[]{Stock("raw-water",8,0)}:water?new[]{Stock("raw-water",8,8),Stock("wood",2,4)}:
-                    new[]{Stock("food:grain",12,12),Stock("raw-water",8,12),Stock("wood",2,4)};
-                kitchen.plans=new[]{water?Plan("drinking-water",160,240):Plan("food:grain-ration",120,200)};
-                if(water && i!=2)
-                {
-                    kitchen.plans[0].recipe=pipedPurification;
-                    kitchen.stock=Array.Empty<Stock>();
-                    kitchen.fluid=items["water"];kitchen.fluidUnits=8;
-                }
-                if(!water)
-                {
-                    kitchen.plans[0].recipe=pipedPot;
-                    kitchen.fluid=items["water"];kitchen.fluidUnits=8;
-                    kitchen.stock=new[]{Stock("food:grain",12,12)};
-                }
+                bool water=i<2 || i==7;
+                var kitchen=Put((water?"정수기 ":"조리대 ")+(i+1),water?"water-purifier":"restaurant-kitchen",i==1?125:i<5?65+i*4:194+(i-5)*4,58);
+                kitchen.plans=new[]{water?LocalPlan("drinking-water",12,20,pipedPurification):
+                    LocalPlan("food:grain-ration",4,12,pipedPot)};
+                kitchen.fluid=items["water"];kitchen.fluidUnits=8;
+                kitchen.stock=water?Array.Empty<Stock>():new[]{Stock("food:grain",16,16)};
+            }
+            // Local purification at the point of consumption avoids round trips to
+            // the agriculture wing. Each unit still needs power and pipe water.
+            foreach(var tap in new[]{("옥상 정수실",97,78),("식당 정수기",86,64),("생활동 정수기",80,46),("동문 정수기",261,64)})
+            {
+                var purifier=Put(tap.Item1,"water-purifier",tap.Item2,tap.Item3);
+                purifier.plans=new[]{LocalPlan("drinking-water",12,20,pipedPurification)};
             }
             var pantry=Put("중앙 식량 창고","demo-start-storage",108,58);
-            pantry.stock=new[]{Stock("food:grain",8,0)};
+            pantry.stock=new[]{Stock("food:grain",20,24)};
             Put("주방 원수 펌프","groundwater-pump",112,58).plans=new[]{new Plan{product=items["raw-water"],low=16,high=24,scope=DungeonStory.World.Production.ProductionStockScope.Facility}};
-            Put("조리 음식 창고","demo-start-storage",116,58).stock=new[]{Stock("food:grain-ration",5,0)};
-            Put("중앙 식수 창고","demo-start-storage",120,58).stock=new[]{Stock("drinking-water",20,20)};
-            Put("주거 식수 보관함","demo-start-storage",73,46).stock=new[]{Stock("drinking-water",10,12)};
-            Put("접객 식수대","demo-start-storage",53,64).stock=new[]{Stock("drinking-water",10,12)};
+            Put("조리 음식 창고","demo-start-storage",116,58).stock=new[]{Stock("food:grain-ration",8,8)};
+            Put("중앙 식수 창고","demo-start-storage",120,58).stock=new[]{Stock("drinking-water",20,0)};
+            Put("벌목장 휴게 식수함","demo-start-storage",277,64).stock=new[]{Stock("drinking-water",20,12)};
+            Put("주거 식수 보관함","demo-start-storage",73,46).stock=new[]{Stock("drinking-water",20,8),Stock("food:grain-ration",12,8),Stock("food:grain",12,24)};
+            Put("접객 식수대","demo-start-storage",53,64).stock=new[]{Stock("drinking-water",20,12),Stock("food:grain-ration",12,8),Stock("food:grain",12,24)};
             Put("식품 폐기실","food-disposal",128,58);
             Light("주방등",63,58);Light("식량 창고등",124,58);
             for(int i=0;i<24;i++)
             {
-                var field=Put("동쪽 곡물밭 "+(i+1),"irrigated-planter",177+i*3+(i>=12?6:0),64);field.crop=grain;field.fluid=items["water"];field.fluidUnits=2;
+                var field=Put("동쪽 곡물밭 "+(i+1),"irrigated-planter",177+i*3+(i>=12?5:0),64);field.crop=grain;field.fluid=items["water"];field.fluidUnits=2;
                 field.initialCropProgress=(i%8+1)/8f;
             }
             for(int i=0;i<18;i++)
             {
-                int x=i<9?30+i*3:66+(i-9)*3;
+                int x=i<9?30+i*3:i==16?26:i==17?104:i==15?107:66+(i-9)*3;
                 var field=Put("옥상 곡물밭 "+(i+1),"irrigated-planter",x,78);
                 field.crop=grain;field.fluid=items["water"];field.fluidUnits=1;
                 field.initialCropProgress=(i%6+1)/6f;
             }
-            var farmStore=Put("농장 급수 창고","demo-start-storage",261,64);
-            farmStore.stock=new[]{Stock("raw-water",6,12),Stock("drinking-water",10,12)};
+            var farmStore=Put("농장 급수 창고","demo-start-storage",249,58);
+            farmStore.stock=new[]{Stock("raw-water",6,0),Stock("drinking-water",20,0)};
             Put("농업 식탁 서","commons-table",184,58).stock=new[]{Stock("drinking-water",8,12)};
             placements[^1].serviceGroup="농업 식당";
             Put("농업 식탁 동","commons-table",188,58).stock=new[]{Stock("drinking-water",8,12)};
@@ -174,18 +185,18 @@ namespace DungeonStory.World.Editor
                 var counter=Put(row.Item1,"unattended-buffet",row.Item2,row.Item3);
                 counter.menu="buffet-cultivation-grain-ration";counter.displayLow=20;counter.displayHigh=24;
                 counter.serviceGroup=row.Item2==142?"공방 식당":row.Item3==46?"주민 식당":"농업 식당";
-                counter.stock=new[]{Stock("food:grain-ration",20,0)};
+                counter.stock=new[]{Stock("food:grain-ration",24,0)};
             }
             for(int i=0;i<6;i++)
             {
                 var table=Put("주민 식탁 "+(i+1),"commons-table",39+i*3,46);
                 table.stock=new[]{Stock("drinking-water",8,12)};table.serviceGroup="주민 식당";
             }
-            Put("농업 곡물 창고","demo-start-storage",207,58).stock=new[]{Stock("food:grain",8,0),Stock("drinking-water",10,12)};
+            Put("농업 곡물 창고","demo-start-storage",207,58).stock=new[]{Stock("food:grain-ration",12,8),Stock("food:grain",20,24),Stock("drinking-water",20,0)};
             Put("농업 원수 펌프","groundwater-pump",210,58).plans=new[]{new Plan{product=items["raw-water"],low=16,high=24,scope=DungeonStory.World.Production.ProductionStockScope.Facility}};
-            Put("농업 음식 창고","demo-start-storage",252,58);
-            Put("농업 식수 창고","demo-start-storage",246,58).stock=new[]{Stock("drinking-water",10,12)};
-            Put("공방 식수 창고","demo-start-storage",149,46).stock=new[]{Stock("drinking-water",10,12)};
+            Put("농업 음식 창고","demo-start-storage",252,58).stock=new[]{Stock("food:grain-ration",12,8)};
+            Put("농업 식수 창고","demo-start-storage",246,58).stock=new[]{Stock("drinking-water",20,6)};
+            Put("공방 식수 창고","demo-start-storage",149,46).stock=new[]{Stock("drinking-water",20,6),Stock("food:grain-ration",12,8)};
             Put("농업 휴게 침상","medical-bed",221,58);
             int bed=0;
             foreach(var wing in new[]{(30,52,16),(108,52,15),(30,46,2),(108,72,3),(188,52,6),(220,52,8)})
@@ -218,14 +229,16 @@ namespace DungeonStory.World.Editor
             Put("광석 입고장","demo-start-storage",200,46).stock=new[]{Stock("ore",120,120)};
             // Small fireboxes are fed by real warehouse/ejector/belt chains. Workers
             // replenish bulk stores instead of making a delivery every five seconds.
-            foreach(var feed in new[]{("목재 발전실",204,208),("급수 발전기",219,223),("생활 발전기",228,232)})
+            // Established plant carries one operating day per firebox, plus
+            // the fuel already in the burner. No stock is injected after startup.
+            foreach(var feed in new[]{("목재 발전실",281,285),("급수 발전기",289,293),("생활 발전기",297,301)})
             {
-                Put(feed.Item1+" 연료함","warehouse",feed.Item2,46).stock=new[]{Stock("wood",feed.Item2==204?86:feed.Item2==219?87:91,104)};
-                Put(feed.Item1,"wood-generator",feed.Item3,46).stock=new[]{Stock("wood",6,6)};
-                var ejector=Put(feed.Item1+" 투입기","ejector",feed.Item2+1,46);
+                Put(feed.Item1+" 연료함","warehouse",feed.Item2,64).stock=new[]{Stock("wood",120,128)};
+                Put(feed.Item1,"wood-generator",feed.Item3,64).stock=new[]{Stock("wood",6,6)};
+                var ejector=Put(feed.Item1+" 투입기","ejector",feed.Item2+1,64);
                 ejector.dispatchItem=items["wood"];ejector.dispatchDestination=feed.Item1;ejector.dispatchTarget=6;
-                Put(feed.Item1+" 벨트 1","belt",feed.Item2+2,46);
-                Put(feed.Item1+" 벨트 2","belt",feed.Item2+3,46);
+                Put(feed.Item1+" 벨트 1","belt",feed.Item2+2,64);
+                Put(feed.Item1+" 벨트 2","belt",feed.Item2+3,64);
             }
             Light("제련실등",198,46);
             var maintenance=Put("정비 자재함","demo-start-storage",108,40);maintenance.stock=new[]{Stock("wood",30,24),Stock("seed:mushroom-spores",1,0)};
@@ -233,32 +246,38 @@ namespace DungeonStory.World.Editor
             Put("폐기물 보관소","sealed-waste-bin",119,40).stock=new[]{Stock("sewage-sludge",0,24)};Put("퇴비장","compost-bin",126,40);
             // The lower kitchen supplies the workshop dining hall. Ingredients are
             // redistributed from the existing finite pantry, not added during play.
+            // Keep the original settlement totals. The two remote crews can eat
+            // where they work instead of making a return trip across the map.
+            foreach(var place in new[]{("옥상",87,78),("벌목장",265,64)})
+            {
+                var counter=Put(place.Item1+" 배식대","unattended-buffet",place.Item2+4,place.Item3);
+                counter.menu="buffet-cultivation-grain-ration";counter.displayLow=8;counter.displayHigh=16;
+                counter.stock=new[]{Stock("food:grain-ration",16,0)};
+                counter.serviceGroup=place.Item1+" 식당";
+                Put(place.Item1+" 식탁","commons-table",place.Item2+7,place.Item3).serviceGroup=counter.serviceGroup;
+            }
             var servingLines=new[]{("하층 공동 주방",152,40),("농업 동 주방",226,58),
+                ("옥상 조리실",87,78),("벌목장 조리실",265,64),
                 ("주거동 조리실",65,46),("공방 구내식당",138,46),("성문 조리실",26,64),("식당 조리실",41,64)};
             foreach(var line in servingLines)
             {
                 var kitchen=Put(line.Item1,"restaurant-kitchen",line.Item2,line.Item3);
-                kitchen.stock=new[]{Stock("food:grain",12,12),Stock("raw-water",8,12)};
+                kitchen.stock=new[]{Stock("food:grain",16,16)};
                 Put(line.Item1+" 서빙 벨트","belt",line.Item2+3,line.Item3);
-                kitchen.plans=new[]{Plan("food:grain-ration",120,200)};
-                bool piped=line.Item3!=46;
-                kitchen.plans[0].recipe=piped?pipedPot:familyPot;
-                if(piped)
-                {
-                    kitchen.stock=new[]{Stock("food:grain",12,12)};
-                    kitchen.fluid=items["water"];kitchen.fluidUnits=8;
-                }
+                kitchen.plans=new[]{LocalPlan("food:grain-ration",4,12,pipedPot)};
+                kitchen.fluid=items["water"];kitchen.fluidUnits=8;
             }
             Put("농업 서 서빙 벨트","belt",197,58);
             Put("하층 원수 펌프","groundwater-pump",160,40).plans=new[]{new Plan{product=items["raw-water"],low=16,high=24,scope=DungeonStory.World.Production.ProductionStockScope.Facility}};
-            Put("하층 식수 창고","demo-start-storage",146,40).stock=new[]{Stock("drinking-water",20,20)};
-            Put("서쪽 휴게 식수함","demo-start-storage",51,40).stock=new[]{Stock("drinking-water",20,20)};
+            Put("하층 식수 창고","demo-start-storage",146,40).stock=new[]{Stock("drinking-water",20,8)};
+            Put("서쪽 휴게 식수함","demo-start-storage",51,40).stock=new[]{Stock("drinking-water",20,8),Stock("food:grain-ration",12,8)};
             Put("서쪽 화장실","flush-toilet",55,40);
             Put("서쪽 세면대","washbasin",59,40);
             Put("서쪽 샤워실","shower",86,40);
             Put("하층 화장실","flush-toilet",116,40);
             Put("하층 세면대","washbasin",122,40);
             var lowerCounter=Put("하층 배식대","unattended-buffet",156,40);
+            lowerCounter.stock=new[]{Stock("food:grain-ration",16,0)};
             lowerCounter.menu="buffet-cultivation-grain-ration";lowerCounter.displayLow=8;lowerCounter.displayHigh=16;lowerCounter.serviceGroup="하층 식당";
             Put("하층 식탁","commons-table",165,40).serviceGroup="하층 식당";
             Light("정비실등",130,40);Light("채굴 회랑등",106,34);Light("채굴 동쪽등",230,34);
@@ -270,17 +289,18 @@ namespace DungeonStory.World.Editor
             var townFeeds=new[]{88,115,213};
             foreach(int x in townFeeds)V(waterPipes,x,57,58);
             V(waterPipes,54,38,55);H(waterPipes,54,152,38);
-            foreach(int x in new[]{58,85,115,121,152})V(waterPipes,x,39,40);
-            foreach(int x in new[]{56,60,87,117,123})V(wastePipes,x,40,42);
+            foreach(int x in new[]{58,85,115,121,148,152})V(waterPipes,x,39,40);
+            foreach(int x in new[]{56,60,87,117,123,150})V(wastePipes,x,40,42);
             H(wastePipes,56,242,42);
-            foreach(int x in new[]{65,77,81,125,194,202,226})V(waterPipes,x,57,58);
+            Put("하층 조리실 세면대","washbasin",149,40);
+            foreach(int x in new[]{65,73,77,81,125,194,202,226})V(waterPipes,x,57,58);
             Put("주방 화장실","flush-toilet",91,58);Put("주방 세면대","washbasin",95,58);
             V(waterPipes,90,57,58);V(waterPipes,94,57,58);
             V(wastePipes,92,58,60);V(wastePipes,96,58,60);
             for(int i=0;i<6;i++)
             {
                 int x=139+i*5;
-                Put("위생 시설 "+i,i<2?"washbasin":i<4?"shower":"flush-toilet",x,58);
+                Put("위생 시설 "+i,i<2?"shower":i%2==0?"washbasin":"flush-toilet",x,58);
                 V(waterPipes,x-1,57,58);V(wastePipes,x+1,58,60);
             }
             Put("농업 화장실","flush-toilet",234,58);Put("농업 세면대","washbasin",239,58);
@@ -292,37 +312,62 @@ namespace DungeonStory.World.Editor
             }
             V(waterPipes,233,57,58);V(waterPipes,238,57,58);
             V(wastePipes,235,58,60);V(wastePipes,240,58,60);
-            // Local lavatories share the actual supply/drain mains. Six toilets
-            // could not serve a hundred people once travel also held each seat.
+            // Fixture ports occupy the adjacent cells on the pipe layer.
+            // Keep both clear of the next fixture's inlet, drain and crop ports.
             var localWaterBranches=new HashSet<int>();
-            foreach(var district in new[]{(28,60,2),(63,97,1),(105,135,2),(183,212,2),(220,240,1)})
+            void PlumbingBranch(string title,string fixture,int x)
             {
-                int installed=0;
-                for(int x=district.Item1;x<district.Item2 && installed<district.Item3;x++)
-                {
-                    var footprint=new RectInt(x,58,1,2);
-                    if(placements.Any(p=>{var b=p.blueprint.LocalBounds;b.position+=p.cell;return b.Overlaps(footprint);}))continue;
-                    if(waterPipes.Contains(new Vector2Int(x+1,58)) || wastePipes.Contains(new Vector2Int(x-1,58)))continue;
-                    Put("생활권 화장실 "+x,"flush-toilet",x,58);
-                    localWaterBranches.Add(x-1);V(waterPipes,x-1,57,58);V(wastePipes,x+1,58,60);
-                    installed++;x+=3;
-                }
-                if(installed!=district.Item3)throw new InvalidOperationException("Missing local lavatory space: "+district);
-            }
-            foreach(int x in new[]{39,106,191,224})
-            {
-                Put("생활권 세면대 "+x,"washbasin",x,58);
+                Put(title+" "+x,fixture,x,58);
                 localWaterBranches.Add(x-1);
                 V(waterPipes,x-1,57,58);V(wastePipes,x+1,58,60);
             }
+            foreach(int x in new[]{28,38,68,104,111,183,187,220})
+                PlumbingBranch("생활권 화장실","flush-toilet",x);
+            foreach(int x in new[]{34,53,71,107,191,224})
+                PlumbingBranch("생활권 세면대","washbasin",x);
+            PlumbingBranch("농장 샤워실","shower",217);
             H(waterPipes,25,53,56);
             // The riser goes around the west end of the waste header, keeping
             // irrigation, kitchen inlets and the return line physically separate.
             V(waterPipes,25,57,77);
-            H(waterPipes,26,252,63);
-            H(waterPipes,26,90,77);
-            var risers=placements.Where(t=>t.crop || t.plans.Any(a=>a.recipe==pipedPot))
+            // The west pump feeds the market. Supply the eastern glasshouses
+            // and bridge independently so each branch serves local consumers.
+            H(waterPipes,26,156,63);
+            Put("동쪽 관개 펌프","groundwater-pump",168,64);
+            H(waterPipes,171,265,63);
+            V(waterPipes,171,64,64);
+            H(powerCells,167,210,64);
+            H(waterPipes,26,107,77);
+            H(waterPipes,55,138,45);
+            V(powerCells,96,56,78);V(powerCells,85,56,64);
+            V(powerCells,79,46,55);V(powerCells,260,63,64);
+            var risers=placements.Where(t=>t.crop || t.plans.Any(a=>a.recipe==pipedPot || a.recipe==pipedPurification))
                 .Select(t=>t.cell+Vector2Int.down).ToHashSet();
+            // Cooks and diners wash at their own tables' floor. The overhead
+            // return joins the waste main beyond the last clean-water riser.
+            void Plumb(int y, int returnY, string wing, bool toilet, params int[] locations)
+            {
+                foreach(int x in locations)
+                {
+                    Put(wing+(toilet?" 화장실 ":" 세면대 ")+x,toilet?"flush-toilet":"washbasin",x,y);
+                    risers.Add(new Vector2Int(x-1,y-1));
+                    waterPipes.Add(new Vector2Int(x-1,y));
+                    V(wastePipes,x+1,y,returnY);
+                }
+            }
+            Plumb(64,66,"식당",false,34,49,68,81,94,118,156,259);
+            Plumb(64,66,"식당",true,64,74,113,153,255);
+            Plumb(46,48,"공방 생활동",false,57,63,77,90,115,136);
+            Plumb(46,48,"공방 생활동",true,84,93,112,129);
+            Plumb(78,80,"옥상",false,58,85);
+            Plumb(78,80,"옥상",true,64);
+            // The rooftop return is routed outside the irrigation header.
+            H(wastePipes,59,110,80);
+            V(wastePipes,110,67,79);
+            H(wastePipes,58,167,48);
+            V(wastePipes,167,43,47);
+            H(wastePipes,35,266,66);
+            V(wastePipes,266,60,65);H(wastePipes,243,265,60);
             H(wastePipes,28,91,60);
             H(wastePipes,92,242,60);V(wastePipes,242,36,59);H(wastePipes,183,241,36);V(wastePipes,183,37,40);
             H(wastePipes,187,235,40);
@@ -332,21 +377,28 @@ namespace DungeonStory.World.Editor
             foreach(int x in new[]{64,124,111,201,209})V(powerCells,x,56,58);
             V(powerCells,174,40,55);H(powerCells,175,176,46);H(powerCells,175,183,40);
             H(powerCells,159,174,40);
+            V(powerCells,211,57,64);H(powerCells,212,303,64);
             Light("목욕실등",169,58);
             var treatment=Put("하수 처리기","sewage-treatment",184,40);treatment.stock=new[]{Stock("wood",4,4)};
             treatment.plans=new[]{new Plan{product=items["sewage-sludge"],low=0,high=16,scope=DungeonStory.World.Production.ProductionStockScope.Facility}};
             ConduitPoint WaterPoint(Vector2Int p)
             {
+                // Only a fixture inlet turns east. Vertical mains pass through
+                // the same floors on their way to other districts.
+                if((p.y==64 || p.y==46) && risers.Contains(p+Vector2Int.down))
+                    return new ConduitPoint{cell=p,blueprint=blueprints["pipe"]};
+                if(p==new Vector2Int(171,64))return new ConduitPoint{cell=p,rotation=3,blueprint=blueprints["pipe"]};
                 if(p==new Vector2Int(25,56))return new ConduitPoint{cell=p,rotation=1,blueprint=blueprints["pipe"]};
                 if(p==new Vector2Int(25,63))return new ConduitPoint{cell=p,blueprint=northFork};
-                if(p.y==63 || p.y==77)return new ConduitPoint{cell=p,blueprint=risers.Contains(p)?waterJunction:blueprints["pipe"]};
+                if(p==new Vector2Int(54,45))return new ConduitPoint{cell=p,rotation=1,blueprint=lowerWaterJunction};
+                if(p.y==63 || p.y==77 || p.y==45)return new ConduitPoint{cell=p,blueprint=risers.Contains(p)?waterJunction:blueprints["pipe"]};
                 if(p.x==25 && p.y>56)return new ConduitPoint{cell=p,rotation=1,blueprint=blueprints["pipe"]};
                 if(p==new Vector2Int(54,56))return new ConduitPoint{cell=p,blueprint=lowerWaterJunction};
                 if(p==new Vector2Int(54,40))return new ConduitPoint{cell=p,rotation=3,blueprint=waterJunction};
                 if(p.x==54 && p.y>38)return new ConduitPoint{cell=p,rotation=3,blueprint=blueprints["pipe"]};
-                if(p.y==38)return new ConduitPoint{cell=p,blueprint=new[]{58,85,115,121,152}.Contains(p.x)?waterJunction:blueprints["pipe"]};
+                if(p.y==38)return new ConduitPoint{cell=p,blueprint=new[]{58,85,115,121,148,152}.Contains(p.x)?waterJunction:blueprints["pipe"]};
                 if(p.y==39 || p.y==40)return new ConduitPoint{cell=p,rotation=p.y==39?1:0,blueprint=blueprints["pipe"]};
-                bool branch=p.y==56 && (localWaterBranches.Contains(p.x) || new[]{65,77,81,90,94,125,138,143,148,153,158,163,194,202,226,233}.Contains(p.x));
+                bool branch=p.y==56 && (localWaterBranches.Contains(p.x) || new[]{65,73,77,81,90,94,125,138,143,148,153,158,163,194,202,226,233}.Contains(p.x));
                 int rotation=townFeeds.Contains(p.x) && p.y>56?3:p.y==57 || p==new Vector2Int(238,56)?1:0;
                 if(p==new Vector2Int(88,56))return new ConduitPoint{cell=p,blueprint=waterFork};
                 if(p.y==56 && p.x<88)return new ConduitPoint{cell=p,rotation=branch?0:2,blueprint=branch?westWaterJunction:blueprints["pipe"]};
@@ -354,7 +406,13 @@ namespace DungeonStory.World.Editor
             }
             ConduitPoint WastePoint(Vector2Int p)
             {
-                if(p.y==42 && p.x<242 || (p.y==40 || p.y==41) && new[]{56,60,87,117,123}.Contains(p.x))
+                if(p.x<=167 && p.y>42 && p.y<=48)
+                    return new ConduitPoint{cell=p,rotation=p.x==167?3:p.y==48?0:1,blueprint=blueprints["pipe"]};
+                if(p.y>66)
+                    return new ConduitPoint{cell=p,rotation=p.x==110?3:p.y==80?0:1,blueprint=blueprints["pipe"]};
+                if(p.y>=64 || p.x>242 && p.y>=60)
+                    return new ConduitPoint{cell=p,rotation=p.y==66?(p.x==266?3:0):p.y==60?2:p.x==266?3:1,blueprint=blueprints["pipe"]};
+                if(p.y==42 && p.x<242 || (p.y==40 || p.y==41) && new[]{56,60,87,117,123,150}.Contains(p.x))
                     return new ConduitPoint{cell=p,rotation=p.y==42?0:1,blueprint=blueprints["pipe"]};
                 int rotation=p.x==242 && p.y>36?3:p.y==36?(p.x==183?1:2):
                     p.x==183 && p.y<40 || p.y>57 && p.y<60?1:0;
@@ -364,14 +422,17 @@ namespace DungeonStory.World.Editor
             var equipment=new[]{items["equipment-item:clothing:underwear"],items["equipment-item:clothing:shirt"],items["equipment-item:clothing:trousers"]};
             Crew Crew(string name,string work,int count,int x,int y,string race="beastfolk")=>new(){name=name,work=work,count=count,
                 spawn=new RectInt(x,y,count,1),species=species[race],equipment=equipment,
-                scheduleOffsets=work==ResidentWorkKinds.Cultivation || work==ResidentWorkKinds.Construction || work==ResidentWorkKinds.Research?new[]{0}:new[]{0,8,16},
+                scheduleOffsets=work==ResidentWorkKinds.Construction || work==ResidentWorkKinds.Research?new[]{0}:
+                    work==ResidentWorkKinds.Cultivation?new[]{0,4,20}:new[]{0,8,16},
                 secondaryWork=work==ResidentWorkKinds.Construction?new[]{ResidentWorkKinds.Harvesting,ResidentWorkKinds.Hauling}:
                     work==ResidentWorkKinds.Production?new[]{ResidentWorkKinds.Cooking}:
+                    work==ResidentWorkKinds.Checkout?new[]{ResidentWorkKinds.Production}:
+                    work==ResidentWorkKinds.Hauling?new[]{ResidentWorkKinds.Production}:
                     work==ResidentWorkKinds.Harvesting?new[]{ResidentWorkKinds.Hauling}:Array.Empty<string>(),
                 flexibleLeisure=work!=ResidentWorkKinds.Research && work!=ResidentWorkKinds.Construction};
             foreach(var point in stairs.SelectMany(s=>new[]{s.from,s.to}).Distinct())
                 Light("계단참 등 "+point,point.x-1,point.y);
-            // Drinking does not need a dining seat. The same finite 120 units are
+            // Drinking does not need a dining seat. Finite drinking water is
             // stocked in accessible district stores, independently of meal seats.
             var tableWater=placements.Where(p=>p.blueprint.Id=="commons-table" || p.blueprint.Id=="quest:dining-table")
                 .SelectMany(p=>p.stock).Where(s=>s.item.Id=="drinking-water").ToArray();
@@ -400,17 +461,17 @@ namespace DungeonStory.World.Editor
                 researchQueue=new[]{AssetDatabase.LoadAssetAtPath<ResearchProjectSO>("Assets/Settings/World/SandboxContent/Field medicine research.asset"),
                     AssetDatabase.LoadAssetAtPath<ResearchProjectSO>("Assets/Settings/World/SandboxContent/Cultivation/Cave mushroom research.asset")},
                 surface=AnimationCurve.Linear(0,64,359,64),rooms=rooms.ToArray(),stairs=stairs.ToArray(),facilities=placements.ToArray(),
-                harvests=Enumerable.Range(0,24).Select(i=>new Harvest{source=AssetDatabase.LoadAssetAtPath<WorldHarvestSourceSO>("Assets/Settings/World/SandboxContent/Wood logging.asset"),cell=new Vector2Int(283+i*3,64),units=32,ordered=true}).ToArray(),
+                harvests=Enumerable.Range(0,24).Select(i=>new Harvest{source=AssetDatabase.LoadAssetAtPath<WorldHarvestSourceSO>("Assets/Settings/World/SandboxContent/Wood logging.asset"),cell=new Vector2Int(307+i*2,64),units=32,ordered=true}).ToArray(),
                 conduits=new[]{new Conduit{name="공업 전력선",medium=DungeonStory.World.Industry.PortMedium.Power,points=powerCells.Select(p=>new ConduitPoint{cell=p,blueprint=blueprints["wire"]}).ToArray()},
                     new Conduit{name="깨끗한 급수관",medium=DungeonStory.World.Industry.PortMedium.Pipe,points=waterPipes.Select(WaterPoint).ToArray()},
                     new Conduit{name="하수 처리관",medium=DungeonStory.World.Industry.PortMedium.Pipe,points=wastePipes.Select(WastePoint).ToArray()}},
-                sites=new[]{new Vector2Int(85,57),new Vector2Int(112,57),new Vector2Int(210,57),new Vector2Int(160,39)}.Select(p=>new Site{name="지하수층 "+p,definition=AssetDatabase.LoadAssetAtPath<DungeonStory.World.ResourceSites.ResourceSiteDefinitionSO>("Assets/Settings/World/Demo/NaturalTerrain/Spring.asset"),cell=p}).ToArray(),
+                sites=new[]{new Vector2Int(85,57),new Vector2Int(112,57),new Vector2Int(210,57),new Vector2Int(168,63),new Vector2Int(160,39)}.Select(p=>new Site{name="지하수층 "+p,definition=AssetDatabase.LoadAssetAtPath<DungeonStory.World.ResourceSites.ResourceSiteDefinitionSO>("Assets/Settings/World/Demo/NaturalTerrain/Spring.asset"),cell=p}).ToArray(),
                 doors=new[]{new Door{cell=new Vector2Int(22,64)},new Door{cell=new Vector2Int(176,64)},new Door{cell=new Vector2Int(260,64)}},
                 excavations=Enumerable.Range(232,4).SelectMany(x=>Enumerable.Range(34,3).Select(y=>new Vector2Int(x,y))).ToArray(),
-                lakes=new[]{new RectInt(5,60,14,4),new RectInt(264,60,16,4)},entry=new Vector2Int(1,64),core=new Vector2Int(149,64),
-                crews=new[]{Crew("접객조",ResidentWorkKinds.Checkout,8,37,64,"human"),Crew("옥상 농경조",ResidentWorkKinds.Cultivation,9,50,78),Crew("농경조",ResidentWorkKinds.Cultivation,13,184,64),Crew("조리조",ResidentWorkKinds.Production,6,65,58,"human"),Crew("식당 조리조",ResidentWorkKinds.Production,4,30,64,"human"),Crew("농업 조리조",ResidentWorkKinds.Production,5,194,58,"human"),Crew("하층 조리조",ResidentWorkKinds.Production,3,136,40,"human"),
-                    Crew("식당 운반조",ResidentWorkKinds.Hauling,7,43,78),Crew("운반조",ResidentWorkKinds.Hauling,7,108,58),Crew("농장 운반조",ResidentWorkKinds.Hauling,8,206,64),Crew("공업 운반조",ResidentWorkKinds.Hauling,8,210,46),
-                    Crew("공방조",ResidentWorkKinds.Production,8,108,46),Crew("건설조",ResidentWorkKinds.Construction,4,30,46),Crew("벌목조",ResidentWorkKinds.Harvesting,4,281,64),Crew("생활 운반조",ResidentWorkKinds.Hauling,4,139,46),
+                lakes=new[]{new RectInt(5,60,14,4),new RectInt(267,60,13,4)},entry=new Vector2Int(1,64),core=new Vector2Int(149,64),
+                crews=new[]{Crew("접객조",ResidentWorkKinds.Checkout,8,37,64,"human"),Crew("옥상 농경조",ResidentWorkKinds.Cultivation,11,50,78),Crew("농경조",ResidentWorkKinds.Cultivation,15,184,64),Crew("조리조",ResidentWorkKinds.Production,3,65,58,"human"),Crew("옥상 조리조",ResidentWorkKinds.Production,2,87,78,"human"),Crew("임산 조리조",ResidentWorkKinds.Production,1,265,64,"human"),Crew("식당 조리조",ResidentWorkKinds.Production,4,30,64,"human"),Crew("농업 조리조",ResidentWorkKinds.Production,5,194,58,"human"),Crew("하층 조리조",ResidentWorkKinds.Production,3,136,40,"human"),
+                    Crew("식당 운반조",ResidentWorkKinds.Hauling,7,43,78),Crew("운반조",ResidentWorkKinds.Hauling,7,108,58),Crew("농장 운반조",ResidentWorkKinds.Hauling,8,206,64),Crew("공업 운반조",ResidentWorkKinds.Hauling,4,210,46),Crew("임산 운반조",ResidentWorkKinds.Hauling,4,299,64),
+                    Crew("공방조",ResidentWorkKinds.Production,6,108,46),Crew("건설조",ResidentWorkKinds.Construction,2,30,46),Crew("벌목조",ResidentWorkKinds.Harvesting,4,307,64),Crew("생활 운반조",ResidentWorkKinds.Hauling,4,139,46),
                     Crew("연구조",ResidentWorkKinds.Research,2,64,40,"human")}};
             Directory.CreateDirectory(Path.GetDirectoryName(AssetPath));
             var asset=AssetDatabase.LoadAssetAtPath<LateDungeonScenarioSO>(AssetPath);
@@ -566,11 +627,18 @@ namespace DungeonStory.World.Editor
             new DungeonStory.Tests.WorldContracts.PrimitiveCareTakeoverTests().UrgentDrinkInterruptsLoadedDeliveryPreservesCargoAndResumesAfterReload(true);
             new DungeonStory.Tests.WorldContracts.PrimitiveCareTakeoverTests().MoreUrgentDrinkCanReplaceMealTravelWithoutOscillatingOrLosingFood(.02,true);
             new DungeonStory.Tests.WorldContracts.PrimitiveCareTakeoverTests().MoreUrgentDrinkCanReplaceMealTravelWithoutOscillatingOrLosingFood(.23,false);
+            new DungeonStory.Tests.WorldContracts.PrimitiveCareTakeoverTests().UrgentDrinkInterruptsLoadedDeliveryPreservesCargoAndResumesAfterReload(true,true);
             Debug.Log("LATE_DUNGEON_DIRECT_DRINK_RESTORE=PASS");
             new DungeonStory.Tests.WorldContracts.PipedPurifierContractTests().ActualPurifierRequiresPowerAndConsumesFiniteFluidOnceAcrossReload();
             Debug.Log("LATE_DUNGEON_PIPED_PURIFICATION_RESTORE=PASS");
             new DungeonStory.Tests.WorldContracts.HygieneRegressionContractTests().BuffetExposureBelongsToDinerAfterReload();
             Debug.Log("LATE_DUNGEON_BUFFET_EXPOSURE_RESTORE=PASS");
+            var washing=new DungeonStory.Tests.WorldContracts.HygieneRegressionContractTests();
+            washing.UrgentMealInterruptsAStationThroughNearbyHandwashing();
+            washing.ProductionHandwashingFollowsTheActiveKitchenRecipe("cultivation-grain-ration","food:grain-ration",1,true,false);
+            washing.ProductionHandwashingFollowsTheActiveKitchenRecipe("cultivation-grain-ration","food:grain-ration",1,true,true);
+            washing.ProductionHandwashingFollowsTheActiveKitchenRecipe("boil-drinking-water","drinking-water",4,false,false);
+            Debug.Log("LATE_DUNGEON_PROCESSING_HYGIENE=PASS");
             var checks=GridSandboxVerification.RunContractFixture(typeof(DungeonStory.Tests.WorldContracts.NearestCultivationStationTests))
                 .Concat(GridSandboxVerification.RunContractFixture(typeof(DungeonStory.Tests.WorldContracts.NearestRestockTests)))
                 .Concat(GridSandboxVerification.RunContractFixture(typeof(DungeonStory.Tests.WorldContracts.PreparedBuffetContractTests))).ToArray();
@@ -632,6 +700,7 @@ namespace DungeonStory.World.Editor
                     }
                 }
                 var operating=GridWorldPersistence.CaptureForSceneReload(world);
+                File.WriteAllText(Path.Combine(output,"water-delivery.tsv"),scenario.CheckWaterDelivery(world));
                 File.WriteAllText(Path.Combine(output,"operating.json"),JsonUtility.ToJson(operating));
                 if(!GridWorldPersistence.TryRestoreForSceneReload(operating,world,out var resumed,out var restoreReason))
                     throw new InvalidOperationException("Operating dungeon restore: "+restoreReason);

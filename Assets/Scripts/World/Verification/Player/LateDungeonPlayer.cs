@@ -17,8 +17,6 @@ namespace DungeonStory.World.Presentation
         [SerializeField] private DemoScenarioSO demo;
         private GridWorld world;
         private string output;
-        private int meals, produced;
-        private StreamWriter production;
         private void Awake()
         {
             output=Path.GetDirectoryName(Application.consoleLogPath);
@@ -55,16 +53,9 @@ namespace DungeonStory.World.Presentation
         {
             var host=FindFirstObjectByType<GridWorldBehaviour>();
             File.WriteAllText(Path.Combine(output,"access.txt"),layout.ValidateAccess(world));
-            using var intake=new StreamWriter(Path.Combine(output,"meals.tsv")){AutoFlush=true};
-            intake.WriteLine("game\tactor\titem\tunits");
-            void Meal(string actor,string item,int units)
-            {
-                meals+=units;
-                intake.WriteLine(FormattableString.Invariant($"{world.Facilities.SimulatedSeconds:F3}\t{actor}\t{item}\t{units}"));
-            }
-            production=new StreamWriter(Path.Combine(output,"production.tsv")){AutoFlush=true};
-            production.WriteLine("game\tworker\tfacility\titem\tunits");
-            world.Residents.MealConsumed+=Meal;world.FacilitySimulation.ProductionCompleted+=OnProduced;
+            using var metrics=new LateDungeonMetrics(world,output);
+            using var counters=new StreamWriter(Path.Combine(output,"servings.tsv")){AutoFlush=true};
+            counters.WriteLine("game\tcounter\tready\tremaining");
             using var trace=new StreamWriter(Path.Combine(output,"operation.tsv")){AutoFlush=true};
             trace.WriteLine("wall\tgame\tresidents\tcustomers\tsales\tproduced\tmeals\tcarriedUnits\twalking\tassignedActivity\tnoAssignedActivity");
             using var captures=new StreamWriter(Path.Combine(output,"capture-times.tsv")){AutoFlush=true};
@@ -122,7 +113,8 @@ namespace DungeonStory.World.Presentation
                         var workers=world.Construction.Workforce.WorkerSnapshots;
                         int walking=workers.Count(w=>w.NextCell.HasValue);
                         int assigned=workers.Count(w=>world.Residents.TryRead(w.Id,out var resident)&&!string.IsNullOrEmpty(resident.ActivityId));
-                        trace.WriteLine(FormattableString.Invariant($"{now:F3}\t{game:F3}\t{workers.Count}\t{world.Shops.Customers.Count}\t{world.Shops.CompletedSales}\t{produced}\t{meals}\t{workers.Sum(w=>w.Bag.CountedTotal)}\t{walking}\t{assigned}\t{workers.Count-assigned}"));
+                        trace.WriteLine(FormattableString.Invariant($"{now:F3}\t{game:F3}\t{workers.Count}\t{world.Shops.Customers.Count}\t{world.Shops.CompletedSales}\t{metrics.Produced}\t{metrics.Meals}\t{workers.Sum(w=>w.Bag.CountedTotal)}\t{walking}\t{assigned}\t{workers.Count-assigned}"));
+                        layout.ObserveServings(world,counters);
                         nextSample=game+5;
                     }
                     if(clip<3 && game>=firstGame+85+clip*90 && frames==null)
@@ -142,21 +134,19 @@ namespace DungeonStory.World.Presentation
                 }
                 Capture(Path.Combine(output,"dining-operation.png"));
                 var saved=GridWorldPersistence.CaptureForSceneReload(world);
+                File.WriteAllText(Path.Combine(output,"water-delivery.tsv"),layout.CheckWaterDelivery(world));
                 File.WriteAllText(Path.Combine(output,"operating.json"),JsonUtility.ToJson(saved));
                 if(!GridWorldPersistence.TryRestoreForSceneReload(saved,world,out var restored,out var reason))throw new InvalidOperationException(reason);
                 File.WriteAllText(Path.Combine(output,"restore-access.txt"),layout.ValidateAccess(restored));
-                File.WriteAllText(Path.Combine(output,"observation.txt"),$"Established city observation. admitted={admitted}; sales={world.Shops.CompletedSales}; produced={produced}; residentMeals={meals}. This is not acceptance of unobserved chains or performance.\n");
+                File.WriteAllText(Path.Combine(output,"observation.txt"),$"Established city observation. admitted={admitted}; sales={world.Shops.CompletedSales}; produced={metrics.Produced}; totalMeals={metrics.Meals}. This is not acceptance of unobserved chains or performance.\n");
             }
             finally
             {
-                world.Residents.MealConsumed-=Meal;world.FacilitySimulation.ProductionCompleted-=OnProduced;
-                production.Dispose();production=null;
                 target.Release();Destroy(target);Destroy(pixels);
                 panorama.Release();Destroy(panorama);Destroy(panoramaPixels);camera.ResetAspect();
             }
         }
-        private void OnProduced(string actor,string facility,string item,int units)
-        {produced+=units;production?.WriteLine(FormattableString.Invariant($"{world.Facilities.SimulatedSeconds:F3}\t{actor}\t{facility}\t{item}\t{units}"));}
+
     }
 }
 #endif

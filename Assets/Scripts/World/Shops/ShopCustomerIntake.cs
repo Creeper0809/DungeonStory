@@ -53,6 +53,14 @@ namespace DungeonStory.World.Industry
                     actor.Dinner = null;
                     actor.Transition(ShopPhase.Leaving);
                 }
+                // A customer away from the till cannot hold up its queue.
+                // Keep the goods and dining seat. Rejoin on physical arrival.
+                if ((actor.Phase is ShopPhase.Waiting or ShopPhase.Paying) && session.Destination != actor.Cell)
+                {
+                    actor.Ticket = 0;
+                    actor.Transition(ShopPhase.ToCheckout);
+                    if (actor.Dinner != null) actor.Dinner.Phase = actor.Phase;
+                }
                 actor.Intake = session;
                 actor.Path = null;
                 actor.Step = 0;

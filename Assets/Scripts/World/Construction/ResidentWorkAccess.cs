@@ -257,14 +257,17 @@ namespace DungeonStory.World.Construction
             if (workforce.TryGet(id, out var worker) && worker.Escort == null) worker.Navigation.StopActivityMovement();
         }
 
-        public bool TryAssignAvailableWork(string id, FieldWork allowed)
+        public bool TryAssignAvailableWork(string id, FieldWork allowed) =>
+            TryAssignAvailableWork(id, allowed, long.MaxValue);
+
+        public bool TryAssignAvailableWork(string id, FieldWork allowed, long haulCostLimit)
         {
 #if DUNGEONSTORY_GRID_RENDERED_QA
             long begin = System.Diagnostics.Stopwatch.GetTimestamp();
             var navigation = workforce.System.Travel.Navigation;
             long route = navigation.RouteCpu.Ticks;
 #endif
-            bool assigned = workforce.TryGet(id, out var worker) && worker.AssignAvailableWork(allowed);
+            bool assigned = workforce.TryGet(id, out var worker) && worker.AssignAvailableWork(allowed, haulCostLimit);
 #if DUNGEONSTORY_GRID_RENDERED_QA
             workforce.System.RecordJobSelection(System.Diagnostics.Stopwatch.GetTimestamp() - begin, navigation.RouteCpu.Ticks - route);
 #endif

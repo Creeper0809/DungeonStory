@@ -32,6 +32,9 @@ namespace DungeonStory.World.Industry
     {
         internal void HandledProcessingInputs(string actor, IReadOnlyList<Construction.ConstructionMaterial> inputs)
         { foreach (var input in inputs) owner.ReportProcessingInput(actor, input.item, input.units); }
+        internal bool IsPreparingFood(string resident) =>
+            production?.AssignedProduct(resident) is string item && stock.TracksFood(item);
+
         internal void MarkProducedFood(string actor, string item, int units)
         {
             if (!stock.TracksFood(item) || !owner.TryReadCookExposure(actor, out var exposure)) return;

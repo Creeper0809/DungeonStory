@@ -154,10 +154,13 @@ namespace DungeonStory.World.Presentation
                 foreach(var point in new[]{stair.from,stair.to})
                     {
                         for(int dx=-1;dx<stair.width-1;dx++) Edge(point.x+dx,point.y,BoundaryAxis.Horizontal,BoundaryKind.Floor);
+                        // Cut a doorway only where the shaft or an adjoining room
+                        // has a wall. Open landings need no extra barrier.
                         foreach(int side in new[]{point.x-stair.landingLeft,point.x+stair.landingRight})
                         {
                             var edge=new BoundaryCoord(side,point.y,BoundaryAxis.Vertical);
-                            bool services=edges.TryGetValue(edge,out var existing) && existing.ConnectsServices ||
+                            if(!edges.TryGetValue(edge,out var boundary))continue;
+                            bool services=boundary.ConnectsServices ||
                                 layout.rooms.Any(r=>r.connectServices && r.bounds.Contains(new Vector2Int(side,point.y)));
                             Edge(side,point.y,BoundaryAxis.Vertical,BoundaryKind.ClosedDoor,services);
                         }
@@ -274,7 +277,8 @@ namespace DungeonStory.World.Presentation
                 bool assigned=false;
                 foreach(var bed in candidates.OrderBy(p=>p.cost).ThenBy(p=>p.id,StringComparer.Ordinal))
                     if(world.Residents.TryAssignSleepingPlace(worker.Id,bed.id,out _)){assigned=true;break;}
-                Require(assigned,"Missing resident bedroom capacity: "+worker.Id);
+                Require(assigned,"No free reachable bed for "+worker.Id+" at "+worker.Cell+
+                    " (reachable rooms "+candidates.Count+" of "+residentBeds.Count+")");
             }
             foreach(var cell in layout.excavations)
                 Require(world.Construction.Ground.TryRequestExcavationPlan(Cell(cell)),"Mining plan "+cell);
@@ -328,6 +332,38 @@ namespace DungeonStory.World.Presentation
                 world=established;
             }
             return world;
+        }
+
+        // A navigable facility can still be on the wrong side of a rotated
+        // pipe. Record intake at the actual consumer, excluding initial stock.
+        internal void ObserveServings(GridWorld world, System.IO.TextWriter output)
+        {
+            foreach (var p in layout.facilities)
+            {
+                if (string.IsNullOrEmpty(p.menu)) continue;
+                Require(world.Shops.TryReadBuffetPlan(p.name,p.menu,out var plan),"Missing buffet plan: "+p.name);
+                output.WriteLine(FormattableString.Invariant($"{world.Facilities.SimulatedSeconds:F3}\t{p.name}\t{plan.Ready}\t{plan.Remaining}"));
+            }
+        }
+
+        public string CheckWaterDelivery(GridWorld world)
+        {
+            var log=new StringBuilder("facility\tinitial\tcurrent\tincreased\n");
+            foreach(var p in layout.facilities)
+            {
+                Require(world.Facilities.TryGetSnapshot(p.name,out var node),"Missing consumer: "+p.name);
+                var service=node.Definition.ServiceResources;
+                int units=node.FluidUnits;
+                if(service?.Fluid!=null)
+                {
+                    foreach(var tank in node.Reservoirs)
+                        if(tank.Key==service.InputReservoir)
+                            units=tank.Kind==service.Fluid?tank.Units:0;
+                }
+                else if(!p.fluid && !p.plans.Any(plan=>plan.recipe)) continue;
+                log.AppendLine($"{p.name}\t{p.fluidUnits}\t{units}\t{units>p.fluidUnits}");
+            }
+            return log.ToString();
         }
 
         public string ValidateAccess(GridWorld world)

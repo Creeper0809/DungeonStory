@@ -120,9 +120,10 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(Read(world).Meals,Is.EqualTo(meals));
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void UrgentDrinkInterruptsLoadedDeliveryPreservesCargoAndResumesAfterReload(bool restock)
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void UrgentDrinkInterruptsLoadedDeliveryPreservesCargoAndResumesAfterReload(bool restock, bool nearlyThere = false)
         {
             var world=SleepingWorld(water:false,beginSleeping:false);
             world=RestoreNeeds(world,("need:sleep",1),("need:hunger",1),("need:thirst",1));
@@ -141,6 +142,15 @@ namespace DungeonStory.Tests.WorldContracts
             int carried=world.Construction.Workforce.WorkerSnapshots.Single(w=>w.Id==Person).Bag.Count("wood");
             Assert.That(world.Construction.TryAddSupply(Warehouse,new CellCoord(9,1),8,out reason),Is.True,reason);
             Assert.That(world.Construction.TryDepositSupply(Warehouse,"drinking-water",1),Is.True);
+            if (nearlyThere)
+            {
+                world=RestoreNeeds(world,("need:thirst",.39));
+                Until(world,()=>world.Facilities.TryGetSnapshot("pending-work",out var destination) &&
+                    destination.Inventory.Count("wood")==4,"A loaded worker should complete a nearby delivery at the start of the care band.");
+                Assert.That(Stored(world,Warehouse,"drinking-water"),Is.EqualTo(1));
+                Until(world,()=>Stored(world,Warehouse,"drinking-water")==0,"The pending drink should follow delivery.");
+                return;
+            }
             world=RestoreNeeds(world,("need:thirst",.03));
             Until(world,()=>Read(world).ActivityId=="activity:drink" && Read(world).TargetId==Warehouse,"Urgent thirst must interrupt the loaded delivery before arrival.");
             Assert.That(world.Construction.Workforce.WorkerSnapshots.Single(w=>w.Id==Person).Bag.Count("wood"),Is.EqualTo(carried));

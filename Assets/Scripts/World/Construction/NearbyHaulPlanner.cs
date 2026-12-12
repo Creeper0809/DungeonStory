@@ -107,14 +107,14 @@ namespace DungeonStory.World.Construction
             private int routedStores;
             private long bestCost;
 
-            internal StorageRoutes(ConstructionWorker worker, string item, WorkArea? pickup)
+            internal StorageRoutes(ConstructionWorker worker, string item, WorkArea? pickup, long costLimit)
             {
                 this.worker = worker;
                 this.item = item;
                 this.pickup = pickup;
                 routes = worker.Navigation.SelectionRoutes;
                 routedStores = 0;
-                bestCost = long.MaxValue;
+                bestCost = costLimit;
             }
 
             public int Count => worker.Crew.System.Supplies.Count;
@@ -149,9 +149,9 @@ namespace DungeonStory.World.Construction
         }
 
         internal static bool TryFindStore(ConstructionWorker worker, string item, int limit, WorkArea? pickup, HaulRouteOrder order,
-            out ConstructionSupply store, out PathResult approach, out int units)
+            out ConstructionSupply store, out PathResult approach, out int units, long costLimit = long.MaxValue)
         {
-            int index = HaulPlanner.SelectRoute(new StorageRoutes(worker, item, pickup), limit, order, out approach, out units);
+            int index = HaulPlanner.SelectRoute(new StorageRoutes(worker, item, pickup, costLimit), limit, order, out approach, out units);
             store = index >= 0 ? worker.Crew.System.Supplies[index] : null;
             return store != null;
         }

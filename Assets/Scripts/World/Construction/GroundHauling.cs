@@ -8,7 +8,7 @@ namespace DungeonStory.World.Construction
     [DungeonStory.World.Loading.PrepareOnWorldLoad(nameof(ChoosePickup), nameof(TryDispatch), nameof(TryPickupAtStand), nameof(TryAddGroundPickup))]
     internal static class GroundHauling
     {
-        internal static bool ChoosePickup(ConstructionWorker worker)
+        internal static bool ChoosePickup(ConstructionWorker worker, long costLimit)
         {
             var system = worker.Crew.System;
             var piles = system.Ground.Piles;
@@ -24,9 +24,9 @@ namespace DungeonStory.World.Construction
                 best = distance;
             }
             if (nearest == null) return false;
-            if (TryDispatch(worker, nearest)) return true;
+            if (TryDispatch(worker, nearest, out _, costLimit)) return true;
             for (int i = 0; i < piles.Count; i++)
-                if (piles[i] != nearest && TryDispatch(worker, piles[i])) return true;
+                if (piles[i] != nearest && TryDispatch(worker, piles[i], out _, costLimit)) return true;
             return false;
         }
 
@@ -38,9 +38,9 @@ namespace DungeonStory.World.Construction
         internal static bool TryDispatch(ConstructionWorker worker, GroundResourcePile pile) =>
             TryDispatch(worker, pile, out _);
 
-        internal static bool TryDispatch(ConstructionWorker worker, GroundResourcePile pile, out string reason)
+        internal static bool TryDispatch(ConstructionWorker worker, GroundResourcePile pile, out string reason, long costLimit = long.MaxValue)
         {
-            if (!TryPlanDispatch(worker, pile, out var store, out var approach, out int units, out reason)) return false;
+            if (!TryPlanDispatch(worker, pile, out var store, out var approach, out int units, out reason, costLimit)) return false;
             if (!worker.ReserveGroundPickup(pile, store, units))
             { reason = "다른 작업이 먼저 예약해 더미를 맡을 수 없습니다."; return false; }
             worker.Navigation.SetPath(approach);
@@ -48,14 +48,14 @@ namespace DungeonStory.World.Construction
         }
 
         private static bool TryPlanDispatch(ConstructionWorker worker, GroundResourcePile pile,
-            out ConstructionSupply store, out PathResult approach, out int units, out string reason)
+            out ConstructionSupply store, out PathResult approach, out int units, out string reason, long costLimit = long.MaxValue)
         {
             store = null; approach = null; units = 0;
             int available = Math.Min(worker.FreeCarryUnits(pile.Item), pile.Inventory.Available(pile.Item));
             if (available <= 0)
             { reason = "운반 가능한 물량이 없거나 가방 무게 한도를 초과합니다."; return false; }
             if (!NearbyHaulPlanner.TryFindStore(worker, pile.Item, available, pile.Area, HaulRouteOrder.LowestCost,
-                out store, out approach, out units))
+                out store, out approach, out units, costLimit))
             { reason = "입고 여유가 있고 도달 가능한 창고가 없습니다."; return false; }
             reason = null;
             return true;

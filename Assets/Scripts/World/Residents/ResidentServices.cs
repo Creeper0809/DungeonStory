@@ -46,7 +46,7 @@ namespace DungeonStory.World.Residents
     public readonly struct ResidentServiceRequest
     {
         // Route comparison uses an exclusive centisecond bound. Zero removes the limit.
-        internal static long TravelLimit(float seconds)
+        internal static long TravelLimit(double seconds)
         {
             double cost = Math.Round(seconds * 100d, MidpointRounding.AwayFromZero);
             return seconds == 0 || cost >= long.MaxValue ? long.MaxValue : (long)cost + 1;

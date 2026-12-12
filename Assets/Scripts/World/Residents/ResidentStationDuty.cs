@@ -64,11 +64,13 @@ namespace DungeonStory.World.Residents
         internal readonly string Phase;
         internal readonly string DisplayName;
         internal readonly int DefaultPriority;
+        internal readonly Func<string, string, string> PreparationDuty;
 
         public StationDutyOptions(bool sameRoom, bool requiresCommitment, string phase)
             : this(sameRoom, requiresCommitment, phase, null, 3) { }
 
-        public StationDutyOptions(bool sameRoom, bool requiresCommitment, string phase, string displayName, int defaultPriority = 3)
+        public StationDutyOptions(bool sameRoom, bool requiresCommitment, string phase, string displayName, int defaultPriority = 3,
+            Func<string, string, string> preparationDuty = null)
         {
             if (string.IsNullOrWhiteSpace(phase)) throw new ArgumentException("Missing station duty phase.", nameof(phase));
             if (displayName != null && string.IsNullOrWhiteSpace(displayName) || defaultPriority < 0 || defaultPriority > ResidentWorkKinds.MaximumPriority)
@@ -78,6 +80,7 @@ namespace DungeonStory.World.Residents
             Phase = phase;
             DisplayName = displayName;
             DefaultPriority = defaultPriority;
+            PreparationDuty = preparationDuty;
         }
     }
 

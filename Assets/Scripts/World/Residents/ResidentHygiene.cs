@@ -217,10 +217,19 @@ namespace DungeonStory.World.Residents
         }
         private bool TryAfterToiletWash(ResidentAgent actor) => routine?.Hygiene != null &&
             profiles[actor.Id].Hygiene.TakeToiletReminder(out var origin) && TryPrepareHands(actor, origin, true);
+        private bool NeedsStationPreparation(ResidentAgent actor)
+        {
+            var hygiene = routine?.Hygiene;
+            if (hygiene == null) return false;
+            if (hygiene.RequiresPreparation(actor.StationKind)) return true;
+            // A general production queue can switch between meals and other goods.
+            // Resolve the current assignment without moving it to another work queue.
+            return actor.StationOptions.PreparationDuty?.Invoke(actor.Id, actor.Target) is string duty &&
+                hygiene.RequiresPreparation(duty);
+        }
         internal bool TryPrepareStationHands(ResidentAgent actor)
         {
-            if (routine?.Hygiene?.RequiresPreparation(actor.StationKind) != true ||
-                !TryReadHygiene(actor.Id, out var reading) || !reading.DirtyHands) return false;
+            if (!TryReadHygiene(actor.Id, out var reading) || !reading.DirtyHands || !NeedsStationPreparation(actor)) return false;
             if (journalTime < actor.HandPreparationRetry && actor.HandPreparationLayout == Services.LayoutRevision) return false;
             actor.HandPreparationRetry = journalTime + 1;
             actor.HandPreparationLayout = Services.LayoutRevision;
@@ -236,7 +245,7 @@ namespace DungeonStory.World.Residents
         }
         internal void ReportStationHygieneRisk(ResidentAgent actor)
         {
-            if (routine?.Hygiene?.RequiresPreparation(actor.StationKind) == true)
+            if (NeedsStationPreparation(actor))
                 ApplyHygieneRisk(actor.Id, HygieneRisk.Cooking, actor.Id);
         }
     }

@@ -160,6 +160,11 @@ namespace DungeonStory.World.Residents
             return urgency >= (SurvivalCare ? survivalPriorityAt : urgentAt);
         }
         internal bool NeedsCare(in ResidentDecisionContext state) => UrgencyMargin(in state) >= 0;
+        // A delivery already in hand can use the same authored care band as
+        // a visit in progress. A full emergency always interrupts the trip.
+        internal bool MayFinishDelivery(double margin) =>
+            SurvivalCare && margin < Math.Min(1 - urgentAt, urgentAt - survivalPriorityAt);
+
         internal bool CanPreemptSurvivalCare(ResidentActivity current, in ResidentDecisionContext state)
         {
             if (!SurvivalCare || urgentSignal == null || current?.urgentSignal == null) return false;

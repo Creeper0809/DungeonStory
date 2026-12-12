@@ -9,6 +9,82 @@ namespace DungeonStory.Tests.WorldContracts
 {
     public sealed class NearestRestockTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DistantStockIsAvailableToLocalHaulersUntilSearchExpands(bool local)
+        {
+            var world = ResidentNeedTests.World(settings =>
+            {
+                ResidentNeedTests.HoldNeedsAtFraction(settings, .8f);
+                settings.FindProperty("maximumStationTravelSeconds").floatValue = 4;
+            }, height: 3);
+            void Hauler(string id)
+            {
+                Assert.That(world.Residents.TrySetSchedule(id, 0, 24, ResidentScheduleSlot.Work), Is.True);
+                foreach (var work in world.Residents.WorkDefinitions)
+                    Assert.That(world.Residents.TrySetWorkPriority(id, work.Id, work.Id == ResidentWorkKinds.Hauling ? 1 : 0), Is.True);
+            }
+            const string item = "drinking-water";
+            Hauler(ResidentNeedTests.Person);
+            Assert.That(world.Construction.TryAddSupply("source", new CellCoord(13, 0), 20, out var reason), Is.True, reason);
+            Assert.That(world.Construction.TryDepositSupply("source", item, 4), Is.True);
+            Assert.That(world.Facilities.TryPlaceForSetup("consumer", "table", new CellCoord(15, 0), 0, out reason), Is.True, reason);
+            Assert.That(world.Facilities.TryRequestStock("consumer", item, 4), Is.True);
+            var input = new EnvironmentStepInputs(20, 70);
+            for (int i = 0; i < 20; i++) world.Tick(.05, input);
+            Assert.That(world.Construction.Workforce.WorkerSnapshots.Single().SiteId, Is.Null.Or.Empty);
+            if (local)
+            {
+                Assert.That(world.Construction.Workforce.TryAdd("local", new CellCoord(12, 0), 4), Is.True);
+                Assert.That(world.Residents.TryEnroll("local"), Is.True);
+                Hauler("local");
+            }
+            string owner = null;
+            for (int i = 0; i < 120 && owner == null; i++)
+            {
+                world.Tick(.05, input);
+                owner = world.Construction.Workforce.WorkerSnapshots.Where(w => w.SiteId == "consumer").Select(w => w.Id).SingleOrDefault();
+            }
+            Assert.That(owner, Is.EqualTo(local ? "local" : ResidentNeedTests.Person));
+            for (int i = 0; i < 600; i++) world.Tick(.05, input);
+            Assert.That(world.Facilities.TryGetSnapshot("consumer", out var node), Is.True);
+            Assert.That(node.Inventory.Count(item), Is.EqualTo(4));
+        }
+
+        [Test]
+        public void AutomaticCleanupLeavesDistantGroundStockForANearbyHauler()
+        {
+            var world = ResidentNeedTests.World(settings =>
+            {
+                ResidentNeedTests.HoldNeedsAtFraction(settings, .8f);
+                settings.FindProperty("maximumStationTravelSeconds").floatValue = 5;
+            }, height: 3);
+            void Assign(string id)
+            {
+                Assert.That(world.Residents.TrySetSchedule(id, 0, 24, ResidentScheduleSlot.Work), Is.True);
+                foreach (var work in world.Residents.WorkDefinitions)
+                    Assert.That(world.Residents.TrySetWorkPriority(id, work.Id, work.Id == ResidentWorkKinds.Hauling ? 1 : 0), Is.True);
+            }
+            Assign(ResidentNeedTests.Person);
+            Assert.That(world.Construction.TryAddSupply("store", new CellCoord(15, 0), 20, out var reason), Is.True, reason);
+            Assert.That(world.Construction.Ground.TryDrop(new CellCoord(13, 0), "wood", 2), Is.True);
+            var input = new EnvironmentStepInputs(20, 70);
+            for (int i = 0; i < 20; i++) world.Tick(.05, input);
+            Assert.That(world.Construction.Workforce.WorkerSnapshots.Single().Cell, Is.EqualTo(new CellCoord(1, 0)));
+            Assert.That(world.Construction.Workforce.TryAdd("local", new CellCoord(12, 0), 4), Is.True);
+            Assert.That(world.Residents.TryEnroll("local"), Is.True);
+            Assign("local");
+            bool pickedUp = false;
+            for (int i = 0; i < 200; i++)
+            {
+                world.Tick(.05, input);
+                pickedUp |= world.Construction.Workforce.WorkerSnapshots.Single(w => w.Id == "local").Bag.Count("wood") > 0;
+            }
+            Assert.That(pickedUp, Is.True);
+            Assert.That(world.Construction.Ground.PileSnapshots, Is.Empty);
+            Assert.That(world.Construction.SupplySnapshots.Single(s => s.Id == "store").Inventory.Count("wood"), Is.EqualTo(2));
+        }
+
         [TestCase(4, "bulk")]
         [TestCase(1, "near")]
         public void SupplyChoiceUsesDeliveredQuantityWithoutDiscardingALongerFullLoad(int bulkUnits, string expected)

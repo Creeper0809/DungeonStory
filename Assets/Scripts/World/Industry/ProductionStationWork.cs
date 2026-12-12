@@ -20,10 +20,18 @@ namespace DungeonStory.World.Industry
         public bool TryResumeWork(string resident, in ResidentStationWorkToken token, Func<string, bool> canReach) =>
             HasWork(resident, token) && AssignedStation(resident) == null && facilities.TryGet(token.Station, out var node) &&
             canReach != null && canReach(node.Id) && node.ResumeProductionWork(resident, token.Work);
-        internal ProductionStationWork(FacilitySystem facilities) => this.facilities = facilities;
+        private readonly IReadOnlyList<(string kind, StationDutyOptions options)> duties;
+        internal ProductionStationWork(FacilitySystem facilities)
+        {
+            this.facilities = facilities;
+            var production = new StationDutyOptions(true, true, "Producing", null, preparationDuty: PreparationDuty);
+            duties = Array.AsReadOnly(new[] { (ResidentWorkKinds.Production, production) });
+        }
 
-        private static readonly IReadOnlyList<(string kind, StationDutyOptions options)> duties =
-            Array.AsReadOnly(new[] { (ResidentWorkKinds.Production, new StationDutyOptions(true, true, "Producing")) });
+        private string PreparationDuty(string resident, string station) =>
+            station != null && facilities.TryGet(station, out var node) && node.IsPreparingFood(resident)
+                ? ResidentWorkKinds.Cooking : null;
+
         IReadOnlyList<(string kind, StationDutyOptions options)> IResidentStationWork.Duties => duties;
 
         bool IResidentStationWork.HasStationWork

@@ -94,6 +94,10 @@ namespace DungeonStory.World.Residents
         bool ReleaseFromRoutine(string id);
         bool InterruptForRoutine(string id);
         bool TryAssignAvailableWork(string id, FieldWork allowed);
+        // The exclusive route bound applies to new restock and loose stock claims. Already
+        // collected cargo, construction and shipments retain their own contracts.
+        bool TryAssignAvailableWork(string id, FieldWork allowed, long haulCostLimit) =>
+            TryAssignAvailableWork(id, allowed);
         void ClearEvacuationRoutes();
         bool TryPlanEvacuation(string id, Predicate<CellCoord> isSafe, bool allowSearch, out CellCoord destination, out bool deferred);
         MovementResult MoveForEvacuation(string id, CellCoord destination, double seconds);

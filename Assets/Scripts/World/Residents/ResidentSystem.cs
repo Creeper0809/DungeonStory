@@ -700,7 +700,10 @@ namespace DungeonStory.World.Residents
                         for (; urgent >= 0; urgent = NextUrgentCare(in context))
                         {
                             var care = activities[urgent];
+                            double margin = careMargins[urgent];
                             careMargins[urgent] = double.NegativeInfinity;
+                            if (fixation == null && actor.Worker.IsDeliveringCargo && care.MayFinishDelivery(margin))
+                                continue;
                             TraceChoice(actor, "urgent", care.Id, actor.Target);
                             bool changingVisit = actor.Activity?.Executor.SupportsCareTakeover == true ||
                                 actor.Mood.Episode?.HoldingSeat == true && Services.HoldsSeat(actor.Id);
@@ -1088,7 +1091,7 @@ namespace DungeonStory.World.Residents
                         return true;
                 }
                 var field = actor.WorkPolicy.FieldsAt(priority);
-                if (field != FieldWork.None && Workers.TryAssignAvailableWork(actor.Id, field))
+                if (field != FieldWork.None && TryAssignFieldWork(actor, field))
                 {
                     actor.Target = actor.Worker.WorkTarget;
                     actor.Phase = "Working";
@@ -1121,15 +1124,29 @@ namespace DungeonStory.World.Residents
             kind is ResidentWorkKinds.Cultivation or ResidentWorkKinds.Production or ResidentWorkKinds.Cooking or ResidentWorkKinds.Checkout &&
             !actor.Worker.HasCargo && !StationWork.TryGetCommittedWorkKind(actor.Id, out _);
 
+        private bool TryAssignFieldWork(ResidentAgent actor, FieldWork field)
+        {
+            if ((field & FieldWork.Hauling) == 0 || routine.MaximumStationTravelSeconds <= 0)
+                return Workers.TryAssignAvailableWork(actor.Id, field);
+            if (Workers.TryAssignAvailableWork(actor.Id, field, WorkSearchCostLimit(actor))) return true;
+            actor.DistantStationSearchStarted ??= journalTime;
+            return false;
+        }
+
+        private long WorkSearchCostLimit(ResidentAgent actor)
+        {
+            double budget = routine.MaximumStationTravelSeconds;
+            double elapsed = journalTime - (actor.DistantStationSearchStarted ?? journalTime);
+            return elapsed >= budget ? long.MaxValue : ResidentServiceRequest.TravelLimit(budget + elapsed);
+        }
+
         private bool WithinStationSearch(ResidentAgent actor, long routeCost)
         {
             // Give local workers first refusal without taking a reservation. Expand the
             // range as idle time accrues, then allow any reachable job after one budget.
-            double budget = routine.MaximumStationTravelSeconds;
-            double extraSeconds = routeCost / 100d - budget;
-            if (extraSeconds <= 0) return true;
+            if (routeCost < WorkSearchCostLimit(actor)) return true;
             actor.DistantStationSearchStarted ??= journalTime;
-            return journalTime - actor.DistantStationSearchStarted.Value >= Math.Min(extraSeconds, budget);
+            return false;
         }
 
         private bool TryStation(ResidentAgent actor, string kind, StationDutyOptions options)

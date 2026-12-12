@@ -193,6 +193,9 @@ namespace DungeonStory.World.Industry
         private void AddWork(double fraction)
         { if (automatic != null) automatic.Progress += fraction; else orders.AdvanceWork(fraction); }
         private FacilityRecipe Recipe => automatic?.Recipe ?? orders.CurrentRecipe ?? node.Definition.Recipe;
+        // An incoming replacement has not taken possession of the batch yet.
+        internal string AssignedProduct(string resident) =>
+            resident != null && Worker == resident && !Servicing ? (automatic?.Recipe ?? orders.CurrentRecipe)?.Product : null;
         private bool HasInputs
         {
             get

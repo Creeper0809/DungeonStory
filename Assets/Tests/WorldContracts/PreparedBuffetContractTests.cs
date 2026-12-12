@@ -284,6 +284,36 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public void CustomerAwayForWaterReleasesTheTillButKeepsTheirDishAndSeat()
+        {
+            var world = CreatePaidBuffet();
+            var input = new EnvironmentStepInputs(20, 70);
+            Assert.That(world.Construction.TryAddSupply("drinks", new CellCoord(1, 0), 8, out var why), Is.True, why);
+            Assert.That(world.Construction.TryDepositSupply("drinks", "drinking-water", 1), Is.True);
+            for (int i = 0; i < 2; i++)
+                Assert.That(world.Shops.TryAdmitDiner(new CellCoord(0, 0), 20, "counter", "buffet-stew"), Is.True);
+            for (int i = 0; i < 1200 && !world.Shops.Customers.Any(c => c.Phase == ShopPhase.Paying); i++)
+                world.Tick(.05, input);
+            var first = world.Shops.Customers.Single(c => c.Phase == ShopPhase.Paying);
+            var saved = GridWorldPersistence.CaptureForSceneReload(world);
+            saved.residents.visitors.Single(v => v.id == first.CharacterId).needs.Single(n => n.id == "need:thirst").value = .03;
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var loaded, out why), Is.True, why);
+            for (int i = 0; i < 300 && loaded.Shops.CompletedSales == 0; i++) loaded.Tick(.05, input);
+            Assert.That(loaded.Shops.CompletedSales, Is.EqualTo(1));
+            var away = loaded.Shops.Customers.Single(c => c.CharacterId == first.CharacterId);
+            Assert.That(away.Phase, Is.EqualTo(ShopPhase.ToCheckout));
+            Assert.That(away.CarryingMeal, Is.True);
+            Assert.That(away.DiningSeatOwner, Is.EqualTo(first.DiningSeatOwner));
+            Assert.That(away.Wallet, Is.EqualTo(first.Wallet));
+            var midTrip = GridWorldPersistence.CaptureForSceneReload(loaded);
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(midTrip, loaded, out var resumed, out why), Is.True, why);
+            for (int i = 0; i < 2400 && resumed.Shops.CompletedSales < 2; i++) resumed.Tick(.05, input);
+            Assert.That(resumed.Shops.CompletedSales, Is.EqualTo(2));
+            Assert.That(resumed.Shops.Revenue, Is.EqualTo(6));
+            Assert.That(resumed.Construction.SupplySnapshots.Single(s => s.Id == "drinks").Inventory.Count("drinking-water"), Is.Zero);
+        }
+
+        [Test]
         public void RemovingCheckoutDuringBuffetPaymentPreservesFoodAndRestoresQueueProgress()
         {
             // A normal world interruption; this does not exercise reentrant CompletePayment rejection directly.

@@ -151,6 +151,51 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(Stock(world, "wash", "drinking-water"), Is.EqualTo(waterBeforeUrgentWash - 1));
         }
 
+        [TestCase("cultivation-grain-ration", "food:grain-ration", 1, true, false)]
+        [TestCase("cultivation-grain-ration", "food:grain-ration", 1, true, true)]
+        [TestCase("boil-drinking-water", "drinking-water", 4, false, false)]
+        public void ProductionHandwashingFollowsTheActiveKitchenRecipe(string recipe, string output, int units, bool preparesFood, bool automatic)
+        {
+            var world = WorkingWorld();
+            Place(world, "wash", "wash-tub", 2);
+            Deposit(world, "wash", "drinking-water", 2);
+            Place(world, "kitchen", "restaurant-kitchen", 8);
+            foreach (var choice in world.Facilities.Definitions.Single(d => d.Id == "restaurant-kitchen").ProductionOptions)
+                if (world.Facilities.TryReadProductionPlan("kitchen", choice.Key, out var plan) && plan.Configured && !plan.Paused)
+                    Assert.That(world.Facilities.TryPauseProductionPlan("kitchen", choice.Key), Is.True);
+            Deposit(world, "kitchen", "raw-water", units);
+            Deposit(world, "kitchen", preparesFood ? "food:grain" : "wood", 1);
+            if (automatic) Assert.That(world.Facilities.TrySetProductionPlan("kitchen", recipe, 0, units), Is.True);
+            else Assert.That(world.Facilities.TryQueueProduction("kitchen", recipe, units), Is.True);
+            Assert.That(world.Residents.TrySetWorkPriority(Actor, ResidentWorkKinds.Production, 1), Is.True);
+            Until(world, () => Read(world, Actor).ActivityId == "station-duty" && Read(world, Actor).TargetId == "kitchen",
+                "The production worker must claim the kitchen.");
+
+            var saved = ResidentNeedTests.Save(world);
+            saved.residents.actors.Single(row => row.id == Actor).hygiene = new SavedHygiene { hands = true, soil = .1 };
+            world = Restore(world, saved);
+            int washes = 0;
+            world.Residents.ActivityCompleted += (kind, id, activity, target, serial, cell) =>
+            {
+                if (id == Actor && activity == "activity:handwash" && target == "wash")
+                {
+                    Assert.That(Stock(world, "kitchen", output), Is.Zero);
+                    washes++;
+                }
+            };
+            Until(world, () => Stock(world, "kitchen", output) == units, "The assigned batch must complete.");
+            Assert.That(washes, Is.EqualTo(preparesFood ? 1 : 0));
+            Assert.That(Stock(world, "wash", "drinking-water"), Is.EqualTo(2 - washes));
+            Assert.That(Stock(world, "kitchen", "raw-water"), Is.Zero);
+            Assert.That(world.Residents.TryReadHygiene(Actor, out var hygiene), Is.True);
+            Assert.That(hygiene.DirtyHands, Is.EqualTo(!preparesFood));
+            if (preparesFood)
+            {
+                var batch = ResidentNeedTests.Save(world).industry.facilities.Single(f => f.id == "kitchen").food.Single(lot => lot.item == output);
+                Assert.That(batch.exposures, Is.Null.Or.Empty);
+            }
+        }
+
         [Test]
         public void RawFecesHaulingDirtiesHandsAndPreservesThePhysicalCargo()
         {

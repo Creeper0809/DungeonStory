@@ -391,7 +391,7 @@ namespace DungeonStory.World.Construction
             Navigation.AdvanceCombatSteering(system.Travel,destination.Value,seconds);
             return true;
         }
-        private bool ChooseJob(FieldWork allowed = FieldWork.All)
+        private bool ChooseJob(FieldWork allowed = FieldWork.All, long haulCostLimit = long.MaxValue)
         {
             using var routes = Navigation.BeginRouteSelection(system.Travel);
             capacityBlockedSearch = false;
@@ -401,14 +401,14 @@ namespace DungeonStory.World.Construction
                 return haul && TryResumeShipment(loaded);
             if (haul && carrying && TryChooseCarriedDelivery(StockUse.Usable)) return true;
             if (haul && !carrying && system.Shipments.Count != 0 && system.Shipments.TryAssign(this)) return true;
-            if (haul && !carrying && TryChooseRestock()) return true;
+            if (haul && !carrying && TryChooseRestock(haulCostLimit)) return true;
             var sites = system.Sites;
             for (int index = 0; index < sites.Count; index++)
             {
                 if (TryWorkAt(sites[index], carrying, allowed)) return true;
             }
             if (carrying) return haul && TryChooseCarriedDelivery(StockUse.Disposal) || ChooseReturn();
-            return ((allowed & FieldWork.Harvesting) != 0 && ChooseHarvest()) || (haul && GroundHauling.ChoosePickup(this));
+            return ((allowed & FieldWork.Harvesting) != 0 && ChooseHarvest()) || (haul && GroundHauling.ChoosePickup(this, haulCostLimit));
         }
 
         internal bool TryStartShipment(OutboundShipment order)
@@ -430,7 +430,7 @@ namespace DungeonStory.World.Construction
             return true;
         }
 
-        private bool TryChooseRestock()
+        private bool TryChooseRestock(long haulCostLimit)
         {
             if (!Allows(workforce.HaulSpeed)) return false;
             var demands = system.Restocking;
@@ -452,7 +452,7 @@ namespace DungeonStory.World.Construction
                 long costLimit = upperCost >= long.MaxValue ? long.MaxValue : (long)Math.Ceiling(upperCost);
                 if (!NearbyHaulPlanner.TryFindSupply(this, demand.Destination, demand.Destination.Area,
                     demand.Item, need, out var candidate, out var candidateRoute, out int units,
-                    costLimit)) continue;
+                    Math.Min(costLimit, haulCostLimit))) continue;
                 long cost = candidateRoute.pickup.Cost + candidateRoute.outward.Cost;
                 double costPerRelievedUnit = Math.Max(1, cost) / (Math.Sqrt(units) * demand.UnfilledFraction);
                 if (costPerRelievedUnit >= bestCostPerRelievedUnit) continue;
@@ -602,13 +602,15 @@ namespace DungeonStory.World.Construction
         internal bool CanEvacuate => CanMoveIndependently && RoutineControlled && !OnExternalDuty && !Paused && !actor.IsDowned && WaitingForOrder &&
             (!Navigation.HasActivityRoute || Navigation.Evacuating);
 
-        internal bool AssignAvailableWork(FieldWork allowed)
+        internal bool AssignAvailableWork(FieldWork allowed, long haulCostLimit = long.MaxValue)
         {
             if (!CanWork || !RoutineControlled || !AwaitsDispatch) return false;
             var inputs = WorkInputs;
             if (!lastUnavailable.HasValue || lastUnavailable.Value != inputs) unavailableKinds = FieldWork.None;
             if ((unavailableKinds & allowed) == allowed) return false;
-            if (ChooseJob(allowed)) { lastUnavailable = null; return true; }
+            if (ChooseJob(allowed, haulCostLimit)) { lastUnavailable = null; return true; }
+            // A bounded miss can become eligible without a stock or navigation revision.
+            if (haulCostLimit != long.MaxValue && (allowed & FieldWork.Hauling) != 0) return false;
             if (!capacityBlockedSearch) { lastUnavailable = inputs; unavailableKinds |= allowed; }
             return false;
         }
