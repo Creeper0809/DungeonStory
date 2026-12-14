@@ -17,7 +17,7 @@ MonoBehaviour:
   hallway: {fileID: 11400000, guid: f07c700b1d51b7e4f8034b0a78485add, type: 2}
   wall: {fileID: 11400000, guid: c36488650fff5e5468d5f6c3880586c3, type: 2}
   floor: {fileID: 11400000, guid: 93ee47c052851a3498337782c013a4c6, type: 2}
-  stair: {fileID: 11400000, guid: 88865d48f1cecd04899ee03018811154, type: 2}
+  stair: {fileID: 11400000, guid: d360a45a843afc8438d5229caa20635b, type: 2}
   entrance: {fileID: 11400000, guid: 2edba297587c237489e87bacdcc549a5, type: 2}
   surface: {fileID: 11400000, guid: cf25c6f8ac113994091fe89f4094ef4b, type: 2}
   soil: {fileID: 11400000, guid: 1558425456ce6a34689638cd0ca68334, type: 2}
@@ -33,18 +33,21 @@ MonoBehaviour:
   surfaceDepthPixels: 24
   stairLandingHeightCells: 3
   backdropParallax:
-  - 0.03
-  - 0.12
-  - 0.27
+  - 0.02
+  - 0.06
+  - 0.15
+  - 0.28
   - 0.48
   - 0.76
   backdropCanopyRelief:
   - {x: 0, y: 0}
   - {x: 0, y: 0}
   - {x: 0, y: 0}
-  - {x: 3, y: 14}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
   backdropScattering: []
-  skyColor: {r: 0.5647059, g: 0.6745098, b: 0.78039217, a: 1}
+  skyColor: {r: 0.44, g: 0.59, b: 0.71, a: 1}
   backdropTrees: {fileID: 11400000, guid: a75c13a9e17a4e8382eaa34e08b4c2f5, type: 2}
   backdropReliefCells: 10
   backdropHillSpanCells: 48
@@ -66,20 +69,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2f0624668fc4d949b9f1648f870295e, type: 2}
   soilPatternColumns: 2
   meadowProps:
-  - {fileID: -2181125131451213649, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
-  - {fileID: 8091597106491429812, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
-  - {fileID: -2353772368956135805, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  - {fileID: 959132796, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: -2100814445, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: -1498747192, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: 1745840528, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: -991085756, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: 1122065894, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: 1111114664, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: -1968277936, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
   bankProps:
   - {fileID: 1321331327910625429, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
   - {fileID: -2181125131451213649, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
-  sceneryDensity: 0.38
+  sceneryDensity: 0.84
   gateBottomPadding: 0
   backdrop:
-  - {fileID: 5752306751872945187, guid: 46bc4aad6f0f1a04ca0479b899a46fcf, type: 3}
-  - {fileID: -9021481652485147459, guid: bd251d8c7f264d341814189f3f152024, type: 3}
-  - {fileID: -6167796644679281055, guid: ce72db82b21aa91419ba892bd002f803, type: 3}
-  - {fileID: -8914240606672027396, guid: 0ae5611319e96684aa1743a2ea67ee03, type: 3}
-  - {fileID: 3201739938158306485, guid: 544b328281d66b047bb1968232f44761, type: 3}
+  - {fileID: 21300000, guid: 46bc4aad6f0f1a04ca0479b899a46fcf, type: 3}
+  - {fileID: 21300000, guid: bd251d8c7f264d341814189f3f152024, type: 3}
+  - {fileID: 21300000, guid: e48410c1dbdfc744d93e235b2856d2b1, type: 3}
+  - {fileID: 21300000, guid: ce72db82b21aa91419ba892bd002f803, type: 3}
+  - {fileID: 21300000, guid: 0ae5611319e96684aa1743a2ea67ee03, type: 3}
+  - {fileID: 21300000, guid: 544b328281d66b047bb1968232f44761, type: 3}
   character:
   - {fileID: -177130652, guid: 268b13836c8af3d408110e228f534b75, type: 3}
   - {fileID: 129787149, guid: 268b13836c8af3d408110e228f534b75, type: 3}
@@ -88,7 +97,7 @@ MonoBehaviour:
   nightBackdropTint: {r: 0.16, g: 0.22, b: 0.38, a: 1}
   unlitSurfaceTint: {r: 0.32, g: 0.39, b: 0.55, a: 1}
   interiorLightTint: {r: 1, g: 0.91, b: 0.77, a: 1}
-  wallpaperLightScale: 0.82
+  wallpaperLightScale: 0.72
   earthShadeDepth: 4
   earthContactShade: 0.3
   subsurfaceBackdropTint: {r: 0.63, g: 0.7, b: 0.7, a: 1}
@@ -110,11 +119,11 @@ MonoBehaviour:
     glintSeconds: 7
   atmosphere:
     enabled: 1
-    distantHaze: 0.24
-    distantSaturation: 0.72
+    distantHaze: 0.5
+    distantSaturation: 0.5
     sunlight: {r: 0.88, g: 0.8, b: 0.59, a: 1}
     moonlight: {r: 0.49, g: 0.63, b: 0.87, a: 1}
-    sunOpacity: 0.085
+    sunOpacity: 0.012
     moonOpacity: 0.03
     slope: -0.65
     spacing: 7.6
@@ -127,8 +136,8 @@ MonoBehaviour:
     sunShadowOpacity: 0.48
     moonShadowOpacity: 0.24
   water:
-    shallow: {r: 0.2, g: 0.4, b: 0.44, a: 0.76}
-    deep: {r: 0.07, g: 0.17, b: 0.25, a: 0.88}
+    shallow: {r: 0.36, g: 0.62, b: 0.78, a: 0.84}
+    deep: {r: 0.19, g: 0.4, b: 0.58, a: 0.92}
     daylightGlint: {r: 0.65, g: 0.78, b: 0.7, a: 1}
     moonlightGlint: {r: 0.53, g: 0.67, b: 0.81, a: 1}
     depthFade: 1.8
@@ -142,8 +151,8 @@ MonoBehaviour:
     causticStrength: 0.18
   liquidSurfaces:
   - fluid: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
-    shallow: {r: 0.2, g: 0.4, b: 0.44, a: 0.76}
-    deep: {r: 0.07, g: 0.17, b: 0.25, a: 0.88}
+    shallow: {r: 0.36, g: 0.62, b: 0.78, a: 0.84}
+    deep: {r: 0.19, g: 0.4, b: 0.58, a: 0.92}
   surfaceDetails:
     dryMinutes: 180
     waterlineMinutes: 720
@@ -196,5 +205,11 @@ MonoBehaviour:
   - {fileID: 3432460210827052449, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
   - {fileID: -7884045851307805939, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
   - {fileID: -8025431927313291187, guid: 76e0a4c309475e749878ff55e6807923, type: 3}
+  aboveGroundWallpaperColumns:
+  - {fileID: -8601733587075159192, guid: d084cc4d789cb3e44a9faffd88cd4975, type: 3}
+  - {fileID: -6449547169415771492, guid: d084cc4d789cb3e44a9faffd88cd4975, type: 3}
+  - {fileID: 7044030811460922677, guid: d084cc4d789cb3e44a9faffd88cd4975, type: 3}
+  - {fileID: -1293374151335160954, guid: d084cc4d789cb3e44a9faffd88cd4975, type: 3}
+  - {fileID: 7485554649775410130, guid: d084cc4d789cb3e44a9faffd88cd4975, type: 3}
   wallpaperBaseRows: 16
   wallpaperCorniceRows: 16

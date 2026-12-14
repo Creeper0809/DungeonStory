@@ -71,27 +71,33 @@ namespace DungeonStory.World.Presentation
         private readonly bool concealLocalTerrain;
         private int daylightLevel = -1;
         private DungeonPrecipitationView precipitation;
-        internal void ShowWeather(DungeonStory.World.Environment.WeatherReading weather, Camera camera, float speed, DungeonWaterView water = null)
+        private Color seasonSkyTint = Color.white;
+        internal void ShowWeather(DungeonStory.World.Environment.WeatherReading weather, Camera camera, float speed,
+            DungeonWaterView water = null, float simulatedSeconds = -1f, float snowCoverageOverride = -1f)
         {
             if (art.NativePixelsPerCell > 0 && camera != null)
             {
-                camera.backgroundColor = art.SkyColor * Color.Lerp(art.NightBackdropTint,Color.white,Mathf.Max(0,daylightLevel)*.01f);
+                camera.backgroundColor = art.SkyColor * Color.Lerp(art.NightBackdropTint, seasonSkyTint, Mathf.Max(0, daylightLevel) * .01f);
                 backdropCoverage?.Show(camera);
             }
-            backdropCoverage?.SetSnowCoverage(water?.BackdropSnowCoverage ?? 0);
-            precipitation.Show(weather, camera, speed, water);
+            float snowCov = snowCoverageOverride >= 0f ? snowCoverageOverride : (water?.BackdropSnowCoverage ?? 0);
+            backdropCoverage?.SetSnowCoverage(snowCov);
+            precipitation.Show(weather, camera, speed, water, simulatedSeconds);
         }
-        internal void ShowDaylight(float daylight)
+        internal void ShowDaylight(float daylight, Color? skyTint = null)
         {
+            var nextTint = skyTint ?? Color.white;
             int level = Mathf.RoundToInt(Mathf.Clamp01(daylight) * 100);
-            if (daylightLevel == level) return;
+            if (daylightLevel == level && seasonSkyTint == nextTint) return;
             daylightLevel = level;
-            var color = Color.Lerp(art.NightBackdropTint, Color.white, level * .01f);
+            seasonSkyTint = nextTint;
+            var color = Color.Lerp(art.NightBackdropTint, seasonSkyTint, level * .01f);
             foreach (var renderer in backdropRenderers) renderer.color = color;
             backdropCoverage?.SetTint(color);
             for (int i = 0; i < backdropMaterials.Count; i++)
             {
-                float depth = 1 - i / (float)Math.Max(1, art.BackdropCount - 1);
+                // Retain subtle minimum atmospheric separation (depth >= 0.30) on all backdrop layers behind the playable ground.
+                float depth = 1f - 0.70f * (i / (float)Math.Max(1, art.BackdropCount - 1));
                 float day = level * .01f;
                 backdropMaterials[i].SetVector("_Haze", new Vector4(
                     art.Atmosphere.DistantHaze * depth * day,

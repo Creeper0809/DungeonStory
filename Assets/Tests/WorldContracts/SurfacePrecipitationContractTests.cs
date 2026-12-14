@@ -166,6 +166,63 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(liquids.FluidAt(At(0)), Is.EqualTo("oil")); Assert.That(liquids.UnitsAt(At(0)), Is.EqualTo(4));
             Assert.That(precipitation.Query.SnowCells, Is.Empty); Assert.That(precipitation.Query.RetainedRainUnits, Is.Zero);
         }
+        [Test]
+        public void OutdoorNaturalSoilAndOpenWorldEdgeDrainRainWhileInteriorBasinAndForeignFluidRemainIntact()
+        {
+            // Layout (5x4): row 0 is natural blocked terrain; row 1 has:
+            //   x=0: open exterior edge over soil
+            //   x=1: exterior unpaved natural soil (water puddle + rain)
+            //   x=2: exterior unpaved natural soil with oil (foreign fluid must not drain)
+            //   x=3: interior stone-floored basin (hot spring / indoor pool must never drain)
+            //   x=4: exterior roofed/paved surface at y=2 (sealed roof does not absorb into soil)
+            var cells = new CellData[5 * 4];
+            for (int y = 0; y < 4; y++)
+            for (int x = 0; x < 5; x++)
+                cells[y * 5 + x] = y == 0
+                    ? new CellData(TerrainKind.Ground, CellArea.Blocked, isNaturalTerrain: true)
+                    : new CellData(TerrainKind.Ground, x == 3 && y == 1 ? CellArea.Interior : CellArea.Exterior);
+            var edges = new[] {
+                new BoundaryEdit(new BoundaryCoord(3, 1, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Floor)),
+                new BoundaryEdit(new BoundaryCoord(3, 2, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Roof)),
+                new BoundaryEdit(new BoundaryCoord(3, 1, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)),
+                new BoundaryEdit(new BoundaryCoord(4, 1, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)),
+                new BoundaryEdit(new BoundaryCoord(4, 2, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Roof)),
+                new BoundaryEdit(new BoundaryCoord(5, 2, BoundaryAxis.Vertical), new CellBoundary(BoundaryKind.Wall)),
+            };
+            var space = new WorldGridSimulation(5, 4, cells, edges, Array.Empty<PlacementRequest>(),
+                ContractFacilityContent.CompileGases());
+
+            var liquids = new LiquidSimulation(space.Grid, new LiquidDefinition(new[] {
+                new LiquidMaterialDefinition("water", 1), new LiquidMaterialDefinition("oil", .8) }, 100, 50));
+            var edgeCell = new CellCoord(0, 1);
+            var soilCell = new CellCoord(1, 1);
+            var oilCell = new CellCoord(2, 1);
+            var indoorBasin = new CellCoord(3, 1);
+            var sealedRoof = new CellCoord(4, 2);
+
+            Assert.That(liquids.TryDeposit(edgeCell, "water", 6), Is.True);
+            Assert.That(liquids.TryDeposit(soilCell, "water", 5), Is.True);
+            Assert.That(liquids.TryDeposit(oilCell, "oil", 5), Is.True);
+            Assert.That(liquids.TryDeposit(indoorBasin, "water", 80), Is.True);
+
+            var def = new SurfacePrecipitationDefinition("water", rainUnitsPerSecond: 0.05, snowUnitsPerSecond: 0.05,
+                meltTemperature: 0, meltUnitsPerSecond: 0.1, snowThicknessRatio: 5, naturalDrainageUnitsPerSecond: 0.25);
+            var precip = new SurfacePrecipitationSimulation(space.Grid, liquids, def);
+
+            // 40 seconds of steady rain:
+            //   - rain adds 2.0 units/col on x=0,1,2,3(roof@2),4(roof@2)
+            //   - natural drainage budget = 10.0 units/col -> drains all rain + pre-existing puddles on x=0,1
+            //   - foreign oil on x=2 and indoor basin on x=3 must remain 100% untouched!
+            for (int i = 0; i < 40; i++) precip.Advance(1.0, Weather(15), _ => 15);
+
+            Assert.That(liquids.UnitsAt(edgeCell), Is.Zero, "Open exterior edge should drain rainwater and puddles.");
+            Assert.That(liquids.UnitsAt(soilCell), Is.Zero, "Unpaved natural soil should absorb rainwater and puddles.");
+            Assert.That(liquids.UnitsAt(oilCell), Is.EqualTo(5), "Foreign fluid (oil) must never be drained by water precipitation.");
+            Assert.That(liquids.UnitsAt(indoorBasin), Is.EqualTo(80), "Indoor basin must never lose water to outdoor drainage.");
+            Assert.That(liquids.UnitsAt(sealedRoof), Is.EqualTo(2), "Sealed roof bounded on the outside should retain rain until it flows off.");
+            Assert.That(liquids.ExportedUnits, Is.EqualTo(11), "Drained puddles must be accounted for conservatively in LiquidSimulation.ExportedUnits.");
+            Assert.Throws<ArgumentException>(() => new SurfacePrecipitationDefinition("water", naturalDrainageUnitsPerSecond: -0.1));
+        }
     }
 }
 

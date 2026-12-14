@@ -181,29 +181,42 @@
                 float depth = below / _WaterPixel.z;
                 half4 shallow = SAMPLE_TEXTURE2D(_LiquidColors,sampler_LiquidColors,float2(i.materialUV.x,.25));
                 half4 deep = SAMPLE_TEXTURE2D(_LiquidColors,sampler_LiquidColors,float2(i.materialUV.x,.75));
-                half4 tint = lerp(shallow,deep,saturate(depth/_WaterStyle.x));
+                float depthT = saturate(depth / max(.72, _WaterStyle.x * .62));
+                half4 tint = lerp(shallow, deep, pow(depthT, .80));
+                // Strong progressive underwater depth darkening from bright translucent surface into deep dark-teal basin.
+                tint.rgb *= lerp(1.08, .44, depthT);
                 float x = p.x-i.data.w;
-                float bank = max(i.data.x*step(x,pixel.x*3), i.data.y*step(1-pixel.x*3,x));
+                float bankL = i.data.x * saturate(1.0 - x / (pixel.x * 4.0));
+                float bankR = i.data.y * saturate(1.0 - (1.0 - x) / (pixel.x * 4.0));
                 float bedDistance = p.y - floor(p.y-_WaterStyle.z) - _WaterStyle.z;
-                bank = max(bank,i.data.z*(1-step(pixel.y*3,bedDistance)));
-                // Contact shade stays inside the actual water footprint, never on dry neighbours.
-                tint.rgb *= 1-bank*.28;
+                float bankB = i.data.z * saturate(1.0 - bedDistance / (pixel.y * 5.0));
+                float bank = max(max(bankL, bankR), bankB);
+                // Soft contact shade stays inside the actual water footprint without hard boxy seams on stepped basins.
+                tint.rgb *= 1-bank*.24;
                 float row = floor(below/(pixel.y*2));
                 float segment = floor(p.x*6+clock*.36);
                 float patch = hash(float2(segment,row));
-                float crest = step(.60,patch)*step(frac(p.x*6+clock*.36),.65);
+                float crest = step(.56,patch)*step(frac(p.x*6+clock*.36),.68);
                 float skin = 1-step(pixel.y*2,below);
-                float sparkle = crest * (1-saturate(depth/.22));
-                // Long, irregular reflection bands drift at different speeds, fading with depth.
-                float streak = step(.86, sin(p.x*11+sin(p.x*3-clock)+clock*.7));
-                float band = step(.75, sin(depth*47+sin(p.x*4+clock)*1.8-clock));
-                sparkle += streak*band*(1-saturate(depth/.65))*.35;
-                tint.a *= lerp(.82,1,saturate(depth/.65));
-                // Discontinuous horizontal highlights instead of a solid cyan contour.
-                tint.rgb = lerp(tint.rgb,_WaterGlint.rgb,(skin*.32+sparkle*.58)*_WaterStyle.y);
+                float subSkin = step(pixel.y*2,below)*(1-step(pixel.y*4,below));
+                float sparkle = crest * (1-saturate(depth/.32));
+                // Long, irregular underwater caustic/reflection bands drift across depth, fading near the dark floor.
+                float streak = step(.78, sin(p.x*11+sin(p.x*3-clock)+clock*.7));
+                float band = step(.66, sin(depth*38+sin(p.x*4+clock)*1.8-clock));
+                sparkle += streak*band*(1-saturate(depth/1.15))*.45;
+                // Translucent near the surface (submerged shoulders/torsos softly visible) -> dense deep teal at basin floor.
+                tint.a = saturate(tint.a * lerp(.48, .94, pow(depthT, .72)));
+                tint.a = max(tint.a, skin * .90 + subSkin * .62);
+                // Crisp sunlit/lantern-lit waterline meniscus + subtle underwater glints.
+                tint.rgb = lerp(tint.rgb, _WaterGlint.rgb, saturate(skin*.60 + subSkin*.20 + sparkle*.58) * max(.58, _WaterStyle.y));
                 // Water vertices carry an optional pollution tint; alpha is its blend strength.
                 tint.rgb = lerp(tint.rgb,i.color.rgb,i.color.a);
-                return half4(DungeonLight(tint.rgb,i.world),tint.a);
+                // Keep bilinear light sampling inside the open water cell away from solid banks so adjacent bedrock never bleeds dark boxes onto water.
+                float2 lightCell = float2(
+                    i.data.w + clamp(x, i.data.x > .5 ? .5 : 0.0, i.data.y > .5 ? .5 : 1.0),
+                    max(p.y, floor(p.y) + (i.data.z > .5 ? .5 : 0.0)));
+                float4 lightResp;
+                return half4(DungeonLightAtCell(tint.rgb, lightCell, lightResp), tint.a);
             }
             ENDHLSL
         }

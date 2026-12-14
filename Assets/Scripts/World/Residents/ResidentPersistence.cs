@@ -24,6 +24,9 @@ namespace DungeonStory.World.Residents
         public SavedHygiene hygiene;
         public string id;
         public string[] traits;
+        public double[] acquiredHistory;
+        public int acquiredMilestonesOpened;
+        public SavedAcquiredTrait[] acquiredTraits;
         public SavedActivityRecord[] history;
         public SavedRumorMemory[] memories;
         public SavedMoodImpression[] impressions;
@@ -128,6 +131,7 @@ namespace DungeonStory.World.Residents
                 var row = new SavedVisitingCharacter { id = pair.Key, allegiance = pair.Value.Allegiance,
                     hygiene = pair.Value.Hygiene.Capture(journalTime, routine?.Hygiene),
                     traits = pair.Value.Traits.Capture(), needs = pair.Value.Needs?.Capture(), impressions = pair.Value.Impressions.Capture() };
+                pair.Value.AcquiredTraits.Capture(row);
                 pair.Value.Journal?.Capture(row, facts, journalTime);
                 visitors.Add(row);
             }
@@ -168,6 +172,7 @@ namespace DungeonStory.World.Residents
             actor.Mood.Capture(row);
             row.resumedWork = actor.WorkResumption.Capture(StationWork, actor.Id);
             row.reconsiderWork = actor.ReconsiderWork;
+            profiles[actor.Id].AcquiredTraits.Capture(row);
             actor.Journal?.Capture(row, facts, journalTime);
             // Cancelling the final order can release its operator between resident ticks.
             if (actor.Activity?.Executor.CanCapture(this, actor) == true)
@@ -193,6 +198,8 @@ namespace DungeonStory.World.Residents
                     RegisterVisitor(visitor.id, visitor.allegiance);
                     if (version >= 120) profiles[visitor.id].Hygiene.Restore(visitor.hygiene, saved.journalTime);
                     profiles[visitor.id].Traits.Restore(visitor.traits, visitor.allegiance);
+                    EnsureAcquiredTraitModelLoaded();
+                    profiles[visitor.id].AcquiredTraits.Restore(visitor, routine, acquiredTraitModel, profiles[visitor.id].Traits, visitor.allegiance);
                     profiles[visitor.id].Impressions.Restore(visitor.impressions);
                     if (version >= 57 && visitor.needs is { Length: > 0 })
                     {
@@ -262,6 +269,8 @@ namespace DungeonStory.World.Residents
                     new[] { new SavedResidentNeed { id = "need:hunger", value = row.hunger } };
                 actor.Traits.Restore(version < 24 ? Array.Empty<string>() :
                     row.traits ?? throw new ArgumentException("Missing resident trait IDs for " + row.id), CharacterAllegiance.Ally);
+                EnsureAcquiredTraitModelLoaded();
+                profiles[row.id].AcquiredTraits.Restore(row, routine, acquiredTraitModel, actor.Traits, CharacterAllegiance.Ally);
                 actor.Needs.Restore(needs, legacyDeficits: version < 35);
                 if (version >= 120) profiles[row.id].Hygiene.Restore(row.hygiene, saved.journalTime);
                 actor.WorkPolicy = defaultWorkPolicy.Restore(row.workPriorities);

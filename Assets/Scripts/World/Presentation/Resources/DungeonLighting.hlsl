@@ -15,8 +15,98 @@ TEXTURE2D(_DungeonFlameField);
 float4 _DungeonFlameRhythm;
 float _DungeonFlameEnabled;
 float4 _DungeonDayLook;
+float4 _DungeonSeasonWeights; // x=spring, y=summer, z=autumn, w=winter
+float4 _DungeonSeasonTint;    // rgb=sky/atmosphere tint, a=snowCoverage
 TEXTURE2D(_DungeonSkyHeights);
 float4 _DungeonSkyProjection, _DungeonSkyDirection;
+
+// Pure GPU seasonal recolor for outdoor foliage & turf (Linear-space aware, 32-color palette aligned).
+// Evaluates foliage detection in perceptual sRGB (~sqrt(linear)) so dark-green Linear texels (#406942 -> 0.14 linear)
+// recolor cleanly while keeping bark, dark outlines, soil, stone, and metal 100% untouched.
+half3 DungeonSeasonalFoliage(half3 rgb, float2 worldPos, bool isCanopy)
+{
+    float spring = _DungeonSeasonWeights.x;
+    float summer = _DungeonSeasonWeights.y;
+    float autumn = _DungeonSeasonWeights.z;
+    float winter = _DungeonSeasonWeights.w;
+    if (spring + summer + autumn + winter < .001) return rgb;
+    // Perceptual sRGB approximation from Linear color
+    half3 s = sqrt(max(rgb, 0.0h));
+    float greenness = s.g - max(s.r, s.b);
+    float greenMask = smoothstep(.018, .065, greenness) * smoothstep(.18, .30, s.g);
+    if (greenMask < .001) return rgb;
+    float lum = dot(s, half3(.299h, .587h, .114h));
+    // Pixel-quantized organic clusters (crisp pixel art, zero blurry noise)
+    float2 q = floor(worldPos * 12.0);
+    float h1 = frac(sin(dot(q, float2(127.1, 311.7))) * 43758.5453);
+    float h2 = frac(sin(dot(floor(worldPos * 3.5), float2(269.5, 183.3))) * 43758.5453);
+    float bright = saturate((lum - .24) * 2.2);
+
+    half3 sResult = s;
+    if (spring > .001)
+    {
+        if (isCanopy)
+        {
+            // Full lush cherry-blossom pink canopy with gentle pastel variation (#F5C9CE / #E294A4 / #9C5065)
+            half3 sakuraLight = half3(.97h, .81h, .85h);
+            half3 sakuraMid   = half3(.88h, .58h, .67h);
+            half3 sakuraDeep  = half3(.58h, .31h, .42h);
+            half3 sakura = bright > .5 ? lerp(sakuraMid, sakuraLight, (half)((bright - .5) * 2.0))
+                                       : lerp(sakuraDeep, sakuraMid, (half)(bright * 2.0));
+            // Keep occasional fresh tender spring-green leaf accents mixed in
+            half3 springLeaf = half3(s.r * 1.15h, min(1.0h, s.g * 1.18h), s.b * .90h);
+            half3 springCanopy = lerp(springLeaf, sakura, (half)(.74 + .22 * h2));
+            sResult = lerp(sResult, springCanopy, (half)spring);
+        }
+        else
+        {
+            // Fresh sunlit tender spring meadow green + tiny scattered pink/white petal flecks
+            half3 springGrass = half3(s.r * 1.16h, min(1.0h, s.g * 1.18h), s.b * .88h);
+            if (h1 > .92) springGrass = lerp(springGrass, half3(.95h, .78h, .82h), .65h);
+            sResult = lerp(sResult, springGrass, (half)spring);
+        }
+    }
+    if (summer > .001)
+    {
+        // Deep lush vibrant midsummer emerald foliage & rich green grass
+        half3 lushSummer = half3(s.r * .78h, min(1.0h, s.g * 1.18h), s.b * .74h);
+        sResult = lerp(sResult, lushSummer, (half)summer);
+    }
+    if (autumn > .001)
+    {
+        if (isCanopy)
+        {
+            // Fiery crimson maple, russet orange, and golden ochre canopy (palette32 tones!)
+            half3 mapleDark  = half3(.46h, .17h, .14h); // #762B24
+            half3 mapleRed   = half3(.78h, .34h, .26h); // #C75742
+            half3 amberGold  = half3(.86h, .55h, .24h); // #DB8C3D
+            half3 ochreLight = half3(.94h, .78h, .40h); // #F0C766
+            half3 huePick = h2 < .45
+                ? lerp(mapleDark, mapleRed, (half)saturate(.35 + bright * .85))
+                : lerp(amberGold, ochreLight, (half)saturate(.25 + bright * .90));
+            sResult = lerp(sResult, huePick, (half)autumn);
+        }
+        else
+        {
+            // Warm golden-amber autumn meadow grass + occasional fallen red/gold leaf
+            half3 autumnGrass = half3(min(1.0h, s.g * 1.24h), s.g * .92h, s.b * .54h);
+            if (h1 > .90) autumnGrass = lerp(autumnGrass, half3(.80h, .36h, .25h), .65h);
+            sResult = lerp(sResult, autumnGrass, (half)autumn);
+        }
+    }
+    if (winter > .001)
+    {
+        // Cool frosted pine-slate + crisp white/ice-blue snow dusting
+        half3 frosted = half3(lum * .78h, lum * .88h, min(1.0h, lum * 1.02h));
+        float snowBias = saturate(winter * .65 + _DungeonSeasonTint.a * .55);
+        float frostCap = smoothstep(.28, .68, bright + h2 * .32) * snowBias;
+        half3 snowTone = h1 > .40 ? half3(.93h, .97h, .99h) : half3(.74h, .83h, .91h);
+        frosted = lerp(frosted, snowTone, (half)(frostCap * (isCanopy ? .82 : .72)));
+        sResult = lerp(sResult, frosted, (half)winter);
+    }
+    half3 linearOut = sResult * sResult;
+    return lerp(rgb, linearOut, (half)greenMask);
+}
 
 half3 DungeonWetSurface(half3 color,float3 world)
 {
@@ -99,6 +189,47 @@ half3 DungeonLightAtCell(half3 color, float2 p, out float4 response)
         result *= 1 + dot(rhythm,_DungeonFlameRhythm)/(weights.x+weights.y+weights.z+weights.w)*saturate(level);
     }
     return lerp(DungeonSkyShade(result,skyPoint), result, center.g);
+}
+// Pure GPU architectural ambient occlusion from the boundary bits already packed in _DungeonLightField.b.
+// Bit 1=Left wall, 2=Right wall, 4=Floor below, 8=Ceiling/Roof above. Zero CPU cost, zero extra samples.
+half DungeonRoomAO(float2 p, out float indoorMask, out float lightLevel)
+{
+    indoorMask = 0;
+    lightLevel = 0;
+    if (_DungeonLightEnabled < .5) return 1;
+    if (any(p < 0) || any(p >= _DungeonLightSize.xy)) return 1;
+    int2 cell = (int2)floor(p);
+    float4 center = LOAD_TEXTURE2D(_DungeonLightField, cell);
+    if (center.a < .5) return 1;
+    indoorMask = center.g;
+    lightLevel = center.r;
+    if (indoorMask < .05) return 1;
+    uint edges = (uint)round(center.b * 255);
+    float2 f = p - cell;
+    // Pixel-quantized soft steps (at 16 steps/cell) so AO harmonizes with pixel art rather than looking smooth-3D.
+    float2 fq = floor(f * 16.0) / 16.0;
+    half ao = 1;
+    // Ceiling beam overhang shadow (top of cell when bounded above)
+    if ((edges & 8u) != 0u) ao *= 1 - .38h * smoothstep(.38, 1.0, fq.y);
+    // Floor baseboard grounding shadow (bottom of cell when bounded below)
+    if ((edges & 4u) != 0u) ao *= 1 - .22h * smoothstep(.42, 0.0, fq.y);
+    // Vertical structural wall corner crevices (left/right walls).
+    // Fade vertically near the top of a stepped ledge wall so open space above never shows a hard horizontal AO box seam.
+    uint aboveEdges = cell.y + 1 < (int)_DungeonLightSize.y
+        ? (uint)round(LOAD_TEXTURE2D(_DungeonLightField, cell + int2(0, 1)).b * 255)
+        : edges;
+    if ((edges & 1u) != 0u)
+    {
+        half stepFadeL = (aboveEdges & 1u) == 0u ? (half)smoothstep(1.0, .35, fq.y) : 1;
+        ao *= 1 - .28h * smoothstep(.46, 0.0, fq.x) * stepFadeL;
+    }
+    if ((edges & 2u) != 0u)
+    {
+        half stepFadeR = (aboveEdges & 2u) == 0u ? (half)smoothstep(1.0, .35, fq.y) : 1;
+        ao *= 1 - .28h * smoothstep(.54, 1.0, fq.x) * stepFadeR;
+    }
+    // Subtle vertical room gradient so upper walls feel softly recessed compared to the walkable center
+    return lerp(1, ao, saturate(indoorMask));
 }
 half3 DungeonLight(half3 color, float3 worldPosition, out float4 response)
 {

@@ -23,6 +23,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2, y: 0.125}
@@ -53,6 +54,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.46875, y: 0.125}
@@ -83,6 +85,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0.25}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
@@ -113,6 +116,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.875, y: 0.125}
@@ -143,6 +147,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.09375, y: 0.125}
@@ -173,6 +178,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.125, y: 0.125}
@@ -206,6 +212,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.546875, y: 0.125}
@@ -236,6 +243,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.5, y: 0.125}
@@ -266,6 +274,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.5, y: 0.125}
@@ -296,6 +305,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.625, y: 0.125}
@@ -326,6 +336,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.96875, y: 0.125}
@@ -356,6 +367,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.546875, y: 0.125}
@@ -386,6 +398,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.0625, y: 0.125}
@@ -416,6 +429,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.734375, y: 0.125}
@@ -446,6 +460,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.921875, y: 0.125}
@@ -476,6 +491,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
@@ -506,6 +522,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.359375, y: 0.125}
@@ -536,6 +553,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.359375, y: 0.125}
@@ -566,6 +584,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.375, y: 0.125}
@@ -596,6 +615,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
@@ -629,6 +649,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.859375, y: 0.125}
@@ -659,6 +680,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 64}
     mountOffset: {x: 0, y: 0.234375}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
@@ -687,12 +709,13 @@ MonoBehaviour:
     seating: {fileID: 0}
     occupiedForeground: {fileID: 0}
     pixelsPerCell: 64
-    floorPixel: {x: 96, y: 0}
+    floorPixel: {x: 96, y: 10}
     mountOffset: {x: 0, y: 0}
-    alignToWalkSurface: 0
-    cropRootOffset: {x: 0, y: 0.5625}
-    contactShadowSize: {x: 2.125, y: 0.125}
-    contactShadowOpacity: 0.65
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.09375}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
     activitySource: 1
     flame: {fileID: 0}
     activityLiftPixels: 0
@@ -719,6 +742,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.921875, y: 0.125}
@@ -749,6 +773,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.25, y: 0.125}
@@ -771,7 +796,7 @@ MonoBehaviour:
     occupantCoveredUpperRight: {x: 0, y: 0}
   - definition: {fileID: 11400000, guid: aadbe24a168735543bacd9ba8e444458, type: 2}
     body: {fileID: 6867746712773368946, guid: 1b651ec130a618c4e941e775631d2b5c, type: 3}
-    contents: {fileID: 3661405220535306325, guid: 1b651ec130a618c4e941e775631d2b5c, type: 3}
+    contents: {fileID: 0}
     activity: {fileID: 0}
     foreground: {fileID: 0}
     seating: {fileID: 0}
@@ -779,8 +804,9 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
-    alignToWalkSurface: 0
-    cropRootOffset: {x: 0, y: 0.08}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.578125}
     contactShadowSize: {x: 2.125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
@@ -809,8 +835,9 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
-    alignToWalkSurface: 0
-    cropRootOffset: {x: 0, y: 0.5625}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.453125}
     contactShadowSize: {x: 2.328125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
@@ -839,6 +866,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2, y: 0.125}
@@ -869,6 +897,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.0625, y: 0.125}
@@ -899,6 +928,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0.015625}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
@@ -929,6 +959,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.8125, y: 0.125}
@@ -959,6 +990,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.75, y: 0.1}
@@ -989,6 +1021,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
@@ -1019,6 +1052,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.8125, y: 0.125}
@@ -1049,6 +1083,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.71875, y: 0.125}
@@ -1079,6 +1114,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.65, y: 0.1}
@@ -1109,6 +1145,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.21875, y: 0.125}
@@ -1142,6 +1179,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.75, y: 0.125}
@@ -1172,6 +1210,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.46875, y: 0.125}
@@ -1202,6 +1241,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.84375, y: 0.125}
@@ -1232,6 +1272,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.015625, y: 0.125}
@@ -1262,6 +1303,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.921875, y: 0.125}
@@ -1292,6 +1334,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: -0.015625}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
@@ -1322,6 +1365,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.5625, y: 0.125}
@@ -1352,6 +1396,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
@@ -1382,6 +1427,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
@@ -1412,6 +1458,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.671875, y: 0.125}
@@ -1442,6 +1489,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
@@ -1473,6 +1521,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.546875, y: 0.125}
@@ -1503,6 +1552,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
@@ -1535,6 +1585,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
@@ -1565,6 +1616,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.28125, y: 0.125}
@@ -1595,6 +1647,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2, y: 0.125}
@@ -1625,6 +1678,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.09375, y: 0.125}
@@ -1655,6 +1709,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
@@ -1685,6 +1740,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.22, y: 0.08}
@@ -1711,10 +1767,11 @@ MonoBehaviour:
     activity: {fileID: 0}
     foreground: {fileID: 0}
     seating: {fileID: 0}
-    occupiedForeground: {fileID: 0}
+    occupiedForeground: {fileID: 21300000, guid: b81bd4ec30fc5ad4cab189c116dd2449, type: 3}
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.75, y: 0.1}
@@ -1745,6 +1802,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.96875, y: 0.125}
@@ -1775,6 +1833,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.65, y: 0.1}
@@ -1805,6 +1864,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.65, y: 0.1}
@@ -1835,6 +1895,7 @@ MonoBehaviour:
     pixelsPerCell: 64
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.6, y: 0.1}
@@ -1863,8 +1924,9 @@ MonoBehaviour:
     seating: {fileID: 0}
     occupiedForeground: {fileID: 0}
     pixelsPerCell: 64
-    floorPixel: {x: 32, y: 0}
+    floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
@@ -1893,8 +1955,9 @@ MonoBehaviour:
     seating: {fileID: 0}
     occupiedForeground: {fileID: 0}
     pixelsPerCell: 64
-    floorPixel: {x: 32, y: 0}
+    floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
@@ -1923,8 +1986,9 @@ MonoBehaviour:
     seating: {fileID: 0}
     occupiedForeground: {fileID: 0}
     pixelsPerCell: 64
-    floorPixel: {x: 32, y: 0}
+    floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
@@ -1953,8 +2017,9 @@ MonoBehaviour:
     seating: {fileID: 0}
     occupiedForeground: {fileID: 0}
     pixelsPerCell: 64
-    floorPixel: {x: 32, y: 0}
+    floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
+    depthOffset: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
@@ -1970,6 +2035,2889 @@ MonoBehaviour:
     constructionWidth: 1
     detailOrigin: {x: 0, y: 0}
     detailWidth: 1
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: ab3d88c8ebfa3ce43aecd94eea070cd2, type: 2}
+    body: {fileID: 21300000, guid: 7275cf671e556b1408f1e539bf51d28d, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: -0.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 60734045839415f4a921b544cd85929d, type: 2}
+    body: {fileID: 21300000, guid: 139253af5a5cfda40aeff71afef9c804, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: -0.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 6c9fc3b403a607e499db2017cdf672ee, type: 2}
+    body: {fileID: 21300000, guid: 76d85fe401321db4d80001b9f6257a92, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.012
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: d5542a87b24cca044b5904352b54105f, type: 2}
+    body: {fileID: 21300000, guid: b2e8a7a88630e844ba61d6bf787a01d5, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.012
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 5e67a3d10223fa2419fd5650b6c78ed1, type: 2}
+    body: {fileID: 21300000, guid: d9fa53b30715da043ba8b92112912eab, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.012
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: fa09bb53cdcb63241a2e790944491154, type: 2}
+    body: {fileID: 21300000, guid: 50854729716578349a4f4e5f5e9268e0, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.012
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: e31cd1603710ffa4997ab3ddcc774de2, type: 2}
+    body: {fileID: 21300000, guid: 9da9258ec98153d4aa75b71ca000d52e, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: a85317c4e9c7dcb4ca7a37ba43baffaf, type: 2}
+    body: {fileID: 21300000, guid: 40f0bc21ba5d01f4b8d451e30f16a1a9, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 1345689df4e028e4bb44362d1a82b12d, type: 2}
+    body: {fileID: 21300000, guid: 88c9d98757db896408bb34d12934a4f4, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: f050ac101832a97418d5d3d9e5e10629, type: 2}
+    body: {fileID: 21300000, guid: be50d2ce05be7684fadda826dfc91807, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: d2a17dba9bd827c4c8d5e539566f9e57, type: 2}
+    body: {fileID: 21300000, guid: 099f2924fdfd827459cba4f861a791db, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: a713151ea4577b24a80d46d09a5fea46, type: 2}
+    body: {fileID: 21300000, guid: 7a3d394aaeb61a242ac7006e3102696d, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 94130924273e6404fac25bcfe4dbfa2a, type: 2}
+    body: {fileID: 21300000, guid: 9356ab29cd14f014b87e1286c9f98860, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: ed4f2f0c34bb0c54eba9dcb7117dce42, type: 2}
+    body: {fileID: 21300000, guid: 0e73c8c280cd75c428cd134c9a1e58c7, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: b80eccf525095614f8bd029a39de0d76, type: 2}
+    body: {fileID: 21300000, guid: 97dce171567590445855de6ee1204c00, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: -1.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 25568364aff18f945af36b59c74e330e, type: 2}
+    body: {fileID: 21300000, guid: c72a5fbe572c1be46893e4d48bb6391b, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: -1.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 5140ca788f55f0245b36d985b1a7d8c8, type: 2}
+    body: {fileID: 21300000, guid: 36c9eee83cfd7ac459270fd0811b4817, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: -1.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: c2c354171326d324089ae0d17c0bd86a, type: 2}
+    body: {fileID: 21300000, guid: 1046ed33744e25a4390fc3fe49f16303, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: a1fa7abc86db2a3428d20445ae985e96, type: 2}
+    body: {fileID: 21300000, guid: 2ef48747fddbff9448d39709c558a6de, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 2134006701404c34b8656f912a9768a7, type: 2}
+    body: {fileID: 21300000, guid: 824f91f1c1d4df54aad437b77c9df093, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 406cce2eba599514091b0e91edf8ba9a, type: 2}
+    body: {fileID: 21300000, guid: e48cba0816880754d89acbce4f4702b7, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 7dcabe230efb6ab41949abb3b780c1d0, type: 2}
+    body: {fileID: 21300000, guid: 6781c76e2ad1a0f40ab31824f6e3116c, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 01a4397003b8f5743899e7133ab41621, type: 2}
+    body: {fileID: 21300000, guid: 16c3ff34ab959f7468b12b417603cc75, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 0a68e100aee15aa44832713a011f16c0, type: 2}
+    body: {fileID: 21300000, guid: b5f9a04ae4fce8248b7b3c50c9325850, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 7e48a87f2c870ca44b1a435727a611b4, type: 2}
+    body: {fileID: 21300000, guid: e73ae3d3dfd797c4c89bec007002769d, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 3b831560b7441384e9117d29cbf8fbcf, type: 2}
+    body: {fileID: 21300000, guid: e1338606fc6784d43bf4ba67ca931c67, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: c62a1107af945fc41ba13e3c9e277661, type: 2}
+    body: {fileID: 21300000, guid: 2cf4dce6c59e1554392d195577666912, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 1183aa8fc1cd5584398c5bb23a9934b1, type: 2}
+    body: {fileID: 21300000, guid: 84d68333f6ae802478e71fe85594abbd, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: b51deacdf1da13947b3e93cf243aaa52, type: 2}
+    body: {fileID: 21300000, guid: d19252a017e0b344d87415263859ad6e, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 128, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 6.5
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 8617aaa34e70f4c49b20473622ed05ef, type: 2}
+    body: {fileID: 21300000, guid: a79c6b3f2779cca4987372451d32b8f7, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.025
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 4
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 3da7faab7c6b0d04aba69e5e2a46b12b, type: 2}
+    body: {fileID: 21300000, guid: 5c6b6d63d29029041bb5527bf178b441, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.025
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 4
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: b9be9208c7a2db448af191f530a19e06, type: 2}
+    body: {fileID: 21300000, guid: 66e28b183acac2f4aae9292944f9baf9, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.025
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 6
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 94a33e67d65f6c140abe39e3f7ad6ed5, type: 2}
+    body: {fileID: 21300000, guid: 40af20ca79a8490438d772e7b1c39053, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 21300000, guid: 40af20ca79a8490438d772e7b1c39053, type: 3}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.18
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 4
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 65d651d5bd7ad2a44afeae711f860b16, type: 2}
+    body: {fileID: 21300000, guid: eb896506fcd4f954b8ac09bab4867cf3, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: -0.18}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 4.125
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 5c1575f8e0c654e4397dfe83d078fe2a, type: 2}
+    body: {fileID: 21300000, guid: 7c054721141142b41b9eb8010d47bb4d, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: -0.18}
+    depthOffset: -0.005
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: e83b3ccd450a35f4f89d2f4626ff8b5a, type: 2}
+    body: {fileID: 21300000, guid: 796f93a746e8da647b4af2f6193d84b4, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.008
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 3
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 645ca43dfcdebb448b76134a823d8337, type: 2}
+    body: {fileID: 21300000, guid: b62d3bab510059a43aa8e47e584ad7cb, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.008
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 3
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 36b36ab458aab5940863b208547328fe, type: 2}
+    body: {fileID: 21300000, guid: c781de24b43e8b24896961355460693d, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 160, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.006
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 5
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: f104b68dedcaeb54faa97ac4e494165b, type: 2}
+    body: {fileID: 21300000, guid: fc46624910fddf74791ecc4218e5d32e, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.004
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: da5b08b9592d23e4ab11fec0a6597358, type: 2}
+    body: {fileID: 21300000, guid: cd2bebd5f5f57df43b43b33d89dd9483, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 304b8aca12f9dcf4a846c3df68e1cf4e, type: 2}
+    body: {fileID: 21300000, guid: 576efa08f2ae92f4d829dee818badc4c, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: e9c5477a04b197945b96143b9c42680e, type: 2}
+    body: {fileID: 21300000, guid: f05a38050182bfd42b72d6e93c424286, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 17a4bb6f5cd60984683a8009b03cfd33, type: 2}
+    body: {fileID: 21300000, guid: e1a46499280af5642be2658e75e9e0e3, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 80218302acc22d14c84ffad0a1318f06, type: 2}
+    body: {fileID: 21300000, guid: 6b4eca5bc020a71459ea55233a09fafe, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.025
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 4
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 3fd7b5946f2bae5489cba4d0adbab162, type: 2}
+    body: {fileID: 21300000, guid: 73062088ac15af6458b92a6e5bd17c03, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.012
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: e61c59466b8cef04b93e45b2943ee3c9, type: 2}
+    body: {fileID: 21300000, guid: 3717206ae146bb542bcfb0074b4c34b4, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 2.5500002, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: dc57ace602f02f149ac0a45e202d7226, type: 2}
+    body: {fileID: 21300000, guid: e58c6516da6d05748bf67a85aa73fb56, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 2.5500002, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 926f286a900c9f5419747d9ab3c12f37, type: 2}
+    body: {fileID: 21300000, guid: b581bcdf7bd069e458dd853211524773, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 5806fb2dfedd4c2418c239c728ba3442, type: 2}
+    body: {fileID: 21300000, guid: 3951507576d7dfb4b8f4c8f92b570fe7, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 4ccd0ea4d0cc08644a038c6977275778, type: 2}
+    body: {fileID: 21300000, guid: 26d9f3d6c1ed2ca42a87c8086bd54b00, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: c84a284164015d643a0c85284c48f9d2, type: 2}
+    body: {fileID: 21300000, guid: 30bba58aeffec0f4eaf65849926843d4, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 1aba0ced208bf1c4187fc554634c88bb, type: 2}
+    body: {fileID: 21300000, guid: 46ad21a4cfac1d0408fbb78cf08abec0, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.025
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 5
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 9ab593bb5d5079540ade106293afab21, type: 2}
+    body: {fileID: 21300000, guid: 526ae40b6a03e96409afbd4cc71d3f08, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 21300000, guid: 526ae40b6a03e96409afbd4cc71d3f08, type: 3}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.18
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 5
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 6bc562ea4e68a8e46a93382b1049d313, type: 2}
+    body: {fileID: 21300000, guid: 89fd69a24c8d1d04f944e3d0cea20a8f, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 21300000, guid: 89fd69a24c8d1d04f944e3d0cea20a8f, type: 3}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.19
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 89819c3de33a1924491907f272217d07, type: 2}
+    body: {fileID: 21300000, guid: c90e89e5c5a5ac94aab583fe9015d526, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 21300000, guid: c90e89e5c5a5ac94aab583fe9015d526, type: 3}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.185
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: c6451ae8fc5008048b8783a438face90, type: 2}
+    body: {fileID: 21300000, guid: 7afa14547adf7fc43b2540b9dfd8da27, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: cc85edaa0d6f2b74d8a8b8b79e2b9c33, type: 2}
+    body: {fileID: 21300000, guid: 7c88d6d17275b6947af0b6db4c38e24e, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: -0.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 75af7fdb4b1132f40b2fc4206a3b95ca, type: 2}
+    body: {fileID: 21300000, guid: 30f4cf72fc8a77543af2d2b98c39038e, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: -2.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 3
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 0d3d4f1625edc284d936a358e9d2b123, type: 2}
+    body: {fileID: 21300000, guid: e2c55b10f3eb7f347854af6d7f451374, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 5c3caa5b5b6750a4a8efbb1c92bf9f52, type: 2}
+    body: {fileID: 21300000, guid: 1e7f42b41f8f19c4ab51d419c028b153, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.012
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 57b839ab57bdd8c4f95e6f8bd4d9554b, type: 2}
+    body: {fileID: 21300000, guid: b1def99c56ed0684bbe191dbab67d306, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 3
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: d5da68143feb8974cbec6fe28f7d222f, type: 2}
+    body: {fileID: 21300000, guid: f465876a6c518244cbea121861756efc, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: b88770bff56502640902156068c5f194, type: 2}
+    body: {fileID: 21300000, guid: a9aafe1005239ff44bbc4902f7c874cd, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: fb169fcbe6333dd4ab47d247948971d3, type: 2}
+    body: {fileID: 21300000, guid: e83dcec8eddb843458971748e0be93ce, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.025
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 5
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 3bff381432eee104a8a8ccc9954e5f5a, type: 2}
+    body: {fileID: 21300000, guid: 89de4b443a31904458c80acb7ac99b55, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 128, y: 0}
+    mountOffset: {x: 0, y: -0.34}
+    depthOffset: 0.012
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 98cfb4160b57b3e46a8939d0ebc74a7e, type: 2}
+    body: {fileID: 21300000, guid: 122988fb6c720f9459812f307aa15c1f, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 2.5500002, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: e0f24f6db90accb42bdf39c354ce8d3b, type: 2}
+    body: {fileID: 21300000, guid: cebfada50789f2f418e436445cf84da8, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: dbc4ce4eb0e61f1448ecb52446ca7bd8, type: 2}
+    body: {fileID: 21300000, guid: e3f9fe8f78d730a41bc7bf62b59ec2fb, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 2.5500002, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: ee36cd459a6a0d54c91a43b72af269c5, type: 2}
+    body: {fileID: 21300000, guid: 2d64beb8b0eb6624ba19ad6919d404de, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.004
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 792b0127054e28a47902290a701c550b, type: 2}
+    body: {fileID: 21300000, guid: 6fedc8b73c2354c42b525671006c4693, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: b68e7b071b6b10d47abbd18b6124f0cb, type: 2}
+    body: {fileID: 21300000, guid: fdefa3edc23897a41b253879369425be, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 3
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: df00e5ac3b4065b4a8dfb872a13632f0, type: 2}
+    body: {fileID: 21300000, guid: e1408f63421f85543b446dec1ce3c87b, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 9088fa6299fe8b140b500a85b8412a59, type: 2}
+    body: {fileID: 21300000, guid: 0629951cfe506304f99aeea03f9cba45, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: a791cff7a34409b478c2a1ea7ee1e140, type: 2}
+    body: {fileID: 21300000, guid: f15edac4ac49f4f4c9a7ef29b5977b9a, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: -0.34}
+    depthOffset: 0
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: aa829364a29e1a148a59a8c3016f7db3, type: 2}
+    body: {fileID: 21300000, guid: 8d105f3f5617b1545bdc7318d98bee4a, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 3
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 4f92fa5a509782b499888511421a48e0, type: 2}
+    body: {fileID: 21300000, guid: 69c9c9aaa2ff2954f8223efc0a0c8325, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 2.5500002, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 8d590fb4511e5414fa9758d681711750, type: 2}
+    body: {fileID: 21300000, guid: 0c7cce9a0ad9b204d8b7561a5745a312, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 20a6dee0203b0cd4ba513acc02168543, type: 2}
+    body: {fileID: 21300000, guid: 52a6ff0c754dbd34b8ffb41290a1595e, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 8a07e6fe272fb7a40af5ff006865e32b, type: 2}
+    body: {fileID: 21300000, guid: 31b7bb59b71f761479a5079c61f5fded, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 39633da3a0cea2c4fac4cd6ccb1b8478, type: 2}
+    body: {fileID: 21300000, guid: 7720f91f47baa5c45b2d957118ad6118, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.025
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 5
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: b10e806c5d6572446a03946c6d929b6d, type: 2}
+    body: {fileID: 21300000, guid: 6ec9c7fcc694eed4c917a9adf7927c9c, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 21300000, guid: 6ec9c7fcc694eed4c917a9adf7927c9c, type: 3}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.18
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 5
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 0b19f17c2edba384db58c6127ad29a5a, type: 2}
+    body: {fileID: 21300000, guid: 4f9dc1f44c1e56546af935cb23c9ec02, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.008
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: fa344a07b955fb742ade61016f80aa19, type: 2}
+    body: {fileID: 21300000, guid: 205ac400ec052ee4d970de113d4d282c, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 47ac2c082dd9e1f4d92c897cab27d3ab, type: 2}
+    body: {fileID: 21300000, guid: ec72174ff0223b044b4b9ac51a902df8, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.01
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: b47beb1a729efff4ba8e8492f4cefac9, type: 2}
+    body: {fileID: 21300000, guid: a3e10d754d03b684fbf4b38144bed2d0, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.85, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: c2ecd179e6692e54bb172d57d9aec576, type: 2}
+    body: {fileID: 21300000, guid: 2a46285f86fbf9845890e4f3cb4366b7, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: ecfc6869c49459745b310bdc4bcca5af, type: 2}
+    body: {fileID: 21300000, guid: fb713d24a0e3bb845b3c276193e23403, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.015
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 5
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 9be7d6132139baa4884a4cf5b28129dd, type: 2}
+    body: {fileID: 21300000, guid: 095aedddf7104b142ae88aef4e882a7b, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 128, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: -0.014
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 3
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: e3468dbb785d8cc479bef54d98c11f13, type: 2}
+    body: {fileID: 21300000, guid: d727af0284386814781eb8f23b9b6ce1, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 128, y: 0}
+    mountOffset: {x: 0, y: -1.34}
+    depthOffset: -0.008
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 028d6920915737843bd1919dafb309a2, type: 2}
+    body: {fileID: 21300000, guid: 77135afd37a46ca4d96b60ece6d8be81, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 64, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: acdc8b79374835b4eae18b2166f1a16e, type: 2}
+    body: {fileID: 21300000, guid: e71512ef67be25249b40c37695c8a84f, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 2.5500002, y: 0.1}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 4b95f1e020f3fdb4e81c9a2d1d06488e, type: 2}
+    body: {fileID: 21300000, guid: df2ae620ce213b84c9f486d7bcc6c3d2, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 21300000, guid: df2ae620ce213b84c9f486d7bcc6c3d2, type: 3}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.18
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 3
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: f6ca01ee0830e1b4d9e1b4e708548573, type: 2}
+    body: {fileID: 21300000, guid: fa1ded6f5ecdf344a8f132b0b216a4f9, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 128, y: 0}
+    mountOffset: {x: 0, y: -1.34}
+    depthOffset: -0.008
+    alignToWalkSurface: 0
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0, y: 0}
+    contactShadowOpacity: 0
+    activitySource: 0
+    flame: {fileID: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
+    constructionWidth: 4
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
     anchors: []
     clipOccupantBelowSurface: 0
     occupantSurfaceHeight: 0

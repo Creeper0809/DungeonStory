@@ -87,16 +87,32 @@
                     clip(visibility-.001);
                 }
                 half4 color = CommonUnlitFragment(input, input.color);
+                if (_EarthSurface > .5)
+                {
+                    float2 cellP = mul(_DungeonWorldToCell, float4(input.lightPosition, 1)).xy;
+                    color.rgb = DungeonSeasonalFoliage(color.rgb, cellP, false);
+                }
                 half3 albedo=color.rgb;
                 float2 floorOwner=0;
                 bool frontFace=_HorizontalSurface>.5 && DungeonSurfaceOwner(
                     mul(_DungeonLocalWorldToCell,float4(input.lightPosition,1)).xy,floorOwner);
                 float4 floorResponse;
+                bool isWallpaper = _EarthSurface < .5 && _HorizontalSurface < .5 && _WallSurface < .5;
                 color.rgb = (_EarthSurface > .5 ? DungeonEarthLight(color.rgb, input.lightPosition)
                     : frontFace ? DungeonLightAtCell(color.rgb,floorOwner,floorResponse)
                     : _HorizontalSurface > .5 ? DungeonBoundaryLight(color.rgb, input.lightPosition, true)
                     : _WallSurface > .5 ? DungeonWallLight(color.rgb, input.lightPosition)
-                    : DungeonLight(color.rgb, input.lightPosition)) * _SurfaceShade;
+                    : DungeonLight(color.rgb, input.lightPosition, floorResponse)) * _SurfaceShade;
+                if (isWallpaper)
+                {
+                    float2 wp = mul(_DungeonWorldToCell, float4(input.lightPosition, 1)).xy;
+                    float indoorMask, rawLevel;
+                    half ao = DungeonRoomAO(wp, indoorMask, rawLevel);
+                    color.rgb *= ao;
+                    // Subtle warm candlelight warmth right around indoor light sources on the backwall
+                    float pool = pow(saturate((floorResponse.z - .58) / .42), 1.85) * indoorMask;
+                    color.rgb += albedo * half3(.12, .07, .02) * pool * _SurfaceShade;
+                }
                 color.rgb=max(color.rgb,albedo*incident*_SurfaceShade);
                 color.rgb = DungeonWetSurface(color.rgb,input.lightPosition);
                 return color;

@@ -8,6 +8,7 @@ namespace DungeonStory.World.Cultivation
     public interface ICultivationConditions
     {
         bool TryRead(string channel, CellCoord cell, out double value);
+        double ReadOutdoorRainUnitsPerSecond(CellCoord cell, string fluidKind) => 0;
     }
 
     public enum CropGrowthEffect { Growth, WaterLoss, Stress }

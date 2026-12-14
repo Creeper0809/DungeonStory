@@ -149,14 +149,19 @@ namespace DungeonStory.World.Content
         public PrecipitationAppearance RainAppearance => rain ?? throw new InvalidOperationException("Rain appearance is not assigned on " + name);
         public PrecipitationAppearance SnowAppearance => snow ?? throw new InvalidOperationException("Snow appearance is not assigned on " + name);
         [SerializeField] private Sprite[] wallpaperColumns;
+        [SerializeField] private Sprite[] aboveGroundWallpaperColumns = Array.Empty<Sprite>();
         [SerializeField, Min(1)] private int wallpaperBaseRows = 16, wallpaperCorniceRows = 16;
         public Sprite WallpaperColumn(int x) => wallpaperColumns[x % wallpaperColumns.Length];
+        public Sprite WallpaperColumn(int x, bool aboveGround) =>
+            aboveGround && aboveGroundWallpaperColumns != null && aboveGroundWallpaperColumns.Length > 0
+                ? aboveGroundWallpaperColumns[x % aboveGroundWallpaperColumns.Length]
+                : WallpaperColumn(x);
         public int WallpaperColumnCount => wallpaperColumns.Length;
 
-        public bool CanJoinWallpaperColumns(int left, int right)
+        public bool CanJoinWallpaperColumns(int left, int right, bool aboveGround = false)
         {
-            var first = WallpaperColumn(left);
-            var next = WallpaperColumn(right);
+            var first = WallpaperColumn(left, aboveGround);
+            var next = WallpaperColumn(right, aboveGround);
             if (first.packed || next.packed || first.texture.filterMode != FilterMode.Point) return false;
             var a = first.rect;
             var b = next.rect;

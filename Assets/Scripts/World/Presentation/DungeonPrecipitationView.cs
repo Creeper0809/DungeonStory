@@ -67,6 +67,7 @@ namespace DungeonStory.World.Presentation
         private double elapsed, submittedTime = -1;
         private double windOffset;
         private int lastFrame = -1, submittedRoof = -1;
+        private float lastSimSeconds = -1f;
         private Vector2 submittedLow, submittedHigh;
         private Matrix4x4 submittedTransform;
         private WeatherKind submittedKind;
@@ -104,18 +105,26 @@ namespace DungeonStory.World.Presentation
 
         internal void InvalidateBoundary(BoundaryCoord edge) => occlusion.Invalidate(edge);
 
-        internal void Show(WeatherReading weather, Camera camera, float speed, DungeonWaterView water = null)
+        internal void Show(WeatherReading weather, Camera camera, float speed, DungeonWaterView water = null, float simulatedSeconds = -1f)
         {
             using var sample = DrawMarker.Auto();
             if (!camera || weather.PrecipitationIntensity <= 0 && weather.FogOpacity <= 0 || !root.activeInHierarchy)
             {
                 renderer.enabled = false; submittedTime = -1;
                 if (particleCount > 0) { particleCount = 0; Array.Clear(splashes, 0, splashes.Length); }
+                if (simulatedSeconds >= 0f) lastSimSeconds = simulatedSeconds;
                 return;
             }
             float step = 0;
             if (lastFrame != Time.frameCount)
-            { step = Time.unscaledDeltaTime * speed; elapsed += step; lastFrame = Time.frameCount; }
+            {
+                if (speed > 0f) step = Time.unscaledDeltaTime * speed;
+                else if (simulatedSeconds >= 0f && lastSimSeconds >= 0f && simulatedSeconds > lastSimSeconds)
+                    step = Mathf.Min(simulatedSeconds - lastSimSeconds, 0.25f);
+                if (simulatedSeconds >= 0f) lastSimSeconds = simulatedSeconds;
+                elapsed += step;
+                lastFrame = Time.frameCount;
+            }
             var inverse = mapping.CellToWorld.inverse;
             var plane = new Plane(mapping.Normal, mapping.CellToWorld.MultiplyPoint3x4(new Vector3(0, 0, DisplayDepth)));
             Vector2 low = new(float.PositiveInfinity, float.PositiveInfinity), high = new(float.NegativeInfinity, float.NegativeInfinity);

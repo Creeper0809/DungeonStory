@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdffa0dfe41142aab45a01dd8bba7945, type: 3}
+  m_Name: decor_cave-waterfall
+  m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
+  id: decor:cave-waterfall
+  displayName: "\uB3D9\uAD74 \uC628\uCC9C \uD3ED\uD3EC"
+  buildCategory: "\uC7A5\uC2DD"
+  showInBuildMenu: 1
+  cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 2, y: 0}
+  portCells: []
+  layer: 2
+  support: 0
+  providesSupport: 0
+  blocksMovement: 0
+  requiresEnclosedRoom: 0
+  allowsWaterPlacement: 1
+  minimumSaleCondition: 0.8
+  buildSeconds: 1
+  materials:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 1
+  stages: []
+  buildConditions: []
+  features: []
+  productionStaffing: 0

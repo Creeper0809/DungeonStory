@@ -20,6 +20,8 @@ namespace DungeonStory.World.Presentation
             [SerializeField, Min(1)] private float pixelsPerCell = 64;
             [SerializeField] private Vector2 floorPixel;
             [SerializeField] private Vector2 mountOffset;
+            [SerializeField, Tooltip("Optional Z depth offset for backwall finishes and wall fixtures.")] private float depthOffset;
+            internal float DepthOffset => depthOffset;
             [SerializeField, Tooltip("Place floor-standing artwork on the same visible walking surface as its users.")] private bool alignToWalkSurface;
             internal bool AlignToWalkSurface => alignToWalkSurface;
             [SerializeField, Tooltip("Crop root position relative to each cultivation slot, in cells.")]
