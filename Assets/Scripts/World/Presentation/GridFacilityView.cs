@@ -1079,7 +1079,7 @@ namespace DungeonStory.World.Presentation
                         if (art.GroundSprite)
                         {
                             float pixels = art.GroundPixelsPerCell;
-                            var root = new Vector2(plot.Cell.X+.5f,plot.Cell.Y)+facilitySprites.CropRootOffset(facility.Definition.Id);
+                            var root = facilitySprites.CropRootPosition(facility.Definition.Id, plot.Cell);
                             root = new Vector2(Mathf.Round(root.x*pixels),Mathf.Round(root.y*pixels))/pixels;
                             cropSprites.Add(art.GroundSprite,root,1/pixels,.13f,Color.white,symbolToLocal);
                             continue;

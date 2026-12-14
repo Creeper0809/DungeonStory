@@ -16,22 +16,19 @@ MonoBehaviour:
   color: {r: 0.78431374, g: 0.5372549, b: 0.30588236, a: 1}
   accent: {r: 0.28235295, g: 0.63529414, b: 0.36078432, a: 1}
   groundSprite: {fileID: 21300000, guid: fdf008b2524091649883b54e388664ae, type: 3}
+  attachmentSprite: {fileID: 0}
+  attachmentPixelsPerCell: 64
+  attachmentAnchor: {x: 0.5, y: 0}
   cargoUnitsAtFull: 10
   carriedSprites: []
   groundHeight: 3.6
   groundTreeVariants:
-  - trunk: {fileID: -1942421590608224947, guid: e0b4224c90364ab44bb8656ac03acb52, type: 3}
-    crown: {fileID: -487917901869843721, guid: a21aed136bcc1d64683f5c73acfc3854, type: 3}
-  - trunk: {fileID: -2717421121210185053, guid: 27ea636440e5c8b479522833b7ae3754, type: 3}
-    crown: {fileID: -8854051636149253756, guid: 91256a2c15cdd3440828398d3c520e95, type: 3}
-  - trunk: {fileID: -5752285388024648315, guid: dfed7e1f508a32b4c8d86b06d745a612, type: 3}
-    crown: {fileID: -5816786392232782628, guid: 7f0a60a230ed9344fac8d60745102550, type: 3}
   - trunk: {fileID: 381290258573901853, guid: 081f564839adaf243a09fd0b4c8f9d74, type: 3}
     crown: {fileID: 7737597444141921925, guid: 9af9b807fa6a0c94fb999f693c0c5121, type: 3}
+  - trunk: {fileID: -2717421121210185053, guid: 27ea636440e5c8b479522833b7ae3754, type: 3}
+    crown: {fileID: -8854051636149253756, guid: 91256a2c15cdd3440828398d3c520e95, type: 3}
   - trunk: {fileID: -8472153026408135317, guid: afe6f5247d369ef4b86e445cc410db91, type: 3}
     crown: {fileID: 8200519042655128749, guid: 4b40d6d622bc3694188727ec0ea8b02c, type: 3}
-  - trunk: {fileID: 3000308628838796071, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
-    crown: {fileID: 2470313287790554845, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
-  - trunk: {fileID: 5178833059025537677, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
-    crown: {fileID: 8713142282959552717, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  - trunk: {fileID: -5752285388024648315, guid: dfed7e1f508a32b4c8d86b06d745a612, type: 3}
+    crown: {fileID: -5816786392232782628, guid: 7f0a60a230ed9344fac8d60745102550, type: 3}
   groundPixelsPerCell: 64

@@ -173,8 +173,34 @@ Shader "DungeonStory/World/LayeredCharacter"
                 lightCell.y += _LightCellOffsetY;
                 float boundaryX = lightCell.x;
                 bool boundarySurface = _WallSurface > .5 && (_WallSurface < 1.5 || abs(boundaryX-round(boundaryX)) <= _WallHalfWidth);
-                half3 color = boundarySurface ? DungeonBoundaryLightAtCell(tex.rgb*v.color.rgb, lightCell, false)
-                    : DungeonLightAtCell(tex.rgb*v.color.rgb, lightCell, light);
+                half3 baseRgb = tex.rgb * v.color.rgb;
+                half3 color = boundarySurface ? DungeonBoundaryLightAtCell(baseRgb, lightCell, false)
+                    : DungeonLightAtCell(baseRgb, lightCell, light);
+                if (_CharacterGeometry < .5 && _ItemGeometry < .5 && !boundarySurface && _UnlitArtwork < .5 && light.w < .5)
+                {
+                    // Outdoor foliage props (oak trees, terrace planters) shift naturally with the world season.
+                    half3 seasonalBase = DungeonSeasonalFoliage(baseRgb, lightCell, true);
+                    // Crisp snow dusting on upper sky-exposed outdoor canopy texels during winter/snow
+                    float snowCov = _DungeonSeasonTint.a;
+                    half3 baseS = sqrt(max(baseRgb, 0.0h));
+                    if (snowCov > .05 && (baseS.g - max(baseS.r, baseS.b)) > .02)
+                    {
+                        float a1 = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, v.uv + float2(0, _MainTex_TexelSize.y), 0).a;
+                        float a2 = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, v.uv + float2(0, _MainTex_TexelSize.y * 2.0), 0).a;
+                        float topCap = max(step(a1, .5), step(a2, .5) * .85);
+                        float h = frac(sin(dot(floor(lightCell * 32.0), float2(127.1, 311.7))) * 43758.5453);
+                        float mask = topCap * step(1.0 - snowCov, h * .55 + .45);
+                        half3 snowLin = h > .4 ? half3(.86h, .93h, .96h) : half3(.50h, .63h, .76h);
+                        seasonalBase = lerp(seasonalBase, snowLin, (half)(mask * saturate(snowCov * 1.25)));
+                    }
+                    color = DungeonLightAtCell(seasonalBase, lightCell, light);
+                }
+                if (_CharacterGeometry < .5 && _ItemGeometry < .5 && !boundarySurface && _UnlitArtwork < .5)
+                {
+                    float indoorMask, rawLevel;
+                    half roomAo = DungeonRoomAO(lightCell, indoorMask, rawLevel);
+                    color *= lerp(1.0h, roomAo, 0.65h);
+                }
                 if(_UnlitArtwork>.5)color=tex.rgb*v.color.rgb;
                 if (_SurfaceLighting > .5 && _DungeonLightEnabled > .5 && any(_DungeonSurfaceParams.xyz > 0))
                 {

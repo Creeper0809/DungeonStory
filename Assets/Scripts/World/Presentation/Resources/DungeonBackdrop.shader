@@ -11,6 +11,7 @@
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "DungeonLighting.hlsl"
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             TEXTURE2D(_Heights); SAMPLER(sampler_Heights);
             CBUFFER_START(UnityPerMaterial)
@@ -49,10 +50,11 @@
             half4 frag(Output v):SV_Target
             {
                 float2 uv=v.uv;
+                float2 ground=0;
                 if (_SeededClip > .5)
                 {
                     float column=(floor(v.local.x/_HeightLookup.z)+.5)*_HeightLookup.z;
-                    float2 ground=SAMPLE_TEXTURE2D_LOD(_Heights,sampler_Heights,
+                    ground=SAMPLE_TEXTURE2D_LOD(_Heights,sampler_Heights,
                         float2((column-_HeightLookup.x)*_HeightLookup.y,.5),0).rg;
                     clip(v.local.y-ground.x+_GroundInset);
                     if (_NativeLayer.y > 0)
@@ -79,7 +81,21 @@
                     }
                 }
                 half4 c=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,uv);
-                if (_SnowCoverage > .001 && c.a > .5 && c.g > c.r + .035 && c.g > c.b + .045 && c.g > .24)
+                if (c.a > .5)
+                {
+                    // Keep distant backdrop silhouettes cool and quiet (~8% seasonal foliage shift) so foreground trees & crops lead.
+                    half3 seasonal = DungeonSeasonalFoliage(c.rgb, v.local, true);
+                    c.rgb = lerp(c.rgb, seasonal, 0.08h);
+                    // Harmonize muted atmospheric distant forest layers with the active season
+                    half3 sTint = half3(1, 1, 1);
+                    if (_DungeonSeasonWeights.x > .01) sTint = lerp(sTint, half3(1.04h, 1.00h, 1.04h), (half)_DungeonSeasonWeights.x);
+                    if (_DungeonSeasonWeights.y > .01) sTint = lerp(sTint, half3(.95h, 1.04h, .97h), (half)_DungeonSeasonWeights.y);
+                    if (_DungeonSeasonWeights.z > .01) sTint = lerp(sTint, half3(1.16h, .96h, .78h), (half)_DungeonSeasonWeights.z);
+                    if (_DungeonSeasonWeights.w > .01) sTint = lerp(sTint, half3(.97h, 1.01h, 1.09h), (half)_DungeonSeasonWeights.w);
+                    c.rgb *= sTint;
+                }
+                half3 cs = sqrt(max(c.rgb, 0.0h));
+                if (_SnowCoverage > .001 && c.a > .5 && max(cs.g, cs.r) > .24)
                 {
                     // Dust upper sky-exposed foliage texels with crisp 2-tone snow scaled by _SnowCoverage.
                     float a1 = SAMPLE_TEXTURE2D_LOD(_MainTex, sampler_MainTex, uv + float2(0, _MainTex_TexelSize.y), 0).a;
@@ -90,12 +106,12 @@
                     float top3 = step(a3, .5);
                     float2 texPx = floor(uv / _MainTex_TexelSize.xy);
                     float n = frac(sin(dot(texPx, float2(127.1, 311.7))) * 43758.5453);
-                    float brightLeaf = saturate((c.g - .28) * 3.2);
+                    float brightLeaf = saturate((max(cs.g, cs.r) - .26) * 3.0);
                     float capMask = max(top1 * step(1.0 - _SnowCoverage, n * .65 + brightLeaf * .35),
                         top2 * step(1.0 - _SnowCoverage * .85, n * .45 + brightLeaf * .55));
                     float shdMask = top3 * step(1.0 - _SnowCoverage * .75, brightLeaf * .65 + n * .35) * (1.0 - capMask);
-                    half3 snowHi = half3(.933, .969, .984);
-                    half3 snowSh = half3(.714, .800, .878);
+                    half3 snowHi = half3(.86h, .93h, .96h);
+                    half3 snowSh = half3(.50h, .63h, .76h);
                     c.rgb = lerp(c.rgb, snowSh, shdMask * saturate(_SnowCoverage * 1.4));
                     c.rgb = lerp(c.rgb, snowHi, capMask * saturate(_SnowCoverage * 1.4));
                 }
@@ -108,7 +124,21 @@
                 }
                 half l=dot(c.rgb,half3(.2126,.7152,.0722));
                 c.rgb=lerp(l.xxx,c.rgb,_Haze.y);
-                c.rgb=lerp(c.rgb,_Sky.rgb,_Haze.x)*v.color.rgb;
+                c.rgb=lerp(c.rgb,_Sky.rgb,_Haze.x);
+                // Starbound-style inter-layer atmospheric valley mist along the lower band of each parallax layer
+                float depth01 = saturate(_Haze.x * 2.0);
+                if (depth01 > .01)
+                {
+                    float pxWorld = max(_NativeLayer.y * _MainTex_TexelSize.y, 0.0001);
+                    float altPx = (_SeededClip > .5 && _NativeLayer.y > 0)
+                        ? max(0.0, (v.local.y - ground.x) / pxWorld)
+                        : (uv.y * _MainTex_TexelSize.w);
+                    float mistHeightPx = max(55.0, (depth01 - 0.20) * 500.0);
+                    half mistBand = (half)pow(saturate(1.0 - altPx / mistHeightPx), 1.35);
+                    half3 mistSky = lerp(_Sky.rgb, half3(0.646h, 0.672h, 0.678h), 0.30h);
+                    c.rgb = lerp(c.rgb, mistSky, mistBand * (half)(0.46 * depth01));
+                }
+                c.rgb *= v.color.rgb;
                 c.a*=v.color.a;
                 if (_TopFade > 0)
                 {

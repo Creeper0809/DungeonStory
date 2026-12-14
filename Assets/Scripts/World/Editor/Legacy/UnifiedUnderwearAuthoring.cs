@@ -54,9 +54,9 @@ namespace DungeonStory.World.Editor
 
                 foreach (string species in new[] { "human", "beastfolk" })
                     foreach (string sex in new[] { "female", "male" })
-                        MergeStyle(Edit(Load<CharacterVisualStyleSO>(Root + "CharacterAppearance/" + species + "_" + sex + "_legacy128 style.asset")), underwear, bra);
+                        MergeStyle(Edit(Load<CharacterVisualStyleSO>(Root + "CharacterAppearance/" + species + "_" + sex + "_legacy128 style.asset")), underwear, bra, includeUpper: sex == "female");
                 foreach (string sex in new[] { "female", "male" })
-                    MergeStyle(Edit(Load<CharacterVisualStyleSO>(Root + "Slime/Style slime_adult-" + sex + ".asset")), underwear, bra);
+                    MergeStyle(Edit(Load<CharacterVisualStyleSO>(Root + "Slime/Style slime_adult-" + sex + ".asset")), underwear, bra, includeUpper: sex == "female");
 
                 var catalog = Edit(Load<CharacterAppearanceCatalogSO>("Assets/Scripts/World/Presentation/Resources/EquipmentAppearanceCatalog.asset"));
                 var appearances = Field(catalog, "appearances");
@@ -133,7 +133,7 @@ namespace DungeonStory.World.Editor
             finally { foreach (var edit in edits.Values) edit.Dispose(); }
         }
 
-        private static void MergeStyle(SerializedObject style, Object underwear, Object bra)
+        private static void MergeStyle(SerializedObject style, Object underwear, Object bra, bool includeUpper)
         {
             var outfits = Field(style, "outfits");
             int lower = -1, upper = -1;
@@ -147,23 +147,31 @@ namespace DungeonStory.World.Editor
             if (lower < 0) throw new InvalidDataException("Missing underwear outfit on " + style.targetObject.name);
             var target = Relative(outfits.GetArrayElementAtIndex(lower), "layers");
             if (target.arraySize == 0) throw new InvalidDataException("Missing underwear layers.");
-            for (int i = 0; i < target.arraySize; i++)
+            for (int i = target.arraySize - 1; i >= 0; i--)
             {
                 var key = Relative(target.GetArrayElementAtIndex(i), "wetSurface");
+                if (!includeUpper && key.stringValue == "upper")
+                {
+                    target.DeleteArrayElementAtIndex(i);
+                    continue;
+                }
                 if (string.IsNullOrEmpty(key.stringValue)) key.stringValue = "lower";
                 else if (key.stringValue != "lower" && key.stringValue != "upper")
                     throw new InvalidDataException("Conflicting authored underwear wet surface: " + key.stringValue);
             }
             if (upper >= 0)
             {
-                var source = Relative(outfits.GetArrayElementAtIndex(upper), "layers");
-                if (source.arraySize == 0) throw new InvalidDataException("Missing bra layers.");
-                var records = ReadRecords(source, LayerFields);
-                foreach (var record in records) record["wetSurface"] = "upper";
-                AppendRecords(target, records, LayerFields);
+                if (includeUpper)
+                {
+                    var source = Relative(outfits.GetArrayElementAtIndex(upper), "layers");
+                    if (source.arraySize == 0) throw new InvalidDataException("Missing bra layers.");
+                    var records = ReadRecords(source, LayerFields);
+                    foreach (var record in records) record["wetSurface"] = "upper";
+                    AppendRecords(target, records, LayerFields);
+                }
                 outfits.DeleteArrayElementAtIndex(upper);
             }
-            else
+            else if (includeUpper)
             {
                 bool foundUpper = false;
                 for (int i = 0; i < target.arraySize; i++) foundUpper |= Relative(target.GetArrayElementAtIndex(i), "wetSurface").stringValue == "upper";

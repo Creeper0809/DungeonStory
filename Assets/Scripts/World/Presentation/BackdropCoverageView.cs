@@ -59,6 +59,15 @@ namespace DungeonStory.World.Presentation
             material = new Material(shader) { name = "Continuous distant landscape" };
             material.SetColor("_Sky", art.SkyColor);
             material.SetVector("_Landscape", new Vector4(pixel, horizon, cellWidth * 32, cellWidth * 64));
+            var clouds = Resources.Load<Texture2D>("DungeonClouds");
+            if (clouds)
+            {
+                clouds.wrapModeU = TextureWrapMode.Repeat;
+                clouds.wrapModeV = TextureWrapMode.Clamp;
+                clouds.filterMode = FilterMode.Point;
+                material.SetTexture("_Clouds", clouds);
+                material.SetFloat("_HasClouds", 1);
+            }
             if (art.BackdropTrees)
             {
                 if (art.BackdropTrees.GroundTreeVariantCount == 0 || !float.IsFinite(art.BackdropTreeSpacingCells) || art.BackdropTreeSpacingCells <= 0)

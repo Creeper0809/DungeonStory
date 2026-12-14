@@ -39,7 +39,13 @@ namespace DungeonStory.World.Presentation
             return false;
         }
         private DungeonLightingView lighting;
+        private FacilityAmbientHaloView ambientHalos;
+        private FacilityAmbientMotionView ambientMotion;
+        private static readonly int AmbientTimeId = Shader.PropertyToID("_DungeonAmbientTime");
+        private static readonly int SeasonWeightsId = Shader.PropertyToID("_DungeonSeasonWeights");
+        private static readonly int SeasonTintId = Shader.PropertyToID("_DungeonSeasonTint");
         private DungeonAtmosphereView atmosphere;
+        private OutdoorAmbientLifeView outdoorLife;
         private DungeonWaterView water;
         private SurfaceDetailView surfaceDetails;
         private SurfaceSceneryView scenery;
@@ -121,7 +127,16 @@ namespace DungeonStory.World.Presentation
             scenery = new SurfaceSceneryView(terrainRoot.transform, grid, mapping, palette, world.Liquids);
             undergroundScenery=new UndergroundSceneryView(terrainRoot.transform,world,mapping,palette);
             if (weatherHost != null) lighting = new DungeonLightingView(weatherHost, grid, world.Environment, mapping, palette);
-            if (weatherHost != null) atmosphere = new DungeonAtmosphereView(weatherHost, terrainRoot.transform, mapping, palette, lighting.Sky);
+            ambientHalos = new FacilityAmbientHaloView(terrainRoot.transform);
+            ambientHalos.Sync(world.Facilities, grid, mapping);
+            ambientMotion = new FacilityAmbientMotionView(terrainRoot.transform);
+            ambientMotion.Sync(world.Facilities, grid, mapping);
+            Shader.SetGlobalFloat(AmbientTimeId, (float)world.Facilities.SimulatedSeconds);
+            if (weatherHost != null)
+            {
+                atmosphere = new DungeonAtmosphereView(weatherHost, terrainRoot.transform, mapping, palette, lighting.Sky);
+                outdoorLife = new OutdoorAmbientLifeView(terrainRoot.transform, grid, mapping, palette);
+            }
             if (world.Liquids != null) water = new DungeonWaterView(terrainRoot.transform, grid, mapping, world.Liquids,
                 world.SurfacePrecipitation, palette, scenerySeed);
             if (weatherHost != null)
@@ -204,7 +219,10 @@ namespace DungeonStory.World.Presentation
             changeObserver = null;
             explorationView?.Dispose(); explorationView = null;
             lighting?.Dispose(); lighting = null;
+            ambientHalos?.Dispose(); ambientHalos = null;
+            ambientMotion?.Dispose(); ambientMotion = null;
             atmosphere?.Dispose(); atmosphere = null;
+            outdoorLife?.Dispose(); outdoorLife = null;
             terrain?.Dispose();
             water?.Dispose(); water = null;
             surfaceDetails?.Dispose(); surfaceDetails = null;
@@ -318,10 +336,20 @@ namespace DungeonStory.World.Presentation
                 undergroundScenery?.Refresh();
             }
             Particles?.Tick(weatherHost!=null && weatherHost.HomePresentationVisible);
+            if (world != null)
+            {
+                Shader.SetGlobalFloat(AmbientTimeId, (float)world.Facilities.SimulatedSeconds);
+                ambientHalos?.Sync(world.Facilities, grid, coordinates);
+                ambientMotion?.Sync(world.Facilities, grid, coordinates);
+            }
             if (terrain != null)
             {
                 var time = world.Calendar;
-                terrain.ShowDaylight((time.Enabled ? time.Daylight : 1) * world.Weather.LightMultiplier);
+                ResolveSeasonVisuals(time.Enabled ? time.SeasonId : null, world.Weather, water?.BackdropSnowCoverage ?? 0f,
+                    out var seasonWeights, out var seasonSkyTint, out var snowCoverage);
+                Shader.SetGlobalVector(SeasonWeightsId, seasonWeights);
+                Shader.SetGlobalVector(SeasonTintId, new Vector4(seasonSkyTint.r, seasonSkyTint.g, seasonSkyTint.b, snowCoverage));
+                terrain.ShowDaylight((time.Enabled ? time.Daylight : 1) * world.Weather.LightMultiplier, seasonSkyTint);
                 if (changedCells.Count != 0)
                 {
                     terrain.RefreshCells(changedCells);
@@ -342,8 +370,10 @@ namespace DungeonStory.World.Presentation
                     water?.Refresh();
                     terrain.RefreshWetBanks();
                     naturalSites?.Refresh();
-                    terrain.ShowWeather(world.Weather, weatherHost.WorldCamera, weatherHost.SimulationSpeed, water);
-                    water?.Show(time.Enabled ? time.Daylight : 1, weatherHost.SimulationSpeed);
+                    terrain.ShowWeather(world.Weather, weatherHost.WorldCamera, weatherHost.SimulationSpeed, water,
+                        (float)world.Facilities.SimulatedSeconds, snowCoverage);
+                    outdoorLife?.Show(time.Enabled ? time.Daylight : 1f, world.Weather.Intensity, true);
+                    water?.Show(time.Enabled ? time.Daylight : 1, weatherHost.SimulationSpeed, (float)world.Facilities.SimulatedSeconds);
                 }
                 else if (weatherHost == null) { water?.Refresh(); terrain.RefreshWetBanks(); naturalSites?.Refresh(); }
             }
@@ -564,6 +594,41 @@ namespace DungeonStory.World.Presentation
                 if (chunk.Boundaries != null) chunk.Boundaries.gameObject.SetActive(show && mapToolsVisible);
             }
         }
+        private static void ResolveSeasonVisuals(string seasonId, DungeonStory.World.Environment.WeatherReading weather,
+            float backdropSnow, out Vector4 weights, out Color skyTint, out float snowCoverage)
+        {
+            weights = Vector4.zero;
+            skyTint = Color.white;
+            if (!string.IsNullOrEmpty(seasonId))
+            {
+                switch (seasonId.ToLowerInvariant())
+                {
+                    case "spring":
+                        weights = new Vector4(1f, 0f, 0f, 0f);
+                        skyTint = new Color(1.06f, 1.04f, 1.08f, 1f);
+                        break;
+                    case "summer":
+                        weights = new Vector4(0f, 1f, 0f, 0f);
+                        skyTint = new Color(0.94f, 1.08f, 1.14f, 1f);
+                        break;
+                    case "autumn":
+                    case "fall":
+                        weights = new Vector4(0f, 0f, 1f, 0f);
+                        skyTint = new Color(1.18f, 0.94f, 0.78f, 1f);
+                        break;
+                    case "winter":
+                        weights = new Vector4(0f, 0f, 0f, 1f);
+                        skyTint = new Color(0.90f, 0.96f, 1.08f, 1f);
+                        break;
+                }
+            }
+            if (weather.Kind == DungeonStory.World.Environment.WeatherKind.Rain && weather.Intensity > 0f)
+                skyTint = Color.Lerp(skyTint, new Color(0.74f, 0.80f, 0.90f, 1f), Mathf.Clamp01(weather.Intensity) * 0.65f);
+            else if (weather.Kind == DungeonStory.World.Environment.WeatherKind.Snow && weather.Intensity > 0f)
+                skyTint = Color.Lerp(skyTint, new Color(0.92f, 0.96f, 1.04f, 1f), Mathf.Clamp01(weather.Intensity) * 0.60f);
+            snowCoverage = Mathf.Clamp01(Mathf.Max(backdropSnow, weights.w * 0.48f));
+        }
+
         private void OnDestroy() => Unbind();
     }
 }

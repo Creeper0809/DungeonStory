@@ -55,6 +55,14 @@ bool DungeonSurfaceOwner(float2 p,out float2 owner)
     owner.y=above.y+.01;
     return true;
 }
+bool DungeonCellIsVisibleFloorSlab(int2 cell)
+{
+    DungeonVisibilityCell c=DungeonReadVisibilityCell(cell);
+    if(c.known>.5)return true;
+    if(c.open>.5)return false;
+    DungeonVisibilityCell above=DungeonReadVisibilityCell(cell+int2(0,1));
+    return above.known>.5 && above.lip>0;
+}
 // One surface rule for playable cells and generated scenery. The storage adapter above
 // is the only place which distinguishes them. Walls gate light from both directions.
 float DungeonSurfaceVisibility(float2 p,out half3 incident)
@@ -77,7 +85,11 @@ float DungeonSurfaceVisibility(float2 p,out half3 incident)
             int2 nearCell=cell+int2(x,y);
             DungeonVisibilityCell near=DungeonReadVisibilityCell(nearCell);
             if(near.known>.5)continue;
-            if(y<0 && DungeonReadVisibilityCell(nearCell+int2(0,1)).lip>0)continue;
+            // Solid slabs beneath a visible floor lip (below or beside a stepped room/basin)
+            // render as lit floor trim, not dark unexplored void.
+            if(y<=0 && DungeonCellIsVisibleFloorSlab(nearCell))continue;
+            // Never leak corner darkness diagonally past two visible/floor-lipped cardinal neighbors.
+            if(x!=0 && y<0 && DungeonCellIsVisibleFloorSlab(cell+int2(x,0)) && DungeonCellIsVisibleFloorSlab(cell+int2(0,y)))continue;
             float2 delta=max(max(nearCell-p,p-nearCell-1),0);
             distanceToDark=min(distanceToDark,length(delta));
         }

@@ -127,6 +127,9 @@ namespace DungeonStory.World.Presentation
             internal Vector2 MotionUp;
             internal Vector2 MotionTarget;
             internal bool PoseAnchored;
+            internal Vector3 BaseRight, BaseUp;
+            internal float ShadowHopFactor;
+            internal CharacterWalkBounce.State WalkBounce;
         }
         private readonly struct CarriedVisual
         {
@@ -446,18 +449,44 @@ namespace DungeonStory.World.Presentation
                     figure.PendingLanding=false;figure.ShadowVisible=!figure.WasAirborne;
                 }
                 var origin=figure.TargetOrigin+mapping.MultiplyVector(offset);
+                bool canBounce = pixelWalkEnabled && !figure.Swimming && !figure.WasAirborne && !figure.PendingLanding
+                    && figure.MotionUp.y > 0.5f && Mathf.Abs(figure.MotionUp.x) < 0.25f;
+                bool canBreathe = !figure.Swimming && !figure.WasAirborne && !figure.PendingLanding
+                    && figure.MotionUp.y > 0.5f && Mathf.Abs(figure.MotionUp.x) < 0.25f;
+                CharacterWalkBounce.Evaluate(
+                    ref figure.WalkBounce,
+                    figure.MotionTarget + offset,
+                    figure.Motion.Direction(now),
+                    canBounce,
+                    canBreathe,
+                    now,
+                    stepLength,
+                    out float hopCells,
+                    out float tiltRad,
+                    out float scaleX,
+                    out float scaleY,
+                    out float shadowFactor);
+                figure.ShadowHopFactor = shadowFactor;
+                figure.WalkTranslation = figure.MotionUp * hopCells;
+                CharacterWalkBounce.ApplyFootPivot(
+                    origin, figure.BaseRight, figure.BaseUp, GridActorSymbols.PivotHeight,
+                    hopCells, tiltRad, scaleX, scaleY,
+                    out var finalOrigin, out var finalRight, out var finalUp);
                 var previousWindows=figure.PassageWindows;
                 ApplyPassageClip(figure,ref poses[i],now);
                 if(previousWindows!=figure.PassageWindows)posesDirty=true;
-                if(poses[i].Origin==origin)continue;
-                poses[i].Origin=origin; posesDirty=true;
+                if(poses[i].Origin==finalOrigin && poses[i].Right==finalRight && poses[i].Up==finalUp)continue;
+                poses[i].Origin=finalOrigin; poses[i].Right=finalRight; poses[i].Up=finalUp; posesDirty=true;
             }
             contactShadows.Begin(); carriedItems.Begin();
             for(int i=0;i<drawingCount;i++)
             {
                 var figure=drawing[i];
                 if(figure.ShadowVisible)
-                    contactShadows.Add(mapping,figure.ShadowFoot+figure.DisplayOffset,figure.ShadowSize,(byte)(contactShadowOpacity*figure.PassageOpacity));
+                {
+                    float sf = figure.ShadowHopFactor > 0f ? figure.ShadowHopFactor : 1f;
+                    contactShadows.Add(mapping, figure.ShadowFoot + figure.DisplayOffset, figure.ShadowSize * sf, (byte)(contactShadowOpacity * figure.PassageOpacity * sf));
+                }
             }
             for(int i=0;i<cargo.Count;i++)
             {
@@ -538,21 +567,24 @@ namespace DungeonStory.World.Presentation
             if (!float.IsFinite(nativeAxisMultiplier) || nativeAxisMultiplier <= 0)
                 throw new ArgumentOutOfRangeException(nameof(nativeAxisMultiplier));
             if (string.IsNullOrEmpty(actor)) throw new ArgumentException("Missing displayed character.");
-            if (!figures.TryGetValue(actor, out var figure)) figures.Add(actor, figure = new Figure { Actor=actor, WetRow=clothingWetness.Allocate() });
-            figure.Seen = generation;
-            if (passageWindows is Vector4 entrance)
+            if (!figures.TryGetValue(actor, out var figure))
             {
-                figure.PassageWindows = figure.PassageFullWindows = entrance;
-                figure.PassageExitAt = double.PositiveInfinity;
+                figure = new Figure { Actor = actor, WetRow = clothingWetness.Allocate(), ShadowHopFactor = 1f };
+                figure.WalkBounce.Reset(actor);
+                figures.Add(actor, figure);
             }
+            figure.Seen = generation;
+            bool onOpenStair = passageWindows.HasValue;
+            // Open staircases keep characters 100% visible along the wooden treads without recessed tunnel slicing/fading.
+            figure.PassageWindows = null;
+            figure.PassageExitAt = double.PositiveInfinity;
             figure.PassageSpeed = poseSpeed;
             bool forcedMoving=world.Construction.Workforce.TryReadMotion(actor,out var forcedWorker) && forcedWorker.Active ||
                 world.Shops.TryReadMotion(actor,out var forcedCustomer) && forcedCustomer.Active ||
                 world.Defense.TryReadMotion(actor,out var forcedInvader) && forcedInvader.Active;
             if(forcedMoving){groundContact=false;poseSpeed=0;flightLanding=null;figure.FlightLanding=null;}
-            figure.PassageOpacity = Mathf.Clamp01(passageOpacity);
-            tint.a = (byte)Mathf.RoundToInt(tint.a*figure.PassageOpacity);
-            groundContact &= figure.PassageOpacity >= 1 && !figure.PassageWindows.HasValue;
+            figure.PassageOpacity = 1f;
+            groundContact &= !onOpenStair;
             lastDrawFrame = Time.frameCount; lastDrawStep = world.Facilities.SimulatedSeconds;
             world.Appearance.TryRead(actor, out var appearance);
             var wetProfile=composer.Wetness(appearance);
@@ -561,7 +593,8 @@ namespace DungeonStory.World.Presentation
                 figure.WetProfile=wetProfile;
                 figure.WetRefreshSeconds=wetProfile?wetProfile.RefreshSeconds:1f/30;
             }
-            figure.WeatherCell=new DungeonStory.World.Spatial.CellCoord(Mathf.FloorToInt(center.x),Mathf.FloorToInt(center.y));
+            // Lift by cutaway floor offset so standing actors on outdoor terraces/floors sample their true logical cell.
+            figure.WeatherCell=new DungeonStory.World.Spatial.CellCoord(Mathf.FloorToInt(center.x),Mathf.FloorToInt(center.y+.25f));
             var equipment=world.EquipmentQuery.ReadLoadout(actor);
             var visualStyle = composer.Style(appearance);
             Vector4 wet;
@@ -666,7 +699,7 @@ namespace DungeonStory.World.Presentation
                 if (Mathf.Abs(movement.x)>.001f) right.x=Mathf.Abs(right.x)*Mathf.Sign(movement.x);
             }
             if(forcedMoving)ResetWalk(figure);
-            var walk = forcedMoving ? Vector3.zero : WalkOffset(figure, motionCenter, right, up);
+            var walk = Vector3.zero;
             figure.CarriedItemPosition = center + right*(carriedItemPixelOffset.x*figure.PixelSize) +
                 up*(carriedItemPixelOffset.y*figure.PixelSize-GridActorSymbols.PivotHeight) + figure.WalkTranslation;
             figure.MouthPosition = center + up * (figure.SwimBodyBottom + figure.SwimBodyHeight * (visualStyle?.MouthHeight ?? .75f)) +
@@ -683,10 +716,13 @@ namespace DungeonStory.World.Presentation
                 LiquidMotion=new Vector4((float)figure.LastMotionStep,(StringComparer.Ordinal.GetHashCode(actor)&1023)/1024f,meal.x,meal.y), DigestionRegion=stomach, Swim=swimming && plan.NativePixelScale?new Vector4(figure.SwimBodyBottom,1/Mathf.Max(.001f,figure.SwimBodyHeight),figure.PixelSize,0):Vector4.zero };
             // Authored furniture exposes the head-side region: x <= edge, y >= surface.
             // Evaluate in cell coordinates even when the whole grid is transformed.
-            if(swimming)
+            // Translucent water renders in front of characters (z = -0.312), so let submerged bodies stay softly
+            // visible underwater, while clipping cleanly at the solid basin floor below so legs/tails never poke through floors.
+            if (swimming && water != null)
             {
-                pose.ClipPlane=verticalPlane;
-                pose.ClipPlane.w-=swimSurface;
+                float floorY = water.WaterFloorSurface(figure.SwimMotion.Cell);
+                pose.ClipPlane = verticalPlane;
+                pose.ClipPlane.w -= floorY;
             }
             if (visibleCorner is Vector2 corner)
             {
@@ -703,6 +739,8 @@ namespace DungeonStory.World.Presentation
                 pose.CoverPlaneY=-verticalPlane;pose.CoverPlaneY.w+=cover.y;
             }
             figure.TargetOrigin=pose.Origin;
+            figure.BaseRight=pose.Right;
+            figure.BaseUp=pose.Up;
             // Compare final snapped positions, not a raw target against last frame's display.
             // A redraw at the same source pixel must not force a complete vertex upload.
             figure.DisplayOffset=figure.Motion.Offset(motionSeconds,0)+figure.PoseMotion.Offset(motionSeconds);
