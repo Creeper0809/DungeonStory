@@ -1,0 +1,612 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3415d0a4ffd2b64baf1d71dcda6879e, type: 3}
+  m_Name: WorldAudioCatalog
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.WorldAudioCatalogSO
+  entries:
+  - id: music:peaceful_day
+    bus: 4
+    clips:
+    - {fileID: 8300000, guid: b04e110b92ab486419111489a04db27b, type: 3}
+    volume: 0.36
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 200
+  - id: music:night_dungeon
+    bus: 4
+    clips:
+    - {fileID: 8300000, guid: b04e110b92ab486419111489a04db27b, type: 3}
+    volume: 0.32
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 200
+  - id: music:raid_tension
+    bus: 4
+    clips:
+    - {fileID: 8300000, guid: c52ed89c587a7c445b441e2afd0f4d77, type: 3}
+    volume: 0.42
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 1
+    priority: 195
+  - id: ambient:day_breeze
+    bus: 0
+    clips:
+    - {fileID: 8300000, guid: dd33d13366150a64f8b2f108ec280eeb, type: 3}
+    volume: 0.2
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 1
+    priority: 180
+  - id: ambient:night_crickets
+    bus: 0
+    clips:
+    - {fileID: 8300000, guid: 7970efdda82a4514eabd6e771d37cd5f, type: 3}
+    volume: 0.18
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 1
+    priority: 180
+  - id: ambient:rain_exterior
+    bus: 0
+    clips:
+    - {fileID: 8300000, guid: c8c123d7c6adb44428b15ed1148e2445, type: 3}
+    volume: 0.22
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 1
+    priority: 170
+  - id: ambient:rain_interior
+    bus: 0
+    clips:
+    - {fileID: 8300000, guid: 4b1dc320d2907864ba4ac6a51a6dfb4b, type: 3}
+    volume: 0.2
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 1
+    priority: 170
+  - id: ambient:hotspring_waterfall
+    bus: 0
+    clips:
+    - {fileID: 8300000, guid: 5aa1b8528c52acd4db1ac37b6d622a93, type: 3}
+    volume: 0.18
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 18
+    maxZoomOrthoSize: 18
+    loop: 1
+    priority: 175
+  - id: ambient:hearth_fire
+    bus: 0
+    clips:
+    - {fileID: 8300000, guid: e08d55ad287818246a81840120ec1064, type: 3}
+    volume: 0.22
+    pitchMin: 1
+    pitchMax: 1
+    cooldownSeconds: 0
+    maxConcurrent: 1
+    maxCameraDistanceCells: 14
+    maxZoomOrthoSize: 14
+    loop: 1
+    priority: 175
+  - id: world:build_hammer
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: c7098d29cc4213946998b53e1d4a127c, type: 3}
+    - {fileID: 8300000, guid: 1e3a84923233de142a8f600f608c2721, type: 3}
+    - {fileID: 8300000, guid: e186b8579a54fa14fb1f9d726382ac84, type: 3}
+    volume: 0.42
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.14
+    maxConcurrent: 3
+    maxCameraDistanceCells: 24
+    maxZoomOrthoSize: 18
+    loop: 0
+    priority: 120
+  - id: world:build_saw
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 05ae305c6e8d94649ba21cc3ced2b2ef, type: 3}
+    - {fileID: 8300000, guid: b9e4ba6f8aeea8f4698af6eb1e35a930, type: 3}
+    volume: 0.36
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.35
+    maxConcurrent: 2
+    maxCameraDistanceCells: 22
+    maxZoomOrthoSize: 16
+    loop: 0
+    priority: 122
+  - id: world:build_complete
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: dd3bc8b218d6b6e42ab77b121d733152, type: 3}
+    - {fileID: 8300000, guid: e76225428198112438c562f581a10dc8, type: 3}
+    volume: 0.5
+    pitchMin: 0.95
+    pitchMax: 1.04
+    cooldownSeconds: 0.1
+    maxConcurrent: 3
+    maxCameraDistanceCells: 28
+    maxZoomOrthoSize: 22
+    loop: 0
+    priority: 105
+  - id: world:chop_wood
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 6b9395b76c238d549aef5c40a56bb3e4, type: 3}
+    - {fileID: 8300000, guid: e5bf81f1cab04bd489c7d8f8fb245bfc, type: 3}
+    - {fileID: 8300000, guid: 056ad45bd486b8b45b86d2ce06b2f3f8, type: 3}
+    volume: 0.46
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.16
+    maxConcurrent: 3
+    maxCameraDistanceCells: 24
+    maxZoomOrthoSize: 18
+    loop: 0
+    priority: 120
+  - id: world:mine_stone
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: bb027152fa691fc4d92b99687f7be05e, type: 3}
+    - {fileID: 8300000, guid: c4d5354066165a144b6f1a84ba733710, type: 3}
+    - {fileID: 8300000, guid: 924cff72986363142b48e9c0c879c82a, type: 3}
+    - {fileID: 8300000, guid: 24a8a39572d52e3499b8c1d3263e2726, type: 3}
+    volume: 0.4
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldownSeconds: 0.14
+    maxConcurrent: 3
+    maxCameraDistanceCells: 24
+    maxZoomOrthoSize: 18
+    loop: 0
+    priority: 118
+  - id: world:door_open
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 2a83c425f5c42d04a84834c8b77e67d5, type: 3}
+    - {fileID: 8300000, guid: 1e253106f38688144a020b633eb2e6b6, type: 3}
+    volume: 0.44
+    pitchMin: 0.96
+    pitchMax: 1.04
+    cooldownSeconds: 0.14
+    maxConcurrent: 3
+    maxCameraDistanceCells: 22
+    maxZoomOrthoSize: 16
+    loop: 0
+    priority: 125
+  - id: world:door_close
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 2a83c425f5c42d04a84834c8b77e67d5, type: 3}
+    - {fileID: 8300000, guid: 1e253106f38688144a020b633eb2e6b6, type: 3}
+    volume: 0.4
+    pitchMin: 0.85
+    pitchMax: 0.92
+    cooldownSeconds: 0.14
+    maxConcurrent: 3
+    maxCameraDistanceCells: 22
+    maxZoomOrthoSize: 16
+    loop: 0
+    priority: 125
+  - id: world:crop_till
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: aceff53395e7dcf4a9a979f925041567, type: 3}
+    - {fileID: 8300000, guid: 060b60912c22ae744bfd0aadb46c5ed6, type: 3}
+    volume: 0.38
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.16
+    maxConcurrent: 2
+    maxCameraDistanceCells: 18
+    maxZoomOrthoSize: 14
+    loop: 0
+    priority: 140
+  - id: world:crop_sow
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 75ec3d3a8399ddb4fb764b154a6ac1ec, type: 3}
+    - {fileID: 8300000, guid: c687891da033be44587e86f091be775b, type: 3}
+    - {fileID: 8300000, guid: 83a0ef7c342852b4080bc92f0a3b5a99, type: 3}
+    - {fileID: 8300000, guid: 9f59c2d91af83144bb9fac671bce1d00, type: 3}
+    volume: 0.36
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.16
+    maxConcurrent: 2
+    maxCameraDistanceCells: 18
+    maxZoomOrthoSize: 14
+    loop: 0
+    priority: 140
+  - id: world:crop_water
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 5f6a6775a210999429759df92a713ffb, type: 3}
+    volume: 0.34
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.18
+    maxConcurrent: 2
+    maxCameraDistanceCells: 18
+    maxZoomOrthoSize: 14
+    loop: 0
+    priority: 140
+  - id: world:crop_harvest
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 245dc6d38768adc4dab8d17dfcba3ab0, type: 3}
+    - {fileID: 8300000, guid: 4847fdc67e200d848ad28c28417219ae, type: 3}
+    - {fileID: 8300000, guid: f74f466e5b91b864e9c91a8a4a18db0a, type: 3}
+    volume: 0.4
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.16
+    maxConcurrent: 2
+    maxCameraDistanceCells: 20
+    maxZoomOrthoSize: 15
+    loop: 0
+    priority: 132
+  - id: combat:melee_hit
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 53d97693c12eb954db9275c31ea8a8fd, type: 3}
+    - {fileID: 8300000, guid: ecdda5fb599f29241897fe6b75551933, type: 3}
+    volume: 0.56
+    pitchMin: 0.93
+    pitchMax: 1.07
+    cooldownSeconds: 0.08
+    maxConcurrent: 4
+    maxCameraDistanceCells: 28
+    maxZoomOrthoSize: 24
+    loop: 0
+    priority: 90
+  - id: combat:ranged_shot
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: e65dab94abe978b4eb39508ad7bbbbca, type: 3}
+    - {fileID: 8300000, guid: 064777bddeb7e5f479cb60c2ece4a8ab, type: 3}
+    volume: 0.52
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.09
+    maxConcurrent: 3
+    maxCameraDistanceCells: 28
+    maxZoomOrthoSize: 24
+    loop: 0
+    priority: 96
+  - id: combat:arcane_cast
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: e034e323dca3c0e4dbd63244c413e703, type: 3}
+    volume: 0.52
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.12
+    maxConcurrent: 3
+    maxCameraDistanceCells: 28
+    maxZoomOrthoSize: 24
+    loop: 0
+    priority: 95
+  - id: trap:spikes
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: ecdda5fb599f29241897fe6b75551933, type: 3}
+    - {fileID: 8300000, guid: 172a4e4eff1a49448b55ccc275099dfe, type: 3}
+    volume: 0.56
+    pitchMin: 0.93
+    pitchMax: 1.07
+    cooldownSeconds: 0.1
+    maxConcurrent: 3
+    maxCameraDistanceCells: 26
+    maxZoomOrthoSize: 22
+    loop: 0
+    priority: 92
+  - id: trap:knockback
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: c95b104de8d78aa4da556904efc8a663, type: 3}
+    volume: 0.58
+    pitchMin: 0.92
+    pitchMax: 1.06
+    cooldownSeconds: 0.11
+    maxConcurrent: 3
+    maxCameraDistanceCells: 28
+    maxZoomOrthoSize: 22
+    loop: 0
+    priority: 90
+  - id: trap:sawblade
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: b85ff74dc27767547955249dfab982c4, type: 3}
+    volume: 0.5
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.16
+    maxConcurrent: 2
+    maxCameraDistanceCells: 24
+    maxZoomOrthoSize: 20
+    loop: 0
+    priority: 94
+  - id: trap:slime_splash
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 10e37f755e89cfb44a689880c824d693, type: 3}
+    volume: 0.48
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.14
+    maxConcurrent: 2
+    maxCameraDistanceCells: 22
+    maxZoomOrthoSize: 18
+    loop: 0
+    priority: 98
+  - id: life:footstep_wood
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: b86e0cdb133c5f94b98681f0793b3a58, type: 3}
+    volume: 0.22
+    pitchMin: 0.93
+    pitchMax: 1.07
+    cooldownSeconds: 0.18
+    maxConcurrent: 2
+    maxCameraDistanceCells: 13
+    maxZoomOrthoSize: 9
+    loop: 0
+    priority: 180
+  - id: life:footstep_stone
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: bf43be4b2adaa8c43a981aec87b22c28, type: 3}
+    volume: 0.22
+    pitchMin: 0.93
+    pitchMax: 1.07
+    cooldownSeconds: 0.18
+    maxConcurrent: 2
+    maxCameraDistanceCells: 13
+    maxZoomOrthoSize: 9
+    loop: 0
+    priority: 180
+  - id: life:footstep_grass
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 0dd71b1b9ef5a6d498df950b902bb70b, type: 3}
+    volume: 0.2
+    pitchMin: 0.93
+    pitchMax: 1.07
+    cooldownSeconds: 0.18
+    maxConcurrent: 2
+    maxCameraDistanceCells: 13
+    maxZoomOrthoSize: 9
+    loop: 0
+    priority: 180
+  - id: life:footstep_snow
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 3fedbb52fe884d946baa3a449a0c480c, type: 3}
+    - {fileID: 8300000, guid: 1ce1b84bbf9349f4499bb0a814d8e831, type: 3}
+    volume: 0.22
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.18
+    maxConcurrent: 2
+    maxCameraDistanceCells: 13
+    maxZoomOrthoSize: 9
+    loop: 0
+    priority: 180
+  - id: life:eat_meal
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 583ace34ed5b8454fbeb00454a4e007c, type: 3}
+    volume: 0.34
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.24
+    maxConcurrent: 2
+    maxCameraDistanceCells: 15
+    maxZoomOrthoSize: 11
+    loop: 0
+    priority: 160
+  - id: life:craft_anvil
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: e65dab94abe978b4eb39508ad7bbbbca, type: 3}
+    - {fileID: 8300000, guid: 58b8508cf01f9504fb4604933ad70850, type: 3}
+    volume: 0.46
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.18
+    maxConcurrent: 2
+    maxCameraDistanceCells: 20
+    maxZoomOrthoSize: 14
+    loop: 0
+    priority: 125
+  - id: life:research_page
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: c459db6f00296a74aa3e13f13ed2118d, type: 3}
+    - {fileID: 8300000, guid: edcd8689eab18054089d355c7fbf64a5, type: 3}
+    volume: 0.34
+    pitchMin: 0.96
+    pitchMax: 1.04
+    cooldownSeconds: 0.24
+    maxConcurrent: 2
+    maxCameraDistanceCells: 15
+    maxZoomOrthoSize: 11
+    loop: 0
+    priority: 165
+  - id: life:coin_trade
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 04f511c0bfbb08046b80d4f65853e572, type: 3}
+    volume: 0.44
+    pitchMin: 0.96
+    pitchMax: 1.04
+    cooldownSeconds: 0.16
+    maxConcurrent: 2
+    maxCameraDistanceCells: 18
+    maxZoomOrthoSize: 14
+    loop: 0
+    priority: 130
+  - id: life:water_splash
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: 5f6a6775a210999429759df92a713ffb, type: 3}
+    volume: 0.3
+    pitchMin: 0.94
+    pitchMax: 1.06
+    cooldownSeconds: 0.22
+    maxConcurrent: 2
+    maxCameraDistanceCells: 16
+    maxZoomOrthoSize: 12
+    loop: 0
+    priority: 145
+  - id: life:water_drip
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: e002c907bb8cc384988c78585ec21097, type: 3}
+    - {fileID: 8300000, guid: 8a015520fcf4fc9458a2229491c07453, type: 3}
+    volume: 0.24
+    pitchMin: 0.9
+    pitchMax: 1.12
+    cooldownSeconds: 1.5
+    maxConcurrent: 2
+    maxCameraDistanceCells: 16
+    maxZoomOrthoSize: 13
+    loop: 0
+    priority: 165
+  - id: ui:click
+    bus: 3
+    clips:
+    - {fileID: 8300000, guid: 65b77961dba35d14b8b816a3d6e71b8e, type: 3}
+    volume: 0.4
+    pitchMin: 0.97
+    pitchMax: 1.03
+    cooldownSeconds: 0.05
+    maxConcurrent: 2
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 64
+  - id: ui:confirm
+    bus: 3
+    clips:
+    - {fileID: 8300000, guid: 345cb6e49b500e94db66a40574663e34, type: 3}
+    volume: 0.44
+    pitchMin: 0.98
+    pitchMax: 1.02
+    cooldownSeconds: 0.06
+    maxConcurrent: 2
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 64
+  - id: ui:cancel
+    bus: 3
+    clips:
+    - {fileID: 8300000, guid: 95a50c44ffdd7e0479dc03beb4af332c, type: 3}
+    volume: 0.4
+    pitchMin: 0.98
+    pitchMax: 1.02
+    cooldownSeconds: 0.06
+    maxConcurrent: 2
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 64
+  - id: ui:error
+    bus: 3
+    clips:
+    - {fileID: 8300000, guid: 50f4eb082bc4c6a419329092d5b3f465, type: 3}
+    volume: 0.44
+    pitchMin: 0.98
+    pitchMax: 1.02
+    cooldownSeconds: 0.12
+    maxConcurrent: 2
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 60
+  - id: ui:place_facility
+    bus: 1
+    clips:
+    - {fileID: 8300000, guid: dd3bc8b218d6b6e42ab77b121d733152, type: 3}
+    - {fileID: 8300000, guid: e76225428198112438c562f581a10dc8, type: 3}
+    volume: 0.44
+    pitchMin: 0.95
+    pitchMax: 1.05
+    cooldownSeconds: 0.08
+    maxConcurrent: 3
+    maxCameraDistanceCells: 34
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 85
+  - id: event:raid_warning
+    bus: 2
+    clips:
+    - {fileID: 8300000, guid: b8502434f73fb96458743b76be85b955, type: 3}
+    volume: 0.56
+    pitchMin: 0.99
+    pitchMax: 1.01
+    cooldownSeconds: 2.5
+    maxConcurrent: 1
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 32
+  - id: event:trait_awakened
+    bus: 2
+    clips:
+    - {fileID: 8300000, guid: 7cc9b59a47ff6d64b8465b3521d35d67, type: 3}
+    volume: 0.44
+    pitchMin: 0.99
+    pitchMax: 1.01
+    cooldownSeconds: 0.8
+    maxConcurrent: 2
+    maxCameraDistanceCells: 0
+    maxZoomOrthoSize: 0
+    loop: 0
+    priority: 40

@@ -10,6 +10,7 @@ namespace DungeonStory.World.Residents
         private bool acquiredModelChecked;
 
         public bool AutoAwakenAcquiredTraits { get; set; } = true;
+        public event Action<string, AcquiredTraitView> AcquiredTraitAwakened;
 
         public AcquiredTraitDualEncoder AcquiredTraitModel
         {
@@ -109,6 +110,7 @@ namespace DungeonStory.World.Residents
                 Publish(routine.Journal.TraitChanged, id, detail, cell.Value, actor,
                     personal: actor == null ? profile.Journal : null);
             }
+            AcquiredTraitAwakened?.Invoke(id, awakened);
             return true;
         }
 
