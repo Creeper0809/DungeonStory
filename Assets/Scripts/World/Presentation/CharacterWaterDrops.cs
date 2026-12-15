@@ -14,6 +14,7 @@ namespace DungeonStory.World.Presentation
             internal Color32 Color;
             internal double Born;
             internal float FloorPixels;
+            internal float VxPixels, VyPixels;
             internal bool Active;
         }
         private readonly Drop[] drops = new Drop[512];
@@ -33,7 +34,7 @@ namespace DungeonStory.World.Presentation
             mesh=new Mesh{name=root.name,indexFormat=IndexFormat.UInt32};mesh.MarkDynamic();
             root.AddComponent<MeshFilter>().sharedMesh=mesh;
             renderer=root.AddComponent<MeshRenderer>();renderer.shadowCastingMode=ShadowCastingMode.Off;
-            renderer.sortingOrder=11;material=new Material(shader);renderer.sharedMaterial=material;
+            renderer.sortingOrder=35;material=new Material(shader);renderer.sharedMaterial=material;
         }
         internal void Clear()
         { Array.Clear(drops,0,drops.Length);activeCount=0;mesh.Clear();renderer.enabled=false; }
@@ -41,7 +42,15 @@ namespace DungeonStory.World.Presentation
         {
             if(floorPixels<2)return;
             if(!drops[cursor].Active)activeCount++;
-            drops[cursor]=new Drop{Origin=origin,Right=right,Up=up,FloorPixels=floorPixels,Born=now,Active=true,
+            drops[cursor]=new Drop{Origin=origin,Right=right,Up=up,FloorPixels=floorPixels,VxPixels=0,VyPixels=0,Born=now,Active=true,
+                Color=(Color32)(QualitySettings.activeColorSpace==ColorSpace.Linear?color.linear:color)};
+            cursor=(cursor+1)%drops.Length;
+        }
+        internal void EmitSplash(Vector3 origin,Vector3 right,Vector3 up,float vxPixels,float vyPixels,float floorPixels,Color color,double now)
+        {
+            if(floorPixels<2)return;
+            if(!drops[cursor].Active)activeCount++;
+            drops[cursor]=new Drop{Origin=origin,Right=right,Up=up,FloorPixels=floorPixels,VxPixels=vxPixels,VyPixels=vyPixels,Born=now,Active=true,
                 Color=(Color32)(QualitySettings.activeColorSpace==ColorSpace.Linear?color.linear:color)};
             cursor=(cursor+1)%drops.Length;
         }
@@ -53,21 +62,47 @@ namespace DungeonStory.World.Presentation
             {
                 ref var drop=ref drops[i];if(!drop.Active)continue;
                 float age=(float)(now-drop.Born);
-                float impact=(-12+Mathf.Sqrt(144+680*drop.FloorPixels))/340;
-                if(age<0||age>impact+.14f||age>1.3f){drop.Active=false;activeCount--;continue;}
-                float fall=Mathf.Min(drop.FloorPixels,Mathf.Round(age*12+age*age*170));
-                var point=drop.Origin-drop.Up*fall;
-                if(age<impact)
+                if (drop.VxPixels != 0f || drop.VyPixels != 0f)
                 {
-                    Quad(point,drop.Right,drop.Up*2,drop.Color);
+                    // Parabolic outward splash arc (for beastfolk rain shake-off!)
+                    const float g = 340f;
+                    float disc = drop.VyPixels * drop.VyPixels + 2f * g * drop.FloorPixels;
+                    float impact = (drop.VyPixels + Mathf.Sqrt(Mathf.Max(0f, disc))) / g;
+                    if (age < 0f || age > impact + 0.14f || age > 1.2f) { drop.Active = false; activeCount--; continue; }
+                    float t = Mathf.Min(age, impact);
+                    float dx = Mathf.Round(drop.VxPixels * t);
+                    float dy = Mathf.Round(drop.VyPixels * t - 0.5f * g * t * t);
+                    if (dy < -drop.FloorPixels) dy = -drop.FloorPixels;
+                    var point = drop.Origin + drop.Right * dx + drop.Up * dy;
+                    if (age < impact)
+                    {
+                        Quad(point, drop.Right * 2f, drop.Up * 2f, drop.Color);
+                        var glint = drop.Color; glint.r = (byte)Math.Min(255, glint.r + 50); glint.g = (byte)Math.Min(255, glint.g + 35);
+                        Quad(point + drop.Up, drop.Right, drop.Up, glint);
+                    }
+                    else
+                    {
+                        float spread = 1f + Mathf.Floor((age - impact) * 20f);
+                        Quad(point - drop.Right * spread, drop.Right, drop.Up, drop.Color);
+                        Quad(point + drop.Right * spread, drop.Right, drop.Up, drop.Color);
+                    }
+                    continue;
+                }
+                float dripImpact=(-12+Mathf.Sqrt(144+680*drop.FloorPixels))/340;
+                if(age<0||age>dripImpact+.14f||age>1.3f){drop.Active=false;activeCount--;continue;}
+                float fall=Mathf.Min(drop.FloorPixels,Mathf.Round(age*12+age*age*170));
+                var dPoint=drop.Origin-drop.Up*fall;
+                if(age<dripImpact)
+                {
+                    Quad(dPoint,drop.Right,drop.Up*2,drop.Color);
                     var glint=drop.Color;glint.r=(byte)Math.Min(255,glint.r+42);glint.g=(byte)Math.Min(255,glint.g+30);
-                    Quad(point+drop.Up,drop.Right,drop.Up,glint);
+                    Quad(dPoint+drop.Up,drop.Right,drop.Up,glint);
                 }
                 else
                 {
-                    float spread=1+Mathf.Floor((age-impact)*18);
-                    Quad(point-drop.Right*spread,drop.Right,drop.Up,drop.Color);
-                    Quad(point+drop.Right*spread,drop.Right,drop.Up,drop.Color);
+                    float spread=1+Mathf.Floor((age-dripImpact)*18);
+                    Quad(dPoint-drop.Right*spread,drop.Right,drop.Up,drop.Color);
+                    Quad(dPoint+drop.Right*spread,drop.Right,drop.Up,drop.Color);
                 }
             }
             renderer.enabled=vertices.Count>0;

@@ -46,6 +46,14 @@ namespace DungeonStory.World.Presentation
         private static readonly int SeasonTintId = Shader.PropertyToID("_DungeonSeasonTint");
         private DungeonAtmosphereView atmosphere;
         private OutdoorAmbientLifeView outdoorLife;
+        private WorldAudioController worldAudio;
+        private ResidentEmotionBubbleView emotionBubbles;
+        private Action<string, DungeonStory.World.Residents.AcquiredTraitView> acquiredTraitObserver;
+        private Action<DungeonStory.World.Construction.ConstructionCompletion> constructionCompletedObserver;
+        private Action<string, string, int> mealConsumedObserver;
+        private Action<string> wetShakeObserver;
+        public WorldAudioController Audio => worldAudio;
+        internal ResidentEmotionBubbleView EmotionBubbles => emotionBubbles;
         private DungeonWaterView water;
         private SurfaceDetailView surfaceDetails;
         private SurfaceSceneryView scenery;
@@ -136,6 +144,13 @@ namespace DungeonStory.World.Presentation
             {
                 atmosphere = new DungeonAtmosphereView(weatherHost, terrainRoot.transform, mapping, palette, lighting.Sky);
                 outdoorLife = new OutdoorAmbientLifeView(terrainRoot.transform, grid, mapping, palette);
+                var audioCatalog = WorldAudioCatalogSO.LoadOptional();
+                if (audioCatalog != null)
+                {
+                    if (weatherHost.WorldCamera != null && UnityEngine.Object.FindFirstObjectByType<AudioListener>() == null)
+                        weatherHost.WorldCamera.gameObject.AddComponent<AudioListener>();
+                    worldAudio = new WorldAudioController(terrainRoot.transform, audioCatalog);
+                }
             }
             if (world.Liquids != null) water = new DungeonWaterView(terrainRoot.transform, grid, mapping, world.Liquids,
                 world.SurfacePrecipitation, palette, scenerySeed);
@@ -145,6 +160,7 @@ namespace DungeonStory.World.Presentation
                     Particles=new WorldParticleView(world,weatherHost,terrainRoot.transform,mapping,weatherHost.Definition.LivingParticles);
                 surfaceDetails = new SurfaceDetailView(world, weatherHost, terrainRoot.transform, mapping, palette, Particles);
                 if (water != null) water.SurfaceDetails = surfaceDetails;
+                emotionBubbles = new ResidentEmotionBubbleView(world, terrainRoot.transform, mapping, palette);
             }
             if (world.NaturalResourceSites.Count != 0)
                 naturalSites = new DungeonResourceSiteView(terrainRoot.transform, grid, mapping, world.NaturalResourceSites, palette);
@@ -155,6 +171,25 @@ namespace DungeonStory.World.Presentation
             long boundAt = grid.Revision;
             changeObserver = change => { if (ReferenceEquals(world, target) && change.Revision > boundAt) MarkChange(change); };
             world.Changed += changeObserver;
+            acquiredTraitObserver = (actor, _) =>
+            {
+                worldAudio?.TryPlayUi(WorldAudioEvents.EventTraitAwakened);
+                emotionBubbles?.NotifyIcon(actor, "complete", false, world.Facilities.SimulatedSeconds, priority: 4);
+            };
+            world.Residents.AcquiredTraitAwakened += acquiredTraitObserver;
+            mealConsumedObserver = (actor, _, _) =>
+                emotionBubbles?.NotifyIcon(actor, "happy", false, world.Facilities.SimulatedSeconds, priority: 3);
+            world.Residents.MealConsumed += mealConsumedObserver;
+            wetShakeObserver = actor =>
+                emotionBubbles?.NotifyIcon(actor, "complete", false, world.Facilities.SimulatedSeconds, priority: 3, duration: 2.0);
+            CharacterSpriteBatch.WetShakeTriggered += wetShakeObserver;
+            constructionCompletedObserver = completion =>
+            {
+                if (worldAudio != null && weatherHost != null && weatherHost.HomePresentationVisible)
+                    worldAudio.ObserveConstructionCompleted(in completion, WorldAudioController.ReadCameraState(weatherHost.WorldCamera, grid, coordinates));
+                emotionBubbles?.NotifyConstructionCompleted(in completion, world.Facilities.SimulatedSeconds);
+            };
+            world.Construction.ProjectCompleted += constructionCompletedObserver;
         }
 
         private void BindGeometry(WorldGrid target, GridCoordinates mapping)
@@ -215,14 +250,27 @@ namespace DungeonStory.World.Presentation
 
         internal void Unbind()
         {
-            if (world != null) world.Changed -= changeObserver;
+            if (world != null)
+            {
+                world.Changed -= changeObserver;
+                if (acquiredTraitObserver != null) world.Residents.AcquiredTraitAwakened -= acquiredTraitObserver;
+                if (mealConsumedObserver != null) world.Residents.MealConsumed -= mealConsumedObserver;
+                if (constructionCompletedObserver != null) world.Construction.ProjectCompleted -= constructionCompletedObserver;
+            }
+            if (wetShakeObserver != null) CharacterSpriteBatch.WetShakeTriggered -= wetShakeObserver;
             changeObserver = null;
+            acquiredTraitObserver = null;
+            mealConsumedObserver = null;
+            wetShakeObserver = null;
+            constructionCompletedObserver = null;
+            emotionBubbles?.Dispose(); emotionBubbles = null;
             explorationView?.Dispose(); explorationView = null;
             lighting?.Dispose(); lighting = null;
             ambientHalos?.Dispose(); ambientHalos = null;
             ambientMotion?.Dispose(); ambientMotion = null;
             atmosphere?.Dispose(); atmosphere = null;
             outdoorLife?.Dispose(); outdoorLife = null;
+            worldAudio?.Dispose(); worldAudio = null;
             terrain?.Dispose();
             water?.Dispose(); water = null;
             surfaceDetails?.Dispose(); surfaceDetails = null;
@@ -261,6 +309,8 @@ namespace DungeonStory.World.Presentation
         {
             explorationView?.MarkChange(change);
             scenery?.MarkChange(change);
+            if (worldAudio != null && weatherHost != null && weatherHost.HomePresentationVisible)
+                worldAudio.ObserveGridChange(change, WorldAudioController.ReadCameraState(weatherHost.WorldCamera, grid, coordinates));
             if (change.Kind == GridChangeKind.Boundary || change.Kind == GridChangeKind.Cells) lighting?.InvalidateTerrain(change);
             if (change.Kind == GridChangeKind.Boundary) MarkBoundaries(change.Boundaries);
             else if (change.Kind == GridChangeKind.Cells)
@@ -373,9 +423,20 @@ namespace DungeonStory.World.Presentation
                     terrain.ShowWeather(world.Weather, weatherHost.WorldCamera, weatherHost.SimulationSpeed, water,
                         (float)world.Facilities.SimulatedSeconds, snowCoverage);
                     outdoorLife?.Show(time.Enabled ? time.Daylight : 1f, world.Weather.Intensity, true);
+                    emotionBubbles?.Tick(weatherHost.WorldCamera, true);
+                    if (worldAudio != null)
+                    {
+                        var camState = WorldAudioController.ReadCameraState(weatherHost.WorldCamera, grid, coordinates);
+                        bool nearCaveWater = IsNearUndergroundWater(in camState, out var waterCenter);
+                        worldAudio.UpdateAmbience(time.Enabled ? time.Daylight : 1f, world.Weather.Kind,
+                            world.Weather.PrecipitationIntensity, in camState, null, 0f, Time.unscaledDeltaTime);
+                        worldAudio.UpdateCaveDrips(nearCaveWater, waterCenter, in camState, Time.unscaledDeltaTime);
+                        worldAudio.ObserveConstructionWork(world.Construction.SiteSnapshots, in camState, Time.unscaledDeltaTime);
+                    }
                     water?.Show(time.Enabled ? time.Daylight : 1, weatherHost.SimulationSpeed, (float)world.Facilities.SimulatedSeconds);
                 }
-                else if (weatherHost == null) { water?.Refresh(); terrain.RefreshWetBanks(); naturalSites?.Refresh(); }
+                else if (weatherHost != null) { emotionBubbles?.Tick(weatherHost.WorldCamera, false); }
+                else { water?.Refresh(); terrain.RefreshWetBanks(); naturalSites?.Refresh(); }
             }
             if (grid != null && ((mapToolsVisible && (dirtyPlacements.Count != 0 || dirtyBoundaries.Count != 0)) || transform.worldToLocalMatrix != contentWorldToLocal))
             {
@@ -627,6 +688,31 @@ namespace DungeonStory.World.Presentation
             else if (weather.Kind == DungeonStory.World.Environment.WeatherKind.Snow && weather.Intensity > 0f)
                 skyTint = Color.Lerp(skyTint, new Color(0.92f, 0.96f, 1.04f, 1f), Mathf.Clamp01(weather.Intensity) * 0.60f);
             snowCoverage = Mathf.Clamp01(Mathf.Max(backdropSnow, weights.w * 0.48f));
+        }
+
+        private bool IsNearUndergroundWater(in WorldAudioCameraState cam, out Vector2 waterCenter)
+        {
+            waterCenter = cam.CenterCell;
+            if (world?.Liquids == null || grid == null || cam.OrthoSizeCells > 14f) return false;
+            int cx = Mathf.Clamp(Mathf.FloorToInt(cam.CenterCell.x), 0, grid.Width - 1);
+            int cy = Mathf.Clamp(Mathf.FloorToInt(cam.CenterCell.y), 0, grid.Height - 1);
+            int waterCells = 0;
+            float sx = 0f, sy = 0f;
+            for (int dy = -4; dy <= 4; dy++)
+            for (int dx = -6; dx <= 6; dx++)
+            {
+                var p = new CellCoord(cx + dx, cy + dy);
+                if (!grid.Contains(p)) continue;
+                if (grid.TryGetCell(p, out var c) && c.Area != CellArea.Exterior && world.Liquids.DepthAt(p) > 0.35f)
+                {
+                    waterCells++;
+                    sx += p.X + 0.5f;
+                    sy += p.Y + 0.5f;
+                }
+            }
+            if (waterCells < 3) return false;
+            waterCenter = new Vector2(sx / waterCells, sy / waterCells);
+            return true;
         }
 
         private void OnDestroy() => Unbind();

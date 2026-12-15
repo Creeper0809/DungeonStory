@@ -130,7 +130,11 @@ namespace DungeonStory.World.Presentation
             internal Vector3 BaseRight, BaseUp;
             internal float ShadowHopFactor;
             internal CharacterWalkBounce.State WalkBounce;
+            internal bool WasWetExposed;
+            internal double EnteredDryAt = -100;
+            internal double ShakeStart = -100, ShakeUntil = -100, NextShakeAllowed = -100, NextShakeSplash = -100;
         }
+        internal static event Action<string> WetShakeTriggered;
         private readonly struct CarriedVisual
         {
             internal readonly Figure Owner;
@@ -466,6 +470,18 @@ namespace DungeonStory.World.Presentation
                     out float scaleX,
                     out float scaleY,
                     out float shadowFactor);
+                if (now >= figure.ShakeStart && now < figure.ShakeUntil && !figure.Swimming)
+                {
+                    // Wet beastfolk fur shake-off micro-animation (rapid side-to-side waddle + fluff stretch)
+                    float dur = Mathf.Max(0.05f, (float)(figure.ShakeUntil - figure.ShakeStart));
+                    float t = Mathf.Clamp01((float)(now - figure.ShakeStart) / dur);
+                    float env = Mathf.Sin(t * Mathf.PI);
+                    float osc = Mathf.Sin((float)(now - figure.ShakeStart) * 44f);
+                    tiltRad += osc * (10.5f * Mathf.Deg2Rad) * env;
+                    scaleX *= 1f + (0.065f + 0.03f * Mathf.Abs(osc)) * env;
+                    scaleY *= 1f - 0.04f * env;
+                    hopCells += 0.045f * Mathf.Abs(osc) * env;
+                }
                 figure.ShadowHopFactor = shadowFactor;
                 figure.WalkTranslation = figure.MotionUp * hopCells;
                 CharacterWalkBounce.ApplyFootPivot(
@@ -1103,8 +1119,55 @@ namespace DungeonStory.World.Presentation
             for(int i=0;i<drawingCount;i++)
             {
                 var figure=drawing[i];var profile=figure.WetProfile;var pose=poses[i];
-                if(!profile||!figure.CanDrip||figure.DripPoints.Length==0)continue;
                 float wet=Mathf.Max(pose.Wetness.x,Mathf.Max(pose.Wetness.y,pose.Wetness.z));
+                // Detect soaked actor stepping indoors (or rain clearing) -> trigger rapid fur shake-off + droplet burst!
+                if (world.Grid.TryGetCell(figure.WeatherCell, out var cell))
+                {
+                    bool inRainOrWetOut = (cell.Area == DungeonStory.World.Spatial.CellArea.Exterior && (figure.Conditions.Rain > 0.05f || wet >= 0.25f)) || figure.Swimming;
+                    if (inRainOrWetOut && wet >= 0.22f)
+                    {
+                        figure.WasWetExposed = true;
+                        figure.EnteredDryAt = -100;
+                    }
+                    bool dryNow = !figure.Swimming && (cell.Area == DungeonStory.World.Spatial.CellArea.Interior || world.Weather.PrecipitationIntensity <= 0.05f);
+                    if (figure.WasWetExposed && dryNow)
+                    {
+                        if (figure.EnteredDryAt < 0) figure.EnteredDryAt = now;
+                        if (wet >= 0.18f && now >= figure.EnteredDryAt + 0.35 && now >= figure.NextShakeAllowed)
+                        {
+                            figure.WasWetExposed = false;
+                            figure.EnteredDryAt = -100;
+                            figure.ShakeStart = now;
+                            figure.ShakeUntil = now + 0.62;
+                            figure.NextShakeAllowed = now + 9.0;
+                            figure.NextShakeSplash = now;
+                            WetShakeTriggered?.Invoke(figure.Actor);
+                        }
+                    }
+                }
+                if (now >= figure.ShakeStart && now < figure.ShakeUntil && now >= figure.NextShakeSplash && figure.PixelSize > 0f)
+                {
+                    figure.NextShakeSplash = now + 0.045;
+                    float shakePx = figure.PixelSize;
+                    // Crisp base32 sky-blue water splash color (#609dcc) so droplets pop cleanly against warm indoor wood!
+                    Color splashColor = new Color(0.38f, 0.68f, 0.88f, 1.0f);
+                    for (int s = 0; s < 4; s++)
+                    {
+                        figure.DripSequence = figure.DripSequence * 1664525u + 1013904223u;
+                        float side = (s % 2 == 0) ? 1f : -1f;
+                        float r0 = (figure.DripSequence % 100u) * 0.01f;
+                        figure.DripSequence = figure.DripSequence * 1664525u + 1013904223u;
+                        float r1 = (figure.DripSequence % 100u) * 0.01f;
+                        float localY = figure.DripFloor + (0.45f + r0 * 1.15f);
+                        float localX = side * (0.14f + r1 * 0.22f);
+                        var splashOrigin = pose.Origin + pose.Right * localX + pose.Up * localY - pose.Normal * 0.02f;
+                        float vx = side * (36f + r1 * 56f);
+                        float vy = 32f + r0 * 52f;
+                        float floorPx = Mathf.Max(10f, (localY - figure.DripFloor) / shakePx);
+                        waterDrops.EmitSplash(splashOrigin, pose.Right * shakePx, pose.Up * shakePx, vx, vy, floorPx, splashColor, now);
+                    }
+                }
+                if(!profile||!figure.CanDrip||figure.DripPoints.Length==0)continue;
                 if(wet<=profile.DripThreshold){figure.NextDrip=0;continue;}
                 if(figure.NextDrip==0)
                 {figure.NextDrip=now+profile.DripInterval*(.3f+Mathf.Repeat(figure.WeatherCell.X*.618f,.8f));continue;}
