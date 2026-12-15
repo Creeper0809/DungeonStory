@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c6bfb9627a848cd9b8f53565782d846, type: 3}
+  m_Name: Glow spore crop
+  m_EditorClassIdentifier: DungeonStory.World.Cultivation.Authoring::DungeonStory.World.Content.CropDefinitionSO
+  id: glow-spore
+  displayName: "\uBC1C\uAD11 \uD3EC\uC790"
+  requiredResearch: {fileID: 0}
+  seeds: []
+  harvest:
+  - item: {fileID: 11400000, guid: 708b63d62ac242746a9fb45bf9da84db, type: 2}
+    units: 2
+  stages:
+  - key: sprout
+    seconds: 50
+  - key: growing
+    seconds: 80
+  - key: ripening
+    seconds: 30
+  growthRules:
+  - {fileID: 11400000, guid: 27fa8697f163a854db018b1d2c037257, type: 2}
+  - {fileID: 11400000, guid: 5ca26d2f64c47fb4c92f00c57c63087d, type: 2}
+  - {fileID: 11400000, guid: 5dde3a93e311d164192e3d0e0e04e882, type: 2}
+  - {fileID: 11400000, guid: 6998c9b322aae2f4bacde06422a991d1, type: 2}
+  - {fileID: 11400000, guid: 84fed5fa19ebd0443b244c2731411ee0, type: 2}
+  - {fileID: 11400000, guid: e27d041f1c15add409288345ee9195c5, type: 2}
+  waterItem: {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+  pipeWater: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
+  waterUnits: 1
+  waterGain: 0.6
+  waterThreshold: 0.3
+  waterLossPerSecond: 0.0005
+  sowWork: 3
+  waterWork: 2
+  harvestWork: 4
+  ripeSeconds: 1200
+  regrowStage: growing
+  workFormula: {fileID: 11400000, guid: e032cb8a0d306044fa10484c0924af7b, type: 2}
+  visuals:
+  - stage: sprout
+    appearance: {fileID: 11400000, guid: 2b4f82a228e972940a373047f841cd4d, type: 2}
+    size: {x: 0.25, y: 0.25}
+  - stage: growing
+    appearance: {fileID: 11400000, guid: 682e1a6b871f812479f6c673003f3b82, type: 2}
+    size: {x: 0.45, y: 0.45}
+  - stage: ripening
+    appearance: {fileID: 11400000, guid: 31c224fddd4216e46a33127b6b2f6958, type: 2}
+    size: {x: 0.65, y: 0.65}
+  - stage: ripe
+    appearance: {fileID: 11400000, guid: e4d622a29ea0c15478a1d3b12c9c0468, type: 2}
+    size: {x: 0.65, y: 0.65}

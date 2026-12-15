@@ -18,14 +18,17 @@ MonoBehaviour:
     offset: {x: 0, y: 0}
     crops:
     - {fileID: 11400000, guid: a6e408dd24d079348935bb77fd131d84, type: 2}
+    - {fileID: 11400000, guid: 8252bcce4829cad4da59fc991693790d, type: 2}
   - key: slot-2
     offset: {x: 1, y: 0}
     crops:
     - {fileID: 11400000, guid: a6e408dd24d079348935bb77fd131d84, type: 2}
+    - {fileID: 11400000, guid: 8252bcce4829cad4da59fc991693790d, type: 2}
   - key: slot-3
     offset: {x: 2, y: 0}
     crops:
     - {fileID: 11400000, guid: a6e408dd24d079348935bb77fd131d84, type: 2}
+    - {fileID: 11400000, guid: 8252bcce4829cad4da59fc991693790d, type: 2}
   usesPipeWater: 0
   autoWater: 0
   harvestOnGround: 0

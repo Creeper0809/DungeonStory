@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2ab26ada3254f6788876fd4b9aa7346, type: 3}
+  m_Name: Medicinal herb
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
+  id: material:medicinal-herb
+  displayName: "\uC57D\uCD08"
+  handling: 0
+  unitMassGrams: 200
+  tags:
+  - {fileID: 11400000, guid: 5a16ff637b47d014b9589c4b4cfa07ba, type: 2}
+  appearance: {fileID: 11400000, guid: cfdcff48bcee9b34ea74d05fd39dfe29, type: 2}
+  preservation: {fileID: 11400000, guid: 604b5858bb8d6aa449e20af97d1215b0, type: 2}

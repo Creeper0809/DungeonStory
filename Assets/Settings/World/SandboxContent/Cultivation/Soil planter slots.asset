@@ -19,16 +19,31 @@ MonoBehaviour:
     crops:
     - {fileID: 11400000, guid: c05837983897f8f42858b391960a8170, type: 2}
     - {fileID: 11400000, guid: 905707d82430dde4faa097b1090087e2, type: 2}
+    - {fileID: 11400000, guid: 4e0bc10b7fe0f394e928f03fc919af13, type: 2}
+    - {fileID: 11400000, guid: ac6ad3252c634784a824ecba78d5bc7a, type: 2}
+    - {fileID: 11400000, guid: eb5be1a33a3f46643b86b4b74f06832a, type: 2}
+    - {fileID: 11400000, guid: 91c071b9f9c6cfa43aac9bbb3693093f, type: 2}
+    - {fileID: 11400000, guid: 0560da292d21a994ca6044665e98fda4, type: 2}
   - key: slot-2
     offset: {x: 1, y: 0}
     crops:
     - {fileID: 11400000, guid: c05837983897f8f42858b391960a8170, type: 2}
     - {fileID: 11400000, guid: 905707d82430dde4faa097b1090087e2, type: 2}
+    - {fileID: 11400000, guid: 4e0bc10b7fe0f394e928f03fc919af13, type: 2}
+    - {fileID: 11400000, guid: ac6ad3252c634784a824ecba78d5bc7a, type: 2}
+    - {fileID: 11400000, guid: eb5be1a33a3f46643b86b4b74f06832a, type: 2}
+    - {fileID: 11400000, guid: 91c071b9f9c6cfa43aac9bbb3693093f, type: 2}
+    - {fileID: 11400000, guid: 0560da292d21a994ca6044665e98fda4, type: 2}
   - key: slot-3
     offset: {x: 2, y: 0}
     crops:
     - {fileID: 11400000, guid: c05837983897f8f42858b391960a8170, type: 2}
     - {fileID: 11400000, guid: 905707d82430dde4faa097b1090087e2, type: 2}
+    - {fileID: 11400000, guid: 4e0bc10b7fe0f394e928f03fc919af13, type: 2}
+    - {fileID: 11400000, guid: ac6ad3252c634784a824ecba78d5bc7a, type: 2}
+    - {fileID: 11400000, guid: eb5be1a33a3f46643b86b4b74f06832a, type: 2}
+    - {fileID: 11400000, guid: 91c071b9f9c6cfa43aac9bbb3693093f, type: 2}
+    - {fileID: 11400000, guid: 0560da292d21a994ca6044665e98fda4, type: 2}
   usesPipeWater: 0
   autoWater: 0
   harvestOnGround: 1
