@@ -67,6 +67,7 @@ namespace DungeonStory.World.Presentation
         private double elapsed, submittedTime = -1;
         private double windOffset;
         private int lastFrame = -1, submittedRoof = -1;
+        private float lastSimSeconds = -1f;
         private Vector2 submittedLow, submittedHigh;
         private Matrix4x4 submittedTransform;
         private WeatherKind submittedKind;
@@ -104,18 +105,26 @@ namespace DungeonStory.World.Presentation
 
         internal void InvalidateBoundary(BoundaryCoord edge) => occlusion.Invalidate(edge);
 
-        internal void Show(WeatherReading weather, Camera camera, float speed, DungeonWaterView water = null)
+        internal void Show(WeatherReading weather, Camera camera, float speed, DungeonWaterView water = null, float simulatedSeconds = -1f)
         {
             using var sample = DrawMarker.Auto();
             if (!camera || weather.PrecipitationIntensity <= 0 && weather.FogOpacity <= 0 || !root.activeInHierarchy)
             {
                 renderer.enabled = false; submittedTime = -1;
                 if (particleCount > 0) { particleCount = 0; Array.Clear(splashes, 0, splashes.Length); }
+                if (simulatedSeconds >= 0f) lastSimSeconds = simulatedSeconds;
                 return;
             }
             float step = 0;
             if (lastFrame != Time.frameCount)
-            { step = Time.unscaledDeltaTime * speed; elapsed += step; lastFrame = Time.frameCount; }
+            {
+                if (speed > 0f) step = Time.unscaledDeltaTime * speed;
+                else if (simulatedSeconds >= 0f && lastSimSeconds >= 0f && simulatedSeconds > lastSimSeconds)
+                    step = Mathf.Min(simulatedSeconds - lastSimSeconds, 0.25f);
+                if (simulatedSeconds >= 0f) lastSimSeconds = simulatedSeconds;
+                elapsed += step;
+                lastFrame = Time.frameCount;
+            }
             var inverse = mapping.CellToWorld.inverse;
             var plane = new Plane(mapping.Normal, mapping.CellToWorld.MultiplyPoint3x4(new Vector3(0, 0, DisplayDepth)));
             Vector2 low = new(float.PositiveInfinity, float.PositiveInfinity), high = new(float.NegativeInfinity, float.NegativeInfinity);
@@ -143,6 +152,7 @@ namespace DungeonStory.World.Presentation
             var style = snow ? art.SnowAppearance : art.RainAppearance;
             float time = (float)elapsed, width = high.x-low.x, height = high.y-low.y;
             float aspect = mapping.CellWidth / mapping.CellHeight;
+            float floorOffset = art.FloorWalkOffset * aspect;
             float pixel = width / Mathf.Max(1, camera.pixelWidth);
             float pixelY = (high.y-screenOrigin.y) / Mathf.Max(1, camera.pixelHeight);
             float storm = style.StormBlend(weather.Intensity);
@@ -184,9 +194,9 @@ namespace DungeonStory.World.Presentation
             if (mistHeight > 0 && mist.a > 0)
                 for (int column = first; column < first + columns; column += stride)
                 {
-                    float bottom = occlusion.RoofBetween(column, Math.Min(first+columns, column+stride)-.001f);
+                    float bottom = occlusion.VisualRoofBetween(column, Math.Min(first+columns, column+stride)-.001f, floorOffset);
                     // The natural ground anchors the envelope. Buildings only occlude it.
-                    float surface = occlusion.Surface(column);
+                    float surface = occlusion.Surface(column) + floorOffset;
                     float y0 = Mathf.Max(low.y, bottom + .001f), y1 = Mathf.Min(high.y, surface + mistHeight * 3);
                     if (y1 <= y0) continue;
                     float x0 = Mathf.Max(low.x, column), x1 = Mathf.Min(high.x, column+stride);
@@ -197,7 +207,7 @@ namespace DungeonStory.World.Presentation
             int count = Mathf.Min(ParticleCapacity, Mathf.CeilToInt(ordinaryCount * Mathf.Lerp(1, style.StormDensityMultiplier, storm)));
             if (reset) { particleCount = 0; Array.Clear(splashes, 0, splashes.Length); }
             particleKind = weather.Kind;
-            for (int i = particleCount; i < count; i++) Spawn(ref particles[i], low, high, aspect, true, wind, fallSpeed);
+            for (int i = particleCount; i < count; i++) Spawn(ref particles[i], low, high, aspect, floorOffset, true, wind, fallSpeed);
             particleCount = count;
             if (step > 0)
                 for (int i = 0; i < splashes.Length; i++) splashes[i].Age += step;
@@ -243,9 +253,12 @@ namespace DungeonStory.World.Presentation
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 OcclusionMarker.Begin();
 #endif
-                float bottom = occlusion.RoofBetween(Mathf.Min(previousX,p.X)-radius, Mathf.Max(previousX,p.X)+radius);
+                float spanLeft = Mathf.Min(previousX, p.X) - radius;
+                float spanRight = Mathf.Max(previousX, p.X) + radius;
+                int logicalRoof = occlusion.RoofBetween(spanLeft, spanRight);
+                float bottom = occlusion.VisualRoofBetween(spanLeft, spanRight, floorOffset);
                 float waterTop = 0;
-                bool waterHit = !snow && water != null && water.TryRainSurface(p.X, bottom, out waterTop);
+                bool waterHit = !snow && water != null && water.TryRainSurface(p.X, logicalRoof, out waterTop);
                 if (waterHit) bottom = waterTop;
                 // Final vertex snapping can move a lower edge by half a pixel.
                 bool roofHit = top-length-halfPixelY <= bottom;
@@ -271,7 +284,7 @@ namespace DungeonStory.World.Presentation
                         splashCursor = (splashCursor+1) % SplashCapacity;
                         }
                     }
-                    Spawn(ref p, low, high, aspect, false, wind, fallSpeed);
+                    Spawn(ref p, low, high, aspect, floorOffset, false, wind, fallSpeed);
                     continue;
                 }
                 float alpha = particleOpacity*(.4f+p.Depth*.35f)*p.Opacity*Mathf.Min(1,p.Age*fadeSpeed)*Mathf.Min(1,apparentWidth);
@@ -289,7 +302,7 @@ namespace DungeonStory.World.Presentation
                     if (splash.Lifetime <= 0 || splash.Age >= splash.Lifetime) continue;
                     float phase = splash.Age / splash.Lifetime;
                     float radius = pixel * (2+phase*5) * splash.Size;
-                    if (splash.Y < occlusion.RoofBetween(splash.X-radius, splash.X+radius)) continue;
+                    if (splash.Y < occlusion.VisualRoofBetween(splash.X-radius, splash.X+radius, floorOffset)) continue;
                     var tint = style.ParticleTint;
                     tint.a *= (1-phase) * weather.PrecipitationIntensity * splash.Opacity * .7f;
                     Quad(splash.X-radius, splash.X+radius, splash.Y, splash.Y+radius*aspect*.7f, 0, 1, 0, 1, 3, tint);
@@ -349,7 +362,7 @@ namespace DungeonStory.World.Presentation
             }
         }
 
-        private void Spawn(ref Particle particle, Vector2 low, Vector2 high, float aspect, bool prewarm, float wind, float fall)
+        private void Spawn(ref Particle particle, Vector2 low, Vector2 high, float aspect, float floorOffset, bool prewarm, float wind, float fall)
         {
             float margin = Mathf.Max(1, (high.x-low.x)*.06f);
             float x = Mathf.Lerp(low.x-margin, high.x+margin, RandomUnit());
@@ -363,7 +376,7 @@ namespace DungeonStory.World.Presentation
             // Leave unroofed volume available even if the grid classifies it as Interior.
             if (prewarm)
             {
-                float bottom = Mathf.Max(low.y, occlusion.Roof(Mathf.FloorToInt(x))+.2f*aspect);
+                float bottom = Mathf.Max(low.y, occlusion.VisualRoof(Mathf.FloorToInt(x), floorOffset)+.2f*aspect);
                 particle.Y = Mathf.Lerp(bottom, Mathf.Max(bottom, top), RandomUnit());
             }
             else

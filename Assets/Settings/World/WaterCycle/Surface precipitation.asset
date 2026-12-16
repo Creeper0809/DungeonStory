@@ -18,3 +18,4 @@ MonoBehaviour:
   meltTemperature: 0
   meltUnitsPerSecond: 0.1
   snowThicknessRatio: 5
+  naturalDrainageUnitsPerSecond: 0.08

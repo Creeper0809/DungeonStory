@@ -38,7 +38,7 @@ namespace DungeonStory.World.Liquids
         private double overflow;
         public SurfacePrecipitationDefinition Definition { get; }
         public ISurfacePrecipitationQuery Query { get; }
-        private struct Amount { internal double snow, rain, melt, ice,icePollution,rainPollution,freezeWork; }
+        private struct Amount { internal double snow, rain, melt, ice,icePollution,rainPollution,freezeWork,drainWork; }
         public SurfacePrecipitationSimulation(WorldGrid grid, ILiquidTransfer water, SurfacePrecipitationDefinition definition)
         {
             this.grid = grid ?? throw new ArgumentNullException(nameof(grid));
@@ -50,6 +50,17 @@ namespace DungeonStory.World.Liquids
         }
         private bool Supports(int x, int y) => !grid.GetBoundary(new BoundaryCoord(x, y, BoundaryAxis.Horizontal)).TransmitsLiquid ||
             y > 0 && grid.TryGetCell(new CellCoord(x, y - 1), out var below) && below.Area == CellArea.Blocked;
+        private bool CanDrainNaturally(CellCoord cell)
+        {
+            if (!grid.TryGetCell(cell, out var data) || data.Area != CellArea.Exterior) return false;
+            bool openEdge = (cell.X == 0 && grid.GetBoundary(new BoundaryCoord(0, cell.Y, BoundaryAxis.Vertical)).TransmitsLiquid) ||
+                (cell.X == grid.Width - 1 && grid.GetBoundary(new BoundaryCoord(grid.Width, cell.Y, BoundaryAxis.Vertical)).TransmitsLiquid);
+            if (openEdge) return true;
+            // Permeable unpaved natural terrain absorbs surface rainwater; built roofs/floors and indoor basins never drain here.
+            if (!grid.GetBoundary(new BoundaryCoord(cell.X, cell.Y, BoundaryAxis.Horizontal)).TransmitsLiquid) return false;
+            return cell.Y > 0 && grid.TryGetCell(new CellCoord(cell.X, cell.Y - 1), out var below) &&
+                below.Area == CellArea.Blocked && below.IsNaturalTerrain;
+        }
         private int Landing(int x, int start)
         {
             for (int y = start; y >= 0; y--)
@@ -127,7 +138,8 @@ namespace DungeonStory.World.Liquids
             double rain = weather.Kind == WeatherKind.Rain ? gameSeconds * weather.PrecipitationIntensity * Definition.RainUnitsPerSecond : 0;
             double snow = weather.Kind == WeatherKind.Snow ? gameSeconds * weather.PrecipitationIntensity * Definition.SnowUnitsPerSecond : 0;
             if (!double.IsFinite(rain + snow)) throw new ArgumentOutOfRangeException(nameof(gameSeconds));
-            if (rain + snow == 0 && amounts.Count == 0 && (!Definition.FreezingEnabled || water.OccupiedCells.Count==0)) return;
+            if (rain + snow == 0 && amounts.Count == 0 &&
+                ((!Definition.FreezingEnabled && Definition.NaturalDrainageUnitsPerSecond <= 0) || water.OccupiedCells.Count == 0)) return;
             bool changed = rain + snow > 0, snowMembershipChanged = false,iceChanged=false;
             if (rain + snow > 0)
                 for (int x = 0; x < grid.Width; x++)
@@ -138,8 +150,9 @@ namespace DungeonStory.World.Liquids
                     value.rain += rain; value.snow += snow; amounts[cell] = value;
                 }
             active.Clear(); active.AddRange(amounts.Keys);
-            if(Definition.FreezingEnabled)foreach(var cell in water.OccupiedCells)
-                if(Supports(cell.X,cell.Y) && !amounts.ContainsKey(cell))active.Add(cell);
+            if(Definition.FreezingEnabled || Definition.NaturalDrainageUnitsPerSecond > 0)foreach(var cell in water.OccupiedCells)
+                if(!amounts.ContainsKey(cell) && ((Definition.FreezingEnabled && Supports(cell.X,cell.Y)) ||
+                    (Definition.NaturalDrainageUnitsPerSecond > 0 && water.FluidAt(cell)==Definition.FluidKind && CanDrainNaturally(cell))))active.Add(cell);
             foreach (var cell in active)
             {
                 amounts.TryGetValue(cell,out var value);
@@ -175,12 +188,40 @@ namespace DungeonStory.World.Liquids
                     value.snow = 0;
                 }
                 value.melt = degrees > Definition.MeltTemperature ? Math.Min(value.snow, remainingAllowance) : 0;
+                if (Definition.NaturalDrainageUnitsPerSecond > 0 && degrees > Definition.MeltTemperature && CanDrainNaturally(cell))
+                {
+                    double drainBudget = gameSeconds * Definition.NaturalDrainageUnitsPerSecond;
+                    if (value.rain > 0 && drainBudget > 0)
+                    {
+                        double absorbed = Math.Min(value.rain, drainBudget);
+                        double mass = value.rainPollution * (absorbed / value.rain);
+                        value.rain = Math.Max(0, value.rain - absorbed);
+                        value.rainPollution = value.rain == 0 ? 0 : Math.Max(0, value.rainPollution - mass);
+                        drainBudget -= absorbed;
+                    }
+                    if (water.FluidAt(cell) == Definition.FluidKind && water.UnitsAt(cell) > 0)
+                    {
+                        value.drainWork += drainBudget;
+                        int drainUnits = (int)Math.Min(int.MaxValue, Math.Min(water.UnitsAt(cell), Math.Floor(value.drainWork + 1e-10)));
+                        if (drainUnits > 0)
+                        {
+                            bool drained = water is ILiquidPollutionTransfer polluted
+                                ? polluted.TryWithdraw(cell, Definition.FluidKind, drainUnits, _ => true)
+                                : water.TryWithdraw(cell, Definition.FluidKind, drainUnits, () => true);
+                            if (drained) { value.drainWork = Math.Max(0, value.drainWork - drainUnits); changed = true; }
+                        }
+                        if (water.UnitsAt(cell) == 0) value.drainWork = 0;
+                    }
+                    else value.drainWork = 0;
+                }
+                else value.drainWork = 0;
                 int deposited=Deposit(cell,value.rain,value.rain>0?value.rainPollution/value.rain:0);
                 if(deposited>0){value.rainPollution=Math.Max(0,value.rainPollution*(1-deposited/value.rain));value.rain=Math.Max(0,value.rain-deposited);if(value.rain==0)value.rainPollution=0;}
                 changed |= value.snow != before.snow || value.rain != before.rain || value.ice!=before.ice;
                 iceChanged|=value.ice!=before.ice;
                 snowMembershipChanged |= before.snow > 0 && value.snow == 0;
-                if (value.snow == 0 && value.rain == 0 && value.ice==0 && (value.freezeWork==0 || water.UnitsAt(cell)==0)) amounts.Remove(cell);
+                if (value.snow == 0 && value.rain == 0 && value.ice==0 && (value.freezeWork==0 || water.UnitsAt(cell)==0) &&
+                    (value.drainWork==0 || water.UnitsAt(cell)==0)) amounts.Remove(cell);
                 else amounts[cell] = value;
             }
             if (changed)revision++;

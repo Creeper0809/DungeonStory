@@ -26,7 +26,10 @@ namespace DungeonStory.World.Presentation
             internal readonly Vector2 Uv;
             internal readonly float UvPerX;
             internal readonly Vector2 UvLimits;
-            internal LocalVertex(Vector3 position, Vector2 uv,float uvPerX=0,Vector2 uvLimits=default) { Position = position; Uv = uv; UvPerX=uvPerX; UvLimits=uvLimits; }
+            internal readonly Vector2 Pivot;
+            internal readonly byte Appendage;
+            internal LocalVertex(Vector3 position, Vector2 uv, float uvPerX = 0, Vector2 uvLimits = default, Vector2 pivot = default, byte appendage = 0)
+            { Position = position; Uv = uv; UvPerX = uvPerX; UvLimits = uvLimits; Pivot = pivot; Appendage = appendage; }
         }
         [StructLayout(LayoutKind.Sequential)]
         private struct Vertex
@@ -39,7 +42,7 @@ namespace DungeonStory.World.Presentation
             internal Vector4 LiquidMotion;
             internal Vector4 DigestionRegion, SwimData;
             internal Vector3 SwimRange;
-            internal Vector3 AffiliationAndAnchor;
+            internal Vector4 AffiliationAndAnchor;
         }
         // Shader codes: 0 = ordinary, 1 = hostile, 2 = visitor. The caller owns the display group.
         private readonly bool visitorOutline;
@@ -51,11 +54,15 @@ namespace DungeonStory.World.Presentation
             internal Vector4 Wetness;
             internal Vector4 LiquidMotion;
             internal Vector4 DigestionRegion, Swim;
+            // x = tail lift rad (+ lifts up), y = tail vertical lift (local units),
+            // z = far ear droop rad (+ droops forward/down), w = near ear droop rad (+ droops back/down)
+            internal Vector4 AppendageAngles;
             internal float AffiliationOutline;
+            internal float WarmBlush;
             internal int Start, Count;
-            internal bool Matches(in Pose other) => AffiliationOutline == other.AffiliationOutline && Start == other.Start && Count == other.Count &&
+            internal bool Matches(in Pose other) => AffiliationOutline == other.AffiliationOutline && WarmBlush == other.WarmBlush && Start == other.Start && Count == other.Count &&
                 Origin.Equals(other.Origin) && Right.Equals(other.Right) && Up.Equals(other.Up) && Normal.Equals(other.Normal) && ClipPlane.Equals(other.ClipPlane) && ClipPlaneX.Equals(other.ClipPlaneX) && CoverPlaneX.Equals(other.CoverPlaneX) && CoverPlaneY.Equals(other.CoverPlaneY) &&
-                Swim.Equals(other.Swim) && DigestionRegion.Equals(other.DigestionRegion) && LiquidMotion.Equals(other.LiquidMotion) && Wetness.Equals(other.Wetness) && Tint.r == other.Tint.r && Tint.g == other.Tint.g && Tint.b == other.Tint.b && Tint.a == other.Tint.a;
+                Swim.Equals(other.Swim) && AppendageAngles.Equals(other.AppendageAngles) && DigestionRegion.Equals(other.DigestionRegion) && LiquidMotion.Equals(other.LiquidMotion) && Wetness.Equals(other.Wetness) && Tint.r == other.Tint.r && Tint.g == other.Tint.g && Tint.b == other.Tint.b && Tint.a == other.Tint.a;
         }
         private sealed class Geometry
         {
@@ -127,6 +134,31 @@ namespace DungeonStory.World.Presentation
             internal Vector2 MotionUp;
             internal Vector2 MotionTarget;
             internal bool PoseAnchored;
+            internal Vector3 BaseRight, BaseUp;
+            internal float ShadowHopFactor;
+            internal CharacterWalkBounce.State WalkBounce;
+            internal bool WasWetExposed;
+            internal double EnteredDryAt = -100;
+            internal double ShakeStart = -100, ShakeUntil = -100, NextShakeAllowed = -100, NextShakeSplash = -100;
+            internal bool HasAppendages;
+            internal float Mood = 0.55f;
+            internal float SmoothedMood = 0.55f;
+            internal bool MoodInitialized;
+            internal bool Evacuating;
+            internal double LastAppendageTime = double.NaN;
+            internal float TailWagPhase;
+            internal bool InHotSpring;
+            internal float WarmSoak;
+            internal double LastWarmSoakTime = double.NaN;
+            internal double NextWarmSteam;
+        }
+        internal static event Action<string> WetShakeTriggered;
+        private static readonly Dictionary<string, Vector2> visualCells = new(64, StringComparer.Ordinal);
+        internal static bool TryReadVisualCell(string actorId, out Vector2 cellPos)
+        {
+            if (!string.IsNullOrEmpty(actorId) && visualCells.TryGetValue(actorId, out cellPos)) return true;
+            cellPos = default;
+            return false;
         }
         private readonly struct CarriedVisual
         {
@@ -155,7 +187,7 @@ namespace DungeonStory.World.Presentation
             new(VertexAttribute.TexCoord4, VertexAttributeFormat.Float32, 4),
             new(VertexAttribute.TexCoord5, VertexAttributeFormat.Float32, 4),
             new(VertexAttribute.TexCoord6, VertexAttributeFormat.Float32, 3),
-            new(VertexAttribute.TexCoord7, VertexAttributeFormat.Float32, 3) };
+            new(VertexAttribute.TexCoord7, VertexAttributeFormat.Float32, 4) };
         // Indices come from the validated sprite geometry and are offset by the same
         // contiguous vertex ranges used by RebuildTopology, never from a caller.
         private const MeshUpdateFlags UploadFlags = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices;
@@ -179,6 +211,9 @@ namespace DungeonStory.World.Presentation
         private readonly List<string> removed = new();
         private readonly List<int> indices = new();
         private readonly List<Run> runs = new();
+        private readonly List<DungeonStory.World.Spatial.CellCoord> hotSpringAnchors = new();
+        private long hotSpringLayoutRevision = -1;
+        private GridWorld hotSpringWorld;
         private readonly Func<string, string, bool> partPresent;
         private LocalVertex[] local = Array.Empty<LocalVertex>();
         private Vertex[] vertices = Array.Empty<Vertex>();
@@ -262,7 +297,7 @@ namespace DungeonStory.World.Presentation
                     var v = origin + pose.Right * p.x + pose.Up * p.y + offset;
                     outlineVertices[copy * figure.Vertices.Length + i] = new Vertex { Position = v,
                         Color = new Color32(255, 232, 151, pose.Tint.a), Uv = localPoint.Uv,
-                        AffiliationAndAnchor = new Vector3(pose.AffiliationOutline,pose.Origin.x,pose.Origin.y),
+                        AffiliationAndAnchor = new Vector4(pose.AffiliationOutline, pose.Origin.x, pose.Origin.y, 0f),
                         ClipDistance = ClipDistances(pose,v), Wetness=pose.Wetness, LiquidMotion=pose.LiquidMotion, DigestionRegion=pose.DigestionRegion, SwimData=swim, SwimRange=swimRange };
                     min = Vector3.Min(min,v); max = Vector3.Max(max,v);
                 }
@@ -427,37 +462,100 @@ namespace DungeonStory.World.Presentation
                 {
                     figure.SwimMotion.Animate(now,swimStrokeSeconds,swimLeanPixels,swimDipPixels,
                         StringComparer.Ordinal.GetHashCode(figure.Actor),out float bob,out float lean,out bool splash,out bool strong);
-                    offset+=figure.MotionUp*(bob*figure.PixelSize);
-                    float localLean=lean*Mathf.Sign(poses[i].Right.x);
+                    // Calm the swim bobbing when soaking blissfully in a warm hot spring
+                    float calm = 1f - figure.WarmSoak * 0.72f;
+                    offset+=figure.MotionUp*((bob*calm - figure.WarmSoak * 1.8f)*figure.PixelSize);
+                    float localLean=lean*calm*Mathf.Sign(poses[i].Right.x);
                     if(poses[i].Swim.w!=localLean){poses[i].Swim.w=localLean;posesDirty=true;}
-                    if(splash && water!=null)
+                    if(splash && figure.WarmSoak < 0.35f && water!=null)
                     {
                         float x=figure.DisplayAnchor.x+offset.x+figure.SwimMotion.Direction*(strong?.25f:.18f);
                         water.SwimContact(figure.SwimMotion.Cell,x,figure.SwimMotion.Direction,strong);
                     }
                 }
+                // Update smooth thermal soak ramp (warms over ~3.2s in hot spring, lingers gently ~9s after exit)
+                float soakDt = double.IsNaN(figure.LastWarmSoakTime) ? 0f : Mathf.Clamp((float)(now - figure.LastWarmSoakTime), 0f, 0.25f);
+                figure.LastWarmSoakTime = now;
+                if (soakDt > 0f)
+                {
+                    float targetSoak = figure.InHotSpring ? 1f : 0f;
+                    float rate = figure.InHotSpring ? (1f / 3.2f) : (1f / 9.0f);
+                    figure.WarmSoak = Mathf.MoveTowards(figure.WarmSoak, targetSoak, soakDt * rate);
+                }
                 if(figure.MotionPixelSize>0)
                     offset = new Vector2(Mathf.Round((figure.MotionTarget.x+offset.x)/figure.MotionPixelSize),
                         Mathf.Round((figure.MotionTarget.y+offset.y)/figure.MotionPixelSize))*figure.MotionPixelSize-figure.MotionTarget;
                 figure.DisplayOffset=offset;
+                if (!string.IsNullOrEmpty(figure.Actor))
+                    visualCells[figure.Actor] = figure.ShadowFoot + offset;
                 if(figure.PendingLanding && now>=figure.LandingAt)
                 {
                     water?.Footstep(figure.LandingFoot/cellWidth,figure.Actor,true);
                     figure.PendingLanding=false;figure.ShadowVisible=!figure.WasAirborne;
                 }
                 var origin=figure.TargetOrigin+mapping.MultiplyVector(offset);
+                bool canBounce = pixelWalkEnabled && !figure.Swimming && !figure.WasAirborne && !figure.PendingLanding
+                    && figure.MotionUp.y > 0.5f && Mathf.Abs(figure.MotionUp.x) < 0.25f;
+                bool canBreathe = !figure.Swimming && !figure.WasAirborne && !figure.PendingLanding
+                    && figure.MotionUp.y > 0.5f && Mathf.Abs(figure.MotionUp.x) < 0.25f;
+                CharacterWalkBounce.Evaluate(
+                    ref figure.WalkBounce,
+                    figure.MotionTarget + offset,
+                    figure.Motion.Direction(now),
+                    canBounce,
+                    canBreathe,
+                    now,
+                    stepLength,
+                    out float hopCells,
+                    out float tiltRad,
+                    out float scaleX,
+                    out float scaleY,
+                    out float shadowFactor);
+                if (figure.WarmSoak > 0.01f && !figure.WasAirborne && !figure.PendingLanding && figure.MotionUp.y > 0.5f)
+                {
+                    // Drowsy warm hot-spring relaxation: slow deep breathing + gentle dreamy lean
+                    float seed = (StringComparer.Ordinal.GetHashCode(figure.Actor ?? string.Empty) & 1023) * 0.006135923f;
+                    float t = (float)(now % 4096.0);
+                    float s = figure.WarmSoak;
+                    tiltRad += Mathf.Sin(t * 0.72f + seed) * (2.6f * Mathf.Deg2Rad) * s;
+                    scaleY *= 1f - 0.024f * s + Mathf.Sin(t * 0.92f + seed) * 0.014f * s;
+                    scaleX *= 1f + 0.012f * s - Mathf.Sin(t * 0.92f + seed) * 0.007f * s;
+                }
+                if (now >= figure.ShakeStart && now < figure.ShakeUntil && !figure.Swimming)
+                {
+                    // Wet beastfolk fur shake-off micro-animation (rapid side-to-side waddle + fluff stretch)
+                    float dur = Mathf.Max(0.05f, (float)(figure.ShakeUntil - figure.ShakeStart));
+                    float t = Mathf.Clamp01((float)(now - figure.ShakeStart) / dur);
+                    float env = Mathf.Sin(t * Mathf.PI);
+                    float osc = Mathf.Sin((float)(now - figure.ShakeStart) * 44f);
+                    tiltRad += osc * (10.5f * Mathf.Deg2Rad) * env;
+                    scaleX *= 1f + (0.065f + 0.03f * Mathf.Abs(osc)) * env;
+                    scaleY *= 1f - 0.04f * env;
+                    hopCells += 0.045f * Mathf.Abs(osc) * env;
+                }
+                figure.ShadowHopFactor = shadowFactor;
+                figure.WalkTranslation = figure.MotionUp * hopCells;
+                CharacterWalkBounce.ApplyFootPivot(
+                    origin, figure.BaseRight, figure.BaseUp, GridActorSymbols.PivotHeight,
+                    hopCells, tiltRad, scaleX, scaleY,
+                    out var finalOrigin, out var finalRight, out var finalUp);
                 var previousWindows=figure.PassageWindows;
                 ApplyPassageClip(figure,ref poses[i],now);
                 if(previousWindows!=figure.PassageWindows)posesDirty=true;
-                if(poses[i].Origin==origin)continue;
-                poses[i].Origin=origin; posesDirty=true;
+                var appAngles = figure.HasAppendages ? EvaluateAppendages(figure, now, hopCells) : Vector4.zero;
+                float warmBlush = Mathf.Round(figure.WarmSoak * 40f) * 0.025f;
+                if(poses[i].Origin==finalOrigin && poses[i].Right==finalRight && poses[i].Up==finalUp && poses[i].AppendageAngles==appAngles && poses[i].WarmBlush==warmBlush)continue;
+                poses[i].Origin=finalOrigin; poses[i].Right=finalRight; poses[i].Up=finalUp; poses[i].AppendageAngles=appAngles; poses[i].WarmBlush=warmBlush; posesDirty=true;
             }
             contactShadows.Begin(); carriedItems.Begin();
             for(int i=0;i<drawingCount;i++)
             {
                 var figure=drawing[i];
                 if(figure.ShadowVisible)
-                    contactShadows.Add(mapping,figure.ShadowFoot+figure.DisplayOffset,figure.ShadowSize,(byte)(contactShadowOpacity*figure.PassageOpacity));
+                {
+                    float sf = figure.ShadowHopFactor > 0f ? figure.ShadowHopFactor : 1f;
+                    contactShadows.Add(mapping, figure.ShadowFoot + figure.DisplayOffset, figure.ShadowSize * sf, (byte)(contactShadowOpacity * figure.PassageOpacity * sf));
+                }
             }
             for(int i=0;i<cargo.Count;i++)
             {
@@ -481,6 +579,8 @@ namespace DungeonStory.World.Presentation
             for (int i = 0; i < drawingCount; i++)
             {
                 var figure = drawing[i];
+                if (!string.IsNullOrEmpty(figure.Actor))
+                    visualCells[figure.Actor] = figure.ShadowFoot + figure.DisplayOffset;
                 var pose = poses[i];
                 var meal=digestion.Read(figure.Actor,out var stomach);
                 if(pose.LiquidMotion.z!=meal.x||pose.LiquidMotion.w!=meal.y||!pose.DigestionRegion.Equals(stomach))
@@ -488,6 +588,8 @@ namespace DungeonStory.World.Presentation
                 var wet=ObserveWeather(figure);
                 if(!pose.Wetness.Equals(wet))
                 { pose.Wetness=wet;changed=true; }
+                ObserveMood(figure);
+                ObserveWarmSoak(figure);
                 if(seconds-figure.LastMotionStep>stopGraceSeconds)
                 {
                     ResetWalk(figure);
@@ -538,21 +640,24 @@ namespace DungeonStory.World.Presentation
             if (!float.IsFinite(nativeAxisMultiplier) || nativeAxisMultiplier <= 0)
                 throw new ArgumentOutOfRangeException(nameof(nativeAxisMultiplier));
             if (string.IsNullOrEmpty(actor)) throw new ArgumentException("Missing displayed character.");
-            if (!figures.TryGetValue(actor, out var figure)) figures.Add(actor, figure = new Figure { Actor=actor, WetRow=clothingWetness.Allocate() });
-            figure.Seen = generation;
-            if (passageWindows is Vector4 entrance)
+            if (!figures.TryGetValue(actor, out var figure))
             {
-                figure.PassageWindows = figure.PassageFullWindows = entrance;
-                figure.PassageExitAt = double.PositiveInfinity;
+                figure = new Figure { Actor = actor, WetRow = clothingWetness.Allocate(), ShadowHopFactor = 1f };
+                figure.WalkBounce.Reset(actor);
+                figures.Add(actor, figure);
             }
+            figure.Seen = generation;
+            bool onOpenStair = passageWindows.HasValue;
+            // Open staircases keep characters 100% visible along the wooden treads without recessed tunnel slicing/fading.
+            figure.PassageWindows = null;
+            figure.PassageExitAt = double.PositiveInfinity;
             figure.PassageSpeed = poseSpeed;
             bool forcedMoving=world.Construction.Workforce.TryReadMotion(actor,out var forcedWorker) && forcedWorker.Active ||
                 world.Shops.TryReadMotion(actor,out var forcedCustomer) && forcedCustomer.Active ||
                 world.Defense.TryReadMotion(actor,out var forcedInvader) && forcedInvader.Active;
             if(forcedMoving){groundContact=false;poseSpeed=0;flightLanding=null;figure.FlightLanding=null;}
-            figure.PassageOpacity = Mathf.Clamp01(passageOpacity);
-            tint.a = (byte)Mathf.RoundToInt(tint.a*figure.PassageOpacity);
-            groundContact &= figure.PassageOpacity >= 1 && !figure.PassageWindows.HasValue;
+            figure.PassageOpacity = 1f;
+            groundContact &= !onOpenStair;
             lastDrawFrame = Time.frameCount; lastDrawStep = world.Facilities.SimulatedSeconds;
             world.Appearance.TryRead(actor, out var appearance);
             var wetProfile=composer.Wetness(appearance);
@@ -561,9 +666,11 @@ namespace DungeonStory.World.Presentation
                 figure.WetProfile=wetProfile;
                 figure.WetRefreshSeconds=wetProfile?wetProfile.RefreshSeconds:1f/30;
             }
-            figure.WeatherCell=new DungeonStory.World.Spatial.CellCoord(Mathf.FloorToInt(center.x),Mathf.FloorToInt(center.y));
+            // Lift by cutaway floor offset so standing actors on outdoor terraces/floors sample their true logical cell.
+            figure.WeatherCell=new DungeonStory.World.Spatial.CellCoord(Mathf.FloorToInt(center.x),Mathf.FloorToInt(center.y+.25f));
             var equipment=world.EquipmentQuery.ReadLoadout(actor);
             var visualStyle = composer.Style(appearance);
+            ObserveMood(figure);
             Vector4 wet;
             using (WeatherMarker.Auto()) wet=ObserveWeather(figure,equipment,visualStyle);
             var plan = composer.GetPlan(actor, world.Bodies.ReadBodyPlan(actor), equipment,
@@ -600,6 +707,7 @@ namespace DungeonStory.World.Presentation
             bool swimming=!forcedMoving && figure.SwimMotion.Amount>.001f;
             float swimSurface=figure.SwimMotion.Surface;
             figure.Swimming=swimming;
+            ObserveWarmSoak(figure);
             if(swimming)
             {
                 float floating=swimSurface-up.y*(figure.SwimBodyBottom+figure.SwimBodyHeight*figure.SwimMotion.BodyDepth);
@@ -666,7 +774,7 @@ namespace DungeonStory.World.Presentation
                 if (Mathf.Abs(movement.x)>.001f) right.x=Mathf.Abs(right.x)*Mathf.Sign(movement.x);
             }
             if(forcedMoving)ResetWalk(figure);
-            var walk = forcedMoving ? Vector3.zero : WalkOffset(figure, motionCenter, right, up);
+            var walk = Vector3.zero;
             figure.CarriedItemPosition = center + right*(carriedItemPixelOffset.x*figure.PixelSize) +
                 up*(carriedItemPixelOffset.y*figure.PixelSize-GridActorSymbols.PivotHeight) + figure.WalkTranslation;
             figure.MouthPosition = center + up * (figure.SwimBodyBottom + figure.SwimBodyHeight * (visualStyle?.MouthHeight ?? .75f)) +
@@ -683,10 +791,13 @@ namespace DungeonStory.World.Presentation
                 LiquidMotion=new Vector4((float)figure.LastMotionStep,(StringComparer.Ordinal.GetHashCode(actor)&1023)/1024f,meal.x,meal.y), DigestionRegion=stomach, Swim=swimming && plan.NativePixelScale?new Vector4(figure.SwimBodyBottom,1/Mathf.Max(.001f,figure.SwimBodyHeight),figure.PixelSize,0):Vector4.zero };
             // Authored furniture exposes the head-side region: x <= edge, y >= surface.
             // Evaluate in cell coordinates even when the whole grid is transformed.
-            if(swimming)
+            // Translucent water renders in front of characters (z = -0.312), so let submerged bodies stay softly
+            // visible underwater, while clipping cleanly at the solid basin floor below so legs/tails never poke through floors.
+            if (swimming && water != null)
             {
-                pose.ClipPlane=verticalPlane;
-                pose.ClipPlane.w-=swimSurface;
+                float floorY = water.WaterFloorSurface(figure.SwimMotion.Cell);
+                pose.ClipPlane = verticalPlane;
+                pose.ClipPlane.w -= floorY;
             }
             if (visibleCorner is Vector2 corner)
             {
@@ -703,12 +814,16 @@ namespace DungeonStory.World.Presentation
                 pose.CoverPlaneY=-verticalPlane;pose.CoverPlaneY.w+=cover.y;
             }
             figure.TargetOrigin=pose.Origin;
+            figure.BaseRight=pose.Right;
+            figure.BaseUp=pose.Up;
             // Compare final snapped positions, not a raw target against last frame's display.
             // A redraw at the same source pixel must not force a complete vertex upload.
             figure.DisplayOffset=figure.Motion.Offset(motionSeconds,0)+figure.PoseMotion.Offset(motionSeconds);
             if(figure.MotionPixelSize>0)
                 figure.DisplayOffset=new Vector2(Mathf.Round((center.x+figure.DisplayOffset.x)/figure.MotionPixelSize),
                     Mathf.Round((center.y+figure.DisplayOffset.y)/figure.MotionPixelSize))*figure.MotionPixelSize-center;
+            if (!string.IsNullOrEmpty(actor))
+                visualCells[actor] = figure.ShadowFoot + figure.DisplayOffset;
             pose.Origin+=mapping.MultiplyVector(figure.DisplayOffset);
             ApplyPassageClip(figure,ref pose,motionSeconds);
             if (!posesDirty && !poses[drawingCount].Matches(pose)) posesDirty = true;
@@ -828,12 +943,18 @@ namespace DungeonStory.World.Presentation
         {
             using var timing = CompileMarker.Auto();
             figure.DripPoints=Array.Empty<Vector2>();
+            figure.HasAppendages = false;
             var points = new List<LocalVertex>();
             var segments = new Segment[plan.Pieces.Count];
+            int primaryIndex = 0;
+            for (int p = 0; p < plan.Pieces.Count; p++)
+                if (plan.Pieces[p].Appendage == CharacterVisualStyleSO.AppendageKind.None) { primaryIndex = p; break; }
             for (int p = 0; p < plan.Pieces.Count; p++)
             {
                 var piece = plan.Pieces[p]; var shape = ReadGeometry(piece.Sprite);
-                if(p==0 && plan.NativePixelScale)
+                byte appKind = (byte)piece.Appendage;
+                if (appKind != 0) figure.HasAppendages = true;
+                if(p==primaryIndex && plan.NativePixelScale)
                 {
                     var silhouette = plan.Silhouette;
                     if (figure.WetProfile && silhouette.EdgeCount > 0)
@@ -846,19 +967,21 @@ namespace DungeonStory.World.Presentation
                     figure.SwimBodyBottom=figure.DripFloor;
                     figure.SwimBodyHeight=silhouette.BodyHeight*Mathf.Abs(piece.Scale.y)*plan.WorldScale;
                 }
-                if(p==0 && !plan.NativePixelScale)
+                if(p==primaryIndex && !plan.NativePixelScale)
                 {
                     float low=piece.Sprite.bounds.min.y,high=piece.Sprite.bounds.max.y;
                     figure.SwimBodyBottom=(piece.Position.y+low*piece.Scale.y)*plan.WorldScale-GridActorSymbols.PivotHeight;
                     figure.SwimBodyHeight=(high-low)*Mathf.Abs(piece.Scale.y)*plan.WorldScale;
                 }
+                var pivotLocal = piece.Position * plan.WorldScale - new Vector2(0, GridActorSymbols.PivotHeight);
                 int start = points.Count;
                 for (int i = 0; i < shape.Vertices.Length; i++)
                 {
                     var v = (piece.Position + Vector2.Scale(shape.Vertices[i], piece.Scale)) * plan.WorldScale - new Vector2(0, GridActorSymbols.PivotHeight);
                     points.Add(new LocalVertex(new Vector3(v.x, v.y, piece.Order * .000001f), shape.Uv[i],
                         plan.NativePixelScale?piece.Sprite.pixelsPerUnit/(piece.Sprite.texture.width*piece.Scale.x*plan.WorldScale):0,
-                        new Vector2(piece.Sprite.textureRect.xMin/piece.Sprite.texture.width,piece.Sprite.textureRect.xMax/piece.Sprite.texture.width)));
+                        new Vector2(piece.Sprite.textureRect.xMin/piece.Sprite.texture.width,piece.Sprite.textureRect.xMax/piece.Sprite.texture.width),
+                        pivotLocal, appKind));
                 }
                 var triangles = new int[shape.Triangles.Length];
                 for (int i = 0; i < triangles.Length; i++) triangles[i] = start + shape.Triangles[i];
@@ -867,7 +990,7 @@ namespace DungeonStory.World.Presentation
             // Compiled styled plans preserve the source PPU in their atlas sprite.
             // Translation uses the same authored display scale as body geometry.
             figure.PixelSize = plan.Pieces.Count == 0 ? 0 :
-                plan.WorldScale / plan.Pieces[0].Sprite.pixelsPerUnit;
+                plan.WorldScale / plan.Pieces[primaryIndex].Sprite.pixelsPerUnit;
             figure.HasObservedCenter = false;
             figure.Plan = plan; figure.Vertices = points.ToArray(); figure.Segments = segments;
         }
@@ -904,6 +1027,22 @@ namespace DungeonStory.World.Presentation
         private static Vector3 SwimPoint(in LocalVertex vertex,in Pose pose,out Vector4 swim,out Vector3 range)
         {
             var p=vertex.Position;swim=Vector4.zero;range=Vector3.zero;
+            if(vertex.Appendage!=0)
+            {
+                float angle = vertex.Appendage == 1 ? -pose.AppendageAngles.x
+                    : vertex.Appendage == 2 ? -pose.AppendageAngles.z
+                    : pose.AppendageAngles.w;
+                float liftY = vertex.Appendage == 1 ? pose.AppendageAngles.y : 0f;
+                if(angle != 0f || liftY != 0f)
+                {
+                    float dx = p.x - vertex.Pivot.x;
+                    float dy = p.y - vertex.Pivot.y;
+                    float c = Mathf.Cos(angle);
+                    float s = Mathf.Sin(angle);
+                    p.x = vertex.Pivot.x + dx * c - dy * s;
+                    p.y = vertex.Pivot.y + dx * s + dy * c + liftY;
+                }
+            }
             if(pose.Swim.z<=0 || vertex.UvPerX==0)return p;
             range=new Vector3(pose.Swim.w,vertex.UvLimits.x,vertex.UvLimits.y);
             float height=(p.y-pose.Swim.x)*pose.Swim.y;
@@ -912,6 +1051,148 @@ namespace DungeonStory.World.Presentation
             swim=new Vector4(height,shift*uvPixel,uvPixel,1/(pose.Swim.y*pose.Swim.z));
             p.x+=shift*pose.Swim.z;
             return p;
+        }
+
+        private void ObserveMood(Figure figure)
+        {
+            if (world == null || string.IsNullOrEmpty(figure.Actor)) return;
+            if (world.Residents.TryRead(figure.Actor, out var resident))
+            {
+                figure.Mood = Mathf.Clamp01((float)resident.Mood);
+                figure.Evacuating = resident.Evacuating;
+            }
+            else
+            {
+                figure.Mood = 0.55f;
+                figure.Evacuating = false;
+            }
+            if (!figure.MoodInitialized)
+            {
+                figure.SmoothedMood = figure.Mood;
+                figure.MoodInitialized = true;
+            }
+        }
+
+        private void RefreshHotSpringZones()
+        {
+            if (world == null) return;
+            long rev = world.Facilities.LayoutRevision;
+            if (ReferenceEquals(hotSpringWorld, world) && hotSpringLayoutRevision == rev) return;
+            hotSpringWorld = world;
+            hotSpringLayoutRevision = rev;
+            hotSpringAnchors.Clear();
+            foreach (var node in world.Facilities.Snapshots)
+            {
+                if (node.Ruined || node.Definition == null) continue;
+                string id = node.Definition.Id;
+                if (string.IsNullOrEmpty(id)) continue;
+                if (id.IndexOf("hot-spring", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    id.IndexOf("onsen", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    id.IndexOf("spring-spout", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    id.IndexOf("cave-waterfall", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    id.IndexOf("sauna", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    hotSpringAnchors.Add(node.Cell);
+                }
+            }
+        }
+
+        private void ObserveWarmSoak(Figure figure)
+        {
+            if (world == null || string.IsNullOrEmpty(figure.Actor)) { figure.InHotSpring = false; return; }
+            bool warm = false;
+            if (world.Residents.TryRead(figure.Actor, out var res) && res.UsingFacility)
+            {
+                string aid = res.ActivityId ?? string.Empty;
+                string alb = res.ActivityLabel ?? string.Empty;
+                if (aid.IndexOf("spring", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    aid.IndexOf("onsen", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    aid.IndexOf("bath", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    alb.IndexOf("온천", StringComparison.Ordinal) >= 0 ||
+                    alb.IndexOf("목욕", StringComparison.Ordinal) >= 0)
+                {
+                    warm = true;
+                }
+            }
+            if (!warm && figure.Swimming)
+            {
+                RefreshHotSpringZones();
+                var c = figure.WeatherCell;
+                for (int i = 0; i < hotSpringAnchors.Count; i++)
+                {
+                    var a = hotSpringAnchors[i];
+                    if (Mathf.Abs(c.X - a.X) <= 5 && Mathf.Abs(c.Y - a.Y) <= 3) { warm = true; break; }
+                }
+            }
+            figure.InHotSpring = warm;
+        }
+
+        private static Vector4 EvaluateAppendages(Figure figure, double now, float walkHopCells)
+        {
+            float dt = double.IsNaN(figure.LastAppendageTime) ? 0f : Mathf.Clamp((float)(now - figure.LastAppendageTime), 0f, 0.25f);
+            figure.LastAppendageTime = now;
+            if (!figure.MoodInitialized) { figure.SmoothedMood = figure.Mood; figure.MoodInitialized = true; }
+            else if (dt > 0f) figure.SmoothedMood = Mathf.MoveTowards(figure.SmoothedMood, figure.Mood, dt * 1.4f);
+
+            float seed = (StringComparer.Ordinal.GetHashCode(figure.Actor ?? string.Empty) & 1023) * 0.006135923f;
+            float moodSigned = Mathf.Clamp((figure.SmoothedMood - 0.50f) * 2.5f, -1f, 1f);
+            float wet = Mathf.Max(figure.WetValue.x, figure.WetValue.z);
+            float wetDrag = Mathf.Clamp01((wet - 0.25f) * 1.4f);
+            float fearPull = figure.Evacuating ? 1f : 0f;
+
+            // Calm, graceful weighted tail sway ("느긋하게 살랑살랑") rather than hyperactive wagging
+            bool walking = walkHopCells > 0.002f;
+            float mood01 = (moodSigned + 1f) * 0.5f;
+            float soak = figure.WarmSoak;
+            float wagSpeed = Mathf.Lerp(Mathf.Lerp(0.75f, 2.15f, mood01) + (walking ? 0.85f : 0f), 0.65f, soak);
+            figure.TailWagPhase = (figure.TailWagPhase + dt * wagSpeed) % (Mathf.PI * 20f);
+            float wagPhase = figure.TailWagPhase + seed;
+            float wagWave = Mathf.Sin(wagPhase);
+            float wagAmpDeg = Mathf.Lerp(Mathf.Lerp(1.3f, 4.2f, mood01) + (walking ? 1.2f : 0f), 2.2f, soak);
+
+            // Base tail height responds clearly to mood, rain soak, fear, and cozy warm hot-spring relaxation
+            float tailBaseDeg = Mathf.Lerp(moodSigned * 18.5f - wetDrag * 8.5f - fearPull * 13f, -3.5f, soak * 0.85f);
+            float tailDeg = tailBaseDeg + wagWave * wagAmpDeg;
+            float tailLiftY = (Mathf.Lerp(moodSigned * 1.3f - wetDrag * 0.6f - fearPull * 0.9f, -0.3f, soak)) * figure.PixelSize;
+
+            // Ears: calm perk when happy, gentle droop when sad/soaked, drowsy relaxed bliss in hot spring
+            float earBaseDroopDeg = (moodSigned < 0f ? -moodSigned * 14.5f : -moodSigned * 4.0f) + wetDrag * 6.5f + fearPull * 11f + soak * 10.5f;
+            float t = (float)(now % 4096.0);
+            float earFreq = Mathf.Lerp(1.05f, 0.72f, soak);
+            float farEarDeg = earBaseDroopDeg + Mathf.Sin(t * earFreq + seed) * 1.4f;
+            float nearEarDeg = earBaseDroopDeg + Mathf.Sin(t * earFreq + seed + 0.9f) * 1.7f;
+
+            // Occasional cute independent ear flick every ~7.5 seconds (paused while drowsy in hot spring)
+            float period = 7.5f + (seed * 0.45f);
+            float cyc = (t + seed * 2.3f) % period;
+            if (cyc < 0.28f && soak < 0.45f)
+            {
+                float u = cyc / 0.28f;
+                float flick = Mathf.Sin(u * Mathf.PI) * 9.5f;
+                int which = ((int)((t + seed * 2.3f) / period)) & 1;
+                if (which == 0) nearEarDeg += flick;
+                else farEarDeg += flick;
+            }
+
+            // Brisk ear & tail shake burst synchronized with wet shake-off droplets
+            if (now >= figure.ShakeStart && now < figure.ShakeUntil && !figure.Swimming)
+            {
+                float dur = Mathf.Max(0.05f, (float)(figure.ShakeUntil - figure.ShakeStart));
+                float u = Mathf.Clamp01((float)(now - figure.ShakeStart) / dur);
+                float env = Mathf.Sin(u * Mathf.PI);
+                float osc = Mathf.Sin((float)(now - figure.ShakeStart) * 38f);
+                tailDeg += osc * 14f * env;
+                farEarDeg += osc * 15f * env;
+                nearEarDeg -= osc * 15f * env;
+            }
+
+            // Quantize gently (~0.45 deg) so stationary frames avoid unnecessary mesh churn
+            const float step = 0.008f;
+            float tailRad = Mathf.Round((tailDeg * Mathf.Deg2Rad) / step) * step;
+            float farRad = Mathf.Round((farEarDeg * Mathf.Deg2Rad) / step) * step;
+            float nearRad = Mathf.Round((nearEarDeg * Mathf.Deg2Rad) / step) * step;
+            float liftQ = Mathf.Round(tailLiftY * 1000f) * 0.001f;
+            return new Vector4(tailRad, liftQ, farRad, nearRad);
         }
 
         [BurstCompile(CompileSynchronously = true, FloatMode = FloatMode.Strict)]
@@ -925,7 +1206,7 @@ namespace DungeonStory.World.Presentation
                 {
                     var p = SwimPoint(source[i],pose,out var swim,out var swimRange);
                     var v = pose.Origin + pose.Right * p.x + pose.Up * p.y + pose.Normal * p.z;
-                    destination[i] = new Vertex { Position = v, Color = pose.Tint, Uv = source[i].Uv, AffiliationAndAnchor = new Vector3(pose.AffiliationOutline,pose.Origin.x,pose.Origin.y),
+                    destination[i] = new Vertex { Position = v, Color = pose.Tint, Uv = source[i].Uv, AffiliationAndAnchor = new Vector4(pose.AffiliationOutline, pose.Origin.x, pose.Origin.y, pose.WarmBlush),
                         ClipDistance = ClipDistances(pose,v), Wetness=pose.Wetness, LiquidMotion=pose.LiquidMotion, DigestionRegion=pose.DigestionRegion, SwimData=swim, SwimRange=swimRange };
                     min = Vector3.Min(min, v); max = Vector3.Max(max, v);
                 }
@@ -1065,8 +1346,73 @@ namespace DungeonStory.World.Presentation
             for(int i=0;i<drawingCount;i++)
             {
                 var figure=drawing[i];var profile=figure.WetProfile;var pose=poses[i];
-                if(!profile||!figure.CanDrip||figure.DripPoints.Length==0)continue;
                 float wet=Mathf.Max(pose.Wetness.x,Mathf.Max(pose.Wetness.y,pose.Wetness.z));
+                // Detect soaked actor stepping indoors (or rain clearing) -> trigger rapid fur shake-off + droplet burst!
+                if (world.Grid.TryGetCell(figure.WeatherCell, out var cell))
+                {
+                    bool inRainOrWetOut = (cell.Area == DungeonStory.World.Spatial.CellArea.Exterior && (figure.Conditions.Rain > 0.05f || wet >= 0.25f)) || figure.Swimming;
+                    if (inRainOrWetOut && wet >= 0.22f)
+                    {
+                        figure.WasWetExposed = true;
+                        figure.EnteredDryAt = -100;
+                    }
+                    bool dryNow = !figure.Swimming && (cell.Area == DungeonStory.World.Spatial.CellArea.Interior || world.Weather.PrecipitationIntensity <= 0.05f);
+                    if (figure.WasWetExposed && dryNow)
+                    {
+                        if (figure.EnteredDryAt < 0) figure.EnteredDryAt = now;
+                        if (wet >= 0.18f && now >= figure.EnteredDryAt + 0.35 && now >= figure.NextShakeAllowed)
+                        {
+                            figure.WasWetExposed = false;
+                            figure.EnteredDryAt = -100;
+                            figure.ShakeStart = now;
+                            figure.ShakeUntil = now + 0.62;
+                            figure.NextShakeAllowed = now + 9.0;
+                            figure.NextShakeSplash = now;
+                            WetShakeTriggered?.Invoke(figure.Actor);
+                        }
+                    }
+                }
+                if (now >= figure.ShakeStart && now < figure.ShakeUntil && now >= figure.NextShakeSplash && figure.PixelSize > 0f)
+                {
+                    figure.NextShakeSplash = now + 0.045;
+                    float shakePx = figure.PixelSize;
+                    // Crisp base32 sky-blue water splash color (#609dcc) so droplets pop cleanly against warm indoor wood!
+                    Color splashColor = new Color(0.38f, 0.68f, 0.88f, 1.0f);
+                    for (int s = 0; s < 4; s++)
+                    {
+                        figure.DripSequence = figure.DripSequence * 1664525u + 1013904223u;
+                        float side = (s % 2 == 0) ? 1f : -1f;
+                        float r0 = (figure.DripSequence % 100u) * 0.01f;
+                        figure.DripSequence = figure.DripSequence * 1664525u + 1013904223u;
+                        float r1 = (figure.DripSequence % 100u) * 0.01f;
+                        float localY = figure.DripFloor + (0.45f + r0 * 1.15f);
+                        float localX = side * (0.14f + r1 * 0.22f);
+                        var splashOrigin = pose.Origin + pose.Right * localX + pose.Up * localY + normal * 0.04f;
+                        float vx = side * (36f + r1 * 56f);
+                        float vy = 32f + r0 * 52f;
+                        float floorPx = Mathf.Max(10f, (localY - figure.DripFloor) / shakePx);
+                        waterDrops.EmitSplash(splashOrigin, pose.Right * shakePx, pose.Up * shakePx, vx, vy, floorPx, splashColor, now);
+                    }
+                }
+                // Rising cozy warm steam wisps from shoulders & head while soaking in (or freshly exiting) a hot spring
+                if (figure.WarmSoak > 0.18f && figure.PixelSize > 0f && now >= figure.NextWarmSteam)
+                {
+                    float interval = Mathf.Lerp(0.55f, 0.24f, figure.WarmSoak);
+                    figure.NextWarmSteam = now + interval;
+                    figure.DripSequence = figure.DripSequence * 1664525u + 1013904223u;
+                    float r0 = (figure.DripSequence % 100u) * 0.01f;
+                    figure.DripSequence = figure.DripSequence * 1664525u + 1013904223u;
+                    float r1 = (figure.DripSequence % 100u) * 0.01f;
+                    float steamPx = figure.PixelSize;
+                    float localX = (r0 - 0.5f) * 0.42f;
+                    float localY = figure.SwimBodyBottom + figure.SwimBodyHeight * (0.72f + r1 * 0.26f);
+                    var steamOrigin = pose.Origin + pose.Right * localX + pose.Up * localY + normal * 0.04f;
+                    float risePx = 22f + r1 * 16f;
+                    float alpha = Mathf.Lerp(0.42f, 0.78f, figure.WarmSoak);
+                    Color steamColor = new Color(0.98f, 0.96f, 0.94f, alpha);
+                    waterDrops.EmitSteam(steamOrigin, pose.Right * steamPx, pose.Up * steamPx, risePx, r0 * 6.283f, steamColor, now);
+                }
+                if(!profile||!figure.CanDrip||figure.DripPoints.Length==0)continue;
                 if(wet<=profile.DripThreshold){figure.NextDrip=0;continue;}
                 if(figure.NextDrip==0)
                 {figure.NextDrip=now+profile.DripInterval*(.3f+Mathf.Repeat(figure.WeatherCell.X*.618f,.8f));continue;}

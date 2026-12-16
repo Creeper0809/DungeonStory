@@ -29,6 +29,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bfdb4540272551646be9a85a22f4eb27, type: 2}
   - {fileID: 11400000, guid: 53ffcea180cdf4448bb928766f5ffc00, type: 2}
   - {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+  - {fileID: 11400000, guid: f1b41d749127f434a95283e7b5d95695, type: 2}
+  - {fileID: 11400000, guid: fc731740a3d2cb7458599142b096b173, type: 2}
+  - {fileID: 11400000, guid: 708b63d62ac242746a9fb45bf9da84db, type: 2}
   replenishmentTargets: []
   beltIn: 4
   beltOut: 0

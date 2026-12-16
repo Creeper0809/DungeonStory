@@ -491,7 +491,7 @@ MonoBehaviour:
   - equipment: {fileID: 11400000, guid: bfddf1e7d5b89334da514cd11f96da67, type: 2}
     rainBlocking: 0.85
     bodyContactWetness: 0
-    wetTransmission: 0.2
+    wetTransmission: 0.45
     clipping: 1
     layers:
     - rgba: {fileID: 2800000, guid: 0ec6abad08d6e654bb5e3545c228414d, type: 3}
@@ -524,16 +524,6 @@ MonoBehaviour:
       occlusionGroup: {fileID: 0}
       wetSurface: lower
       occlusionAlpha: 1
-      stage: 4
-      requiredSlot: {fileID: 0}
-      keepShapeWhenOtherPartsMissing: 0
-    - rgba: {fileID: 2800000, guid: de39af113de33df438a20c7d4df0b4fa, type: 3}
-      data: {fileID: 2800000, guid: d7521dc9d6c07e84fb143f516b29a044, type: 3}
-      occlusion: {fileID: 0}
-      effects: {fileID: 0}
-      occlusionGroup: {fileID: 0}
-      wetSurface: upper
-      occlusionAlpha: 0
       stage: 4
       requiredSlot: {fileID: 0}
       keepShapeWhenOtherPartsMissing: 0

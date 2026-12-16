@@ -16,11 +16,14 @@ MonoBehaviour:
   capacity: 24
   fluidCapacity: 0
   offersHauling: 1
+  equipmentReturnPriority: 0
+  initialDispatchItem: {fileID: 0}
   allowedItems:
   - {fileID: 11400000, guid: 0744d84e91872f149a3bcfcaf4f3fbf9, type: 2}
   - {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
   - {fileID: 11400000, guid: c2659fbecd9cb4e4aa63cdcb5b123269, type: 2}
   - {fileID: 11400000, guid: 50641e87e9b487b4ea9efe7b6c61f0af, type: 2}
+  - {fileID: 11400000, guid: 708b63d62ac242746a9fb45bf9da84db, type: 2}
   replenishmentTargets: []
   beltIn: 0
   beltOut: 0

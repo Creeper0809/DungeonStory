@@ -38,14 +38,14 @@ namespace DungeonStory.World.Presentation
         {
             if (!grid.TryGetCell(cell, out var data)) return;
             var key = new Vector3Int(cell.X, cell.Y * TilesPerFloor, 0);
-            if (data.IsNaturalTerrain && data.Area == CellArea.Blocked)
-                naturalRock.SetTile(new TileChangeData(key, LocalTerrainArt.NaturalRock(art,cell), Color.white,
-                    TileTransform(art.Soil, .5f, TilesPerFloor * .5f, 1, TilesPerFloor)), true);
-            else naturalRock.SetTile(key, null);
             var cap = key + new Vector3Int(0, TilesPerFloor - 1, 1);
             bool exposed = data.IsNaturalTerrain && data.Area == CellArea.Blocked &&
                 (!grid.TryGetCell(new CellCoord(cell.X, cell.Y + 1), out var above) || above.Area == CellArea.Exterior) &&
                 !SurfaceSubmerged(new CellCoord(cell.X, cell.Y + 1));
+            if (data.IsNaturalTerrain && data.Area == CellArea.Blocked && !(exposed && art.NativePixelsPerCell > 0))
+                naturalRock.SetTile(new TileChangeData(key, LocalTerrainArt.NaturalRock(art,cell), Color.white,
+                    TileTransform(art.Soil, .5f, TilesPerFloor * .5f, 1, TilesPerFloor)), true);
+            else naturalRock.SetTile(key, null);
             if (exposed)
             {
                 var top = art.SurfaceAt(cell.X);

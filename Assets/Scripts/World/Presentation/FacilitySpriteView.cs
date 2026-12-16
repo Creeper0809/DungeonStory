@@ -81,6 +81,12 @@ namespace DungeonStory.World.Presentation
         internal bool Contains(string definition) => art.ContainsKey(definition);
         internal Vector2 CropRootOffset(string definition) => art.TryGetValue(definition,out var entry)
             ? entry.MountOffset+entry.CropRootOffset : new Vector2(0,.08f);
+        internal Vector2 CropRootPosition(string definition, CellCoord cell)
+        {
+            var foot = new Vector2(cell.X + .5f, cell.Y);
+            if (!art.TryGetValue(definition, out var entry)) return foot + new Vector2(0, .08f);
+            return GroundedFoot(foot, entry) + entry.MountOffset + entry.CropRootOffset;
+        }
         // Derive the cover from the same poses being rendered, never from a seat reservation.
         internal void BeginOccupants() => nextOccupants.Clear();
         internal void AddOccupant(string facility) => nextOccupants.Add(facility);
@@ -362,7 +368,7 @@ namespace DungeonStory.World.Presentation
                     if(!tiles.TryGetValue(sprite,out var tile)) { tile=ScriptableObject.CreateInstance<Tile>();tile.sprite=sprite;tile.flags=TileFlags.None;tile.colliderType=Tile.ColliderType.None;tiles.Add(sprite,tile); }
                     // Facility users sit between the back and cover. People on the walkway
                     // remain in front of both, including a clinician beside an occupied bed.
-                    float depth=layer==3?.137f:.10f+layer*.01f;
+                    float depth = layer == 3 ? .137f + picture.DepthOffset : .10f + layer * .01f + picture.DepthOffset;
                     var pivot=(sprite.pivot-picture.FloorPixel+new Vector2(0,offsetY))/picture.PixelsPerCell;
                     var matrix=Matrix4x4.Translate(-(Vector3)key)*mapping*Matrix4x4.TRS(new Vector3(foot.x+pivot.x,foot.y+pivot.y,depth),Quaternion.identity,Vector3.one*(sprite.pixelsPerUnit/picture.PixelsPerCell));
                     if(drawn.TryGetValue(cacheKey,out var previous)&&previous.tile==tile&&previous.transform==matrix)return;

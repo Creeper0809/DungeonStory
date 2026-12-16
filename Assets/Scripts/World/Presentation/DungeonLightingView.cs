@@ -37,6 +37,7 @@ namespace DungeonStory.World.Presentation
         private readonly float[] surfaceHeights;
         private readonly bool[] dirtyColumns;
         private readonly Color32[] pixels;
+        private readonly float[] warmA, warmB;
         private readonly int[] pendingCells;
         private readonly bool[] queuedCells;
         private int pendingCount;
@@ -55,9 +56,20 @@ namespace DungeonStory.World.Presentation
                 for (int i = 0; i < change.Boundaries.Count; i++)
                 {
                     var edge = change.Boundaries[i].Edge;
-                    QueueCell(edge.X, edge.Y);
-                    QueueCell(edge.X - (edge.Axis == BoundaryAxis.Vertical ? 1 : 0),
-                        edge.Y - (edge.Axis == BoundaryAxis.Horizontal ? 1 : 0));
+                    if (edge.Axis == BoundaryAxis.Vertical)
+                    {
+                        int span = Math.Max(1, grid.OpeningHeightUpperBound);
+                        for (int dy = 0; dy < span; dy++)
+                        {
+                            QueueCell(edge.X, edge.Y + dy);
+                            QueueCell(edge.X - 1, edge.Y + dy);
+                        }
+                    }
+                    else
+                    {
+                        QueueCell(edge.X, edge.Y);
+                        QueueCell(edge.X, edge.Y - 1);
+                    }
                 }
         }
 
@@ -87,6 +99,8 @@ namespace DungeonStory.World.Presentation
                 { name = "Terrain surface heights", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             surfaceHeights = new float[grid.Width]; dirtyColumns = new bool[grid.Width];
             pixels = new Color32[grid.CellCount];
+            warmA = new float[grid.CellCount];
+            warmB = new float[grid.CellCount];
             pendingCells = new int[grid.CellCount]; queuedCells = new bool[grid.CellCount];
             RenderPipelineManager.beginCameraRendering += BeginCamera;
             RenderPipelineManager.endCameraRendering += EndCamera;
@@ -170,6 +184,7 @@ namespace DungeonStory.World.Presentation
             if (!environment.Query.TryGetCellValues(EnvironmentChannels.Light, out var levels) || levels.Length != pixels.Length)
                 throw new InvalidOperationException("World lighting requires bulk light-field lookup.");
             bool fieldChanged = initialize;
+            bool topologyChanged = initialize;
             if (initialize)
                 for (int i = 0; i < pixels.Length; i++) UpdateTopology(i, levels[i]);
             else
@@ -178,7 +193,7 @@ namespace DungeonStory.World.Presentation
                 {
                     int i = pendingCells[p];
                     queuedCells[i] = false;
-                    fieldChanged |= UpdateTopology(i, levels[i]);
+                    if (UpdateTopology(i, levels[i])) { fieldChanged = true; topologyChanged = true; }
                 }
                 if (revision != lightRevision)
                 {
@@ -187,6 +202,7 @@ namespace DungeonStory.World.Presentation
                         fieldChanged |= UpdateBrightness(light, destination, pixels.Length) != 0;
                 }
             }
+            if (topologyChanged) { DiffuseWarmth(); fieldChanged = true; }
             // The reusable Color32 buffer already matches the linear RGBA32 texture.
             if (fieldChanged) { texture.SetPixelData(pixels, 0); texture.Apply(false, false); }
             lightRevision = revision; initialize = false; pendingCount = 0;
@@ -213,8 +229,8 @@ namespace DungeonStory.World.Presentation
             var cell = new CellCoord(x, y);
             bool valid = environment.Query.TryGetValue(EnvironmentChannels.Light, cell, out _);
             int edges = 0;
-            if (grid.GetBoundary(new BoundaryCoord(x, y, BoundaryAxis.Vertical)).IsSolid) edges |= 1;
-            if (grid.GetBoundary(new BoundaryCoord(x + 1, y, BoundaryAxis.Vertical)).IsSolid) edges |= 2;
+            if (IsSolidVerticalEdge(x, y)) edges |= 1;
+            if (IsSolidVerticalEdge(x + 1, y)) edges |= 2;
             if (grid.GetBoundary(new BoundaryCoord(x, y, BoundaryAxis.Horizontal)).IsSolid) edges |= 4;
             if (grid.GetBoundary(new BoundaryCoord(x, y + 1, BoundaryAxis.Horizontal)).IsSolid) edges |= 8;
             grid.TryGetCell(cell, out var data);
@@ -223,6 +239,57 @@ namespace DungeonStory.World.Presentation
                 (byte)edges, valid ? (byte)255 : (byte)0);
             pixels[i] = current;
             return previous.r != current.r || previous.g != current.g || previous.b != current.b || previous.a != current.a;
+        }
+
+        // Match the door opening height used by line-of-sight and traversal so light blends smoothly
+        // across the full height of an open doorway instead of treating upper doorway rows as a solid wall.
+        private bool IsSolidVerticalEdge(int x, int y)
+        {
+            var edge = grid.GetBoundary(new BoundaryCoord(x, y, BoundaryAxis.Vertical));
+            if (!edge.IsSolid) return false;
+            if (edge.Kind != BoundaryKind.Wall) return true;
+            int upper = grid.OpeningHeightUpperBound;
+            for (int offset = 1; offset < upper && y >= offset; offset++)
+            {
+                var below = grid.GetBoundary(new BoundaryCoord(x, y - offset, BoundaryAxis.Vertical));
+                if (below.Kind == BoundaryKind.OpenDoor || (below.Kind == BoundaryKind.Open && below.OpeningHeight > 0))
+                    return offset >= below.OpeningHeight;
+                if (below.Kind != BoundaryKind.Wall) break;
+            }
+            return true;
+        }
+
+        // Smoothly diffuse outdoor/indoor light color across open edges (never through walls or closed doors)
+        // so light spills and mixes naturally over several cells around an open doorway.
+        private void DiffuseWarmth()
+        {
+            int width = grid.Width, height = grid.Height, count = pixels.Length;
+            for (int i = 0; i < count; i++)
+            {
+                grid.TryGetCell(new CellCoord(i % width, i / width), out var data);
+                warmA[i] = data.Area == CellArea.Exterior ? 0f : 1f;
+            }
+            float[] src = warmA, dst = warmB;
+            const int passes = 6;
+            for (int pass = 0; pass < passes; pass++)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (pixels[i].a == 0) { dst[i] = src[i]; continue; }
+                    byte e = pixels[i].b;
+                    float sum = src[i] * 1.5f;
+                    float weight = 1.5f;
+                    int x = i % width, y = i / width;
+                    if ((e & 1) == 0 && x > 0 && pixels[i - 1].a != 0) { sum += src[i - 1]; weight += 1f; }
+                    if ((e & 2) == 0 && x + 1 < width && pixels[i + 1].a != 0) { sum += src[i + 1]; weight += 1f; }
+                    if ((e & 4) == 0 && y > 0 && pixels[i - width].a != 0) { sum += src[i - width]; weight += 1f; }
+                    if ((e & 8) == 0 && y + 1 < height && pixels[i + width].a != 0) { sum += src[i + width]; weight += 1f; }
+                    dst[i] = sum / weight;
+                }
+                (src, dst) = (dst, src);
+            }
+            for (int i = 0; i < count; i++)
+                pixels[i].g = (byte)Mathf.RoundToInt(Mathf.Clamp01(src[i]) * 255f);
         }
 
         private void EndCamera(ScriptableRenderContext context, Camera camera)

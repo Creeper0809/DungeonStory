@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2ab26ada3254f6788876fd4b9aa7346, type: 3}
+  m_Name: Cotton
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
+  id: material:cotton
+  displayName: "\uBAA9\uD654 \uC19C"
+  handling: 0
+  unitMassGrams: 250
+  tags:
+  - {fileID: 11400000, guid: 5a16ff637b47d014b9589c4b4cfa07ba, type: 2}
+  appearance: {fileID: 11400000, guid: c87c07dd8dfab9440aac8961a76a0fae, type: 2}
+  preservation: {fileID: 0}

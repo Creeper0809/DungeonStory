@@ -46,7 +46,7 @@ namespace DungeonStory.World.Presentation
         private struct Ripple { internal CellCoord Cell; internal float X, Surface, Born, Radius, Strength; }
         private readonly Ripple[] ripples = new Ripple[96];
         private int cursor, lastFrame = -1;
-        private float clock;
+        private float clock, lastSimSeconds = -1f;
         private static readonly int ClockId = Shader.PropertyToID("_WaterClock"), PixelId = Shader.PropertyToID("_WaterPixel"),
             GlintId = Shader.PropertyToID("_WaterGlint"), StyleId = Shader.PropertyToID("_WaterStyle");
         private readonly int scenerySeed;
@@ -195,7 +195,21 @@ namespace DungeonStory.World.Presentation
         internal SurfaceDetailView SurfaceDetails { private get; set; }
         internal float SurfaceWetnessAt(CellCoord cell) => SurfaceDetails?.WetnessAt(cell) ?? 0;
         internal bool IsRainExposed(CellCoord cell) => SurfaceDetails?.IsRainExposed(cell) ?? false;
-        internal float SwimmingSurface(CellCoord cell) => cell.Y + liquid.DepthAt(cell) + offset;
+        internal float SwimmingSurface(CellCoord cell) => SurfaceAt(cell) + offset;
+        internal float WaterFloorSurface(CellCoord cell)
+        {
+            int row = cell.Y;
+            while (row > 0 &&
+                   grid.GetBoundary(new BoundaryCoord(cell.X, row, BoundaryAxis.Horizontal)).TransmitsLiquid &&
+                   grid.TryGetCell(new CellCoord(cell.X, row - 1), out var below) &&
+                   below.Area != CellArea.Blocked)
+            {
+                row--;
+            }
+            // Water pixels clip at exact cell boundary `row` above solid bedrock (DungeonKnowledgeClip),
+            // so clip submerged swimming bodies at the exact same `row` line (top of the brown floor plank).
+            return row;
+        }
         internal float BankSurface(CellCoord cell) => cell.Y +
             DungeonTerrainView.WalkingOffset(grid, art, cell.X, cell.Y) * aspect;
         internal void SwimContact(CellCoord cell, float x, float direction, bool strong)
@@ -225,10 +239,17 @@ namespace DungeonStory.World.Presentation
             cursor = (cursor + 1) % ripples.Length;
         }
 
-        internal void Show(float daylight, float speed)
+        internal void Show(float daylight, float speed, float simulatedSeconds = -1f)
         {
             using var sample = WaterMarker.Auto();
-            if (lastFrame != Time.frameCount) { clock += Time.unscaledDeltaTime * Mathf.Min(speed, 1); lastFrame = Time.frameCount; }
+            if (lastFrame != Time.frameCount)
+            {
+                if (speed > 0f) clock += Time.unscaledDeltaTime * Mathf.Min(speed, 1);
+                else if (simulatedSeconds >= 0f && lastSimSeconds >= 0f && simulatedSeconds > lastSimSeconds)
+                    clock += Mathf.Min(simulatedSeconds - lastSimSeconds, 0.25f);
+                if (simulatedSeconds >= 0f) lastSimSeconds = simulatedSeconds;
+                lastFrame = Time.frameCount;
+            }
             material.SetFloat(ClockId, clock);
             subsurface.Show(clock, daylight);
             material.SetColor(GlintId, Color.Lerp(art.Water.MoonlightGlint, art.Water.DaylightGlint, daylight));
@@ -263,7 +284,7 @@ namespace DungeonStory.World.Presentation
         }
         private void RippleVertex(float x, float y, float surface, Vector4 data, Color32 tint, Matrix4x4 transform)
         {
-            rippleVertices.Add(transform.MultiplyPoint3x4(new Vector3(x, y, -.001f)));
+            rippleVertices.Add(transform.MultiplyPoint3x4(new Vector3(x, y, -.314f)));
             rippleUv.Add(new Vector4(x, y, surface, 2)); rippleData.Add(data); rippleColors.Add(tint);
         }
         private static readonly Unity.Profiling.ProfilerMarker WaterMarker = new("DungeonWater.Show");
@@ -432,11 +453,14 @@ namespace DungeonStory.World.Presentation
         private void Quad(float left, float bottom, float right, float top, Color32 color, Matrix4x4 transform,
             float surface = 0, float kind = 1, Vector4 edge = default, float materialCoordinate = .5f, float materialExtra = 0)
         {
+            // Liquid water (kind 0) and ice crust (kind 4) draw in front of standing characters (-0.144..-0.300)
+            // so submerged legs & bodies visibly soak inside translucent water, while staying behind foreground frames (-0.317) & closed doors (-0.340).
+            float z = (kind < .5f || kind > 3.5f) ? -.312f : 0f;
             int first = vertices.Count;
-            vertices.Add(transform.MultiplyPoint3x4(new Vector3(left, bottom, 0)));
-            vertices.Add(transform.MultiplyPoint3x4(new Vector3(right, bottom, 0)));
-            vertices.Add(transform.MultiplyPoint3x4(new Vector3(right, top, 0)));
-            vertices.Add(transform.MultiplyPoint3x4(new Vector3(left, top, 0)));
+            vertices.Add(transform.MultiplyPoint3x4(new Vector3(left, bottom, z)));
+            vertices.Add(transform.MultiplyPoint3x4(new Vector3(right, bottom, z)));
+            vertices.Add(transform.MultiplyPoint3x4(new Vector3(right, top, z)));
+            vertices.Add(transform.MultiplyPoint3x4(new Vector3(left, top, z)));
             uv.Add(new Vector4(left, bottom, surface, kind)); uv.Add(new Vector4(right, bottom, surface, kind));
             uv.Add(new Vector4(right, top, surface, kind)); uv.Add(new Vector4(left, top, surface, kind));
             for (int i = 0; i < 4; i++) banks.Add(edge);

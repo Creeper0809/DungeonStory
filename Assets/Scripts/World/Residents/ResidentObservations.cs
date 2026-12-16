@@ -98,6 +98,7 @@ namespace DungeonStory.World.Residents
             personal?.Record(fact);
             first?.Journal.Record(fact);
             second?.Journal.Record(fact);
+            ObserveJournalForAcquiredTraits(kind, subject, cell, first, second);
             var topics = routine.Journal.ForEvent(kind);
             int maximumRadius = -1;
             for (int i = 0; i < topics.Count; i++)

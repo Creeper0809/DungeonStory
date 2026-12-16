@@ -595,8 +595,14 @@ namespace DungeonStory.World.Residents
 
         internal string[] Capture()
         {
-            var ids = new string[Owned.Count];
-            for (int i = 0; i < ids.Length; i++) ids[i] = Owned[i].Id;
+            int count = 0;
+            for (int i = 0; i < Owned.Count; i++)
+                if (!Owned[i].Id.StartsWith(ResidentAcquiredTraits.TraitIdPrefix, StringComparison.Ordinal)) count++;
+            var ids = new string[count];
+            int cursor = 0;
+            for (int i = 0; i < Owned.Count; i++)
+                if (!Owned[i].Id.StartsWith(ResidentAcquiredTraits.TraitIdPrefix, StringComparison.Ordinal))
+                    ids[cursor++] = Owned[i].Id;
             return ids;
         }
 

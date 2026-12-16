@@ -53,6 +53,7 @@ namespace DungeonStory.World.Residents
     {
         internal readonly CharacterHygiene Hygiene = new();
         internal readonly ResidentTraits Traits;
+        internal readonly ResidentAcquiredTraits AcquiredTraits = new();
         internal readonly ResidentJournal Journal;
         internal readonly MoodImpressions Impressions = new();
         internal ResidentNeeds Needs;

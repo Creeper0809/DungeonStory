@@ -92,9 +92,12 @@ namespace DungeonStory.Tests.WorldContracts
 
         private sealed class Conditions : ICultivationConditions
         {
-            internal double Heat = 1, Light = 1, Gas;
+            internal double Heat = 1, Light = 1, Gas, RainUnitsPerSecond;
+            internal string RainFluid = "water";
             public bool TryRead(string channel, CellCoord cell, out double value)
             { value = channel == "heat" ? Heat : channel == "gas" ? Gas : Light; return channel == "heat" || channel == "light" || channel == "gas"; }
+            public double ReadOutdoorRainUnitsPerSecond(CellCoord cell, string fluidKind) =>
+                fluidKind == RainFluid ? RainUnitsPerSecond : 0;
         }
 
         private sealed class Resources : ICultivationResources
@@ -816,6 +819,59 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(restored.Read().Harvests, Is.EqualTo(1));
             Assert.That(restored.Stock.Count("food"), Is.EqualTo(2));
             Assert.That(restored.Stock.Count("straw"), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void OutdoorRainReplenishesPlotMoistureAndCancelsPendingWateringJob()
+        {
+            var resources = new Resources(12, new[] { new InventoryStack("water", 1) });
+            var conditions = new Conditions();
+            var crop = new CropDefinition("grain", "Grain", Array.Empty<InventoryStack>(),
+                new[] { new InventoryStack("food", 2) }, new[] { new CropStage("growing", 20) },
+                new CropGrowthRule[] { new MoistureGrowthRule(0, 0.5) },
+                "water", 1, 0.6, 0.3, 0, 1, 1, 1, 60);
+            var simulation = new CultivationSimulation(resources, conditions, () => true, (_, _) => 1,
+                (_, _, _) => { }, (_, _, _, _) => { });
+            simulation.Configure(new[] { new CultivationSiteDefinition("planter", new[]
+            { new CultivationSlot("one", new CellCoord(0, 0), new[] { crop }) }) });
+            simulation.Install("bed", "planter");
+            Assert.That(simulation.Commands.TrySelectCrop("bed", "one", crop.Id, out var reason), Is.True, reason);
+            Assert.That(simulation.TryClaimStation("farmer", ResidentWorkKinds.Cultivation, _ => true), Is.True);
+            Assert.That(simulation.TryGetAssignedStation("farmer", out var sowStation), Is.True);
+            simulation.ReportPresence("farmer", sowStation, new CellCoord(2, 0));
+            simulation.Advance(crop.SowWork);
+
+            Assert.That(simulation.Commands.TryRead("bed", "one", out var dry), Is.True);
+            Assert.That(dry.Job, Is.EqualTo(CultivationJob.Water));
+            Assert.That(dry.Moisture, Is.Zero);
+            Assert.That(simulation.TryClaimStation("farmer", ResidentWorkKinds.Cultivation, _ => true), Is.True);
+            Assert.That(resources.Exchange.Inventory.Available("water"), Is.Zero, "Pending manual watering holds one water unit.");
+
+            // Mismatched fluid rain must not water a crop expecting "water".
+            conditions.RainFluid = "oil";
+            conditions.RainUnitsPerSecond = 0.05;
+            simulation.Advance(10);
+            Assert.That(simulation.Commands.TryRead("bed", "one", out var stillDry), Is.True);
+            Assert.That(stillDry.Moisture, Is.Zero);
+            Assert.That(stillDry.Job, Is.EqualTo(CultivationJob.Water));
+
+            // Matching outdoor rain replenishes moisture and cancels the pending manual watering job.
+            conditions.RainFluid = "water";
+            simulation.Advance(12);
+            Assert.That(simulation.Commands.TryRead("bed", "one", out var watered), Is.True);
+            Assert.That(watered.Moisture, Is.EqualTo(0.36).Within(1e-6));
+            Assert.That(watered.Job, Is.EqualTo(CultivationJob.None));
+            Assert.That(watered.Worker, Is.Null);
+            Assert.That(resources.Exchange.Inventory.Available("water"), Is.EqualTo(1), "Rain auto-watering releases unused manual water reservation.");
+
+            // Continued rain clamps cleanly at 1.0.
+            simulation.Advance(60);
+            Assert.That(simulation.Commands.TryRead("bed", "one", out var soaked), Is.True);
+            Assert.That(soaked.Moisture, Is.EqualTo(1).Within(1e-6));
+
+            // Negative outdoor rain rate must fail loudly.
+            conditions.RainUnitsPerSecond = -0.1;
+            Assert.Throws<InvalidOperationException>(() => simulation.Advance(1));
         }
     }
 }

@@ -521,7 +521,8 @@ namespace DungeonStory.World.Navigation
         private bool OpenForLedge(BoundaryCoord edge, TraversalPolicy policy)
         {
             var boundary = grid.GetBoundary(edge);
-            return (boundary.Kind == BoundaryKind.Open || boundary.Kind == BoundaryKind.OpenDoor) &&
+            return (boundary.Kind == BoundaryKind.Open || boundary.Kind == BoundaryKind.OpenDoor ||
+                    (boundary.Kind == BoundaryKind.ClosedDoor && policy.CanOpenDoors)) &&
                 policy.CanPass(boundary);
         }
 

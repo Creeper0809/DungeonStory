@@ -573,6 +573,7 @@ namespace DungeonStory.World.Runtime
                 var door = world.Grid.GetBoundary(edge);
                 return world.doorPassages.TryOpen(edge);
             }
+            bool Construction.IActorTravelWorld.TryCloseDoor(BoundaryCoord edge) => world.doorPassages.TryClose(edge);
 
             double IFacilityWorld.WorkStepRemainder => world.WorkStepRemainder;
             double IFacilityWorld.SimulatedWorkSeconds => world.SimulatedWorkSeconds;
@@ -650,7 +651,7 @@ namespace DungeonStory.World.Runtime
             }, id => fire.Remove(id), (id, exposure) => fire.Ignition.TryExpose(id, exposure));
             cultivation = new Cultivation.CultivationSimulation(
                 FacilitySimulation.CreateCultivationAccess((id, definition) => cultivation.Install(id, definition), id => cultivation.Remove(id), () => workforce.GroundProduction),
-                new CultivationConditions(Environment.Query), () => !ticking && !placements.IsNotifying,
+                new CultivationConditions(Environment.Query, Grid, () => Weather, () => surfacePrecipitation?.Definition), () => !ticking && !placements.IsNotifying,
                 WorkPerformanceRate, performance.Credit, (resident, job, crop, cell) => residentSimulation.RecordStationCompletion(resident,
                     (job switch { "Sow" => "파종", "Water" => "관수", "Harvest" => "수확",
                         _ => throw new InvalidOperationException("Unlabelled cultivation job: " + job) }) + " · " + crop), id => research.Research.HasKnowledge(id));
