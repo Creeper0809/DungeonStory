@@ -50,7 +50,7 @@ namespace DungeonStory.World.Presentation
             lastTerrainRevision = grid.TerrainRevision;
 
             verts.Clear(); uvs.Clear(); anims.Clear(); colors.Clear(); indices.Clear();
-            var basis = coordinates.CellToWorld;
+            var basis = root.transform.worldToLocalMatrix * coordinates.CellToWorld;
 
             foreach (var node in facilities.Snapshots)
             {
@@ -79,7 +79,9 @@ namespace DungeonStory.World.Presentation
                 float phase = StablePhase(node.Id);
                 var anim = new Vector2(phase, animStyle);
 
-                const float depth = 0.145f;
+                // Sit in front of wallpaper (0), walls (-0.09), open doors (-0.10) and lamp fixtures (-0.10..-0.12),
+                // but strictly behind characters (-0.13..-0.30) and closed doors (-0.34) so clipped edges never cut across actors.
+                const float depth = -0.125f;
                 int baseIdx = verts.Count;
                 verts.Add(basis.MultiplyPoint3x4(new Vector3(x0, y0, depth)));
                 verts.Add(basis.MultiplyPoint3x4(new Vector3(x1, y0, depth)));
@@ -134,7 +136,7 @@ namespace DungeonStory.World.Presentation
                 }
                 lx--;
             }
-            minX = hitLeft ? lx + 0.08f : cx - radius.x;
+            minX = hitLeft ? lx : cx - radius.x;
 
             int rx = sx;
             bool hitRight = false;
@@ -147,7 +149,7 @@ namespace DungeonStory.World.Presentation
                 }
                 rx++;
             }
-            maxX = hitRight ? rx + 1f - 0.08f : cx + radius.x;
+            maxX = hitRight ? rx + 1f : cx + radius.x;
 
             int dy = sy;
             bool hitDown = false;
@@ -160,7 +162,7 @@ namespace DungeonStory.World.Presentation
                 }
                 dy--;
             }
-            minY = hitDown ? dy + 0.06f : cy - radius.y;
+            minY = hitDown ? dy : cy - radius.y;
 
             int uy = sy;
             bool hitUp = false;
@@ -173,7 +175,7 @@ namespace DungeonStory.World.Presentation
                 }
                 uy++;
             }
-            maxY = hitUp ? uy + 1f - 0.14f : cy + radius.y;
+            maxY = hitUp ? uy + 1f : cy + radius.y;
         }
 
         private static bool IsSolidBoundary(WorldGrid grid, int x, int y, BoundaryAxis axis)
@@ -297,8 +299,8 @@ namespace DungeonStory.World.Presentation
                     animStyle = 3f;
                     return true;
                 case "decor:terrace-lamp":
-                    cellOffset = new Vector2(0.5f, 1.55f);
-                    radius = new Vector2(2.15f, 1.85f);
+                    cellOffset = new Vector2(0.5f, 2.32f);
+                    radius = new Vector2(2.45f, 2.15f);
                     color = new Color32(255, 186, 86, 28);
                     animStyle = 0f;
                     return true;

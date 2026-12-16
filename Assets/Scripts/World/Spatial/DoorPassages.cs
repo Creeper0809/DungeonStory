@@ -36,6 +36,15 @@ namespace DungeonStory.World.Spatial
             var door=grid.GetBoundary(edge);
             return door.Kind==BoundaryKind.OpenDoor || door.Kind==BoundaryKind.ClosedDoor && change(edge,door.WithDoorOpen(true));
         }
+        public bool TryClose(BoundaryCoord edge)
+        {
+            if(edge.Axis!=BoundaryAxis.Vertical)return false;
+            var door=grid.GetBoundary(edge);
+            if(door.Kind!=BoundaryKind.OpenDoor)return false;
+            if(!change(edge,door.WithDoorOpen(false)))return false;
+            idle.Remove(edge);
+            return true;
+        }
         public void ObserveTraversal(CellCoord from, CellCoord to)
         {
             if(from.Y==to.Y && Math.Abs((long)from.X-to.X)==1)

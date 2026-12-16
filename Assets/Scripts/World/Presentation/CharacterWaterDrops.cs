@@ -15,6 +15,7 @@ namespace DungeonStory.World.Presentation
             internal double Born;
             internal float FloorPixels;
             internal float VxPixels, VyPixels;
+            internal byte Kind; // 0 = drip, 1 = splash, 2 = warm steam wisp
             internal bool Active;
         }
         private readonly Drop[] drops = new Drop[512];
@@ -50,7 +51,15 @@ namespace DungeonStory.World.Presentation
         {
             if(floorPixels<2)return;
             if(!drops[cursor].Active)activeCount++;
-            drops[cursor]=new Drop{Origin=origin,Right=right,Up=up,FloorPixels=floorPixels,VxPixels=vxPixels,VyPixels=vyPixels,Born=now,Active=true,
+            drops[cursor]=new Drop{Origin=origin,Right=right,Up=up,FloorPixels=floorPixels,VxPixels=vxPixels,VyPixels=vyPixels,Kind=1,Born=now,Active=true,
+                Color=(Color32)(QualitySettings.activeColorSpace==ColorSpace.Linear?color.linear:color)};
+            cursor=(cursor+1)%drops.Length;
+        }
+        internal void EmitSteam(Vector3 origin,Vector3 right,Vector3 up,float risePixels,float driftSeed,Color color,double now)
+        {
+            if(risePixels<4)return;
+            if(!drops[cursor].Active)activeCount++;
+            drops[cursor]=new Drop{Origin=origin,Right=right,Up=up,FloorPixels=risePixels,VxPixels=driftSeed,VyPixels=1.65f,Kind=2,Born=now,Active=true,
                 Color=(Color32)(QualitySettings.activeColorSpace==ColorSpace.Linear?color.linear:color)};
             cursor=(cursor+1)%drops.Length;
         }
@@ -62,7 +71,31 @@ namespace DungeonStory.World.Presentation
             {
                 ref var drop=ref drops[i];if(!drop.Active)continue;
                 float age=(float)(now-drop.Born);
-                if (drop.VxPixels != 0f || drop.VyPixels != 0f)
+                if (drop.Kind == 2)
+                {
+                    // Cozy rising warm steam curl from hot-spring soaked character
+                    float life = Mathf.Max(0.4f, drop.VyPixels);
+                    if (age < 0f || age > life) { drop.Active = false; activeCount--; continue; }
+                    float u = age / life;
+                    float rise = Mathf.Round(drop.FloorPixels * Mathf.Pow(u, 0.82f));
+                    float phase = u * 5.0f + drop.VxPixels;
+                    float sway = Mathf.Round(Mathf.Sin(phase) * (2.0f + u * 2.5f));
+                    var pt = drop.Origin + drop.Right * sway + drop.Up * rise;
+                    // Smooth fade-in and fade-out envelope
+                    float env = Mathf.Sin(u * Mathf.PI);
+                    byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(drop.Color.a * env), 0, 255);
+                    if (a == 0) continue;
+                    // Draw a delicate 3-segment curling vertical wisp (not a boxy crumb!)
+                    var mainCol = drop.Color; mainCol.a = a;
+                    var softCol = drop.Color; softCol.a = (byte)(a * 2 / 3);
+                    float curl = Mathf.Round(Mathf.Cos(phase) * 1.1f);
+                    // Lower tail, mid puff, upper curl tip
+                    Quad(pt - drop.Right * (0.5f + curl) - drop.Up * 2f, drop.Right * 2f, drop.Up * 2f, softCol);
+                    Quad(pt - drop.Right * 1.5f, drop.Right * 3f, drop.Up * 3f, mainCol);
+                    Quad(pt + drop.Right * (curl - 0.5f) + drop.Up * 3f, drop.Right * 2f, drop.Up * 2f, softCol);
+                    continue;
+                }
+                if (drop.Kind == 1 || drop.VxPixels != 0f || drop.VyPixels != 0f)
                 {
                     // Parabolic outward splash arc (for beastfolk rain shake-off!)
                     const float g = 340f;

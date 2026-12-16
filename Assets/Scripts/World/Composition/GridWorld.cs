@@ -573,6 +573,7 @@ namespace DungeonStory.World.Runtime
                 var door = world.Grid.GetBoundary(edge);
                 return world.doorPassages.TryOpen(edge);
             }
+            bool Construction.IActorTravelWorld.TryCloseDoor(BoundaryCoord edge) => world.doorPassages.TryClose(edge);
 
             double IFacilityWorld.WorkStepRemainder => world.WorkStepRemainder;
             double IFacilityWorld.SimulatedWorkSeconds => world.SimulatedWorkSeconds;

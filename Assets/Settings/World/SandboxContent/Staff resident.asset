@@ -16,7 +16,7 @@ MonoBehaviour:
   canSwim: 0
   allowedKinds: 15
   walkCost: 100
-  doorCost: 200
+  doorCost: 40
   grants:
   - {fileID: 11400000, guid: 414ccddb6e47bec48a306e081b3d563d, type: 2}
   environment:

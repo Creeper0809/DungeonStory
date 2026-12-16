@@ -121,14 +121,26 @@ half3 DungeonWetSurface(half3 color,float3 world)
     return color*(1-.23*wet);
 }
 
-float DungeonSkyVisibility(float2 p)
+float DungeonSkySample(float2 p, float anchorOffset)
 {
-    float anchor = dot(p, float2(_DungeonSkyDirection.y,-_DungeonSkyDirection.x));
+    float anchor = dot(p, float2(_DungeonSkyDirection.y,-_DungeonSkyDirection.x)) + anchorOffset;
     int index = (int)floor((anchor-_DungeonSkyProjection.x)*_DungeonSkyProjection.y);
     if (index < 0 || index >= (int)_DungeonSkyProjection.w) return 1;
     int width = (int)_DungeonSkyProjection.z;
     float hit = LOAD_TEXTURE2D(_DungeonSkyHeights, int2(index % width, index / width)).r;
     return step(hit, dot(p,_DungeonSkyDirection.xy) + 2/_DungeonSkyProjection.y);
+}
+
+float DungeonSkyVisibility(float2 p)
+{
+    // Soft penumbra across roof/doorway edges so diffused sky light mixes naturally instead of
+    // slicing characters with a 1-pixel vertical shadow line.
+    const float spread = 0.42;
+    return (DungeonSkySample(p, -spread)
+          + DungeonSkySample(p, -spread * 0.5) * 2.0
+          + DungeonSkySample(p, 0.0) * 3.0
+          + DungeonSkySample(p, spread * 0.5) * 2.0
+          + DungeonSkySample(p, spread)) * (1.0 / 9.0);
 }
 
 half3 DungeonSkyShade(half3 color, float2 p)
@@ -163,21 +175,29 @@ half3 DungeonLightAtCell(half3 color, float2 p, out float4 response)
     float allowX = (edges & xEdge) == 0u ? horizontal.a : 0;
     float allowY = (edges & yEdge) == 0u ? vertical.a : 0;
     // A diagonal sample must have both open routes around the corner. No light through an enclosed corner.
-    float allowDiagonal = (((uint)round(horizontal.b*255) & yEdge) == 0u &&
-        ((uint)round(vertical.b*255) & xEdge) == 0u) ? allowX * allowY * diagonal.a : 0;
+    bool horizOpenY = ((uint)round(horizontal.b*255) & yEdge) == 0u;
+    bool vertOpenX = ((uint)round(vertical.b*255) & xEdge) == 0u;
+    float allowDiagonal = (horizOpenY && vertOpenX) ? allowX * allowY * diagonal.a : 0;
     float2 t = abs(delta);
-    float4 weights = float4((1-t.x)*(1-t.y), t.x*(1-t.y)*allowX,
-        (1-t.x)*t.y*allowY, t.x*t.y*allowDiagonal);
-    float level = dot(weights, float4(center.r,horizontal.r,vertical.r,diagonal.r)) /
-        (weights.x+weights.y+weights.z+weights.w);
+    // When a wall starts on the neighbouring row/column (allowDiagonal == 0) beside an open edge,
+    // taper the blocked-corner axis weight to zero at the open boundary so lighting stays continuous across it.
+    float vertCornerFade = (allowX > .5 && !vertOpenX) ? saturate(1.0 - t.x * 2.0) : 1.0;
+    float horizCornerFade = (allowY > .5 && !horizOpenY) ? saturate(1.0 - t.y * 2.0) : 1.0;
+    float4 weights = float4((1-t.x)*(1-t.y), t.x*(1-t.y)*allowX*horizCornerFade,
+        (1-t.x)*t.y*allowY*vertCornerFade, t.x*t.y*allowDiagonal);
+    float weightSum = weights.x+weights.y+weights.z+weights.w;
+    float level = dot(weights, float4(center.r,horizontal.r,vertical.r,diagonal.r)) / weightSum;
+    // Interpolate outdoor/indoor tint through open doorways with the same wall/door gates as level,
+    // avoiding a 1-pixel vertical color split on characters or walls straddling an open threshold.
+    float warm = dot(weights, float4(center.g,horizontal.g,vertical.g,diagonal.g)) / weightSum;
     half3 sunshine = half3(1+_DungeonDayLook.x*.35, 1+_DungeonDayLook.x*.1, 1-_DungeonDayLook.x);
-    half3 lit = lerp(sunshine, _DungeonWarmTint.rgb, center.g);
+    half3 lit = lerp(sunshine, _DungeonWarmTint.rgb, warm);
     // Direction towards brighter accessible neighbours; same wall/roof gates as the base light.
     response = float4((horizontal.r-center.r)*direction.x*allowX,
-        (vertical.r-center.r)*direction.y*allowY, saturate(level), center.g);
+        (vertical.r-center.r)*direction.y*allowY, saturate(level), warm);
     half3 shaded = color * lerp(_DungeonDarkTint.rgb, lit, saturate(level));
     // Day-only foreground contrast. Indoor surfaces retain their actual lamp response.
-    float contrast = _DungeonDayLook.y * (1-center.g) * saturate(level);
+    float contrast = _DungeonDayLook.y * (1-warm) * saturate(level);
     half3 result = max(0, (shaded-.18)*(1+contrast)+.18);
     if (_DungeonFlameEnabled > .5)
     {
@@ -186,9 +206,9 @@ half3 DungeonLightAtCell(half3 color, float2 p, out float4 response)
             + LOAD_TEXTURE2D(_DungeonFlameField,clamp(cell+int2(direction.x,0),int2(0,0),limit))*weights.y
             + LOAD_TEXTURE2D(_DungeonFlameField,clamp(cell+int2(0,direction.y),int2(0,0),limit))*weights.z
             + LOAD_TEXTURE2D(_DungeonFlameField,clamp(cell+direction,int2(0,0),limit))*weights.w;
-        result *= 1 + dot(rhythm,_DungeonFlameRhythm)/(weights.x+weights.y+weights.z+weights.w)*saturate(level);
+        result *= 1 + dot(rhythm,_DungeonFlameRhythm)/weightSum*saturate(level);
     }
-    return lerp(DungeonSkyShade(result,skyPoint), result, center.g);
+    return lerp(DungeonSkyShade(result,skyPoint), result, warm);
 }
 // Pure GPU architectural ambient occlusion from the boundary bits already packed in _DungeonLightField.b.
 // Bit 1=Left wall, 2=Right wall, 4=Floor below, 8=Ceiling/Roof above. Zero CPU cost, zero extra samples.

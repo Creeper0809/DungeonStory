@@ -129,7 +129,7 @@ namespace DungeonStory.World.Navigation
         }
 
         public TraversalPolicy(bool canOpenDoors = true, bool canSwim = false, TraversalKind allowedKinds = TraversalKind.All,
-            uint access = 0, int walkCost = 100, int doorCost = 200, int heatPenaltyPerDegree = 0, float safeTemperature = 30,
+            uint access = 0, int walkCost = 100, int doorCost = 40, int heatPenaltyPerDegree = 0, float safeTemperature = 30,
             IReadOnlyList<TraversalCostBand> environmentCosts = null, IReadOnlyList<TraversalLimit> environmentLimits = null,
             bool canStepLedges = true, double minimumLedgeWalking = .5, float swimmingBodyDepth = .55f, int standingHeightCells = 2)
         {

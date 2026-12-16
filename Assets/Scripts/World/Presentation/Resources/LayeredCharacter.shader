@@ -51,8 +51,8 @@ Shader "DungeonStory/World/LayeredCharacter"
             TEXTURE2D(_LiquidMap); SAMPLER(sampler_LiquidMap);
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             TEXTURE2D(_SurfaceMap); SAMPLER(sampler_SurfaceMap);
-            struct Input { float4 position : POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; float4 clipDistance : TEXCOORD1; float4 wetness : TEXCOORD2; float4 liquidMotion : TEXCOORD3; float4 digestionRegion : TEXCOORD4; float4 swimData : TEXCOORD5; float3 swimRange : TEXCOORD6; float3 affiliationOutline : TEXCOORD7; };
-            struct Output { float4 position : SV_POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; float4 clipDistance : TEXCOORD1; float3 world : TEXCOORD2; float4 wetness : TEXCOORD3; float4 liquidMotion : TEXCOORD4; float4 digestionRegion : TEXCOORD5; float4 swimData : TEXCOORD6; float3 swimRange : TEXCOORD7; float3 affiliationOutline : TEXCOORD8; };
+            struct Input { float4 position : POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; float4 clipDistance : TEXCOORD1; float4 wetness : TEXCOORD2; float4 liquidMotion : TEXCOORD3; float4 digestionRegion : TEXCOORD4; float4 swimData : TEXCOORD5; float3 swimRange : TEXCOORD6; float4 affiliationOutline : TEXCOORD7; };
+            struct Output { float4 position : SV_POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; float4 clipDistance : TEXCOORD1; float3 world : TEXCOORD2; float4 wetness : TEXCOORD3; float4 liquidMotion : TEXCOORD4; float4 digestionRegion : TEXCOORD5; float4 swimData : TEXCOORD6; float3 swimRange : TEXCOORD7; float4 affiliationOutline : TEXCOORD8; };
             Output vert(Input v)
             {
                 Output o; o.position=TransformObjectToHClip(v.position.xyz); o.world=TransformObjectToWorld(v.position.xyz);
@@ -66,7 +66,7 @@ Shader "DungeonStory/World/LayeredCharacter"
                 {
                     o.clipDistance=v.clipDistance; o.wetness=v.wetness; o.liquidMotion=v.liquidMotion;
                     o.digestionRegion=v.digestionRegion; o.swimData=v.swimData;
-                    o.swimRange=v.swimRange; o.affiliationOutline=float3(v.affiliationOutline.x,TransformObjectToWorld(float3(v.affiliationOutline.yz,0)).xy);
+                    o.swimRange=v.swimRange; o.affiliationOutline=float4(v.affiliationOutline.x,TransformObjectToWorld(float3(v.affiliationOutline.yz,0)).xy,v.affiliationOutline.w);
                 }
                 return o;
             }
@@ -109,12 +109,47 @@ Shader "DungeonStory/World/LayeredCharacter"
                         float2((channel+.5)*_GarmentWetness_TexelSize.x,v.wetness.w*_GarmentWetness_TexelSize.y)).r;
                     // The wet endpoint already contains the real underwear/body beneath pale fabric.
                     // Keep opaque silhouette/depth; never reveal the scenery through the actor.
-                    tex.rgb=lerp(tex.rgb,wet.rgb,saturate(amount));
+                    float wetAmt = saturate(amount);
+                    tex.rgb=lerp(tex.rgb,wet.rgb,wetAmt);
                     // Each region renews independently. New events choose new source-pixel
                     // positions/lifetimes; the figure's lookup row separates identical outfits.
                     // An event keeps its trajectory until it fades, including during a pause.
                     float2 pixel=floor(frac(v.uv*_MainTex_TexelSize.zw/128)*128);
                     float actor=floor(v.wetness.w);
+                    float4 surfaceSample=SAMPLE_TEXTURE2D(_SurfaceMap,sampler_SurfaceMap,v.uv);
+                    // Crisp native source-pixel wet fabric cling, tension creases (주름), and wet fur clumping
+                    if (wetAmt > .12 && channel >= 2)
+                    {
+                        float lum = dot(tex.rgb, float3(.299, .587, .114));
+                        float interior = smoothstep(.045, .13, lum);
+                        float wStr = saturate((wetAmt - .12) * 1.25) * interior;
+                        float2 surfNorm = _HasSurfaceMap > .5 ? (surfaceSample.rg * 255.0 - 128.0) / 127.0 : float2(0, 0);
+                        if (channel >= 3)
+                        {
+                            // Garment fabric: cooler damp darkening + curved tension folds + contour cling shading
+                            float cx = pixel.x - 64.0;
+                            float drape = sqrt(cx * cx * 0.22 + 6.0) * 0.58;
+                            float foldPhase = pixel.y * 0.64 - drape + sin(pixel.x * 0.22 + actor * 1.37) * 0.90;
+                            float creaseShadow = step(0.68, sin(foldPhase));
+                            float creaseRidge = step(0.76, sin(foldPhase - 0.95));
+                            float clingCurve = saturate(-surfNorm.y * 0.72 + abs(surfNorm.x) * 0.30);
+
+                            // Damp cloth cools & deepens slightly while preserving crisp pixel outlines
+                            tex.rgb *= lerp(float3(1, 1, 1), float3(0.86, 0.89, 0.94), wStr * 0.50);
+                            // Contour-hugging cling shadow along bust/waist/hem curves
+                            tex.rgb *= lerp(float3(1, 1, 1), float3(0.78, 0.81, 0.87), clingCurve * wStr * 0.48);
+                            // Crisp 1px tension wrinkle troughs & adjacent damp specular fold ridges
+                            tex.rgb *= lerp(float3(1, 1, 1), float3(0.70, 0.74, 0.82), creaseShadow * wStr * 0.68);
+                            tex.rgb = lerp(tex.rgb, tex.rgb * 1.15 + float3(0.03, 0.05, 0.07), creaseRidge * wStr * 0.45);
+                        }
+                        else
+                        {
+                            // Hair & fur (channel == 2): subtle vertical damp clumping & glossy wet strands
+                            float clump = step(0.76, sin(pixel.x * 0.88 + sin(pixel.y * 0.16 + actor) * 0.7));
+                            tex.rgb *= lerp(float3(1, 1, 1), float3(0.86, 0.88, 0.92), wStr * 0.32);
+                            tex.rgb *= lerp(float3(1, 1, 1), float3(0.80, 0.83, 0.88), clump * wStr * 0.42);
+                        }
+                    }
                     float2 shifted=pixel+floor(BeadRandom(float3(actor,7,19)).xy*float2(12,17));
                     float2 block=floor(shifted/float2(12,17));
                     float4 region=BeadRandom(float3(block,actor+1));
@@ -131,7 +166,7 @@ Shader "DungeonStory/World/LayeredCharacter"
                     float visible=saturate(age/.18)*saturate((life-age)/.35);
                     float core=(1-step(.5,abs(offset.x)))*(1-step(.5,abs(offset.y)));
                     float tail=(1-step(.5,abs(offset.x)))*(1-step(.5,abs(offset.y+1)));
-                    float strength=SAMPLE_TEXTURE2D(_SurfaceMap,sampler_SurfaceMap,v.uv).a;
+                    float strength=surfaceSample.a;
                     float glisten=visible*saturate((amount-.15)*1.4)*strength;
                     tex.rgb=lerp(tex.rgb,half3(.71,.86,.89),tail*glisten*.5);
                     tex.rgb=lerp(tex.rgb,half3(.93,.98,1),core*glisten);
@@ -165,10 +200,29 @@ Shader "DungeonStory/World/LayeredCharacter"
                     tex.rgb=lerp(tex.rgb,volume,liquid.r);
                     tex.a*=lerp(1,lerp(.58,1,liquid.g),liquid.r);
                 }
+                if (_CharacterGeometry > .5 && v.affiliationOutline.w > .01)
+                {
+                    // Warm hot-spring soak cheek blush (홍조) — applied softly ONLY to warm skin pixels on cheeks & upper face!
+                    float blush = saturate(v.affiliationOutline.w);
+                    float2 tilePx = floor(frac(v.uv * _MainTex_TexelSize.zw / 128.0) * 128.0);
+                    // Detect warm pale skin pixels (excludes dark outlines, green eyes, hair/fur, white cloth)
+                    float isSkin = step(0.32, tex.r) * step(0.14, tex.g)
+                        * step(tex.g * 1.12, tex.r) * step(tex.b * 1.05, tex.g)
+                        * step(0.06, tex.r - tex.b);
+                    // Left & right cheek ellipses directly under eyes in 128x128 bottom-left tile coords (fits both female & male)
+                    float2 dL = (tilePx - float2(46.0, 94.5)) / float2(2.8, 2.2);
+                    float2 dR = (tilePx - float2(53.5, 95.0)) / float2(2.8, 2.2);
+                    float cheekL = saturate(1.0 - dot(dL, dL));
+                    float cheekR = saturate(1.0 - dot(dR, dR));
+                    float cheekMask = max(cheekL, cheekR);
+                    // Very gentle overall warm rosy flush across face & shoulders (y=76..102)
+                    float warmBody = step(76.0, tilePx.y) * step(tilePx.y, 102.0) * step(38.0, tilePx.x) * step(tilePx.x, 64.0) * 0.14;
+                    float flushAmt = saturate(cheekMask * 0.88 + warmBody) * isSkin * blush;
+                    float3 rosy = float3(min(1.0, tex.r * 1.05 + 0.075), tex.g * 0.54, tex.b * 0.58);
+                    tex.rgb = lerp(tex.rgb, rosy, flushAmt);
+                }
                 float4 light = 0;
                 float2 lightCell = mul(_DungeonWorldToCell,float4(v.world,1)).xy;
-                // The cutaway floor lowers the drawn feet. Lighting stays on the logical walking plane,
-                // so its front lip/soil does not cast a false band across the actor's feet.
                 if (_CharacterGeometry > .5) lightCell.y += _DungeonActorLightLift;
                 lightCell.y += _LightCellOffsetY;
                 float boundaryX = lightCell.x;

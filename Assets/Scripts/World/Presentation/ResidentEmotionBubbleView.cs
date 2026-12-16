@@ -212,12 +212,15 @@ namespace DungeonStory.World.Presentation
             double now = world.Facilities.SimulatedSeconds;
             var workers = world.Construction.Workforce.WorkerSnapshots;
 
-            // Update lightweight actor position lookup (zero GC)
+            // Update lightweight actor position lookup using actual interpolated visual position when available (zero GC)
             actorCells.Clear();
             for (int i = 0; i < workers.Count; i++)
             {
                 var w = workers[i];
-                actorCells[w.Id] = new Vector2(w.Cell.X + 0.5f, w.Cell.Y);
+                if (CharacterSpriteBatch.TryReadVisualCell(w.Id, out var visCell))
+                    actorCells[w.Id] = visCell;
+                else
+                    actorCells[w.Id] = new Vector2(w.Cell.X + 0.5f, w.Cell.Y + walkSurfaceOffset);
             }
 
             // Periodic state scan for needs, activities, combat, hot springs, romance, breakdown
@@ -243,6 +246,7 @@ namespace DungeonStory.World.Presentation
                     continue;
                 }
 
+                // CharacterSpriteBatch visual position already includes walk surface & smooth motion; snap directly above head!
                 if (!slot.HasSmooth || Vector2.SqrMagnitude(targetCell - slot.SmoothCell) > 9f)
                 {
                     slot.SmoothCell = targetCell;
@@ -250,7 +254,7 @@ namespace DungeonStory.World.Presentation
                 }
                 else
                 {
-                    slot.SmoothCell = Vector2.Lerp(slot.SmoothCell, targetCell, 1f - Mathf.Exp(-14f * dt));
+                    slot.SmoothCell = Vector2.Lerp(slot.SmoothCell, targetCell, 1f - Mathf.Exp(-24f * dt));
                 }
 
                 float age = (float)(now - slot.BornAt);
@@ -279,7 +283,8 @@ namespace DungeonStory.World.Presentation
                 }
 
                 float hoverPx = Mathf.Round(Mathf.Sin(age * 4.5f) * 1.5f);
-                float worldCellY = slot.SmoothCell.y + walkSurfaceOffset + HeadHeightCells + (hoverPx / 64f);
+                // targetCell is the character's exact visual foot position (ShadowFoot + DisplayOffset)
+                float worldCellY = slot.SmoothCell.y + HeadHeightCells + (hoverPx / 64f);
                 Vector3 pos = coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(slot.SmoothCell.x, worldCellY, 0f))
                     - normal * (DepthOffset + i * 0.002f);
 

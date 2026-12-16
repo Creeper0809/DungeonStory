@@ -11,7 +11,7 @@ Shader "DungeonStory/World/AmbientLightHalo"
         Blend SrcAlpha One
         Cull Off
         ZWrite Off
-        ZTest Always
+        ZTest LEqual
 
         Pass
         {

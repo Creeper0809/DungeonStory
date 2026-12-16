@@ -88,8 +88,20 @@ namespace DungeonStory.World.Editor
         [MenuItem("DungeonStory/Verification/Capture Wildlife & Crops Showcase GIF")]
         public static void Run()
         {
+            StartCapture(stillOnly: false);
+        }
+
+        [MenuItem("DungeonStory/Verification/Capture Arctic Fox In-Game Still")]
+        public static void RunArcticFoxStill()
+        {
+            StartCapture(stillOnly: true);
+        }
+
+        private static void StartCapture(bool stillOnly)
+        {
             EditorSceneManager.OpenScene(GridSandboxVerification.ScenePath);
             SessionState.SetBool(ActiveKey, true);
+            SessionState.SetBool(ActiveKey + ".still", stillOnly);
             SessionState.SetFloat(ActiveKey + ".start", (float)EditorApplication.timeSinceStartup);
             host = null;
             world = null;
@@ -169,7 +181,8 @@ namespace DungeonStory.World.Editor
                         CloseupW, CloseupH, centerX: 8.2f, centerY: 6.6f, pixelScale: 1f);
 
                     frameIndex++;
-                    if (frameIndex >= TotalFrames)
+                    int targetFrames = SessionState.GetBool(ActiveKey + ".still", false) ? 2 : TotalFrames;
+                    if (frameIndex >= targetFrames)
                     {
                         Debug.Log($"WILDLIFE_CROPS_GIF_FRAMES=PASS frames={frameIndex} overview={overviewDir} closeup={closeupDir}");
                         Finish(null);
@@ -280,10 +293,12 @@ namespace DungeonStory.World.Editor
             var cast = new (string Name, int X, int Y, int Seed, string Species, string[] Gear)[]
             {
                 ("숲 산책자",   6,  GroundY, 2101, "beastfolk", new[] { "equipment-item:clothing:underwear", "equipment-item:clothing:shirt", "equipment-item:clothing:trousers", "equipment-item:clothing:shoes" }),
+                ("여우 청년",   8,  GroundY, 2108, "beastfolk", new[] { "equipment-item:clothing:underwear", "equipment-item:clothing:shirt", "equipment-item:clothing:trousers", "equipment-item:clothing:shoes" }),
                 ("마당 농부",   15, GroundY, 2104, "human",     new[] { "equipment-item:clothing:underwear", "equipment-item:clothing:coat",  "equipment-item:clothing:trousers", "equipment-item:clothing:shoes" }),
                 ("온실 관리인", 26, GroundY, 2102, "human",     new[] { "equipment-item:clothing:underwear", "equipment-item:clothing:shirt", "equipment-item:clothing:trousers", "equipment-item:clothing:shoes" }),
                 ("버섯지기",   26, 2,       2103, "goblin",    new[] { "equipment-item:clothing:underwear", "equipment-item:clothing:coat",  "equipment-item:clothing:trousers", "equipment-item:clothing:shoes" }),
             };
+            bool stillOnly = SessionState.GetBool(ActiveKey + ".still", false);
             foreach (var r in cast)
             {
                 Require(w.Construction.Workforce.TryAdd(r.Name, new CellCoord(r.X, r.Y), 8,
@@ -293,6 +308,7 @@ namespace DungeonStory.World.Editor
                 Require(w.TryGrantStartingEquipmentForSetup(r.Name, r.Gear), "Equip " + r.Name);
                 w.Residents.TrySetWorkPriority(r.Name, ResidentWorkKinds.Cultivation, 0);
                 w.Residents.TrySetWorkPriority(r.Name, ResidentWorkKinds.Hauling, 0);
+                if (stillOnly) w.CharacterOrderCommands.TrySetDrafted(r.Name, true, out _);
             }
 
             behaviour.ReplaceWorld(w, behaviour.Coordinates);
@@ -372,14 +388,38 @@ namespace DungeonStory.World.Editor
 
             // Place all 5 single-pose wild animals cleanly on the open left meadow grass (x=1.6..10.6)
             // grounded flush on the exact walk surface (-floorWalkDepthPixels / 64 = -0.25 cells)!
+            // Ensure arctic-fox.png is imported with matching 64 PPU Point BottomCenter settings
+            const string arcticPath = "Assets/Art/Animals/arctic-fox.png";
+            if (File.Exists(Path.GetFullPath(arcticPath)))
+            {
+                AssetDatabase.ImportAsset(arcticPath, ImportAssetOptions.ForceSynchronousImport);
+                if (AssetImporter.GetAtPath(arcticPath) is TextureImporter aimp)
+                {
+                    aimp.textureType = TextureImporterType.Sprite;
+                    aimp.spriteImportMode = SpriteImportMode.Single;
+                    aimp.spritePixelsPerUnit = 64;
+                    aimp.filterMode = FilterMode.Point;
+                    aimp.mipmapEnabled = false;
+                    aimp.textureCompression = TextureImporterCompression.Uncompressed;
+                    aimp.npotScale = TextureImporterNPOTScale.None;
+                    var texSettings = new TextureImporterSettings();
+                    aimp.ReadTextureSettings(texSettings);
+                    texSettings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+                    texSettings.spritePivot = new Vector2(0.5f, 0f);
+                    aimp.SetTextureSettings(texSettings);
+                    aimp.SaveAndReimport();
+                }
+            }
+
             var specs = new (string name, string file, float startX, float minX, float maxX, float speed, float dir,
                 float hopH, float tiltDeg, float stride, float shW, float shH, float pauseAfter)[]
             {
                 ("ForestDeer", "forest-deer.png",  2.4f,  1.6f,  4.2f, 0.72f,  1f, 0.085f, 3.2f, 0.78f, 1.18f, 0.18f, 2.2f),
-                ("WildRabbit", "wild-rabbit.png",  4.4f,  3.3f,  5.9f, 1.25f,  1f, 0.190f, 6.8f, 0.44f, 0.48f, 0.11f, 1.3f),
-                ("WildFox",    "wild-fox.png",     6.7f,  5.1f,  8.3f, 1.12f, -1f, 0.120f, 4.8f, 0.60f, 0.96f, 0.15f, 1.8f),
-                ("WildBoar",   "wild-boar.png",    8.5f,  6.9f,  9.9f, 0.90f,  1f, 0.100f, 5.2f, 0.56f, 1.16f, 0.17f, 2.3f),
-                ("TimberWolf", "timber-wolf.png", 10.3f,  8.4f, 11.1f, 1.12f, -1f, 0.095f, 4.0f, 0.68f, 1.24f, 0.16f, 1.6f),
+                ("WildRabbit", "wild-rabbit.png",  4.2f,  3.3f,  5.5f, 1.25f,  1f, 0.190f, 6.8f, 0.44f, 0.48f, 0.11f, 1.3f),
+                ("ArcticFox",  "arctic-fox.png",   7.0f,  6.5f,  7.6f, 0.00f, -1f, 0.100f, 4.0f, 0.55f, 0.62f, 0.12f, 9.9f),
+                ("WildFox",    "wild-fox.png",     9.3f,  8.6f, 10.3f, 1.12f, -1f, 0.120f, 4.8f, 0.60f, 0.96f, 0.15f, 1.8f),
+                ("WildBoar",   "wild-boar.png",   10.6f,  9.5f, 11.4f, 0.90f,  1f, 0.100f, 5.2f, 0.56f, 1.16f, 0.17f, 2.3f),
+                ("TimberWolf", "timber-wolf.png", 11.8f, 10.6f, 12.6f, 1.12f, -1f, 0.095f, 4.0f, 0.68f, 1.24f, 0.16f, 1.6f),
             };
 
             float cellW = host.Coordinates.CellToWorld.MultiplyVector(Vector3.right).magnitude;

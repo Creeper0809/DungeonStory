@@ -123,7 +123,66 @@
           "effects": "Runtime/beastfolk-female/Head-effects.png"
         }
       ],
+      "appendages": [
+        {
+          "kind": "Tail",
+          "rgbaPath": "Runtime/beastfolk-female/Tail.png",
+          "dataPath": "Runtime/beastfolk-female/Tail-data.png",
+          "effects": "Runtime/beastfolk-female/Tail-effects.png",
+          "group": "Back",
+          "slot": "torso",
+          "pivotX": 64.0,
+          "pivotY": 68.5,
+          "behindBody": true
+        },
+        {
+          "kind": "FarEar",
+          "rgbaPath": "Runtime/beastfolk-female/LeftEar.png",
+          "dataPath": "Runtime/beastfolk-female/LeftEar-data.png",
+          "effects": "Runtime/beastfolk-female/LeftEar-effects.png",
+          "group": "Head",
+          "slot": "head",
+          "pivotX": 42.5,
+          "pivotY": 17.5,
+          "behindBody": false
+        },
+        {
+          "kind": "NearEar",
+          "rgbaPath": "Runtime/beastfolk-female/RightEar.png",
+          "dataPath": "Runtime/beastfolk-female/RightEar-data.png",
+          "effects": "Runtime/beastfolk-female/RightEar-effects.png",
+          "group": "Head",
+          "slot": "head",
+          "pivotX": 55.0,
+          "pivotY": 13.5,
+          "behindBody": false
+        }
+      ],
       "outfits": [
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Underwear.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-female/UnderwearLower.png",
+              "dataPath": "Runtime/beastfolk-female/UnderwearLower-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": "",
+              "wetSurface": "lower"
+            },
+            {
+              "rgbaPath": "Runtime/beastfolk-female/UnderwearUpper.png",
+              "dataPath": "Runtime/beastfolk-female/UnderwearUpper-data.png",
+              "stage": 4,
+              "group": "",
+              "slot": "",
+              "effects": "",
+              "wetSurface": "upper"
+            }
+          ]
+        },
         {
           "equipmentPath": "Assets/Settings/World/SandboxContent/Equipment/Shoes.asset",
           "equipmentOrder": 20,
@@ -295,6 +354,41 @@
           "group": "Head",
           "slot": "head",
           "effects": "Runtime/beastfolk-male/Head-effects.png"
+        }
+      ],
+      "appendages": [
+        {
+          "kind": "Tail",
+          "rgbaPath": "Runtime/beastfolk-male/Tail.png",
+          "dataPath": "Runtime/beastfolk-male/Tail-data.png",
+          "effects": "Runtime/beastfolk-male/Tail-effects.png",
+          "group": "Back",
+          "slot": "torso",
+          "pivotX": 63.5,
+          "pivotY": 74.0,
+          "behindBody": true
+        },
+        {
+          "kind": "FarEar",
+          "rgbaPath": "Runtime/beastfolk-male/LeftEar.png",
+          "dataPath": "Runtime/beastfolk-male/LeftEar-data.png",
+          "effects": "Runtime/beastfolk-male/LeftEar-effects.png",
+          "group": "Head",
+          "slot": "head",
+          "pivotX": 44.0,
+          "pivotY": 15.5,
+          "behindBody": false
+        },
+        {
+          "kind": "NearEar",
+          "rgbaPath": "Runtime/beastfolk-male/RightEar.png",
+          "dataPath": "Runtime/beastfolk-male/RightEar-data.png",
+          "effects": "Runtime/beastfolk-male/RightEar-effects.png",
+          "group": "Head",
+          "slot": "head",
+          "pivotX": 60.5,
+          "pivotY": 19.0,
+          "behindBody": false
         }
       ],
       "outfits": [

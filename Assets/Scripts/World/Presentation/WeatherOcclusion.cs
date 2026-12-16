@@ -10,6 +10,7 @@ namespace DungeonStory.World.Presentation
     {
         private readonly WorldGrid grid;
         private readonly int[] roofs;
+        private readonly bool[] isRoofBoundary;
         private readonly bool[] valid;
         private readonly Func<int, int> surfaceAt;
         private readonly int[] surfaces;
@@ -19,7 +20,7 @@ namespace DungeonStory.World.Presentation
         internal WeatherOcclusion(WorldGrid grid, Func<int, int> surfaceAt)
         {
             this.grid = grid; this.surfaceAt = surfaceAt ?? throw new ArgumentNullException(nameof(surfaceAt));
-            roofs = new int[grid.Width]; valid = new bool[grid.Width];
+            roofs = new int[grid.Width]; isRoofBoundary = new bool[grid.Width]; valid = new bool[grid.Width];
             surfaces = new int[grid.Width]; surfaceValid = new bool[grid.Width];
         }
 
@@ -42,18 +43,48 @@ namespace DungeonStory.World.Presentation
             if ((uint)x >= (uint)grid.Width) return 0;
             if (valid[x]) return roofs[x];
             int top = 0;
+            bool roofEdge = false;
             for (int y = grid.Height; y >= 0; y--)
-                if (grid.GetBoundary(new BoundaryCoord(x, y, BoundaryAxis.Horizontal)).IsSolid ||
+            {
+                var boundary = grid.GetBoundary(new BoundaryCoord(x, y, BoundaryAxis.Horizontal));
+                if (boundary.IsSolid ||
                     y > 0 && grid.TryGetCell(new CellCoord(x, y - 1), out var cell) && cell.Area == CellArea.Blocked)
-                { top = y; break; }
+                {
+                    top = y;
+                    roofEdge = boundary.Kind == BoundaryKind.Roof;
+                    break;
+                }
+            }
             valid[x] = true;
+            isRoofBoundary[x] = roofEdge;
             return roofs[x] = top;
+        }
+
+        internal float VisualRoof(int x, float floorOffset)
+        {
+            if ((uint)x >= (uint)grid.Width) return 0f;
+            int top = Roof(x);
+            return isRoofBoundary[x] ? top : top + floorOffset;
         }
 
         internal int RoofBetween(float left, float right)
         {
             int top = 0, end = Math.Min(grid.Width-1, Mathf.FloorToInt(right));
             for (int x = Math.Max(0, Mathf.FloorToInt(left)); x <= end; x++) top = Math.Max(top, Roof(x));
+            return top;
+        }
+
+        internal float VisualRoofBetween(float left, float right, float floorOffset)
+        {
+            int start = Math.Max(0, Mathf.FloorToInt(left));
+            int end = Math.Min(grid.Width - 1, Mathf.FloorToInt(right));
+            if (start > end) return 0f;
+            float top = float.NegativeInfinity;
+            for (int x = start; x <= end; x++)
+            {
+                float y = VisualRoof(x, floorOffset);
+                if (y > top) top = y;
+            }
             return top;
         }
 
