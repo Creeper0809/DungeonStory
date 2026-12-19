@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c05b4bc54674292b9188f8c29c461c1, type: 3}
+  m_Name: Habitat
+  m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.SurfaceHabitatSO
+  groveSpan: 23
+  groveRadius: 6
+  patches:
+  - habitat: 7
+    sources:
+    - {fileID: 11400000, guid: 057ad2b42f8027b41a7bec6853b1ce0b, type: 2}
+    per128: 2
+    minimumUnits: 1
+    maximumUnits: 1
+    separation: 5
+  - habitat: 0
+    sources:
+    - {fileID: 11400000, guid: f28535f8d5f5c4a4e96fb3fa09c362b0, type: 2}
+    per128: 3
+    minimumUnits: 2
+    maximumUnits: 4
+    separation: 2
+  - habitat: 5
+    sources:
+    - {fileID: 11400000, guid: 5c03e2a2fe666af4a8b57b60744eaf20, type: 2}
+    per128: 2
+    minimumUnits: 4
+    maximumUnits: 4
+    separation: 27
+  - habitat: 5
+    sources:
+    - {fileID: 11400000, guid: 24bdf071a7cbe484da1608336156a9b6, type: 2}
+    per128: 1
+    minimumUnits: 3
+    maximumUnits: 3
+    separation: 15
+  - habitat: 1
+    sources:
+    - {fileID: 11400000, guid: d0a104fcb3a1d0944bb6da19c98f73d7, type: 2}
+    per128: 17
+    minimumUnits: 4
+    maximumUnits: 8
+    separation: 3
+  - habitat: 6
+    sources:
+    - {fileID: 11400000, guid: a1071a3c648c1c546bf753a76f8b73d5, type: 2}
+    - {fileID: 11400000, guid: ffceab56adc9da74583a3cd96384aabf, type: 2}
+    per128: 3
+    minimumUnits: 3
+    maximumUnits: 3
+    separation: 12
+  - habitat: 6
+    sources:
+    - {fileID: 11400000, guid: 92dd2ba0ad293314da7641e73573b653, type: 2}
+    per128: 2
+    minimumUnits: 1
+    maximumUnits: 1
+    separation: 13
+  - habitat: 2
+    sources:
+    - {fileID: 11400000, guid: a9a84fa8cbdd165448796d7cbdcdfe51, type: 2}
+    per128: 4
+    minimumUnits: 2
+    maximumUnits: 2
+    separation: 10
+  - habitat: 4
+    sources:
+    - {fileID: 11400000, guid: ab8fd455b5b6a574da5430c2b9b70b74, type: 2}
+    per128: 3
+    minimumUnits: 8
+    maximumUnits: 12
+    separation: 11
+  - habitat: 2
+    sources:
+    - {fileID: 11400000, guid: dfdddabf704c2304896ba8cba78d5862, type: 2}
+    per128: 3
+    minimumUnits: 2
+    maximumUnits: 3
+    separation: 12
+  - habitat: 2
+    sources:
+    - {fileID: 11400000, guid: 2c7e0c852f5508e41841bda04047cbec, type: 2}
+    per128: 3
+    minimumUnits: 1
+    maximumUnits: 2
+    separation: 9
+  - habitat: 3
+    sources:
+    - {fileID: 11400000, guid: 062f87111e625694184428e59af7aafa, type: 2}
+    per128: 4
+    minimumUnits: 1
+    maximumUnits: 2
+    separation: 9
+  - habitat: 3
+    sources:
+    - {fileID: 11400000, guid: d4c426b16e60e9548822136f635384fc, type: 2}
+    per128: 3
+    minimumUnits: 2
+    maximumUnits: 2
+    separation: 11
+  - habitat: 2
+    sources:
+    - {fileID: 11400000, guid: e51623d1cea5c2d4a98e2500f38e018e, type: 2}
+    per128: 2
+    minimumUnits: 2
+    maximumUnits: 2
+    separation: 18
+  - habitat: 4
+    sources:
+    - {fileID: 11400000, guid: 321655c820f3791428dd774a276e5833, type: 2}
+    per128: 2
+    minimumUnits: 2
+    maximumUnits: 2
+    separation: 18

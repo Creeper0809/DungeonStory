@@ -17,6 +17,8 @@ namespace DungeonStory.World.Residents
         float TravelFraction { get; }
         string WorkTarget { get; }
         bool HasCargo { get; }
+        bool PackedForWork => false;
+        double FieldReturnSeconds => 0;
         bool Paused { get; }
         bool AwaitsDispatch { get; }
         bool HasAssignedWork { get; }

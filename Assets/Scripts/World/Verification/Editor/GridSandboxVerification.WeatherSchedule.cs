@@ -70,7 +70,7 @@ namespace DungeonStory.World.Editor
                 Assert.That(next.Weather.Kind, Is.EqualTo(stage.Item3));
                 Assert.That(host.EnvironmentInputs.OutdoorLight, Is.LessThan(next.Calendar.OutdoorLight));
                 Assert.That(next.Residents.ScheduleAt(person, 21), Is.EqualTo(ResidentScheduleSlot.Sleep));
-                Assert.That(root.Q<Label>("calendar-clock").text, Does.Contain(stage.Item3 == WeatherKind.Snow ? "눈" : "비"));
+                Assert.That(root.Q<Label>("calendar-weather").text, Does.Contain(stage.Item3 == WeatherKind.Snow ? "눈" : "비"));
                 var rain = host.GetComponent<Presentation.GridView>().GetComponentsInChildren<MeshFilter>()
                     .Single(f => f.name == "Rain and snow");
                 var mesh = rain.sharedMesh;

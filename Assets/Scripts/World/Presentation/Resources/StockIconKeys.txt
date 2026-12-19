@@ -1,0 +1,56 @@
+stock-all
+stock-pin
+stock-unpin
+stock-open
+stock-fold
+stock-up
+stock-down
+stock-food
+stock-raw
+stock-goods
+stock-gear
+stock-med
+stock-other
+stock-search
+stock-bow item/equipment-item:weapon:shortbow item/equipment-item:weapon:longbow item/equipment-item:weapon:composite-bow item/equipment-item:weapon:rune-bow
+stock-crossbow item/equipment-item:weapon:crossbow item/equipment-item:weapon:windlass-crossbow item/equipment-item:weapon:repeating-crossbow item/equipment-item:weapon:siege-arbalest
+stock-spear item/equipment-item:weapon:spear item/equipment-item:weapon:javelin item/equipment-item:weapon:mana-lance item/tool:line-harpoon
+stock-axe item/equipment-item:weapon:throwing-axe item/equipment-item:weapon:halberd item/equipment-item:weapon:blacksteel-poleaxe item/equipment-item:weapon:pollaxe
+stock-hammer item/equipment-item:weapon:mace item/equipment-item:weapon:warhammer
+stock-sword item/equipment-item:weapon:longsword item/equipment-item:weapon:greatsword item/equipment-item:weapon:estoc item/equipment-item:weapon:falchion
+stock-knife item/equipment-item:weapon:dagger
+stock-gun item/equipment-item:weapon:handgonne item/equipment-item:weapon:arquebus item/equipment-item:weapon:matchlock-long-gun item/equipment-item:weapon:sniper-arquebus item/equipment-item:weapon:heavy-matchlock item/equipment-item:weapon:shotgun
+stock-pistol item/equipment-item:weapon:matchlock-pistol
+stock-helmet item/equipment-item:iron-helmet
+stock-cap item/equipment-item:cloth-cap
+stock-boot item/equipment-item:clothing:shoes
+stock-trousers item/equipment-item:clothing:trousers
+stock-shirt item/equipment-item:clothing:shirt
+stock-coat item/equipment-item:clothing:coat
+stock-armor item/equipment-item:armor:cuirass
+stock-underwear item/equipment-item:clothing:underwear
+stock-glove item/equipment-item:weapon:powered-striking-gauntlet item/item:work-hand item/item:grip-assist
+stock-charm item/equipment-item:ember-charm
+stock-arrow item/ammo:arrow item/ammo:arrow-bone item/ammo:arrow-iron item/ammo:arrow-rune item/ammo:arrow-steel item/ammo:incendiary-arrow
+stock-bolt item/ammo:blacksteel-bolt item/ammo:bolt item/ammo:bolt-bone item/ammo:bolt-iron item/ammo:bolt-rune item/ammo:bolt-steel item/ammo:incendiary-bolt item/ammo:mana-disruptor-bolt item/ammo:tranquilizer-dart
+stock-cartridge item/ammo:armor-piercing-cartridge item/ammo:paper-cartridge item/ammo:rune-cartridge item/ammo:scatter-cartridge item/ammo:smoke-cartridge item/ammo:signal-flare
+stock-charge item/ammo:blasting-charge item/ammo:trap-canister
+stock-wrap item/item:wound-dressing item/item:withdrawal-care
+stock-potion item/item:immunosuppressant item/item:stimulant item/item:stimulant-antidote
+stock-needle item/item:contact-fever-vaccine
+stock-splint item/item:splint
+stock-organ item/item:preserved-left-lung item/item:black-sinew
+stock-bone item/resource:bone
+stock-wool item/resource:wool
+stock-hide item/material:leather item/material:rune-leather
+stock-silk item/material:dreamweave
+stock-fabric item/quest:red-cloth
+stock-steel item/material:iron-ingot item/material:steel-ingot
+stock-blacksteel item/material:blacksteel-ingot
+stock-gold item/material:gold-ingot
+stock-vase item/quest:table-vase
+stock-locket item/item:bedside-keepsake
+stock-waste item/sewage-sludge item/raw-feces
+stock-arcane item/weapon:composed-corrosion item/weapon:composed-bleeding item/weapon:composed-knockback item/weapon:composed-stun item/weapon:composed-freeze item/weapon:composed-flame item/weapon:composed-shock item/weapon:composed-darkness item/weapon:composed-fear
+stock-sunrod item/weapon:purification-arson item/weapon:purification-radiance item/weapon:purification-interference item/weapon:purification-capture
+stock-runeblade item/equipment-item:weapon:rune-blade

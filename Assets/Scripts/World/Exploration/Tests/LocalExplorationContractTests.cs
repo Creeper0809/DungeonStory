@@ -400,6 +400,27 @@ namespace DungeonStory.Tests.ExplorationContracts
         }
 
         [Test]
+        public void SurveyTargetsKeepEveryOrderOnOverlappingCellsUntilCancellation()
+        {
+            var map = new LocalExploration(Geometry(5, 1, OpenCells(5)));
+            var start = new CellCoord(1, 0);
+            var shared = new CellCoord(3, 0);
+            map.UpdateObserver("a", start, 1);
+            Assert.That(map.TryRequestSurvey(new[] { start, shared, shared }, out var first, out _), Is.True);
+            Assert.That(map.TryRequestSurvey(new[] { shared }, out var second, out _), Is.True);
+            long before = map.Revision;
+            var targets = new List<(string OrderId, CellCoord Cell)>();
+            map.CopySurveyTargets(targets);
+            Assert.That(targets, Is.EquivalentTo(new[] { (first, start), (first, shared), (second, shared) }));
+            Assert.That(map.Revision, Is.EqualTo(before));
+            targets.Clear();
+            Assert.That(map.TryCancelSurvey(first, out _), Is.True);
+            map.CopySurveyTargets(targets);
+            Assert.That(targets, Is.EqualTo(new[] { (second, shared) }));
+            Assert.Throws<ArgumentNullException>(() => map.CopySurveyTargets(null));
+        }
+
+        [Test]
         public void SurveyDoesNotChooseTheSameUnproductiveFrontierRepeatedly()
         {
             var cells = OpenCells(5);
@@ -616,7 +637,9 @@ namespace DungeonStory.Tests.ExplorationContracts
         [Test]
         public void VisibleWaterDiscoveryCountsOnlyObservedCellsAndNotHiddenLakeSize()
         {
-            var grid = Geometry(12, 1, OpenCells(12)); var map = new LocalExploration(grid); var source = new Details { Depth = .75f };
+            var cells = OpenCells(12);
+            for (int i = 0; i < cells.Length; i++) cells[i] = new CellData(TerrainKind.ShallowWater, CellArea.Interior);
+            var grid = Geometry(12, 1, cells); var map = new LocalExploration(grid); var source = new Details { Depth = .75f };
             map.BindObservedCellDetails(source); map.UpdateObserver("a", new CellCoord(1, 0), 1);
             var records = new List<DiscoverySnapshot>(); map.CopyDiscoveries(records);
             Assert.That(records.Count, Is.EqualTo(1)); Assert.That(records[0].Kind, Is.EqualTo(DiscoveryKind.Liquid));
@@ -690,7 +713,7 @@ namespace DungeonStory.Tests.ExplorationContracts
         }
 
         [Test]
-        public void LiquidRefreshAttributesEachNotificationToAnActualCoveringObserver()
+        public void LaterLiquidInKnownBuiltCellsUpdatesMemoryWithoutDiscoveryNotifications()
         {
             var definition = new ExplorationDefinition(1, 1, 20, "light", discoveryMinimumCells: 1);
             var map = new LocalExploration(Geometry(7, 1, OpenCells(7)), definition);
@@ -700,17 +723,168 @@ namespace DungeonStory.Tests.ExplorationContracts
             map.UpdateObserver("a-right", new CellCoord(4, 0), 1);
             var events = new List<DiscoverySnapshot>(); map.DiscoveryRecorded += events.Add;
             source.Depth = .5f; map.RefreshVisibleDetails();
-            Assert.That(events.Count, Is.EqualTo(2));
-            foreach (var occurrence in events)
+            Assert.That(events, Is.Empty);
+            Assert.That(map.TryReadRemembered(new CellCoord(4, 0), out var memory), Is.True);
+            Assert.That(memory.LiquidDepth, Is.EqualTo(.5f));
+            map.RefreshVisibleDetails(); Assert.That(events, Is.Empty);
+        }
+
+        public static void RunLiquidDiscoveryContracts()
+        {
+            var tests = new LocalExplorationContractTests();
+            tests.OpeningSurveyRemembersBothEntrancesAndLaterDiscoveryStillNotifies();
+            tests.LightingVisibilityRestoresMemoryBeforeRebuildingLightWithoutRepeatingDiscovery();
+            tests.VisibleWaterDiscoveryCountsOnlyObservedCellsAndNotHiddenLakeSize();
+            tests.LaterLiquidInKnownBuiltCellsUpdatesMemoryWithoutDiscoveryNotifications();
+            tests.NonExplorationWaterStaysRememberedWithoutNotifications(CellArea.Exterior, false, false, .5f);
+            tests.NonExplorationWaterStaysRememberedWithoutNotifications(CellArea.Interior, false, false, .5f);
+            tests.NonExplorationWaterStaysRememberedWithoutNotifications(CellArea.Interior, true, true, .5f);
+            tests.NonExplorationWaterStaysRememberedWithoutNotifications(CellArea.Interior, true, false, .125f);
+            tests.NonExplorationWaterStaysRememberedWithoutNotifications(CellArea.Interior, true, false, .249f);
+            tests.AuthoredSurfaceTerrainWaterDoesNotAnnounceAnUndergroundDiscovery();
+            tests.FirstNaturalCaveWaterExcludesAdjacentSurfaceAndNotifiesOnceAcrossRestore();
+            tests.LaterWaterInKnownNaturalCaveAndRisingFilmStayQuiet();
+            tests.LegacySurfaceNotificationsAreSilencedWithoutLosingMemoryOrMembership();
+            tests.LegacyUndergroundNotificationAndDismissalArePreserved();
+            tests.DiscoveryExpansionAndGroupMergePreserveOneRecordAndDoNotRepeatNotifications();
+            tests.ObservationMemoryRestoreChecksDefinitionsAndDoesNotCallHiddenProvider();
+            tests.RevisionedDetailsTrackDrainageAndRemovalOnlyWhileVisible();
+        }
+
+        [TestCase(CellArea.Exterior, false, false, .5f)]
+        [TestCase(CellArea.Interior, false, false, .5f)]
+        [TestCase(CellArea.Interior, true, true, .5f)]
+        [TestCase(CellArea.Interior, true, false, .125f)]
+        [TestCase(CellArea.Interior, true, false, .249f)]
+        public void NonExplorationWaterStaysRememberedWithoutNotifications(CellArea area, bool natural, bool excavated, float depth)
+        {
+            var cells = OpenCells(3);
+            for (int i = 0; i < cells.Length; i++) cells[i] = new CellData(TerrainKind.Ground, area, excavated, natural);
+            var grid = Geometry(3, 1, cells); var map = new LocalExploration(grid);
+            map.BindObservedCellDetails(new Details { Depth = depth });
+            var events = new List<DiscoverySnapshot>(); map.DiscoveryRecorded += events.Add;
+            map.UpdateObserver("observer", new CellCoord(1, 0), 1);
+            Assert.That(events.FindAll(e => e.Kind == DiscoveryKind.Liquid), Is.Empty);
+            var records = new List<DiscoverySnapshot>(); map.CopyDiscoveries(records);
+            Assert.That(records.FindAll(e => e.Kind == DiscoveryKind.Liquid && !e.IsDismissed), Is.Empty);
+            var restored = new LocalExploration(grid);
+            Assert.That(restored.TryRestore(map.Capture(), out var failure), Is.True, failure);
+            Assert.That(restored.TryReadRemembered(new CellCoord(1, 0), out var memory), Is.True);
+            Assert.That(memory.LiquidDepth, Is.EqualTo((float)Math.Round(depth * 256f, MidpointRounding.AwayFromZero) / 256f));
+            Assert.That(memory.LiquidId, Is.EqualTo("water"));
+        }
+
+        [Test]
+        public void AuthoredSurfaceTerrainWaterDoesNotAnnounceAnUndergroundDiscovery()
+        {
+            var cells = OpenCells(3);
+            for (int i = 0; i < cells.Length; i++) cells[i] = new CellData(TerrainKind.ShallowWater, CellArea.Exterior);
+            var grid = Geometry(3, 1, cells); var map = new LocalExploration(grid);
+            var events = new List<DiscoverySnapshot>(); map.DiscoveryRecorded += events.Add;
+            map.UpdateObserver("observer", new CellCoord(1, 0), 1);
+            Assert.That(events, Is.Empty);
+            var restored = new LocalExploration(grid);
+            Assert.That(restored.TryRestore(map.Capture(), out var failure), Is.True, failure);
+            Assert.That(restored.TryReadRemembered(new CellCoord(1, 0), out var memory), Is.True);
+            Assert.That(memory.Data.Terrain, Is.EqualTo(TerrainKind.ShallowWater));
+        }
+
+        [Test]
+        public void FirstNaturalCaveWaterExcludesAdjacentSurfaceAndNotifiesOnceAcrossRestore()
+        {
+            var cells = OpenCells(4); cells[0] = new CellData(TerrainKind.Ground, CellArea.Exterior);
+            for (int i = 1; i < cells.Length; i++) cells[i] = new CellData(TerrainKind.Ground, CellArea.Interior, isNaturalTerrain: true);
+            var grid = Geometry(4, 1, cells); var map = new LocalExploration(grid); var source = new Details { Depth = .25f };
+            map.BindObservedCellDetails(source);
+            var events = new List<DiscoverySnapshot>(); map.DiscoveryRecorded += events.Add;
+            map.UpdateObserver("observer", new CellCoord(0, 0), 2);
+            Assert.That(events.FindAll(e => e.Kind == DiscoveryKind.Liquid), Is.Empty, "Surface water must not fill the three-cell threshold.");
+            var restored = new LocalExploration(grid); restored.BindObservedCellDetails(source);
+            Assert.That(restored.TryRestore(map.Capture(), out var failure), Is.True, failure);
+            events.Clear(); restored.DiscoveryRecorded += events.Add;
+            restored.UpdateObserver("observer", new CellCoord(1, 0), 2);
+            var liquidEvents = events.FindAll(e => e.Kind == DiscoveryKind.Liquid);
+            Assert.That(liquidEvents.Count, Is.EqualTo(1));
+            Assert.That(liquidEvents[0].ObservedCellCount, Is.EqualTo(3));
+            Assert.That(liquidEvents[0].ObserverId, Is.EqualTo("observer"));
+            Assert.That(liquidEvents[0].ObservationCell, Is.EqualTo((CellCoord?)new CellCoord(3, 0)));
+            Assert.That(restored.TryDismissDiscovery(liquidEvents[0].Id), Is.True);
+            var again = new LocalExploration(grid); again.BindObservedCellDetails(source);
+            Assert.That(again.TryRestore(restored.Capture(), out failure), Is.True, failure);
+            events.Clear(); again.DiscoveryRecorded += events.Add;
+            again.UpdateObserver("observer", new CellCoord(1, 0), 2); again.RefreshVisibleDetails();
+            Assert.That(events.FindAll(e => e.Kind == DiscoveryKind.Liquid), Is.Empty);
+            var records = new List<DiscoverySnapshot>(); again.CopyDiscoveries(records);
+            Assert.That(records.Find(e => e.Id == liquidEvents[0].Id).IsDismissed, Is.True);
+        }
+
+        [Test]
+        public void LaterWaterInKnownNaturalCaveAndRisingFilmStayQuiet()
+        {
+            foreach (float initialDepth in new[] { 0f, .125f })
             {
-                Assert.That(occurrence.Kind, Is.EqualTo(DiscoveryKind.Liquid));
-                Assert.That(occurrence.ObservationCell.HasValue, Is.True);
-                bool left = occurrence.ObservationCell.Value.X <= 1;
-                Assert.That(occurrence.ObserverId, Is.EqualTo(left ? "z-left" : "a-right"));
-                int observerX = left ? 0 : 4;
-                Assert.That(Math.Abs(occurrence.ObservationCell.Value.X - observerX), Is.LessThanOrEqualTo(1));
+                var cells = OpenCells(3);
+                for (int i = 0; i < cells.Length; i++) cells[i] = new CellData(TerrainKind.Ground, CellArea.Interior, isNaturalTerrain: true);
+                var grid = Geometry(3, 1, cells); var map = new LocalExploration(grid); var source = new Details { Depth = initialDepth };
+                map.BindObservedCellDetails(source); map.UpdateObserver("observer", new CellCoord(1, 0), 1);
+                var events = new List<DiscoverySnapshot>(); map.DiscoveryRecorded += events.Add;
+                source.Depth = .5f; map.RefreshVisibleDetails();
+                Assert.That(events, Is.Empty, "Water arriving after cave exploration is not another discovery.");
+                var restored = new LocalExploration(grid); restored.BindObservedCellDetails(source);
+                Assert.That(restored.TryRestore(map.Capture(), out var failure), Is.True, failure);
+                restored.DiscoveryRecorded += events.Add;
+                restored.UpdateObserver("observer", new CellCoord(1, 0), 1); restored.RefreshVisibleDetails();
+                Assert.That(events, Is.Empty);
+                Assert.That(restored.TryReadRemembered(new CellCoord(1, 0), out var memory), Is.True);
+                Assert.That(memory.LiquidDepth, Is.EqualTo(.5f));
             }
-            map.RefreshVisibleDetails(); Assert.That(events.Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void LegacySurfaceNotificationsAreSilencedWithoutLosingMemoryOrMembership()
+        {
+            var cells = OpenCells(3);
+            for (int i = 0; i < cells.Length; i++) cells[i] = new CellData(TerrainKind.Ground, CellArea.Exterior);
+            var grid = Geometry(3, 1, cells); var map = new LocalExploration(grid);
+            map.BindObservedCellDetails(new Details { Depth = .5f }); map.UpdateObserver("observer", new CellCoord(1, 0), 1);
+            var saved = map.Capture(); saved.liquidDiscoveryVersion = 0;
+            foreach (var row in saved.discoveries) { row.notificationSent = true; row.read = false; row.dismissed = false; }
+            var restored = new LocalExploration(grid); var events = new List<DiscoverySnapshot>(); restored.DiscoveryRecorded += events.Add;
+            Assert.That(restored.TryRestore(saved, out var failure), Is.True, failure);
+            var records = new List<DiscoverySnapshot>(); restored.CopyDiscoveries(records);
+            Assert.That(records.Count, Is.EqualTo(1)); Assert.That(records[0].IsDismissed && records[0].IsRead, Is.True);
+            Assert.That(records[0].ObservedCellCount, Is.EqualTo(3)); Assert.That(events, Is.Empty);
+            Assert.That(restored.TryReadRemembered(new CellCoord(1, 0), out var memory), Is.True);
+            Assert.That(memory.LiquidDepth, Is.EqualTo(.5f)); Assert.That(memory.LiquidId, Is.EqualTo("water"));
+            var migrated = restored.Capture(); Assert.That(migrated.liquidDiscoveryVersion, Is.EqualTo(1));
+            migrated.discoveries = Array.Empty<SavedDiscovery>();
+            Assert.That(restored.TryRestore(migrated, out _), Is.False, "Wet observation membership remains mandatory.");
+            records.Clear(); restored.CopyDiscoveries(records); Assert.That(records.Count, Is.EqualTo(1));
+            migrated = restored.Capture(); migrated.liquidDiscoveryVersion = 2;
+            Assert.That(restored.TryRestore(migrated, out _), Is.False);
+            Assert.That(restored.TryReadRemembered(new CellCoord(1, 0), out memory), Is.True);
+            Assert.That(memory.LiquidDepth, Is.EqualTo(.5f));
+        }
+
+        [Test]
+        public void LegacyUndergroundNotificationAndDismissalArePreserved()
+        {
+            var cells = OpenCells(3);
+            for (int i = 0; i < cells.Length; i++) cells[i] = new CellData(TerrainKind.Ground, CellArea.Interior, isNaturalTerrain: true);
+            var grid = Geometry(3, 1, cells); var map = new LocalExploration(grid);
+            map.BindObservedCellDetails(new Details { Depth = .5f }); map.UpdateObserver("observer", new CellCoord(1, 0), 1);
+            var saved = map.Capture(); saved.liquidDiscoveryVersion = 0;
+            foreach (var row in saved.discoveries) row.liquidNotificationEligible = false;
+            var restored = new LocalExploration(grid); var events = new List<DiscoverySnapshot>(); restored.DiscoveryRecorded += events.Add;
+            Assert.That(restored.TryRestore(saved, out var failure), Is.True, failure);
+            var records = new List<DiscoverySnapshot>(); restored.CopyDiscoveries(records);
+            var liquid = records.Find(e => e.Kind == DiscoveryKind.Liquid);
+            Assert.That(liquid.NotificationSent, Is.True); Assert.That(liquid.IsDismissed, Is.False); Assert.That(events, Is.Empty);
+            Assert.That(restored.TryDismissDiscovery(liquid.Id), Is.True);
+            var again = new LocalExploration(grid);
+            Assert.That(again.TryRestore(restored.Capture(), out failure), Is.True, failure);
+            records.Clear(); again.CopyDiscoveries(records);
+            Assert.That(records.Find(e => e.Id == liquid.Id).IsDismissed, Is.True);
         }
 
         [Test]
@@ -752,6 +926,30 @@ namespace DungeonStory.Tests.ExplorationContracts
             Assert.That(map.KnowledgeRevision, Is.EqualTo(knowledge)); Assert.That(map.AllowedRevision, Is.EqualTo(access));
             map.UpdateIllumination(new[] { 0f, 0f, 2f, 0f, 0f }, 1);
             Assert.That(map.Read(target), Is.EqualTo(CellKnowledge.Visible));
+        }
+
+        [Test]
+        public void OpeningSurveyRemembersBothEntrancesAndLaterDiscoveryStillNotifies()
+        {
+            var cells = OpenCells(11);
+            for (int i = 0; i < cells.Length; i++)
+                if (i != 3 && i != 7) cells[i] = new CellData(TerrainKind.Ground, CellArea.Interior, isNaturalTerrain: true);
+            var map = new LocalExploration(Geometry(11, 1, cells));
+            var events = new List<DiscoverySnapshot>();
+            map.DiscoveryRecorded += events.Add;
+            var levels = new[] { 4f, 4f, 4f, 0f, 4f, 4f, 4f, 0f, 0f, 0f, 0f };
+            map.UpdateIllumination(levels, 1, initialSurvey: true);
+            var records = new List<DiscoverySnapshot>();
+            map.CopyDiscoveries(records);
+            Assert.That(records.Count, Is.EqualTo(2));
+            Assert.That(records.TrueForAll(d => d.IsDismissed && d.IsRead), Is.True);
+            Assert.That(events, Is.Empty);
+            map.AllowInitialArea(new[] { new CellCoord(0, 0) });
+            Assert.Throws<InvalidOperationException>(() => map.UpdateIllumination(levels, 1, initialSurvey: true));
+            levels[8] = levels[9] = levels[10] = 4;
+            map.UpdateIllumination(levels, 1);
+            Assert.That(events.Count, Is.EqualTo(1));
+            Assert.That(events[0].Kind, Is.EqualTo(DiscoveryKind.Cavity));
         }
 
         [Test]

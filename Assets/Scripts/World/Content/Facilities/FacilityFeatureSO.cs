@@ -38,6 +38,7 @@ namespace DungeonStory.World.Content
         internal bool IsMedicalBed;
         internal bool DiningService;
         internal double ResearchWorkRate;
+        internal bool SupportsStageUpgrade;
         internal string[] ResearchTags = Array.Empty<string>();
         internal FacilityImmersionDefinition Immersion;
         internal FacilityLiquidTransferDefinition LiquidTransfer;

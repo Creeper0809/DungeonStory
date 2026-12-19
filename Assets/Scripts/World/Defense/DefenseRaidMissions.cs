@@ -28,6 +28,7 @@ namespace DungeonStory.World.Industry
         public int LootEscaped { get; private set; }
         public int LootDropped { get; private set; }
         public int LootConsumed { get; private set; }
+        internal event Action<long, string> ScoutObserved;
 
         internal void ConfigureObjectives(RaidObjectiveDefinition[] values)
         {
@@ -47,7 +48,7 @@ namespace DungeonStory.World.Industry
             notice = null;
             if (HasRaidSchedule || objectiveId == null || !objectives.TryGetValue(objectiveId, out var objective) ||
                 !facilities.TryGet(targetFacilityId, out var target) || !objective.Accepts(target) || !objective.HasWork(target)) return false;
-            evacuate();
+            if (!objective.IsScout) evacuate();
             notice = new RaidNotice(objective, target);
             return true;
         }
@@ -61,12 +62,14 @@ namespace DungeonStory.World.Industry
 
         private bool TryAdmitMission(RaidNotice notice, InvaderDefinition kind, CellCoord entry, string travellingParty = null, string travellingCharacter = null, long planId = 0)
         {
-            if (!TryResolveRaidEntrance(entry, kind.Traversal, planId != 0, out entry,kind)) return false;
+            if (!TryResolveRaidEntrance(entry, kind.Traversal, planId != 0, out entry,notice.Definition.IsScout ? null : kind)) return false;
             if (!navigation.CanOccupy(entry, kind.Traversal)) return false;
             // Arrival and access to the objective are separate. A sealed target does not
             // leave an arrived army invisible in Travel while evacuation stays active.
             // The existing mission tick waits for a valid route and retries on spatial changes.
-            if (!TryApproach(notice, entry, kind.Traversal, out var goal, out var route))
+            var goal = entry;
+            (PathResult path, int step) route = default;
+            if (!notice.Definition.IsScout && !TryApproach(notice, entry, kind.Traversal, out goal, out route))
             { goal = entry; route = default; }
             return AddInvader(kind, entry, goal, route, notice, travellingParty: travellingParty, travellingCharacter: travellingCharacter, planId: planId);
         }
@@ -219,6 +222,34 @@ namespace DungeonStory.World.Industry
             }
             if (result.Next == RaidNextAction.SeekAnother) SeekOrRetreat(actor);
             else if (result.Next == RaidNextAction.Retreat) Retreat(actor);
+        }
+
+        private void AdvanceScoutMission(int index, double seconds)
+        {
+            var actor = incoming[index];
+            // The shared exterior approach must finish before the caller reaches this method.
+            // This mission observes arrival at the settlement, not its unseen interior.
+            if (actor.Activity != RaidActivity.Retreating && (!IsCurrent(actor.Notice) || !actor.Objective.HasWork(actor.Notice.Target)))
+                Retreat(actor);
+            if (actor.Cell != actor.Entry || TraversalInProgress(actor))
+            {
+                EndWork(actor);
+                actor.Goal = actor.Entry;
+                Move(index, seconds);
+                return;
+            }
+            if (actor.Activity == RaidActivity.Retreating) { Exit(actor); return; }
+            if (actor.Activity != RaidActivity.Working)
+            {
+                if (!workFaces.TryAdd(actor.Cell, actor.Id)) return;
+                actor.Activity = RaidActivity.Working;
+            }
+            string task = actor.Objective.WorkTask;
+            actor.WorkSeconds += task == null ? seconds : seconds * characters.WorkRate(actor.CharacterId, task);
+            if (actor.WorkSeconds + 1e-10 < actor.Objective.Windup) return;
+            // Retreat is the durable completion state. Restoring it never reissues an observation.
+            Retreat(actor);
+            ScoutObserved?.Invoke(actor.PlanId, actor.CharacterId);
         }
 
         private void EndWork(Invader actor)

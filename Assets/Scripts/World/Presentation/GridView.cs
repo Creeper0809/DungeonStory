@@ -41,11 +41,17 @@ namespace DungeonStory.World.Presentation
         private DungeonLightingView lighting;
         private FacilityAmbientHaloView ambientHalos;
         private FacilityAmbientMotionView ambientMotion;
+        internal void HideFacilityAmbience(string id)
+        {
+            ambientHalos?.HideFacility(id);
+            ambientMotion?.HideFacility(id);
+        }
         private static readonly int AmbientTimeId = Shader.PropertyToID("_DungeonAmbientTime");
         private static readonly int SeasonWeightsId = Shader.PropertyToID("_DungeonSeasonWeights");
         private static readonly int SeasonTintId = Shader.PropertyToID("_DungeonSeasonTint");
         private DungeonAtmosphereView atmosphere;
         private OutdoorAmbientLifeView outdoorLife;
+        private UnderwaterLifeView underwaterLife;
         private WorldAudioController worldAudio;
         private ResidentEmotionBubbleView emotionBubbles;
         private Action<string, DungeonStory.World.Residents.AcquiredTraitView> acquiredTraitObserver;
@@ -125,6 +131,8 @@ namespace DungeonStory.World.Presentation
             var palette = WorldSiteArtSO.Resolve(appearance);
             BindGeometry(target.Grid, mapping);
             world = target;
+            SurfaceOffset = mapping.CellToWorld.MultiplyVector(Vector3.up *
+                (palette.FloorWalkOffset * mapping.CellWidth / mapping.CellHeight));
             if(world.Exploration!=null) mapToolsVisible=false;
             weatherHost = GetComponentInParent<GridWorldBehaviour>();
             terrainRoot = new GameObject("Home Dungeon") { layer = gameObject.layer };
@@ -132,7 +140,7 @@ namespace DungeonStory.World.Presentation
             var region = world.Campaign.Region;
             int scenerySeed = region == null ? 0 : unchecked(region.Seed ^ region.Home.Q * 73856093 ^ region.Home.R * 19349663);
             terrain = new DungeonTerrainView(terrainRoot, grid, mapping, palette, world.Liquids, scenerySeed,world.Exploration!=null);
-            scenery = new SurfaceSceneryView(terrainRoot.transform, grid, mapping, palette, world.Liquids);
+            scenery = new SurfaceSceneryView(terrainRoot.transform, grid, mapping, palette, world.Liquids, world.Construction.Ground, weatherHost?.Definition?.Content, world.NaturalResourceSites);
             undergroundScenery=new UndergroundSceneryView(terrainRoot.transform,world,mapping,palette);
             if (weatherHost != null) lighting = new DungeonLightingView(weatherHost, grid, world.Environment, mapping, palette);
             ambientHalos = new FacilityAmbientHaloView(terrainRoot.transform);
@@ -140,6 +148,8 @@ namespace DungeonStory.World.Presentation
             ambientMotion = new FacilityAmbientMotionView(terrainRoot.transform);
             ambientMotion.Sync(world.Facilities, grid, mapping);
             Shader.SetGlobalFloat(AmbientTimeId, (float)world.Facilities.SimulatedSeconds);
+            if (world.Liquids != null)
+                underwaterLife = new UnderwaterLifeView(terrainRoot.transform, grid, mapping, world.Liquids, palette, world.NaturalResourceSites);
             if (weatherHost != null)
             {
                 atmosphere = new DungeonAtmosphereView(weatherHost, terrainRoot.transform, mapping, palette, lighting.Sky);
@@ -163,7 +173,7 @@ namespace DungeonStory.World.Presentation
                 emotionBubbles = new ResidentEmotionBubbleView(world, terrainRoot.transform, mapping, palette);
             }
             if (world.NaturalResourceSites.Count != 0)
-                naturalSites = new DungeonResourceSiteView(terrainRoot.transform, grid, mapping, world.NaturalResourceSites, palette);
+                naturalSites = new DungeonResourceSiteView(terrainRoot.transform, world, mapping, palette);
             explorationView = new LocalExplorationView(terrainRoot.transform, world, mapping, palette, weatherHost, terrain.BindVisibility);
             terrain.RefreshStairs(world.Navigation.Links);
             stairsRevision = world.Navigation.Revision;
@@ -238,6 +248,16 @@ namespace DungeonStory.World.Presentation
             linesMesh.RecalculateBounds();
         }
 
+        // Ground sprites, terrain and water are drawn below the logical grid by the authored floor depth.
+        internal Vector3 SurfaceOffset { get; private set; }
+
+        internal bool TryPickGround(Vector3 point, out CellCoord cell)
+        {
+            cell = coordinates.WorldToCell(point - SurfaceOffset);
+            return world != null && grid.Contains(cell) && CanInspect(cell) &&
+                world.Construction.Ground.TryReadNode(cell, out _);
+        }
+
         internal bool CanInspect(CellCoord cell) => world?.Exploration == null || world.Exploration.Read(cell) == DungeonStory.World.Exploration.CellKnowledge.Visible;
 
         internal void ShowSelection(CellCoord? cell)
@@ -270,6 +290,7 @@ namespace DungeonStory.World.Presentation
             ambientMotion?.Dispose(); ambientMotion = null;
             atmosphere?.Dispose(); atmosphere = null;
             outdoorLife?.Dispose(); outdoorLife = null;
+            underwaterLife?.Dispose(); underwaterLife = null;
             worldAudio?.Dispose(); worldAudio = null;
             terrain?.Dispose();
             water?.Dispose(); water = null;
@@ -423,6 +444,7 @@ namespace DungeonStory.World.Presentation
                     terrain.ShowWeather(world.Weather, weatherHost.WorldCamera, weatherHost.SimulationSpeed, water,
                         (float)world.Facilities.SimulatedSeconds, snowCoverage);
                     outdoorLife?.Show(time.Enabled ? time.Daylight : 1f, world.Weather.Intensity, true);
+                    underwaterLife?.Show(time.Enabled ? time.Daylight : 1f, world.Weather.Intensity, true);
                     emotionBubbles?.Tick(weatherHost.WorldCamera, true);
                     if (worldAudio != null)
                     {
@@ -435,8 +457,8 @@ namespace DungeonStory.World.Presentation
                     }
                     water?.Show(time.Enabled ? time.Daylight : 1, weatherHost.SimulationSpeed, (float)world.Facilities.SimulatedSeconds);
                 }
-                else if (weatherHost != null) { emotionBubbles?.Tick(weatherHost.WorldCamera, false); }
-                else { water?.Refresh(); terrain.RefreshWetBanks(); naturalSites?.Refresh(); }
+                else if (weatherHost != null) { underwaterLife?.Show(1f, 0f, false); emotionBubbles?.Tick(weatherHost.WorldCamera, false); }
+                else { water?.Refresh(); terrain.RefreshWetBanks(); naturalSites?.Refresh(); underwaterLife?.Show(1f, 0f, true); }
             }
             if (grid != null && ((mapToolsVisible && (dirtyPlacements.Count != 0 || dirtyBoundaries.Count != 0)) || transform.worldToLocalMatrix != contentWorldToLocal))
             {

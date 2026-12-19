@@ -365,14 +365,21 @@ namespace DungeonStory.World.Residents
         private readonly int slot;
         private readonly double relief;
         private readonly bool meal, nutrition;
+        internal int Slot => slot;
         internal NeedConsumptionPurpose(int slot, double relief, bool meal, bool nutrition)
         { this.slot = slot; this.relief = relief; this.meal = meal; this.nutrition = nutrition; }
         internal override bool CountsAsMeal => meal;
         internal override double Satisfaction(ResidentNeeds needs) => needs.SatisfactionFraction(slot);
         internal override bool CanApply(ResidentSystem system, string id, ResidentNeeds needs) =>
             needs.Traits.Relief(slot) > 0 && (!nutrition || (system.NutritionEfficiency?.Invoke(id) ?? 1) > 0);
+        private double ServingRelief(ResidentSystem system, string id) =>
+            relief * (nutrition ? system.NutritionEfficiency?.Invoke(id) ?? 1 : 1);
+        internal int FieldServingCount(ResidentSystem system, ResidentAgent actor, double secondsAway) =>
+            actor.Needs.FieldServingCount(slot, ServingRelief(system, actor.Id), secondsAway);
+        internal bool CanRelieveInField(ResidentSystem system, ResidentAgent actor) =>
+            actor.Needs.ReliefFraction(slot, ServingRelief(system, actor.Id)) > 0;
         internal override void Apply(ResidentSystem system, string id, ResidentNeeds needs) =>
-            needs.Relieve(slot, relief * (nutrition ? system.NutritionEfficiency?.Invoke(id) ?? 1 : 1));
+            needs.Relieve(slot, ServingRelief(system, id));
     }
 
     internal sealed class MedicationConsumptionPurpose : ResidentConsumptionPurpose
@@ -459,6 +466,16 @@ namespace DungeonStory.World.Residents
         public bool AcceptsItem(string item, Func<string, string, bool> matches) => request.AllowsItem(item) && matches(item, request.ItemTag);
         public bool CanApplyServing(ResidentSystem system, string id, ResidentNeeds needs) =>
             purpose.CanApply(system, id, needs);
+
+        internal int FieldServingCount(ResidentSystem system, ResidentAgent actor, double secondsAway) =>
+            purpose is NeedConsumptionPurpose need && need.CanApply(system, actor.Id, actor.Needs)
+                ? need.FieldServingCount(system, actor, secondsAway) : 0;
+        internal bool CanServeInField(ResidentSystem system, ResidentAgent actor) =>
+            purpose is NeedConsumptionPurpose need && need.CanApply(system, actor.Id, actor.Needs) &&
+            need.CanRelieveInField(system, actor);
+        internal int FieldNeedSlot => purpose is NeedConsumptionPurpose need ? need.Slot : -1;
+        internal double FieldServingSeconds => eatingSeconds;
+        internal string FieldServingDetail => countsAsMeal ? "휴대식" : "휴대 식수";
 
         internal override bool TryTakeOver(ResidentSystem system, ResidentAgent actor, ResidentActivity activity) =>
             countsAsMeal && system.TryPrepareHands(actor, actor.Worker.Cell) || TryStart(system, actor, activity);

@@ -52,6 +52,8 @@ namespace DungeonStory.World.Construction
                 Ticket=physical;return true;
             }
         }
+        internal bool TryBorrowTool(string owner, string item, out PickupReservation claim) =>
+            pickup.TryReserveProducts(owner, item, 1, v => v.Condition > 0, false, out claim, out _, null, 0);
         internal bool CanAccept(string item, int units) => pickup.CanAccept(item, units);
         internal bool AcceptsLooseStorage => pickup.AcceptsLooseStorage;
         internal int RemainingCapacity => pickup.RemainingCapacity;

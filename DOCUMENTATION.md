@@ -12,6 +12,7 @@
 
 ## 현재 작업에서 자주 보는 문서
 
+- [데모 UI 화면 모음](docs/dev/world-hud-icon-list-20261218.md) · 시작부터 완주까지의 캡처, 명령과 필터, 세부 패널, HUD 아이콘
 - 에이전트 공통 원칙: [`AGENTS.md`](AGENTS.md); 작업별 상세는 [검증 도구](docs/dev/verification.md), [Unity 실행](docs/dev/unity-workflow.md), [아키텍처 변경](docs/dev/architecture-review.md)
 - 게임 결과 서사 원장: [`tools/Documentation/gameplay-outcome-narrative-ledger-plan.md`](tools/Documentation/gameplay-outcome-narrative-ledger-plan.md)
 - 서사 공식 기계 계약: [`tools/Documentation/narrative-formula-mechanics-contract.md`](tools/Documentation/narrative-formula-mechanics-contract.md)

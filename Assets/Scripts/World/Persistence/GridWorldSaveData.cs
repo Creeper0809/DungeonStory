@@ -25,6 +25,7 @@ namespace DungeonStory.World.Persistence
         public string id;
         public SavedCell from, to;
         public int kind, cost, openingWidth;
+        public string installedItem;
         public bool bidirectional;
         public long requiredAccess;
     }

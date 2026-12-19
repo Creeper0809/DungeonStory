@@ -10,6 +10,31 @@ namespace DungeonStory.World.Editor
     internal static class DungeonStoneStartAuthoring
     {
         private const string Folder = "Assets/Settings/World/Demo/";
+        [MenuItem("DungeonStory/Demo/Use Default Starting Residents")]
+        internal static void UseDefaultResidents()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Leave Play before authoring.");
+            var scenario = AssetDatabase.LoadAssetAtPath<DemoScenarioSO>(Folder + "DemoScenario.asset");
+            if (!scenario || EditorUtility.IsDirty(scenario)) throw new InvalidOperationException("Expected a saved Demo scenario.");
+            using var edit = new SerializedObject(scenario);
+            ClearStartingOverrides(edit);
+            if (edit.ApplyModifiedPropertiesWithoutUndo()) AssetDatabase.SaveAssetIfDirty(scenario);
+        }
+
+        private static void ClearStartingOverrides(SerializedObject scenario)
+        {
+            var choices = scenario.FindProperty("startingSpecies");
+            var loadouts = scenario.FindProperty("speciesLoadouts");
+            for (int i = 0; i < choices.arraySize; i++)
+                if (choices.GetArrayElementAtIndex(i).objectReferenceValue is CharacterSpeciesSO species && species.Id != "slime")
+                    throw new InvalidOperationException("Review custom starting species before updating the Demo.");
+            for (int i = 0; i < loadouts.arraySize; i++)
+                if (loadouts.GetArrayElementAtIndex(i).FindPropertyRelative("species").objectReferenceValue is not CharacterSpeciesSO loadout || loadout.Id != "slime")
+                    throw new InvalidOperationException("Review custom starting loadouts before updating the Demo.");
+            choices.ClearArray();
+            loadouts.ClearArray();
+        }
+
         [MenuItem("DungeonStory/Demo/Set Six Day Starting Rations")]
         internal static void SetSixDayStartingRations()
         {
@@ -97,10 +122,7 @@ namespace DungeonStory.World.Editor
             {
                 scenario.FindProperty("partyCount").intValue = 3;
                 scenario.FindProperty("centerStartingSettlement").boolValue = true;
-                var species = scenario.FindProperty("startingSpecies");
-                var lastSpecies = species.arraySize > 0 ? species.GetArrayElementAtIndex(species.arraySize - 1).objectReferenceValue : null;
-                species.arraySize = 3;
-                species.GetArrayElementAtIndex(2).objectReferenceValue = lastSpecies;
+                ClearStartingOverrides(scenario);
                 scenario.FindProperty("rooms").arraySize = 0;
                 scenario.FindProperty("doors").arraySize = 0;
                 var facilities = scenario.FindProperty("facilities"); facilities.arraySize = 1;

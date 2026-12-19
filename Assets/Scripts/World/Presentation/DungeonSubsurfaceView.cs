@@ -12,6 +12,8 @@ namespace DungeonStory.World.Presentation
     // Distant earth behind open depressions. It never creates terrain, collision or liquid.
     internal sealed class DungeonSubsurfaceView : IDisposable
     {
+        private const float BankDropCells = 1f;
+
         private sealed class Batch
         {
             internal GameObject Root;
@@ -29,6 +31,7 @@ namespace DungeonStory.World.Presentation
         private readonly ILiquidQuery liquid;
         private readonly WorldSiteArtSO art;
         private readonly Shader shader;
+        private readonly (int ground, float top)[] columns;
         private long gridRevision = long.MinValue, liquidRevision = long.MinValue;
         private Matrix4x4 submittedTransform;
         private static readonly int ClockId = Shader.PropertyToID("_WaterClock");
@@ -37,21 +40,52 @@ namespace DungeonStory.World.Presentation
             ILiquidQuery liquid, WorldSiteArtSO art)
         {
             this.parent = parent; this.grid = grid; this.coordinates = coordinates; this.liquid = liquid; this.art = art;
+            columns = new (int, float)[grid.Width];
             shader = Resources.Load<Shader>("DungeonSubsurface");
             if (!shader) throw new InvalidOperationException("Missing DungeonSubsurface shader.");
         }
 
-        internal void Refresh()
+        internal void Refresh(ReadOnlySpan<float> liquidSurfaces)
         {
             var transform = parent.worldToLocalMatrix * coordinates.CellToWorld;
             if (gridRevision == grid.TerrainRevision && liquidRevision == liquid.Revision && transform == submittedTransform) return;
             foreach (var batch in batches.Values) batch.Clear();
-            // Match the lower edge of the existing distant landscape, including authored flat maps.
-            int horizon = DungeonTerrainView.LandscapeHorizon(grid, art);
             float aspect = coordinates.CellWidth / coordinates.CellHeight;
             float offset = art.FloorWalkOffset * aspect;
-            for (int x = 0; x < grid.Width; x++)
-                for (int y = 0; y < Math.Min(horizon, grid.Height); y++)
+            float rise = .5f * Mathf.Min(1, aspect);
+            for (int x = 0; x < columns.Length; x++)
+            {
+                ref var column = ref columns[x];
+                if (gridRevision != grid.TerrainRevision)
+                    column.ground = DungeonTerrainView.NaturalSurface(grid, x) ?? 0;
+                int ground = column.ground;
+                if (ground == 0)
+                {
+                    // Authored maps without natural rock retain their original filled backdrop.
+                    column.top = art.LandscapeSurfaceRow;
+                    continue;
+                }
+                // Only water connected to the bed can raise the bank. The water mesh has just
+                // resolved those surfaces, excluding bridges, roofs and falling droplets.
+                float surface = ground < grid.Height && liquid.DepthAt(new CellCoord(x, ground)) > 0
+                    ? liquidSurfaces[ground * grid.Width + x] : ground;
+                column.top = surface + rise;
+            }
+            for (int x = 0; x < columns.Length; x++)
+            {
+                var (ground, top) = columns[x];
+                // Adjacent steps share an edge. Limit the reach at cliffs and deep cave mouths.
+                float crest = top - BankDropCells;
+                float left = x == 0 ? crest : crest + Mathf.Clamp((columns[x - 1].top - top) * .5f, -rise, rise);
+                float right = x + 1 == columns.Length ? crest : crest + Mathf.Clamp((columns[x + 1].top - top) * .5f, -rise, rise);
+                // Keep the refracting soil up to the waterline even where the grass is hidden.
+                float meshTop = Mathf.Max(left, right);
+                if (ground == 0) meshTop = Mathf.Max(meshTop, top);
+                else if (top > ground + rise) meshTop = Mathf.Max(meshTop, top - rise + offset);
+                float inset = ground > 0 ? art.SurfaceDepth * aspect : 0;
+                if (meshTop <= ground - inset) continue;
+                int end = Math.Min(grid.Height, Math.Max(ground + 1, Mathf.CeilToInt(meshTop)));
+                for (int y = ground; y < end; y++)
                 {
                     var cell = new CellCoord(x, y);
                     if (!grid.TryGetCell(cell, out var data) || data.Area != CellArea.Exterior) continue;
@@ -90,17 +124,22 @@ namespace DungeonStory.World.Presentation
                     if (depth >= 1 && y + 1 < grid.Height && liquid.DepthAt(new CellCoord(x, y + 1)) > 0 &&
                         grid.GetBoundary(new BoundaryCoord(x, y + 1, BoundaryAxis.Horizontal)).TransmitsLiquid) waterTop = y + 1;
                     int start = batch.Positions.Count;
-                    Add(0, 0); Add(1, 0); Add(1, 1); Add(0, 1);
+                    // The playable turf is inset below the logical cell boundary.
+                    float bottom = y == ground ? -inset : 0;
+                    float upper = Mathf.Min(1, meshTop - y);
+                    Add(0, bottom); Add(1, bottom); Add(1, upper); Add(0, upper);
                     batch.Indices.Add(start); batch.Indices.Add(start + 1); batch.Indices.Add(start + 2);
                     batch.Indices.Add(start); batch.Indices.Add(start + 2); batch.Indices.Add(start + 3);
                     void Add(float dx, float dy)
                     {
                         batch.Positions.Add(transform.MultiplyPoint3x4(new Vector3(x + dx, y + dy, 0)));
-                        batch.Uv.Add(new Vector4(dx, dy, x + dx, (y + dy) / aspect));
+                        batch.Uv.Add(new Vector4(dx, (dy - bottom) / (1 - bottom), x + dx, (y + dy) / aspect));
                         batch.Rects.Add(bounds);
-                        batch.Water.Add(new Vector4(waterTop, depth, y + dy, horizon - y - dy));
+                        float edge = dx == 0 ? left : right;
+                        batch.Water.Add(new Vector4(waterTop, depth, y + dy, edge - y - dy));
                     }
                 }
+            }
             foreach (var batch in batches.Values)
             {
                 batch.Mesh.Clear(); batch.Mesh.SetVertices(batch.Positions); batch.Mesh.SetUVs(0, batch.Uv);

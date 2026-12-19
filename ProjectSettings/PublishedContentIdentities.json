@@ -669,6 +669,17 @@
             ]
         },
         {
+            "guid": "01a4397003b8f5743899e7133ab41621",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:lectern"
+                }
+            ]
+        },
+        {
             "guid": "01ba993211a37d947b9ecff7ba7a8345",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -906,6 +917,17 @@
                 {
                     "path": "id",
                     "value": "gear-layer:bra"
+                }
+            ]
+        },
+        {
+            "guid": "028d6920915737843bd1919dafb309a2",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:onsen-rock-garden"
                 }
             ]
         },
@@ -1823,6 +1845,17 @@
             ]
         },
         {
+            "guid": "0560da292d21a994ca6044665e98fda4",
+            "scriptGuid": "0c6bfb9627a848cd9b8f53565782d846",
+            "typeName": "DungeonStory.World.Content.CropDefinitionSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "hops"
+                }
+            ]
+        },
+        {
             "guid": "05858e3123f884443b6668a3fa1537d0",
             "scriptGuid": "05066ab4c677e98479a259133da49fde",
             "typeName": "ResourceItemDefinitionSO",
@@ -2099,6 +2132,12 @@
                     "value": "surgery:prosthetic:hand:left"
                 }
             ]
+        },
+        {
+            "guid": "0689f13d70cc3984180b000ea295525d",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "06bdbc5772fc6ee45b12d43abc5bbf26",
@@ -3149,6 +3188,17 @@
             "fields": []
         },
         {
+            "guid": "0a68e100aee15aa44832713a011f16c0",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:banner"
+                }
+            ]
+        },
+        {
             "guid": "0a73667c4acbdaf4391dba5023b9e723",
             "scriptGuid": "05066ab4c677e98479a259133da49fde",
             "typeName": "ResourceItemDefinitionSO",
@@ -3372,6 +3422,17 @@
             "scriptGuid": "75aa6a57b1244fd5bdc90f3cfd22a344",
             "typeName": "DungeonStory.World.Content.WeaponAttackSO",
             "fields": []
+        },
+        {
+            "guid": "0b19f17c2edba384db58c6127ad29a5a",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:humiliation-bowl"
+                }
+            ]
         },
         {
             "guid": "0b1d0141ee4529445a7179fcd585b7b7",
@@ -3822,6 +3883,17 @@
                 {
                     "path": "id",
                     "value": "combat-recruitment:radiance"
+                }
+            ]
+        },
+        {
+            "guid": "0d3d4f1625edc284d936a358e9d2b123",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-pillory"
                 }
             ]
         },
@@ -4379,6 +4451,12 @@
                     "value": "evolution:catalyst:offense:19"
                 }
             ]
+        },
+        {
+            "guid": "0f3470c7c6c601a40b2aa2a485dc48e4",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "0f4ded6c658ab0e4593d26b045dc1b8c",
@@ -5012,6 +5090,17 @@
             ]
         },
         {
+            "guid": "1183aa8fc1cd5584398c5bb23a9934b1",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:bath-stool"
+                }
+            ]
+        },
+        {
             "guid": "1189509c972bae245ba42ef09a66e654",
             "scriptGuid": "61e23b13b41a457abe82ecba4360de59",
             "typeName": "DungeonStory.World.Content.EncounterPartyPolicySO",
@@ -5184,6 +5273,17 @@
             "scriptGuid": "c4b2f634d716430cbc731d287e7f5a06",
             "typeName": "DungeonStory.World.Content.DefenseSensorSO",
             "fields": []
+        },
+        {
+            "guid": "11ef3328452345e4783bc0a28b171e7f",
+            "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
+            "typeName": "DungeonStory.World.Content.WorldItemSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "crop:hops"
+                }
+            ]
         },
         {
             "guid": "11f02ac8198e4414d9de98b7c56e2604",
@@ -5720,6 +5820,17 @@
                 {
                     "path": "id",
                     "value": "journal:plunder"
+                }
+            ]
+        },
+        {
+            "guid": "1345689df4e028e4bb44362d1a82b12d",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:towel-rack"
                 }
             ]
         },
@@ -6878,6 +6989,17 @@
             ]
         },
         {
+            "guid": "171ba1eb5c940464d8815a9520d663a8",
+            "scriptGuid": "0ba60c0f492f4d47aaae5c3772e95624",
+            "typeName": "DungeonStory.World.Content.PerishabilityProfileSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "preservation:hops-preservation"
+                }
+            ]
+        },
+        {
             "guid": "1730b23b59c4b984d94bbbfcb231de62",
             "scriptGuid": "171d41572237b5a469a397fdb8311125",
             "typeName": "ResearchUnlockBundleDefinitionSO",
@@ -6940,6 +7062,17 @@
             "scriptGuid": "5eb8c68f9d724ce09808e0f9cade3af6",
             "typeName": "DungeonStory.World.Content.BuilderProfileSO",
             "fields": []
+        },
+        {
+            "guid": "17a4bb6f5cd60984683a8009b03cfd33",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wood-cart"
+                }
+            ]
         },
         {
             "guid": "17ad35fa56052984eac61eaf24c0b01f",
@@ -7018,6 +7151,17 @@
             "scriptGuid": "83951afdb9d2f4d4dbe1dbf9dc7a62ef",
             "typeName": "DungeonStory.World.Content.EquipmentLifecycleFeatureSO",
             "fields": []
+        },
+        {
+            "guid": "17db3c5725bd25a4184dcbce78591d3e",
+            "scriptGuid": "f2a39353837342c8b846d78967406809",
+            "typeName": "DungeonStory.World.Content.InvaderBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "invader:demo-autonomous-capital-elite"
+                }
+            ]
         },
         {
             "guid": "17ea9a2433e5dc241be445769f5f3be6",
@@ -7153,6 +7297,12 @@
                     "value": "performance:medical:disease-recovery"
                 }
             ]
+        },
+        {
+            "guid": "18657e95dcd37f046b239299048d68b5",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "18671351d6ac00d4eb0311d53f262ec7",
@@ -7762,6 +7912,17 @@
             ]
         },
         {
+            "guid": "1aba0ced208bf1c4187fc554634c88bb",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-prison-tall"
+                }
+            ]
+        },
+        {
             "guid": "1ac8a7e289dfae14e9a5a63c94f5fe35",
             "scriptGuid": "05066ab4c677e98479a259133da49fde",
             "typeName": "ResourceItemDefinitionSO",
@@ -8184,6 +8345,12 @@
                     "value": "recipe:rune-cold-suit"
                 }
             ]
+        },
+        {
+            "guid": "1bbab46332e868a45b0d880d5fe8130a",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "1bbb2845e79f6b649a3c80a133ede933",
@@ -9708,6 +9875,12 @@
             ]
         },
         {
+            "guid": "1fb711b43f265c74facf85ae65568190",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "1fbb18dbc53477747adefde1b004937c",
             "scriptGuid": "003399ff385146dbbbde525deaeb8b27",
             "typeName": "DungeonStory.World.Content.BodySubstanceSO",
@@ -9861,6 +10034,17 @@
                 {
                     "path": "id",
                     "value": "7188"
+                }
+            ]
+        },
+        {
+            "guid": "20a6dee0203b0cd4ba513acc02168543",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:broken-trophies"
                 }
             ]
         },
@@ -10032,6 +10216,17 @@
                 {
                     "path": "formulaId",
                     "value": "performance:work:rest:wound-recovery"
+                }
+            ]
+        },
+        {
+            "guid": "2134006701404c34b8656f912a9768a7",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:grindstone"
                 }
             ]
         },
@@ -11361,6 +11556,17 @@
             "fields": []
         },
         {
+            "guid": "24f51bcf3b7ac9a4083a48c74e1a19e4",
+            "scriptGuid": "0ba60c0f492f4d47aaae5c3772e95624",
+            "typeName": "DungeonStory.World.Content.PerishabilityProfileSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "preservation:berry-preservation"
+                }
+            ]
+        },
+        {
             "guid": "24fb677b8951acb4d90a3fe397c2dbb2",
             "scriptGuid": "2b8320e5eb087d84ebf96ce2aa65f7fd",
             "typeName": "StatChange",
@@ -11500,6 +11706,17 @@
                 {
                     "path": "id",
                     "value": "compost"
+                }
+            ]
+        },
+        {
+            "guid": "25568364aff18f945af36b59c74e330e",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:trap-slime-tank"
                 }
             ]
         },
@@ -11922,6 +12139,12 @@
             ]
         },
         {
+            "guid": "263843aafda71354da6107f32b9e5294",
+            "scriptGuid": "b87628a84aef4c4387add9a4bf25885e",
+            "typeName": "DungeonStory.World.Content.AutonomousRaidSO",
+            "fields": []
+        },
+        {
             "guid": "264b6498e13685d49a22abaa04d4eba2",
             "scriptGuid": "7f1da2a82cae4c31ae6c0cc49935372e",
             "typeName": "DungeonStory.World.Content.BodySlotSO",
@@ -12271,6 +12494,12 @@
                     "value": "evolution:residue:14"
                 }
             ]
+        },
+        {
+            "guid": "27e7f9f6cb283d84b8a818f7f952635f",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "27e9444db0be85c4f8034b2a3c046d74",
@@ -12788,6 +13017,17 @@
             "fields": []
         },
         {
+            "guid": "2a1a5ff6a979a1b4eba09c81ad69f2f0",
+            "scriptGuid": "0ba60c0f492f4d47aaae5c3772e95624",
+            "typeName": "DungeonStory.World.Content.PerishabilityProfileSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "preservation:potato-preservation"
+                }
+            ]
+        },
+        {
             "guid": "2a4b2eace40fc894f812296fad068c36",
             "scriptGuid": "3e359c17e8664d5496f04e72714d7e30",
             "typeName": "DungeonStory.World.Content.ResidentActivitySO",
@@ -13083,6 +13323,12 @@
                     "value": "breakdown:CompulsiveWash"
                 }
             ]
+        },
+        {
+            "guid": "2b4f82a228e972940a373047f841cd4d",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "2b4f9e930da5291409692757d49e5a0d",
@@ -13646,6 +13892,12 @@
                     "value": "stage:iron"
                 }
             ]
+        },
+        {
+            "guid": "2dbeaea3a74dce848bf0b8dfc50a4786",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "2dbf9dcf9d8b2fd4e89504c0ed3e2481",
@@ -14382,6 +14634,17 @@
             ]
         },
         {
+            "guid": "304b8aca12f9dcf4a846c3df68e1cf4e",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:chains"
+                }
+            ]
+        },
+        {
             "guid": "30793b771d051d44db97bfd937acdd4f",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -14922,6 +15185,12 @@
                     "value": "facility-kit:1043"
                 }
             ]
+        },
+        {
+            "guid": "31c224fddd4216e46a33127b6b2f6958",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "31d03d220b768dd4c92482efd87bccc1",
@@ -15715,6 +15984,12 @@
                     "value": "1043"
                 }
             ]
+        },
+        {
+            "guid": "34162b1bd718d494aa8c04ee7c8b4e66",
+            "scriptGuid": "5b548d9b2afe4cc78a52906f534c803a",
+            "typeName": "DungeonStory.World.Content.FacilityEmissionSO",
+            "fields": []
         },
         {
             "guid": "341a0e257adfc43479f2affcf2135dd7",
@@ -16646,6 +16921,17 @@
             ]
         },
         {
+            "guid": "36b36ab458aab5940863b208547328fe",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:dais-steps"
+                }
+            ]
+        },
+        {
             "guid": "36c0223894b42224fbd60cf6de659c41",
             "scriptGuid": "47d1a58a43393b54b82b24e0c059e183",
             "typeName": "GameplayEffectConditionDefinitionSO",
@@ -16959,6 +17245,17 @@
                 {
                     "path": "projectId",
                     "value": "research:commerce:retail"
+                }
+            ]
+        },
+        {
+            "guid": "37c0d033f5fb68848ab7bec4cf01cc8b",
+            "scriptGuid": "2ca61a944beed334ea3827debd443c0c",
+            "typeName": "DungeonStory.World.Content.ResearchStageSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "stage:medieval"
                 }
             ]
         },
@@ -17464,6 +17761,17 @@
             ]
         },
         {
+            "guid": "39633da3a0cea2c4fac4cd6ccb1b8478",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-fishbowl"
+                }
+            ]
+        },
+        {
             "guid": "3969b2526b3cde749a8e9a2106f1e2c7",
             "scriptGuid": "32c13160994648f4d837f914ae04f4c5",
             "typeName": "FestivalDefinitionSO",
@@ -17787,6 +18095,12 @@
             "fields": []
         },
         {
+            "guid": "3aadbacb03d3c4f43928d69bb68d0bc5",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "3ab83982fb823124b890c0cac0cc0b3f",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -17936,6 +18250,17 @@
             ]
         },
         {
+            "guid": "3b831560b7441384e9117d29cbf8fbcf",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:spring-spout"
+                }
+            ]
+        },
+        {
             "guid": "3b8bc1e2ec3aab249a39884f4356fe0d",
             "scriptGuid": "67516c73757a05d42a5444875307a773",
             "typeName": "ResearchProjectSO",
@@ -18018,6 +18343,12 @@
             ]
         },
         {
+            "guid": "3bdb9937623bfdb4eb21e5357b0a502d",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "3befc268ee0c1a345808566ffb9a18ed",
             "scriptGuid": "6cb1545c617046a479f6260685aafe1a",
             "typeName": "OffenseDecisionCardSO",
@@ -18054,6 +18385,17 @@
                 {
                     "path": "id",
                     "value": "7124"
+                }
+            ]
+        },
+        {
+            "guid": "3bff381432eee104a8a8ccc9954e5f5a",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:stage-valance"
                 }
             ]
         },
@@ -18499,6 +18841,17 @@
             "scriptGuid": "ffbc5321a3984f3ba045cc714640ed91",
             "typeName": "DungeonStory.World.Content.ResidentJournalTextSO",
             "fields": []
+        },
+        {
+            "guid": "3da7faab7c6b0d04aba69e5e2a46b12b",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-prison"
+                }
+            ]
         },
         {
             "guid": "3dad2630c0e4b854eb1e92cf00c4f7c4",
@@ -19026,6 +19379,12 @@
             ]
         },
         {
+            "guid": "3f62d25875ac4de4c9857711d7db4250",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "3f86284f9c92c924fa79d4dd9091ed22",
             "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
             "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
@@ -19093,6 +19452,17 @@
                 {
                     "path": "id",
                     "value": "light"
+                }
+            ]
+        },
+        {
+            "guid": "3fd7b5946f2bae5489cba4d0adbab162",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:window-infirmary"
                 }
             ]
         },
@@ -19242,6 +19612,17 @@
                 {
                     "path": "projectId",
                     "value": "research:husbandry:feed"
+                }
+            ]
+        },
+        {
+            "guid": "406cce2eba599514091b0e91edf8ba9a",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:quench-barrel"
                 }
             ]
         },
@@ -21298,6 +21679,17 @@
             ]
         },
         {
+            "guid": "47ac2c082dd9e1f4d92c897cab27d3ab",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:humiliation-board"
+                }
+            ]
+        },
+        {
             "guid": "47b2c0547fac82b42b118ffccdc9eb9b",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -22317,6 +22709,17 @@
             ]
         },
         {
+            "guid": "4b95f1e020f3fdb4e81c9a2d1d06488e",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:onsen-pool-rim"
+                }
+            ]
+        },
+        {
             "guid": "4bae3591d35f62d4387f39acb6e4562e",
             "scriptGuid": "b4c15174e6c79cb44810c6487775b5a3",
             "typeName": "SaleItem",
@@ -22622,6 +23025,17 @@
             ]
         },
         {
+            "guid": "4ccd0ea4d0cc08644a038c6977275778",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:anatomy-chart"
+                }
+            ]
+        },
+        {
             "guid": "4cd079480356cb344abcf40643877772",
             "scriptGuid": "83951afdb9d2f4d4dbe1dbf9dc7a62ef",
             "typeName": "DungeonStory.World.Content.EquipmentLifecycleFeatureSO",
@@ -22840,6 +23254,12 @@
                     "value": "seed-lot:ember-root"
                 }
             ]
+        },
+        {
+            "guid": "4d72799120b01e34383dd6d4154aec63",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "4d7d5f38071ee4047bbba259c21b95fb",
@@ -23107,6 +23527,17 @@
                 {
                     "path": "itemId",
                     "value": "surgery:prosthetic:brain/variant/human-neural-assist"
+                }
+            ]
+        },
+        {
+            "guid": "4e0bc10b7fe0f394e928f03fc919af13",
+            "scriptGuid": "0c6bfb9627a848cd9b8f53565782d846",
+            "typeName": "DungeonStory.World.Content.CropDefinitionSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "potato"
                 }
             ]
         },
@@ -23597,6 +24028,17 @@
             ]
         },
         {
+            "guid": "4f92fa5a509782b499888511421a48e0",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:exposure-dais"
+                }
+            ]
+        },
+        {
             "guid": "4fc34915c18430d438a32bac62e608ad",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -23892,6 +24334,12 @@
             "fields": []
         },
         {
+            "guid": "50aa94194a709704184700405279986e",
+            "scriptGuid": "9fe35164303645cb8fb809b739e21f6a",
+            "typeName": "DungeonStory.World.Content.RaidRosterSO",
+            "fields": []
+        },
+        {
             "guid": "50bd7d2445573b4498ade7d394f6cc2b",
             "scriptGuid": "87b33838b152057468503623f63eb9c6",
             "typeName": "DungeonStory.World.Presentation.FoodDigestionVisualSO",
@@ -24029,6 +24477,17 @@
                 {
                     "path": "recipeId",
                     "value": "recipe:ammo:mana-disruptor-bolt"
+                }
+            ]
+        },
+        {
+            "guid": "5140ca788f55f0245b36d985b1a7d8c8",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:trap-magnet"
                 }
             ]
         },
@@ -24822,6 +25281,17 @@
             ]
         },
         {
+            "guid": "5436f9f16088d6b4b8f468257dd760a1",
+            "scriptGuid": "f2a39353837342c8b846d78967406809",
+            "typeName": "DungeonStory.World.Content.InvaderBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "invader:demo-autonomous-barracks"
+                }
+            ]
+        },
+        {
             "guid": "543cc4c346db1854cb87e648dbb92325",
             "scriptGuid": "3a2f898d573108c43a994b69936eef05",
             "typeName": "ApparelDefinitionSO",
@@ -25402,6 +25872,12 @@
             ]
         },
         {
+            "guid": "55ddf0b22c8a4be49835608c2f3150f5",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "55de84f347211794daeb66206e56502b",
             "scriptGuid": "3a2f898d573108c43a994b69936eef05",
             "typeName": "ApparelDefinitionSO",
@@ -25921,6 +26397,17 @@
             ]
         },
         {
+            "guid": "57b839ab57bdd8c4f95e6f8bd4d9554b",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:terrace-parasol"
+                }
+            ]
+        },
+        {
             "guid": "57b9c53d50c30da42a3255019e9f239b",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -26008,6 +26495,17 @@
                 {
                     "path": "physicalItemId",
                     "value": "material:deep-goat-wool"
+                }
+            ]
+        },
+        {
+            "guid": "5806fb2dfedd4c2418c239c728ba3442",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:surgical-cart"
                 }
             ]
         },
@@ -27389,6 +27887,17 @@
             ]
         },
         {
+            "guid": "5c1575f8e0c654e4397dfe83d078fe2a",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:roof-chimney"
+                }
+            ]
+        },
+        {
             "guid": "5c1e7cb9d4096a746845f2b81e34af0a",
             "scriptGuid": "ab6dea407587556498b0d663c55bb9ee",
             "typeName": "DungeonStory.World.Content.CombatDamageEffectSO",
@@ -27457,6 +27966,17 @@
             "scriptGuid": "0a55bb7a53e24f2e91a67e499c140d36",
             "typeName": "DungeonStory.World.Presentation.EquipmentAppearanceSO",
             "fields": []
+        },
+        {
+            "guid": "5c3caa5b5b6750a4a8efbb1c92bf9f52",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:terrace-railing"
+                }
+            ]
         },
         {
             "guid": "5c4abe6c0a08ad149b64bb617eb9a845",
@@ -28116,6 +28636,17 @@
             ]
         },
         {
+            "guid": "5e67a3d10223fa2419fd5650b6c78ed1",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:window-bath"
+                }
+            ]
+        },
+        {
             "guid": "5e6daba52a76ac0409910907f9648f9c",
             "scriptGuid": "67516c73757a05d42a5444875307a773",
             "typeName": "ResearchProjectSO",
@@ -28570,6 +29101,17 @@
             ]
         },
         {
+            "guid": "604b5858bb8d6aa449e20af97d1215b0",
+            "scriptGuid": "0ba60c0f492f4d47aaae5c3772e95624",
+            "typeName": "DungeonStory.World.Content.PerishabilityProfileSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "preservation:medicinal-herb-preservation"
+                }
+            ]
+        },
+        {
             "guid": "604d60aafb8ca44489baaaf7acb9141b",
             "scriptGuid": "6727f0b5178ce4d488345d0e7c4299ee",
             "typeName": "SurgicalProcedureSO",
@@ -28648,6 +29190,17 @@
                 {
                     "path": "festivalId",
                     "value": "festival:blood-lantern"
+                }
+            ]
+        },
+        {
+            "guid": "60734045839415f4a921b544cd85929d",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:chandelier"
                 }
             ]
         },
@@ -29692,6 +30245,17 @@
             ]
         },
         {
+            "guid": "645ca43dfcdebb448b76134a823d8337",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-shower-stall"
+                }
+            ]
+        },
+        {
             "guid": "6465c83c9bbfd0a488240341cd20751e",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -30118,6 +30682,17 @@
                 {
                     "path": "id",
                     "value": "journal:meal"
+                }
+            ]
+        },
+        {
+            "guid": "65d651d5bd7ad2a44afeae711f860b16",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:roof-segment"
                 }
             ]
         },
@@ -30786,6 +31361,12 @@
             ]
         },
         {
+            "guid": "682e1a6b871f812479f6c673003f3b82",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "685606991f91a0c48b2d78e7a2ad6be4",
             "scriptGuid": "3492011b3dafa9042a1ad22895608b38",
             "typeName": "CharacterPerformanceFormulaDefinitionSO",
@@ -31007,6 +31588,12 @@
                     "value": "breakdown:WaterSourceAttachment"
                 }
             ]
+        },
+        {
+            "guid": "691eed4a8fa741f4ca613987ead76d72",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "691efe2f93b533a40a76f209adea4a1a",
@@ -31781,6 +32368,17 @@
             ]
         },
         {
+            "guid": "6bc562ea4e68a8e46a93382b1049d313",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-viewing-rope"
+                }
+            ]
+        },
+        {
             "guid": "6bd285ac2cbd48758928066f046333a7",
             "scriptGuid": "a2000000000000000000000000000002",
             "typeName": "ConsiderationFacilityNeed",
@@ -32036,6 +32634,17 @@
             ]
         },
         {
+            "guid": "6c9fc3b403a607e499db2017cdf672ee",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:window-curtain"
+                }
+            ]
+        },
+        {
             "guid": "6ca2b1a3420d0d047b1134758556ffe5",
             "scriptGuid": "3cd719baf9d04ed9954c2d0940108e41",
             "typeName": "WildlifeSpeciesSO",
@@ -32075,6 +32684,12 @@
                     "value": "guest-request:winter-fuel-auction"
                 }
             ]
+        },
+        {
+            "guid": "6ccdf04e37d27224cac563cfe5c22147",
+            "scriptGuid": "d8413464fc9f4e03890774777aafa7d4",
+            "typeName": "DungeonStory.World.Content.FacilityUpgradeSO",
+            "fields": []
         },
         {
             "guid": "6cd585d8216b09746b3c0a90c5ee3df0",
@@ -33230,6 +33845,12 @@
             ]
         },
         {
+            "guid": "6ffca40f205f06e4d84013be4dcb8fd5",
+            "scriptGuid": "9fe35164303645cb8fb809b739e21f6a",
+            "typeName": "DungeonStory.World.Content.RaidRosterSO",
+            "fields": []
+        },
+        {
             "guid": "70000b7382d2d3c4ba492123068cd53d",
             "scriptGuid": "319e562edb6800049aa5db86683c9031",
             "typeName": "BuildingSO",
@@ -33344,6 +33965,17 @@
             "scriptGuid": "b05318e39dc9495cb883db630128dcd3",
             "typeName": "DungeonStory.World.Content.TrapHeatEffectSO",
             "fields": []
+        },
+        {
+            "guid": "708b63d62ac242746a9fb45bf9da84db",
+            "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
+            "typeName": "DungeonStory.World.Content.WorldItemSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "food:glow-spore"
+                }
+            ]
         },
         {
             "guid": "708d16f4471e6cc42a2d0c9090800602",
@@ -33953,6 +34585,17 @@
             ]
         },
         {
+            "guid": "73324ac93595e984e959563160968c35",
+            "scriptGuid": "0ba60c0f492f4d47aaae5c3772e95624",
+            "typeName": "DungeonStory.World.Content.PerishabilityProfileSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "preservation:glow-spore-preservation"
+                }
+            ]
+        },
+        {
             "guid": "73349a01188905d4a8787526731e927a",
             "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
             "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
@@ -34060,6 +34703,12 @@
                     "value": "research:service:dining-operations"
                 }
             ]
+        },
+        {
+            "guid": "737eb5dc1fd724344aee3c4a07b8b410",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "738a948f094706e48beec35b75d7c890",
@@ -34778,6 +35427,17 @@
             ]
         },
         {
+            "guid": "75af7fdb4b1132f40b2fc4206a3b95ca",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-hanging-cage"
+                }
+            ]
+        },
+        {
             "guid": "75b1ab7c059e7f348be7dfeebcd3a717",
             "scriptGuid": "319e562edb6800049aa5db86683c9031",
             "typeName": "BuildingSO",
@@ -35423,6 +36083,12 @@
             ]
         },
         {
+            "guid": "777f999ab140fae4ab403bc08611561c",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "7784636832abd0f4a9ca5dd1851d1c4e",
             "scriptGuid": "05066ab4c677e98479a259133da49fde",
             "typeName": "ResourceItemDefinitionSO",
@@ -35997,6 +36663,17 @@
                 {
                     "path": "recipeId",
                     "value": "recipe:v22:apparel:heat-work-suit"
+                }
+            ]
+        },
+        {
+            "guid": "792b0127054e28a47902290a701c550b",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:corruption-chair"
                 }
             ]
         },
@@ -37679,6 +38356,17 @@
             ]
         },
         {
+            "guid": "7dcabe230efb6ab41949abb3b780c1d0",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:bookshelf"
+                }
+            ]
+        },
+        {
             "guid": "7dd19874e807ff84b88077ccc79782f2",
             "scriptGuid": "47d1a58a43393b54b82b24e0c059e183",
             "typeName": "GameplayEffectConditionDefinitionSO",
@@ -37761,6 +38449,12 @@
             ]
         },
         {
+            "guid": "7e268db4fc9bb8b4588dbcecaa75fa92",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "7e39400edbaf0b349a01315d39d0e586",
             "scriptGuid": "3c938462c3d54402b9aafad0a8a6d03b",
             "typeName": "DungeonStory.World.Content.SurgerySO",
@@ -37768,6 +38462,17 @@
                 {
                     "path": "id",
                     "value": "surgery:fit-grip-assist"
+                }
+            ]
+        },
+        {
+            "guid": "7e48a87f2c870ca44b1a435727a611b4",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:cave-crystals"
                 }
             ]
         },
@@ -38405,6 +39110,17 @@
             ]
         },
         {
+            "guid": "80218302acc22d14c84ffad0a1318f06",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-infirmary"
+                }
+            ]
+        },
+        {
             "guid": "8047ffd4a466d614ab3068eee3c6c896",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -38988,10 +39704,32 @@
             ]
         },
         {
+            "guid": "8232c8c1e118aeb49a04fdb18cde8cc1",
+            "scriptGuid": "23ed9c855b284db58e3b272833e93d17",
+            "typeName": "DungeonStory.World.Content.ScoutRaidObjectiveSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "raid-objective:observe"
+                }
+            ]
+        },
+        {
             "guid": "823cad1b971ded04f9b2baf5fac64d19",
             "scriptGuid": "0a55bb7a53e24f2e91a67e499c140d36",
             "typeName": "DungeonStory.World.Presentation.EquipmentAppearanceSO",
             "fields": []
+        },
+        {
+            "guid": "8252bcce4829cad4da59fc991693790d",
+            "scriptGuid": "0c6bfb9627a848cd9b8f53565782d846",
+            "typeName": "DungeonStory.World.Content.CropDefinitionSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "glow-spore"
+                }
+            ]
         },
         {
             "guid": "82574b6121e406d43bc252f897f499a1",
@@ -39327,6 +40065,12 @@
                     "value": "recipe:component:prototype-package"
                 }
             ]
+        },
+        {
+            "guid": "832b802da3eab62429e953cd92c5b0bb",
+            "scriptGuid": "334cc7bc225943d08e810274c2fc1fc1",
+            "typeName": "DungeonStory.World.Content.FacilityRecipeSO",
+            "fields": []
         },
         {
             "guid": "83588741f635ddf4cbb94b45eee25335",
@@ -39817,6 +40561,12 @@
             "fields": []
         },
         {
+            "guid": "850557988e7ed354cb2777ecff3b6e7d",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "851997e269326db4ebf7871ccfd9645d",
             "scriptGuid": "5b548d9b2afe4cc78a52906f534c803a",
             "typeName": "DungeonStory.World.Content.FacilityEmissionSO",
@@ -40115,6 +40865,17 @@
                 {
                     "path": "id",
                     "value": "8012"
+                }
+            ]
+        },
+        {
+            "guid": "8617aaa34e70f4c49b20473622ed05ef",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-bath-tile"
                 }
             ]
         },
@@ -41264,6 +42025,17 @@
             ]
         },
         {
+            "guid": "89819c3de33a1924491907f272217d07",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-bounty-plaque"
+                }
+            ]
+        },
+        {
             "guid": "8981f68c81b94904f99aa67754fb1601",
             "scriptGuid": "319e562edb6800049aa5db86683c9031",
             "typeName": "BuildingSO",
@@ -41457,6 +42229,17 @@
                 {
                     "path": "festivalId",
                     "value": "festival:long-night-memorial"
+                }
+            ]
+        },
+        {
+            "guid": "8a07e6fe272fb7a40af5ff006865e32b",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:abyss-eye-emblem"
                 }
             ]
         },
@@ -42581,6 +43364,17 @@
             ]
         },
         {
+            "guid": "8d590fb4511e5414fa9758d681711750",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:inquisitor-desk"
+                }
+            ]
+        },
+        {
             "guid": "8d63f96c34db36a439daa52ed5b9f1ad",
             "scriptGuid": "0e3b4a59b8c74704e87dd764e344057b",
             "typeName": "EnemyAbilityDefinitionSO",
@@ -43411,6 +44205,17 @@
             ]
         },
         {
+            "guid": "9088fa6299fe8b140b500a85b8412a59",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:incense-brazier"
+                }
+            ]
+        },
+        {
             "guid": "908a29e3966d1f14ea49e96b6445ee9f",
             "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
             "typeName": "DungeonStory.World.Content.WorldItemSO",
@@ -44045,6 +44850,17 @@
             ]
         },
         {
+            "guid": "91c071b9f9c6cfa43aac9bbb3693093f",
+            "scriptGuid": "0c6bfb9627a848cd9b8f53565782d846",
+            "typeName": "DungeonStory.World.Content.CropDefinitionSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "medicinal-herb"
+                }
+            ]
+        },
+        {
             "guid": "91c11be8318787b479d07136ddeb2dbc",
             "scriptGuid": "1e1a78c497354124b972aecb5f3ad18f",
             "typeName": "FacilityEvolutionRecordTokenDefinitionSO",
@@ -44247,6 +45063,17 @@
                 {
                     "path": "id",
                     "value": "banquet-table"
+                }
+            ]
+        },
+        {
+            "guid": "926f286a900c9f5419747d9ab3c12f37",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:ward-screen"
                 }
             ]
         },
@@ -44516,6 +45343,17 @@
             ]
         },
         {
+            "guid": "94130924273e6404fac25bcfe4dbfa2a",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:mop-bucket"
+                }
+            ]
+        },
+        {
             "guid": "94223a90b9bd0054da368c747bd46af3",
             "scriptGuid": "171d41572237b5a469a397fdb8311125",
             "typeName": "ResearchUnlockBundleDefinitionSO",
@@ -44590,6 +45428,17 @@
                 {
                     "path": "itemId",
                     "value": "facility-kit:1500"
+                }
+            ]
+        },
+        {
+            "guid": "94a33e67d65f6c140abe39e3f7ad6ed5",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-bars"
                 }
             ]
         },
@@ -44859,6 +45708,12 @@
                     "value": "equipment-item:weapon:windlass-crossbow"
                 }
             ]
+        },
+        {
+            "guid": "95363fbed32b291478deb50f2645fe6b",
+            "scriptGuid": "9fe35164303645cb8fb809b739e21f6a",
+            "typeName": "DungeonStory.World.Content.RaidRosterSO",
+            "fields": []
         },
         {
             "guid": "9538bf78ae0082f49a5516e5a67e3877",
@@ -46097,6 +46952,17 @@
             ]
         },
         {
+            "guid": "98cfb4160b57b3e46a8939d0ebc74a7e",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:captive-dining-stage"
+                }
+            ]
+        },
+        {
             "guid": "98da81a161022aa45a09ea60b32c55e7",
             "scriptGuid": "7ec97f5b923375146b49edc5efd1c3f5",
             "typeName": "DungeonStory.World.Presentation.LateDungeonScenarioSO",
@@ -46718,6 +47584,17 @@
             ]
         },
         {
+            "guid": "9ab593bb5d5079540ade106293afab21",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-bars-tall"
+                }
+            ]
+        },
+        {
             "guid": "9ab6e1414d7bbb24f9b9b8e8ca493355",
             "scriptGuid": "3e359c17e8664d5496f04e72714d7e30",
             "typeName": "DungeonStory.World.Content.ResidentActivitySO",
@@ -46985,6 +47862,17 @@
                 {
                     "path": "originId",
                     "value": "origin:granary-village"
+                }
+            ]
+        },
+        {
+            "guid": "9be7d6132139baa4884a4cf5b28129dd",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:onsen-pavilion"
                 }
             ]
         },
@@ -47646,6 +48534,17 @@
                 {
                     "path": "numericId",
                     "value": "1739951495"
+                }
+            ]
+        },
+        {
+            "guid": "9de81201698d1c341a668ce47ed05f91",
+            "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
+            "typeName": "DungeonStory.World.Content.WorldItemSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "dungeon-stone-plate"
                 }
             ]
         },
@@ -48861,6 +49760,17 @@
             ]
         },
         {
+            "guid": "a1fa7abc86db2a3428d20445ae985e96",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:weapon-rack"
+                }
+            ]
+        },
+        {
             "guid": "a1fade85db6cae04a81aa801b0d1e083",
             "scriptGuid": "0e3b4a59b8c74704e87dd764e344057b",
             "typeName": "EnemyAbilityDefinitionSO",
@@ -49251,6 +50161,12 @@
                     "value": "evolution:catalyst:authority:15"
                 }
             ]
+        },
+        {
+            "guid": "a31fa0a1446bb0a4f98e28cfe5cc8769",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "a32bde55fb214da41996915ed71f9d5c",
@@ -50138,6 +51054,17 @@
             ]
         },
         {
+            "guid": "a5602ec6d56e98e44a457e67fa5c5b52",
+            "scriptGuid": "ab686dc0f8904973b04b954b1ea8a0bb",
+            "typeName": "DungeonStory.World.Content.ResearchProjectSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "research:core-medieval"
+                }
+            ]
+        },
+        {
             "guid": "a562f96c8cdc2ee42ae892f925b77feb",
             "scriptGuid": "af4061a25738a28e7b9dbb8593dd53e7",
             "typeName": "CharacterSpeciesSO",
@@ -50799,6 +51726,17 @@
             ]
         },
         {
+            "guid": "a713151ea4577b24a80d46d09a5fea46",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:towel-basket"
+                }
+            ]
+        },
+        {
             "guid": "a714918bce19bce48a07cdc6c9c15c3c",
             "scriptGuid": "6a9b59ee425a4853a6b23db1952ae235",
             "typeName": "DungeonStory.World.Content.ResidentTraitSO",
@@ -50983,6 +51921,17 @@
             ]
         },
         {
+            "guid": "a791cff7a34409b478c2a1ea7ee1e140",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:interrogation-spot"
+                }
+            ]
+        },
+        {
             "guid": "a799803dd277b42439b2cfc0e5a8df37",
             "scriptGuid": "f75000297946ffe4481d69575fdbfd0a",
             "typeName": "ProductionRecipeSO",
@@ -51138,6 +52087,17 @@
                 {
                     "path": "itemId",
                     "value": "evolution:catalyst:survival:20"
+                }
+            ]
+        },
+        {
+            "guid": "a85317c4e9c7dcb4ca7a37ba43baffaf",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:nightstand"
                 }
             ]
         },
@@ -51881,6 +52841,17 @@
             "fields": []
         },
         {
+            "guid": "aa829364a29e1a148a59a8c3016f7db3",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:iron-maiden"
+                }
+            ]
+        },
+        {
             "guid": "aa89c1250100fd65283165db0420da8b",
             "scriptGuid": "c2fad375c4cf1f64e86e86d432687ccd",
             "typeName": "DefenseGuardAttackEffectSO",
@@ -51973,6 +52944,17 @@
             "scriptGuid": "0a55bb7a53e24f2e91a67e499c140d36",
             "typeName": "DungeonStory.World.Presentation.EquipmentAppearanceSO",
             "fields": []
+        },
+        {
+            "guid": "ab3d88c8ebfa3ce43aecd94eea070cd2",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:ceiling-lantern"
+                }
+            ]
         },
         {
             "guid": "ab46736f68b07c442bc3c27bbc87e7cc",
@@ -52338,6 +53320,17 @@
             ]
         },
         {
+            "guid": "ac6ad3252c634784a824ecba78d5bc7a",
+            "scriptGuid": "0c6bfb9627a848cd9b8f53565782d846",
+            "typeName": "DungeonStory.World.Content.CropDefinitionSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "berry-bush"
+                }
+            ]
+        },
+        {
             "guid": "ac8f3247ca327844d8a40acc4658bef9",
             "scriptGuid": "f75000297946ffe4481d69575fdbfd0a",
             "typeName": "ProductionRecipeSO",
@@ -52419,6 +53412,17 @@
                 {
                     "path": "speciesTag",
                     "value": "Vampire"
+                }
+            ]
+        },
+        {
+            "guid": "acdc8b79374835b4eae18b2166f1a16e",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:onsen-relax-set"
                 }
             ]
         },
@@ -53384,6 +54388,17 @@
             ]
         },
         {
+            "guid": "b10e806c5d6572446a03946c6d929b6d",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:fishbowl-glass"
+                }
+            ]
+        },
+        {
             "guid": "b123ce50752240847a00ae93ecf610d2",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -54232,6 +55247,17 @@
             "fields": []
         },
         {
+            "guid": "b47beb1a729efff4ba8e8492f4cefac9",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:jeer-basket"
+                }
+            ]
+        },
+        {
             "guid": "b48f469bad80cee4cb4a4a01b7d84610",
             "scriptGuid": "32c13160994648f4d837f914ae04f4c5",
             "typeName": "FestivalDefinitionSO",
@@ -54390,6 +55416,17 @@
                 {
                     "path": "projectId",
                     "value": "research:climate:environment-control"
+                }
+            ]
+        },
+        {
+            "guid": "b51deacdf1da13947b3e93cf243aaa52",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:oak-tree"
                 }
             ]
         },
@@ -54800,6 +55837,17 @@
             ]
         },
         {
+            "guid": "b68e7b071b6b10d47abbd18b6124f0cb",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:whisper-mirror"
+                }
+            ]
+        },
+        {
             "guid": "b6908a03a5ca1474e9cc35abf54881c1",
             "scriptGuid": "257516410d8e4aeba80e9487297f5867",
             "typeName": "DungeonStory.World.Content.InvaderDurabilitySO",
@@ -55000,6 +56048,12 @@
                     "value": "boundary:stone-floor"
                 }
             ]
+        },
+        {
+            "guid": "b72a15498405e7843a98279d554e6c08",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "b734336dd54a5c14293ce80f9a0a6142",
@@ -55275,6 +56329,17 @@
                 {
                     "path": "id",
                     "value": "performance:work:clean:accident"
+                }
+            ]
+        },
+        {
+            "guid": "b80eccf525095614f8bd029a39de0d76",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:trap-pendulum"
                 }
             ]
         },
@@ -59651,6 +60716,23 @@
             ]
         },
         {
+            "guid": "b8793707a59b7a741a73f4230adc464f",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
+            "guid": "b88770bff56502640902156068c5f194",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:terrace-lamp"
+                }
+            ]
+        },
+        {
             "guid": "b8958a7fe58ae9d4caa1ee29a036261b",
             "scriptGuid": "05066ab4c677e98479a259133da49fde",
             "typeName": "ResourceItemDefinitionSO",
@@ -60066,6 +61148,17 @@
                 {
                     "path": "physicalItemId",
                     "value": "apparel:apron"
+                }
+            ]
+        },
+        {
+            "guid": "b9be9208c7a2db448af191f530a19e06",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-cave-arch"
                 }
             ]
         },
@@ -61206,6 +62299,17 @@
                 {
                     "path": "itemId",
                     "value": "evolution:catalyst:arcane:16"
+                }
+            ]
+        },
+        {
+            "guid": "be39710d46156dc43aaa8da4d7f25cbf",
+            "scriptGuid": "f2a39353837342c8b846d78967406809",
+            "typeName": "DungeonStory.World.Content.InvaderBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "invader:demo-autonomous-capital-siege"
                 }
             ]
         },
@@ -62380,6 +63484,17 @@
             "fields": []
         },
         {
+            "guid": "c2c354171326d324089ae0d17c0bd86a",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:trap-sawblade"
+                }
+            ]
+        },
+        {
             "guid": "c2c96d89667f4a84e9672783666c2252",
             "scriptGuid": "5fdcb8b0ec0a4c87a50b6d45e8da9e9b",
             "typeName": "DungeonStory.World.Content.CharacterPerformanceSO",
@@ -62470,6 +63585,17 @@
                 {
                     "path": "itemId",
                     "value": "apparel:gloves"
+                }
+            ]
+        },
+        {
+            "guid": "c2ecd179e6692e54bb172d57d9aec576",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:exam-chair"
                 }
             ]
         },
@@ -62977,6 +64103,12 @@
             ]
         },
         {
+            "guid": "c4d7710e9aa6b484680550e86977e1fd",
+            "scriptGuid": "a3415d0a4ffd2b64baf1d71dcda6879e",
+            "typeName": "DungeonStory.World.Presentation.WorldAudioCatalogSO",
+            "fields": []
+        },
+        {
             "guid": "c4ec1131bc9317a42860dec2822135bb",
             "scriptGuid": "1d73e94ec113318588b25eed8f9f9ee0",
             "typeName": "CharacterTraitSO",
@@ -63351,6 +64483,17 @@
             ]
         },
         {
+            "guid": "c62a1107af945fc41ba13e3c9e277661",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:stone-lantern"
+                }
+            ]
+        },
+        {
             "guid": "c62a68771a43b02468c70180196add5d",
             "scriptGuid": "85c57744960fbb84cb9316f305c1f4be",
             "typeName": "DungeonStory.World.Presentation.WorldPropArtSO",
@@ -63372,6 +64515,17 @@
                 {
                     "path": "id",
                     "value": "306"
+                }
+            ]
+        },
+        {
+            "guid": "c6451ae8fc5008048b8783a438face90",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-viewing-bench"
                 }
             ]
         },
@@ -63972,6 +65126,17 @@
             ]
         },
         {
+            "guid": "c84a284164015d643a0c85284c48f9d2",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:clinic-sign"
+                }
+            ]
+        },
+        {
             "guid": "c84d712f2efdd2a40a12c7ecf74686bc",
             "scriptGuid": "3cd719baf9d04ed9954c2d0940108e41",
             "typeName": "WildlifeSpeciesSO",
@@ -64053,6 +65218,12 @@
             "guid": "c86cc7936548fe0409a722d884f99a3f",
             "scriptGuid": "ca1e2c2679c34fd3b23ace9b200980f7",
             "typeName": "DungeonStory.World.Content.RelationEncounterConditionSO",
+            "fields": []
+        },
+        {
+            "guid": "c87c07dd8dfab9440aac8961a76a0fae",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
             "fields": []
         },
         {
@@ -64294,6 +65465,12 @@
                     "value": "surgery:contraception"
                 }
             ]
+        },
+        {
+            "guid": "c96950d019b23d34ebae31144593dd14",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "c97965052ccbaa549a3dd21052dbe538",
@@ -75033,6 +76210,17 @@
             ]
         },
         {
+            "guid": "cc85edaa0d6f2b74d8a8b8b79e2b9c33",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-spotlight"
+                }
+            ]
+        },
+        {
             "guid": "cc88c4486da351b4d8f3532d82855731",
             "scriptGuid": "4cb4b1f490bee1344a1002cabb362d7a",
             "typeName": "GenericItemDefinitionSO",
@@ -75453,6 +76641,12 @@
                     "value": "170312"
                 }
             ]
+        },
+        {
+            "guid": "cdd7303237d42e1418d308badeceb3fb",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "cde55ea39eea7fd4a8c24b954fd15ddf",
@@ -76147,6 +77341,12 @@
                     "value": "breakdown:AccidentWithdrawal"
                 }
             ]
+        },
+        {
+            "guid": "cfdcff48bcee9b34ea74d05fd39dfe29",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "d01d307d856b6b2428d6632d597149e2",
@@ -76901,6 +78101,12 @@
             ]
         },
         {
+            "guid": "d2750a1abc72f3a4ab3c6c44c0715006",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "d2770efd226709c428c78938d5308755",
             "scriptGuid": "9e5cb0b174bbada438546f6557854054",
             "typeName": "FactionContractDefinitionSO",
@@ -76998,6 +78204,17 @@
                 {
                     "path": "itemId",
                     "value": "facility-kit:8895"
+                }
+            ]
+        },
+        {
+            "guid": "d2a17dba9bd827c4c8d5e539566f9e57",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:towel-hooks"
                 }
             ]
         },
@@ -77406,6 +78623,12 @@
                     "value": "1053"
                 }
             ]
+        },
+        {
+            "guid": "d3b2c33a95d8bd1428e54c8b8eebca05",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "d3b8cd07a8b10134f9adf6dc0595e9fb",
@@ -77919,6 +79142,17 @@
             ]
         },
         {
+            "guid": "d5542a87b24cca044b5904352b54105f",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:window-tavern"
+                }
+            ]
+        },
+        {
             "guid": "d58b6e6e13eeb58418f2acb27cff3e94",
             "scriptGuid": "f75000297946ffe4481d69575fdbfd0a",
             "typeName": "ProductionRecipeSO",
@@ -77956,6 +79190,17 @@
                 {
                     "path": "id",
                     "value": "illness:pregnancy-complication"
+                }
+            ]
+        },
+        {
+            "guid": "d5da68143feb8974cbec6fe28f7d222f",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:terrace-planter"
                 }
             ]
         },
@@ -79233,6 +80478,17 @@
             ]
         },
         {
+            "guid": "da5b08b9592d23e4ab11fec0a6597358",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:prison-cot"
+                }
+            ]
+        },
+        {
             "guid": "da60ea86d27c4b845bf30239e9dff14a",
             "scriptGuid": "352642003b084a749acfc09e0e7c75f6",
             "typeName": "DungeonStory.World.Content.TraversalProfileSO",
@@ -79641,6 +80897,17 @@
             "fields": []
         },
         {
+            "guid": "dbc4ce4eb0e61f1448ecb52446ca7bd8",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:gallery-tier-seating"
+                }
+            ]
+        },
+        {
             "guid": "dbd890a4fabe7634fa3365a4b303326a",
             "scriptGuid": "4ff39a3b05d14be78fce5c8e30e9e25f",
             "typeName": "DungeonStory.World.Content.DefenseFrontmostTargetSO",
@@ -79877,6 +81144,17 @@
                 {
                     "path": "id",
                     "value": "8836"
+                }
+            ]
+        },
+        {
+            "guid": "dc57ace602f02f149ac0a45e202d7226",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:apothecary-bench"
                 }
             ]
         },
@@ -80143,6 +81421,12 @@
                     "value": "research:medical-reception"
                 }
             ]
+        },
+        {
+            "guid": "dd28ec7f6bde3fd40b7ffeb077b893f7",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "dd30cea984c79e646896c9bb0838c130",
@@ -80857,6 +82141,17 @@
             "fields": []
         },
         {
+            "guid": "df00e5ac3b4065b4a8dfb872a13632f0",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:occult-shelf"
+                }
+            ]
+        },
+        {
             "guid": "df18edb6ce912c845a498fbc6642c8dd",
             "scriptGuid": "334cc7bc225943d08e810274c2fc1fc1",
             "typeName": "DungeonStory.World.Content.FacilityRecipeSO",
@@ -80999,6 +82294,12 @@
                     "value": "demo-ore-vein"
                 }
             ]
+        },
+        {
+            "guid": "dffafe21f035cd74ca0add131d97bf9b",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "e00034c9effc62645a61ea09d80ca99c",
@@ -81305,6 +82606,17 @@
                 {
                     "path": "recipeId",
                     "value": "recipe:v22:spin:mire-canvas"
+                }
+            ]
+        },
+        {
+            "guid": "e0f24f6db90accb42bdf39c354ce8d3b",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:gruel-cauldron"
                 }
             ]
         },
@@ -82007,6 +83319,17 @@
             ]
         },
         {
+            "guid": "e31cd1603710ffa4997ab3ddcc774de2",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wardrobe"
+                }
+            ]
+        },
+        {
             "guid": "e31d971cef8eda940b996a85a50a3e38",
             "scriptGuid": "5b30b116b9ba70e45acef7131b5f35e6",
             "typeName": "CombatArmorSO",
@@ -82044,6 +83367,17 @@
                 {
                     "path": "id",
                     "value": "performance:work:construct:speed"
+                }
+            ]
+        },
+        {
+            "guid": "e3468dbb785d8cc479bef54d98c11f13",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:cave-stalactites"
                 }
             ]
         },
@@ -82536,6 +83870,12 @@
             ]
         },
         {
+            "guid": "e4d622a29ea0c15478a1d3b12c9c0468",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
+        },
+        {
             "guid": "e4d8130d3e5a419db0b4a5bdbb6ecdfd",
             "scriptGuid": "aa611fea8d284ac6aa769afa7dac619e",
             "typeName": "DungeonStory.World.Content.ResidentJournalEventSO",
@@ -82664,6 +84004,12 @@
                     "value": "performance:survival:movement-speed"
                 }
             ]
+        },
+        {
+            "guid": "e55335a00c5da894c9813753e5bc8f7a",
+            "scriptGuid": "361d11d6d8324cd8a751fbdb59575fdf",
+            "typeName": "DungeonStory.World.Content.WorldSymbolProfileSO",
+            "fields": []
         },
         {
             "guid": "e55b40694c8d4e1ea05162738495a6b7",
@@ -82928,6 +84274,17 @@
             ]
         },
         {
+            "guid": "e60e0b53f059c0a478d674c8f09edf42",
+            "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
+            "typeName": "DungeonStory.World.Content.WorldItemSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "material:medicinal-herb"
+                }
+            ]
+        },
+        {
             "guid": "e617b04ea17f42b42ad1b68b98851319",
             "scriptGuid": "319e562edb6800049aa5db86683c9031",
             "typeName": "BuildingSO",
@@ -82951,6 +84308,17 @@
                 {
                     "path": "id",
                     "value": "1608"
+                }
+            ]
+        },
+        {
+            "guid": "e61c59466b8cef04b93e45b2943ee3c9",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:operating-table"
                 }
             ]
         },
@@ -83322,6 +84690,17 @@
             ]
         },
         {
+            "guid": "e768d567a75aaf944b0adecff69f4fcf",
+            "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
+            "typeName": "DungeonStory.World.Content.WorldItemSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "material:cotton"
+                }
+            ]
+        },
+        {
             "guid": "e7701dfe3e066334a93f6459f8fd7377",
             "scriptGuid": "e299ffa39eb64f5aa2a777c1be71b5bc",
             "typeName": "HeritableTraitDefinitionSO",
@@ -83512,6 +84891,17 @@
             "scriptGuid": "d1ffd40972224f71bf6c15e513fb0c74",
             "typeName": "DungeonStory.World.Content.BodyHealthProfileSO",
             "fields": []
+        },
+        {
+            "guid": "e83b3ccd450a35f4f89d2f4626ff8b5a",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-toilet-stall"
+                }
+            ]
         },
         {
             "guid": "e845e1de3e5078846abedaf2cdf25048",
@@ -84029,6 +85419,17 @@
             ]
         },
         {
+            "guid": "e9c5477a04b197945b96143b9c42680e",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:bucket"
+                }
+            ]
+        },
+        {
             "guid": "e9c64be3e1dc61647857c31b6bbe5f32",
             "scriptGuid": "05066ab4c677e98479a259133da49fde",
             "typeName": "ResourceItemDefinitionSO",
@@ -84370,6 +85771,17 @@
                 {
                     "path": "historyId",
                     "value": "history:scout"
+                }
+            ]
+        },
+        {
+            "guid": "eb5be1a33a3f46643b86b4b74f06832a",
+            "scriptGuid": "0c6bfb9627a848cd9b8f53565782d846",
+            "typeName": "DungeonStory.World.Content.CropDefinitionSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "cotton"
                 }
             ]
         },
@@ -84849,6 +86261,17 @@
             ]
         },
         {
+            "guid": "ecfc6869c49459745b310bdc4bcca5af",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:cave-waterfall"
+                }
+            ]
+        },
+        {
             "guid": "ed0a8702db7569b469ea9f3b50961ac9",
             "scriptGuid": "39ec1e610eb64327a78797ed5598ec6d",
             "typeName": "DungeonStory.World.Content.ResidentRefugeResponseSO",
@@ -84984,6 +86407,17 @@
                 {
                     "path": "recipeId",
                     "value": "recipe:hay-feed"
+                }
+            ]
+        },
+        {
+            "guid": "ed4f2f0c34bb0c54eba9dcb7117dce42",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:keg-rack"
                 }
             ]
         },
@@ -85285,6 +86719,17 @@
                 {
                     "path": "itemId",
                     "value": "facility-kit:1040"
+                }
+            ]
+        },
+        {
+            "guid": "ee36cd459a6a0d54c91a43b72af269c5",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:corruption-circle"
                 }
             ]
         },
@@ -85952,6 +87397,17 @@
             ]
         },
         {
+            "guid": "f050ac101832a97418d5d3d9e5e10629",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:herb-shelf"
+                }
+            ]
+        },
+        {
             "guid": "f05281cb593741b4db8a8b170f13fb53",
             "scriptGuid": "5b30b116b9ba70e45acef7131b5f35e6",
             "typeName": "CombatArmorSO",
@@ -86164,6 +87620,17 @@
             ]
         },
         {
+            "guid": "f104b68dedcaeb54faa97ac4e494165b",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:hot-spring-steam"
+                }
+            ]
+        },
+        {
             "guid": "f10f22756277c6040bf42809e38d2fc2",
             "scriptGuid": "5fdcb8b0ec0a4c87a50b6d45e8da9e9b",
             "typeName": "DungeonStory.World.Content.CharacterPerformanceSO",
@@ -86359,6 +87826,17 @@
                 {
                     "path": "id",
                     "value": "507"
+                }
+            ]
+        },
+        {
+            "guid": "f1b41d749127f434a95283e7b5d95695",
+            "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
+            "typeName": "DungeonStory.World.Content.WorldItemSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "food:potato"
                 }
             ]
         },
@@ -87934,6 +89412,17 @@
             ]
         },
         {
+            "guid": "f6ca01ee0830e1b4d9e1b4e708548573",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:cave-stalactites-b"
+                }
+            ]
+        },
+        {
             "guid": "f6caa8371bb4c784b9387a6519883290",
             "scriptGuid": "f75000297946ffe4481d69575fdbfd0a",
             "typeName": "ProductionRecipeSO",
@@ -89043,6 +90532,17 @@
             ]
         },
         {
+            "guid": "fa09bb53cdcb63241a2e790944491154",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:window-arrow"
+                }
+            ]
+        },
+        {
             "guid": "fa1b0718630dd0244b3cfafb2e1cb805",
             "scriptGuid": "67516c73757a05d42a5444875307a773",
             "typeName": "ResearchProjectSO",
@@ -89103,6 +90603,17 @@
                 {
                     "path": "recipeId",
                     "value": "recipe:material:black-powder"
+                }
+            ]
+        },
+        {
+            "guid": "fa344a07b955fb742ade61016f80aa19",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:shame-mirror-stage"
                 }
             ]
         },
@@ -89352,6 +90863,17 @@
                 {
                     "path": "materialId",
                     "value": "material:dreamweave"
+                }
+            ]
+        },
+        {
+            "guid": "fb169fcbe6333dd4ab47d247948971d3",
+            "scriptGuid": "fdffa0dfe41142aab45a01dd8bba7945",
+            "typeName": "DungeonStory.World.Content.FacilityBlueprintSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "decor:wall-corruption"
                 }
             ]
         },
@@ -89892,6 +91414,17 @@
             "scriptGuid": "75aa6a57b1244fd5bdc90f3cfd22a344",
             "typeName": "DungeonStory.World.Content.WeaponAttackSO",
             "fields": []
+        },
+        {
+            "guid": "fc731740a3d2cb7458599142b096b173",
+            "scriptGuid": "f2ab26ada3254f6788876fd4b9aa7346",
+            "typeName": "DungeonStory.World.Content.WorldItemSO",
+            "fields": [
+                {
+                    "path": "id",
+                    "value": "food:berry"
+                }
+            ]
         },
         {
             "guid": "fc7adb7159bd5dd478b284ce2962a792",

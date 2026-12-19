@@ -11,6 +11,15 @@ namespace DungeonStory.World.Industry
         public double FireDamagePerFuel { get; }
         public BuildSpecification Repair { get; }
         public double DemolitionSeconds { get; }
+        internal bool FromMaterials { get; }
+        public bool UsesMaterialFuel { get; }
+
+        internal FacilityDurabilityDefinition(int capacity, bool addedFuel) : this(capacity, 1d)
+        {
+            FromMaterials = true;
+            UsesMaterialFuel = addedFuel;
+        }
+
         public FacilityDurabilityDefinition(double capacity, double fireDamagePerFuel, BuildSpecification repair = null, double demolitionSeconds = 1)
         {
             if (!double.IsFinite(capacity) || capacity <= 0 || !double.IsFinite(fireDamagePerFuel) || fireDamagePerFuel < 0 ||

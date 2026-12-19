@@ -8,6 +8,7 @@ using DungeonStory.World.Navigation;
 using DungeonStory.World.Construction;
 using DungeonStory.World.Content;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace DungeonStory.World.Presentation
@@ -30,10 +31,16 @@ namespace DungeonStory.World.Presentation
         internal string SelectedCharacterId => isActiveAndEnabled ? facilities?.SelectedCharacterId : null;
         private GridWorkBoard workBoard;
         private GridEquipmentPanel equipment;
+        private GridResearchPanel studies;
         private GridCharacterOrders characterOrders;
         private GridWorkOrders workOrders;
-        private VisualElement orderAreaPreview;
+        private InputAction escape;
+        private GridOrderAreaOverlay orderAreaPreview;
+        private GridPlacementPreview placementPreview;
+        private GridMultiSelection multi;
         private GridColonyHud colonyHud;
+        private LocalMapHud localMap;
+        private HudIconBar iconBar;
         private Button equipmentOpen, questsOpen;
         private GridQuestPanel quests;
         private GridCampaignPanel campaign;
@@ -125,6 +132,7 @@ namespace DungeonStory.World.Presentation
         private string SavePath { get; set; }
 #endif
         public string LastPersistenceError { get; private set; }
+        internal DemoGameEntry DemoSession { get; set; }
         internal void UseSaveSlot(string path)
         {
             if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Missing save slot.", nameof(path));
@@ -225,12 +233,14 @@ namespace DungeonStory.World.Presentation
             BindProfiles(toolbar.Q<DropdownField>("mover-profile"), host.Definition.TraversalProfiles, "Current mover");
             BindProfiles(toolbar.Q<DropdownField>("builder-profile"), host.Definition.BuilderProfiles, "General labour");
             BindProfiles(toolbar.Q<DropdownField>("worker-profile"), host.Definition.TraversalProfiles, "Default resident");
+            studies = new GridResearchPanel(document.rootVisualElement, host);
             equipment = new GridEquipmentPanel(host, document.rootVisualElement);
-            facilities = new GridFacilityPanel(host, toolbar, status, Choose, equipment);
+            var orderGroups = new GridWorkOrderGroups();
+            facilities = new GridFacilityPanel(host, toolbar, status, Choose, equipment, orderGroups);
             characterOrders = new GridCharacterOrders(host,document.rootVisualElement,status);
-            workOrders = new GridWorkOrders(host, toolbar, status, Choose, facilities.RunMapCommand,
+            workOrders = new GridWorkOrders(host, document.rootVisualElement, status, Choose, facilities.RunMapCommand,
                 cell => characterOrders.OpenAt(cell, host.WorldCamera.WorldToScreenPoint(host.Coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(cell.X+.5f, cell.Y+.5f, 0)))),
-                () => characterOrders.SelectedActor != null);
+                () => characterOrders.SelectedActor != null, orderGroups);
             equipmentOpen = new Button { name = "equipment-open", text = "장비" };
             toolbar.Q<Button>("work-board-open").parent.Add(equipmentOpen);
             quests = new GridQuestPanel(host, document.rootVisualElement, () => facilities.SelectedFacilityId,
@@ -260,18 +270,28 @@ namespace DungeonStory.World.Presentation
                 if (tradePanel.Contains(button) && !button.name.StartsWith("trade-", StringComparison.Ordinal)) continue;
                 BindButton(button, toolbarActions);
             }
-            colonyHud = new GridColonyHud(host, document.rootVisualElement, SelectResident, FollowResident, PrepareEventPopup, InspectHealth);
+            colonyHud = new GridColonyHud(host, document.rootVisualElement, SelectResident, FollowResident, PrepareEventPopup, InspectHealth, InspectDemoCore,
+                () => !host.GameplayBlocked && !colonyHud.IsEventOpen && !studies.IsOpen && !workBoard.IsOpen && !campaign.IsOpen &&
+                    !equipment.IsModalOpen && !caravan.IsOpen && !localMap.IsOpen);
+            localMap = new LocalMapHud(host, document.rootVisualElement,
+                () => colonyHud.IsEventOpen || colonyHud.Stock.IsOpen || studies.IsOpen || workBoard.IsOpen || campaign.IsOpen || equipment.IsModalOpen || caravan.IsOpen,
+                characterOrders.StopFollowing);
+            escape = new InputAction("Close HUD", InputActionType.Button, "<Keyboard>/escape");
+            escape.Enable();
+            iconBar = new HudIconBar(document.rootVisualElement,toolbar);
             shownSpeed = -1;
-            orderAreaPreview=new VisualElement { name="orders-area-preview", pickingMode=PickingMode.Ignore };
-            orderAreaPreview.style.position=Position.Absolute;
-            orderAreaPreview.style.backgroundColor=new Color(.8f,.7f,.25f,.2f);
-            orderAreaPreview.style.borderTopWidth=orderAreaPreview.style.borderBottomWidth=orderAreaPreview.style.borderLeftWidth=orderAreaPreview.style.borderRightWidth=1;
-            orderAreaPreview.style.borderTopColor=orderAreaPreview.style.borderBottomColor=orderAreaPreview.style.borderLeftColor=orderAreaPreview.style.borderRightColor=new Color(1,.85f,.3f,.9f);
-            orderAreaPreview.style.display=DisplayStyle.None;
-            document.rootVisualElement.Add(orderAreaPreview);
+            orderAreaPreview=new GridOrderAreaOverlay(document.rootVisualElement,host);
+            placementPreview = new GridPlacementPreview(document.rootVisualElement, host, facilityView);
+            multi = new GridMultiSelection(host,toolbar,status,orderGroups);
+            host.Selection.UsesSelectionBox = CanSelectMany;
+            host.Selection.BoxSelected += SelectMany;
             host.Selection.UsesArea=() => mode=="orders-target" && workOrders.UsesArea;
+            host.Selection.UsesSurface=() => mode is "select" or "facility-inspect" || mode=="orders-target" && workOrders.TargetsResources;
             host.Selection.AreaSelected+=ApplyOrderArea;
             host.Selection.CellClicked += Apply;
+            host.Selection.TryDismissOnRightClick = TryDismissOrders;
+            host.Selection.TryDismissBeforeWorldClick = facilities.CloseMaterialMenu;
+            host.Selection.TryConsumeWheel = TryCycleMaterial;
             host.Selection.CellRightClicked += OnObjectRightClicked;
             host.Selection.BlocksPointer = BlocksPointer;
 #if !(UNITY_EDITOR || DEVELOPMENT_BUILD)
@@ -281,14 +301,25 @@ namespace DungeonStory.World.Presentation
             RefreshChannelTools(); Choose("select");
         }
 
+        private void HideWorkOrders()
+        {
+            workOrders?.Hide();
+            if (mode == "orders-target") mode = "select";
+        }
+
         private void PrepareEventPopup()
         {
-            workOrders.Hide(); characterOrders.CloseMenu();
+            ClearMulti();
+            colonyHud.Stock.Close();
+            studies.Hide();
+            HideWorkOrders(); characterOrders.CloseMenu();
         }
 
         private void InspectHealth(string id)
         {
-            workOrders.Hide(); characterOrders.Clear();
+            ClearMulti();
+            studies.Hide();
+            HideWorkOrders(); characterOrders.Clear();
             if (host.World.Construction.Workforce.TryReadWorker(id, out _)) characterOrders.SelectResident(id);
             facilities.InspectHealth(id, ref mode);
         }
@@ -296,15 +327,38 @@ namespace DungeonStory.World.Presentation
         private void FollowResident(string id)
         { SelectResident(id); characterOrders.FollowSelected(); }
 
+        private void InspectDemoCore()
+        {
+            if (!DemoSession || host.GameplayBlocked || !host.HomePresentationVisible || colonyHud.IsEventOpen ||
+                workBoard.IsOpen || campaign.IsOpen || equipment.IsModalOpen || caravan.IsOpen) return;
+            if (!host.World.Facilities.TryGetSnapshot(DemoSession.Scenario.DemoCoreId, out var core)) return;
+            ClearMulti();
+            studies.Hide();
+            HideWorkOrders();
+            characterOrders.Clear();
+            mode = "select";
+            var shape = core.Definition.ShapeAt(core.Rotation);
+            var point = host.Coordinates.CellToWorld.MultiplyPoint3x4(
+                new Vector3(core.Cell.X + (shape.MaxX + 1) * .5f, core.Cell.Y + (shape.MaxY + 1) * .5f, 0));
+            var camera = host.WorldCamera;
+            point.z = camera.transform.position.z;
+            camera.transform.position = point;
+            if (!host.Selection.TrySelectCell(core.Cell) || !facilities.InspectFacility(core.Id, core.Cell, ref mode))
+                status.text = "던전석이 보이도록 주변을 밝혀 주세요.";
+            else status.text = string.Empty;
+        }
+
         private void SelectResident(string id)
         {
-            workOrders.Hide();
+            ClearMulti();
+            studies.Hide();
+            HideWorkOrders();
             if (characterOrders.SelectResident(id)) facilities.InspectCharacter(id, ref mode);
         }
 
         private void BindButton(Button button, List<(Button button, Action handler)> actions)
         {
-            Action handler = () => Choose(button.name);
+            Action handler = () => { if (!host.GameplayBlocked) Choose(button.name); };
             button.clicked += handler; actions.Add((button, handler));
         }
 
@@ -316,8 +370,15 @@ namespace DungeonStory.World.Presentation
 
         private void OnToolbarGeometry(GeometryChangedEvent change) => FitCameraAboveToolbar();
 
+        internal void ShowHomeForEnding()
+        {
+            if (campaign?.IsOpen == true) campaign.Close();
+        }
+
         internal void ResetWorldTools()
         {
+            ClearMulti();
+            studies?.Hide();
             workOrders?.Reset();
             pendingBoundaries.Clear(); collectingBoundaries = false; linkStart = null;
             equipment?.Hide();
@@ -333,13 +394,40 @@ namespace DungeonStory.World.Presentation
 
         private void Choose(string choice)
         {
+            if (choice is not ("pause" or "speed1" or "speed3" or "speed4")) ClearMulti();
+            if (choice == "research-open")
+            {
+                if (studies.IsOpen) { studies.Hide(); return; }
+                HideWorkOrders();
+                characterOrders.CloseMenu();
+                quests.Hide();
+                facilities.Choose("facility-close", ref mode);
+                toolbar.Q<Foldout>("game-menu").value = false;
+                toolbar.Q<Foldout>("trade-panel").value = false;
+                if (toolbar.ClassListContains("map-tools-open"))
+                {
+                    toolbar.RemoveFromClassList("map-tools-open");
+                    host.GetComponent<GridView>().ShowMapTools(false);
+                }
+                linkStart = null;
+                status.text = string.Empty;
+                studies.Open();
+                return;
+            }
+            if (choice.StartsWith("research-", StringComparison.Ordinal)) { studies.Submit(choice); return; }
+            if (studies.IsOpen && choice != "pause" && choice != "speed1" && choice != "speed3" && choice != "speed4")
+                studies.Hide();
             if (choice == "orders-target") { mode = choice; linkStart = null; return; }
+            if (choice == "orders-close" || choice == "orders-open" && workOrders.IsOpen)
+            {
+                characterOrders.CloseMenu(); HideWorkOrders(); mode = "select"; status.text = string.Empty; return;
+            }
             if (choice == "orders-open")
             {
-                characterOrders.CloseMenu(); facilities.Choose("facility-close", ref mode); workOrders.Toggle(); status.text = string.Empty; return;
+                characterOrders.CloseMenu(); facilities.Choose("facility-close", ref mode);
+                mode="select"; linkStart=null; workOrders.Open(); status.text = string.Empty; return;
             }
-            if (choice == "orders-close") { characterOrders.CloseMenu(); workOrders.Hide(); mode = "select"; status.text = string.Empty; return; }
-            workOrders?.Hide();
+            HideWorkOrders();
             if (choice == "map-tools-toggle")
             {
                 bool industry = toolbar.ClassListContains("industry-active");
@@ -396,6 +484,7 @@ namespace DungeonStory.World.Presentation
             if (choice == "save" || choice == "load")
             {
                 toolbar.Q<Foldout>("game-menu").value = false;
+                if (DemoSession != null) { DemoSession.OpenFileMenu(choice == "save"); return; }
                 bool ok = choice == "save" ? SaveCheckpoint() : LoadCheckpoint();
                 status.text = ok ? (choice == "save" ? "던전을 저장했습니다." : "저장한 던전을 불러왔습니다.") : "저장 또는 불러오기 실패 · " + LastPersistenceError;
                 return;
@@ -440,20 +529,96 @@ namespace DungeonStory.World.Presentation
 
         private bool BlocksPointer(Vector2 screen)
         {
-            if (colonyHud?.IsEventOpen == true) return true;
-            if (characterOrders?.BlocksPointer(screen) == true) return true;
+            if (host.GameplayBlocked) return true;
+            if (localMap?.BlocksPointer == true || colonyHud?.IsEventOpen == true || colonyHud?.Stock.IsOpen == true) return true;
+            if (workOrders?.BlocksPointer == true || characterOrders?.BlocksPointer(screen) == true) return true;
             if (workBoard?.IsOpen == true || campaign?.IsOpen == true || equipment?.IsModalOpen == true) return true;
             if (toolbar?.panel == null) return false;
             Vector2 point = RuntimePanelUtils.ScreenToPanel(toolbar.panel, new Vector2(screen.x, host.Selection.PointerScreenHeight - screen.y));
             if (toolbar.worldBound.Contains(point)) return true;
             for (var hit = toolbar.panel.Pick(point); hit != null; hit = hit.parent)
-                if (hit.name == "colonist-strip" || hit.name == "resource-list" || hit.name == "hud-alerts" || hit.name == "time-controls" || hit.name == "quest-panel" || hit.name == "game-menu" || hit.name == "facility-controls" || hit.name == "selection-command-bar" || hit.name == "orders-panel" || hit.ClassListContains(GenericDropdownMenu.ussClassName)) return true;
+                if (hit.name == "build-dock" || hit.name == "research-settings" || hit.name == "local-map-mini" || hit.name == "local-map-layer" || hit.name == "colonist-strip" || hit.name == "demo-core-focus" || hit.name == "colony-overview" || hit.name == "resource-list" || hit.name == "hud-alerts" || hit.name == "time-controls" || hit.name == "quest-panel" || hit.name == "game-menu" || hit.name == "facility-controls" || hit.name == "selection-command-bar" || hit.name == "orders-panel" || hit.ClassListContains(GenericDropdownMenu.ussClassName)) return true;
             return false;
+        }
+
+        private bool PlacingFacility => mode == "facility-place" && facilities.HasPlacement &&
+            host.HomePresentationVisible && !host.GameplayBlocked && !localMap.BlocksPointer &&
+            !colonyHud.Stock.IsOpen && !colonyHud.IsEventOpen && !workBoard.IsOpen && !campaign.IsOpen &&
+            !equipment.IsModalOpen && !caravan.IsOpen && !studies.IsOpen;
+
+        private bool TryCycleMaterial(float delta, Vector2 screen)
+        {
+            if (mode is not ("facility-place" or "facility-preview") || Keyboard.current?.shiftKey.isPressed != true) return false;
+            var point = RuntimePanelUtils.ScreenToPanel(toolbar.panel, new Vector2(screen.x, host.Selection.PointerScreenHeight - screen.y));
+            return facilities.CycleMaterial(delta, point);
+        }
+
+        private bool TryDismissOrders()
+        {
+            if (colonyHud.Stock.IsOpen) { colonyHud.Stock.Close(); return true; }
+            if (studies.IsOpen) { studies.Hide(); return true; }
+            if (facilities.Building && !host.GameplayBlocked && host.HomePresentationVisible &&
+                !localMap.BlocksPointer && !colonyHud.IsEventOpen && !workBoard.IsOpen && !campaign.IsOpen &&
+                !equipment.IsModalOpen && !caravan.IsOpen)
+            {
+                if (!facilities.DismissBuildPanel()) Choose("facility-close");
+                return true;
+            }
+            if (mode == "facility-inspect" && CanSelectMany() && facilities.CollapseInspectionTab()) return true;
+            if (multi.Active || host.Selection.CancelBox())
+            {
+                ClearMulti();
+                status.text = string.Empty;
+                return true;
+            }
+            if (!workOrders.IsOpen || host.GameplayBlocked || localMap.BlocksPointer || !host.HomePresentationVisible ||
+                colonyHud.IsEventOpen || workBoard.IsOpen || campaign.IsOpen || equipment.IsModalOpen || caravan.IsOpen) return false;
+            if (workOrders.BlocksPointer) workOrders.ClosePopup();
+            else if (characterOrders.IsMenuOpen) characterOrders.CloseMenu();
+            else Choose("orders-close");
+            return true;
+        }
+
+        private bool CanSelectMany() => (mode is "select" or "facility-inspect") && !workOrders.IsOpen &&
+            !host.GameplayBlocked && host.HomePresentationVisible && !studies.IsOpen && !localMap.BlocksPointer &&
+            !colonyHud.IsEventOpen && !colonyHud.Stock.IsOpen && !workBoard.IsOpen && !campaign.IsOpen &&
+            !equipment.IsModalOpen && !caravan.IsOpen && !characterOrders.IsMenuOpen;
+
+        private void ClearMulti()
+        {
+            if (multi == null) return;
+            host.Selection.CancelBox();
+            multi.Clear();
+        }
+
+        private void FinishMulti()
+        {
+            characterOrders.Clear();
+            facilities.LeaveInspection(ref mode);
+            host.GetComponent<GridView>().ShowSelection(null);
+            status.text = string.Empty;
+            multi.Commit();
+        }
+
+        private void SelectMany(CellCoord start, CellCoord end, bool additive)
+        {
+            multi.Begin(additive);
+            if (additive) facilities.IncludeSelection(multi);
+            multi.IncludeBox(start,end);
+            FinishMulti();
+        }
+
+        private void InspectOne(CellCoord cell)
+        {
+            if (!caravan.IsOpen && facilities.InspectDoor(cell, ref mode)) return;
+            if (characterOrders.SelectAt(cell))
+            { facilities.InspectCharacter(characterOrders.SelectedActor, ref mode); return; }
+            bool inspected = !caravan.IsOpen && facilities.InspectCell(cell, ref mode);
+            if (!inspected || facilities.InspectingGround) status.text = ResourceSiteLabel(cell, inspected);
         }
 
         private void OnObjectRightClicked(CellCoord cell,Vector2 screen)
         {
-            if (mode == "orders-target") { Choose("orders-close"); return; }
             if(mode!="select" && mode!="facility-inspect" || campaign?.IsOpen==true || equipment?.IsModalOpen==true || workBoard?.IsOpen==true)return;
             characterOrders.OpenAt(cell,screen);
         }
@@ -463,26 +628,46 @@ namespace DungeonStory.World.Presentation
             if (mode=="orders-target") workOrders.ApplyArea(start,end);
         }
 
-        private void RefreshOrderAreaPreview()
+        private string ResourceSiteLabel(CellCoord cell, bool inspectingGround)
         {
-            if (orderAreaPreview?.panel==null) return;
-            var screen=host.Selection.AreaPreviewScreen;
-            orderAreaPreview.style.display=screen.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!screen.HasValue) return;
-            var rect=screen.Value;
-            var topLeft=RuntimePanelUtils.ScreenToPanel(orderAreaPreview.panel,new Vector2(rect.xMin,host.Selection.PointerScreenHeight-rect.yMax));
-            var bottomRight=RuntimePanelUtils.ScreenToPanel(orderAreaPreview.panel,new Vector2(rect.xMax,host.Selection.PointerScreenHeight-rect.yMin));
-            orderAreaPreview.style.left=topLeft.x; orderAreaPreview.style.top=topLeft.y;
-            orderAreaPreview.style.width=bottomRight.x-topLeft.x; orderAreaPreview.style.height=bottomRight.y-topLeft.y;
+            var world = host.World;
+            string mining = string.Empty;
+            if (!inspectingGround && LocalExplorationVisibility.CanInspect(world, cell) &&
+                world.Construction.Ground.TryReadNode(cell, out var node) && node.ExcavatesTerrain &&
+                DungeonResourceSiteView.IsMineral(world, node.Item))
+                mining = $"굴착 시 {host.Definition.ItemDisplayName(node.Item)} {node.Units}개";
+            foreach (var site in world.NaturalResourceSites)
+            {
+                if (site.Cell.X != cell.X || !DungeonResourceSiteView.TryReadSurface(world.Grid, site, out var surface) ||
+                    cell != surface && cell != site.Cell ||
+                    !LocalExplorationVisibility.CanInspect(world, surface)) continue;
+                bool water = site.PumpOnlyLiquid || site.EmitsLiquid;
+                string type = water ? "수원" : "광맥";
+                if (mining.Length > 0) type = mining + "  ·  " + type;
+                foreach (var facility in world.Facilities.Definitions)
+                {
+                    if (facility.Extraction?.SiteDefinition != site.DefinitionId &&
+                        facility.LiquidTransfer?.SiteDefinition != site.DefinitionId) continue;
+                    if (!host.Definition.Content.TryReadFacilityLabel(facility.Id, out var name, out _)) continue;
+                    string unlock = GridBuildPalette.ConstructionUnlockReason(world, facility.Id);
+                    if (string.IsNullOrEmpty(unlock)) return type + "  ·  채취 시설  " + name;
+                    string instruction = water ? "수원과 이어진 물가 확인  ·  " : mining.Length > 0 ? "명령에서 굴착  ·  " : "";
+                    return $"{type}  ·  {instruction}{name} 잠김  ({unlock})";
+                }
+                return type;
+            }
+            return mining;
         }
 
         private void Apply(CellCoord cell)
         {
+            if (studies.IsOpen) return;
             if (campaign?.IsOpen == true || equipment?.IsModalOpen == true) return;
             bool success = true;
             GridFailure failure = GridFailure.None;
             var world = host.World;
             if (mode == "orders-target") { workOrders.Apply(cell); return; }
+            if (workOrders.IsOpen) return;
             if (mode == "trade-arrive")
             {
                 mode = "select";
@@ -490,12 +675,19 @@ namespace DungeonStory.World.Presentation
             }
             if (mode == "select" || mode == "facility-inspect")
             {
-                if (!caravan.IsOpen && facilities.InspectDoor(cell, ref mode)) return;
-                if (characterOrders.SelectAt(cell))
-                { facilities.InspectCharacter(characterOrders.SelectedActor, ref mode); return; }
-                if (!caravan.IsOpen && facilities.InspectCell(cell, ref mode)) return;
-                // Empty-space selection must not fall through to a sandbox diagnostic message.
-                status.text = string.Empty;
+                if (host.Selection.AddingSingle)
+                {
+                    multi.Begin(true);
+                    facilities.IncludeSelection(multi);
+                    InspectOne(cell);
+                    facilities.IncludeSelection(multi);
+                    FinishMulti();
+                }
+                else
+                {
+                    ClearMulti();
+                    InspectOne(cell);
+                }
                 return;
             }
             if (caravan.IsOpen || facilities.Apply(cell, ref mode)) return;
@@ -511,6 +703,8 @@ namespace DungeonStory.World.Presentation
             {
                 var records = world.Grid.GetPlacements(cell);
                 if (records.Count == 0) { success = false; failure = GridFailure.NotFound; }
+                else if (!world.Facilities.CanRemove(records[records.Count - 1].Id, out var reason))
+                { status.text = reason; return; }
                 else success = world.TryRemove(records[records.Count - 1].Id, out _, out failure);
             }
             else if (mode == "place-mover" || mode == "move-to")
@@ -661,64 +855,82 @@ namespace DungeonStory.World.Presentation
         //////////////////////////////
         // 저장·복원 API 영역
         //////////////////////////////
-        public bool SaveCheckpoint()
+        internal GridSandboxSaveData CaptureCheckpoint()
         {
-            if (toolbar == null) { LastPersistenceError = "Sandbox tools are not bound."; return false; }
-            LastPersistenceError = null;
-            try
+            if (toolbar == null) throw new InvalidOperationException("Sandbox tools are not bound.");
+            var inputs = host.EnvironmentInputs;
+            var world = GridWorldPersistence.CaptureForSceneReload(host.World);
+            var savedSources = new SavedEnvironmentSource[inputs.SourceCount];
+            for (int i = 0; i < savedSources.Length; i++)
             {
-                var inputs = host.EnvironmentInputs;
-                var world = GridWorldPersistence.CaptureForSceneReload(host.World);
-                var savedSources = new SavedEnvironmentSource[inputs.SourceCount];
-                for (int i = 0; i < savedSources.Length; i++)
-                {
-                    var source = inputs.GetSource(i);
-                    savedSources[i] = new SavedEnvironmentSource { cell = new SavedCell(source.Cell), channel = source.Channel, value = source.Value, radius = source.Radius, producerId = source.ProducerId };
-                }
-                GridSandboxSaveFile.Write(SavePath, new GridSandboxSaveData { version = GridSandboxSaveFile.CurrentVersion, world = world,
-                    cellWidth = host.Coordinates.CellWidth, cellHeight = host.Coordinates.CellHeight, speed = host.SimulationSpeed,
-                    outdoorTemperature = inputs.OutdoorTemperature, outdoorLight = inputs.OutdoorLight, sources = savedSources, outdoorGases = SavedOutdoorGas.Capture(inputs),
-                    mover = navigationView.CaptureCheckpoint(), hasSelection = host.Selection.SelectedCell.HasValue,
-                    selection = new SavedCell(host.Selection.SelectedCell ?? default), gasChannel = gasOverlay.Channel });
-                return true;
+                var source = inputs.GetSource(i);
+                savedSources[i] = new SavedEnvironmentSource { cell = new SavedCell(source.Cell), channel = source.Channel, value = source.Value, radius = source.Radius, producerId = source.ProducerId };
             }
-            catch (Exception ex) when (ExpectedSaveFailure(ex)) { LastPersistenceError = ex.Message; return false; }
+            var saved = new GridSandboxSaveData { version = GridSandboxSaveFile.CurrentVersion, world = world,
+                cellWidth = host.Coordinates.CellWidth, cellHeight = host.Coordinates.CellHeight, speed = host.SelectedSpeed,
+                outdoorTemperature = inputs.OutdoorTemperature, outdoorLight = inputs.OutdoorLight, sources = savedSources, outdoorGases = SavedOutdoorGas.Capture(inputs),
+                mover = navigationView.CaptureCheckpoint(), hasSelection = host.Selection.SelectedCell.HasValue,
+                selection = new SavedCell(host.Selection.SelectedCell ?? default), gasChannel = gasOverlay.Channel };
+            colonyHud.Stock.Capture(saved);
+            return saved;
         }
-        public bool LoadCheckpoint()
+
+        // No UI state or live world changes until the caller commits this candidate.
+        internal Action PrepareCheckpoint(GridSandboxSaveData data, DemoScenarioSO scenario, out DungeonStory.World.Runtime.GridWorld restored)
         {
-            if (toolbar == null) { LastPersistenceError = "Sandbox tools are not bound."; return false; }
-            LastPersistenceError = null;
-            try
+            if (toolbar == null) throw new InvalidOperationException("Sandbox tools are not bound.");
+            if (!GridWorldPersistence.TryRestoreForSceneReload(data.world, host.World, out var candidate, out var failure))
             {
-                var data = GridSandboxSaveFile.Read(SavePath);
-                if (!GridWorldPersistence.TryRestoreForSceneReload(data.world, host.World, out var candidate, out var failure))
-                    throw new InvalidDataException(failure);
-                var mapping = new GridCoordinates(data.cellWidth, data.cellHeight, host.transform.localToWorldMatrix);
-                if (!float.IsFinite(data.speed) || data.speed < 0) throw new InvalidDataException("Invalid simulation speed.");
-                if (data.sources == null || data.mover == null) throw new InvalidDataException("Missing sandbox state.");
-                var restoredSources = new List<EnvironmentSource>(data.sources.Length);
-                foreach (var item in data.sources)
-                {
-                    if (item == null) throw new InvalidDataException("Missing source.");
-                    restoredSources.Add(new EnvironmentSource(item.cell.Coordinate, item.channel, item.value, item.radius,
-                        string.IsNullOrEmpty(item.producerId) ? null : item.producerId));
-                }
-                var inputs = new EnvironmentStepInputs(data.outdoorTemperature, data.outdoorLight, restoredSources, SavedOutdoorGas.Restore(data.outdoorGases));
-                candidate.Tick(0, inputs);
-                if (data.hasSelection && !candidate.Grid.Contains(data.selection.Coordinate))
-                    throw new InvalidDataException("Selection outside world.");
-                GridNavigationView.PrepareRestore(data.mover, data.version, candidate, out var moverPolicy, out var moverRoute);
-                if (!candidate.Environment.TryGetChannel(data.gasChannel, out var gasDefinition) || !gasDefinition.OverlayColor.HasValue)
-                    throw new InvalidDataException("Unknown sandbox gas view.");
-                // The candidate and all user state are checked before publishing the world.
+                if (scenario && failure != null && (failure.Contains("Invalid research completion order") || failure.Contains("Invalid research progress")))
+                    throw new InvalidDataException("저장된 연구 진척이나 선행 연구가 현재 던전석 레벨 조건과 맞지 않습니다.\n" + failure);
+                throw new InvalidDataException(failure);
+            }
+            var mapping = new GridCoordinates(data.cellWidth, data.cellHeight, host.transform.localToWorldMatrix);
+            if (!float.IsFinite(data.speed) || data.speed < 0) throw new InvalidDataException("Invalid simulation speed.");
+            if (data.sources == null || data.mover == null) throw new InvalidDataException("Missing sandbox state.");
+            var restoredSources = new List<EnvironmentSource>(data.sources.Length);
+            foreach (var item in data.sources)
+            {
+                if (item == null) throw new InvalidDataException("Missing source.");
+                restoredSources.Add(new EnvironmentSource(item.cell.Coordinate, item.channel, item.value, item.radius,
+                    string.IsNullOrEmpty(item.producerId) ? null : item.producerId));
+            }
+            var inputs = new EnvironmentStepInputs(data.outdoorTemperature, data.outdoorLight, restoredSources, SavedOutdoorGas.Restore(data.outdoorGases));
+            if (scenario && !candidate.HasDemoGoal) scenario.ApplyDemoGoal(candidate);
+            candidate.Tick(0, inputs);
+            if (data.hasSelection && !candidate.Grid.Contains(data.selection.Coordinate))
+                throw new InvalidDataException("Selection outside world.");
+            GridNavigationView.PrepareRestore(data.mover, data.version, candidate, out var moverPolicy, out var moverRoute);
+            if (!candidate.Environment.TryGetChannel(data.gasChannel, out var gasDefinition) || !gasDefinition.OverlayColor.HasValue)
+                throw new InvalidDataException("Unknown sandbox gas view.");
+            colonyHud.Stock.Validate(data, candidate);
+            restored = candidate;
+            return () =>
+            {
                 host.ReplaceWorld(candidate, mapping, inputs);
+                colonyHud.Stock.Bind(candidate, data);
                 host.SetSimulationSpeed(data.speed);
                 navigationView.RestoreCheckpoint(data.mover, moverPolicy, moverRoute);
                 gasOverlay.ShowChannel(data.gasChannel);
                 if (data.hasSelection) host.Selection.TrySelectCell(data.selection.Coordinate);
                 displayedCell = null; displayedEnvironment = displayedRooms = -1;
-                Choose("select"); return true;
-            }
+                Choose("select");
+            };
+        }
+
+        public bool SaveCheckpoint()
+        {
+            LastPersistenceError = null;
+            if (DemoSession != null) { LastPersistenceError = "데모 메뉴에서 저장을 선택하세요."; return false; }
+            try { GridSandboxSaveFile.Write(SavePath, CaptureCheckpoint()); return true; }
+            catch (Exception ex) when (ExpectedSaveFailure(ex)) { LastPersistenceError = ex.Message; return false; }
+        }
+
+        public bool LoadCheckpoint()
+        {
+            LastPersistenceError = null;
+            if (DemoSession != null) { LastPersistenceError = "데모 메뉴에서 불러오기를 선택하세요."; return false; }
+            try { PrepareCheckpoint(GridSandboxSaveFile.Read(SavePath), null, out _)(); return true; }
             catch (Exception ex) when (ExpectedSaveFailure(ex)) { LastPersistenceError = ex.Message; return false; }
         }
         private static bool ExpectedSaveFailure(Exception ex) => ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException
@@ -786,7 +998,7 @@ namespace DungeonStory.World.Presentation
             float height = toolbar.panel.visualTree.worldBound.height;
             float top = toolbar.worldBound.yMin;
             if (!(height > 0) || !float.IsFinite(height) || !float.IsFinite(top)) return;
-            float bottom = Mathf.Clamp((height - top) / height + .02f, originalCameraRect.yMin, originalCameraRect.yMax);
+            float bottom = Mathf.Clamp((height - top) / height, originalCameraRect.yMin, originalCameraRect.yMax);
             if (bottom >= originalCameraRect.yMax) return;
             host.WorldCamera.rect = new Rect(originalCameraRect.x, bottom, originalCameraRect.width, originalCameraRect.yMax - bottom);
         }
@@ -804,7 +1016,20 @@ namespace DungeonStory.World.Presentation
                 if (toolbar != null) UnbindToolbar();
                 if (document.isActiveAndEnabled && document.rootVisualElement?.panel != null) BindToolbar();
             }
-            if (environment == null || host.World == null) return;
+            bool escapePressed = escape?.WasPressedThisFrame() == true;
+            if (host.GameplayBlocked) { colonyHud?.Stock.Close(); studies?.Hide(); }
+            localMap?.ReadInput(escapePressed);
+            if (environment == null || host.World == null || host.GameplayBlocked) return;
+            if (escapePressed)
+            {
+                if (!TryDismissOrders() && facilities.ShowingResident && CanSelectMany())
+                    Choose("facility-close");
+            }
+            else if (Keyboard.current is { } keyboard && keyboard.rKey.wasPressedThisFrame &&
+                !keyboard.ctrlKey.isPressed && !keyboard.altKey.isPressed && !keyboard.leftMetaKey.isPressed && !keyboard.rightMetaKey.isPressed &&
+                PlacingFacility && toolbar.panel.focusController.focusedElement is not TextField &&
+                (toolbar.panel.focusController.focusedElement as VisualElement)?.GetFirstAncestorOfType<TextField>() == null)
+                facilities.RotatePlacement();
             using (DefinitionsMarker.Auto())
             {
                 RefreshDoorBlueprints();
@@ -821,13 +1046,16 @@ namespace DungeonStory.World.Presentation
             }
             using (OrdersMarker.Auto())
             {
-                RefreshOrderAreaPreview();
                 characterOrders.Refresh();
             }
-            using (ColonyMarker.Auto()) colonyHud?.Refresh(characterOrders.SelectedActor);
+            using (ColonyMarker.Auto()) colonyHud?.Refresh(characterOrders.SelectedActor, DemoSession?.Scenario);
             using (WorkBoardMarker.Auto()) workBoard.Refresh();
             using (CampaignMarker.Auto()) campaign.Refresh();
-            using (FacilitiesMarker.Auto()) facilities.Refresh();
+            using (FacilitiesMarker.Auto())
+            {
+                facilities.Refresh();
+                if (studies.IsOpen) studies.Refresh();
+            }
             using (PreservationMarker.Auto()) preservationNotice.Refresh(host.World.Facilities);
             using (CaravanMarker.Auto()) caravan.Refresh(host.World);
             if (navigationView != null) movement.text = navigationView.Status;
@@ -884,7 +1112,30 @@ namespace DungeonStory.World.Presentation
 
         private void LateUpdate()
         {
-            characterOrders?.UpdateCamera();
+            if (!host.GameplayBlocked && localMap?.IsOpen != true && colonyHud?.Stock.IsOpen != true) characterOrders?.UpdateCamera();
+            if (placementPreview != null)
+            {
+                if (PlacingFacility && host.Selection.TryGetPlacementCell(out var cell)) facilities.PreviewPlacement(placementPreview, cell);
+                else placementPreview.Hide();
+            }
+            if (orderAreaPreview != null)
+            {
+                using (OrdersMarker.Auto())
+                {
+                    bool showOrders=!host.GameplayBlocked && host.HomePresentationVisible && localMap?.IsOpen != true && colonyHud?.Stock.IsOpen != true;
+                    if (!showOrders) workOrders.ClosePopup();
+                    if (showOrders && mode=="orders-target" && workOrders.UsesArea)
+                        workOrders.ShowPreview(orderAreaPreview);
+                    else if (showOrders && CanSelectMany()) multi.Show(orderAreaPreview);
+                    else
+                    {
+                        if (multi.Active) ClearMulti();
+                        orderAreaPreview.Hide();
+                    }
+                }
+            }
+            localMap?.Refresh(DemoSession ? DemoSession.Scenario?.DemoCoreId : null);
+            if (host.GameplayBlocked) return;
             if (conversationBubbles?.panel == null || host.World == null) return;
             if (!host.HomePresentationVisible)
             {
@@ -930,9 +1181,16 @@ namespace DungeonStory.World.Presentation
             if (toolbar == null) return;
             if (host != null && host.Selection != null)
             {
+                host.Selection.CancelBox();
+                host.Selection.BoxSelected -= SelectMany;
+                host.Selection.UsesSelectionBox = null;
                 host.Selection.UsesArea=null;
+                host.Selection.UsesSurface=null;
                 host.Selection.AreaSelected-=ApplyOrderArea;
                 host.Selection.CellClicked -= Apply;
+                host.Selection.TryDismissOnRightClick = null;
+                host.Selection.TryDismissBeforeWorldClick = null;
+                host.Selection.TryConsumeWheel = null;
                 host.Selection.CellRightClicked -= OnObjectRightClicked;
                 host.Selection.BlocksPointer = null;
             }
@@ -945,11 +1203,17 @@ namespace DungeonStory.World.Presentation
             caravan.Unbind();
             caravan = null;
             quests?.Dispose(); quests = null;
+            studies.Unbind();
             facilities.Unbind();
+            iconBar?.Dispose(); iconBar=null;
+            escape?.Dispose(); escape = null;
+            localMap?.Dispose(); localMap = null;
             colonyHud?.Dispose(); colonyHud = null;
             characterOrders?.Dispose(); characterOrders=null;
             workOrders?.Dispose(); workOrders=null;
-            orderAreaPreview?.RemoveFromHierarchy(); orderAreaPreview=null;
+            multi?.Dispose(); multi=null;
+            orderAreaPreview?.Dispose(); orderAreaPreview=null;
+            placementPreview?.Dispose(); placementPreview=null;
             equipment?.Dispose(); equipment = null;
             DetachButtons(toolbarActions); DetachButtons(debugActions);
             equipmentOpen?.RemoveFromHierarchy(); equipmentOpen = null;

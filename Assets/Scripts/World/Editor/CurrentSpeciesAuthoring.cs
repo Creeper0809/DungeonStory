@@ -130,6 +130,7 @@ namespace DungeonStory.World.Editor
                 Save(data);
             }
             AssetDatabase.SaveAssets();
+            if (species.ContainsKey("beastfolk")) BeastfolkDyeAuthoring.Rebuild();
             Debug.Log("CURRENT_SPECIES_ART=IMPORTED " + manifest.entries.Length + " existing/new forms; actor identities, dyes and equipment ownership retained.");
 
             void Validate(Layer layer)
@@ -204,7 +205,7 @@ namespace DungeonStory.World.Editor
                 row.FindPropertyRelative("behindBody").boolValue = source.behindBody;
             }
         }
-        private static void Import(string path, bool data)
+        internal static void Import(string path, bool data)
         {
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);

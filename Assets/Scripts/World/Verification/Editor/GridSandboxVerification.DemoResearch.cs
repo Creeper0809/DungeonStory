@@ -29,7 +29,7 @@ namespace DungeonStory.World.Editor
             int beforeWood=supplies.Inventory.Count("wood");
             Assert.That(world.Construction.TryStart(bench,"research-bench",cell,0,out var reason),Is.True,reason);
             Assert.That(world.Residents.TrySetWorkPriority(people[1],ResidentWorkKinds.Research,1),Is.True);
-            log.WriteLine("Inputs: actual DemoTitle seed61429, original 6 residents/inventory/needs. Public construction command at25,9; one resident research priority1; normal1x/3x speeds; research queued through actual facility UI. No resource/progress/position injection.");
+            log.WriteLine("Inputs: actual DemoTitle seed61429, original 6 residents/inventory/needs. Public construction command at25,9; one resident research priority1; normal1x/3x speeds; research queued through actual research tab. No resource/progress/position injection.");
             camera.orthographicSize=4.5f;
             camera.transform.position=host.Coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(25,10.5f,-10));
             for(int i=0;i<8;i++)yield return null;
@@ -51,7 +51,7 @@ namespace DungeonStory.World.Editor
                     host.GetComponent<GridSandboxTools>().SendMessage("Apply",host.Selection.SelectedCell.Value,SendMessageOptions.RequireReceiver);
                     for(int i=0;i<8;i++)yield return null;
                     log.WriteLine("INITIAL SELECTION "+root.Q<Label>("selection-summary").text);
-                    for(int cycle=0;cycle<people.Length+2 && root.Q("research-settings").resolvedStyle.display==DisplayStyle.None;cycle++)
+                    for(int cycle=0;cycle<people.Length+2 && host.GetComponent<GridSandboxTools>().SelectedFacilityId!=bench;cycle++)
                     {
                         var nextTarget=root.Q<Button>("facility-next");
                         Assert.That(nextTarget.enabledInHierarchy,Is.True);
@@ -59,15 +59,16 @@ namespace DungeonStory.World.Editor
                         for(int i=0;i<8;i++)yield return null;
                     }
                     capture(EvidencePath("research-selected.png"));
-                    Assert.That(root.Q("research-settings").resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex),"Research facility must be the inspected target");
+                    Assert.That(host.GetComponent<GridSandboxTools>().SelectedFacilityId, Is.EqualTo(bench));
                     log.WriteLine("RESEARCH SELECTION "+root.Q<Label>("selection-summary").text);
-                    var choice=root.Q<DropdownField>("research-project");
-                    Assert.That(choice,Is.Not.Null);choice.value=project;
+                    DemoRunClick(root, "research-open");
+                    for (int i=0;i<4;i++) yield return null;
+                    SelectStudy(root, project);
                     for(int i=0;i<3;i++)yield return null;
-                    var button=root.Q<Button>("facility-research-add");
+                    var button=root.Q<Button>("research-add");
                     Assert.That(button.enabledInHierarchy,Is.True);
                     using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=button;button.SendEvent(submit);}
-                    log.WriteLine("QUEUE UI status="+root.Q<Label>("status").text+" choice="+choice.value);
+                    log.WriteLine("QUEUE UI status="+root.Q<Label>("status").text+" choice="+root.Q<Label>("research-title").text);
                     Assert.That(world.Research.TryRead(project,out var scheduled)&&scheduled.IsQueued,Is.True,"Actual UI queues selected research");
                     queued=true;capture(EvidencePath("research-queued.png"));
                     host.SetSimulationSpeed(1);

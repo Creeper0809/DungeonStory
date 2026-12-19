@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DungeonStory.World.Navigation;
 using DungeonStory.World.Residents;
 using DungeonStory.World.Runtime;
@@ -13,6 +14,8 @@ namespace DungeonStory.Tests.WorldContracts
         public static void Verify()
         {
             SpeciesShareAnatomyWhileSelectingTheirOwnSexForms();
+            GeneratedDyesFollowTheOriginSeedAndPreserveManualChanges();
+            SeparateClothDyesRestoreSharedColorsFromOlderSaves();
             DyeCommandsChangeOnlyOneActorAndRejectInvalidRowsAtomically();
             AppearanceSurvivesPublicJsonCaptureAndRestore();
             RemoteVisitsKeepTheSameIdentityAndDyes();
@@ -31,17 +34,19 @@ namespace DungeonStory.Tests.WorldContracts
             var plan = new BodyPlan("humanoid", new[] { "leg" }, new[] { "다리" }, new[] { -1 }, new[] { 10d },
                 new[] { "walk" }, new[] { 1d }, new[] { new[] { 1d } }, physiology: physiology);
             people.ConfigureBodies(new[] { plan }, "humanoid", "walk");
-            people.ConfigureSpecies(new[] { Species("human"), Species("beastfolk") }, "human");
+            people.ConfigureSpecies(new[] { Species("human"), Species("beastfolk"), Species("varied", randomize: true),
+                Species("split", randomize: true, separate: true) }, "human");
             return people;
         }
 
-        private static CharacterSpecies Species(string id) => new CharacterSpecies(id, id, "humanoid", 16,
+        private static CharacterSpecies Species(string id, bool randomize = false, bool separate = false) => new(id, id, "humanoid", 16,
             new[] { new CharacterSpecies.Form(id + "/female", CharacterSex.Female),
-                new CharacterSpecies.Form(id + "/male", CharacterSex.Male) });
+                new CharacterSpecies.Form(id + "/male", CharacterSex.Male) },
+            randomizeHairDye: randomize, randomizeClothDye: randomize, separateClothDyes: separate);
 
-        private static WorldActor Spawn(ActorPopulation people, string id, string species)
+        private static WorldActor Spawn(ActorPopulation people, string id, string species, int seed = 123)
         {
-            var origin = new CharacterOriginProfile(123, Array.Empty<InitialProficiency>(), species: species);
+            var origin = new CharacterOriginProfile(seed, Array.Empty<InitialProficiency>(), species: species);
             Assert.That(people.TrySpawn(id, default, "humanoid", out var actor, origin), Is.True, id);
             return actor;
         }
@@ -162,6 +167,101 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public static void GeneratedDyesFollowTheOriginSeedAndPreserveManualChanges()
+        {
+            Assert.DoesNotThrow(() => new CharacterSpecies("small", "small", "humanoid", 1,
+                Species("small").Forms, randomizeClothDye: true, separateClothDyes: true));
+            var people = Population();
+            var actor = Spawn(people, "candidate", "split", 0);
+            var generated = Read(people, actor.Id);
+            Assert.That(generated.SeparateClothDyes, Is.True);
+            bool variedHair = false, variedCloth = false;
+            // Cover all distinct, each matching pair and a single color on all three pieces.
+            var matches = new HashSet<(bool shirtPants, bool shirtAccent, bool pantsAccent)>();
+            foreach (int seed in new[] { 0, 1, 2, 3, 4, 5, 9, 21, 24, 449 })
+            {
+                var replay = Population();
+                Spawn(replay, "shared", "varied", seed);
+                var shared = Read(replay, "shared");
+                Assert.That(shared.SeparateClothDyes, Is.False);
+                Spawn(replay, actor.Id, "split", seed);
+                var look = Read(replay, actor.Id);
+                if (seed == 0) SameAppearance(look, generated);
+                Assert.That(shared.Dyes, Is.EqualTo(new CharacterDyes(look.Dyes.Cloth, -1, -1, look.Dyes.Hair)));
+                Assert.That(look.Dyes.Hair, Is.InRange(0, 15));
+                Assert.That(look.Dyes.Cloth, Is.InRange(0, 15));
+                Assert.That(look.Dyes.Trousers, Is.InRange(0, 15));
+                Assert.That(look.Dyes.Accent, Is.InRange(0, 15));
+                var dyes = look.Dyes;
+                matches.Add((dyes.Cloth == dyes.Trousers, dyes.Cloth == dyes.Accent, dyes.Trousers == dyes.Accent));
+                Assert.That(look.Dyes.Metal, Is.EqualTo(-1));
+                Assert.That(look.Dyes.Leather, Is.EqualTo(-1));
+                variedHair |= look.Dyes.Hair != generated.Dyes.Hair;
+                variedCloth |= look.Dyes.Cloth != generated.Dyes.Cloth;
+            }
+            Assert.That(variedHair, Is.True, "Hair");
+            Assert.That(variedCloth, Is.True, "Cloth");
+            Assert.That(matches.Count, Is.EqualTo(5), "All clothing color combinations by equality");
+
+            foreach (var invalid in new[] { new CharacterDyes(0, -1, -1, 16),
+                new CharacterDyes(0, -1, -1, 5, -2, 0), new CharacterDyes(0, -1, -1, 5, 0, 16) })
+            {
+                Assert.That(people.Appearance.TryDye(actor.Id, invalid, out var failure), Is.False);
+                Assert.That(failure, Is.Not.Null.And.Not.Empty);
+            }
+            SameAppearance(Read(people, actor.Id), generated);
+            Assert.That(people.HasPersistentPersonalState(actor.Id), Is.False);
+            Assert.That(Restore(generated.Dyes).HasPersistentPersonalState(actor.Id), Is.False);
+
+            var chosen = new CharacterDyes(generated.Dyes.Cloth, -1, -1, generated.Dyes.Hair, 0, -1);
+            Assert.That(people.Appearance.TryDye(actor.Id, chosen, out var reason), Is.True, reason);
+            Assert.That(people.HasPersistentPersonalState(actor.Id), Is.True);
+            Assert.That(Restore(chosen).HasPersistentPersonalState(actor.Id), Is.True);
+            Assert.That(people.Appearance.TryDye(actor.Id, CharacterDyes.Original, out reason), Is.True, reason);
+            Restore(CharacterDyes.Original);
+
+            ActorPopulation Restore(CharacterDyes expected)
+            {
+                Assert.That(Read(people, actor.Id).Dyes, Is.EqualTo(expected));
+                var restored = new ActorPopulation();
+                people.CopyDefinitionsTo(restored);
+                Assert.That(restored.TryRestore(actor.Id, default, JsonCopy(actor.CaptureBody()), true, out _), Is.True);
+                Assert.That(Read(restored, actor.Id).Dyes, Is.EqualTo(expected));
+                return restored;
+            }
+        }
+
+        [Test]
+        public static void SeparateClothDyesRestoreSharedColorsFromOlderSaves()
+        {
+            var people = Population();
+            const string legacy = "{\"planId\":\"humanoid\",\"sex\":1,\"parts\":[],\"appearance\":{" +
+                "\"species\":\"split\",\"form\":\"split/female\",\"cloth\":7,\"metal\":-1,\"leather\":-1,\"hair\":0}}";
+            Assert.That(people.TryRestore("old", default, JsonUtility.FromJson<SavedBody>(legacy), true, out var actor), Is.True);
+            var shared = new CharacterDyes(7, -1, -1, 0, 7, 7);
+            Assert.That(Read(people, actor.Id).Dyes, Is.EqualTo(shared));
+            Assert.That(people.HasPersistentPersonalState(actor.Id), Is.True);
+            var automatic = JsonUtility.FromJson<SavedBody>(legacy);
+            automatic.appearance.generatedDyes = true;
+            Assert.That(people.TryRestore("auto", default, automatic, true, out _), Is.True);
+            Assert.That(Read(people, "auto").Dyes, Is.EqualTo(shared));
+            Assert.That(people.HasPersistentPersonalState("auto"), Is.False);
+            foreach (var changed in new[] { new CharacterDyes(7, -1, -1, 0, -1, 7), new CharacterDyes(7, -1, -1, 0, -1, 0) })
+            {
+                long revision = Read(people, actor.Id).Revision;
+                Assert.That(people.Appearance.TryDye(actor.Id, changed, out var reason), Is.True, reason);
+                Assert.That(Read(people, actor.Id).Revision, Is.GreaterThan(revision));
+                Assert.That(Read(people, actor.Id).Dyes, Is.EqualTo(changed));
+            }
+            var saved = JsonCopy(actor.CaptureBody());
+            Assert.That(people.TryRestore("current", default, saved, true, out _), Is.True);
+            Assert.That(Read(people, "current").Dyes, Is.EqualTo(new CharacterDyes(7, -1, -1, 0, -1, 0)));
+            saved.appearance.accent = 16;
+            Assert.That(people.TryRestore("bad", default, saved, true, out _), Is.False);
+            Assert.That(people.HasIdentity("bad"), Is.False);
+        }
+
+        [Test]
         public static void DyeCommandsChangeOnlyOneActorAndRejectInvalidRowsAtomically()
         {
             var people = Population();
@@ -177,7 +277,7 @@ namespace DungeonStory.Tests.WorldContracts
             SameAppearance(Read(people, "second"), second);
             Assert.That(Read(people, "second").Revision, Is.EqualTo(second.Revision));
             foreach (var invalid in new[] { new CharacterDyes(-2, 15, 4, 7), new CharacterDyes(0, 16, 4, 7),
-                new CharacterDyes(0, 15, -2, 7), new CharacterDyes(0, 15, 4, 16) })
+                new CharacterDyes(0, 15, -2, 7), new CharacterDyes(0, 15, 4, 16), new CharacterDyes(0, 15, 4, 7, 1, 0) })
             {
                 Assert.That(people.Appearance.TryDye("first", invalid, out reason), Is.False);
                 Assert.That(reason, Is.Not.Null.And.Not.Empty);

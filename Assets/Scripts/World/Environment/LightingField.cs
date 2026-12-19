@@ -21,6 +21,15 @@ namespace DungeonStory.World.Environment
         private readonly bool[] scheduled, changedBands;
         private float lastAmbient = float.NaN;
         private readonly float[] peak, nextPeak;
+        private readonly CellCoord[] peakOrigins;
+        private long directRevision;
+        internal long ReadDirectLight(out ReadOnlySpan<CellCoord> origins, out ReadOnlySpan<float> strengths)
+        {
+            EnsureCurrent();
+            origins = peakOrigins;
+            strengths = peak;
+            return directRevision;
+        }
         // Rays depend on geometry. Room membership and lamp strength can change independently.
         private sealed class Lamp
         {
@@ -54,6 +63,7 @@ namespace DungeonStory.World.Environment
             light = new float[grid.CellCount + 2 * grid.Width]; nextLight = new float[light.Length];
             scheduled = new bool[(grid.CellCount + LightingStep.Band - 1) / LightingStep.Band];
             changedBands = new bool[scheduled.Length];
+            peakOrigins = new CellCoord[grid.CellCount];
             peak = new float[grid.CellCount];
             nextPeak = new float[grid.CellCount];
             litCells = new int[grid.CellCount];
@@ -89,6 +99,7 @@ namespace DungeonStory.World.Environment
         //////////////////////////////
         // 시뮬레이션 API 영역
         //////////////////////////////
+        internal bool HasInputs => cachedInputs != null;
         public void Accumulate(double seconds, EnvironmentStepInputs inputs)
         {
             bool sourceChange = !SameLightSources(cachedInputs, inputs);
@@ -136,6 +147,7 @@ namespace DungeonStory.World.Environment
                     if (value <= nextPeak[index]) continue;
                     if (peak[index] == 0 && nextPeak[index] == 0) litCells[litCount++] = index;
                     nextPeak[index] = value;
+                    peakOrigins[index] = source.Cell;
                 }
             }
             for (int i = lampCount; i < previousCount; i++) lamps[i].Dirty = true;
@@ -147,7 +159,10 @@ namespace DungeonStory.World.Environment
                 nextPeak[cell] = 0;
                 if (value != peak[cell]) { peak[cell] = value; ScheduleCell(cell); }
                 if (value != 0) litCells[retained++] = cell;
+                else peakOrigins[cell] = default;
             }
+            // A source can move without changing the peak brightness.
+            if (litCount != 0) directRevision++;
             litCount = retained;
         }
 

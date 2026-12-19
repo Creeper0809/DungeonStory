@@ -27,7 +27,7 @@ namespace DungeonStory.World.Industry
         {
             bool Live(string actor)
             {int i=CombatIndex(actor);return i>=0&&incoming[i].Active&&!characters.IsDowned(actor)&&!incoming[i].Motion.Active;}
-            bool Available(string actor)=>Live(actor)&&incoming[CombatIndex(actor)].Aggressor==null;
+            bool Available(string actor)=>Live(actor)&&incoming[CombatIndex(actor)].Objective?.IsScout!=true&&incoming[CombatIndex(actor)].Aggressor==null;
             siegeWorks?.Reconcile(Available);
             siegeReleaseBuffer.Clear();
             foreach(var pair in siegeAssignments)

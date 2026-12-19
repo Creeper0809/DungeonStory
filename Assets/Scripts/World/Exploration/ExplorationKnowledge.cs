@@ -42,6 +42,8 @@ namespace DungeonStory.World.Exploration
             internal DiscoveryKind Kind;
             internal CellCoord First;
             internal bool Read, Dismissed, Sent;
+            // This is discovery eligibility at first observation, not the fluid's provenance.
+            internal bool LiquidNotificationEligible;
             internal readonly HashSet<int> Cells = new();
             internal readonly HashSet<long> Merged = new();
             internal DiscoverySnapshot Snapshot => new(Id, Kind, First, Cells.Count, Read, Dismissed, Sent);
@@ -184,7 +186,7 @@ namespace DungeonStory.World.Exploration
             foreach (int index in visibleCells) Changed(Coordinate(index), visibility: true);
             visibleCells.Clear(); Array.Clear(visible, 0, visible.Length);
         }
-        internal void UpdateIllumination(ReadOnlySpan<float> levels, float threshold)
+        internal void UpdateIllumination(ReadOnlySpan<float> levels, float threshold, bool initialSurvey)
         {
             if (levels.Length != grid.CellCount || !float.IsFinite(threshold) || threshold <= 0 || threshold > 100)
                 throw new ArgumentException("Invalid exploration illumination.");
@@ -208,7 +210,12 @@ namespace DungeonStory.World.Exploration
                 else visibleCells.Remove(i);
                 Changed(cell, visibility: true);
             }
-            RefreshVisibleCells(observeGrid: true);
+            // The opening view is part of the settlement's known surroundings.
+            // Only later illumination can announce newly explored territory.
+            bool previous = suppressDiscoveries;
+            suppressDiscoveries |= initialSurvey;
+            try { RefreshVisibleCells(observeGrid: true); }
+            finally { suppressDiscoveries = previous; }
         }
         private bool FaceVisible(CellCoord source, CellCoord face, ReadOnlySpan<float> levels, float threshold) =>
             grid.Contains(source) && grid.TryGetCell(source,out var data) && data.Area != CellArea.Blocked &&
@@ -303,7 +310,8 @@ namespace DungeonStory.World.Exploration
         {
             int index = Index(cell);
             grid.TryGetCell(cell, out var value);
-            if (!known[index] && autoAllowSurface && (value.Area == CellArea.Exterior ||
+            bool firstObservation = !known[index];
+            if (firstObservation && autoAllowSurface && (value.Area == CellArea.Exterior ||
                 value.Area == CellArea.Interior && !value.IsNaturalTerrain && !value.IsExcavated))
             { allowed[index] = true; AllowedRevision++; }
             if (!known[index] || !Same(memories[index], value)) { known[index] = true; memories[index] = value; KnowledgeRevision++; Changed(cell, visibility: true); }
@@ -320,9 +328,10 @@ namespace DungeonStory.World.Exploration
             RememberBoundary(new BoundaryCoord(cell.X + 1, cell.Y, BoundaryAxis.Vertical));
             RememberBoundary(new BoundaryCoord(cell.X, cell.Y, BoundaryAxis.Horizontal));
             RememberBoundary(new BoundaryCoord(cell.X, cell.Y + 1, BoundaryAxis.Horizontal));
-            if (visible[index] > 0) ObserveDetails(cell, observerId);
+            if (visible[index] > 0) ObserveDetails(cell, observerId, firstObservation: firstObservation);
             if (value.IsNaturalCavity && !value.IsExcavated) RecordDiscovery(DiscoveryKind.Cavity, cell, !suppressDiscoveries, observerId);
-            if (value.Terrain != TerrainKind.Ground) RecordDiscovery(DiscoveryKind.Liquid, cell, !suppressDiscoveries, observerId);
+            if (value.Terrain != TerrainKind.Ground) RecordDiscovery(DiscoveryKind.Liquid, cell, !suppressDiscoveries, observerId,
+                firstObservation && value.Area == CellArea.Interior && !value.IsExcavated);
         }
         internal void BindDetails(IObservedCellDetails source)
         {
@@ -373,7 +382,7 @@ namespace DungeonStory.World.Exploration
             detailRevisionsKnown = source != null;
         }
 
-        private void ObserveDetails(CellCoord cell, string observerId = null, bool onlyLiquid = false)
+        private void ObserveDetails(CellCoord cell, string observerId = null, bool onlyLiquid = false, bool firstObservation = false)
         {
             // Both callers have already checked visibility and excluded solid faces.
             if (details == null) return;
@@ -389,7 +398,8 @@ namespace DungeonStory.World.Exploration
             if (!onlyLiquid) changed |= ObserveFacilities(cell, index);
             liquidDepth[index] = depth; liquidIds[index] = liquidId;
             if (changed) Changed(cell);
-            if (depth > 0) RecordDiscovery(DiscoveryKind.Liquid, cell, !suppressDiscoveries, observerId);
+            if (depth > 0) RecordDiscovery(DiscoveryKind.Liquid, cell, !suppressDiscoveries, observerId,
+                firstObservation && IsUndergroundWaterCandidate(memories[index], liquid.Depth));
         }
 
         private bool ObserveFacilities(CellCoord cell, int index)
@@ -422,22 +432,28 @@ namespace DungeonStory.World.Exploration
             for (int i = 0; i < a.OccupiedCells.Count; i++) if (a.OccupiedCells[i] != b.OccupiedCells[i]) return false;
             return true;
         }
-        private void RecordDiscovery(DiscoveryKind kind, CellCoord cell, bool notify, string observerId = null)
+        private static bool IsUndergroundWaterCandidate(CellData cell, float depth) =>
+            !cell.IsExcavated && cell.Area == CellArea.Interior &&
+            (cell.Terrain != TerrainKind.Ground || cell.IsNaturalCavity && depth >= .25f);
+
+        private void RecordDiscovery(DiscoveryKind kind, CellCoord cell, bool notify, string observerId = null, bool liquidNotificationEligible = true)
         {
             int index = Index(cell);
             bool exists = discoveredCells.TryGetValue((kind, index), out long existingId);
             Discovery group = exists ? discoveries[existingId] : null;
+            bool eligible = group?.LiquidNotificationEligible ?? liquidNotificationEligible;
             bool changed = !exists;
             Join(new CellCoord(cell.X - 1, cell.Y)); Join(new CellCoord(cell.X + 1, cell.Y));
             Join(new CellCoord(cell.X, cell.Y - 1)); Join(new CellCoord(cell.X, cell.Y + 1));
             if (group == null)
             {
                 if (nextDiscoveryId == long.MaxValue) throw new InvalidOperationException("Discovery IDs exhausted.");
-                group = new Discovery { Id = nextDiscoveryId++, Kind = kind, First = cell };
+                group = new Discovery { Id = nextDiscoveryId++, Kind = kind, First = cell, LiquidNotificationEligible = eligible };
                 discoveries.Add(group.Id, group);
             }
             if (!exists) { group.Cells.Add(index); discoveredCells.Add((kind, index), group.Id); }
-            if (!notify) { changed |= !group.Sent || !group.Read || !group.Dismissed; group.Sent = true; group.Read = true; group.Dismissed = true; }
+            if (!notify || kind == DiscoveryKind.Liquid && !group.LiquidNotificationEligible)
+            { changed |= !group.Sent || !group.Read || !group.Dismissed; group.Sent = true; group.Read = true; group.Dismissed = true; }
             if (changed) DiscoveryRevision++;
             if (notify && !group.Sent && group.Cells.Count >= discoveryMinimumCells)
             {
@@ -452,6 +468,7 @@ namespace DungeonStory.World.Exploration
                     new BoundaryCoord(cell.X, Math.Max(cell.Y, neighbour.Y), BoundaryAxis.Horizontal);
                 if (!boundaries.TryGetValue(edge, out var boundary) || new CellBoundary(boundary).IsSolid) return;
                 var other = discoveries[id];
+                if (kind == DiscoveryKind.Liquid && other.LiquidNotificationEligible != eligible) return;
                 if (group == null) { group = other; return; }
                 if (group == other) return;
                 changed = true;
@@ -550,7 +567,7 @@ namespace DungeonStory.World.Exploration
             var edges = new List<SavedExploredBoundary>();
             foreach (var pair in boundaries) edges.Add(new SavedExploredBoundary { x = pair.Key.X, y = pair.Key.Y, axis = (int)pair.Key.Axis, kind = (int)pair.Value,
                 openingHeight=doorHeights.TryGetValue(pair.Key,out int height)?height:0 });
-            var result = new ExplorationCheckpoint { width = grid.Width, height = grid.Height, cells = cells.ToArray(), boundaries = edges.ToArray(), detailVersion = 2, nextDiscoveryId = nextDiscoveryId };
+            var result = new ExplorationCheckpoint { width = grid.Width, height = grid.Height, cells = cells.ToArray(), boundaries = edges.ToArray(), detailVersion = 2, liquidDiscoveryVersion = 1, nextDiscoveryId = nextDiscoveryId };
             var facilityRecords = new List<SavedRememberedFacility>();
             var facilityIds = new Dictionary<RememberedFacility, int>();
             foreach (var row in result.cells)
@@ -581,7 +598,8 @@ namespace DungeonStory.World.Exploration
                 foreach (int cell in group.Cells) { var c = Coordinate(cell); members[slot++] = new SavedSurveyCell { x = c.X, y = c.Y }; }
                 var merged = new long[group.Merged.Count]; group.Merged.CopyTo(merged);
                 discoveryRecords.Add(new SavedDiscovery { id = group.Id, kind = (int)group.Kind, firstX = group.First.X, firstY = group.First.Y,
-                    read = group.Read, dismissed = group.Dismissed, notificationSent = group.Sent, mergedIds = merged, cells = members });
+                    read = group.Read, dismissed = group.Dismissed, notificationSent = group.Sent,
+                    liquidNotificationEligible = group.LiquidNotificationEligible, mergedIds = merged, cells = members });
             }
             result.discoveries = discoveryRecords.ToArray();
             return result;
@@ -625,6 +643,7 @@ namespace DungeonStory.World.Exploration
         private void RestoreDetails(ExplorationCheckpoint data, Predicate<string> definitionExists, Predicate<string> liquidKindExists)
         {
             if (data.detailVersion != 2) throw new ArgumentException("Missing or unsupported observation memory version.");
+            if (data.liquidDiscoveryVersion < 0 || data.liquidDiscoveryVersion > 1) throw new ArgumentException("Unsupported liquid discovery version.");
             if (data.facilities == null || data.discoveries == null || data.nextDiscoveryId < 1) throw new ArgumentException("Missing observation memory records.");
             var facilities = new Dictionary<int, RememberedFacility>();
             foreach (var row in data.facilities)
@@ -667,7 +686,8 @@ namespace DungeonStory.World.Exploration
             {
                 if (row == null || row.id < 1 || row.kind < 0 || row.kind > (int)DiscoveryKind.Liquid || row.cells == null || row.cells.Length == 0 ||
                     row.mergedIds == null || row.dismissed && !row.read || discoveries.ContainsKey(row.id)) throw new ArgumentException("Invalid discovery record.");
-                var group = new Discovery { Id = row.id, Kind = (DiscoveryKind)row.kind, First = new CellCoord(row.firstX, row.firstY), Read = row.read, Dismissed = row.dismissed, Sent = row.notificationSent };
+                var group = new Discovery { Id = row.id, Kind = (DiscoveryKind)row.kind, First = new CellCoord(row.firstX, row.firstY), Read = row.read, Dismissed = row.dismissed, Sent = row.notificationSent,
+                    LiquidNotificationEligible = row.liquidNotificationEligible };
                 foreach (var cell in row.cells)
                 {
                     if (cell == null || !grid.Contains(new CellCoord(cell.x, cell.y))) throw new ArgumentException("Invalid discovery coordinate.");
@@ -677,6 +697,17 @@ namespace DungeonStory.World.Exploration
                 if (!grid.Contains(group.First) || !group.Cells.Contains(Index(group.First)) || !group.Sent && group.Cells.Count >= discoveryMinimumCells)
                     throw new ArgumentException("Discovery first observation or notification state is invalid.");
                 ValidateConnected(group);
+                if (group.Kind == DiscoveryKind.Liquid)
+                {
+                    if (data.liquidDiscoveryVersion == 0)
+                    {
+                        int candidates = 0;
+                        foreach (int index in group.Cells)
+                            if (IsUndergroundWaterCandidate(memories[index], liquidDepth[index] / 256f)) candidates++;
+                        group.LiquidNotificationEligible = candidates >= discoveryMinimumCells;
+                    }
+                    if (!group.LiquidNotificationEligible) { group.Sent = true; group.Read = true; group.Dismissed = true; }
+                }
                 foreach (long alias in row.mergedIds)
                 {
                     if (alias < 1 || alias == group.Id || !group.Merged.Add(alias) || !mergedDiscoveries.TryAdd(alias, group.Id)) throw new ArgumentException("Invalid merged discovery ID.");

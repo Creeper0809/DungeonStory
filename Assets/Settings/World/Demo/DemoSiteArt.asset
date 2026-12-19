@@ -30,6 +30,7 @@ MonoBehaviour:
   openGate: {fileID: -2678942034265693381, guid: aba8074f98ef8154f84e301844210a26, type: 3}
   nativePixelsPerCell: 64
   floorWalkDepthPixels: 16
+  floorTopInsetPixels: 12
   surfaceDepthPixels: 24
   stairLandingHeightCells: 3
   backdropParallax:
@@ -48,7 +49,7 @@ MonoBehaviour:
   - {x: 0, y: 0}
   backdropScattering: []
   skyColor: {r: 0.44, g: 0.59, b: 0.71, a: 1}
-  backdropTrees: {fileID: 11400000, guid: a75c13a9e17a4e8382eaa34e08b4c2f5, type: 2}
+  backdropTrees: {fileID: 11400000, guid: bbf7ca533a91fa34393cec0346dd3e4c, type: 2}
   backdropReliefCells: 10
   backdropHillSpanCells: 48
   backdropTreeSpacingCells: 5
@@ -69,18 +70,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2f0624668fc4d949b9f1648f870295e, type: 2}
   soilPatternColumns: 2
   meadowProps:
-  - {fileID: 959132796, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: -2181125131451213649, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  - {fileID: 8091597106491429812, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
   - {fileID: -2100814445, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
   - {fileID: -1498747192, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
   - {fileID: 1745840528, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
   - {fileID: -991085756, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
-  - {fileID: 1122065894, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
-  - {fileID: 1111114664, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
-  - {fileID: -1968277936, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: 21300001, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
+  - {fileID: 21300002, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
+  - {fileID: 21300004, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
   bankProps:
-  - {fileID: 1321331327910625429, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
   - {fileID: -2181125131451213649, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
-  sceneryDensity: 0.84
+  - {fileID: 21300006, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
+  sceneryDensity: 0.66
   gateBottomPadding: 0
   backdrop:
   - {fileID: 21300000, guid: 46bc4aad6f0f1a04ca0479b899a46fcf, type: 3}

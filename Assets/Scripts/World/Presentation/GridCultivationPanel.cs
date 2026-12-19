@@ -34,6 +34,10 @@ namespace DungeonStory.World.Presentation
             state = panel.Q<Label>("cultivation-status"); message = panel.Q<Label>("cultivation-message");
             slotChecks = panel.Q("cultivation-slot-checks"); selectionState = panel.Q<Label>("cultivation-selection-status");
             selectAll = panel.Q<Button>("cultivation-select-all"); selectNone = panel.Q<Button>("cultivation-select-none");
+            HudIcons.Apply(apply, "seed", true, 16);
+            HudIcons.Apply(clear, "cancel", true, 16);
+            HudIcons.Apply(selectAll, "select-all", false, 16);
+            HudIcons.Apply(selectNone, "select-none", false, 16);
             selectAll.clicked += SelectAll; selectNone.clicked += SelectNone;
             crop.formatListItemCallback = CropLabel; crop.formatSelectedValueCallback = CropLabel;
             slot.RegisterValueChangedCallback(SelectSlot); crop.RegisterValueChangedCallback(SelectCrop); apply.clicked += Apply; clear.clicked += Clear;

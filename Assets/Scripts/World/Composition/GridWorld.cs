@@ -32,6 +32,7 @@ namespace DungeonStory.World.Runtime
 
         private readonly Calendar.WorldCalendar calendar = new(EnvironmentChannelDefinition.Temperature.Minimum, EnvironmentChannelDefinition.Temperature.Maximum);
         private EnvironmentStepInputs climateSource, climateInputs;
+        private EnvironmentStepInputs lightingExternalInputs;
         private long climateMinute = -1;
         private WeatherPattern weather;
         public WeatherReading Weather { get { var now = calendar.Read(); return now.Enabled && weather != null ? weather.Read(now.Minute, now.OutdoorTemperature) : WeatherReading.Clear; } }
@@ -194,6 +195,39 @@ namespace DungeonStory.World.Runtime
         private readonly WorldDungeonAccess dungeonAccess;
         public DungeonAccessView DungeonAccess=>dungeonAccess.Read();
         private bool ticking;
+        private bool CanIssueOrders() => !DemoEnded && !ticking && !placements.IsNotifying;
+
+        private IRaidTarget demoCore;
+        private string demoCoreDefinition;
+        private ResearchStageDefinition demoTarget;
+        public bool HasDemoGoal => demoTarget != null;
+        public bool DemoEnded => DemoLost || DemoWon;
+        public bool DemoLost { get; private set; }
+        public bool DemoWon { get; private set; }
+        public string DemoCompletionProjectId => demoTarget?.EntryProject;
+
+        public void ConfigureDemoGoal(string coreId, string definitionId, string targetStageId)
+        {
+            var target = Research.FindStage(targetStageId);
+            if (HasDemoGoal || !CanIssueOrders() || target?.EntryProject == null)
+                throw new InvalidOperationException("데모의 목표 레벨이 올바르지 않거나 이미 설정되었습니다.");
+            if (string.IsNullOrWhiteSpace(coreId) || !Facilities.TryGetSnapshot(coreId, out var facility) ||
+                facility.Definition.Id != definitionId || !FacilitySimulation.CreateRaidAccess().TryGet(coreId, out var core) || !core.HasCore)
+                throw new InvalidOperationException("시작 던전석이 없거나 시설 정의가 일치하지 않습니다.");
+            FacilitySimulation.ProtectPlacement(coreId, "시작 던전석은 철거하거나 교체할 수 없습니다.");
+            demoCore = core;
+            demoCoreDefinition = definitionId;
+            demoTarget = target;
+            ResolveDemoGoal();
+        }
+
+        private void ResolveDemoGoal()
+        {
+            if (!HasDemoGoal || DemoEnded) return;
+            if (demoCore.CoreHealth <= 0) DemoLost = true;
+            else if (Research.CurrentStage == demoTarget) DemoWon = true;
+        }
+
 
         public event Action<GridChange> Changed
         {
@@ -235,7 +269,7 @@ namespace DungeonStory.World.Runtime
         }
         public bool TryAdmitTravelCaptive(string party, string member, string prison, CellCoord arrival, out string reason)
         {
-            if (ticking || placements.IsNotifying || Campaign.Region == null || !travel.Parties.TryRead(party, out var captive) ||
+            if (!CanIssueOrders() || Campaign.Region == null || !travel.Parties.TryRead(party, out var captive) ||
                 expeditionTravel == null || captive.CaptorFaction != expeditionTravel.Faction)
             { reason = "본거지로 데려온 포로만 감옥에 인계할 수 있습니다."; return false; }
             if (!journeyCare.CanUnloadPersonalPack(member, (item, units) => workforce.CanDrop(arrival, item, units)))
@@ -394,6 +428,13 @@ namespace DungeonStory.World.Runtime
         internal void ConfigureCultivation(Cultivation.CultivationSiteDefinition[] sites) => cultivation.Configure(sites);
         public ResearchLedger Research => research.Research;
         internal void ConfigureResearch(ResearchDefinition[] definitions, string formula, ResearchProgressionDefinition progression = null) => research.Configure(definitions, formula, progression);
+        private bool HasFacilityUpgradeDefinitions()
+        {
+            foreach (var definition in Facilities.Definitions) if (definition.SupportsStageUpgrade) return true;
+            return false;
+        }
+        private bool SupportsFacilityUpgrade(string id, ResearchDefinition upgrade) => Facilities.TryGetSnapshot(id, out var station) &&
+            station.Definition.SupportsStageUpgrade && upgrade.Accepts(station.Definition.ResearchTags);
         private readonly WorldStationWork stationWork;
         private readonly ProductionStationWork productionStations;
         public DefenseSystem Defense => DefenseSimulation.Defense;
@@ -411,6 +452,21 @@ namespace DungeonStory.World.Runtime
         private readonly WorldAdmissions admissions;
         private readonly WorldEntrance worldEntrance;
         private BuilderQualifications constructionSkills = BuilderQualifications.None;
+        private FieldWorkPolicy fieldWork;
+        internal void ConfigureFieldWork(FieldWorkPolicy policy)
+        {
+            foreach (var link in Navigation.Links)
+                if (link.InstalledItem != null && !policy.Accepts(link)) throw new ArgumentException("Unknown installed tool on " + link.Id);
+            workforce.ConfigureFieldWork(policy,
+                (id, item, seconds) => residentSimulation.FieldServingCount(id, item, seconds, Facilities.MatchesItem),
+                ConsumeFieldServing, ApplyFoodExposures, link => policy.Accepts(link) && simulation.TryAddTraversalLink(link, out _),
+                (id, item) => residentSimulation.RecordStationCompletion(id, "설치 완료 · " + furnishingItemName(item)));
+            fieldWork = policy;
+        }
+
+        private bool ConsumeFieldServing(string actor, string item, Func<bool> consume, out double seconds) =>
+            residentSimulation.TryConsumeFieldServing(actor, item, Facilities.MatchesItem, consume, out seconds);
+
         internal void ConfigureConstructionSkills(BuilderQualifications skills) => constructionSkills = skills;
         private Navigation.TraversalPolicy defaultWorkerTraversal;
         internal void ConfigureDefaultTraversal(Navigation.TraversalPolicy policy)
@@ -482,6 +538,18 @@ namespace DungeonStory.World.Runtime
             public double CheckoutRate(string cashierId) => world.WorkPerformanceRate(cashierId, world.actions.Checkout) * world.EquipmentReceptionFactor(cashierId);
             public double SpendingFraction(string patronId) => world.performance.Rate(patronId, world.actions.Spending);
         }
+        public bool TryReadHomeResident(string id, out CellCoord cell, out Residents.ResidentSnapshot resident)
+        {
+            cell = default;
+            resident = default;
+            if (id == null || !actors.TryFind(id, out var actor) || actor.IsVisiting || actor.OnExpedition ||
+                actor.CapturedAway || battlefields.IsDeployed(id) || !Residents.TryRead(id, out resident)) return false;
+            cell = actor.Cell;
+            return true;
+        }
+
+        // Live impact only. Restoring a body or reading its wounds must not replay hits.
+        public event Action<string, CellCoord> ResidentHit;
         public Residents.ResidentBodySystem Bodies => actors.Bodies;
         public Residents.ICharacterAppearance Appearance => actors.Appearance;
         private static Residents.CharacterOriginProfile OriginForSpecies(string species) => species == null ? null :
@@ -530,8 +598,11 @@ namespace DungeonStory.World.Runtime
             CellBoundary IBoundaryConstructionSpace.ReadBoundary(BoundaryCoord edge) => world.Grid.GetBoundary(edge);
             CellCoord IBoundaryConstructionSpace.SiteCell(BoundaryCoord edge) => new(
                 Math.Min(edge.X, world.Grid.Width - 1), Math.Min(edge.Y, world.Grid.Height - 1));
-            bool IBoundaryConstructionSpace.CanChangeBoundaries(IReadOnlyList<BoundaryEdit> edits, out GridFailure failure) =>
-                world.Grid.CanChangeBoundaries(edits, out failure);
+            bool IBoundaryConstructionSpace.CanChangeBoundaries(IReadOnlyList<BoundaryEdit> edits, out GridFailure failure)
+            {
+                if (world.DemoEnded) { failure = GridFailure.InvalidRequest; return false; }
+                return world.Grid.CanChangeBoundaries(edits, out failure);
+            }
             bool IBoundaryConstructionSpace.TryChangeBoundary(BoundaryCoord edge, CellBoundary boundary, out GridFailure failure)
             {
                 return world.TryChangeBoundary(edge, boundary, out _, out failure);
@@ -586,6 +657,7 @@ namespace DungeonStory.World.Runtime
                 TryPlaceFootprint(request, out change, out failure, allowResourceClearance);
             private bool CanPlace(PlacementRequest request, out GridFailure failure, bool allowResourceClearance = false)
             {
+                if (world.DemoEnded) { failure = GridFailure.InvalidRequest; return false; }
                 if (!world.Grid.CanPlace(request, out failure)) return false;
                 // Match the traversal wet-surface threshold; small precipitation films do not occupy the build surface.
                 if (!request.AllowsWaterPlacement && world.liquids != null)
@@ -633,7 +705,7 @@ namespace DungeonStory.World.Runtime
             fireResponse = new BodyCoolingResponse(this);
             if (restoredFactories != null) moduleFactories.AddRange(restoredFactories);
             var space = new SpaceAccess(this);
-            research = new ResearchSimulation(() => !ticking && !placements.IsNotifying,
+            research = new ResearchSimulation(CanIssueOrders,
                 () => Facilities.ResearchStationCount, index =>
                 {
                     var station = Facilities.ReadResearchStation(index);
@@ -641,7 +713,8 @@ namespace DungeonStory.World.Runtime
                 }, WorkPerformanceRate, performance.Credit, (id, label) => residentSimulation.RecordResearchCompletion(id, label),
                 (id, seconds) => Facilities.ReportResearchWork(id, seconds),
                 materials: new ResearchMaterials(() => workforce.CreateActivitySupplies(_ => false)),
-                delivery: new ResearchMaterialDelivery(() => FacilitySimulation));
+                delivery: new ResearchMaterialDelivery(() => FacilitySimulation),
+                hasUpgradeDefinitions: HasFacilityUpgradeDefinitions, supportsUpgrade: SupportsFacilityUpgrade);
             FacilitySimulation = new FacilitySimulation(space, id => residentSimulation.ControlsServiceAccess(id) || admissions.IsPresent(id) || (id != null && PatronVisits.IsKnown(id)), CanOperate,
                 research.IsFacilityUnlocked, research.IsRecipeUnlocked, bindStorage: preservation.BindHome,
                 productionWorkerExists: id => Residents.TryRead(id,out _));
@@ -651,7 +724,7 @@ namespace DungeonStory.World.Runtime
             }, id => fire.Remove(id), (id, exposure) => fire.Ignition.TryExpose(id, exposure));
             cultivation = new Cultivation.CultivationSimulation(
                 FacilitySimulation.CreateCultivationAccess((id, definition) => cultivation.Install(id, definition), id => cultivation.Remove(id), () => workforce.GroundProduction),
-                new CultivationConditions(Environment.Query, Grid, () => Weather, () => surfacePrecipitation?.Definition), () => !ticking && !placements.IsNotifying,
+                new CultivationConditions(Environment.Query, Grid, () => Weather, () => surfacePrecipitation?.Definition), CanIssueOrders,
                 WorkPerformanceRate, performance.Credit, (resident, job, crop, cell) => residentSimulation.RecordStationCompletion(resident,
                     (job switch { "Sow" => "파종", "Water" => "관수", "Harvest" => "수확",
                         _ => throw new InvalidOperationException("Unlabelled cultivation job: " + job) }) + " · " + crop), id => research.Research.HasKnowledge(id));
@@ -664,7 +737,7 @@ namespace DungeonStory.World.Runtime
                 workforce.CreateActivitySupplies(id => fireWork.HoldsAssignment(id)),
                 (id, target) => residentSimulation.RecordStationCompletion(id, "진화 · " + target));
             equipment = new DungeonStory.World.Equipment.EquipmentRuntime(individualItems, actors.Bodies, EquipmentBag,
-                () => !ticking && !placements.IsNotifying, RecordEquipmentOutcome,
+                CanIssueOrders, RecordEquipmentOutcome,
                 (id, item) => item.Container == EquipmentBag(id) || FacilitySimulation.TryResolveIndividualPickup(item.Container, out _) ||
                     Inventory.ItemInstances.TryReadLooseLocation(item.Container, out var site, out int x, out int y) && site == WorldSites.Local && Grid.Contains(new CellCoord(x,y)),
                 workforce.ContainsWorker, CarryingCapacityFactor);
@@ -673,16 +746,18 @@ namespace DungeonStory.World.Runtime
             equipment.BindOutfitContext(id => new DungeonStory.World.Equipment.EquipmentOutfitContext(
                 Defense.RaidInProgress || directedOrders?.IsDrafted(id) == true,
                 calendar.Read().OutdoorTemperature + Weather.TemperatureOffset));
-            equipment.BindWeapons(new WorldWeaponCombat(actors, performance, individualItems, equipment, RecordEquipmentOutcome,
+            var weaponCombat = new WorldWeaponCombat(actors, performance, individualItems, equipment, RecordEquipmentOutcome,
                 (id, context) => { if(PullHomeCombatant(id,context))return; if (!battlefields.TryPull(context.Site, id, new CellCoord(context.FromX, context.FromY))) expeditions.TryPull(context.Site, id, new CellCoord(context.FromX, context.FromY)); }, () => combatFormulas, ObserveHomeWeapon,
-                ReadSiegeCombatant, DamageSiegeCombatant));
+                ReadSiegeCombatant, DamageSiegeCombatant);
+            equipment.BindWeapons(weaponCombat);
+            Construction.Ground.BindHunting(Grid, new WildlifeCombat(this, weaponCombat));
             actors.BindProtection(equipment.Protection);
             placements = new SettlementPlacements(simulation, Construction, FacilitySimulation, id => custody.IsOccupied(id) || research.OccupiesStation(id), UnityEngine.Debug.LogException);
             FacilitySimulation.BindMaintenanceOccupancy(placements.HasActiveUse);
             doorPassages = new DoorPassages(Grid, (edge,value) => TryChangeBoundary(edge,value,out _,out _));
             Changed += doorPassages.OnChanged;
             custody = new CustodySimulation(new CustodyAccess(FacilitySimulation.TryGetPrison, workforce), Grid, Navigation,
-                id => residentSimulation.CanTakeEscort(id), () => !ticking && !placements.IsNotifying, () => Environment.Revision,
+                id => residentSimulation.CanTakeEscort(id), CanIssueOrders, () => Environment.Revision,
                 id => actors.TryFind(id, out var actor) || actors.TryFindRemote(id, out actor) ? actor.Walking : 0,
                 id => (actors.TryFind(id, out var actor) || actors.TryFindRemote(id, out actor)) && actor.IsDowned,
                 id => !Bodies.TryReadVitals(id, out var vitals) || vitals.IsConscious,
@@ -710,7 +785,7 @@ namespace DungeonStory.World.Runtime
                 id => Construction.Workforce.TryReadTraversalPolicy(id, out var policy) ? policy : null);
             ShopSimulation.ConfigureAdmission(()=>!dungeonAccess.Read().IsBlocked);
             ShopSimulation.BindIndividualItems(individualItems);
-            information = new InformationOffice(() => !ticking && !placements.IsNotifying,
+            information = new InformationOffice(CanIssueOrders,
                 (resident, detail) => residentSimulation.RecordInformationOutcome(resident, detail));
             stationWork = new WorldStationWork(
                 new WorldStationWork.Provider(information, information.HoldsAssignment),
@@ -744,7 +819,12 @@ namespace DungeonStory.World.Runtime
                     !actors.TryExposeToPathogen(recipient, pathogen, dose)) throw new InvalidOperationException("Missing hygiene infection owner: " + recipient);
             };
             actors.CombatContact += id =>
-            { if (actors.TryFind(id, out var person)) residentSimulation.ReportHygieneContact(id, DungeonStory.World.Residents.HygieneContact.Combat, person.Cell); };
+            {
+                if (!actors.TryFind(id, out var person)) return;
+                residentSimulation.ReportHygieneContact(id, DungeonStory.World.Residents.HygieneContact.Combat, person.Cell);
+                if (ResidentHit != null && TryReadHomeResident(id, out var cell, out _))
+                    ResidentHit.Invoke(id, cell);
+            };
             BindPersonalFurnishings();
             actors.Bodies.AutonomyChanged += residentSimulation.OnAutonomyChanged;
             actors.BindHealthProgress(performance.Rate, (id, detail) =>
@@ -754,11 +834,14 @@ namespace DungeonStory.World.Runtime
                 Environment.Query.TryGetValue(channel, cell, out float concentration) ? concentration : 0);
             medical = new MedicalSimulation(workforce.MedicalWorkforce, FacilitySimulation.Care, residentSimulation, actors, performance.Rate, residentSimulation.RecordHealthOutcome, performance.Credit,
                 id => Captivity.TryRead(id, out var captive) && !captive.InTransit, residentSimulation.CanTakeEscort,
-                () => !ticking && !placements.IsNotifying, individualItems, CarryingCapacityFactor);
+                CanIssueOrders, individualItems, CarryingCapacityFactor);
             workforce.BindWorkRates(id => residentSimulation.WorkRate(id, ResidentsTask.Resupply),
                 CarryingCapacityFactor, WorkPerformanceRate, performance.Credit);
             medical.BindHygiene(residentSimulation.TryPrepareTreatmentHands, residentSimulation.RecordTreatmentHygiene);
             medical.BindFoodSafety(ApplyFoodExposures);
+            workforce.BindSurfaceWater(cell => liquids?.Query.DepthAt(cell) ?? 0,
+                cell => naturalDrinkingFluid != null && liquids?.Query.FluidAt(cell) == naturalDrinkingFluid);
+            FacilitySimulation.BindWaterBank(Construction.Ground.IsBank);
             workforce.Harvested += residentSimulation.RecordHarvest;
             FacilitySimulation.ProductionCompleted += (actor, facility, item, units) =>
             {
@@ -795,18 +878,18 @@ namespace DungeonStory.World.Runtime
                     throw new InvalidOperationException("Cannot release completed battlefield: " + reason);
             };
             expeditions = new ExpeditionSimulation(new ExpeditionRoster(workforce, residentSimulation, medical, stationWork, actors, battlefields.IsDeployed, equipment.Armament, equipment.WeaponUse),
-                () => !ticking && !placements.IsNotifying, new FortressCharacters(actors, residentSimulation, admissions, Facilities.MatchesItem, equipment.Armament, equipment.WeaponUse, EnsurePersonalPossessions, OriginForSpecies), travel, preservation.BindTemperature,
+                CanIssueOrders, new FortressCharacters(actors, residentSimulation, admissions, Facilities.MatchesItem, equipment.Armament, equipment.WeaponUse, EnsurePersonalPossessions, OriginForSpecies), travel, preservation.BindTemperature,
                 new FortRecruitmentArmory(individualItems, actors, residentSimulation, equipment, EnsurePersonalPossessions, Facilities.RequiresIdentity, CarryingCapacityFactor, OriginForSpecies));
             expeditions.BindSupplyTransport(new FortSupplyTransport(individualItems, journeyPopulation, travel.Parties, EnsurePersonalPossessions, CarryingCapacityFactor));
             transmission = new Epidemiology.ContactTransmission(new WorldContacts(actors, Grid, Campaign, battlefields, travel.Parties));
             outfitting = new ExpeditionOutfitting(Campaign, new ExpeditionProvisions(workforce, FacilitySimulation,
-                cell => Grid.Contains(cell) && Navigation.CanOccupy(cell, defaultActorTraversal)), () => !ticking && !placements.IsNotifying, preservation.BindHome);
+                cell => Grid.Contains(cell) && Navigation.CanOccupy(cell, defaultActorTraversal)), CanIssueOrders, preservation.BindHome);
             journeyCare = new JourneyCare.JourneyCare(travel.Parties,
                 new JourneyCareCharacters(actors, residentSimulation, workforce, medical.Operations, battlefields.IsDeployed, Facilities.MatchesItem, performance.Rate,
                     id => performance.Rate(id, actions.Carrying), ApplyFoodExposures),
-                ((IConstructionItemRules)FacilitySimulation).GetItemMassGrams, item => Facilities.AcceptsCountedItem(item) || Facilities.RequiresIdentity(item), () => !ticking && !placements.IsNotifying, preservation.BindTravelBag);
+                ((IConstructionItemRules)FacilitySimulation).GetItemMassGrams, item => Facilities.AcceptsCountedItem(item) || Facilities.RequiresIdentity(item), CanIssueOrders, preservation.BindTravelBag);
             journeyCare.BindIndividualItems(individualItems, id => actors.TryFind(id, out var actor) ? (WorldSites.Local, actor.Cell.X, actor.Cell.Y) : ((string, int, int)?)null);
-            caravans = new CaravanTrading(workforce.Shipments, () => Shops.Revenue, () => !ticking && !placements.IsNotifying,
+            caravans = new CaravanTrading(workforce.Shipments, () => Shops.Revenue, CanIssueOrders,
                 () => Defense.RaidInProgress, cell => Grid.Contains(cell) && Navigation.CanOccupy(cell, defaultActorTraversal),
                 (cell, item, units) => Navigation.CanOccupy(cell, defaultActorTraversal) && workforce.CanDrop(cell, item, units),
                 Construction.Ground.TryDrop, preservation.BindMoving,
@@ -898,7 +981,7 @@ namespace DungeonStory.World.Runtime
             CanChangeAdmissions(out reason) && admissions.Convert(id, out reason);
         private bool CanChangeAdmissions(out string reason)
         {
-            reason = ticking || placements.IsNotifying ? "The world is processing another action." : null;
+            reason = DemoEnded ? "이미 끝난 데모입니다." : ticking || placements.IsNotifying ? "The world is processing another action." : null;
             return reason == null;
         }
         public bool TrySpawnActor(string id, CellCoord cell, string bodyPlanId = null, TraversalPolicy traversal = null)
@@ -930,9 +1013,15 @@ namespace DungeonStory.World.Runtime
         // 공간 변경 API 영역
         //////////////////////////////
         public bool TryPlace(PlacementRequest request, out GridChange change, out GridFailure failure)
-            => placements.TryPlace(request, out change, out failure);
+        {
+            if (DemoEnded) { change = default; failure = GridFailure.InvalidRequest; return false; }
+            return placements.TryPlace(request, out change, out failure);
+        }
         public bool TryRemove(string id, out GridChange change, out GridFailure failure)
-            => placements.TryRemove(id, out change, out failure);
+        {
+            if (DemoEnded) { change = default; failure = GridFailure.InvalidRequest; return false; }
+            return placements.TryRemove(id, out change, out failure);
+        }
         private void AdvanceDoorPassages(double seconds)
         {
             if(!doorPassages.HasOpenDoors)return;
@@ -950,6 +1039,7 @@ namespace DungeonStory.World.Runtime
 
         public bool TrySetDoorAdmission(BoundaryCoord edge, DoorAdmission admission, out string reason)
         {
+            if (DemoEnded) { reason = "이미 끝난 데모입니다."; return false; }
             reason = null;
             if (admission == null || edge.Axis != BoundaryAxis.Vertical || edge.X < 0 || edge.X > Grid.Width || edge.Y < 0 || edge.Y >= Grid.Height) { reason = "문을 선택하세요."; return false; }
             var door = Grid.GetBoundary(edge);
@@ -968,6 +1058,7 @@ namespace DungeonStory.World.Runtime
             => TryChangeBoundaries(new[]{new BoundaryEdit(edge,value)},out change,out failure);
         public bool TryChangeBoundaries(IReadOnlyList<BoundaryEdit> edits, out GridChange change, out GridFailure failure)
         {
+            if (DemoEnded) { change = default; failure = GridFailure.InvalidRequest; return false; }
             var closing = new BoundaryBodyQuery(Grid, edits);
             if (!closing.IsEmpty && BoundariesIntersectBody(closing))
             { change = default; failure = GridFailure.Occupied; return false; }
@@ -978,7 +1069,9 @@ namespace DungeonStory.World.Runtime
         {
             foreach(var worker in Construction.Workforce.WorkerSnapshots)
             {
-                if(worker.ExternalDispatch || !Construction.Workforce.TryReadTraversalPolicy(worker.Id,out var policy))continue;
+                // Routine and manual dispatch still have a body here. The workforce
+                // lookup already excludes members who are away or in captivity.
+                if(!Construction.Workforce.TryReadTraversalPolicy(worker.Id,out var policy) || battlefields.IsDeployed(worker.Id))continue;
                 if(Construction.Workforce.TryReadMotion(worker.Id,out var motion)&&motion.Active)
                 {
                     if(query.IntersectsBody(motion.X,motion.Y,policy.StandingHeightCells))return true;
@@ -1006,6 +1099,7 @@ namespace DungeonStory.World.Runtime
 
         public Persistence.GridWorldSaveData CaptureCheckpoint(bool forSceneReload)
         {
+            if (DemoEnded) throw new InvalidOperationException("종료한 데모는 저장할 수 없습니다.");
             if (forSceneReload && hasInstanceOnlyModules) throw new InvalidOperationException(MissingModuleFactory);
             if (ticking) throw new InvalidOperationException("A checkpoint requires a completed world tick.");
             transmission.Flush();
@@ -1042,7 +1136,16 @@ namespace DungeonStory.World.Runtime
                 return candidate.Checkpoint();
             }, out failure,boundaryProfiles);
             candidate?.preservation.EndRestore();
-            if (success) candidate.RefreshExploration();
+            if (success && scene?.HasDemoGoal == true)
+            {
+                try { candidate.ConfigureDemoGoal(scene.demoCore.Id, scene.demoCoreDefinition, scene.demoTarget.Id); }
+                catch (InvalidOperationException e) { restored = null; failure = e.Message; return false; }
+            }
+            if (success)
+            {
+                if (scene?.lightingExternalInputs != null) candidate.RefreshLighting(scene.lightingExternalInputs);
+                else candidate.RefreshExploration();
+            }
             restored = success ? candidate : null;
             return success;
         }
@@ -1059,6 +1162,7 @@ namespace DungeonStory.World.Runtime
         {
             if (!double.IsFinite(gameDelta) || gameDelta < 0) throw new ArgumentOutOfRangeException(nameof(gameDelta));
             if (inputs == null) throw new ArgumentNullException(nameof(inputs));
+            if (DemoEnded) return;
             double pending = PendingFrameSeconds + gameDelta;
             if (!double.IsFinite(pending)) throw new ArgumentOutOfRangeException(nameof(gameDelta));
             if (gameDelta == 0) { Tick(0, inputs); return; }
@@ -1069,7 +1173,8 @@ namespace DungeonStory.World.Runtime
             try
             {
                 Tick(step, inputs);
-                PendingFrameSeconds = Math.Max(0, pending - step);
+                PendingFrameSeconds = DemoEnded ? 0 : Math.Max(0, pending - step);
+                if (DemoEnded) return;
                 // Leave the frame containing physiology/work completion free of new AI searches.
                 if (!workBoundary && residentSimulation.HasPendingDecisions)
                 {
@@ -1093,6 +1198,7 @@ namespace DungeonStory.World.Runtime
             if (!double.IsFinite(gameDelta) || gameDelta < 0) throw new ArgumentOutOfRangeException(nameof(gameDelta));
             if (inputs == null) throw new ArgumentNullException(nameof(inputs));
             if (ticking) throw new InvalidOperationException("A world tick is already in progress.");
+            if (DemoEnded) return;
             calendar.ValidateAdvance(gameDelta);
             var baseInputs = inputs;
             bool hasCalendar = Calendar.Enabled;
@@ -1100,6 +1206,7 @@ namespace DungeonStory.World.Runtime
             if ((expeditions.RequiresAdvance || travel.HasParties || Campaign.Phase != ExpeditionPhase.Home || actors.HasPresentBodies || workforce.HasActors || Facilities.Snapshots.Count > 0 || Defense.RaidInProgress || DefenseSimulation.HasPendingLoot || ShopSimulation.HasPendingReturns || Shops.Customers.Count > 0) && gameDelta > WorkStepSeconds &&
                 ((gameDelta - WorkStepSeconds) - WorkStepSeconds == gameDelta - WorkStepSeconds))
                 throw new ArgumentOutOfRangeException(nameof(gameDelta), "Work steps cannot advance this elapsed time.");
+            lightingExternalInputs = baseInputs;
             ticking = true;
             bool completedTick = false;
             try
@@ -1112,7 +1219,7 @@ namespace DungeonStory.World.Runtime
                     residentSimulation.ContinueDecisions(int.MaxValue);
                     FinishPhaseTiming(WorkPhase.Residents);
                 }
-                bool interleaveEnvironment = liquids != null || travel.HasParties || Campaign.Phase != ExpeditionPhase.Home || workforce.HasActors || FacilitySimulation.HasContinuousOperations || actors.HasPresentBodies;
+                bool interleaveEnvironment = HasDemoGoal || liquids != null || travel.HasParties || Campaign.Phase != ExpeditionPhase.Home || workforce.HasActors || FacilitySimulation.HasContinuousOperations || actors.HasPresentBodies;
                 if (!interleaveEnvironment)
                 {
                     // Passive facilities can advance independently of the environment.
@@ -1210,6 +1317,7 @@ namespace DungeonStory.World.Runtime
                     DefenseSimulation.BeginMovementTick(WorkStepSeconds);
                     workforce.Advance(WorkStepSeconds);
                     Construction.Ground.SettleUnsupported(Grid);
+                    workforce.AdvanceSurface(Grid, WorkStepSeconds, Facilities.SimulatedSeconds);
                     FinishPhaseTiming(WorkPhase.Construction);
                     RefreshExploration(measureLight: true);
                     FinishPhaseTiming(WorkPhase.Exploration);
@@ -1249,6 +1357,11 @@ namespace DungeonStory.World.Runtime
                     medical.Advance(WorkStepSeconds);
                     if (actors.Bodies.HasContactPathogens) transmission.Tick(WorkStepSeconds);
                     FinishPhaseTiming(WorkPhase.Medicine);
+                    if (HasDemoGoal)
+                    {
+                        ResolveDemoGoal();
+                        if (DemoEnded) { gameDelta -= remaining; break; }
+                    }
                 }
                 while (remaining > 0);
                 completedTick = true;
@@ -1312,6 +1425,9 @@ namespace DungeonStory.World.Runtime
             candidate.Navigation.BindLedgeMotion(Navigation.LedgeMotion);
             residentSimulation.CopyDefinitionTo(candidate.residentSimulation);
             candidate.furnishingItemName = furnishingItemName;
+            if (fieldWork != null) candidate.ConfigureFieldWork(fieldWork);
+            else foreach (var link in candidate.Navigation.Links)
+                if (link.InstalledItem != null) throw new ArgumentException("Missing field equipment configuration for " + link.Id);
             quests.CopyDefinitionsTo(candidate.quests);
             customs.CopyDefinitionsTo(candidate.customs);
             candidate.ConfigureJourneyCare(new List<JourneyCare.JourneyCareDefinition>(JourneyCare.Definitions).ToArray());
@@ -1323,10 +1439,21 @@ namespace DungeonStory.World.Runtime
             candidate.ConfigureIncomingRoutes(raidOrigin, caravanRoutes);
             if(includeStrategicCampaign && strategicDefinition!=null)candidate.ConfigureStrategicCampaign(strategicDefinition,enableRaidPacing);
         }
-        public bool TryAddTraversalLink(TraversalLink link, out GridFailure failure) => simulation.TryAddTraversalLink(link, out failure);
+        public bool TryAddTraversalLink(TraversalLink link, out GridFailure failure)
+        {
+            if (link?.InstalledItem != null) { failure = GridFailure.InvalidRequest; return false; }
+            return simulation.TryAddTraversalLink(link, out failure);
+        }
         public bool TryRemoveTraversalLink(string id, out GridFailure failure)
         {
+            TraversalLink deployed = null;
+            foreach (var link in Navigation.Links)
+                if (link.Id == id && link.InstalledItem != null) { deployed = link; break; }
+            if (deployed != null && !workforce.CanDrop(deployed.From, deployed.InstalledItem, 1))
+            { failure = GridFailure.Occupied; return false; }
             if(!simulation.TryRemoveTraversalLink(id,out failure))return false;
+            if (deployed != null && !Construction.Ground.TryDrop(deployed.From, deployed.InstalledItem, 1))
+                throw new InvalidOperationException("Cannot recover installed climbing equipment: " + id);
             ObserveRemovedSiegeLink(id);
             Construction.Workforce.DetachRemovedTraversalLink(id);
             Defense.DetachRemovedTraversalLink(id);

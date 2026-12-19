@@ -12,6 +12,9 @@ namespace DungeonStory.World.Research
         private readonly Func<string, ResearchDefinition, bool> supports;
         private readonly Func<ResearchDefinition, string> findStation;
         private readonly ResearchProgressionDefinition progression;
+        private readonly bool facilityUpgrades;
+        private readonly Func<string, ResearchDefinition, bool> supportsUpgrade;
+        private readonly Func<ResearchDefinition, string> findUpgradeStation;
         private readonly Dictionary<string, ResearchProject> projects = new(StringComparer.Ordinal);
         private readonly Dictionary<string, List<ResearchProject>> facilityGrants = new(StringComparer.Ordinal);
         private readonly Dictionary<(string, string), List<ResearchProject>> recipeGrants = new();
@@ -31,11 +34,13 @@ namespace DungeonStory.World.Research
 
         internal ResearchLedger(IReadOnlyList<ResearchDefinition> definitions, Func<bool> canEdit, IResearchMaterials materials,
             ResearchProgressionDefinition progression = null, IResearchMaterialDelivery delivery = null,
-            Func<string, ResearchDefinition, bool> supports = null, Func<ResearchDefinition, string> findStation = null)
+            Func<string, ResearchDefinition, bool> supports = null, Func<ResearchDefinition, string> findStation = null,
+            bool facilityUpgrades = false, Func<string, ResearchDefinition, bool> supportsUpgrade = null, Func<ResearchDefinition, string> findUpgradeStation = null)
         {
             this.canEdit = canEdit;
             this.materials = materials;
             this.progression = progression; this.delivery = delivery; this.supports = supports; this.findStation = findStation;
+            this.facilityUpgrades = facilityUpgrades; this.supportsUpgrade = supportsUpgrade; this.findUpgradeStation = findUpgradeStation;
             var catalog = new List<ResearchDefinition>(definitions);
             Projects = catalog.AsReadOnly();
             CompletionLog = completions.AsReadOnly();
@@ -80,6 +85,14 @@ namespace DungeonStory.World.Research
             !recipeGrants.TryGetValue((facility, recipe), out var grants) || HasGrant(grants);
         private ResearchStageDefinition currentStage;
         private int stageRevision = -1;
+        public ResearchStageDefinition FindStage(string id)
+        {
+            if (progression != null)
+                foreach (var stage in progression.Stages)
+                    if (stage.Id == id) return stage;
+            return null;
+        }
+
         public ResearchStageDefinition CurrentStage
         {
             get
@@ -91,6 +104,50 @@ namespace DungeonStory.World.Research
                 stageRevision = KnowledgeRevision; currentStage = current; return current;
             }
         }
+
+        public ResearchStageDefinition FindUpgradeStage(string projectId)
+        {
+            if (projectId == null || progression == null) return null;
+            for (int i = 0; i < progression.Stages.Count; i++)
+                if (progression.Stages[i].EntryProject == projectId) return progression.Stages[i];
+            return null;
+        }
+
+        public bool IsUpgrade(string id) => facilityUpgrades && FindUpgradeStage(id) != null;
+        public ResearchStageDefinition NextUpgrade
+        {
+            get
+            {
+                if (!facilityUpgrades || progression == null) return null;
+                var current = CurrentStage;
+                for (int i = 1; i < progression.Stages.Count; i++)
+                    if (progression.Stages[i].Previous == current?.Id) return progression.Stages[i];
+                return null;
+            }
+        }
+        public bool CanUpgradeAt(string id, string station, out string reason)
+        {
+            if (!IsUpgrade(id) || NextUpgrade?.EntryProject != id)
+            { reason = "현재 레벨에서 선택할 수 없는 업그레이드입니다."; return false; }
+            if (station == null || supportsUpgrade?.Invoke(station, projects[id].Definition) != true)
+            { reason = "업그레이드할 수 있는 건물을 선택하세요."; return false; }
+            return CanQueueCore(id, station, out reason);
+        }
+        public bool TryUpgradeAt(string id, string station, out string reason) =>
+            CanUpgradeAt(id, station, out reason) && QueueAt(id, station, true, out reason);
+        public bool TryCancelUpgrade(string id, string station, out string reason)
+        {
+            if (!canEdit()) { reason = "월드가 처리 중입니다."; return false; }
+            if (!IsUpgrade(id) || !projects.TryGetValue(id, out var project) || !project.Queued ||
+                station == null || project.MaterialStation != station)
+            { reason = "이 건물에서 진행 중인 업그레이드가 없습니다."; return false; }
+            Dequeue(project); reason = null; return true;
+        }
+        internal bool SupportsWorkAt(ResearchProject project, string station) =>
+            supports?.Invoke(station, project.Definition) == true && MatchesUpgradeTarget(project, station);
+
+        internal bool MatchesUpgradeTarget(ResearchProject project, string station) =>
+            !IsUpgrade(project.Definition.Id) || project.MaterialStation == station && supportsUpgrade?.Invoke(station, project.Definition) == true;
 
         public bool TryGrantUnlock(string source, string researchId, out string reason)
         {
@@ -129,14 +186,23 @@ namespace DungeonStory.World.Research
         }
 
         public bool CanQueue(string id, out string reason) => CanQueueAt(id, null, out reason);
-        public bool SupportsStation(string id, string station) => id != null && projects.TryGetValue(id, out var project) && supports?.Invoke(station, project.Definition) == true;
+        public bool SupportsStation(string id, string station) => !IsUpgrade(id) && id != null && projects.TryGetValue(id, out var project) && supports?.Invoke(station, project.Definition) == true;
         public bool CanQueueAt(string id, string station, out string reason)
+        {
+            if (IsUpgrade(id)) { reason = "해당 건물을 선택하고 업그레이드를 누르세요."; return false; }
+            return CanQueueCore(id, station, out reason);
+        }
+        private bool CanQueueCore(string id, string station, out string reason)
         {
             if (!canEdit()) reason = "월드가 처리 중입니다.";
             else if (id == null || !projects.TryGetValue(id, out var project)) reason = "등록되지 않은 연구입니다.";
             else if (project.Completed || project.Queued) reason = "이미 완료했거나 대기 중인 연구입니다.";
             else if (project.QueueSequence == long.MaxValue) reason = "연구 대기열 세대 한도에 도달했습니다.";
-            else if (!StageAvailable(project)) reason = "이전 시대 승급을 완료해야 합니다.";
+            else if (!StageAvailable(project))
+            {
+                var required = FindUpgradeStage(project.Definition.RequiredStageProject);
+                reason = required != null ? $"{required.Label}에 도달해야 합니다." : "선행 연구를 완료하세요.";
+            }
             else if (!PrerequisitesMet(project)) reason = "선행 연구를 먼저 완료해야 합니다.";
             else if (station != null && supports?.Invoke(station, project.Definition) != true) reason = "이 연구를 수행할 수 있는 연구대가 아닙니다.";
             else if (!project.MaterialSubmitted && project.Definition.Materials.Count > 0 && project.Definition.Submission == ResearchMaterialSubmission.AtStation)
@@ -159,6 +225,10 @@ namespace DungeonStory.World.Research
         public bool TryQueueAt(string id, string station, out string reason)
         {
             if (!CanQueueAt(id, station, out reason)) return false;
+            return QueueAt(id, station, false, out reason);
+        }
+        private bool QueueAt(string id, string station, bool upgrade, out string reason)
+        {
             var project = projects[id];
             if (project.QueueSequence == long.MaxValue)
             {
@@ -182,26 +252,43 @@ namespace DungeonStory.World.Research
             string materialStation = !project.MaterialSubmitted && project.Definition.Materials.Count > 0 && project.Definition.Submission == ResearchMaterialSubmission.AtStation
                 ? station ?? findStation(project.Definition) : null;
             Enqueue(project);
+            if (upgrade) project.MaterialStation = station;
             if (!project.MaterialSubmitted && project.Definition.Materials.Count > 0 && project.Definition.Submission == ResearchMaterialSubmission.AtStation)
             {
                 project.MaterialStation = materialStation;
                 delivery.Require(project.MaterialOwner, materialStation, project.Definition.Materials);
             }
-            return true;
+            reason = null; return true;
         }
 
         internal bool MaterialsReady(ResearchProject project, string station, bool submit)
         {
+            if (IsUpgrade(project.Definition.Id) && project.MaterialStation != station) return false;
             if (project.MaterialSubmitted || project.Definition.Materials.Count == 0) return true;
             if (project.Definition.Submission != ResearchMaterialSubmission.AtStation || project.MaterialStation != station || delivery == null) return false;
             if (!submit) return delivery.CanSubmit(station, project.Definition.Materials, out _);
             if (!delivery.TrySubmit(project.MaterialOwner, station, project.Definition.Materials, out _)) return false;
-            project.MaterialSubmitted = true; delivery.Release(project.MaterialOwner, station); project.MaterialStation = null; Revision++; return true;
+            project.MaterialSubmitted = true; delivery.Release(project.MaterialOwner, station);
+            if (!IsUpgrade(project.Definition.Id)) project.MaterialStation = null;
+            Revision++; return true;
         }
-        internal void RestorePreparation(string id, string station)
+        internal void RestorePreparation(string id, string station, string workingStation = null)
         {
             var project = Require(id);
             if (string.IsNullOrEmpty(station)) station = null;
+            if (IsUpgrade(id) && project.Queued)
+            {
+                // Older submitted upgrades did not retain their source after releasing a worker.
+                station ??= string.IsNullOrEmpty(workingStation) ? findUpgradeStation?.Invoke(project.Definition) : workingStation;
+                if (station == null || NextUpgrade?.EntryProject != id || supportsUpgrade?.Invoke(station, project.Definition) != true)
+                    throw new ArgumentException("Saved upgrade has no unique compatible building: " + id);
+                if (!project.MaterialSubmitted && project.Definition.Materials.Count > 0 &&
+                    project.Definition.Submission == ResearchMaterialSubmission.AtStation &&
+                    (delivery == null || !delivery.CanPrepare(project.MaterialOwner, station, project.Definition.Materials, out _)))
+                    throw new ArgumentException("Invalid saved upgrade material station: " + id);
+                project.MaterialStation = station;
+                return;
+            }
             bool requiresStation = project.Queued && !project.MaterialSubmitted && project.Definition.Materials.Count > 0 && project.Definition.Submission == ResearchMaterialSubmission.AtStation;
             if (station == null && !requiresStation) return;
             if (!project.Queued || project.MaterialSubmitted || project.Definition.Materials.Count == 0 || project.Definition.Submission != ResearchMaterialSubmission.AtStation || supports?.Invoke(station, project.Definition) != true ||
@@ -212,14 +299,16 @@ namespace DungeonStory.World.Research
         internal void BindMaterialRequests()
         {
             foreach (var project in Pending)
-                if (project.MaterialStation != null) delivery.Require(project.MaterialOwner, project.MaterialStation, project.Definition.Materials);
+                if (project.MaterialStation != null && !project.MaterialSubmitted && project.Definition.Materials.Count > 0 &&
+                    project.Definition.Submission == ResearchMaterialSubmission.AtStation)
+                    delivery.Require(project.MaterialOwner, project.MaterialStation, project.Definition.Materials);
         }
         internal void StationUnavailable(string station)
         {
             for (int i = 0; i < Pending.Count; i++)
             {
                 var project = Pending[i];
-                if (project.MaterialStation == station) { Dequeue(project); i--; }
+                if (project.MaterialStation == station && !(IsUpgrade(project.Definition.Id) && project.MaterialSubmitted)) { Dequeue(project); i--; }
                 else if (project.Station == station) Release(project);
             }
         }
@@ -233,15 +322,18 @@ namespace DungeonStory.World.Research
 
         public bool TryRemove(string id)
         {
-            if (!canEdit() || id == null || !projects.TryGetValue(id, out var project) || !project.Queued) return false;
+            if (!canEdit() || IsUpgrade(id) || id == null || !projects.TryGetValue(id, out var project) || !project.Queued) return false;
             Dequeue(project);
             return true;
         }
 
         public bool TryMove(string id, int index)
         {
-            if (!canEdit() || index < 0 || index >= Pending.Count || id == null ||
+            if (!canEdit() || index < 0 || index >= Pending.Count || IsUpgrade(id) || id == null ||
                 !projects.TryGetValue(id, out var project) || !project.Queued) return false;
+            int previous = Pending.IndexOf(project);
+            for (int i = Math.Min(previous, index); i <= Math.Max(previous, index); i++)
+                if (IsUpgrade(Pending[i].Definition.Id)) return false;
             Pending.Remove(project);
             Pending.Insert(index, project);
             queueView = null;
@@ -290,7 +382,12 @@ namespace DungeonStory.World.Research
         private void Dequeue(ResearchProject project)
         {
             Release(project);
-            if (project.MaterialStation != null) { delivery?.Release(project.MaterialOwner, project.MaterialStation); project.MaterialStation = null; }
+            if (project.MaterialStation != null)
+            {
+                if (!project.MaterialSubmitted && project.Definition.Materials.Count > 0 && project.Definition.Submission == ResearchMaterialSubmission.AtStation)
+                    delivery?.Release(project.MaterialOwner, project.MaterialStation);
+                project.MaterialStation = null;
+            }
             project.Queued = false;
             Pending.Remove(project);
             queueView = null;

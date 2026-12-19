@@ -11,7 +11,7 @@ using DungeonStory.World.Spatial;
 
 namespace DungeonStory.World.Construction
 {
-    public enum ConstructionWorkerStage { Idle, ToSupply, ToSite, Building, ToRecovery, Returning, GroundPickup, GroundDeposit, Harvesting, ToRestockSupply, ToRestockDestination }
+    public enum ConstructionWorkerStage { Idle, ToSupply, ToSite, Building, ToRecovery, Returning, GroundPickup, GroundDeposit, Harvesting, ToRestockSupply, ToRestockDestination, InstallingAccess }
 
     public readonly struct ConstructionWorkerSnapshot
     {
@@ -31,6 +31,8 @@ namespace DungeonStory.World.Construction
         public string SourceId { get; }
         public string Item { get; }
         public int Units { get; }
+        public bool PreparingSupplies { get; }
+        public bool TakingFieldMeal { get; }
         public CellCoord GroundPickupCell { get; }
         public CellCoord? NextCell { get; }
         public float TravelFraction { get; }
@@ -54,6 +56,8 @@ namespace DungeonStory.World.Construction
             IsCarried = worker.IsCarried;
             Autonomy = worker.Autonomy;
             SiteId = worker.SiteId; SourceId = worker.SourceId; Item = worker.Item; Units = worker.Units;
+            PreparingSupplies = worker.GatheringProvisions;
+            TakingFieldMeal = worker.TakingFieldMeal;
             GroundPickupCell = worker.GroundPickupCell; NextCell = worker.NextCell; TravelFraction = worker.TravelFraction;
             TravelLift = worker.TravelLift;
             WalkingCellsPerSecond = worker.Navigation.Walking * 100 / worker.Navigation.Definition.WalkCost;
@@ -243,7 +247,7 @@ namespace DungeonStory.World.Construction
         public string SourceId { get; private set; }
         public string Item { get; private set; }
         public int Units { get; private set; }
-        public CellCoord GroundPickupCell => targetArea.Origin;
+        public CellCoord GroundPickupCell => TargetCell;
         internal string HostileCaptor;
         internal Func<DungeonStory.World.Industry.CaptorMotion> HostileMotion;
         internal bool HostileCarrying;
@@ -285,7 +289,7 @@ namespace DungeonStory.World.Construction
         private WorkArea targetArea;
         // The supply choice already proved the loaded leg from its selected pickup face.
         private PathResult plannedDelivery;
-        private CellCoord TargetCell => targetArea.Origin;
+        private CellCoord TargetCell => hunted?.Cell ?? targetArea.Origin;
         private double RetryDelay;
         private (long work, long grid, long links, long bag, long environment, CellCoord cell, bool mobile, double carrying)? lastUnavailable;
         private (long, long, long, long, long, CellCoord, bool, double) WorkInputs =>
@@ -315,7 +319,12 @@ namespace DungeonStory.World.Construction
             RoutineControlled && !OnExternalDuty && !Paused && !actor.IsDowned && !actor.IsVisiting;
         internal void ResetJob()
         {
-            if (Stage == ConstructionWorkerStage.Harvesting) system.Ground.ReleaseHarvest(TargetCell, Id);
+            if (Stage == ConstructionWorkerStage.Harvesting)
+            {
+                system.Ground.ReleaseHarvest(TargetCell, Id);
+                ReleaseHunt();
+            }
+            CancelFieldStop();
             workforce.ReleaseAssignment(this);
             delivery.Cancel();
             UsedGroundDetour = false;
@@ -334,6 +343,7 @@ namespace DungeonStory.World.Construction
         {
             Item = cargo.HauledProduct ?? cargo.FirstItem(); Units = FreightCount(Item);
             Stage = Item == null ? ConstructionWorkerStage.Idle : ConstructionWorkerStage.Returning;
+            if (Item == null) packedForWork = false;
         }
         private void OnCarriedContentsChanged()
         {
@@ -358,7 +368,7 @@ namespace DungeonStory.World.Construction
             if(!actor.IsDowned && !OnExternalDuty && ConsumeCombatSteering(steering,seconds))return true;
             ReconcileFoodDelivery();
             if (Stage == ConstructionWorkerStage.Harvesting && (actor.IsDowned ||
-                !system.Ground.TryGetNode(TargetCell, out var harvest) || harvest.WorkerId != Id)) ResetJob();
+                !system.Ground.TryGetAssignment(TargetCell, Id, out var harvest) || harvest.WorkerId != Id)) ResetJob();
             if (!CanWork)
             {
                 if (HasAssignedWork) ResetJob();
@@ -376,7 +386,12 @@ namespace DungeonStory.World.Construction
                 if (!ChooseJob()) { if (!capacityBlockedSearch) { lastUnavailable = revisions; unavailableKinds = FieldWork.All; } RetryDelay = .5; return true; }
                 lastUnavailable = null;
             }
-            Execute(seconds);
+            if (Stage == ConstructionWorkerStage.InstallingAccess) AdvanceAccess(seconds);
+            else if (!AdvanceFieldStop(seconds))
+            {
+                if (hunted != null) AdvanceHunt(seconds);
+                else Execute(seconds);
+            }
             return true;
         }
         private bool combatSteeringActive;
@@ -397,6 +412,7 @@ namespace DungeonStory.World.Construction
             capacityBlockedSearch = false;
             bool carrying = HasCargo;
             bool haul = (allowed & FieldWork.Hauling) != 0;
+            if (carrying && PackedForWork && (allowed & FieldWork.Harvesting) != 0 && ChooseHarvest()) return true;
             if (carrying && system.Shipments.LoadedBy(Id) is ShipmentTrip loaded)
                 return haul && TryResumeShipment(loaded);
             if (haul && carrying && TryChooseCarriedDelivery(StockUse.Usable)) return true;
@@ -408,7 +424,9 @@ namespace DungeonStory.World.Construction
                 if (TryWorkAt(sites[index], carrying, allowed)) return true;
             }
             if (carrying) return haul && TryChooseCarriedDelivery(StockUse.Disposal) || ChooseReturn();
-            return ((allowed & FieldWork.Harvesting) != 0 && ChooseHarvest()) || (haul && GroundHauling.ChoosePickup(this, haulCostLimit));
+            bool gather = (allowed & FieldWork.Harvesting) != 0;
+            if (haul && gather && NeedsCollection() && GroundHauling.ChoosePickup(this, haulCostLimit)) return true;
+            return gather && ChooseHarvest() || haul && GroundHauling.ChoosePickup(this, haulCostLimit);
         }
 
         internal bool TryStartShipment(OutboundShipment order)
@@ -484,6 +502,7 @@ namespace DungeonStory.World.Construction
                 best=cost;destination=offer.Destination;item=offer.Item;quantity=units;selectedRoute=route;
             }
             if(destination==null || !delivery.TryAssignCarried(new HaulLine(destination,item,quantity,use)))return false;
+            packedForWork = false;
             Stage=ConstructionWorkerStage.ToRestockDestination;SiteId=destination.Id;
             SourceId=null;Item=item;Units=quantity;Navigation.SetPath(selectedRoute);
             return true;
@@ -503,13 +522,13 @@ namespace DungeonStory.World.Construction
                 {
                     var offset = footprint.GetOffset(i);
                     var cell = new CellCoord(site.Cell.X + offset.X, site.Cell.Y + offset.Y);
-                    if (system.Ground.TryGetNode(cell, out var node) && TryChooseHarvest(node)) return true;
+                    if (system.Ground.TryGetNode(cell, out var node) && node.Wild == null && TryChooseHarvest(node)) return true;
                 }
                 return false;
             }
             if ((allowed & FieldWork.Construction) != 0 && !carrying && system.CanWorkOnSite(site) && site.CanWork(Qualifications) && HasCrewOpening(site) && Allows(workforce.BuildSpeed))
             {
-                if (!Navigation.TryPlan(system.Travel, Cell, site.Area, out var route)) return false;
+                if (!Navigation.TryPlan(system.Travel, Cell, site.Area, out var route)) return TryEquipAccess(site.Area, site.Id);
                 ClaimConstruction(site); Navigation.SetPath(route);
                 return true;
             }
@@ -527,13 +546,15 @@ namespace DungeonStory.World.Construction
                         !Navigation.TryPlan(system.Travel, Cell, site.Area, out var route)) continue;
                     int units = Math.Min(need, carried);
                     if (!delivery.TryAssignCarried(new HaulLine(site, item, units))) continue;
+                    packedForWork = false;
                     Stage = ConstructionWorkerStage.ToSite; SiteId = site.Id; SourceId = null;
                     Item = item; Units = units; Navigation.SetPath(route);
                     return true;
                 }
                 if (ChoosePickup(site, site.Area, item, need)) return true;
             }
-            return false;
+            return !carrying && workforce.FieldPolicy != null &&
+                !Navigation.TryPlan(system.Travel, Cell, site.Area, out _) && TryEquipAccess(site.Area, site.Id);
         }
 
         private bool WaitingForOrder => Stage == ConstructionWorkerStage.Idle || Stage == ConstructionWorkerStage.Returning && SourceId == null;
@@ -629,6 +650,7 @@ namespace DungeonStory.World.Construction
         private bool TryChooseHarvest(IHarvestNode node, PathResult preparedRoute = null)
         {
             if (node.OrderedUnits == 0 || node.WorkerId != null || !system.Ground.CanWorkHarvest(node)) return false;
+            if (node.Wild != null) return ChooseHunt(node);
             // Prefer only an existing upper order this worker can actually perform.
             // A hidden coordinate intent or an unreachable upper face cannot deadlock the exposed lower face.
             if (system.Ground.TryGetOrderedExcavationAbove(node, out var above))
@@ -636,11 +658,21 @@ namespace DungeonStory.World.Construction
                 if (above.WorkerId != null) return false;
                 if (TryPlanHarvest(above, out var upperRoute)) return TryChooseHarvest(above, upperRoute);
             }
-            if (preparedRoute == null && !TryPlanHarvest(node, out preparedRoute)) return false;
-            if (!system.Ground.TryClaimHarvest(node.Cell, Id)) return false;
+            if (preparedRoute == null && !TryPlanHarvest(node, out preparedRoute))
+            {
+                if (node.Definition.WorkSpeedFormula != null && workforce.HarvestSpeed(Id, node.Definition.WorkSpeedFormula) <= 0) return false;
+                return TryEquipAccess(node.Area);
+            }
+            if (!system.Ground.TryClaimHarvest(node, Id)) return false;
             Stage = ConstructionWorkerStage.Harvesting;
             targetArea = node.Area;
             Item = node.Item;
+            Units = 0;
+            SourceId = null;
+            double work = (node.OrderedUnits - node.PartialYield) * node.Definition.WorkSeconds / node.Definition.YieldUnits;
+            if (node.Definition.WorkSpeedFormula != null) work /= workforce.HarvestSpeed(Id, node.Definition.WorkSpeedFormula);
+            int noFreight = 0;
+            PrepareFieldStop(node.Area, ref preparedRoute, work, null, null, ref noFreight);
             Navigation.SetPath(preparedRoute);
             return true;
         }
@@ -774,11 +806,12 @@ namespace DungeonStory.World.Construction
                 ResetJob();
                 return;
             }
-            if (dispatchOwner != DispatchOwner.Manual && GroundHauling.TryJoinStorageTrip(this, store, home)) return;
+            // Keep the freight stack distinct from personal servings on the return leg.
+            if (!PackedForWork && dispatchOwner != DispatchOwner.Manual && GroundHauling.TryJoinStorageTrip(this, store, home)) return;
             Stage = ConstructionWorkerStage.GroundDeposit;
             SourceId = store.Id;
             targetArea = store.Area;
-            Item = cargo.FirstItem();
+            if (!PackedForWork) Item = cargo.FirstItem();
             Units = cargo.CountedTotal;
             Navigation.SetPath(home);
         }
@@ -861,6 +894,7 @@ namespace DungeonStory.World.Construction
                 Stage=ConstructionWorkerStage.Returning;SourceId=receiver.Id;SiteId=null;Item=cargo.HauledProduct;Units=deliver;
                 targetArea=receiver.Area;Navigation.SetPath(path);return true;
             }
+            packedForWork = false;
             var bag = cargo.Snapshot;
             for (int stack = 0; stack < bag.StackCount; stack++)
             {
@@ -916,9 +950,10 @@ namespace DungeonStory.World.Construction
                     if (!system.Ground.TryGetNode(TargetCell, out var node) || node.WorkerId != Id)
                     { ResetJob(); break; }
                     if (seconds <= 0) break;
+                    CheckHomeRoute();
                     double gatherRate = node.Definition.WorkSpeedFormula == null ? 1 :
                         workforce.HarvestSpeed(Id, node.Definition.WorkSpeedFormula);
-                    if (gatherRate <= 0 || !system.Ground.WorkHarvest(TargetCell, Id, seconds * gatherRate) ||
+                    if (gatherRate <= 0 || !system.Ground.WorkHarvest(TargetCell, Id, seconds * gatherRate, Cell) ||
                         node.OrderedUnits == 0) ResetJob();
                     break;
                 case ConstructionWorkerStage.ToSupply:
@@ -1038,8 +1073,11 @@ namespace DungeonStory.World.Construction
         {
             ReconcileFoodDelivery();
             if (Stage == ConstructionWorkerStage.Harvesting &&
-                (!system.Ground.TryGetNode(TargetCell, out var node) || node.WorkerId != Id))
-                return (ConstructionWorkerStage.Idle, null);
+                (!system.Ground.TryGetAssignment(TargetCell, Id, out var node) || node.WorkerId != Id))
+            {
+                if (HasCargo) ResetJob();
+                else return (ConstructionWorkerStage.Idle, null);
+            }
             return (Stage, Item);
         }
 
@@ -1137,12 +1175,24 @@ namespace DungeonStory.World.Construction
                     if (units == 0 || !physical && units > cargo.Count(item)) return false;
                     deferredCargo=physical;
                     break;
+                case ConstructionWorkerStage.InstallingAccess:
+                    if (siteId != null || units != 1 || item == null || workforce.FieldPolicy == null) return false;
+                    break;
                 case ConstructionWorkerStage.Harvesting:
-                    if (siteId != null || sourceId != null || units != 0 || cargo.CountedTotal != 0 ||
+                    if (siteId != null || sourceId != null || units != 0 ||
                         !system.Ground.CanHarvestItem(item) || !system.Travel.Contains(groundCell)) return false;
                     // A manual harvest may have finished the order between the last worker tick and saving.
-                    if (!system.Ground.TryGetNode(groundCell, out var node) || node.OrderedUnits == 0) return true;
-                    if (node.Item != item || !system.Ground.TryClaimHarvest(groundCell, Id)) return false;
+                    if (!system.Ground.TryGetAssignment(groundCell, Id, out var node) ||
+                        node.OrderedUnits == 0 && !(node.Wild?.Busy == true && node.Wild.Hunter == Id && node.Definition.Life.Swims)) return true;
+                    if (node.Item != item || node.Wild == null && cargo.CountedTotal != 0 && !PackedForWork ||
+                        !system.Ground.TryClaimHarvest(node, Id)) return false;
+                    if (node.Wild != null)
+                    {
+                        if (node.Wild.Hunter != null && node.Wild.Hunter != Id) return false;
+                        hunted = node;
+                        node.Wild.Hunter = Id;
+                        if (node.Wild.Phase == HuntPhase.None) node.Wild.Phase = HuntPhase.Approach;
+                    }
                     targetArea = node.Area;
                     break;
                 case ConstructionWorkerStage.GroundPickup:
@@ -1223,13 +1273,16 @@ namespace DungeonStory.World.Construction
             if (outboundPickup && Destination != null) delivery = Destination.Area;
             else if (!outboundPickup && system.TryGetSupply(SourceId, out var store)) delivery = store.Area;
             else { ResetJob(); return; }
+            if (provisionSource != null) return;
             if (Navigation.TryPlan(system.Travel, Cell, targetArea, out var route, delivery)) Navigation.SetPath(route);
             else ResetJob();
         }
         internal bool FinishPhysicalHaulRestore()
         {
             if (!deferredCargo && deferredPickup == null) return false;
-            bool valid = deferredCargo ? cargo.RestoreHaulLoad(Id,Item,Units,Stage==ConstructionWorkerStage.Returning) : deferredPickup.FinishRestore();
+            bool valid = deferredCargo ? (hunted != null ?
+                cargo.RestoreHaulLoad(Id, hunted.Definition.Life.Wildlife.Tool, 1, false) :
+                cargo.RestoreHaulLoad(Id,Item,Units,Stage==ConstructionWorkerStage.Returning)) : deferredPickup.FinishRestore();
             if (!valid) throw new ArgumentException("Physical haul claim differs from saved worker manifest: " + Id);
             deferredPickup=null;deferredCargo=false;
             RestorePickupRoute();
@@ -1488,6 +1541,17 @@ namespace DungeonStory.World.Construction
         {
             policy = TryGet(id, out var worker) ? worker.Navigation.Policy : null;
             return policy != null;
+        }
+
+        public bool TryReadCarryLoad(string id, out long carriedGrams, out long limitGrams)
+        {
+            carriedGrams = limitGrams = 0;
+            if (!TryGet(id, out var resident)) return false;
+            var allowance = resident.CarryLoad();
+            if (!allowance.LimitGrams.HasValue) return false;
+            carriedGrams = allowance.CommittedGrams.Value;
+            limitGrams = allowance.LimitGrams.Value;
+            return true;
         }
 
         public bool TryReadWorker(string id, out ConstructionWorkerSnapshot worker)

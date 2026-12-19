@@ -17,6 +17,7 @@ namespace DungeonStory.World.Editor
         private static IEnumerator CaptureCoreResearch()
         {
             const string core = "demo-dungeon-stone", upgrade = "research:core-iron", fragment = "item:ancient-core-fragment";
+            const string foundation = "research:core-upgrade-foundation", cutter = "core-proof-stonecutter";
             var world = host.World; var camera = host.WorldCamera;
             string resumePath = System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH_RESUME");
             bool preparedInputs = System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH_INPUTS") == "prepared-supply";
@@ -41,19 +42,19 @@ namespace DungeonStory.World.Editor
             Assert.That(host.Selection.TrySelect(point), Is.True);
             host.GetComponent<GridSandboxTools>().SendMessage("Apply", host.Selection.SelectedCell.Value, SendMessageOptions.RequireReceiver);
             for (int i = 0; i < 6; i++) yield return null;
-            for (int i = 0; i < people.Length + 2 && root.Q("research-settings").resolvedStyle.display == DisplayStyle.None; i++)
+            for (int i = 0; i < people.Length + 2 && host.GetComponent<GridSandboxTools>().SelectedFacilityId != core; i++)
             { Submit(root.Q<Button>("facility-next")); for (int j = 0; j < 3; j++) yield return null; }
-            Assert.That(root.Q("research-settings").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-            Assert.That(root.Q<DropdownField>("research-project").choices.Count, Is.EqualTo(6), "Only the core's five foundations and upgrade are offered here.");
+            Assert.That(host.GetComponent<GridSandboxTools>().SelectedFacilityId, Is.EqualTo(core));
+            Assert.That(root.Q("research-settings").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
             if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_CORE_RESEARCH") == "inspect")
             {
-                root.Q<DropdownField>("research-project").value = upgrade;
+                Assert.That(root.Q<Button>("facility-upgrade").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
                 for (int i = 0; i < 8; i++) yield return null;
                 Assert.That(world.Research.CurrentStage.Id, Is.EqualTo("stage:iron"));
-                Assert.That(root.Q<Label>("research-status").text, Does.Contain("철기").And.Contain("완료"));
+                Assert.That(root.Q<Label>("selection-summary").text, Does.Contain("던전석 Lv.2"));
                 SaveDemoGame("core-iron-inspector.png");
                 string researcher = world.Research.CompletionLog.Last().ResearcherId;
-                Assert.That(world.Residents.GetRecentActivity(researcher).Where(e => e.Description.Contains("철기 승급", StringComparison.Ordinal)).Sum(e => e.Count), Is.EqualTo(1));
+                Assert.That(world.Residents.GetRecentActivity(researcher).Where(e => e.Description.Contains("연구 완료 · 던전석 Lv.2 업그레이드 이용", StringComparison.Ordinal)).Sum(e => e.Count), Is.EqualTo(1));
                 Assert.That(world.Construction.TryStart("core-proof-iron-kiln", "staffed-smelting-kiln", new CellCoord(stone.Cell.X - 20, stone.Cell.Y), 0, out var buildFailure), Is.True, buildFailure);
                 host.SetSimulationSpeed(4);
                 var build = Wait(() => world.Facilities.Contains("core-proof-iron-kiln"), 120, "newly unlocked iron kiln construction");
@@ -62,12 +63,16 @@ namespace DungeonStory.World.Editor
                 SaveDemoGame("core-iron-kiln-built.png");
                 RoundTrip("iron-kiln-built");
                 Assert.That(world.Facilities.Contains("core-proof-iron-kiln"), Is.True);
-                Assert.That(world.Residents.GetRecentActivity(researcher).Where(e => e.Description.Contains("철기 승급", StringComparison.Ordinal)).Sum(e => e.Count), Is.EqualTo(1));
+                Assert.That(world.Residents.GetRecentActivity(researcher).Where(e => e.Description.Contains("연구 완료 · 던전석 Lv.2 업그레이드 이용", StringComparison.Ordinal)).Sum(e => e.Count), Is.EqualTo(1));
                 log.WriteLine("PASS restored iron inspector, actual newly unlocked kiln construction, kiln checkpoint and exactly one upgrade activity record.");
                 yield break;
             }
             Assert.That(world.Research.CurrentStage.Id, Is.EqualTo("stage:primitive"));
+            DemoRunClick(root, "research-open");
+            foreach (var frame in DemoRunFrames(5)) yield return frame;
+            CheckStudyCatalog(root);
             SaveDemoGame("core-research-initial.png");
+            DemoRunClick(root, "research-open");
             foreach (var id in people)
             {
                 Assert.That(world.Residents.TrySetWorkPriority(id, ResidentWorkKinds.Harvesting, id == people[0] ? 2 : 1), Is.True);
@@ -130,6 +135,55 @@ namespace DungeonStory.World.Editor
                 Assert.That(world.Facilities.IsConstructionUnlocked("research-bench"), Is.True);
                 var built = Wait(() => world.Facilities.Contains("core-proof-storage") && world.Facilities.Contains("core-proof-basin") && world.Facilities.Contains("core-proof-toilet"), 120, "basic services construction");
                 host.SetSimulationSpeed(4); while (built.MoveNext()) yield return built.Current; host.SetSimulationSpeed(0);
+                Assert.That(world.Facilities.IsConstructionUnlocked("stonecutter"), Is.True);
+                Assert.That(world.Research.Projects.Single(p => p.Id == foundation).RequiredWork, Is.EqualTo(1050));
+                Assert.That(world.Research.Projects.Single(p => p.Id == upgrade).RequiredWork, Is.EqualTo(30));
+                var upgradeMaterials = world.Research.Projects.Single(p => p.Id == upgrade).Materials;
+                Assert.That(upgradeMaterials.Single(m => m.Item == "dressed-stone").Units, Is.EqualTo(24));
+                Assert.That(upgradeMaterials.Any(m => m.Item == "stone"), Is.False);
+                if (!world.Research.TryRead(foundation, out var priorFoundation) || !priorFoundation.IsCompleted)
+                    Assert.That(world.Research.TryUpgradeAt(upgrade, core, out _), Is.False,
+                        "Five foundations cannot bypass the upgrade-foundation research.");
+                if (!preparedInputs)
+                {
+                    // This branch gathers and processes real finite material; the prepared branch below
+                    // instead supplies the exact authored upgrade material and makes no acquisition claim.
+                    OrderSurface("wood", 6 + upgradeMaterials.Where(m => m.Item == "wood").Sum(m => m.Units));
+                    OrderSurface("stone", 28);
+                    if (!world.Facilities.Contains(cutter) && !world.Construction.SiteSnapshots.Any(s => s.Id == cutter))
+                    {
+                        int firstX = Math.Max(0, stone.Cell.X - 32);
+                        var plot = Enumerable.Range(firstX, Math.Min(world.Grid.Width, stone.Cell.X + 33) - firstX)
+                            .Select(x => new CellCoord(x, stone.Cell.Y)).OrderBy(c => Math.Abs(c.X - stone.Cell.X))
+                            .First(c => world.Construction.CanStart(cutter, "stonecutter", c, 0, out _));
+                        Assert.That(world.Construction.TryStart(cutter, "stonecutter", plot, 0, out var why), Is.True, why);
+                        log.WriteLine("BUILD " + cutter + " " + plot);
+                    }
+                    host.SetSimulationSpeed(4);
+                    var construction = Wait(() => world.Facilities.Contains(cutter), 180, "real stonecutter construction");
+                    while (construction.MoveNext()) yield return construction.Current;
+                    host.SetSimulationSpeed(0);
+                    Assert.That(world.Residents.TrySetWorkPriority(people[1], ResidentWorkKinds.Production, 1), Is.True);
+                    Assert.That(world.Facilities.TryQueueProduction(cutter, "cut-stone", 24), Is.True);
+                    host.SetSimulationSpeed(4);
+                    var production = Wait(() => Owned("dressed-stone") >= 24, 180, "actual dressed-stone production");
+                    while (production.MoveNext()) yield return production.Current;
+                    host.SetSimulationSpeed(0);
+                    log.WriteLine("PRODUCED dressed-stone=24 through actual cut-stone orders");
+                    RoundTrip("dressed-stone-produced");
+                }
+                if (!world.Research.TryRead(foundation, out var foundationState) || !foundationState.IsCompleted)
+                {
+                    if (!foundationState.IsQueued) Queue(foundation);
+                    host.SetSimulationSpeed(4);
+                    // 1050 work at 4x with a 50% active-work allowance, plus station arrival.
+                    double budget = world.Research.Projects.Single(p => p.Id == foundation).RequiredWork / (4 * .5) + 90;
+                    var preparation = Wait(() => world.Research.TryRead(foundation, out var state) && state.IsCompleted,
+                        budget, "upgrade foundation research");
+                    while (preparation.MoveNext()) yield return preparation.Current;
+                    host.SetSimulationSpeed(0);
+                    RoundTrip("upgrade-foundation-complete");
+                }
                 Assert.That(world.Facilities.IsConstructionUnlocked("staffed-smelting-kiln"), Is.False);
                 Assert.That(world.Research.TryQueueAt("research:field-medicine", core, out _), Is.False);
                 Queue(upgrade);
@@ -192,7 +246,7 @@ namespace DungeonStory.World.Editor
                 Assert.That(Submitted(), Is.True, "Actual gathered materials must all arrive at the core. See worker trace.");
                 Assert.That(savedCarry && filmedHaul, Is.True);
                 host.SetSimulationSpeed(0); RoundTrip("submitted-upgrade");
-                Assert.That(world.Research.TryRemove(upgrade), Is.True);
+                Assert.That(world.Research.TryCancelUpgrade(upgrade, core, out _), Is.True);
                 host.SetSimulationSpeed(1); for (int i = 0; i < 30; i++) yield return null; host.SetSimulationSpeed(0);
                 RoundTrip("submitted-cancelled"); Queue(upgrade);
                 Assert.That(Submitted(), Is.True, "Requeue must retain the paid materials.");
@@ -205,18 +259,37 @@ namespace DungeonStory.World.Editor
                 while (finish.MoveNext()) yield return finish.Current;
                 host.SetSimulationSpeed(0);
                 Assert.That(world.Facilities.IsConstructionUnlocked("staffed-smelting-kiln"), Is.True);
-                Assert.That(world.Research.CompletionLog.Count, Is.EqualTo(6));
+                Assert.That(world.Research.CompletionLog.Count, Is.EqualTo(7));
                 RoundTrip("iron-complete");
                 Assert.That(world.Research.CurrentStage.Id, Is.EqualTo("stage:iron"));
-                Assert.That(world.Research.CompletionLog.Count, Is.EqualTo(6));
+                Assert.That(world.Research.CompletionLog.Count, Is.EqualTo(7));
                 SaveDemoGame("core-iron-complete.png");
                 foreach (string person in people)
                     foreach (var entry in world.Residents.GetRecentActivity(person)) log.WriteLine($"JOURNAL {person} {entry.KindId} {entry.Description} count={entry.Count}");
-                log.WriteLine("PASS five foundations, physical supplied inputs, carrying/preparation/submitted/cancelled/completed JSON, no second submission, six unique completions and iron construction unlock.");
+                log.WriteLine("PASS five foundations plus upgrade foundation; inputMode=" + (preparedInputs ? "prepared physical upgrade materials" : "actual gathering and dressed-stone production") + "; carrying/preparation/submitted/cancelled/completed JSON, no second submission, seven unique completions and iron construction unlock.");
             }
             finally
             { host.SetSimulationSpeed(0); camera.targetTexture = previousTarget; target.Release(); UnityEngine.Object.DestroyImmediate(target); UnityEngine.Object.DestroyImmediate(pixels); }
 
+            int Owned(string item) => world.Facilities.Snapshots.Sum(f => f.Inventory.Count(item)) +
+                world.Construction.SupplySnapshots.Where(s => s.IsStockpile).Sum(s => s.Inventory.Count(item)) +
+                world.Construction.Ground.PileSnapshots.Sum(p => p.Inventory.Count(item)) +
+                world.Construction.Workforce.WorkerSnapshots.Sum(w => w.Bag.Count(item));
+            void OrderSurface(string item, int needed)
+            {
+                int secured = Owned(item);
+                foreach (var node in world.Construction.Ground.NodeSnapshots.Where(n => n.Item == item && !n.ExcavatesTerrain)
+                    .OrderBy(n => Math.Abs(n.Cell.X - stone.Cell.X)))
+                {
+                    secured += node.OrderedUnits;
+                    if (secured >= needed) continue;
+                    int units = Math.Min(node.Units - node.OrderedUnits, needed - secured);
+                    if (units <= 0 || !world.Construction.Ground.TryOrderHarvest(node.Cell, node.OrderedUnits + units)) continue;
+                    secured += units;
+                    log.WriteLine("HARVEST stonecutter input " + item + " " + node.Cell + " units=" + units);
+                }
+                Assert.That(secured, Is.GreaterThanOrEqualTo(needed), "Generated surface input required: " + item);
+            }
             void RequestRamp(CellCoord destination)
             {
                 int depth = stone.Cell.Y - destination.Y;
@@ -234,9 +307,12 @@ namespace DungeonStory.World.Editor
             bool Submitted() => world.Research.TryRead(upgrade, out var state) && state.MaterialSubmitted;
             void Queue(string id)
             {
-                root.Q<DropdownField>("research-project").value = id;
-                // Public command is the same one used by the button; selection remains on the actual core.
-                Assert.That(world.Research.TryQueueAt(id, core, out var reason), Is.True, reason);
+                if (id == upgrade)
+                    Assert.That(world.Research.TryUpgradeAt(id, core, out var failure), Is.True, failure);
+                else
+                {
+                    Assert.That(world.Research.TryQueueAt(id, core, out var reason), Is.True, reason);
+                }
                 log.WriteLine("QUEUE " + id + " game=" + world.Facilities.SimulatedSeconds);
             }
             void RoundTrip(string name)
@@ -255,6 +331,9 @@ namespace DungeonStory.World.Editor
                     if (Time.realtimeSinceStartupAsDouble >= next)
                     {
                         log.WriteLine("WAIT " + phase + " localGame=" + world.Facilities.SimulatedSeconds);
+                        foreach (string queued in world.Research.Queue)
+                            if (world.Research.TryRead(queued, out var research))
+                                log.WriteLine($"RESEARCH {queued} {research.Work}/{research.RequiredWork} active={research.IsActive} submitted={research.MaterialSubmitted}");
                         foreach (var worker in world.Construction.Workforce.WorkerSnapshots)
                             if (world.Residents.TryRead(worker.Id, out var resident))
                                 log.WriteLine($"RESIDENT {worker.Id} {worker.Cell} {worker.Stage} activity={resident.ActivityId} action={resident.Action} target={resident.TargetId} evacuating={resident.Evacuating} mood={resident.Mood} care={resident.SelfCareStatus}");

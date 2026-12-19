@@ -23,6 +23,7 @@ namespace DungeonStory.Tests.WorldContracts
         {
             var source=World();
             Assert.That(source.Defense.TryEnter(Scout,At(0),At(3)),Is.True);
+            Until(source,()=>source.Defense.ReadInvader(0).ArrivalOffsetX==0);
             var saved=GridWorldPersistence.CaptureForSceneReload(source);
             // This durable state also occurs when combat leaves the transit goal and
             // stops mid-stride. Fractional navigation is intentionally not serialized.
@@ -80,7 +81,9 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.Defense.TrySendRaider(notice,Scout,At(0)),Is.True);
             Until(world,()=>world.Defense.ReadInvader(0).X>.3f && world.Defense.ReadInvader(0).X<.7f);
             var before=world.Defense.ReadInvader(0);
-            Edge(world,1,BoundaryKind.Wall);
+            // Block passage by access rule at mid-stride without building a solid wall through the actor.
+            Assert.That(world.TryChangeBoundary(new BoundaryCoord(1,0,BoundaryAxis.Vertical),
+                new CellBoundary(BoundaryKind.OpenDoor,requiredAccess:uint.MaxValue),out _,out var failure),Is.True,failure.ToString());
             world.Tick(.1,Air);
             Assert.That(world.Defense.ReadInvader(0).X,Is.EqualTo(before.X).Within(.00001));
             Edge(world,1,BoundaryKind.Open);
@@ -125,7 +128,8 @@ namespace DungeonStory.Tests.WorldContracts
             Edge(w, 6, BoundaryKind.ClosedDoor);
             w.Tick(2, Air);
             Assert.That(Core(w), Is.EqualTo(30), "No strike through the closed door.");
-            Edge(w, 6, BoundaryKind.OpenDoor);
+            // An unoccupied open door automatically shuts again during work. Keep this face accessible across reload.
+            Edge(w, 6, BoundaryKind.Open);
             Until(w, () => w.Defense.CoreStrikes == 1);
             Assert.That(Core(w), Is.EqualTo(20));
             w.Tick(.4, Air);
@@ -168,9 +172,6 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(w.Defense.LootTaken, Is.EqualTo(2));
             Assert.That(Stock(w).Count("wood"), Is.EqualTo(1));
 
-            var floor = new BoundaryCoord(3, 1, BoundaryAxis.Horizontal);
-            Assert.That(intercepted.TryChangeBoundary(floor, new CellBoundary(BoundaryKind.Floor), out _, out _), Is.True);
-            Assert.That(intercepted.Facilities.TryPlaceForSetup("watch", "watch-turret", new CellCoord(3,1), 0, out _), Is.True);
             string captive = intercepted.Defense.ReadInvader(0).CharacterId;
             Assert.That(intercepted.Bodies.TryInjure(captive, "leg:left", 100), Is.True);
             Assert.That(intercepted.Bodies.TryInjure(captive, "leg:right", 100), Is.True);
@@ -203,9 +204,6 @@ namespace DungeonStory.Tests.WorldContracts
             for (int x = 0; x <= 5; x++)
                 Assert.That(world.Construction.Ground.TryDrop(At(x), "wood", int.MaxValue), Is.True);
             Assert.That(world.TryRecruitCharacter(world.Defense.ReadInvader(0).CharacterId), Is.False);
-            Assert.That(world.TryChangeBoundary(new BoundaryCoord(3, 1, BoundaryAxis.Horizontal),
-                new CellBoundary(BoundaryKind.Floor), out _, out _), Is.True);
-            Assert.That(world.Facilities.TryPlaceForSetup("watch", "watch-turret", new CellCoord(3, 1), 0, out _), Is.True);
             string downed = world.Defense.ReadInvader(0).CharacterId;
             Assert.That(world.Bodies.TryInjure(downed, "leg:left", 100), Is.True);
             Assert.That(world.Bodies.TryInjure(downed, "leg:right", 100), Is.True);
@@ -277,7 +275,7 @@ namespace DungeonStory.Tests.WorldContracts
         [Test]
         public static void DownedCustomerIsCarriedOutBeforeTheRaidAcrossReload()
         {
-            var world = ResidentNeedTests.World(routine => ResidentNeedTests.HoldNeedsAtFraction(routine));
+            var world = ResidentNeedTests.World(routine => ResidentNeedTests.HoldNeedsAtFraction(routine), height: 3);
             Place(world, "shelf", "shop-shelf", 5);
             Place(world, "checkout", "shop-checkout", 12);
             Place(world, "store", "warehouse", 18);
@@ -288,7 +286,7 @@ namespace DungeonStory.Tests.WorldContracts
             var guest = world.Shops.Customers.Single();
             Assert.That(world.Bodies.TryInjure(guest.CharacterId, "brain", 100), Is.True);
             Assert.That(world.Bodies.TryReadVitals(guest.CharacterId, out var vitals) && vitals.IsDowned, Is.True);
-            Assert.That(world.Defense.TryScheduleRaid("warehouse-raid", "store", Scout, At(17), 1, 1, out var reason), Is.True, reason);
+            Assert.That(world.Defense.TryScheduleRaid("warehouse-raid", "store", Scout, At(19), 1, 1, out var reason), Is.True, reason);
             Until(world, () =>
             {
                 return world.Defense.Entered == 1 && world.Shops.Customers.Single().Cell.X < guest.Cell.X;
@@ -313,7 +311,7 @@ namespace DungeonStory.Tests.WorldContracts
                 ResidentNeedTests.HoldNeedsAtFraction(routine);
                 routine.FindProperty("workSeconds").floatValue = 120;
                 routine.FindProperty("freeSeconds").floatValue = 0;
-            });
+            }, height: 3);
             Place(world, "shelf", "shop-shelf", 3);
             Place(world, "checkout", "shop-checkout", 12);
             Place(world, "store", "warehouse", 18);
@@ -323,7 +321,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.Shops.TryAdmit(At(0), 10, 1), Is.True);
             Until(world, () => world.Shops.Customers.Single().BasketUnits == 1);
 
-            var entry = At(17);
+            var entry = At(19);
             Assert.That(world.Defense.TryScheduleRaid("warehouse-raid", "store", Scout, entry, 2, 12, out var reason), Is.True, reason);
             Assert.That(world.Defense.TryScheduleRaid("warehouse-raid", "store", Scout, At(0), 3, 1, out reason), Is.False);
             Assert.That(reason, Is.Not.Null.And.Not.Empty);
@@ -396,7 +394,7 @@ namespace DungeonStory.Tests.WorldContracts
         [TestCase(true)]
         public static void DirectRaidAdmissionStartsWhileExistingCustomersEvacuate(bool objective)
         {
-            var world = ResidentNeedTests.World(routine => ResidentNeedTests.HoldNeedsAtFraction(routine));
+            var world = ResidentNeedTests.World(routine => ResidentNeedTests.HoldNeedsAtFraction(routine), height: 3);
             Place(world, "shelf", "shop-shelf", 5);
             Place(world, "checkout", "shop-checkout", 12);
             Place(world, "store", "warehouse", 18);
@@ -407,9 +405,9 @@ namespace DungeonStory.Tests.WorldContracts
             if (objective)
             {
                 Assert.That(world.Defense.TryAnnounceRaid("warehouse-raid", "store", out var notice), Is.True);
-                Assert.That(world.Defense.TrySendRaider(notice, Scout, At(17)), Is.True);
+                Assert.That(world.Defense.TrySendRaider(notice, Scout, At(19)), Is.True);
             }
-            else Assert.That(world.Defense.TryEnter(Scout, At(17), At(16)), Is.True);
+            else Assert.That(world.Defense.TryEnter(Scout, At(19), At(16)), Is.True);
             Assert.That(world.Defense.ActiveCount, Is.EqualTo(1));
             Assert.That(world.Shops.Customers.Count, Is.EqualTo(1));
             Assert.That(world.Shops.IsEvacuating, Is.True);
@@ -455,7 +453,7 @@ namespace DungeonStory.Tests.WorldContracts
         [Test]
         public static void BlockedScheduledEntryKeepsItsPlaceAndDoesNotRetargetARebuiltCore()
         {
-            var world = LocalScheduledWorld();
+            var world = MultiCellCoreScheduledWorld();
             Place(world, "core", "dungeon-core", 6);
             Assert.That(world.Defense.TryScheduleRaid("core-siege", "core", Scout, At(0), 2, .3, out var error), Is.True, error);
             Edge(world, 0, BoundaryKind.ClosedDoor);
@@ -477,6 +475,10 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.Defense.Escaped, Is.EqualTo(2));
             Assert.That(world.Shops.TryReopen(), Is.True);
         }
+
+        private static GridWorld MultiCellCoreScheduledWorld() => AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>(
+            "Assets/Settings/World/SandboxContent/WorldCatalog.asset").CreateWorld(20, 3,
+                new CellData(TerrainKind.Ground, CellArea.Interior));
 
         // These contracts exercise local admission schedules. The GridSandbox definition
         // now configures Campaign readiness and intentionally rejects source-less plans.
@@ -505,7 +507,12 @@ namespace DungeonStory.Tests.WorldContracts
         private static void Until(GridWorld w, System.Func<bool> condition)
         {
             for (int i = 0; i < 1800 && !condition(); i++) w.Tick(.1, Air);
-            Assert.That(condition(), Is.True, "Expected raid transition did not occur.");
+            if (!condition())
+            {
+                string state = string.Join(", ", Enumerable.Range(0, w.Defense.ActiveCount).Select(w.Defense.ReadInvader)
+                    .Select(actor => $"{actor.Activity}@{actor.X},{actor.Y} targeting {actor.TargetId} down={actor.IsDowned}"));
+                Assert.Fail($"Expected raid transition did not occur. Raid {state} entered={w.Defense.Entered} escaped={w.Defense.Escaped} strikes={w.Defense.CoreStrikes} destroyed={w.Defense.DestroyedCores} customers={w.Shops.Customers.Count}");
+            }
         }
     }
 }

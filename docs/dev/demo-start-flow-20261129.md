@@ -2,6 +2,8 @@
 
 2026-11-29. 구현 범위는 타이틀에서 새 데모를 시작하고 저장을 이어가는 경로다. 2~5시간 분량의 진행·밸런스와 금지된 힘의 사건 구성은 별도 작업으로 남아 있다.
 
+2026-12-16. 던전석 2차 승급과 파괴에 따른 판정, 재시작과 기존 저장 보호는 [데모 1차 구현](demo-run-outcome-design.md)에 정리했다. 아래는 현재 구현 기준이다.
+
 ## 실행
 
 - `Assets/Scenes/DemoTitle.unity`에서 Play를 누른다. 빌드 설정의 첫 씬도 DemoTitle이다.
@@ -9,7 +11,7 @@
 - `Assets/Scenes/Demo.unity`는 준비된 월드를 넘겨받는다. 이 씬만 직접 실행하면 타이틀로 이동한다.
 - 2026-12-08부터 새 게임은 주민 3명과 던전석으로 시작한다. 방·침대·식탁·별도 창고·작업 도구·건설 자재는 지급하지 않는다. 던전석의 일반 재고 160칸에 배급식 54개와 식수 36개를 넣는다. 기존 기본 의복은 유지한다. 지도 선택은 실제 여행의 본거지 위치에 반영된다.
 - 시작 인원·이름·숙련 범위·방·시설·자원은 `Assets/Settings/World/Demo/DemoScenario.asset`, 지도·기존 콘텐츠는 같은 폴더의 DemoGrid/DemoCatalog에서 연결한다.
-- GridSandbox와 기존 TitleScene/StartPreparationScene/GameplayScene은 보존했다. 데모 저장 경로는 `Application.persistentDataPath/Demo/world.grid.gz`이며 샌드박스 저장과 다르다.
+- GridSandbox와 기존 TitleScene/StartPreparationScene/GameplayScene은 보존했다. 데모는 `Application.persistentDataPath/Demo/world.grid.gz`를 읽기 전용으로 열고, 현재 진행과 첫날을 함께 `world.grid.gz.run`에 저장한다. 덮어쓰면 직전 정상본은 `world.grid.gz.run.bak`에 남는다.
 
 ## 상태와 경계
 

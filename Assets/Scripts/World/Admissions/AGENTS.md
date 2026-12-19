@@ -39,3 +39,5 @@ PatronRole은 방문객의 긴급 섭취 요청을 같은 Residents 섭취 계�
 RaidTravel.ConfigureSupplies는 기존 출발지 공급·개인 가방·실제 적재 배율을 연결한다. 혼합 동원의 모든 인물/장비/가방/출고를 먼저 예약하고 한 여행 출발이 성공한 뒤 원래 보급 lot를 인계한다. 기존 가방의 미예약 잔여량은 재사용하고 작성 휴대 목표량의 부족분만 보충한다. 거절/취소에는 모든 미출정 예약을 반환한다. 실제 주둔 귀환에 성공한 인원만 ReturnedToGarrison 사건을 한 번 발행한다.
 
 TryDepartWithResidentCaptive는 실제 동승 주민 예약과 포획병 방문 역할을 확인한 뒤 RaidTravel의 원래 출신 귀환 경로에 인계한다. Travel이 두 실제 여행·정의·멤버십을 검증한 후 한 commit에서 Residents 지역 명부, Workforce active 명부와 같은 Actors 몸을 전환한다. 소지품과 body를 새로 만들거나 본거지 Custody 수감자로 바꾸지 않는다. 포로의 신원 배경은 JourneyPopulation이 같은 실제 party ID로 보관한다.
+
+원정대의 실제 귀환은 주둔대 이관 전에 배치의 출처와 계획을 확인하고, 이관 성공 후 DeploymentReturned로 그 관계를 전달한다. 정찰 결과의 채택은 Campaign이 맡는다.

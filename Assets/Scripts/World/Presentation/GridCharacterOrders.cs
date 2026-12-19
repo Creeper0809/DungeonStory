@@ -75,6 +75,7 @@ namespace DungeonStory.World.Presentation
             var point=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screen.x,host.Selection.PointerScreenHeight-screen.y));
             menu.Show(point,offers,ReadOrder(),world.CharacterOrderQuery.IsDrafted(SelectedActor));
         }
+        internal bool IsMenuOpen => menu.IsOpen;
         internal void CloseMenu() => menu.Hide();
         internal bool BlocksPointer(Vector2 screen)
         {
@@ -111,6 +112,7 @@ namespace DungeonStory.World.Presentation
             if(orderRevision!=world.CharacterOrderQuery.Revision)
             {orderRevision=world.CharacterOrderQuery.Revision;menu.UpdateOrder(ReadOrder(),world.CharacterOrderQuery.IsDrafted(SelectedActor));}
         }
+        internal void StopFollowing() => cameraNavigation.StopFollowing();
         internal void FollowSelected() { if (SelectedActor != null) cameraNavigation.Follow(); }
         internal void UpdateCamera()
         {

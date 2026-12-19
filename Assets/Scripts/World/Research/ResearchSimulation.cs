@@ -19,6 +19,8 @@ namespace DungeonStory.World.Research
         private readonly Func<bool> canEdit;
         private readonly IResearchMaterials materials;
         private readonly IResearchMaterialDelivery delivery;
+        private readonly Func<bool> hasUpgradeDefinitions;
+        private readonly Func<string, ResearchDefinition, bool> supportsUpgrade;
         private ResearchProgressionDefinition progression;
         private readonly Func<int> benchCount;
         private readonly Func<int, ResearchBench> readBench;
@@ -27,14 +29,17 @@ namespace DungeonStory.World.Research
         private readonly Action<string, string> record;
         private readonly Action<string, double> reportOperatingWork;
         private string formula;
+        private ResearchDefinition[] configuredDefinitions = Array.Empty<ResearchDefinition>();
         public ResearchLedger Research { get; private set; }
 
         public ResearchSimulation(Func<bool> canEdit, Func<int> benchCount, Func<int, ResearchBench> readBench,
             Func<string, string, double> rate, Action<string, string, double> credit, Action<string, string> record,
-            Action<string, double> reportOperatingWork = null, IResearchMaterials materials = null, IResearchMaterialDelivery delivery = null)
+            Action<string, double> reportOperatingWork = null, IResearchMaterials materials = null, IResearchMaterialDelivery delivery = null,
+            Func<bool> hasUpgradeDefinitions = null, Func<string, ResearchDefinition, bool> supportsUpgrade = null)
         {
             this.canEdit = canEdit;
             this.materials = materials; this.delivery = delivery;
+            this.hasUpgradeDefinitions = hasUpgradeDefinitions; this.supportsUpgrade = supportsUpgrade;
             this.benchCount = benchCount;
             this.readBench = readBench;
             this.rate = rate;
@@ -48,21 +53,39 @@ namespace DungeonStory.World.Research
         {
             if (Research.Projects.Count != 0) throw new InvalidOperationException("Research is already configured.");
             this.progression = progression;
-            Research = CreateLedger(progression == null ? definitions : progression.Bind(definitions));
+            var bound = progression == null ? definitions : progression.Bind(definitions);
+            configuredDefinitions = new ResearchDefinition[bound.Count];
+            for (int i = 0; i < bound.Count; i++) configuredDefinitions[i] = bound[i];
+            Research = CreateLedger(configuredDefinitions);
             formula = workRateFormula;
         }
-        public void CopyDefinitionsTo(ResearchSimulation target) => target.Configure(Research.Projects, formula, progression);
+        public void CopyDefinitionsTo(ResearchSimulation target) => target.Configure(configuredDefinitions, formula, progression);
         private ResearchLedger CreateLedger(IReadOnlyList<ResearchDefinition> definitions) =>
             new(definitions, canEdit, materials, progression, delivery,
-                (id, definition) => TryBench(id, out var bench) && definition.Accepts(bench.Tags), FindStation);
+                (id, definition) => TryBench(id, out var bench) && definition.Accepts(bench.Tags), FindStation,
+                hasUpgradeDefinitions?.Invoke() == true, supportsUpgrade, FindUpgradeStation);
+        private string FindUpgradeStation(ResearchDefinition definition)
+        {
+            string found = null;
+            for (int i = 0, count = benchCount(); i < count; i++)
+            {
+                var bench = readBench(i);
+                if (supportsUpgrade?.Invoke(bench.Id, definition) != true || !definition.Accepts(bench.Tags)) continue;
+                if (found != null) return null;
+                found = bench.Id;
+            }
+            return found;
+        }
         private string FindStation(ResearchDefinition definition)
         {
             for (int i = 0, count = benchCount(); i < count; i++)
             { var bench = readBench(i); if (definition.Accepts(bench.Tags)) return bench.Id; }
             return null;
         }
+        private bool SupportsWork(ResearchProject project, ResearchBench bench) =>
+            project.Definition.Accepts(bench.Tags) && Research.MatchesUpgradeTarget(project, bench.Id);
         private bool CanWork(ResearchProject project, ResearchBench bench, bool submit = false) =>
-            project.Worker == null && project.Definition.Accepts(bench.Tags) && Research.MaterialsReady(project, bench.Id, submit);
+            project.Worker == null && SupportsWork(project, bench) && Research.MaterialsReady(project, bench.Id, submit);
         public bool TryGrantUnlock(string source, string researchId, out string reason) => Research.TryGrantUnlock(source, researchId, out reason);
         public bool IsFacilityUnlocked(string id) => Research.AllowsFacility(id);
         public bool IsRecipeUnlocked(string facility, string recipe) => Research.AllowsRecipe(facility, recipe);
@@ -103,7 +126,7 @@ namespace DungeonStory.World.Research
         bool IResidentStationWork.TryClaimStation(string resident, string workId, Func<string, bool> canReach)
         {
             if (workId != ResidentWorkKinds.Research || string.IsNullOrWhiteSpace(resident) || canReach == null) return false;
-            if (Research.Workers.TryGetValue(resident, out var previous)) return canReach(previous.Station);
+            if (Research.Workers.TryGetValue(resident, out var previous)) return Research.SupportsWorkAt(previous, previous.Station) && canReach(previous.Station);
             if (Research.Pending.Count <= Research.Workers.Count) return false;
             foreach (var project in Research.Pending)
             {
@@ -174,7 +197,7 @@ namespace DungeonStory.World.Research
             var project = FindWork(token);
             if (string.IsNullOrWhiteSpace(resident) || canReach == null || project == null) return false;
             if (Research.Workers.TryGetValue(resident, out var assigned))
-                return assigned == project && project.Station == token.Station && canReach(token.Station);
+                return assigned == project && project.Station == token.Station && Research.SupportsWorkAt(project, token.Station) && canReach(token.Station);
             if (project.Worker != null || !TryBench(token.Station, out var bench) || !CanClaimBench(bench) || !canReach(token.Station)) return false;
             foreach (var candidate in Research.Pending)
             {
@@ -194,7 +217,7 @@ namespace DungeonStory.World.Research
             {
                 var project = Research.Pending[i];
                 if (project.Worker == null) continue;
-                if (!TryBench(project.Station, out var bench) || !project.Definition.Accepts(bench.Tags)) { Research.Release(project); continue; }
+                if (!TryBench(project.Station, out var bench) || !SupportsWork(project, bench)) { Research.Release(project); continue; }
                 if (!project.Present || !(bench.WorkRate > 0)) continue;
                 string worker = project.Worker;
                 double effectiveRate = bench.WorkRate * rate(worker, formula);
@@ -221,10 +244,10 @@ namespace DungeonStory.World.Research
         }
         private ResearchLedger RestoreLedger(ResearchCheckpoint saved)
         {
-            var restored = CreateLedger(Research.Projects);
+            var restored = CreateLedger(saved.SelectDefinitions(configuredDefinitions, progression));
             saved.Apply(restored, id => TryBench(id, out _));
             foreach (var project in restored.Pending)
-                if (project.Station != null && (!TryBench(project.Station, out var bench) || !project.Definition.Accepts(bench.Tags)))
+                if (project.Station != null && !restored.SupportsWorkAt(project, project.Station))
                     throw new ArgumentException("Saved research station has an incompatible role.");
             return restored;
         }

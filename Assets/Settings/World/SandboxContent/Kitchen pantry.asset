@@ -42,6 +42,10 @@ MonoBehaviour:
     units: 8
   - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
     units: 2
+  - item: {fileID: 11400000, guid: 06db3be5f35c45f4a87b896e658b845c, type: 2}
+    units: 3
+  - item: {fileID: 11400000, guid: c2659fbecd9cb4e4aa63cdcb5b123269, type: 2}
+    units: 2
   beltIn: 0
   beltOut: 1
   fluidIn: 8

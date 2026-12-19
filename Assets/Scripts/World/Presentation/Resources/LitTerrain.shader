@@ -8,6 +8,8 @@
         [HideInInspector] _HorizontalSurface ("Horizontal boundary face", Float) = 0
         [HideInInspector] _EarthSurface ("Earth cross-section", Float) = 0
         [MaterialToggle] _ZWrite("ZWrite", Float) = 0
+        [HideInInspector] _StencilRef ("Stencil Ref", Float) = 0
+        [HideInInspector] _StencilComp ("Stencil Comp", Float) = 8
 
         // Legacy properties. They're here so that materials using this shader can gracefully fallback to the legacy sprite shader.
         [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
@@ -24,6 +26,11 @@
         Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         Cull Off
         ZWrite [_ZWrite]
+        Stencil
+        {
+            Ref [_StencilRef]
+            Comp [_StencilComp]
+        }
 
         Pass
         {
@@ -87,7 +94,7 @@
                     clip(visibility-.001);
                 }
                 half4 color = CommonUnlitFragment(input, input.color);
-                if (_EarthSurface > .5)
+                if (_EarthSurface > .5 && _EarthSurface < 1.5)
                 {
                     float2 cellP = mul(_DungeonWorldToCell, float4(input.lightPosition, 1)).xy;
                     color.rgb = DungeonSeasonalFoliage(color.rgb, cellP, false);
@@ -103,6 +110,7 @@
                     : _HorizontalSurface > .5 ? DungeonBoundaryLight(color.rgb, input.lightPosition, true)
                     : _WallSurface > .5 ? DungeonWallLight(color.rgb, input.lightPosition)
                     : DungeonLight(color.rgb, input.lightPosition, floorResponse)) * _SurfaceShade;
+                color.rgb=max(color.rgb,albedo*incident*_SurfaceShade);
                 if (isWallpaper)
                 {
                     float2 wp = mul(_DungeonWorldToCell, float4(input.lightPosition, 1)).xy;
@@ -113,7 +121,6 @@
                     float pool = pow(saturate((floorResponse.z - .58) / .42), 1.85) * indoorMask;
                     color.rgb += albedo * half3(.12, .07, .02) * pool * _SurfaceShade;
                 }
-                color.rgb=max(color.rgb,albedo*incident*_SurfaceShade);
                 color.rgb = DungeonWetSurface(color.rgb,input.lightPosition);
                 return color;
             }

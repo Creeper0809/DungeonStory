@@ -33,6 +33,49 @@ namespace DungeonStory.World.TerrainGeneration
             }
             return selected.AsReadOnly();
         }
+        // Grow a connected seam from a geological site. The caller reserves other
+        // sites and earlier seams. Open cave faces get priority without fixing a shape.
+        public static IReadOnlyList<CellCoord> GrowVein(int seed, CellCoord origin, int minimum, int maximum,
+            int radius, Func<CellCoord, bool> canOccupy, Func<CellCoord, bool> exposed)
+        {
+            if (canOccupy == null) throw new ArgumentNullException(nameof(canOccupy));
+            if (exposed == null) throw new ArgumentNullException(nameof(exposed));
+            if (minimum < 1 || maximum < minimum || radius < 1)
+                throw new ArgumentException("Invalid vein size or radius.");
+            if (!canOccupy(origin)) throw new ArgumentException("Vein origin is not available rock: " + origin, nameof(origin));
+
+            uint state = unchecked((uint)seed * 2654435761u ^ (uint)origin.X * 73856093u ^ (uint)origin.Y * 19349663u ^ 0x347af95bu);
+            if (state == 0) state = 1;
+            int target = minimum + (int)(SimulationRandom.NextUnit(ref state) * (maximum - minimum + 1));
+            var cells = new List<CellCoord> { origin };
+            var seen = new HashSet<CellCoord> { origin };
+            var frontier = new List<(CellCoord cell, int weight)>();
+            int total = 0;
+            while (cells.Count < target)
+            {
+                var last = cells[cells.Count - 1];
+                Offer(last.X - 1, last.Y); Offer(last.X + 1, last.Y);
+                Offer(last.X, last.Y - 1); Offer(last.X, last.Y + 1);
+                if (total == 0) break;
+                int pick = (int)(SimulationRandom.NextUnit(ref state) * total);
+                int index = 0;
+                while (pick >= frontier[index].weight) pick -= frontier[index++].weight;
+                cells.Add(frontier[index].cell);
+                total -= frontier[index].weight;
+                frontier.RemoveAt(index);
+            }
+            return cells.AsReadOnly();
+
+            void Offer(int x, int y)
+            {
+                var cell = new CellCoord(x, y);
+                if (Distance(origin, cell) > radius || !seen.Add(cell) || !canOccupy(cell)) return;
+                int weight = exposed(cell) ? 4 : 1;
+                frontier.Add((cell, weight));
+                total += weight;
+            }
+        }
+
         private static long Distance(CellCoord a, CellCoord b) => Math.Abs((long)a.X - b.X) + Math.Abs((long)a.Y - b.Y);
     }
 }

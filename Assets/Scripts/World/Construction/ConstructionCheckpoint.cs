@@ -12,7 +12,7 @@ namespace DungeonStory.World.Persistence
 {
     [Serializable] public sealed class SavedBuildSite
     {
-        public string id, definition, phaseId;
+        public string id, definition, frameMaterial, phaseId;
         public bool isBoundary;
         public SavedBoundaryConstruction boundary;
         public SavedCell cell;
@@ -87,7 +87,7 @@ namespace DungeonStory.World.Persistence
         public SavedCell cell;
         public string item, definition;
         public int units, ordered;
-        public double partialYield;
+        public double partialYield, growthElapsed;
     }
     [Serializable] public struct SavedHaulDrop
     {
@@ -119,7 +119,10 @@ namespace DungeonStory.World.Persistence
         public SavedFacilityStack[] bag;
         public SavedStockLot[] food;
         public SavedHaulDrop[] drops;
-        public SavedCell groundCell;
+        public SavedCell groundCell, accessStart, accessEnd;
+        public string accessSite, provisionSource;
+        public double accessWork;
+        public bool fieldPack, borrowedBow;
         public bool usedGroundDetour, legacyOverweightBag, externalDispatch;
         public SavedTraversalPolicy traversal;
         public SavedBody body;
@@ -129,9 +132,12 @@ namespace DungeonStory.World.Persistence
     [Serializable] public sealed class ConstructionCheckpoint
     {
         public SavedHarvestNode[] harvestNodes;
+        public SavedWildlife[] wildlife;
+        public long lastWildId;
         public SavedCell[] pendingExcavationPlans;
         public SavedGroundStock[] groundStock;
         public SavedBuildSite[] sites;
+        public bool includesFrameMaterials;
         public SavedSupplyPile[] piles;
         public SavedConstructionWorker[] workers;
         public SavedOutboundShipment[] shipments;
@@ -140,18 +146,22 @@ namespace DungeonStory.World.Persistence
         internal static ConstructionCheckpoint Capture(ConstructionSystem system)
         {
             system.Maintenance.Reconcile();
-            var result = new ConstructionCheckpoint { sites = new SavedBuildSite[system.SiteSnapshots.Count],
+            var result = new ConstructionCheckpoint { includesFrameMaterials = true, sites = new SavedBuildSite[system.SiteSnapshots.Count],
                 workers = new SavedConstructionWorker[system.Workforce.AllWorkers.Count] };
             result.shipments = system.Shipments.Capture();
             result.boundaryIntegrity=system.Boundaries.Integrity.Capture();
             var ground = system.Ground;
             result.pendingExcavationPlans = new SavedCell[ground.PendingExcavationPlans.Count];
             for (int i = 0; i < result.pendingExcavationPlans.Length; i++) result.pendingExcavationPlans[i] = new SavedCell(ground.PendingExcavationPlans[i]);
+            var wildlife = new List<SavedWildlife>();
+            foreach (var n in ground.Nodes) if (n.Wild != null) wildlife.Add(SavedWildlife.Capture(n));
+            result.wildlife = wildlife.ToArray();
+            result.lastWildId = ground.LastWildId;
             result.harvestNodes = new SavedHarvestNode[ground.NodeSnapshots.Count];
             for (int i = 0; i < ground.NodeSnapshots.Count; i++)
             {
                 var n = ground.NodeSnapshots[i];
-                result.harvestNodes[i] = new SavedHarvestNode { cell = new SavedCell(n.Cell), definition = n.DefinitionId, units = n.Units, ordered = ground.Nodes[i].ManualOrderedUnits, partialYield = n.PartialYield };
+                result.harvestNodes[i] = new SavedHarvestNode { cell = new SavedCell(n.Cell), definition = n.DefinitionId, units = n.Units, ordered = ground.Nodes[i].ManualOrderedUnits, partialYield = n.PartialYield, growthElapsed = ground.Nodes[i].GrowthElapsed };
             }
             result.groundStock = new SavedGroundStock[ground.PileSnapshots.Count];
             for (int i = 0; i < ground.PileSnapshots.Count; i++)
@@ -174,6 +184,7 @@ namespace DungeonStory.World.Persistence
                 var s = system.Sites[i]; var food = s.CaptureFood();
                 bool isBoundary = system.Boundaries.TryGet(s.Id, out var project);
                 result.sites[i] = new SavedBuildSite { id = s.Id, definition = s.Definition.Id, cell = new SavedCell(s.Cell),
+                    frameMaterial = (s.Definition as FacilityDefinition)?.FrameMaterialId,
                     isBoundary = isBoundary, boundary = isBoundary ? SavedBoundaryConstruction.Capture(project) : null,
                     rotation = s.Rotation, cancelled = s.IsCancelled, phaseId = s.Specification.StageAt(s.WorkDone).Id, work = s.WorkDone,
                     kind = (int)s.Kind, priority = s.Kind == ConstructionProjectKind.Build ? 0 : s.Priority, repairPoints = s.RepairPoints,
@@ -192,6 +203,9 @@ namespace DungeonStory.World.Persistence
                     legacyOverweightBag = w.Bag.Overweight, traversal = SavedTraversalPolicy.Capture(w.Navigation.Definition),
                     body = w.CaptureBody(), qualifications = new string[w.Qualifications.Ids.Count], usedGroundDetour = w.UsedGroundDetour
                 };
+                w.CaptureAccess(worker);
+                w.CaptureProvisions(worker);
+                worker.borrowedBow = w.HoldsBorrowedBow;
                 result.workers[workerIndex++] = worker;
                 for (int j = 0; j < worker.qualifications.Length; j++) worker.qualifications[j] = w.Qualifications.Ids[j];
                 if (w.Stage == ConstructionWorkerStage.GroundPickup || w.Stage == ConstructionWorkerStage.Harvesting)
@@ -217,7 +231,8 @@ namespace DungeonStory.World.Persistence
                 Require(harvestNodes != null && groundStock != null, "Missing ground resources.");
                 foreach (var n in harvestNodes)
                     Require(n != null && system.Ground.TryAddNode(n.cell.Coordinate, version >= 6 ? n.definition : n.item, n.units) &&
-                        (n.ordered == 0 || system.Ground.TryOrderHarvest(n.cell.Coordinate, n.ordered)), "Invalid harvest node or order.");
+                        (n.ordered == 0 || system.Ground.RestoreOrder(n.cell.Coordinate, n.ordered, n.definition)), "Invalid harvest node or order.");
+                system.Ground.RestoreWildlife(wildlife, lastWildId);
                 foreach (var p in groundStock)
                     Require(p != null && !system.Ground.TryGetPile(p.cell.Coordinate, p.item, out _) &&
                         system.Ground.RestorePile(p.cell.Coordinate, p.item, p.units, p.food), "Invalid ground stack.");
@@ -238,13 +253,14 @@ namespace DungeonStory.World.Persistence
                 if (s.isBoundary)
                 {
                     Require(s.boundary != null, "Missing boundary construction payload.");
+                    Require(string.IsNullOrEmpty(s.frameMaterial), "Unexpected frame material on boundary: " + s.id);
                     Require(system.Boundaries.TryGetDefinition(s.definition, out var boundaryDefinition), "Missing boundary construction definition.");
                     definition = boundaryDefinition; boundary = s.boundary.Decode(system.Boundaries.ResolveProfile);
                 }
                 else
                 {
                     Require(reservations.TryGetDefinition(s.definition, out var facilityDefinition), "Missing facility construction definition.");
-                    definition = facilityDefinition;
+                    definition = FacilityCheckpoint.ResolveFrameMaterial(facilityDefinition, s.frameMaterial, includesFrameMaterials, s.id);
                 }
                 var kind = version >= 82 ? (ConstructionProjectKind)s.kind : ConstructionProjectKind.Build;
                 int priority = version >= 82 && kind != ConstructionProjectKind.Build ? s.priority : 3;
@@ -279,7 +295,8 @@ namespace DungeonStory.World.Persistence
             // Construction clearance is derived from the restored sites before harvest progress and claims resume.
             if (version >= 6)
                 foreach (var n in harvestNodes)
-                    Require(system.Ground.RestorePartialYield(n.cell.Coordinate, n.partialYield), "Invalid harvest progress.");
+                    Require(system.Ground.RestorePartialYield(n.cell.Coordinate, n.definition, n.partialYield) &&
+                        system.Ground.RestoreGrowth(n.cell.Coordinate, n.definition, n.growthElapsed), "Invalid harvest or growth progress.");
             if (version >= 54) system.Shipments.Restore(shipments);
             foreach (var s in workers)
             {
@@ -307,9 +324,13 @@ namespace DungeonStory.World.Persistence
                         drops.Add(new HaulLine(destination, item, drop.units, destination.Use));
                     }
                 }
+                Require(w.RestoreProvisions(s), $"Invalid carried field supplies for {s.id}, stage {s.stage}, item {s.item}, cell {s.groundCell.Coordinate}.");
                 Require(system.Workforce.RestoreJob(w, (ConstructionWorkerStage)s.stage, Optional(s.site),
                     Optional(s.source), Optional(s.item), s.units, s.paused, drops, s.groundCell.Coordinate, s.usedGroundDetour, version < 6, s.destinationKind, version < 53), "Invalid saved work assignment.");
+                Require(w.RestoreHuntingKit(s.borrowedBow), "Invalid saved hunting gear.");
+                Require(w.RestoreAccess(s), "Invalid installation assignment.");
             }
+            system.Ground.ValidateHunts();
             system.Shipments.ValidateRestoredLoads();
             // All physical and inbound claims must coexist before unreachable routes may release any of them.
             foreach (var worker in system.Workforce.Workers)

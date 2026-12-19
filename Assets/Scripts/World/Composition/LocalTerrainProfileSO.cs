@@ -20,17 +20,20 @@ namespace DungeonStory.World.Authoring
             [SerializeField, Min(0)] private int minimumY = 1, edgeMargin = 1;
             [SerializeField, Min(1)] private int surfaceClearance = 1;
             [SerializeField] private bool excludeStartColumns, preferExposedCaveFloor;
+            [SerializeField] private StartingResourcePlacement startingPlacement;
             [SerializeField, Min(1)] private int patchWidth = 12, patchHeight = 10, minimumSpacing = 3;
-            internal ResourceSiteGenerationOption Option => new(key, label, frequency);
+            internal ResourceSiteGenerationOption Option => new(key, startingPlacement == StartingResourcePlacement.NearSettlement ? "추가 " + label : label, frequency);
             internal ResourceSiteGenerationRule Compile()
             {
                 _ = Option;
                 if (!definition) throw new ArgumentException("Missing resource site definition for rule " + key);
                 _ = definition.Compile();
                 return new ResourceSiteGenerationRule(key, definition.Id, frequency, minimumY, surfaceClearance, edgeMargin,
-                    excludeStartColumns, preferExposedCaveFloor, patchWidth, patchHeight, minimumSpacing);
+                    excludeStartColumns, preferExposedCaveFloor, patchWidth, patchHeight, minimumSpacing, startingPlacement: startingPlacement);
             }
         }
+        [SerializeField] private bool guaranteeStartingLandmarks;
+        public bool GuaranteeStartingLandmarks => guaranteeStartingLandmarks;
         [SerializeField, Min(5)] private int surface = 9;
         [SerializeField, Min(0)] private int relief = 3;
         [SerializeField, Min(2)] private int lakeWidth = 6;
@@ -115,7 +118,7 @@ namespace DungeonStory.World.Authoring
         {
             settings ??= GenerationDefaults;
             var liquid = CompileLiquid(item => item.Id);
-            if (settings.SurfaceLakeFrequency != GenerationFrequency.None || settings.UndergroundLakeFrequency != GenerationFrequency.None)
+            if (guaranteeStartingLandmarks || settings.SurfaceLakeFrequency != GenerationFrequency.None || settings.UndergroundLakeFrequency != GenerationFrequency.None)
             {
                 if (!lakeLiquid) throw new ArgumentException("Lake generation requires a liquid reference on " + name);
                 bool registered = false;
@@ -126,7 +129,7 @@ namespace DungeonStory.World.Authoring
             var rules = new ResourceSiteGenerationRule[resourceRules.Length];
             for (int i = 0; i < rules.Length; i++) rules[i] = resourceRules[i].Compile();
             return new LocalTerrainProfile(settings.MapSize?.UndergroundDepth ?? surface, settings.Relief, lakeWidth, lakeHeight, capacityPerCell,
-                rules, 0, 0, settings.CaveFrequency != GenerationFrequency.None ? new LocalCaveProfile(1, caveWidth, cavePassageHeight, caveSurfaceCover) : null, settings);
+                rules, 0, 0, settings.CaveFrequency != GenerationFrequency.None ? new LocalCaveProfile(1, caveWidth, cavePassageHeight, caveSurfaceCover) : null, settings, guaranteeStartingLandmarks);
         }
     }
 }

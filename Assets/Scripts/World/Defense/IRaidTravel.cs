@@ -25,6 +25,7 @@ namespace DungeonStory.World.Industry
         bool TryDispatchRoster(long planId, IReadOnlyList<RaidTroopRequest> roster, string objective, string target,
             out string party, out RaidMemberAssignment[] members, out string reason, string sourceId);
         bool ContainsMember(string party, string character);
+        bool IsReturningFrom(string source, long plan, string character) => false;
     }
     public interface IRaidTravel
     {

@@ -1,7 +1,7 @@
-.information-panel { position: absolute; top: 60px; right: 12px; width: 365px; max-width: 42%; max-height: 70%; padding: 10px; border-left-width: 2px; border-left-color: rgb(187, 153, 96); background-color: rgba(18, 34, 42, 0.97); border-radius: 5px; }
-.information-panel > .unity-foldout__toggle { color: rgb(236, 205, 146); -unity-font-style: bold; }
+.information-panel { position: absolute; top: 60px; right: 12px; width: 365px; max-width: 42%; max-height: 70%; padding: 12px 14px; border-width: 0; border-radius: 0; background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_rivet.png"); -unity-slice-scale: 1px; background-color: rgba(0, 0, 0, 0); }
+.information-panel > .unity-foldout__toggle { color: rgb(247, 215, 137); -unity-font-style: bold; }
 .information-hidden { display: none; }
 .information-options { flex-direction: column; align-items: stretch; }
 .information-options .unity-base-field { min-width: 0; margin-top: 5px; margin-right: 3px; }
-.information-options .unity-base-field__label { min-width: 85px; color: rgb(186, 209, 196); }
-.information-text { white-space: normal; color: rgb(205, 221, 211); margin-top: 3px; margin-bottom: 3px; }
+.information-options .unity-base-field__label { min-width: 85px; color: rgb(205, 209, 210); }
+.information-text { white-space: normal; color: rgb(236, 232, 222); margin-top: 3px; margin-bottom: 3px; }

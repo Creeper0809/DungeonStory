@@ -114,6 +114,10 @@ docs/*
 !docs/dev/
 docs/dev/*
 !docs/dev/*.md
+!docs/dev/demo-ui-20261218/
+docs/dev/demo-ui-20261218/*
+!docs/dev/demo-ui-20261218/*.png
+!docs/dev/demo-ui-20261218/*.gif
 !docs/system-implementation-checklist.md
 !docs/handbook/
 !docs/handbook/*.md

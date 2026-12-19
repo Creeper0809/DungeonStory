@@ -14,7 +14,7 @@ namespace DungeonStory.Tests.WorldContracts
         [Test]
         public void RemovingFloorSettlesLooseStockAndHarvestNodeAndRestoresAtLanding()
         {
-            var world = new DungeonStory.World.Runtime.GridWorld(6, 6, new CellData(TerrainKind.Ground, CellArea.Interior));
+            var world = ContractFacilityContent.CreateWorld(6, 6, new CellData(TerrainKind.Ground, CellArea.Interior));
             var ground = world.Construction.Ground;
             var edge = new BoundaryCoord(2, 3, BoundaryAxis.Horizontal);
             Assert.That(world.TryChangeBoundary(edge, new CellBoundary(BoundaryKind.Floor), out _, out _), Is.True);

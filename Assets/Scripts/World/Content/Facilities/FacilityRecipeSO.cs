@@ -10,6 +10,8 @@ namespace DungeonStory.World.Content
         [Tooltip("Stable production order key. An empty key uses the first output's item ID for compatibility with existing recipes.")]
         [SerializeField] private string recipeKey;
         [SerializeField, Min(.01f)] private float seconds = 1;
+        [Tooltip("물가에 설치하고 주민이 직접 작업합니다. 물이 마르면 생산을 멈춥니다. 같은 시설의 모든 생산법에 동일하게 설정하세요.")]
+        [SerializeField] private bool requiresWaterBank;
         [SerializeField] private ItemAmount[] inputs = Array.Empty<ItemAmount>(), outputs = Array.Empty<ItemAmount>();
         [SerializeField] private WorldItemSO fluid;
         [Tooltip("Pollution mass captured by the solid outputs per batch. Zero consumes water normally; positive values retain the same water volume.")]
@@ -57,8 +59,13 @@ namespace DungeonStory.World.Content
                 return outputs[0].Compile(item => item ? item.Id : throw new ArgumentException("Missing output item on " + name)).item;
             }
         }
-        internal override void Apply(FacilityFeatures f, ContentRelations relations) => f.Recipes.Add(Compile(relations));
+        internal override void Apply(FacilityFeatures f, ContentRelations relations) => f.Recipes.Add(CompileRecipe(relations, false));
         internal FacilityRecipe Compile(ContentRelations relations, bool allowNoInputs = false)
+        {
+            if (requiresWaterBank) throw new ArgumentException("A water-bank recipe must be a direct production feature: " + name);
+            return CompileRecipe(relations, allowNoInputs);
+        }
+        private FacilityRecipe CompileRecipe(ContentRelations relations, bool allowNoInputs)
         {
             if (fluidInputs == null || fluidOutputs == null) throw new ArgumentException("Missing recipe fluid lists: " + name);
             bool multiple = fluidInputs.Length > 0 || fluidOutputs.Length > 0;
@@ -71,7 +78,7 @@ namespace DungeonStory.World.Content
                 OrderKey, allowNoInputs, capturedPollutionMass == 0 ? null : new DungeonStory.World.Inventory.FluidTreatment(capturedPollutionMass, treatedQuality ? relations.Quality(treatedQuality) : null, purificationUnitsPerSecond, capturedPollutionCapacity),
                 multiple ? new DungeonStory.World.Inventory.FluidExchange(Array.ConvertAll(fluidInputs, row => row != null ? row.Compile(relations) : throw new ArgumentException("Missing fluid input.")),
                     Array.ConvertAll(fluidOutputs, row => row != null ? row.Compile(relations) : throw new ArgumentException("Missing fluid output."))) : null,
-                representativeProduct ? relations.RegisteredItem(representativeProduct) : null);
+                representativeProduct ? relations.RegisteredItem(representativeProduct) : null, requiresWaterBank);
         }
     }
 }

@@ -44,10 +44,19 @@ namespace DungeonStory.World.Campaign
     {
         private readonly FirstRaidDefinition definition; private readonly ISettlementReadiness observation;
         private FirstRaidState state;
-        internal FirstRaidGate(FirstRaidDefinition definition,ISettlementReadiness observation,double now)
-        {this.definition=definition;this.observation=observation??throw new ArgumentNullException(nameof(observation));state=new(){phase=FirstRaidPhase.Waiting,startedAt=now};}
+        internal FirstRaidGate(FirstRaidDefinition definition,ISettlementReadiness observation,double now,bool autonomous=false)
+        {
+            if(!autonomous && observation==null)throw new ArgumentNullException(nameof(observation));
+            this.definition=definition;this.observation=observation;state=new(){phase=FirstRaidPhase.Waiting,startedAt=now};}
         internal bool IsFirst => state.phase!=FirstRaidPhase.Complete;
         internal FirstRaidView Read(double now)=>new(state.phase,state.phase==FirstRaidPhase.Recovery?Math.Max(0,state.recoveryUntil-now):state.phase==FirstRaidPhase.Waiting&&definition.MaximumPeaceSeconds>0?Math.Max(0,state.startedAt+definition.MaximumPeaceSeconds-now):0,state.planId,state.source);
+        // Autonomous scouts are not battles. Only a real hostile plan advances this milestone.
+        internal void UpdateBattle(double now, Industry.IRaidPlanQuery plans)
+        {
+            if (state.phase == FirstRaidPhase.Active && !plans.HasOperationalPlan(state.source) ||
+                state.phase == FirstRaidPhase.Recovery && now >= state.recoveryUntil)
+                state.phase = FirstRaidPhase.Complete;
+        }
         internal bool CanPlan(double now,Industry.IRaidPlanQuery plans,out bool rebase)
         {
             rebase=false;
@@ -71,7 +80,7 @@ namespace DungeonStory.World.Campaign
         internal double WarningWork(double original,double maximumRate)=>Math.Max(original,definition.WarningSeconds*maximumRate);
         internal void Accepted(string source,long id){state.phase=FirstRaidPhase.Active;state.source=source;state.planId=id;}
         internal FirstRaidState Capture()=>new(){phase=state.phase,startedAt=state.startedAt,readySince=state.readySince,nextCheck=state.nextCheck,recoveryUntil=state.recoveryUntil,observing=state.observing,legacyBypassed=state.legacyBypassed,source=state.source,planId=state.planId};
-        internal void Validate(FirstRaidState saved,CampaignSourceState[] sources,double now)
+        internal void Validate(FirstRaidState saved,CampaignSourceState[] sources,double now, bool allowsScouts = false)
         {
             if(saved==null)return;
             if(!Enum.IsDefined(typeof(FirstRaidPhase),saved.phase)||saved.phase==FirstRaidPhase.Disabled||saved.startedAt<0||saved.startedAt>now||saved.readySince<0||saved.readySince>now||saved.nextCheck<0||saved.recoveryUntil<0||!double.IsFinite(saved.startedAt)||!double.IsFinite(saved.readySince)||!double.IsFinite(saved.nextCheck)||!double.IsFinite(saved.recoveryUntil))throw new ArgumentException("Invalid first raid checkpoint.");
@@ -79,8 +88,8 @@ namespace DungeonStory.World.Campaign
             long issuedCount=0;bool matching=false;foreach(var row in sources){issuedCount=checked(issuedCount+row.sequence);if(row.source==saved.source&&row.sequence>0)matching=true;}
             if(saved.legacyBypassed)
             {if(saved.phase!=FirstRaidPhase.Complete||issuedCount==0||saved.planId!=0||!string.IsNullOrEmpty(saved.source))throw new ArgumentException("Invalid legacy first raid bypass.");return;}
-            if(issued ? saved.planId<=0||!matching : saved.planId!=0||!string.IsNullOrEmpty(saved.source)||issuedCount!=0)throw new ArgumentException("First raid source state disagrees.");
-            if((saved.phase==FirstRaidPhase.Active||saved.phase==FirstRaidPhase.Recovery)&&issuedCount!=1 ||
+            if(issued ? saved.planId<=0||!matching : saved.planId!=0||!string.IsNullOrEmpty(saved.source)||!allowsScouts&&issuedCount!=0)throw new ArgumentException("First raid source state disagrees.");
+            if(!allowsScouts&&(saved.phase==FirstRaidPhase.Active||saved.phase==FirstRaidPhase.Recovery)&&issuedCount!=1 ||
                 saved.observing&&saved.readySince<saved.startedAt ||
                 saved.phase==FirstRaidPhase.Recovery&&saved.recoveryUntil<saved.startedAt ||
                 saved.phase!=FirstRaidPhase.Recovery&&saved.phase!=FirstRaidPhase.Complete&&saved.recoveryUntil!=0)

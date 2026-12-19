@@ -48,6 +48,14 @@ namespace DungeonStory.World.Presentation
             order = panel.Q<Button>("trade-order");
             minus = panel.Q<Button>("trade-quantity-minus");
             plus = panel.Q<Button>("trade-quantity-plus");
+            HudIcons.Apply(panel.Q<Button>("trade-close"), "close", false, 16);
+            HudIcons.Apply(arrive, "wagon", true, 16);
+            HudIcons.Apply(depart, "back", true, 16);
+            HudIcons.Apply(order, "trade", true, 16);
+            HudIcons.Apply(minus, "minus", false, 14);
+            HudIcons.Apply(plus, "plus", false, 14);
+            minus.tooltip = "수량 줄이기";
+            plus.tooltip = "수량 늘리기";
             state = panel.Q<Label>("trade-state");
             stock = panel.Q<Label>("trade-stock");
             result = panel.Q<Label>("trade-result");

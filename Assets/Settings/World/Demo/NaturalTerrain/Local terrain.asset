@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8197995a78f4b5084ad485936c1403c, type: 3}
   m_Name: Local terrain
   m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Authoring.LocalTerrainProfileSO
+  guaranteeStartingLandmarks: 1
   surface: 24
   relief: 3
   lakeWidth: 6
@@ -37,6 +38,7 @@ MonoBehaviour:
     surfaceClearance: 3
     excludeStartColumns: 0
     preferExposedCaveFloor: 1
+    startingPlacement: 1
     patchWidth: 16
     patchHeight: 12
     minimumSpacing: 4
@@ -48,7 +50,8 @@ MonoBehaviour:
     edgeMargin: 1
     surfaceClearance: 1
     excludeStartColumns: 1
-    preferExposedCaveFloor: 0
+    preferExposedCaveFloor: 1
+    startingPlacement: 2
     patchWidth: 12
     patchHeight: 10
     minimumSpacing: 3

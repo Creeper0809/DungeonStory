@@ -15,7 +15,8 @@ namespace DungeonStory.World.Presentation
         {
             this.host=host;this.list=list;
             letter=new VisualElement{name="dungeon-access-warning"};letter.AddToClassList("event-letter");
-            var icon=new Label("!");icon.AddToClassList("event-letter-icon");letter.Add(icon);
+            letter.style.flexDirection=FlexDirection.Row;letter.style.alignItems=Align.Center;
+            var icon=HudIcons.Image("blocked",20);icon.AddToClassList("event-letter-icon");letter.Add(icon);
             var copy=new VisualElement();copy.AddToClassList("event-letter-copy");
             copy.Add(new Label("외부 통로 단절"));copy.Add(new Label("신규 손님 대기"));letter.Add(copy);
         }

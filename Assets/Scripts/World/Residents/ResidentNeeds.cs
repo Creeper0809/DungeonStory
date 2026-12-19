@@ -135,14 +135,7 @@ namespace DungeonStory.World.Residents
             for (int i = 0; i < values.Length; i++)
             {
                 ref readonly var range = ref ranges[i];
-                double rate = working ? range.DrainWhileWorking : range.DrainPerSecond;
-                if (liveProgress && rate != 0) rate *= Traits.LiveNeedProgressScale(i, in liveContext);
-                // Passive physiological costs continue at the authored rate below an action's capacity threshold.
-                if (rate != 0 && range.ProgressionPerformance != null)
-                {
-                    var read = progression[i] ??= Reader(range.ProgressionPerformance);
-                    rate *= read() ?? 1;
-                }
+                double rate = DrainRate(i, working, liveProgress, in liveContext);
                 values[i] = Math.Clamp(values[i] - seconds * rate, range.Minimum, range.Maximum);
                 comfort += range.ComfortAt(values[i]);
             }
@@ -152,8 +145,46 @@ namespace DungeonStory.World.Residents
         internal void Relieve(int index, double fraction)
         {
             ref readonly var range = ref routine.Needs[index];
-            double relief = Traits.HasLiveNeedRelief ? Traits.Relief(index, ReadLiveContext()) : Traits.Relief(index);
-            SetValue(index, Math.Min(range.Maximum, values[index] + fraction * relief * (range.Maximum - range.Minimum)));
+            SetValue(index, Math.Min(range.Maximum, values[index] + ReliefFraction(index, fraction) * (range.Maximum - range.Minimum)));
+        }
+
+        private double DrainRate(int index, bool working, bool liveProgress, in ResidentTraitLiveContext liveContext)
+        {
+            ref readonly var range = ref Traits.Ranges[index];
+            double rate = working ? range.DrainWhileWorking : range.DrainPerSecond;
+            if (liveProgress && rate != 0) rate *= Traits.LiveNeedProgressScale(index, in liveContext);
+            // Passive physiological costs continue below an action's capacity threshold.
+            if (rate != 0 && range.ProgressionPerformance != null)
+            {
+                var read = progression[index] ??= Reader(range.ProgressionPerformance);
+                rate *= read() ?? 1;
+            }
+            return rate;
+        }
+
+        internal double ReliefFraction(int index, double fraction) => fraction *
+            (Traits.HasLiveNeedRelief ? Traits.Relief(index, ReadLiveContext()) : Traits.Relief(index));
+
+        internal double FieldDrain(int index, double seconds)
+        {
+            var context = ReadLiveContext();
+            ref readonly var range = ref routine.Needs[index];
+            return seconds * Math.Max(0, DrainRate(index, true, Traits.HasLiveNeedProgress, in context)) /
+                (range.Maximum - range.Minimum);
+        }
+
+        internal int FieldServingCount(int index, double servingRelief, double secondsAway)
+        {
+            double relief = ReliefFraction(index, servingRelief);
+            if (!(relief > 0) || !double.IsFinite(relief)) return 0;
+            double current = SatisfactionFraction(index);
+            double deficit = .45 + FieldDrain(index, secondsAway) - current;
+            if (!(deficit > 0) || !double.IsFinite(deficit)) return 0;
+            // A serving starts at <= .5. Account for relief clipped by the maximum,
+            // including the first serving when the worker is already below that band.
+            double first = Math.Min(relief, 1 - Math.Min(current, .5));
+            double count = deficit <= first ? 1 : 1 + Math.Ceiling((deficit - first) / Math.Min(relief, .5));
+            return count <= int.MaxValue ? (int)count : 0;
         }
 
         internal void Expend(int index, double fraction)

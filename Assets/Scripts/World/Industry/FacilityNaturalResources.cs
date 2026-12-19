@@ -42,6 +42,7 @@ namespace DungeonStory.World.Industry
     }
     public sealed partial class FacilitySimulation
     {
+        public void BindWaterBank(Predicate<CellCoord> isBank) => Facilities.BindWaterBank(isBank);
         public void BindNaturalResources(IResourceExtraction extraction,ILiquidTransfer liquids)=>Facilities.BindNaturalResources(extraction,liquids);
     }
     public sealed partial class FacilitySystem
@@ -51,6 +52,39 @@ namespace DungeonStory.World.Industry
         private double[] extractionGrants=Array.Empty<double>();
         private IResourceExtraction naturalResources;
         private ILiquidTransfer terrainLiquids;
+        private Predicate<CellCoord> waterBank;
+        internal void BindWaterBank(Predicate<CellCoord> isBank)
+        {
+            if (waterBank != null) throw new InvalidOperationException("Water-bank query already bound.");
+            waterBank = isBank ?? throw new ArgumentNullException(nameof(isBank));
+        }
+        public bool TryReadProductionBank(string facility, out CellCoord stand, out string assignedWorker)
+        {
+            stand = default;
+            assignedWorker = null;
+            if (facility == null || !TryGet(facility, out var node) || !node.Definition.RequiresWaterBank ||
+                !node.TryGetWaterBank(out stand)) return false;
+            assignedWorker = node.ProductionWorker;
+            return true;
+        }
+
+        internal bool TryGetWaterBank(FacilityDefinition definition, CellCoord origin, int rotation, out CellCoord stand)
+        {
+            if (waterBank == null) throw new InvalidOperationException("Water-bank query is not bound.");
+            var shape = definition.ShapeAt(rotation);
+            stand = default;
+            bool found = false;
+            for (int i = 0; i < shape.Count; i++)
+            {
+                var offset = shape.GetOffset(i);
+                var cell = new CellCoord(origin.X + offset.X, origin.Y + offset.Y);
+                if (found && (cell.Y > stand.Y || cell.Y == stand.Y && cell.X >= stand.X)) continue;
+                if (!waterBank(cell)) continue;
+                stand = cell;
+                found = true;
+            }
+            return found;
+        }
         internal void BindNaturalResources(IResourceExtraction extraction,ILiquidTransfer liquids)
         {
             if(naturalResources!=null||terrainLiquids!=null)throw new InvalidOperationException("Natural resources already bound.");
@@ -97,6 +131,8 @@ namespace DungeonStory.World.Industry
     }
     internal sealed partial class FacilityNode
     {
+        internal bool TryGetWaterBank(out CellCoord stand) => owner.TryGetWaterBank(Definition, Cell, Rotation, out stand);
+        internal bool HasProductionWater => !Definition.RequiresWaterBank || TryGetWaterBank(out _);
         private Func<bool> pumpReceiverCommit;
         private Func<double, bool> pollutedPumpCommit, pollutedDischargeCommit;
         private readonly DrainageController drainage;
@@ -155,7 +191,7 @@ namespace DungeonStory.World.Industry
         }
         internal double PrepareExtraction(double seconds)
         {
-            production?.CheckOperator(owner.CanOperate);
+            production?.ReconsiderWorker();
             return Operational&&WorkPowerFraction>0&&production!=null?production.PrepareExtraction(seconds*WorkPowerFraction):0;
         }
         internal void ApplyExtractionGrant(double units)=>ExtractionUnits=units;
@@ -199,7 +235,7 @@ namespace DungeonStory.World.Industry
             int capacity=f.TerrainOutlet?liquid.DepositCapacity(outlet, f.FluidKind):Math.Max(0,Definition.FluidCapacity-FluidUnits);
             if (Definition.RequiresProductionResident && f.Source == FacilityLiquidSource.Terrain && !f.TerrainOutlet)
             {
-                production?.CheckOperator(owner.CanOperate);
+                production?.ReconsiderWorker();
                 capacity = Math.Min(capacity, production?.IntakeDemand ?? 0);
             }
             if(capacity<=0||available<=0){PumpRemainder=0;return 0;}

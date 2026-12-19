@@ -21,7 +21,7 @@ Shader "DungeonStory/World/DungeonBackdropCoverage"
             float _DungeonAmbientTime;
             CBUFFER_START(UnityPerMaterial)
             float4 _Bounds, _Landscape, _SoilRect, _SoilSize, _Sky, _Tint;
-            float4 _HeightLookup, _TurfRect, _TurfSize;
+            float4 _HeightLookup, _TurfRect, _TurfSize, _PlayableMapBounds;
             float _Seeded, _ScenerySeed, _DarknessOverlay, _HasClouds;
             CBUFFER_END
             struct Input { float4 vertex:POSITION; float2 uv:TEXCOORD0; };
@@ -142,31 +142,32 @@ Shader "DungeonStory/World/DungeonBackdropCoverage"
                 {
                     float cloudSpan = pixel * 1536.0;
                     float cloudBandH = pixel * 384.0;
-                    // Far high cloud bank (slower drift, softer sky blend)
+                    // Far high cloud bank (drifts across open upper sky above high peaks)
                     float2 farUv = float2(
-                        frac(ps.x / (cloudSpan * 1.18) + _DungeonAmbientTime * 0.0014 + 0.17),
-                        (altitude - mountain * 0.24) / (cloudBandH * 1.12));
+                        frac(ps.x / (cloudSpan * 1.18) + _DungeonAmbientTime * 0.0014 + _ScenerySeed * 0.037 + 0.17),
+                        (altitude - mountain * 0.28) / (cloudBandH * 1.45));
                     if (farUv.y > 0.002 && farUv.y < 0.998)
                     {
                         half4 fc = SAMPLE_TEXTURE2D_LOD(_Clouds, sampler_Clouds, farUv, 0);
                         if (fc.a > 0.5h)
-                            color = lerp(color, fc.rgb, 0.30h);
+                            color = lerp(color, fc.rgb, 0.46h);
                     }
-                    // Near lower-sky cloud bank (gentle breeze drift, crisp soft blend)
+                    // Near lower-sky cloud bank (gentle breeze drift framing ridges and lower-elevation vistas)
                     float2 nearUv = float2(
-                        frac((ps.x + pixel * 480.0) / cloudSpan + _DungeonAmbientTime * 0.0028),
-                        (altitude - mountain * 0.14) / cloudBandH);
+                        frac((ps.x + pixel * 480.0) / cloudSpan + _DungeonAmbientTime * 0.0028 + _ScenerySeed * 0.071),
+                        (altitude - mountain * 0.13) / (cloudBandH * 1.35));
                     if (nearUv.y > 0.002 && nearUv.y < 0.998)
                     {
                         half4 nc = SAMPLE_TEXTURE2D_LOD(_Clouds, sampler_Clouds, nearUv, 0);
                         if (nc.a > 0.5h)
-                            color = lerp(color, nc.rgb, 0.48h);
+                            color = lerp(color, nc.rgb, 0.58h);
                     }
                 }
                 color *= _Tint.rgb;
                 if (_Seeded > .5 && p.y < surface.y)
                     color = _Sky.rgb * half3(.46,.65,.60) * _Tint.rgb;
-                if (p.y < surface.x && !DungeonKnowledgeIsKnownExterior(v.world))
+                bool insidePlayableMap = _PlayableMapBounds.y > .5 && p.x >= _PlayableMapBounds.x && p.x < _PlayableMapBounds.y && p.y >= 0;
+                if (p.y < surface.x && !insidePlayableMap && !DungeonKnowledgeIsKnownExterior(v.world))
                 {
                     float2 texel=frac(p/_SoilSize.zw);
                     texel=(floor(texel*_SoilSize.xy)+.5)/_SoilSize.xy;

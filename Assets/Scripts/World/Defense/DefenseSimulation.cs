@@ -48,6 +48,11 @@ namespace DungeonStory.World.Industry
         public void NotifyMovement(string characterId, CellCoord previous, CellCoord next) => Defense.NotifyDefenseMovement(characterId, previous, next);
         public void RestoreTuningProtection(DefenseCheckpoint data, int version) => Defense.RestoreTuningProtection(data, version);
         public bool HasPendingLoot => Defense.HasPendingLoot;
+        public event Action<long, string> ScoutObserved
+        {
+            add => Defense.ScoutObserved += value;
+            remove => Defense.ScoutObserved -= value;
+        }
 
         public DefenseSimulation(Grid grid, NavigationService navigation, RoomMap rooms, IRaidFacilities facilities,
             IRaidLootGround ground, Func<bool> hasCustomers, Action evacuate, IVisitingRaiders characters,

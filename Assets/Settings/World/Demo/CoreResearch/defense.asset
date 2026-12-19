@@ -14,18 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
   id: research:core-defense
   label: "\uBE57\uC7A5\uACFC \uBB34\uAD6C"
-  requiredWork: 60
+  requiredWork: 225
   prerequisites:
   - {fileID: 11400000, guid: 7dc90e9bf7282f641b18a5fcaa2af150, type: 2}
   unlockedFacilities:
-  - {fileID: 11400000, guid: c663e68c63ccd2b4383abee9a680529b, type: 2}
+  - {fileID: 11400000, guid: cb8c060962980644b9cafbcecc18fa9b, type: 2}
   - {fileID: 11400000, guid: d1b6e8cc1632f254d87cdf9e6895bca8, type: 2}
   - {fileID: 11400000, guid: a58433fb0f6de6241bce305eaff007e1, type: 2}
   - {fileID: 11400000, guid: a453d1bfd44eab84e9243ac6c4ba5ebb, type: 2}
   - {fileID: 11400000, guid: cfc023e4ec1ec714db44a74b627f630d, type: 2}
   - {fileID: 11400000, guid: 53e8e58146f17e9479efb812e37159f5, type: 2}
-  unlockedRecipes: []
+  unlockedRecipes:
+  - facility: {fileID: 11400000, guid: cb8c060962980644b9cafbcecc18fa9b, type: 2}
+    recipe: {fileID: 11400000, guid: e6b3c55aeb3bf734bb3b602fb6d05160, type: 2}
+  - facility: {fileID: 11400000, guid: cb8c060962980644b9cafbcecc18fa9b, type: 2}
+    recipe: {fileID: 11400000, guid: 9ff88455ce48df14892ce6bc8f6e2119, type: 2}
   samples: []
+  legacyPrerequisites: []
+  legacySamples: []
+  legacyRequiredWork: 0
   stationTags:
   - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
   materialSubmission: 0

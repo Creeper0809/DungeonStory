@@ -8,6 +8,7 @@ using DungeonStory.World.Production;
 
 namespace DungeonStory.World.Industry
 {
+    public enum FacilityFrameStyle { None, Timber, Masonry, Metal }
     public enum TransportRole { None, Storage, Ejector, Belt, BeltSorter, FluidSource, Pipe, PipeSorter, FluidSink, Processor }
 
     public readonly struct FacilityResearchStation
@@ -50,8 +51,8 @@ namespace DungeonStory.World.Industry
         public FacilityExtractionDefinition Extraction { get; }
         public ThermalControlDefinition ThermalControl { get; }
         public FacilityFurnishingDefinition Furnishing { get; }
-        public FacilityCombustionDefinition Combustion { get; }
-        public FacilityDurabilityDefinition Durability { get; }
+        public FacilityCombustionDefinition Combustion { get; private set; }
+        public FacilityDurabilityDefinition Durability { get; private set; }
         public FacilitySprinklerDefinition Sprinkler { get; }
         internal int WorkDemand { get; }
         internal bool IsMedicalBed { get; }
@@ -118,8 +119,56 @@ namespace DungeonStory.World.Industry
         public int Demand => Network.Demand;
         public string Product { get; }
         public Footprint Shape { get; }
-        public BuildSpecification Construction { get; }
+        public BuildSpecification Construction { get; private set; }
+        public string FrameMaterialId { get; private set; }
+        public int FrameUnits { get; private set; }
+        public FacilityFrameStyle FrameStyle { get; private set; }
+        public IReadOnlyList<FacilityDefinition> MaterialChoices { get; private set; } = Array.Empty<FacilityDefinition>();
+
+        // Built once before catalog registration. A material changes only the frame, never the
+        // facility identity, recipes, footprint, unlocks, or interaction addresses.
+        internal FacilityDefinition WithFrames(string original, int units,
+            IReadOnlyList<(string Item, FacilityFrameStyle Style, BuildSpecification Build,
+                FacilityDurabilityDefinition Durability, FacilityCombustionDefinition Combustion)> choices)
+        {
+            var variants = new FacilityDefinition[choices.Count];
+            var view = Array.AsReadOnly(variants);
+            FacilityDefinition primary = null;
+            for (int i = 0; i < choices.Count; i++)
+            {
+                var choice = choices[i];
+                var copy = (FacilityDefinition)MemberwiseClone();
+                copy.FrameMaterialId = choice.Item;
+                copy.FrameUnits = units;
+                copy.FrameStyle = choice.Style;
+                copy.Construction = choice.Build;
+                copy.Durability = choice.Durability;
+                copy.Combustion = choice.Combustion;
+                copy.MaterialChoices = view;
+                variants[i] = copy;
+                if (choice.Item == original) primary = copy;
+            }
+            return primary ?? throw new ArgumentException("Missing original frame for " + Id);
+        }
+
+        public bool TrySelectMaterial(string materialId, out FacilityDefinition definition)
+        {
+            if (string.IsNullOrEmpty(materialId) || materialId == FrameMaterialId)
+            {
+                definition = this;
+                return true;
+            }
+            for (int i = 0; i < MaterialChoices.Count; i++)
+                if (MaterialChoices[i].FrameMaterialId == materialId)
+                {
+                    definition = MaterialChoices[i];
+                    return true;
+                }
+            definition = null;
+            return false;
+        }
         public bool RequiresProductionResident { get; }
+        internal bool RequiresWaterBank => Recipe?.RequiresWaterBank == true;
         public IReadOnlyList<ItemServiceRule> ItemServices { get; }
         public double MinimumSaleCondition { get; }
         public int EquipmentReturnPriority { get; }
@@ -142,6 +191,7 @@ namespace DungeonStory.World.Industry
             ? $"service:{facilityId.Length}:{facilityId}:DiningTable" : facilityId;
         public int BuffetTarget => Kitchen?.BuffetTarget ?? 0;
         public bool HasDiningService => IsDiningTable;
+        public bool SupportsStageUpgrade { get; }
         internal bool IsDiningTable { get; }
         public IReadOnlyList<ConstructionMaterial> RecipeInputs => Recipe?.Inputs ?? Array.Empty<ConstructionMaterial>();
         public IReadOnlyList<ConstructionMaterial> RecipeOutputs => Recipe?.Outputs ?? Array.Empty<ConstructionMaterial>();
@@ -163,6 +213,8 @@ namespace DungeonStory.World.Industry
                 if (StockExport != null) yield return StockExport.Item;
                 if (Sprinkler != null) yield return Sprinkler.Fluid;
                 foreach (var item in Construction.Items) yield return item;
+                foreach (var choice in MaterialChoices)
+                    if (choice != this) yield return choice.FrameMaterialId;
                 if (Durability?.Repair != null) foreach (var item in Durability.Repair.Items) yield return item;
                 if (TrapFrame != null)
                     foreach (var payload in TrapFrame.AllowedPayloads) if (!payload.RequiresIdentity) yield return payload.ItemId;
@@ -236,7 +288,7 @@ namespace DungeonStory.World.Industry
             IReadOnlyList<FacilityRecipe> productionRecipes = null, double researchWorkRate = 0,
             IReadOnlyList<FacilityInteraction> interactions = null, IReadOnlyList<ProductionRefillDefinition> productionPlans = null,
             IReadOnlyList<ConstructionMaterial> disposalTargets = null, ThermalControlDefinition thermalControl = null, FacilityCombustionDefinition combustion = null,
-            FacilityDurabilityDefinition durability = null, FacilitySprinklerDefinition sprinkler = null, FacilityFurnishingDefinition furnishing = null, TrapFrameDefinition trapFrame = null, FacilityLiquidTransferDefinition liquidTransfer = null, FacilityExtractionDefinition extraction = null, FacilityImmersionDefinition immersion = null, DrainageControlDefinition drainageControl = null, FacilityServiceDischarge serviceDischarge = null, double maximumOutputPollutionConcentration = double.PositiveInfinity, bool allowsWaterPlacement = false, IReadOnlyList<string> mealTags = null, IReadOnlyList<CellCoord> seatCells = null, bool diningService = false, IReadOnlyList<FacilityReservoirDefinition> reservoirs = null, IReadOnlyList<string> researchTags = null, IReadOnlyList<ItemServiceRule> itemServices = null, double minimumSaleCondition = .8, int equipmentReturnPriority = 0, FacilityServiceResources serviceResources = null, FacilityStockExport stockExport = null, double stockExposureFactor = 1)
+            FacilityDurabilityDefinition durability = null, FacilitySprinklerDefinition sprinkler = null, FacilityFurnishingDefinition furnishing = null, TrapFrameDefinition trapFrame = null, FacilityLiquidTransferDefinition liquidTransfer = null, FacilityExtractionDefinition extraction = null, FacilityImmersionDefinition immersion = null, DrainageControlDefinition drainageControl = null, FacilityServiceDischarge serviceDischarge = null, double maximumOutputPollutionConcentration = double.PositiveInfinity, bool allowsWaterPlacement = false, IReadOnlyList<string> mealTags = null, IReadOnlyList<CellCoord> seatCells = null, bool diningService = false, IReadOnlyList<FacilityReservoirDefinition> reservoirs = null, IReadOnlyList<string> researchTags = null, IReadOnlyList<ItemServiceRule> itemServices = null, double minimumSaleCondition = .8, int equipmentReturnPriority = 0, FacilityServiceResources serviceResources = null, FacilityStockExport stockExport = null, double stockExposureFactor = 1, bool supportsStageUpgrade = false)
         {
             if (string.IsNullOrWhiteSpace(id) || capacity < 0 || fluidCapacity < 0 || generation < 0 || demand < 0 || seats < 0 ||
                 powerPriority < 0 || !double.IsFinite(fuelSeconds) || (fuelItem == null ? fuelSeconds != 0 : string.IsNullOrWhiteSpace(fuelItem) || fuelSeconds <= 0 || generation == 0 || capacity == 0))
@@ -292,6 +344,9 @@ namespace DungeonStory.World.Industry
                 throw new ArgumentException("Sprinkler requires a compatible tank with capacity for one pulse: " + id);
             if (!double.IsFinite(researchWorkRate) || researchWorkRate < 0) throw new ArgumentException("Invalid research rate: " + id);
             ResearchWorkRate = researchWorkRate;
+            if (supportsStageUpgrade && !(researchWorkRate > 0))
+                throw new ArgumentException("Stage upgrade requires a research work station: " + id);
+            SupportsStageUpgrade = supportsStageUpgrade;
             ResearchTags = RoomArrangementValues.Copy(researchTags);
             if (fluidIntake != null && fluidCapacity == 0) throw new ArgumentException("A fluid intake requires fluid storage: " + id);
             FluidIntake = fluidIntake;
@@ -404,7 +459,10 @@ namespace DungeonStory.World.Industry
             Recipe = ProductionRecipes.Count == 0 ? null : ProductionRecipes[0];
             foreach(var entry in ProductionRecipes)
             {
-                if(entry.InputCount==0 && entry.Fluid==null && (entry.Fluids == null || entry.Fluids.Inputs.Count == 0) && extraction==null)throw new ArgumentException("Input-free recipes require a natural resource site.");
+                if (entry.RequiresWaterBank != RequiresWaterBank)
+                    throw new ArgumentException("Production recipes must agree on water-bank placement: " + id);
+                if (entry.InputCount == 0 && entry.Fluid == null && (entry.Fluids == null || entry.Fluids.Inputs.Count == 0) && extraction == null && !entry.RequiresWaterBank)
+                    throw new ArgumentException("Input-free recipes require a natural resource site or staffed water bank: " + id);
                 if(extraction!=null && entry.Product!=extraction.ResourceKind)throw new ArgumentException("Extraction recipe does not match the site resource.");
             }
             if(extraction!=null && Recipe==null)throw new ArgumentException("Extraction requires a production recipe.");
@@ -431,6 +489,8 @@ namespace DungeonStory.World.Industry
             Id = id; Transport = transport; Capacity = capacity; FluidCapacity = fluidCapacity; Seats = seats;
             Kitchen = kitchen;
             RequiresProductionResident = requiresProductionResident ?? kitchen?.PreparesFood == true;
+            if (RequiresWaterBank && (!RequiresProductionResident || extraction != null))
+                throw new ArgumentException("Water-bank recipes require direct resident production: " + id);
             if (ItemServices.Count > 0 && (!RequiresProductionResident || Recipe == null))
                 throw new ArgumentException("Item servicing requires a staffed production workbench: " + id);
             if (requiresProductionResident.HasValue && Recipe == null && !(BuffetTarget > 0))
@@ -512,6 +572,8 @@ namespace DungeonStory.World.Industry
                 for (int i = 0; i < Shape.Count; i++) if (Shape.GetOffset(i) == effect.LocalCell) { onFootprint = true; break; }
                 if (!onFootprint) throw new ArgumentException("Emission outside facility footprint: " + id);
             }
+            if (RequiresWaterBank && Shape.BlocksMovement)
+                throw new ArgumentException("A water-bank work position must be walkable: " + id);
             Network = new FacilityNetworkLayout(id, Shape, power, fluidIn, fluidOut, beltIn, beltOut, portCells,
                 generation, checked(demand + (thermalControl?.PowerDemand ?? 0)), powerPriority);
             seatLayout = new FacilitySeatLayout(id, Network, seats, seatCells);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DungeonStory.World.Runtime;
 using DungeonStory.World.Residents;
+using DungeonStory.World.Spatial;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -31,6 +32,16 @@ namespace DungeonStory.World.Presentation
         private GridWorld world;
         private AudioSource sound;
         private AudioClip chime;
+        private sealed class DiscoveryToast
+        {
+            internal Button Row;
+            internal double Remaining = 12;
+        }
+        private readonly List<DiscoveryToast> discoveries = new();
+        private readonly IVisualElementScheduledItem discoveryTimer;
+        private GridWorld discoveryWorld;
+        private double lastDiscoveryUpdate;
+        private int discoverySequence;
 
         internal GridEventNotifications(GridWorldBehaviour host, VisualElement document, ScrollView list, Action preparePopup, Action<string> inspectHealth)
         {
@@ -52,6 +63,59 @@ namespace DungeonStory.World.Presentation
             dialog.Add(heading); dialog.Add(popupName); dialog.Add(description); dialog.Add(details); dialog.Add(failure); dialog.Add(actions);
             overlay.Add(dialog); overlay.style.display = DisplayStyle.None; document.Add(overlay);
             overlay.RegisterCallback<KeyDownEvent>(OnKey);
+            discoveryWorld = host.World;
+            if (discoveryWorld != null) discoveryWorld.Construction.Ground.DiscoveryCompleted += OnDiscoveryCompleted;
+            lastDiscoveryUpdate = Time.unscaledTimeAsDouble;
+            discoveryTimer = list.schedule.Execute(UpdateDiscoveries).Every(100);
+            discoveryTimer.Pause();
+        }
+
+        private void OnDiscoveryCompleted(string workerId, string text, string itemId, int actualUnits, CellCoord cell)
+        {
+            if (!ReferenceEquals(discoveryWorld, host.World)) return;
+            // Age existing letters before adding a fresh one.
+            UpdateDiscoveries();
+            var sourceWorld = discoveryWorld;
+            var row = new Button(() =>
+            {
+                if (!ReferenceEquals(sourceWorld, host.World) || !host.HomePresentationVisible ||
+                    !LocalExplorationVisibility.CanInspect(sourceWorld, cell) || host.WorldCamera == null) return;
+                var target = host.Coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(cell.X + .5f, cell.Y + .5f, 0));
+                target.z = host.WorldCamera.transform.position.z;
+                host.WorldCamera.transform.position = target;
+            }) { name = "harvest-discovery-" + ++discoverySequence, tooltip = "현장 보기" };
+            row.AddToClassList("event-letter");
+            var icon = HudIcons.Image(HudIcons.Item(itemId), 20); icon.AddToClassList("event-letter-icon");
+            var copy = new VisualElement { pickingMode = PickingMode.Ignore }; copy.AddToClassList("event-letter-copy");
+            copy.Add(new Label(text) { enableRichText = false, pickingMode = PickingMode.Ignore });
+            copy.Add(new Label(host.Definition.ItemDisplayName(itemId) + " " + actualUnits + "개 획득")
+                { enableRichText = false, pickingMode = PickingMode.Ignore });
+            row.Add(icon); row.Add(copy); list.Insert(0, row);
+            discoveries.Add(new DiscoveryToast { Row = row });
+            discoveryTimer.Resume();
+            list.style.display = DisplayStyle.Flex;
+        }
+
+        private void UpdateDiscoveries()
+        {
+            double now = Time.unscaledTimeAsDouble;
+            double elapsed = Math.Max(0, now - lastDiscoveryUpdate) * host.SimulationSpeed;
+            lastDiscoveryUpdate = now;
+            if (!ReferenceEquals(discoveryWorld, host.World)) return;
+            for (int i = discoveries.Count - 1; i >= 0; i--)
+            {
+                var toast = discoveries[i]; toast.Remaining -= elapsed;
+                if (toast.Remaining > 0) continue;
+                toast.Row.RemoveFromHierarchy(); discoveries.RemoveAt(i);
+            }
+            if (discoveries.Count == 0) discoveryTimer.Pause();
+        }
+
+        private void ClearDiscoveries()
+        {
+            discoveryTimer.Pause();
+            foreach (var toast in discoveries) toast.Row.RemoveFromHierarchy();
+            discoveries.Clear(); lastDiscoveryUpdate = Time.unscaledTimeAsDouble;
         }
 
         private void Open(string id)
@@ -155,7 +219,18 @@ namespace DungeonStory.World.Presentation
         internal void Refresh()
         {
             bool restored = !ReferenceEquals(world, host.World);
-            if (restored) { Close(); world = host.World; offers.Clear(); pregnancies.Clear(); list.Clear(); }
+            if (restored)
+            {
+                Close();
+                if (!ReferenceEquals(discoveryWorld, host.World))
+                {
+                    if (discoveryWorld != null) discoveryWorld.Construction.Ground.DiscoveryCompleted -= OnDiscoveryCompleted;
+                    ClearDiscoveries(); discoveryWorld = host.World;
+                    if (discoveryWorld != null) discoveryWorld.Construction.Ground.DiscoveryCompleted += OnDiscoveryCompleted;
+                }
+                world = host.World; offers.Clear(); pregnancies.Clear(); list.Clear();
+                foreach (var toast in discoveries) list.Add(toast.Row);
+            }
             if (IsOpen)
             {
                 if (selectedPregnancy != null)
@@ -171,7 +246,7 @@ namespace DungeonStory.World.Presentation
                 string actor = id;
                 var button = new Button(() => Open(actor)) { name = "patron-offer-" + id };
                 button.AddToClassList("event-letter");
-                var icon = new Label("+"); icon.AddToClassList("event-letter-icon");
+                var icon = HudIcons.Image("join", 20); icon.AddToClassList("event-letter-icon");
                 var copy = new VisualElement(); copy.AddToClassList("event-letter-copy");
                 copy.Add(new Label("합류 제안") { pickingMode = PickingMode.Ignore });
                 var name = new Label(world.CharacterDisplayName(id)) { enableRichText = false, pickingMode = PickingMode.Ignore };
@@ -188,7 +263,7 @@ namespace DungeonStory.World.Presentation
             foreach (var pair in offers) if (!present.Contains(pair.Key)) removed.Add(pair.Key);
             foreach (string id in removed) { offers[id].RemoveFromHierarchy(); offers.Remove(id); }
             added |= RefreshPregnancies(restored);
-            list.style.display = offers.Count + pregnancies.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            list.style.display = offers.Count + pregnancies.Count + discoveries.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             // Loading outstanding offers is silent; a live arrival gives one cue per refresh batch.
             if (added && !restored) PlayChime();
         }
@@ -221,7 +296,7 @@ namespace DungeonStory.World.Presentation
             string pregnancy = state.Id;
             var button = new Button(() => OpenPregnancy(actor, pregnancy)) { name = "urgent-pregnancy-" + actor };
             button.AddToClassList("event-letter");
-            var icon = new Label("!"); icon.AddToClassList("event-letter-icon");
+            var icon = HudIcons.Image("medical", 20); icon.AddToClassList("event-letter-icon");
             var copy = new VisualElement(); copy.AddToClassList("event-letter-copy");
             copy.Add(new Label("응급 분만") { pickingMode = PickingMode.Ignore });
             var name = new Label(world.CharacterDisplayName(actor)) { name = "urgent-pregnancy-name", enableRichText = false, pickingMode = PickingMode.Ignore };
@@ -257,6 +332,9 @@ namespace DungeonStory.World.Presentation
 
         public void Dispose()
         {
+            discoveryTimer.Pause();
+            if (discoveryWorld != null) discoveryWorld.Construction.Ground.DiscoveryCompleted -= OnDiscoveryCompleted;
+            ClearDiscoveries(); discoveryWorld = null;
             Close(); overlay.UnregisterCallback<KeyDownEvent>(OnKey); overlay.RemoveFromHierarchy();
             list.Clear(); offers.Clear(); pregnancies.Clear(); checkedActors.Clear(); presentPregnancies.Clear(); removedPregnancies.Clear();
             if (sound != null) UnityEngine.Object.Destroy(sound.gameObject);

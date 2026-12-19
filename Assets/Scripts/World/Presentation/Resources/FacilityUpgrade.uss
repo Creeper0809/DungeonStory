@@ -1,0 +1,50 @@
+#upgrade-overlay {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center; justify-content: center;
+    background-color: rgba(4, 9, 14, .58);
+    -unity-font: url("/Assets/Font/Maplestory Light.ttf");
+    color: rgb(231, 232, 218); font-size: 14px;
+}
+#upgrade-card {
+    width: 482px; max-width: 92%; max-height: 92%; padding: 20px 24px;
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_rivet.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0; border-radius: 0;
+}
+#upgrade-card Label { margin: 0; padding: 0; white-space: normal; }
+#upgrade-title { color: rgb(244, 217, 157); font-size: 18px; -unity-text-align: middle-center; }
+.upgrade-row { flex-direction: row; align-items: center; justify-content: space-between; flex-shrink: 0; }
+#upgrade-stages { justify-content: center; margin: 9px 0 12px; font-size: 24px; }
+#upgrade-from { color: rgb(179, 193, 196); }
+#upgrade-card #upgrade-arrow { margin: 0 18px; color: rgb(217, 175, 108); }
+#upgrade-to { color: rgb(246, 229, 181); }
+#upgrade-card #upgrade-warning { margin-bottom: 12px; background-color: rgb(75, 54, 42); padding: 8px; color: rgb(255, 207, 149); -unity-text-align: middle-center; }
+#upgrade-content { min-height: 0; flex-grow: 1; flex-shrink: 1; }
+#upgrade-body, #upgrade-body > VisualElement, #upgrade-body Label { flex-shrink: 0; }
+#upgrade-unlocks { margin-bottom: 8px; }
+#upgrade-columns, #upgrade-material { padding: 6px 9px; }
+#upgrade-columns { background-color: rgb(44, 40, 44); color: rgb(205, 209, 210); font-size: 12px; border-bottom-width: 1px; border-bottom-color: rgb(8, 6, 9); }
+#upgrade-material { background-color: rgb(26, 24, 28); margin-bottom: 1px; }
+#upgrade-stock, #upgrade-delivery { width: 81px; -unity-text-align: middle-right; }
+#upgrade-material-name { flex-grow: 1; flex-shrink: 1; }
+#upgrade-card .supplied, #upgrade-paid { color: rgb(146, 218, 177); }
+#upgrade-card #upgrade-recipe { color: rgb(179, 202, 203); font-size: 12px; margin: 4px 2px 5px; }
+#upgrade-card #upgrade-prerequisites { color: rgb(248, 196, 135); margin-bottom: 4px; }
+#upgrade-card .missing, #upgrade-error { color: rgb(249, 163, 137); }
+#upgrade-work { margin: 14px 0 6px; font-size: 13px; }
+#upgrade-track { height: 8px; padding: 1px; margin-bottom: 7px; background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_inset.png"); -unity-slice-scale: 1px; background-color: rgba(0, 0, 0, 0); }
+#upgrade-progress { height: 100%; background-image: url("/Assets/Art/UI/SlateBrass/ui_bar_gold.png"); -unity-slice-scale: 1px; background-color: rgba(0, 0, 0, 0); }
+#upgrade-actions { justify-content: flex-end; margin-top: 12px; }
+#upgrade-actions Button {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button.png");
+    -unity-slice-scale: 1px;
+    color: rgb(253, 243, 237); background-color: rgba(0, 0, 0, 0);
+    font-size: 14px; border-width: 0; border-radius: 0;
+    min-width: 100px; min-height: 34px; padding: 5px 12px; margin: 0 0 0 8px;
+}
+#upgrade-actions #upgrade-confirm { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_primary.png"); color: rgb(253, 243, 237); }
+#upgrade-actions #upgrade-confirm.cancel-upgrade { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_danger.png"); }
+#upgrade-actions Button:hover { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_hover.png"); color: rgb(247, 215, 137); }
+#upgrade-actions #upgrade-confirm:hover { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_active.png"); color: rgb(247, 215, 137); }
+#upgrade-actions Button:disabled { opacity: .42; }

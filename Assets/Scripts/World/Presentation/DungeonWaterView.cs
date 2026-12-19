@@ -110,7 +110,6 @@ namespace DungeonStory.World.Presentation
 
         internal void Refresh()
         {
-            subsurface.Refresh();
             var transform = root.transform.worldToLocalMatrix * coordinates.CellToWorld;
             // Retained rain changes the precipitation query before it deposits a liquid unit.
             // Only visible snow/ice needs a geometry rebuild for the surface revision.
@@ -142,6 +141,7 @@ namespace DungeonStory.World.Presentation
                 Quad(x, y + offset, x + 1, y + depth + offset, tint, transform, surface + offset, 0, edge,
                     materialCoordinates[liquid.FluidAt(cell)]);
             }
+            subsurface.Refresh(surfaces);
             AppendDryWaste(transform);
             AppendIce(transform);
             AppendSnow(transform);
@@ -196,6 +196,24 @@ namespace DungeonStory.World.Presentation
         internal float SurfaceWetnessAt(CellCoord cell) => SurfaceDetails?.WetnessAt(cell) ?? 0;
         internal bool IsRainExposed(CellCoord cell) => SurfaceDetails?.IsRainExposed(cell) ?? false;
         internal float SwimmingSurface(CellCoord cell) => SurfaceAt(cell) + offset;
+
+        internal CellCoord CastTarget(CellCoord edge, int direction)
+        {
+            // Stop at the far bank or a barrier, even if another pool is within casting range.
+            string kind = liquid.FluidAt(edge);
+            for (int reach = 1; reach < 4; reach++)
+            {
+                var next = new CellCoord(edge.X + direction, edge.Y);
+                if (!grid.Contains(next) || liquid.DepthAt(next) <= .15f || liquid.FluidAt(next) != kind) break;
+                var wall = grid.GetBoundary(new BoundaryCoord(Math.Max(next.X, edge.X), edge.Y, BoundaryAxis.Vertical));
+                if (wall.IsSolid || !wall.TransmitsLiquid) break;
+                edge = next;
+            }
+            return edge;
+        }
+
+        internal void FloatImpact(CellCoord cell, float x, float radiusScale, float strength) =>
+            AddRipple(cell, x, art.Water.FootRadius * radiusScale, strength);
         internal float WaterFloorSurface(CellCoord cell)
         {
             int row = cell.Y;

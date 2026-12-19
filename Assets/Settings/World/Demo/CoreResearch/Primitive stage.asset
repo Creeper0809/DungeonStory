@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Primitive stage
   m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchStageSO
   id: stage:primitive
-  label: "\uC6D0\uC2DC"
+  label: "\uB358\uC804\uC11D Lv.1"
   previous: {fileID: 0}
   entryProject: {fileID: 0}
   projects:
@@ -23,3 +23,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eb40fc8ba5ae9554c9dde7861d20e1b5, type: 2}
   - {fileID: 11400000, guid: 066fbb01f85e5104f8f6a6083a636a06, type: 2}
   - {fileID: 11400000, guid: 10541f649c6375840b86fed2300a330b, type: 2}
+  - {fileID: 11400000, guid: 71a1eef1a6d837e4db19c8b3e8e43c2e, type: 2}

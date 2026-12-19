@@ -85,6 +85,7 @@ namespace DungeonStory.World.Industry
         public bool TryBegin(string id, ConstructionProjectKind kind, double savedRepairPoints, out FacilityWorkReservation work, out string reason, bool restoring = false)
         {
             work = default;
+            if (!restoring && kind == ConstructionProjectKind.Demolish && !facilities.AllowsRemoval(id, out reason)) return false;
             if (!double.IsFinite(savedRepairPoints) || savedRepairPoints < 0 || kind != ConstructionProjectKind.Repair && savedRepairPoints != 0)
             { reason = "수리량이 올바르지 않습니다."; return false; }
             if (!facilities.TryGet(id, out var node) || node.Definition.Durability == null)
@@ -108,6 +109,7 @@ namespace DungeonStory.World.Industry
             facilities.TryGet(work.Id, out var node) && ReferenceEquals(node, work.Node) &&
             (work.Kind == ConstructionProjectKind.Repair ? !node.Ruined : node.Ruined);
         internal bool CanProgress(in FacilityWorkReservation work) => IsCurrent(work) && !facilities.IsBurning(work.Id) &&
+            (work.Kind != ConstructionProjectKind.Demolish || facilities.AllowsRemoval(work.Id, out _)) &&
             (work.Kind != ConstructionProjectKind.Demolish || facilities.CanRecoverRuin(work.Node)) &&
             (work.Kind != ConstructionProjectKind.Demolish || occupied != null && !occupied(work.Id)) &&
             (work.Kind != ConstructionProjectKind.Rebuild || facilities.CanRecommission(work.Node));

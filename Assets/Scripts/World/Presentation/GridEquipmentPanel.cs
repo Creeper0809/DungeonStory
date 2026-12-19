@@ -24,7 +24,12 @@ namespace DungeonStory.World.Presentation
         private readonly GridCharacterDyePanel dyes;
         private readonly DropdownField candidate = new("새 장비") { name = "equipment-candidate" };
         private readonly Button select, close, equip, replace, cancel;
-        private readonly Button policyOpen;
+        private readonly Button policyOpen, fittingToggle, dyeToggle, weaponToggle;
+        private readonly VisualElement fitting = new() { name = "equipment-fitting" };
+        private readonly VisualElement wardrobe = new() { name = "equipment-wardrobe" };
+        private readonly VisualElement dyeOptions = new() { name = "equipment-dye-options" };
+        private readonly VisualElement weaponOptions = new() { name = "equipment-weapon-options" };
+        private Button activeTool;
         private readonly VisualElement weaponControls = new() { name = "equipment-weapon-controls" };
         private readonly GridEquipmentPolicyPanel policies;
         private readonly Dictionary<string, EquipmentDefinition> definitions = new(StringComparer.Ordinal);
@@ -57,6 +62,7 @@ namespace DungeonStory.World.Presentation
             var title = Text("장비와 소지품"); title.name = "equipment-title"; heading.Add(title);
             policyOpen = Button("equipment-policy-open", "장비 정책", OpenPolicies);
             close = Button("equipment-close", "닫기", Hide); heading.Add(close); panel.Add(heading);
+            HudIcons.Apply(close, "close", false, 16);
             var scroll = new ScrollView(ScrollViewMode.Vertical) { name = "equipment-scroll",
                 horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             var controls = new VisualElement { name = "equipment-controls" }; controls.AddToClassList("information-options");
@@ -67,29 +73,36 @@ namespace DungeonStory.World.Presentation
             ammunition.formatListItemCallback = id => host.Definition.ItemDisplayName(id);
             current.name = "equipment-current"; task.name = "equipment-task"; effects.name = "equipment-effects";
             outcome.name = "equipment-outcome"; availability.name = "equipment-availability";
-            controls.Add(current); controls.Add(loadoutView); controls.Add(dyes); controls.Add(effects);
-            weaponControls.Add(fireMode); weaponControls.Add(Button("weapon-mode", "공격 방식 적용", () => WeaponCommand(0)));
-            weaponControls.Add(ammunition); weaponControls.Add(Button("weapon-ammo", "탄약 선택", () => WeaponCommand(1)));
+            controls.Add(current);
+            dyeOptions.Add(dyes);
+            wardrobe.Add(loadoutView); wardrobe.Add(dyeOptions);
+            controls.Add(wardrobe);
+            weaponOptions.Add(effects);
+            var mode = Row(); mode.Add(fireMode); mode.Add(Button("weapon-mode", "공격 방식 적용", () => WeaponCommand(0)));
+            var ammo = Row(); ammo.Add(ammunition); ammo.Add(Button("weapon-ammo", "탄약 선택", () => WeaponCommand(1)));
+            weaponControls.Add(mode); weaponControls.Add(ammo);
             var weaponActions = Row();
-            weaponActions.Add(Button("weapon-reload", "재장전", () => WeaponCommand(2)));
-            weaponActions.Add(Button("weapon-cancel-reload", "장전 중단", () => WeaponCommand(3)));
-            weaponActions.Add(Button("weapon-unload", "탄약 꺼내기", () => WeaponCommand(4))); weaponControls.Add(weaponActions);
-            controls.Add(weaponControls);
-            var fitting = new VisualElement { name = "equipment-fitting" };
+            weaponActions.Add(Button("weapon-reload", "재장전", () => WeaponCommand(2), "reload"));
+            weaponActions.Add(Button("weapon-cancel-reload", "장전 중단", () => WeaponCommand(3), "cancel"));
+            weaponActions.Add(Button("weapon-unload", "탄약 꺼내기", () => WeaponCommand(4), "unload")); weaponControls.Add(weaponActions);
+            weaponOptions.Add(weaponControls); controls.Add(weaponOptions);
             fitting.style.display = DisplayStyle.None;
             var fittingActions = Row(); fittingActions.name = "equipment-fitting-actions";
-            var fittingToggle = Button("equipment-fitting-toggle", "새 장비", () =>
-            {
-                fitting.style.display = fitting.style.display.value == DisplayStyle.None ? DisplayStyle.Flex : DisplayStyle.None;
-            });
-            fittingActions.Add(fittingToggle); fittingActions.Add(policyOpen); controls.Add(fittingActions);
+            fittingToggle = Button("equipment-fitting-toggle", "새 장비", () => ToggleTool(fittingToggle));
+            dyeToggle = Button("equipment-dye-toggle", "염색", () => ToggleTool(dyeToggle));
+            weaponToggle = Button("equipment-weapon-toggle", "무기", () => ToggleTool(weaponToggle));
+            dyeToggle.style.display = weaponToggle.style.display = DisplayStyle.None;
+            fittingActions.Add(fittingToggle); fittingActions.Add(dyeToggle); fittingActions.Add(weaponToggle);
+            fittingActions.Add(policyOpen); controls.Add(fittingActions);
             fitting.Add(candidate); fitting.Add(availability);
             var actions = Row();
-            equip = Button("equipment-equip", "착용", Equip);
-            replace = Button("equipment-replace", "교체", Replace);
+            equip = Button("equipment-equip", "착용", Equip, "equipment");
+            replace = Button("equipment-replace", "교체", Replace, "swap");
             equip.AddToClassList("campaign-primary"); actions.Add(equip); actions.Add(replace); fitting.Add(actions); controls.Add(fitting);
-            controls.Add(task);
-            cancel = Button("equipment-cancel", "착용 취소", Cancel); controls.Add(cancel);
+            var progress = new VisualElement { name = "equipment-progress" };
+            progress.Add(task);
+            cancel = Button("equipment-cancel", "착용 취소", Cancel, "cancel"); progress.Add(cancel);
+            controls.Add(progress);
             controls.Add(outcome); scroll.Add(controls); panel.Add(scroll); root.Add(panel);
             candidate.formatListItemCallback = CandidateLabel; candidate.formatSelectedValueCallback = CandidateLabel;
             candidate.RegisterValueChangedCallback(SelectionChanged);
@@ -134,9 +147,49 @@ namespace DungeonStory.World.Presentation
             refresh.Resume(); Refresh();
         }
         internal void HideInInspector() { if (embedded) Hide(); }
+        private void ToggleTool(Button tool)
+        {
+            if (!embedded)
+            {
+                fitting.style.display = fitting.style.display.value == DisplayStyle.None ? DisplayStyle.Flex : DisplayStyle.None;
+                return;
+            }
+            SetTool(activeTool == tool ? null : tool);
+        }
+
+        private void SetTool(Button tool)
+        {
+            activeTool?.RemoveFromClassList("tab-selected");
+            activeTool = tool;
+            activeTool?.AddToClassList("tab-selected");
+            fitting.style.display = tool == fittingToggle ? DisplayStyle.Flex : DisplayStyle.None;
+            wardrobe.style.display = tool == null || tool == dyeToggle ? DisplayStyle.Flex : DisplayStyle.None;
+            wardrobe.EnableInClassList("choosing-dye", tool == dyeToggle);
+            dyeOptions.style.display = !embedded || tool == dyeToggle ? DisplayStyle.Flex : DisplayStyle.None;
+            RefreshWeaponVisibility();
+        }
+
+        private void RefreshWeaponVisibility()
+        {
+            bool armed = weaponToggle.style.display.value == DisplayStyle.Flex;
+            weaponOptions.style.display = !embedded || (armed ? activeTool == weaponToggle : activeTool == null)
+                ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         private void Mount(VisualElement container, bool inInspector)
         {
+            // Keep fitting controls reachable at the top of the fixed inspector.
+            if (embedded != inInspector)
+            {
+                var actions = panel.Q("equipment-fitting-actions");
+                if (inInspector) actions.PlaceBehind(wardrobe);
+                else actions.PlaceInFront(weaponOptions);
+                panel.Q("equipment-fitting").PlaceInFront(actions);
+            }
             embedded = inInspector;
+            loadoutView.SetCompact(embedded);
+            SetTool(null);
+            dyeToggle.style.display = weaponToggle.style.display = DisplayStyle.None;
             panel.EnableInClassList("embedded-equipment", embedded);
             if (panel.parent != container) container.Add(panel);
             actorInput.style.display = select.style.display = close.style.display = embedded ? DisplayStyle.None : DisplayStyle.Flex;
@@ -184,6 +237,9 @@ namespace DungeonStory.World.Presentation
             shownLoadout = loadout;
             loadoutView.Refresh(actor, world.Bodies, loadout, world.Appearance);
             dyes.Refresh(actor, world.Appearance);
+            bool canDye = dyes.style.display.value == DisplayStyle.Flex;
+            dyeToggle.style.display = embedded && canDye ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!canDye && activeTool == dyeToggle) SetTool(null);
             if (loadoutChanged || shownItems != world.IndividualItems.Revision || shownEquipment != world.EquipmentQuery.Revision ||
                 shownLayout != world.Facilities.LayoutRevision)
                 RefreshCandidates();
@@ -192,7 +248,11 @@ namespace DungeonStory.World.Presentation
             cancel.SetEnabled(busy);
             task.style.display = cancel.style.display = busy ? DisplayStyle.Flex : DisplayStyle.None;
             RefreshAvailability();
-            if (world.EquipmentQuery.TryReadWeapon(actor, out var weapon))
+            bool armed = world.EquipmentQuery.TryReadWeapon(actor, out var weapon);
+            weaponToggle.style.display = embedded && armed ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!armed && activeTool == weaponToggle) SetTool(null);
+            RefreshWeaponVisibility();
+            if (armed)
             {
                 weaponControls.style.display = DisplayStyle.Flex;
                 var spec = weapon.Definition; var verb = spec.Verbs[weapon.Verb];
@@ -258,7 +318,9 @@ namespace DungeonStory.World.Presentation
             }
             var decision = world.EquipmentQuery.EvaluateEquip(actor, selected);
             equip.SetEnabled(decision.Allowed);
-            text.Clear(); text.Append(candidateLabels[selected]).Append("\n착용 · ").Append(decision.Allowed ? "가능" : decision.Reason);
+            text.Clear();
+            if (!embedded) text.Append(candidateLabels[selected]).Append('\n');
+            text.Append("착용 · ").Append(decision.Allowed ? "가능" : decision.Reason);
             if (loadoutView.SelectedInstance != null)
             {
                 var swap = world.EquipmentQuery.EvaluateEquip(actor, selected, loadoutView.SelectedInstance);
@@ -320,7 +382,12 @@ namespace DungeonStory.World.Presentation
         {
             var row = new VisualElement(); row.AddToClassList("campaign-command-row"); return row;
         }
-        private static Button Button(string name, string label, Action action) => new(action) { name = name, text = label };
+        private static Button Button(string name, string label, Action action, string icon = null)
+        {
+            var button = new Button(action) { name = name, text = label };
+            if (icon != null) HudIcons.Apply(button, icon, true, 14);
+            return button;
+        }
         private void OnKey(KeyDownEvent evt)
         {
             if (evt.keyCode != KeyCode.Escape) return;

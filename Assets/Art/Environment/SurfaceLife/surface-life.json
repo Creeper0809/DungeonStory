@@ -1,0 +1,95 @@
+{
+  "sprites": [
+    {
+      "name": "fallen-log",
+      "x": 4,
+      "y": 4,
+      "width": 128,
+      "height": 62
+    },
+    {
+      "name": "boulder",
+      "x": 136,
+      "y": 4,
+      "width": 110,
+      "height": 95
+    },
+    {
+      "name": "fishing",
+      "x": 250,
+      "y": 4,
+      "width": 100,
+      "height": 48
+    },
+    {
+      "name": "ruins",
+      "x": 354,
+      "y": 4,
+      "width": 210,
+      "height": 192
+    },
+    {
+      "name": "old-camp",
+      "x": 568,
+      "y": 4,
+      "width": 158,
+      "height": 100
+    },
+    {
+      "name": "berry-bush",
+      "x": 730,
+      "y": 4,
+      "width": 88,
+      "height": 68
+    },
+    {
+      "name": "herb",
+      "x": 822,
+      "y": 4,
+      "width": 60,
+      "height": 52
+    },
+    {
+      "name": "hive",
+      "x": 886,
+      "y": 4,
+      "width": 76,
+      "height": 80
+    },
+    {
+      "name": "hollow",
+      "x": 966,
+      "y": 4,
+      "width": 108,
+      "height": 64
+    },
+    {
+      "name": "reed",
+      "x": 1078,
+      "y": 4,
+      "width": 72,
+      "height": 76
+    },
+    {
+      "name": "mushroom",
+      "x": 1154,
+      "y": 4,
+      "width": 60,
+      "height": 45
+    },
+    {
+      "name": "ancient-oak",
+      "x": 1218,
+      "y": 4,
+      "width": 430,
+      "height": 600
+    },
+    {
+      "name": "ancient-pine",
+      "x": 1652,
+      "y": 4,
+      "width": 322,
+      "height": 550
+    }
+  ]
+}

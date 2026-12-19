@@ -17,6 +17,23 @@ namespace DungeonStory.World.Editor
         private const string Root = Demo + "CoreResearch/";
         private const string Shared = "Assets/Settings/World/SandboxContent/";
 
+        public static void RepairWarehouseLabel()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Leave Play before editing research labels.");
+            using var data = new SerializedObject(Need<WorldContentCatalogSO>(Demo + "DemoCatalog.asset"));
+            SetWarehouseLabel(Read<FacilityBlueprintSO>(data.FindProperty("facilities")).Single(value => value.Id == "warehouse"));
+        }
+
+        private static void SetWarehouseLabel(FacilityBlueprintSO facility)
+        {
+            if (EditorUtility.IsDirty(facility)) throw new InvalidOperationException("Unsaved warehouse definition.");
+            using var warehouse = new SerializedObject(facility);
+            var label = warehouse.FindProperty("displayName");
+            if (!string.IsNullOrWhiteSpace(label.stringValue) && !label.stringValue.Contains("FacilityBlueprintSO", StringComparison.Ordinal)) return;
+            label.stringValue = "창고";
+            if (warehouse.ApplyModifiedPropertiesWithoutUndo()) AssetDatabase.SaveAssetIfDirty(facility);
+        }
+
         [MenuItem("DungeonStory/Demo/Install Core Research Progression")]
         public static void Install()
         {
@@ -34,12 +51,7 @@ namespace DungeonStory.World.Editor
             }
             var facilities = Read<FacilityBlueprintSO>(catalogData.FindProperty("facilities"));
             FacilityBlueprintSO Facility(string id) => facilities.Single(value => value.Id == id);
-            using (var warehouse = new SerializedObject(Facility("warehouse")))
-            {
-                var label = warehouse.FindProperty("displayName");
-                if (label.stringValue.Contains("FacilityBlueprintSO", StringComparison.Ordinal))
-                { label.stringValue = "창고"; warehouse.ApplyModifiedPropertiesWithoutUndo(); }
-            }
+            SetWarehouseLabel(Facility("warehouse"));
             var coreTag = New<WorldTagSO>("Core station tag", edit => edit.FindProperty("id").stringValue = "#research:core");
             var labTag = New<WorldTagSO>("Laboratory station tag", edit => edit.FindProperty("id").stringValue = "#research:laboratory");
             Append(catalogData.FindProperty("tags"), coreTag, labTag);
@@ -57,7 +69,7 @@ namespace DungeonStory.World.Editor
             }
 
             var basic = new ResearchProjectSO[6];
-            string[] names = { "거처와 비축", "잿불과 경작", "문턱과 거래", "빗장과 무구", "금서의 서고", "철기 승급" };
+            string[] names = { "거처와 비축", "잿불과 경작", "문턱과 거래", "빗장과 무구", "금서의 서고", "던전석 Lv.2 업그레이드" };
             string[] keys = { "shelter", "hearth", "trade", "defense", "archive", "iron" };
             double[] work = { 30, 45, 45, 60, 60, 120 };
             for (int i = 0; i < basic.Length; i++)
@@ -116,10 +128,10 @@ namespace DungeonStory.World.Editor
                 AssetDatabase.SaveAssetIfDirty(project);
             }
             var primitive = New<ResearchStageSO>("Primitive stage", edit =>
-            { edit.FindProperty("id").stringValue = "stage:primitive"; edit.FindProperty("label").stringValue = "원시"; SetRefs(edit.FindProperty("projects"), basic); });
+            { edit.FindProperty("id").stringValue = "stage:primitive"; edit.FindProperty("label").stringValue = "던전석 Lv.1"; SetRefs(edit.FindProperty("projects"), basic); });
             var iron = New<ResearchStageSO>("Iron stage", edit =>
             {
-                edit.FindProperty("id").stringValue = "stage:iron"; edit.FindProperty("label").stringValue = "철기";
+                edit.FindProperty("id").stringValue = "stage:iron"; edit.FindProperty("label").stringValue = "던전석 Lv.2";
                 edit.FindProperty("previous").objectReferenceValue = primitive; edit.FindProperty("entryProject").objectReferenceValue = basic[5];
                 SetRefs(edit.FindProperty("projects"), advanced);
             });
@@ -187,11 +199,7 @@ namespace DungeonStory.World.Editor
                 edit.FindProperty("workSpeed").objectReferenceValue = vein.FindProperty("workSpeed").objectReferenceValue;
             });
             Append(catalog.FindProperty("harvestSources"), looseOre);
-            var oreDistribution = New<UndergroundHarvestProfileSO>("Loose iron ore distribution", edit =>
-            {
-                edit.FindProperty("source").objectReferenceValue = looseOre; edit.FindProperty("unitsPerNode").intValue = 8;
-                edit.FindProperty("maximumClusters").intValue = 5; edit.FindProperty("nodesPerCluster").intValue = 2;
-            });
+            var oreDistribution = New<UndergroundHarvestProfileSO>("Loose iron ore distribution", StartingTerrainAuthoring.ConfigureIronVeins);
             using (var scenario = new SerializedObject(Need<DemoScenarioSO>(Demo + "DemoScenario.asset")))
             { Append(scenario.FindProperty("undergroundHarvests"), oreDistribution); scenario.ApplyModifiedPropertiesWithoutUndo(); }
             var caravan = Copy<TradeCaravanSO>(Shared + "Ore traders.asset", "Core progression caravan");

@@ -35,6 +35,23 @@ namespace DungeonStory.World.Editor
             }
             File.WriteAllText(EvidencePath("calendar-cost.txt"), report.ToString());
         }
+        private static void CheckCalendarHeader(VisualElement root)
+        {
+            var reading = host.World.Calendar;
+            var date = root.Q<Label>("calendar-date");
+            var clock = root.Q<Label>("calendar-clock");
+            Assert.That(date.text, Is.EqualTo($"{reading.Year}년 {reading.SeasonName} {reading.Day}일"));
+            Assert.That(clock.text, Is.EqualTo($"{reading.Hour:00}:{reading.MinuteOfHour:00}"));
+            float GlyphWidth(Label label) => label.MeasureTextSize(label.text, 0, VisualElement.MeasureMode.Undefined,
+                0, VisualElement.MeasureMode.Undefined).x;
+            var dateWidth = GlyphWidth(date);
+            var timeWidth = GlyphWidth(clock);
+            Assert.That(dateWidth, Is.Positive);
+            Assert.That(timeWidth, Is.Positive);
+            Assert.That(dateWidth + timeWidth, Is.GreaterThan(60), "Calendar glyphs must actually render.");
+            Assert.That(root.Q("calendar-clock-row").worldBound.height, Is.GreaterThanOrEqualTo(42));
+        }
+
         private static IEnumerator CaptureCalendar(VisualElement root)
         {
             WorldCalendarContractTests.Verify();
@@ -53,12 +70,7 @@ namespace DungeonStory.World.Editor
                 host.ReplaceWorld(next, host.Coordinates);
                 host.SetSimulationSpeed(0);
                 for (int i = 0; i < 15; i++) yield return null;
-                var reading = host.World.Calendar;
-                var clockLabel = root.Q<Label>("calendar-clock");
-                Assert.That(clockLabel.text, Does.Contain(reading.SeasonName));
-                Assert.That(clockLabel.MeasureTextSize(clockLabel.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x,
-                    Is.GreaterThan(60), "Calendar glyphs must actually render, not only exist in Label.text.");
-                Assert.That(clockLabel.worldBound.height, Is.GreaterThanOrEqualTo(42));
+                CheckCalendarHeader(root);
                 var background = host.GetComponent<Presentation.GridView>().transform.Find("Home Dungeon/Dungeon Terrain/Background");
                 Assert.That(background, Is.Not.Null);
                 var renderer = background.GetComponentInChildren<SpriteRenderer>();

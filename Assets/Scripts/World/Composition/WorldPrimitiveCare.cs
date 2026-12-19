@@ -128,7 +128,7 @@ namespace DungeonStory.World.Runtime
                         { candidate = stack.Item; break; }
                     }
                     if (candidate == null) continue;
-                    var area = new WorkArea(source.Approach.Origin, source.Approach.Shape);
+                    var area = MealArea(source);
                     for (int i = 0; i < area.StandCount; i++)
                     {
                         var stand = area.Stand(i);
@@ -164,11 +164,16 @@ namespace DungeonStory.World.Runtime
                 meals.Add(actor, new FoodClaim(claim, item));
                 return true;
             }
+            private WorkArea MealArea(ActivitySupply source) =>
+                world.Facilities.TryReadProductionBank(source.Id, out var position, out _)
+                    ? WorkArea.ForStandingCell(position)
+                    : new WorkArea(source.Approach.Origin, source.Approach.Shape);
+
             private bool CanUseRoutedSource(string actor, string sourceId, CellCoord stand)
             {
                 if (!world.actors.TryFind(actor, out var body) || body.Cell != stand ||
                     ((IResidentCare)world.residentSimulation).IsDangerous(stand) || !supplies.TryReadSource(sourceId, out var source)) return false;
-                var area = new WorkArea(source.Approach.Origin, source.Approach.Shape);
+                var area = MealArea(source);
                 var policy = defaultActorTraversal.ForMobility(body.Walking);
                 for (int i = 0; i < area.StandCount; i++)
                     if (area.Stand(i) == stand && area.AccessibleFrom(world.Navigation, policy, i, stand)) return true;

@@ -32,6 +32,7 @@ Shader "DungeonStory/World/LayeredCharacter"
             #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local_fragment _ DUNGEON_FACILITY_FRAME
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "LocalExploration.hlsl"
             #include "DungeonLighting.hlsl"
@@ -77,6 +78,31 @@ Shader "DungeonStory/World/LayeredCharacter"
                 return frac((p.xxyz+p.yzzw)*p.zywx);
             }
             #include "CharacterDigestion.hlsl"
+            #if defined(DUNGEON_FACILITY_FRAME)
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
+            float3 FrameInk(float3 bytes)
+            {
+                #if defined(UNITY_COLORSPACE_GAMMA)
+                return bytes / 255.0;
+                #else
+                return SRGBToLinear(bytes / 255.0);
+                #endif
+            }
+            // The atlas and the dining set use two timber ramps. Match only their paint,
+            // retaining contours, bedding, hardware and every unrecognized source pixel.
+            float3 FacilityFrame(float3 source, bool metal)
+            {
+                if (all(abs(source - FrameInk(float3(85,41,27))) < .002) || all(abs(source - FrameInk(float3(76,46,28))) < .002))
+                    return metal ? FrameInk(float3(42,55,68)) : FrameInk(float3(63,59,60));
+                if (all(abs(source - FrameInk(float3(124,73,46))) < .002) || all(abs(source - FrameInk(float3(114,72,44))) < .002))
+                    return metal ? FrameInk(float3(68,94,116)) : FrameInk(float3(94,90,98));
+                if (all(abs(source - FrameInk(float3(174,107,66))) < .002) || all(abs(source - FrameInk(float3(152,102,62))) < .002))
+                    return metal ? FrameInk(float3(126,162,185)) : FrameInk(float3(126,122,130));
+                if (all(abs(source - FrameInk(float3(227,173,96))) < .002))
+                    return metal ? FrameInk(float3(205,209,210)) : FrameInk(float3(166,163,164));
+                return source;
+            }
+            #endif
             float4 frag(Output v) : SV_Target
             {
                 float2 knowledge=mul(_DungeonLocalWorldToCell,float4(v.world,1)).xy;
@@ -101,6 +127,14 @@ Shader "DungeonStory/World/LayeredCharacter"
                 float4 tex=SAMPLE_TEXTURE2D(_MainTex,sampler_MainTex,v.uv);
                 clip(tex.a*v.color.a-.01);
                 if (_Silhouette > .5) return float4(v.color.rgb, tex.a*v.color.a);
+                #if defined(DUNGEON_FACILITY_FRAME)
+                // FacilitySpriteView supplies white (original), red (stone) or blue (iron).
+                if (v.color.g < .5)
+                {
+                    tex.rgb = FacilityFrame(tex.rgb, v.color.b > .5);
+                    v.color.rgb = 1;
+                }
+                #endif
                 if(_HasWetMap>.5 && any(v.wetness.xyz>0))
                 {
                     float4 wet=SAMPLE_TEXTURE2D(_WetMap,sampler_WetMap,v.uv);

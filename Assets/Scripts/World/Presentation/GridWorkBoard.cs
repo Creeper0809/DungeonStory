@@ -19,7 +19,7 @@ namespace DungeonStory.World.Presentation
             return result;
         }
         private static readonly List<string> ScheduleNames = new() { "자유", "업무", "여가", "수면" };
-        private static readonly string[] ScheduleMarks = { "자", "업", "여", "수" };
+        private static readonly string[] ScheduleIcons = { "free", "work", "leisure", "sleep" };
         private static readonly string[] ScheduleClasses = { "slot-anything", "slot-work", "slot-leisure", "slot-sleep" };
         private readonly GridWorldBehaviour host;
         private readonly VisualElement layer, header;
@@ -30,6 +30,7 @@ namespace DungeonStory.World.Presentation
         private readonly DropdownField scheduleSlot, scheduleStart, scheduleHours;
         private readonly Button workMode, scheduleMode;
         private readonly Label guide;
+        private readonly VisualElement scheduleLegend = new() { pickingMode = PickingMode.Ignore };
         private bool showingSchedule;
         private readonly Button open, close, selectAll, apply;
         private readonly List<string> visible = new();
@@ -55,10 +56,22 @@ namespace DungeonStory.World.Presentation
             close = layer.Q<Button>("work-board-close");
             selectAll = layer.Q<Button>("work-select-all");
             apply = layer.Q<Button>("work-apply");
+            HudIcons.Apply(close, "close", false, 16);
+            HudIcons.Apply(apply, "check", true, 14);
 
             workMode = layer.Q<Button>("work-mode-priority");
             scheduleMode = layer.Q<Button>("work-mode-schedule");
             guide = layer.Q<Label>("work-guide");
+            scheduleLegend.style.flexDirection = FlexDirection.Row;
+            scheduleLegend.style.alignItems = Align.Center;
+            guide.parent.Add(scheduleLegend);
+            for (int i = 0; i < ScheduleNames.Count; i++)
+            {
+                var icon = HudIcons.Image(ScheduleIcons[i], 14);
+                icon.style.marginLeft = 8;
+                scheduleLegend.Add(icon);
+                scheduleLegend.Add(new Label(ScheduleNames[i]) { pickingMode = PickingMode.Ignore });
+            }
             scheduleSlot = layer.Q<DropdownField>("work-schedule-slot");
             scheduleStart = layer.Q<DropdownField>("work-schedule-start");
             scheduleHours = layer.Q<DropdownField>("work-schedule-hours");
@@ -130,6 +143,7 @@ namespace DungeonStory.World.Presentation
             workMode.EnableInClassList("mode-active", !showingSchedule);
             scheduleMode.EnableInClassList("mode-active", showingSchedule);
             guide.text = showingSchedule ? "" : "1순위가 가장 높음 · — 금지";
+            scheduleLegend.style.display = showingSchedule ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         internal void Open()
@@ -219,7 +233,8 @@ namespace DungeonStory.World.Presentation
         {
             selectedCount.text = $"선택 {selected.Count}명";
             bool all = visible.Count > 0 && selected.Count == visible.Count;
-            selectAll.text = all ? "선택 해제" : string.IsNullOrWhiteSpace(search.value) ? "전체 선택" : "검색 결과 선택";
+            selectAll.tooltip = selectAll.text = all ? "선택 해제" : string.IsNullOrWhiteSpace(search.value) ? "전체 선택" : "검색 결과 선택";
+            HudIcons.Apply(selectAll, all ? "select-none" : "select-all", false, 16);
             selectAll.SetEnabled(visible.Count > 0);
             apply.SetEnabled(selected.Count > 0 && (showingSchedule || columns.Count > 0));
         }
@@ -253,6 +268,7 @@ namespace DungeonStory.World.Presentation
             private readonly Label person;
             private readonly Toggle check;
             private readonly Button[] cells;
+            private readonly VisualElement[] scheduleIcons;
             private string resident;
 
             internal Row(GridWorkBoard board)
@@ -268,6 +284,7 @@ namespace DungeonStory.World.Presentation
                 person.AddToClassList("work-person");
                 Add(person);
                 cells = new Button[board.showingSchedule ? 24 : board.columns.Count];
+                if (board.showingSchedule) scheduleIcons = new VisualElement[cells.Length];
                 for (int i = 0; i < cells.Length; i++)
                 {
                     int hour = i;
@@ -277,6 +294,14 @@ namespace DungeonStory.World.Presentation
                         : new Button(() => Cycle(kind)) { name = WorkButtonName(kind) };
                     cell.AddToClassList("work-column");
                     cell.AddToClassList("work-cell");
+                    if (board.showingSchedule)
+                    {
+                        cell.AddToClassList("hud-hint");
+                        cell.style.alignItems = Align.Center;
+                        cell.style.justifyContent = Justify.Center;
+                        scheduleIcons[i] = HudIcons.Image(ScheduleIcons[0], 14);
+                        cell.Add(scheduleIcons[i]);
+                    }
                     cells[i] = cell;
                     Add(cell);
                 }
@@ -302,7 +327,7 @@ namespace DungeonStory.World.Presentation
                     for (int i = 0; i < cells.Length; i++)
                     {
                         var slot = board.world.Residents.ScheduleAt(resident, i);
-                        cells[i].text = ScheduleMarks[(int)slot];
+                        HudIcons.SetImage(scheduleIcons[i], ScheduleIcons[(int)slot]);
                         cells[i].tooltip = $"{person.text} · {i}:00 · {ScheduleNames[(int)slot]}";
                         for (int n = 0; n < ScheduleClasses.Length; n++)
                             cells[i].EnableInClassList(ScheduleClasses[n], n == (int)slot);
@@ -366,6 +391,7 @@ namespace DungeonStory.World.Presentation
             list.itemsSource = null;
             list.bindItem = null;
             list.makeItem = null;
+            scheduleLegend.RemoveFromHierarchy();
             bulkKind.formatListItemCallback = null;
             bulkKind.formatSelectedValueCallback = null;
             foreach (var label in header.Query<Label>(className: "work-column").ToList()) label.RemoveFromHierarchy();

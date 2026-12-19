@@ -35,6 +35,7 @@ DungeonStory.World.Authoring.GridDefinitionSO,2,미분류 MonoBehaviour 자산: 
 DungeonStory.World.Authoring.LocalTerrainProfileSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Authoring.UndergroundHarvestProfileSO,3,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.AmmunitionSpecSO,23,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.AutonomousRaidSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.BattleEncounterActionSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.BodyAgingSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.BodyAttachmentKindSO,5,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -96,7 +97,7 @@ DungeonStory.World.Content.ConstructionStageSO,11,미분류 MonoBehaviour 자산
 DungeonStory.World.Content.ContactIllnessTriggerSO,3,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.ContraceptionEffectSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.CoreSiegeObjectiveSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.CropDefinitionSO,3,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.CropDefinitionSO,9,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.CultivationCatalogSO,1,카탈로그·등록 인프라: 개별 콘텐츠가 아니라 다른 자산의 집합 권위
 DungeonStory.World.Content.CultivationSiteSO,3,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.DefenseActivatingTargetSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -131,29 +132,29 @@ DungeonStory.World.Content.EquipmentShieldSO,1,미분류 MonoBehaviour 자산: �
 DungeonStory.World.Content.EquipmentThermalFeatureSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.EquipmentWearLayerSO,10,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityBeltSortingSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.FacilityBlueprintSO,103,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.FacilityBlueprintSO,199,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityCombustibleSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityCoreSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityDiningSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityDisposalSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityDrainageControlSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityDurabilitySO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.FacilityEmissionSO,10,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.FacilityEmissionSO,11,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityExtractionSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityFluidIntakeSO,7,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityFluidOutputSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityFurnishingSO,3,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityImmersionConditionSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityInteractionSO,4,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.FacilityInventorySO,83,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.FacilityInventorySO,86,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityItemServiceSO,40,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityKitchenSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityLiquidTransferSO,6,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityPipeSortingSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityPowerSO,20,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityPrisonSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.FacilityProductionPlanSO,15,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.FacilityRecipeSO,51,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.FacilityProductionPlanSO,16,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.FacilityRecipeSO,58,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityResearchStationSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityReservoirSO,8,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilitySeatsSO,16,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -164,6 +165,7 @@ DungeonStory.World.Content.FacilityStockContainmentSO,1,미분류 MonoBehaviour 
 DungeonStory.World.Content.FacilityStockExportSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityTrapSO,6,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FacilityTurretSO,7,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.FacilityUpgradeSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FieldBattleProfileSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FireResponseWorkSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.FirstRaidSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -186,7 +188,7 @@ DungeonStory.World.Content.InformationMethodSO,4,미분류 MonoBehaviour 자산:
 DungeonStory.World.Content.InformationProfileSO,5,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.InformationSettingsSO,1,전역 시스템 규칙·밸런스 설정: 개별 콘텐츠 항목이 아닌 시스템 권위
 DungeonStory.World.Content.IngestionExposureTriggerSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.InvaderBlueprintSO,10,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.InvaderBlueprintSO,13,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.InvaderBreachSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.InvaderDurabilitySO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.InvaderEnvironmentSourceSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -204,12 +206,12 @@ DungeonStory.World.Content.OtherPartyEncounterConditionSO,1,미분류 MonoBehavi
 DungeonStory.World.Content.PassEncounterActionSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.PatronRouteSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.PatronageSettingsSO,1,전역 시스템 규칙·밸런스 설정: 개별 콘텐츠 항목이 아닌 시스템 권위
-DungeonStory.World.Content.PerishabilityProfileSO,7,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.PerishabilityProfileSO,12,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.PregnancyStabilizationEffectSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RaidPacingSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RaidPreparationSupportSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RaidRiskPolicySO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.RaidRosterSO,4,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.RaidRosterSO,7,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RaidRouteSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RaidSourceSO,5,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RaidStageSO,4,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -219,8 +221,8 @@ DungeonStory.World.Content.RelieveImplantExposureEffectSO,1,미분류 MonoBehavi
 DungeonStory.World.Content.RemoveImplantEffectSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.ResearchCatalogSO,3,카탈로그·등록 인프라: 개별 콘텐츠가 아니라 다른 자산의 집합 권위
 DungeonStory.World.Content.ResearchProgressionSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.ResearchProjectSO,11,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.ResearchStageSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.ResearchProjectSO,14,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.ResearchStageSO,3,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.ResidentActivitySO,13,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.ResidentBreakdownSO,21,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.ResidentDistressSO,11,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -262,6 +264,7 @@ DungeonStory.World.Content.ResidentWitnessRuleSO,2,미분류 MonoBehaviour 자�
 DungeonStory.World.Content.ResidentWorkSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RetreatEncounterActionSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.RoomArrangementSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.ScoutRaidObjectiveSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.SiegeClimbSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.SiegeExcavationSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.SiegePlanPolicySO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -303,13 +306,13 @@ DungeonStory.World.Content.WorkProficiencySO,9,미분류 MonoBehaviour 자산: �
 DungeonStory.World.Content.WorldCalendarSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WorldContentCatalogSO,2,카탈로그·등록 인프라: 개별 콘텐츠가 아니라 다른 자산의 집합 권위
 DungeonStory.World.Content.WorldCountrySO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.WorldHarvestSourceSO,8,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.WorldItemSO,131,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.WorldHarvestSourceSO,29,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.WorldItemSO,144,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WorldLiquidSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WorldMapGenerationSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WorldSettlementSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WorldStockExposureSO,2,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
-DungeonStory.World.Content.WorldSymbolProfileSO,29,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
+DungeonStory.World.Content.WorldSymbolProfileSO,81,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WorldTagSO,37,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WoundIllnessSO,10,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Content.WoundRepairEffectSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -334,8 +337,10 @@ DungeonStory.World.Presentation.FacilityFlameStyleSO,1,미분류 MonoBehaviour �
 DungeonStory.World.Presentation.FoodDigestionVisualSO,2,기술 또는 표현 설정: 플레이 규칙 콘텐츠에서 제외
 DungeonStory.World.Presentation.LateDungeonScenarioSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Presentation.SandboxSettingsSO,1,전역 시스템 규칙·밸런스 설정: 개별 콘텐츠 항목이 아닌 시스템 권위
+DungeonStory.World.Presentation.SurfaceHabitatSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Presentation.WeaponEffectsSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Presentation.WorkpieceVisualSO,3,기술 또는 표현 설정: 플레이 규칙 콘텐츠에서 제외
+DungeonStory.World.Presentation.WorldAudioCatalogSO,1,카탈로그·등록 인프라: 개별 콘텐츠가 아니라 다른 자산의 집합 권위
 DungeonStory.World.Presentation.WorldParticleStyleSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Presentation.WorldPropArtSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
 DungeonStory.World.Quests.Integration.MealObservationObjectiveSO,1,미분류 MonoBehaviour 자산: 콘텐츠 포함 여부 수동 검토
@@ -402,7 +407,7 @@ UnityEngine.Rendering.Universal.Tonemapping,1,기술·현지화·Addressables·�
 UnityEngine.Rendering.Universal.Vignette,1,기술·현지화·Addressables·표현 설정: 플레이 규칙 콘텐츠에서 제외
 UnityEngine.Rendering.Universal.WhiteBalance,1,기술·현지화·Addressables·표현 설정: 플레이 규칙 콘텐츠에서 제외
 UnityEngine.Rendering.VolumeProfile,1,기술·현지화·Addressables·표현 설정: 플레이 규칙 콘텐츠에서 제외
-UnityEngine.Tilemaps.Tile,28,기술·현지화·Addressables·표현 설정: 플레이 규칙 콘텐츠에서 제외
+UnityEngine.Tilemaps.Tile,29,기술·현지화·Addressables·표현 설정: 플레이 규칙 콘텐츠에서 제외
 UnityEngine.UIElements.PanelSettings,2,기술·현지화·Addressables·표현 설정: 플레이 규칙 콘텐츠에서 제외
 WasteProcessingRulesSO,1,전역 시스템 규칙·밸런스 설정: 개별 콘텐츠 항목이 아닌 시스템 권위
 WildlifeHabitatDecorationPaletteSO,1,기술 또는 표현 설정: 플레이 규칙 콘텐츠에서 제외

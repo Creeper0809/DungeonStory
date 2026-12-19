@@ -11,6 +11,8 @@ namespace DungeonStory.World.Presentation
         private const int FigureSize = 166;
         private static readonly Color Healthy = new(.055f, .065f, .07f);
         private static readonly Color Outline = new(.78f, .82f, .80f);
+        private static readonly Color Eligible = new(.39f, .91f, .78f);
+        private static readonly Color Selected = new(1f, .83f, .47f);
         private static readonly Color Yellow = new(1f, .88f, .24f);
         private static readonly Color Orange = new(1f, .48f, .12f);
         private static readonly Color Red = new(1f, .18f, .16f);
@@ -55,17 +57,20 @@ namespace DungeonStory.World.Presentation
             internal readonly bool InternalOverlay;
             internal float Loss, ShownLoss = -1;
             internal bool Missing, ShownMissing, Chosen, Affected, Visible;
-            internal string Worst;
+            internal string Worst, Target, Candidate;
             internal Region(string slot, Vector2[] contour, Vector2 origin, VisualElement visual, bool internalOverlay)
             { Slot = Worst = slot; Contour = contour; Origin = origin; Visual = visual; InternalOverlay = internalOverlay; }
         }
 
-        internal GridBodyHealthView(CharacterAppearanceCatalogSO source, Action<string> select)
+        internal GridBodyHealthView(CharacterAppearanceCatalogSO source, Action<string> select, VisualElement summary)
         {
             name = "body-health-view";
             catalog = source.Compile(); this.select = select;
             var row = new VisualElement { name = "health-body-row" };
-            row.Add(figure); row.Add(list); Add(row); Add(systemic);
+            var details = new VisualElement { name = "health-details" };
+            details.Add(summary);
+            details.Add(list);
+            row.Add(figure); row.Add(details); Add(row); Add(systemic);
             figure.RegisterCallback<PointerDownEvent>(PickRegion);
             selection.generateVisualContent += DrawSelection;
         }
@@ -78,7 +83,7 @@ namespace DungeonStory.World.Presentation
             selection.MarkDirtyRepaint();
         }
 
-        internal void Refresh(ResidentBodySystem current, string id, string selectedSlot)
+        internal void Refresh(ResidentBodySystem current, string id, string selectedSlot, GridMedicalPanel medical)
         {
             string planId = current.ReadBodyPlan(id);
             if (planId == null) { Reset(); return; }
@@ -87,7 +92,7 @@ namespace DungeonStory.World.Presentation
                 Reset(); bodies = current; actor = id; bodyId = planId;
                 Build(catalog.RequireRig(planId));
             }
-            foreach (var region in regions) { region.Loss = 0; region.Missing = region.Affected = false; region.Worst = region.Slot; }
+            foreach (var region in regions) { region.Loss = 0; region.Missing = region.Affected = false; region.Worst = region.Slot; region.Candidate = null; }
             foreach (var pair in parts) { current.TryReadPart(id, pair.Key, out pair.Value.State); pair.Value.Ill = pair.Value.ActiveIll = false; pair.Value.Symptoms = string.Empty; }
             string symptoms = string.Empty;
             installedProfiles.Clear();
@@ -171,20 +176,28 @@ namespace DungeonStory.World.Presentation
                 }
                 var region = row.Region;
                 if (region == null) continue;
-                region.Affected |= visible;
+                region.Affected |= visible || medical.IsOpen && selectedSlot == pair.Key;
+                // Several fine-grained body parts may share one authored contour.
+                if (medical.IsTarget(pair.Key) && (region.Candidate == null || pair.Key == selectedSlot ||
+                    pair.Key == region.Slot && region.Candidate != selectedSlot))
+                    region.Candidate = pair.Key;
                 if (pair.Key == region.Slot) region.Missing = state.Missing;
                 if (loss > region.Loss) { region.Loss = loss; region.Worst = pair.Key; }
             }
             foreach (var region in regions)
             {
-                bool show = !region.InternalOverlay || region.Affected;
-                if (region.Loss != region.ShownLoss || region.Missing != region.ShownMissing || region.Visible != show)
+                bool show = !region.InternalOverlay || region.Affected || region.Candidate != null;
+                if (region.Loss != region.ShownLoss || region.Missing != region.ShownMissing || region.Visible != show ||
+                    region.Target != region.Candidate)
                 {
+                    region.Target = region.Candidate;
+                    region.Visual.EnableInClassList("medical-eligible", region.Target != null);
                     region.Visible = show;
                     region.Visual.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
                     region.ShownLoss = region.Loss; region.ShownMissing = region.Missing;
-                    region.Visual.style.unityBackgroundImageTintColor = DamageColor(region.Loss);
-                    region.Visual.style.opacity = region.Missing ? .3f : 1;
+                    region.Visual.style.unityBackgroundImageTintColor = region.Target != null && region.Loss == 0
+                        ? new Color(.13f, .54f, .47f) : DamageColor(region.Loss);
+                    region.Visual.style.opacity = region.Missing && region.Target == null ? .3f : 1;
                     region.Visual.MarkDirtyRepaint(); selection.MarkDirtyRepaint();
                 }
             }
@@ -294,8 +307,9 @@ namespace DungeonStory.World.Presentation
         private bool Hit(Region region, PointerDownEvent evt)
         {
             if (!region.Visible || !Contains(region.Contour, evt.localPosition)) return false;
-            select(region.Worst);
-            if (parts.TryGetValue(region.Worst, out var row) && row.Visible) list.ScrollTo(row.Button);
+            string slot = region.Target ?? region.Worst;
+            select(slot);
+            if (parts.TryGetValue(slot, out var row) && row.Visible) list.ScrollTo(row.Button);
             evt.StopPropagation(); return true;
         }
 
@@ -314,9 +328,14 @@ namespace DungeonStory.World.Presentation
                 pen.strokeColor = missing ? new Color(.35f, .38f, .38f) : Outline;
                 pen.BeginPath(); pen.MoveTo(from); pen.LineTo(to); pen.Stroke();
             }
-            pen.strokeColor = new Color(.94f, .94f, .84f); pen.lineWidth = 1.2f;
             foreach (var region in regions)
-                if (region.Chosen && region.Visible) { Trace(pen, region.Contour, Vector2.zero); pen.Stroke(); }
+            {
+                if (!region.Visible || region.Target == null && !region.Chosen) continue;
+                pen.strokeColor = region.Target == null ? Outline : region.Chosen ? Selected : Eligible;
+                pen.lineWidth = region.Target == null ? 1.2f : region.Chosen ? 2f : 1.5f;
+                Trace(pen, region.Contour, Vector2.zero);
+                pen.Stroke();
+            }
         }
 
         private static void Trace(Painter2D pen, Vector2[] points, Vector2 offset)

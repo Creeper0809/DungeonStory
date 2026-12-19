@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
   id: research:core-hearth
   label: "\uC7BF\uBD88\uACFC \uACBD\uC791"
-  requiredWork: 45
+  requiredWork: 165
   prerequisites:
   - {fileID: 11400000, guid: 7dc90e9bf7282f641b18a5fcaa2af150, type: 2}
   unlockedFacilities:
@@ -25,6 +25,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a39f2570e7d7ee44ea9a018d75e3c8e3, type: 2}
   unlockedRecipes: []
   samples: []
+  legacyPrerequisites: []
+  legacySamples: []
+  legacyRequiredWork: 0
   stationTags:
   - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
   materialSubmission: 0

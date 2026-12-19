@@ -23,4 +23,9 @@ MonoBehaviour:
   - {fileID: -2954122704157406944, guid: cd3f6bfef4f0b7c4e949886344f7f9c9, type: 3}
   groundHeight: 1
   groundTreeVariants: []
+  embeddedVeinSprites:
+  - {fileID: 21300000, guid: 53cc97de861f83147a06443a180dbb29, type: 3}
+  - {fileID: 21300000, guid: 4c527560c0f3db50de49e9dce60ee885, type: 3}
+  - {fileID: 21300000, guid: a2d53def320389b02876da5ccff8679a, type: 3}
+  - {fileID: 21300000, guid: ae37738cf52e8c6ef677a6fb3de651fd, type: 3}
   groundPixelsPerCell: 64

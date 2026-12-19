@@ -8,6 +8,7 @@
     "DungeonStory.World.Trade",
     "DungeonStory.World.Production",
     "DungeonStory.World.Research",
+    "DungeonStory.World.Research.Authoring",
     "DungeonStory.World.Construction",
     "DungeonStory.World.Construction.Authoring",
     "DungeonStory.World.FacilityNetworks",

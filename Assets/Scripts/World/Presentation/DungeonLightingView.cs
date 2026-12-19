@@ -34,6 +34,9 @@ namespace DungeonStory.World.Presentation
         private readonly float actorLightLift;
         private readonly Texture2D texture;
         private readonly Texture2D terrainSurface;
+        private readonly Texture2D directLight;
+        private readonly Color[] directPixels;
+        private long directRevision = -1;
         private readonly float[] surfaceHeights;
         private readonly bool[] dirtyColumns;
         private readonly Color32[] pixels;
@@ -97,6 +100,9 @@ namespace DungeonStory.World.Presentation
                 { name = "Published dungeon light", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             terrainSurface = new Texture2D(grid.Width, 1, TextureFormat.RFloat, false, true)
                 { name = "Terrain surface heights", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            directLight = new Texture2D(grid.Width, grid.Height, TextureFormat.RGBAHalf, false, true)
+                { name = "Direct lamp offsets", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            directPixels = new Color[grid.CellCount];
             surfaceHeights = new float[grid.Width]; dirtyColumns = new bool[grid.Width];
             pixels = new Color32[grid.CellCount];
             warmA = new float[grid.CellCount];
@@ -120,6 +126,7 @@ namespace DungeonStory.World.Presentation
             Sky.Bind();
             flameLight.Bind(host.World.Facilities);
             Refresh();
+            BindDirectLight();
             Shader.SetGlobalTexture(Field, texture);
             Shader.SetGlobalTexture("_DungeonTerrainSurface", terrainSurface);
             Shader.SetGlobalFloat("_DungeonEarthShadeDepth", art.EarthShadeDepth);
@@ -131,7 +138,7 @@ namespace DungeonStory.World.Presentation
             Shader.SetGlobalColor(Warm, art.InteriorLightTint.linear);
             float outdoor = host.World.Calendar.Enabled ? host.World.Calendar.OutdoorLight * host.World.Weather.LightMultiplier
                 : host.EnvironmentInputs.OutdoorLight;
-            Shader.SetGlobalColor(Outside, Color.Lerp(art.UnlitSurfaceTint.linear, Color.white, Mathf.Clamp01(outdoor / 80f)));
+            Shader.SetGlobalColor(Outside, Color.Lerp(art.UnlitSurfaceTint.linear, Color.white, Mathf.Clamp01(outdoor / LightScale)));
             var surface = art.SurfaceLighting;
             if (surfaceFrame != Time.frameCount)
             {
@@ -208,7 +215,8 @@ namespace DungeonStory.World.Presentation
             lightRevision = revision; initialize = false; pendingCount = 0;
         }
 
-        private static byte Quantize(float light) => (byte)Mathf.RoundToInt(Mathf.Clamp01(light / 80f) * 255);
+        internal const float LightScale = 80f;
+        private static byte Quantize(float light) => (byte)Mathf.RoundToInt(Mathf.Clamp01(light / LightScale) * 255);
 
         [BurstCompile(FloatMode = FloatMode.Strict, FloatPrecision = FloatPrecision.High)]
         private static unsafe int UpdateBrightness([NoAlias] float* light, [NoAlias] Color32* destination, int count)
@@ -292,6 +300,25 @@ namespace DungeonStory.World.Presentation
                 pixels[i].g = (byte)Mathf.RoundToInt(Mathf.Clamp01(src[i]) * 255f);
         }
 
+        private void BindDirectLight()
+        {
+            long revision = environment.ReadDirectLight(out var origins, out var strengths);
+            if (revision != directRevision)
+            {
+                for (int i = 0; i < directPixels.Length; i++)
+                {
+                    var source = origins[i];
+                    directPixels[i] = strengths[i] > 0
+                        ? new Color(source.X - i % grid.Width, source.Y - i / grid.Width, strengths[i] / 100f, 1)
+                        : Color.clear;
+                }
+                directLight.SetPixels(directPixels);
+                directLight.Apply(false, false);
+                directRevision = revision;
+            }
+            Shader.SetGlobalTexture("_DungeonDirectLight", directLight);
+        }
+
         private void EndCamera(ScriptableRenderContext context, Camera camera)
         {
             if (camera == host.WorldCamera) bloom.End();
@@ -308,6 +335,7 @@ namespace DungeonStory.World.Presentation
             flameLight.Dispose();
             if (Application.isPlaying) UnityEngine.Object.Destroy(texture); else UnityEngine.Object.DestroyImmediate(texture);
             if (Application.isPlaying) UnityEngine.Object.Destroy(terrainSurface); else UnityEngine.Object.DestroyImmediate(terrainSurface);
+            if (Application.isPlaying) UnityEngine.Object.Destroy(directLight); else UnityEngine.Object.DestroyImmediate(directLight);
         }
     }
 }

@@ -2,21 +2,58 @@
   <ui:Style src="GridSandbox.uss" />
   <ui:Style src="GridPlayHud.uss" />
   <ui:VisualElement name="conversation-bubbles" class="conversation-bubbles" picking-mode="Ignore" />
-  <ui:Label name="calendar-clock" picking-mode="Ignore" />
   <ui:VisualElement name="colony-hud" picking-mode="Ignore">
     <ui:VisualElement name="colonist-strip">
       <ui:ScrollView mode="Horizontal" horizontal-scroller-visibility="Auto" vertical-scroller-visibility="Hidden"><ui:VisualElement name="colonist-cards" /></ui:ScrollView>
-      <ui:Label name="population-count" />
     </ui:VisualElement>
-    <ui:ScrollView name="resource-list" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="resource-rows" /></ui:ScrollView>
+    <ui:VisualElement name="colony-overview" picking-mode="Ignore">
+      <ui:Button name="demo-core-focus" class="hud-hint">
+        <ui:VisualElement class="core-line" picking-mode="Ignore">
+          <ui:Label name="core-level" picking-mode="Ignore" />
+          <ui:Label name="core-health" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="core-track" picking-mode="Ignore"><ui:VisualElement name="core-vitality" picking-mode="Ignore" /></ui:VisualElement>
+      </ui:Button>
+      <ui:ScrollView name="resource-list" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="resource-rows" /></ui:ScrollView>
+    </ui:VisualElement>
     <ui:VisualElement name="hud-alerts"><ui:Label name="colony-alert" /><ui:ScrollView name="event-notifications" mode="Vertical" horizontal-scroller-visibility="Hidden" /></ui:VisualElement>
   </ui:VisualElement>
   <ui:VisualElement name="toolbar" class="toolbar">
+    <ui:VisualElement name="research-settings">
+      <ui:VisualElement name="research-detail">
+        <ui:Label name="research-title" class="study-heading" />
+        <ui:ScrollView name="research-info" mode="Vertical">
+          <ui:Label name="research-status" />
+          <ui:VisualElement class="study-track"><ui:VisualElement name="research-progress" class="study-fill" /></ui:VisualElement>
+          <ui:Label name="research-requires" />
+          <ui:VisualElement name="research-unlocks" />
+        </ui:ScrollView>
+        <ui:DropdownField name="research-station" label="입고처" />
+        <ui:Label name="research-error" />
+        <ui:Button name="research-add" text="연구 예약" />
+      </ui:VisualElement>
+      <ui:VisualElement name="research-map">
+        <ui:ScrollView name="research-levels" mode="Horizontal" vertical-scroller-visibility="Hidden" />
+        <ui:ScrollView name="research-view" mode="VerticalAndHorizontal">
+          <ui:VisualElement name="research-tree" />
+        </ui:ScrollView>
+      </ui:VisualElement>
+      <ui:VisualElement name="research-orders">
+        <ui:Label name="research-queue-title" text="연구 순서" class="study-heading" />
+        <ui:ScrollView name="research-queue" mode="Vertical" />
+        <ui:VisualElement name="research-actions">
+          <ui:Button name="research-earlier" text="앞으로" />
+          <ui:Button name="research-later" text="뒤로" />
+          <ui:Button name="research-remove" text="예약 취소" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
     <ui:VisualElement class="hud-primary">
       <ui:VisualElement class="hud-primary-group">
         <ui:Button name="work-board-open" text="업무" />
         <ui:Button name="facility-panel" text="건설" />
         <ui:Button name="orders-open" text="명령" />
+        <ui:Button name="research-open" text="연구" />
         <ui:Button name="world-map-open" text="월드맵" />
       </ui:VisualElement>
       <ui:Foldout name="trade-panel" text="교역" value="false">
@@ -99,11 +136,23 @@
       </ui:Foldout>
       <ui:VisualElement class="hud-primary-group hud-actions">
         <ui:Button name="map-tools-toggle" text="구획" />
-        <ui:VisualElement name="time-controls">
-        <ui:Button name="pause" text="Ⅱ" tooltip="일시 정지" />
-        <ui:Button name="speed1" text="1×" />
-        <ui:Button name="speed3" text="3×" />
-        <ui:Button name="speed4" text="4×" />
+        <ui:VisualElement name="time-controls" class="hud-hint-above">
+          <ui:VisualElement name="calendar-clock-row" picking-mode="Ignore">
+            <ui:VisualElement class="clock-line" picking-mode="Ignore">
+              <ui:Label name="calendar-date" picking-mode="Ignore" />
+              <ui:Label name="calendar-clock" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="clock-line" picking-mode="Ignore">
+              <ui:Label name="calendar-weather" picking-mode="Ignore" />
+              <ui:Label name="calendar-temperature" picking-mode="Ignore" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement name="speed-buttons">
+            <ui:Button name="pause" text="Ⅱ" tooltip="일시 정지" />
+            <ui:Button name="speed1" text="1×" tooltip="1배속" />
+            <ui:Button name="speed3" text="3×" tooltip="3배속" />
+            <ui:Button name="speed4" text="4×" tooltip="4배속" />
+          </ui:VisualElement>
         </ui:VisualElement>
         <ui:Foldout name="game-menu" text="메뉴" value="false" class="inspector-section">
           <ui:Button name="save" text="저장" />
@@ -172,15 +221,19 @@
       <ui:Button name="debug-plus10" text="+10" />
       <ui:Button name="debug-plus100" text="+100" />
     </ui:VisualElement>
-    <ui:VisualElement name="orders-panel">
-      <ui:VisualElement class="tools"><ui:Label text="명령" class="orders-heading" /><ui:Button name="orders-close" text="×" /></ui:VisualElement>
-      <ui:ScrollView name="orders-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="orders-tiles" /></ui:ScrollView>
+    <ui:VisualElement name="orders-dock" picking-mode="Ignore">
+      <ui:VisualElement name="orders-panel">
+        <ui:ScrollView name="orders-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="orders-tiles" /></ui:ScrollView>
+      </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="selection-command-bar">
-      <ui:VisualElement name="resident-command-buttons" />
-      <ui:VisualElement name="facility-command-buttons">
-        <ui:Button name="facility-remove" text="철거" />
-        <ui:Button name="facility-cancel" text="건설 취소" />
+      <ui:VisualElement name="single-actions">
+        <ui:VisualElement name="resident-command-buttons" />
+        <ui:VisualElement name="facility-command-buttons">
+          <ui:Button name="facility-remove" text="철거" />
+          <ui:Button name="facility-upgrade" text="업그레이드" />
+          <ui:Button name="facility-cancel" text="건설 취소" />
+        </ui:VisualElement>
       </ui:VisualElement>
     </ui:VisualElement>
     <ui:ScrollView name="facility-controls" class="facility-controls" mode="Vertical" horizontal-scroller-visibility="Hidden">
@@ -189,8 +242,11 @@
         <ui:Label name="selection-name" enable-rich-text="false" />
         <ui:Label name="selection-summary" class="selection-summary" enable-rich-text="false" />
         </ui:VisualElement>
+        <ui:Label name="multi-title" text="선택 목록" class="selection-summary" />
         <ui:Button name="facility-close" text="×" />
       </ui:VisualElement>
+      <ui:VisualElement name="single-inspector">
+        <ui:Label name="selection-facts" enable-rich-text="false" class="inspection-facts" style="display: none;" />
       <ui:VisualElement class="inspector-actions">
       <ui:VisualElement name="character-orders" />
       <ui:VisualElement name="selection-actions" class="tools">
@@ -209,11 +265,15 @@
       <ui:Foldout name="construction-options" text="새 시설" value="true" class="inspector-section">
         <ui:VisualElement name="build-categories" />
         <ui:ScrollView name="build-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden"><ui:VisualElement name="build-tiles" /></ui:ScrollView>
+        <ui:VisualElement name="build-materials">
+          <ui:VisualElement name="build-frame-options" />
+          <ui:Label name="build-frame-summary" />
+        </ui:VisualElement>
         <ui:VisualElement class="tools">
           <ui:DropdownField name="facility-definition" class="facility-type sandbox-only" />
-          <ui:Button name="facility-rotate" text="방향: 오른쪽" />
-          <ui:Button name="facility-preview" text="배치 확인" />
-          <ui:Button name="facility-place" text="착공" />
+          <ui:Button name="facility-rotate" text="방향: 오른쪽" class="sandbox-only" />
+          <ui:Button name="facility-preview" text="배치 확인" class="sandbox-only" />
+          <ui:Button name="facility-place" text="착공" class="sandbox-only" />
         </ui:VisualElement>
       </ui:Foldout>
       <ui:VisualElement name="shelf-settings" class="tools">
@@ -268,17 +328,6 @@
           <ui:Label name="production-queue" class="status" />
         </ui:ScrollView>
       </ui:VisualElement>
-      <ui:VisualElement name="research-settings">
-        <ui:VisualElement class="tools">
-          <ui:DropdownField name="research-project" label="연구 과제" class="facility-type" />
-          <ui:Button name="facility-research-add" text="연구 예약" />
-          <ui:Button name="facility-research-earlier" text="앞으로" />
-          <ui:Button name="facility-research-later" text="뒤로" />
-          <ui:Button name="facility-research-remove" text="예약 취소" />
-        </ui:VisualElement>
-        <ui:Label name="research-status" class="status" />
-        <ui:Label name="research-queue" class="status" />
-      </ui:VisualElement>
       <ui:Foldout name="resident-sleep" text="잠자리 · 가족" value="false">
         <ui:Label name="resident-sleep-status" class="status" enable-rich-text="false" />
         <ui:VisualElement class="tools">
@@ -320,27 +369,31 @@
         <ui:Label name="raid-results" class="status" />
       </ui:VisualElement>
       <ui:Foldout name="body-inspector" text="건강" value="false">
-        <ui:VisualElement class="tools">
+        <ui:DropdownField name="medical-procedure" label="시술" class="facility-type" />
+        <ui:VisualElement name="health-summary">
+          <ui:VisualElement name="medical-targets">
+            <ui:Label name="medical-target-title" text="적용 부위" />
+            <ui:VisualElement name="medical-target-list" />
+          </ui:VisualElement>
           <ui:Label name="body-sex" class="status" />
           <ui:DropdownField name="body-part" label="부위" class="facility-type" />
-          <ui:Toggle name="medical-expanded" text="건강 · 의료" value="false" />
+          <ui:Label name="body-status" class="status" />
+          <ui:Label name="health-course" class="status" />
+          <ui:Toggle name="medical-expanded" text="의료" value="false" />
         </ui:VisualElement>
         <ui:VisualElement name="medical-panel" style="display: none;">
-          <ui:Label name="health-course" class="status" />
           <ui:VisualElement name="medical-controls">
             <ui:VisualElement class="tools">
-              <ui:DropdownField name="medical-procedure" label="처치" class="facility-type" />
               <ui:DropdownField name="medical-clinician" label="집도의" class="facility-type" />
               <ui:DropdownField name="medical-supply" label="자재 출처" class="facility-type" />
             </ui:VisualElement>
-            <ui:VisualElement class="tools">
+            <ui:VisualElement name="medical-actions" class="tools">
+              <ui:Label name="medical-progress" class="status" />
               <ui:Button name="facility-medical-start" text="처치 시작" />
               <ui:Button name="facility-medical-cancel" text="처치 중단" />
-              <ui:Label name="medical-progress" class="status" />
             </ui:VisualElement>
           </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label name="body-status" class="status" />
         <ui:Foldout name="debug-body-debug-tools" text="개발 도구" value="false" class="sandbox-only">
           <ui:VisualElement name="body-debug-tools" class="tools">
             <ui:FloatField name="body-amount" label="HP" value="25" class="facility-number" />
@@ -383,9 +436,7 @@
         </ui:Foldout>
       </ui:Foldout>
       <ui:Foldout name="resident-journal" text="기록 · 소문" value="false">
-        <ui:ScrollView class="resident-journal-scroll" mode="Vertical">
-          <ui:Label name="resident-journal-text" class="status" enable-rich-text="false" />
-        </ui:ScrollView>
+        <ui:VisualElement name="journal-columns" />
       </ui:Foldout>
       <ui:Foldout name="shop-operations" text="영업" value="false" class="inspector-section">
         <ui:VisualElement class="tools">
@@ -460,6 +511,7 @@
       <ui:Foldout name="selection-details" text="상세 정보" value="false" class="inspector-section sandbox-only">
         <ui:Label name="facility-details" class="status" />
       </ui:Foldout>
+      </ui:VisualElement>
     </ui:ScrollView>
     <ui:Label name="status" class="status" />
   </ui:VisualElement>

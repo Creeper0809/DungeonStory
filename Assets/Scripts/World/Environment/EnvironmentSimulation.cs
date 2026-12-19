@@ -266,10 +266,41 @@ namespace DungeonStory.World.Environment
 #endif
         public double GetPendingSeconds(string moduleId) => GetClock(moduleId).Pending;
 #endif
+        // Row-major views valid until the next environment change. Zero strength has no origin.
+        public long ReadDirectLight(out ReadOnlySpan<CellCoord> origins, out ReadOnlySpan<float> strengths)
+        {
+            if (inOperation || IsFaulted) throw new InvalidOperationException("Direct lighting is unavailable during an environment operation or fault.");
+            return ((LightingField)channels[EnvironmentChannels.Light]).ReadDirectLight(out origins, out strengths);
+        }
+
         public bool TrySample(CellCoord cell, out EnvironmentSample sample) => Query.TrySample(cell, out sample);
         //////////////////////////////
         // 내부 시뮬레이션 영역
         //////////////////////////////
+        // Resolve daylight before the initial exploration snapshot. Advancing the
+        // environment would also simulate gas, temperature and other timed fields.
+        public void InitializeLighting(EnvironmentStepInputs inputs)
+        {
+            using var operation = new Operation(this);
+            ValidateStepInputs(0, inputs, ref checkedExternalSources);
+            var light = (LightingField)channels[EnvironmentChannels.Light];
+            if (light.HasInputs) throw new InvalidOperationException("Lighting already initialized.");
+            light.Accumulate(0, inputs);
+            Revision++;
+        }
+
+        // Lighting is derived. Rebind current sources after restoration or a paused
+        // input edit without advancing module clocks, gases or temperature.
+        public void RefreshLighting(EnvironmentStepInputs inputs)
+        {
+            using var operation = new Operation(this);
+            ValidateStepInputs(0, inputs, ref checkedExternalSources);
+            var light = (LightingField)channels[EnvironmentChannels.Light];
+            light.Accumulate(0, inputs);
+            light.Step(0);
+            Revision++;
+        }
+
         public void ValidateStep(double gameDelta, EnvironmentStepInputs inputs)
         {
             using var operation = new Operation(this);

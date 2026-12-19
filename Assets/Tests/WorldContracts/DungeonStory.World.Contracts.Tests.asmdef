@@ -4,6 +4,7 @@
   "references": [
     "DungeonStory.World.GameStart",
     "DungeonStory.World.Expeditions",
+    "DungeonStory.World.Exploration",
     "DungeonStory.World.Trade",
     "DungeonStory.World.Production",
     "DungeonStory.World.Research",

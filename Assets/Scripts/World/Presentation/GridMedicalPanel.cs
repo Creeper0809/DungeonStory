@@ -28,9 +28,27 @@ namespace DungeonStory.World.Presentation
         private GridWorld boundWorld;
         private readonly GridWorldBehaviour host;
 
-        internal GridMedicalPanel(VisualElement toolbar, GridWorldBehaviour host)
+        private readonly DropdownField bodyPart;
+        private readonly VisualElement targets, targetList;
+        private readonly Label targetTitle;
+        private readonly Action refresh;
+        private readonly HashSet<string> eligible = new(StringComparer.Ordinal);
+        private readonly List<Button> targetButtons = new();
+        private string displayedPatient;
+        private bool procedureChanged;
+
+        internal bool IsOpen => expanded.value;
+        internal bool IsTarget(string slot) => expanded.value && eligible.Contains(slot);
+
+        internal GridMedicalPanel(VisualElement toolbar, GridWorldBehaviour host, Action refresh)
         {
             this.host = host;
+            this.refresh = refresh;
+            bodyPart = toolbar.Q<DropdownField>("body-part");
+            targets = toolbar.Q("medical-targets");
+            targetTitle = toolbar.Q<Label>("medical-target-title");
+            targetList = toolbar.Q("medical-target-list");
+            targets.style.display = DisplayStyle.None;
             panel = toolbar.Q("medical-panel");
             expanded = toolbar.Q<Toggle>("medical-expanded");
             procedure = toolbar.Q<DropdownField>("medical-procedure");
@@ -40,8 +58,13 @@ namespace DungeonStory.World.Presentation
             progress = toolbar.Q<Label>("medical-progress");
             start = toolbar.Q<Button>("facility-medical-start");
             cancel = toolbar.Q<Button>("facility-medical-cancel");
+            HudIcons.Apply(start, "medical", true, 16);
+            HudIcons.Apply(cancel, "cancel", true, 14);
             controls = toolbar.Q("medical-controls");
             controls.Insert(1, tissueControls);
+            procedure.style.display = DisplayStyle.None;
+            expanded.RegisterValueChangedCallback(OnExpanded);
+            procedure.RegisterValueChangedCallback(OnProcedure);
             procedure.formatListItemCallback = ProcedureLabel;
             procedure.formatSelectedValueCallback = ProcedureLabel;
             clinician.formatListItemCallback = clinician.formatSelectedValueCallback = id => GridDisplayNames.Character(host.World, id);
@@ -50,6 +73,10 @@ namespace DungeonStory.World.Presentation
 
         internal void Unbind()
         {
+            expanded.UnregisterValueChangedCallback(OnExpanded);
+            procedure.UnregisterValueChangedCallback(OnProcedure);
+            tissueControls.RemoveFromHierarchy();
+            targetList.Clear();
             procedure.formatListItemCallback = null;
             procedure.formatSelectedValueCallback = null;
             clinician.formatListItemCallback = clinician.formatSelectedValueCallback = null;
@@ -64,13 +91,54 @@ namespace DungeonStory.World.Presentation
             tissueProcedure = tissuePatient = tissueSlot = null;
         }
 
-        private string ProcedureLabel(string id) =>
-            id != null && labels.TryGetValue(id, out var label) ? label : "처치 선택";
+        private void OnExpanded(ChangeEvent<bool> evt) => refresh();
 
-        internal void Refresh(GridWorld world, string patient, string slot, bool acceptsOrders)
+        private void OnProcedure(ChangeEvent<string> evt)
         {
-            panel.style.display = expanded.value ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!expanded.value) return;
+            procedureChanged = true;
+            refresh();
+        }
+
+        private string ProcedureLabel(string id) =>
+            id != null && labels.TryGetValue(id, out var label) ? label : "시술 선택";
+
+        internal void Refresh(GridWorld world, string patient, bool acceptsOrders)
+        {
+            panel.parent.EnableInClassList("medical-open", expanded.value);
+            panel.style.display = course.style.display = expanded.value ? DisplayStyle.Flex : DisplayStyle.None;
+            procedure.style.display = expanded.value && acceptsOrders ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!expanded.value)
+            {
+                targets.style.display = DisplayStyle.None;
+                eligible.Clear();
+                if (string.IsNullOrEmpty(bodyPart.value) && bodyPart.choices.Count > 0)
+                    bodyPart.SetValueWithoutNotify(bodyPart.choices[0]);
+                return;
+            }
+            if (boundWorld != world)
+            {
+                boundWorld = world;
+                displayedPatient = null;
+                labels.Clear();
+                choices.Clear();
+                choices.Add(string.Empty);
+                foreach (var spec in world.Medicine.Procedures)
+                {
+                    labels.Add(spec.Id, spec.Label);
+                    choices.Add(spec.Id);
+                }
+                ApplyChoices(procedure);
+            }
+            if (displayedPatient != patient)
+            {
+                displayedPatient = patient;
+                procedure.SetValueWithoutNotify(string.Empty);
+                procedureChanged = false;
+            }
+            controls.style.display = acceptsOrders ? DisplayStyle.Flex : DisplayStyle.None;
+            if (acceptsOrders) RefreshControls(world, patient);
+            else { eligible.Clear(); targets.style.display = DisplayStyle.None; }
+            var slot = bodyPart.value;
             var body = world.Bodies;
             var info = new StringBuilder();
             if (body.TryReadAge(patient, out var age))
@@ -117,7 +185,7 @@ namespace DungeonStory.World.Presentation
                 info.Append(condition.Label).Append(condition.Active ? " · 발현" : " · 경과 관찰");
                 if (body.TryReadPart(patient, condition.SourceSlot, out var affected)) info.Append(" (").Append(affected.Label).Append(')');
             }
-            if (body.TryReadPart(patient, slot, out var part))
+            if (!string.IsNullOrEmpty(slot) && body.TryReadPart(patient, slot, out var part))
             {
                 if (part.ImplantId != null) info.Append("   |   장착 · ").Append(part.ImplantLabel);
                 if (part.Dressed) info.Append("   |   붕대");
@@ -139,21 +207,10 @@ namespace DungeonStory.World.Presentation
                 if (rescue.BedId != null) info.Append(" · ").Append(GridDisplayNames.Place(host, rescue.BedId));
             }
             course.text = info.ToString();
-            controls.style.display = acceptsOrders ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!acceptsOrders) return;
+        }
 
-            if (boundWorld != world)
-            {
-                boundWorld = world;
-                choices.Clear();
-                labels.Clear();
-                foreach (var spec in world.Medicine.Procedures)
-                {
-                    labels.Add(spec.Id, spec.Label);
-                    choices.Add(spec.Id);
-                }
-                ApplyChoices(procedure);
-            }
+        private void RefreshControls(GridWorld world, string patient)
+        {
             bool requestsCare = world.Construction.Workforce.TryReadWorker(patient, out _) || world.Captivity.TryRead(patient, out _);
             clinician.style.display = requestsCare ? DisplayStyle.None : DisplayStyle.Flex;
             start.text = requestsCare ? "처치 요청" : "처치 시작";
@@ -175,22 +232,68 @@ namespace DungeonStory.World.Presentation
             }
             bool busy = world.Medicine.TryRead(patient, out var active);
             bool requested = world.Medicine.HasRequest(patient);
-            RefreshTissues(world, patient, slot, requestsCare && !busy && !requested);
-            string reason;
-            bool canStart = requestsCare
-                ? world.Medicine.CanRequest(procedure.value, patient, slot, out reason, tissueSelections)
-                : world.Medicine.CanStart(procedure.value, clinician.value, patient, slot,
-                    material == null ? null : supply.value, out reason);
+            bool choosing = !busy && !requested && !string.IsNullOrEmpty(procedure.value);
+            procedure.SetEnabled(!busy && !requested);
+            eligible.Clear();
+            int shown = 0;
+            if (choosing)
+            {
+                // Use the same stage and tissue rules as the command. A specific donor is chosen after the site.
+                foreach (string id in bodyPart.choices)
+                {
+                    bool allowed = requestsCare
+                        ? world.Medicine.CanRequest(procedure.value, patient, id, out _)
+                        : world.Medicine.CanStart(procedure.value, clinician.value, patient, id,
+                            material == null ? null : supply.value, out _);
+                    if (!allowed || !world.Bodies.TryReadPart(patient, id, out var part)) continue;
+                    eligible.Add(id);
+                    if (shown == targetButtons.Count)
+                    {
+                        var button = new Button();
+                        button.AddToClassList("hud-owned");
+                        button.clicked += () =>
+                        {
+                            if (button.userData is string slotId && IsTarget(slotId)) bodyPart.value = slotId;
+                        };
+                        targetList.Add(button);
+                        targetButtons.Add(button);
+                    }
+                    var target = targetButtons[shown++];
+                    target.userData = id;
+                    target.name = "medical-target-" + id;
+                    target.text = part.Label;
+                    target.style.display = DisplayStyle.Flex;
+                    target.EnableInClassList("target-selected", bodyPart.value == id);
+                }
+            }
+            for (int i = shown; i < targetButtons.Count; i++)
+            {
+                targetButtons[i].style.display = DisplayStyle.None;
+                targetButtons[i].name = string.Empty;
+                targetButtons[i].userData = null;
+            }
+            targets.style.display = DisplayStyle.Flex;
+            targetTitle.text = !choosing ? "부위 정보" : shown == 0 ? "적용 부위 없음" : "적용 부위";
+            if (procedureChanged && choosing && !eligible.Contains(bodyPart.value))
+                bodyPart.SetValueWithoutNotify(string.Empty);
+            procedureChanged = false;
+            string slot = bodyPart.value;
+            bool valid = eligible.Contains(slot);
+            RefreshTissues(world, patient, slot, requestsCare && valid);
+            string reason = string.Empty;
+            bool canStart = valid && (!requestsCare ||
+                world.Medicine.CanRequest(procedure.value, patient, slot, out reason, tissueSelections));
             start.SetEnabled(canStart);
             cancel.SetEnabled(busy || requested);
             progress.text = busy ? $"{active.Label} · {GridDisplayNames.Character(world, active.ClinicianId)} · {active.Progress:P0}" :
-                requested || canStart ? string.Empty : reason;
+                requested ? "처치 대기 중" : !choosing ? string.Empty :
+                !valid && !string.IsNullOrEmpty(slot) ? "적용할 수 없는 부위" : reason;
         }
 
         private void RefreshTissues(GridWorld world, string patient, string slot, bool visible)
         {
             tissueControls.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!visible) return;
+            if (!visible) { tissueSelections.Clear(); return; }
             if (tissueProcedure != procedure.value || tissuePatient != patient || tissueSlot != slot)
             {
                 tissueControls.Clear(); tissueFields.Clear();
@@ -249,9 +352,10 @@ namespace DungeonStory.World.Presentation
         {
             if (command == "facility-medical-cancel")
                 return world.Medicine.TryCancel(patient) ? string.Empty : "진행 중인 처치가 없습니다.";
+            if (string.IsNullOrEmpty(procedure.value) || string.IsNullOrEmpty(slot)) return "시술과 부위를 선택하세요.";
             if (world.Construction.Workforce.TryReadWorker(patient, out _) || world.Captivity.TryRead(patient, out _))
             {
-                ReadTissueSelection();
+                if (tissueControls.style.display.value == DisplayStyle.Flex) ReadTissueSelection();
                 return world.Medicine.TryRequest(procedure.value, patient, slot, out string requestReason, tissueSelections) ? string.Empty : requestReason;
             }
             string source = supply.style.display.value == DisplayStyle.None ? null : supply.value;

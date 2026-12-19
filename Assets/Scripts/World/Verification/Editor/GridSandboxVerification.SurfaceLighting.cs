@@ -74,6 +74,13 @@ namespace DungeonStory.World.Editor
             {
                 uiTarget = overlay; capturedPanel.targetTexture = overlay;
                 camera.targetTexture = scene; camera.aspect = imageWidth / (float)imageHeight;
+                if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_SHADOW_READABILITY") == "1")
+                {
+                    var proof = CaptureShadowReadability(world, camera, pixels, path => Capture(path), metalActor, clothActor);
+                    try { while (proof.MoveNext()) yield return proof.Current; }
+                    finally { (proof as IDisposable)?.Dispose(); }
+                    yield break;
+                }
                 if(carriedArt)
                 {
                     var proof=CaptureCarriedGoods(world,camera,path=>Capture(path),metalActor);

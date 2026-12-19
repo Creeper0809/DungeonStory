@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a773526f85464ab4955c217377b3c4ac, type: 3}
   m_Name: Loose iron ore distribution
   m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Authoring.UndergroundHarvestProfileSO
-  source: {fileID: 11400000, guid: 66c8330338b2a0a458afaf67757d7663, type: 2}
+  source: {fileID: 11400000, guid: dfd3c90adb2cca14ab214ce4e5629e1e, type: 2}
+  veinSite: {fileID: 11400000, guid: 93b6e7039cb30654686f54161813fd66, type: 2}
+  minimumVeinSize: 3
   unitsPerNode: 8
   maximumClusters: 5
-  nodesPerCluster: 2
-  clusterRadius: 2
+  nodesPerCluster: 6
+  clusterRadius: 3

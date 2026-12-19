@@ -43,8 +43,17 @@ namespace DungeonStory.World.Content
         }
         [SerializeField, Min(.01f)] private float groundHeight = 1;
         [SerializeField] private GroundTreeVariant[] groundTreeVariants = Array.Empty<GroundTreeVariant>();
+        [SerializeField, Tooltip("Optional transparent mineral/ore vein overlay sprites (64x64) composited over soil or rock when excavatesTerrain is enabled.")]
+        private Sprite[] embeddedVeinSprites = Array.Empty<Sprite>();
         [SerializeField, Min(1)] private float groundPixelsPerCell = 64;
         public int GroundTreeVariantCount => groundTreeVariants?.Length ?? 0;
+        public int EmbeddedVeinVariantCount => embeddedVeinSprites?.Length ?? 0;
+        public Sprite ReadEmbeddedVeinSprite(int index)
+        {
+            var sprite = embeddedVeinSprites[index];
+            if (!sprite) throw new InvalidOperationException($"Missing embedded vein sprite {index} on {name}.");
+            return sprite;
+        }
         public float GroundPixelsPerCell => groundPixelsPerCell;
         public GroundTreeVariant ReadGroundTreeVariant(int index)
         {
@@ -62,5 +71,24 @@ namespace DungeonStory.World.Content
         public Sprite GroundSprite => groundSprite;
         public int CargoUnitsAtFull => Mathf.Max(1, cargoUnitsAtFull);
         public float GroundHeight => groundHeight;
+        public float GroundWidthCells =>
+            groundTreeVariants != null && groundTreeVariants.Length > 0 ? 1f :
+            groundSprite && groundSprite.rect.height > 0f ? groundHeight * groundSprite.rect.width / groundSprite.rect.height : 1f;
+        /// <summary>Integer grid cell width occupied by a standing surface prop (1, 2, 3, 4...).</summary>
+        public int GroundSpanCells
+        {
+            get
+            {
+                float width = GroundWidthCells;
+                return width <= 1.20f ? 1 : Mathf.Max(1, Mathf.CeilToInt(width - 0.125f));
+            }
+        }
+        /// <summary>Extra grid cells occupied to the left of the anchor cell.</summary>
+        public int GroundLeftClearanceCells => (GroundSpanCells - 1) / 2;
+        /// <summary>Extra grid cells occupied to the right of the anchor cell.</summary>
+        public int GroundRightClearanceCells => GroundSpanCells / 2;
+        /// <summary>Horizontal sprite center offset from anchor cell X (0.5 for odd spans 1/3, 1.0 for even spans 2/4).</summary>
+        public float GroundCenterOffsetX => 0.5f + (GroundRightClearanceCells - GroundLeftClearanceCells) * 0.5f;
+        public int GroundSideClearanceCells => Math.Max(GroundLeftClearanceCells, GroundRightClearanceCells);
     }
 }

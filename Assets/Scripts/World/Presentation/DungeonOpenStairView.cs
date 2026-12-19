@@ -7,9 +7,8 @@ using UnityEngine;
 
 namespace DungeonStory.World.Presentation
 {
-    // Renders every TraversalKind.Stairs link as a continuous, floor-height-independent open wooden staircase
-    // directly from lower landing A to upper landing B. Palette and surface shade sit cleanly between
-    // recessed backwall (0.68) and foreground furniture/characters (1.0) so stairs blend naturally into rooms.
+    // Ordinary stair links retain their architectural timber shape. Installed links use
+    // their actual direction to distinguish a descending rope from a climbing ladder.
     internal sealed class DungeonOpenStairView : IDisposable
     {
         private readonly GameObject root;
@@ -35,6 +34,9 @@ namespace DungeonStory.World.Presentation
         private static readonly Color32 RailTop     = new(98, 62, 36, 255);
         private static readonly Color32 PostMid     = new(56, 33, 19, 255);
         private static readonly Color32 IronRivet   = new(52, 56, 64, 255);
+        private static readonly Color32 RopeShade   = new(91, 62, 30, 255);
+        private static readonly Color32 RopeMid     = new(184, 140, 75, 255);
+        private static readonly Color32 RopeLight   = new(232, 200, 136, 255);
 
         internal DungeonOpenStairView(Transform parent, WorldSiteArtSO art, float cellWidth, float cellHeight)
         {
@@ -86,7 +88,12 @@ namespace DungeonStory.World.Presentation
                 if (dyCells < 0.25f) continue;
 
                 float dxCells = upper.X - lower.X;
-                if (Mathf.Abs(dxCells) < 0.05f)
+                if (link.InstalledItem != null)
+                {
+                    if (link.To.Y < link.From.Y) EmitInstalledRope(a, b, px);
+                    else EmitInstalledLadder(a, b, dyCells, px);
+                }
+                else if (Mathf.Abs(dxCells) < 0.05f)
                     EmitVerticalStair(a, b, dyCells, px);
                 else if (dyCells <= 1.05f && Mathf.Abs(dxCells) <= 1.05f)
                     EmitSplitLevelStep(lower, upper, walkOffsetY, px);
@@ -100,6 +107,71 @@ namespace DungeonStory.World.Presentation
             mesh.SetColors(colors);
             mesh.SetTriangles(indices, 0, true);
             mesh.RecalculateBounds();
+        }
+
+        private void EmitInstalledRope(Vector2 lower, Vector2 upper, float px)
+        {
+            // A small deterministic bow and alternating fibre cuts keep the single rope
+            // legible at the same pixel scale as the surrounding timber. No animation state.
+            int strands = Mathf.Max(1, Mathf.CeilToInt((upper.y - lower.y) / (3f * px)));
+            Vector2 previous = upper;
+            for (int i = 1; i <= strands; i++)
+            {
+                float t = i / (float)strands;
+                var point = Vector2.Lerp(upper, lower, t);
+                point.x = Mathf.Round((point.x + Mathf.Sin(t * Mathf.PI) * 2f * px) / px) * px;
+                float x0 = Mathf.Min(previous.x, point.x), x1 = Mathf.Max(previous.x, point.x);
+                AddRect(x0 - 3f * px, point.y, x1 + 3f * px, previous.y, RopeShade);
+                AddRect(x0 - 2f * px, point.y, x1 + 2f * px, previous.y, RopeMid);
+                float fibreX = point.x + (i % 3 - 1) * px;
+                AddRect(fibreX - px, point.y, fibreX, previous.y, RopeLight);
+                previous = point;
+            }
+
+            int knots = Mathf.Max(1, Mathf.FloorToInt((upper.y - lower.y) / (cellH * .30f)));
+            for (int i = 0; i <= knots; i++)
+            {
+                float t = i / (float)(knots + 1);
+                var knot = Vector2.Lerp(upper, lower, t);
+                knot.x = Mathf.Round((knot.x + Mathf.Sin(t * Mathf.PI) * 2f * px) / px) * px;
+                knot.y = Mathf.Round(knot.y / px) * px;
+                AddRect(knot.x - 4f * px, knot.y - 3f * px, knot.x + 4f * px, knot.y + 2f * px, RopeShade);
+                AddRect(knot.x - 3f * px, knot.y - 2f * px, knot.x + 3f * px, knot.y + px, RopeMid);
+                AddRect(knot.x - 3f * px, knot.y, knot.x + 2f * px, knot.y + px, RopeLight);
+                AddRect(knot.x, knot.y - 2f * px, knot.x + 3f * px, knot.y - px, RopeShade);
+            }
+
+            // Short bound tail at the upper landing, visibly separate from a ladder rail.
+            AddRect(upper.x + 2f * px, upper.y - 9f * px, upper.x + 4f * px, upper.y - 2f * px, RopeShade);
+            AddRect(upper.x + 2f * px, upper.y - 8f * px, upper.x + 3f * px, upper.y - 2f * px, RopeLight);
+        }
+
+        private void EmitInstalledLadder(Vector2 lower, Vector2 upper, float dyCells, float px)
+        {
+            float halfW = .25f * cellW;
+            var top = upper + Vector2.up * (4f * px);
+            if (Mathf.Abs(top.x - lower.x) < px)
+            {
+                AddWoodPost(lower.x - halfW, lower.y, top.y, 4f * px, px);
+                AddWoodPost(lower.x + halfW, lower.y, top.y, 4f * px, px);
+            }
+            else
+            {
+                AddAngledBeam(lower - Vector2.right * halfW, top - Vector2.right * halfW, 4f * px, px, PostMid, RailTop, DeepWood);
+                AddAngledBeam(lower + Vector2.right * halfW, top + Vector2.right * halfW, 4f * px, px, PostMid, RailTop, DeepWood);
+            }
+            int rungs = Mathf.Max(3, Mathf.RoundToInt(dyCells * 4f));
+            for (int i = 0; i < rungs; i++)
+            {
+                var rung = Vector2.Lerp(lower, upper, (i + .5f) / rungs);
+                float y = Mathf.Round(rung.y / px) * px;
+                float x = Mathf.Round(rung.x / px) * px;
+                AddRect(x - halfW, y - 2f * px, x + halfW, y + 2f * px, Outline);
+                AddRect(x - halfW, y - px, x + halfW, y + px, TreadFront);
+                AddRect(x - halfW, y, x + halfW, y + px, TreadTop);
+                AddRect(x - halfW, y - px, x - halfW + 2f * px, y + px, IronRivet);
+                AddRect(x + halfW - 2f * px, y - px, x + halfW, y + px, IronRivet);
+            }
         }
 
         private void EmitDiagonalStair(Vector2 a, Vector2 b, float dyCells, float dxCells, float px)

@@ -61,7 +61,7 @@ namespace DungeonStory.World.Editor
             int frame = 0;
             try
             {
-                foreach (var (world, moment, project) in ResearchCase.Frames(QueueFromPanel, () => SelectTool("facility-research-remove", false)))
+                foreach (var (world, moment, project) in ResearchCase.Frames(QueueFromPanel, () => SelectTool("research-remove", false)))
                 {
                     if (!ReferenceEquals(world, host.World))
                     {
@@ -79,24 +79,23 @@ namespace DungeonStory.World.Editor
                     }
                     yield return null;
                     var panel = controls.Q("research-settings");
+                    if (panel.resolvedStyle.display == DisplayStyle.None)
+                    {
+                        SelectTool("research-open", false);
+                        foreach (var frameWait in DemoRunFrames(4)) yield return frameWait;
+                    }
                     Assert.That(panel.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-                    var choices = panel.Q<DropdownField>("research-project");
-                    Assert.That(choices.choices, Does.Contain(project));
-                    choices.value = project;
+                    SelectStudy(controls, project);
                     yield return null;
                     if (moment == "locked")
                     {
-                        choices.value = ResearchCase.Defense;
+                        SelectStudy(controls, ResearchCase.Defense);
                         yield return null;
-                        var add = panel.Q<Button>("facility-research-add");
-                        if (add.enabledSelf)
-                        {
-                            SelectTool(add.name, false);
-                            Assert.That(controls.Q<Label>("status").text, Does.Contain("선행"));
-                        }
+                        Assert.That(panel.Q<Button>("research-add").enabledSelf, Is.False);
+                        Assert.That(panel.Q<Label>("research-requires").text, Does.Contain("선행"));
                         Assert.That(world.Research.TryRead(ResearchCase.Defense, out var blocked), Is.True);
                         Assert.That(blocked.IsQueued, Is.False);
-                        choices.value = ResearchCase.Medicine;
+                        SelectStudy(controls, ResearchCase.Medicine);
                         yield return null;
                     }
                     Assert.That(world.Research.TryRead(project, out var research), Is.True);
@@ -106,7 +105,7 @@ namespace DungeonStory.World.Editor
                         research.IsActive ? "연구 중" : research.ResearcherId != null ? "연구대로 이동 중" :
                         research.IsQueued ? "연구원 대기" : "미예약";
                     bool InspectorCaughtUp() => description.text.StartsWith(phaseText) && description.text.Contains(amount) &&
-                        (research.ResearcherId == null || description.text.Contains(research.ResearcherId));
+                        (research.ResearcherId == null || description.text.Contains(world.CharacterDisplayName(research.ResearcherId)));
                     double deadline = Time.realtimeSinceStartupAsDouble + 3;
                     while (!InspectorCaughtUp() && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
                     Assert.That(InspectorCaughtUp(), Is.True, $"Expected {phaseText} {amount}, saw {description.text}");
@@ -147,7 +146,7 @@ namespace DungeonStory.World.Editor
                         Number(bench.Progress), Number(build.WorkDone), Number(build.Id == null ? 0 : build.WorkRequired), built, status, actorX, actorY));
                     if (moment == "crafted")
                     {
-                        choices.value = ResearchCase.Defense;
+                        SelectStudy(controls, ResearchCase.Defense);
                         yield return null;
                     }
                 }
@@ -158,8 +157,8 @@ namespace DungeonStory.World.Editor
             static string Number(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
             void QueueFromPanel(string project)
             {
-                controls.Q<DropdownField>("research-project").value = project;
-                var add = controls.Q<Button>("facility-research-add");
+                SelectStudy(controls, project);
+                var add = controls.Q<Button>("research-add");
                 Assert.That(add.enabledSelf, Is.True, project);
                 SelectTool(add.name, false);
             }

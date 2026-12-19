@@ -35,7 +35,7 @@ namespace DungeonStory.World.Editor
                 }
                 AssetDatabase.CreateAsset(source, Folder + "/Wild cave mushroom.asset");
             }
-            var definition = source.Create(value => value.Id, value => value.Id);
+            var definition = source.Create(value => value.Id, value => value.Id, value => value.Id);
             if (definition.Item != item.Id || definition.ExcavatesTerrain)
                 throw new InvalidOperationException("Wild mushroom source has conflicting authored output.");
             var profile = AssetDatabase.LoadAssetAtPath<UndergroundHarvestProfileSO>(Folder + "/Wild cave mushroom distribution.asset");

@@ -14,7 +14,7 @@ namespace DungeonStory.World.Presentation
     // Owns authored building geometry, its cached pixel slices, and door presentation.
     internal sealed class DungeonBuildingBoundaryView : IDisposable
     {
-        private readonly Matrix4x4 floorTransform, wallTransform;
+        private readonly Matrix4x4 floorTransform, roofTransform, wallTransform;
         private readonly Matrix4x4 closedDoorTransform, openDoorTransform;
         private readonly Vector2 doorOverlapSize;
         private readonly int doorNeighbourColumns;
@@ -79,6 +79,8 @@ namespace DungeonStory.World.Presentation
                 wallMaterial.SetFloat("_WallSurface", 1);
                 wallpaperMaterial = new Material(lightingShader) { name = "Recessed interior walls" };
                 wallpaperMaterial.SetFloat("_SurfaceShade", art.WallpaperLightScale);
+                wallpaperMaterial.SetFloat("_StencilRef", 1f);
+                wallpaperMaterial.SetFloat("_StencilComp", (float)UnityEngine.Rendering.CompareFunction.NotEqual);
                 hallway = map("Hallway", 0, 64, TilemapRenderer.Mode.SRPBatch);
                 hallway.GetComponent<TilemapRenderer>().sharedMaterial = wallpaperMaterial;
                 hallway.transform.SetAsFirstSibling();
@@ -154,21 +156,24 @@ namespace DungeonStory.World.Presentation
                 doorNeighbourColumns = Math.Min(grid.Width, Mathf.CeilToInt(doorOverlapSize.x / tileWidth));
                 // The same six-pixel beam caps a floor or a roof. Adjacent beams share the same top plane.
                 float squareHeight = tileWidth / tileHeight;
-                floorTransform = TileTransform(art.Floor, .5f, -.5f * squareHeight, 1, squareHeight);
+                floorTransform = roofTransform = TileTransform(art.Floor, .5f, -.5f * squareHeight, 1, squareHeight);
                 wallTransform = TileTransform(art.Wall, 0, .5f, tileHeight / tileWidth, 1);
                 if (art.NativePixelsPerCell > 0)
                 {
                     float floorHeight = art.Floor.sprite.rect.height / art.NativePixelsPerCell * squareHeight;
-                    floorTransform = TileTransform(art.Floor,.5f,-floorHeight*.5f,1,floorHeight);
+                    float floorInset = art.FloorTopInset * squareHeight;
+                    roofTransform = TileTransform(art.Floor,.5f,-floorHeight*.5f,1,floorHeight);
+                    floorTransform = TileTransform(art.Floor,.5f,-floorInset-floorHeight*.5f,1,floorHeight);
                     wallTransform = TileTransform(art.Wall,0,TilesPerFloor*.5f,art.Wall.sprite.rect.width/art.NativePixelsPerCell,TilesPerFloor);
                     if (art.SurfaceDepthPixels > 0)
                     {
                         var footRect = art.Wall.sprite.rect;
+                        int footPixels = Math.Min(Mathf.RoundToInt(footRect.height), art.SurfaceDepthPixels + art.FloorTopInsetPixels);
                         if (art.SurfaceDepthPixels > footRect.height)
                             throw new InvalidOperationException("Surface depth exceeds the wall artwork height.");
-                        footRect.height = art.SurfaceDepthPixels;
+                        footRect.height = footPixels;
                         wallFoot = SliceTile(art.Wall, footRect);
-                        float depth = art.SurfaceDepth * squareHeight;
+                        float depth = (footPixels / art.NativePixelsPerCell) * squareHeight;
                         wallFootTransform = TileTransform(wallFoot, 0, -depth * .5f,
                             footRect.width / art.NativePixelsPerCell, depth);
                     }
@@ -338,7 +343,13 @@ namespace DungeonStory.World.Presentation
 
         private void DrawHall(int x, int y, int span, int rows, List<TileChangeData> initial, bool aboveGround)
         {
-            int sourceRows = Mathf.RoundToInt(art.WallpaperColumn(x, aboveGround).rect.height);
+            var col = art.WallpaperColumn(x, aboveGround);
+            int sourceRows = Mathf.RoundToInt(col.rect.height);
+            int floorDrop = art.FloorTopInset > 0
+                ? Math.Min(sourceRows, Mathf.RoundToInt(art.FloorTopInset * col.rect.width))
+                : 0;
+            if (floorDrop > 0)
+                PaintHall(x, y, span, -floorDrop, floorDrop, HallSlice(x, span, 0, floorDrop, aboveGround), initial, -1, aboveGround);
             if (rows == sourceRows)
             {
                 PaintHall(x, y, span, 0, rows, HallSlice(x, span, 0, rows, aboveGround), initial, 0, aboveGround);
@@ -536,17 +547,18 @@ namespace DungeonStory.World.Presentation
             if (isRoof) DrawRoofShingles(key, left, right);
             else ClearRoofShingles(key);
             if (left+right == 0 || stairOpenings.Contains(new BoundaryCoord(x,y,BoundaryAxis.Horizontal)))
-            { SubmitSurface(Change(key,art.Floor,floorTransform),pending); return; }
+            { SubmitSurface(Change(key,art.Floor,isRoof ? roofTransform : floorTransform),pending); return; }
             var source = art.Floor.sprite.rect;
             int split = Mathf.FloorToInt(source.width*.5f), extension=left+right;
+            float topInset = isRoof ? 0 : art.FloorTopInset * tileWidth / tileHeight;
             // Keep both authored end faces intact. Repeat a short central strip at native
             // pixel size so the slab covers the outer wall faces without stretching its art.
-            DrawSurfacePiece(key,0,split,-left,pending);
-            DrawSurfacePiece(key+new Vector3Int(0,0,1),Mathf.FloorToInt((source.width-extension)*.5f),extension,split-left,pending);
-            DrawSurfacePiece(key+new Vector3Int(0,0,2),split,(int)source.width-split,split+right,pending);
+            DrawSurfacePiece(key,0,split,-left,topInset,pending);
+            DrawSurfacePiece(key+new Vector3Int(0,0,1),Mathf.FloorToInt((source.width-extension)*.5f),extension,split-left,topInset,pending);
+            DrawSurfacePiece(key+new Vector3Int(0,0,2),split,(int)source.width-split,split+right,topInset,pending);
         }
 
-        private void DrawSurfacePiece(Vector3Int key, int sourceX, int width, int destinationX, List<TileChangeData> pending)
+        private void DrawSurfacePiece(Vector3Int key, int sourceX, int width, int destinationX, float topInset, List<TileChangeData> pending)
         {
             var source=art.Floor.sprite.rect;
             var rect=new Rect(source.x+sourceX,source.y,width,source.height);
@@ -554,7 +566,7 @@ namespace DungeonStory.World.Presentation
             { tile=SliceTile(art.Floor,rect);surfaceEndSlices.Add(rect,tile); }
             float height=source.height/art.NativePixelsPerCell*tileWidth/tileHeight;
             SubmitSurface(Change(key,tile,TileTransform(tile,(destinationX+width*.5f)/art.NativePixelsPerCell,
-                -height*.5f,width/art.NativePixelsPerCell,height)),pending);
+                -topInset-height*.5f,width/art.NativePixelsPerCell,height)),pending);
         }
 
         private void ClearRoofShingles(Vector3Int key)

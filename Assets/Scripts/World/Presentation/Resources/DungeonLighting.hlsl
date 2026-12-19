@@ -11,6 +11,7 @@ float4x4 _DungeonWorldToCell;
 float4 _DungeonLightSize;
 float4 _DungeonDarkTint, _DungeonWarmTint, _DungeonOutsideTint;
 float _DungeonLightEnabled;
+TEXTURE2D(_DungeonDirectLight);
 TEXTURE2D(_DungeonFlameField);
 float4 _DungeonFlameRhythm;
 float _DungeonFlameEnabled;
@@ -133,14 +134,39 @@ float DungeonSkySample(float2 p, float anchorOffset)
 
 float DungeonSkyVisibility(float2 p)
 {
-    // Soft penumbra across roof/doorway edges so diffused sky light mixes naturally instead of
-    // slicing characters with a 1-pixel vertical shadow line.
-    const float spread = 0.42;
-    return (DungeonSkySample(p, -spread)
-          + DungeonSkySample(p, -spread * 0.5) * 2.0
-          + DungeonSkySample(p, 0.0) * 3.0
-          + DungeonSkySample(p, spread * 0.5) * 2.0
-          + DungeonSkySample(p, spread)) * (1.0 / 9.0);
+    // Narrow contact core and a softer outer penumbra, in world space.
+    float core = DungeonSkySample(p, 0) * 4;
+    [unroll] for (int i=1; i<=3; ++i)
+    {
+        float offset = i * (0.06 + .023*i);
+        core += (DungeonSkySample(p,-offset) + DungeonSkySample(p,offset)) * (4-i);
+    }
+    return core / 16;
+}
+
+// xy points to the dominant direct source. Diffuse illumination alone casts no silhouette.
+float DungeonLampShadow(float directStrength)
+{
+    return .6 * smoothstep(.01,.65,directStrength);
+}
+
+float3 DungeonCastLight(float2 foot, out float2 lampCell)
+{
+    lampCell = -1;
+    if (_DungeonLightEnabled < .5 || any(foot < 0) || any(foot >= _DungeonLightSize.xy)) return 0;
+    int2 cell = (int2)floor(foot);
+    float4 room = LOAD_TEXTURE2D(_DungeonLightField,cell);
+    if (room.a < .5) return 0;
+    float sky = _DungeonSkyDirection.w * (1-room.g) * DungeonSkyVisibility(foot + float2(0,.15));
+    float3 lamp = LOAD_TEXTURE2D(_DungeonDirectLight,cell).xyz;
+    float local = DungeonLampShadow(lamp.z);
+    if (local > sky)
+    {
+        lampCell = cell + lamp.xy;
+        float2 delta = lamp.xy + float2(.5,.85) - frac(foot);
+        return float3(delta * rsqrt(max(.001,dot(delta,delta))), local);
+    }
+    return float3(_DungeonSkyDirection.xy,sky);
 }
 
 half3 DungeonSkyShade(half3 color, float2 p)
@@ -210,46 +236,34 @@ half3 DungeonLightAtCell(half3 color, float2 p, out float4 response)
     }
     return lerp(DungeonSkyShade(result,skyPoint), result, warm);
 }
-// Pure GPU architectural ambient occlusion from the boundary bits already packed in _DungeonLightField.b.
-// Bit 1=Left wall, 2=Right wall, 4=Floor below, 8=Ceiling/Roof above. Zero CPU cost, zero extra samples.
+// Recess the wall art near structural edges and natural cave faces. Only the decoration
+// receives this shade. Game light, traversal and discovery use the original room geometry.
 half DungeonRoomAO(float2 p, out float indoorMask, out float lightLevel)
 {
-    indoorMask = 0;
-    lightLevel = 0;
-    if (_DungeonLightEnabled < .5) return 1;
-    if (any(p < 0) || any(p >= _DungeonLightSize.xy)) return 1;
-    int2 cell = (int2)floor(p);
-    float4 center = LOAD_TEXTURE2D(_DungeonLightField, cell);
-    if (center.a < .5) return 1;
-    indoorMask = center.g;
-    lightLevel = center.r;
-    if (indoorMask < .05) return 1;
-    uint edges = (uint)round(center.b * 255);
-    float2 f = p - cell;
-    // Pixel-quantized soft steps (at 16 steps/cell) so AO harmonizes with pixel art rather than looking smooth-3D.
-    float2 fq = floor(f * 16.0) / 16.0;
-    half ao = 1;
-    // Ceiling beam overhang shadow (top of cell when bounded above)
-    if ((edges & 8u) != 0u) ao *= 1 - .38h * smoothstep(.38, 1.0, fq.y);
-    // Floor baseboard grounding shadow (bottom of cell when bounded below)
-    if ((edges & 4u) != 0u) ao *= 1 - .22h * smoothstep(.42, 0.0, fq.y);
-    // Vertical structural wall corner crevices (left/right walls).
-    // Fade vertically near the top of a stepped ledge wall so open space above never shows a hard horizontal AO box seam.
-    uint aboveEdges = cell.y + 1 < (int)_DungeonLightSize.y
-        ? (uint)round(LOAD_TEXTURE2D(_DungeonLightField, cell + int2(0, 1)).b * 255)
-        : edges;
-    if ((edges & 1u) != 0u)
-    {
-        half stepFadeL = (aboveEdges & 1u) == 0u ? (half)smoothstep(1.0, .35, fq.y) : 1;
-        ao *= 1 - .28h * smoothstep(.46, 0.0, fq.x) * stepFadeL;
-    }
-    if ((edges & 2u) != 0u)
-    {
-        half stepFadeR = (aboveEdges & 2u) == 0u ? (half)smoothstep(1.0, .35, fq.y) : 1;
-        ao *= 1 - .28h * smoothstep(.54, 1.0, fq.x) * stepFadeR;
-    }
-    // Subtle vertical room gradient so upper walls feel softly recessed compared to the walkable center
-    return lerp(1, ao, saturate(indoorMask));
+    indoorMask=0; lightLevel=0;
+    if (_DungeonLightEnabled < .5 || any(p<0) || any(p>=_DungeonLightSize.xy)) return 1;
+    int2 cell=(int2)floor(p);
+    float4 center=LOAD_TEXTURE2D(_DungeonLightField,cell);
+    if (center.a<.5) return 1;
+    indoorMask=center.g;
+    lightLevel=center.r;
+    if (indoorMask<.05) return 1;
+    uint edges=(uint)round(center.b*255);
+    int2 limit=(int2)_DungeonLightSize.xy-1;
+    float4 open=float4(
+        LOAD_TEXTURE2D(_DungeonLightField,max(cell-int2(1,0),0)).a,
+        LOAD_TEXTURE2D(_DungeonLightField,min(cell+int2(1,0),limit)).a,
+        LOAD_TEXTURE2D(_DungeonLightField,max(cell-int2(0,1),0)).a,
+        LOAD_TEXTURE2D(_DungeonLightField,min(cell+int2(0,1),limit)).a);
+    float4 cover=max(1-open,float4((edges&1u)!=0u,(edges&2u)!=0u,(edges&4u)!=0u,(edges&8u)!=0u));
+    float density=max(1,_DungeonEarthContact.z);
+    float2 f=(floor(frac(p)*density)+.5)/density;
+    float4 dist=float4(f.x,1-f.x,f.y,1-f.y);
+    float4 depth=cover*(1-smoothstep(.015,float4(.36,.36,.28,.52),dist));
+    float seam=dot(cover,1-smoothstep(0,.068,dist));
+    float corners=max(depth.x,depth.y)*max(depth.z,depth.w);
+    float shade=dot(depth,float4(.17,.17,.12,.26))+.10*corners+.09*seam;
+    return 1-min(.55,shade)*indoorMask*(1-.35*lightLevel);
 }
 half3 DungeonLight(half3 color, float3 worldPosition, out float4 response)
 {
@@ -286,18 +300,23 @@ half3 DungeonWallLight(half3 color, float3 worldPosition)
 {
     return DungeonBoundaryLight(color, worldPosition, false);
 }
+half3 DungeonEarthAtDepth(half3 color, float belowSurface)
+{
+    float depth = smoothstep(0, max(.5,_DungeonEarthShadeDepth), max(0,belowSurface));
+    half3 result = color * lerp(_DungeonOutsideTint.rgb, _DungeonDarkTint.rgb, depth);
+    // One world-space band under the turf's front lip, never a border repeated per tile.
+    // Keep the walkable top face untouched and sample the falloff at authored pixel density.
+    float belowLip = belowSurface-_DungeonEarthContact.y;
+    float pixelDepth = floor(belowLip*max(1,_DungeonEarthContact.z))/max(1,_DungeonEarthContact.z);
+    float contact = smoothstep(0,.10,pixelDepth)*(1-smoothstep(.16,.85,pixelDepth));
+    result *= 1-_DungeonEarthContact.x*contact;
+    return result;
+}
 half3 DungeonEarthLightAtSurface(half3 color, float3 worldPosition, float surface)
 {
     if (_DungeonLightEnabled < .5) return color;
     float2 p = mul(_DungeonWorldToCell, float4(worldPosition,1)).xy;
-    float depth = smoothstep(0, max(.5,_DungeonEarthShadeDepth), max(0,surface-p.y));
-    half3 result = color * lerp(_DungeonOutsideTint.rgb, _DungeonDarkTint.rgb, depth);
-    // One world-space band under the turf's front lip, never a border repeated per tile.
-    // Keep the walkable top face untouched and sample the falloff at authored pixel density.
-    float belowLip = surface-p.y-_DungeonEarthContact.y;
-    float pixelDepth = floor(belowLip*max(1,_DungeonEarthContact.z))/max(1,_DungeonEarthContact.z);
-    float contact = smoothstep(0,.10,pixelDepth)*(1-smoothstep(.16,.85,pixelDepth));
-    result *= 1-_DungeonEarthContact.x*contact;
+    half3 result = DungeonEarthAtDepth(color,surface-p.y);
     // The grass/soil top shares the shadow of the air above it. Fade it out below the exposed lip.
     float skin = 1-smoothstep(.1,.55,max(0,surface-p.y));
     return lerp(result,DungeonSkyShade(result,float2(p.x,surface+.025)),skin);

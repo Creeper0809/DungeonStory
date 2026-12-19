@@ -55,17 +55,17 @@ namespace DungeonStory.World.Editor
             }
             try
             {
-                Click("orders-open"); Click("orders-harvest-wood");
+                Click("orders-open"); Click("orders-log");
                 foreach (var step in Tap(tree.Cell)) yield return step;
                 Assert.That(ground.TryReadNode(tree.Cell, out var designated) && designated.OrderedUnits == tree.Units, Is.True);
                 foreach (var step in Tap(tree.Cell)) yield return step;
                 Assert.That(ground.TryReadNode(tree.Cell, out designated) && designated.OrderedUnits == tree.Units, Is.True, "Duplicate designation must not add quantity.");
                 foreach (var step in Tap(rock.Cell)) yield return step;
                 Assert.That(ground.TryReadNode(rock.Cell, out designated) && designated.OrderedUnits == 0, Is.True);
-                Click("orders-harvest-stone");
+                Click("orders-gather");
                 foreach (var step in Tap(rock.Cell)) yield return step;
                 Assert.That(ground.TryReadNode(rock.Cell, out designated) && designated.OrderedUnits == rock.Units, Is.True);
-                SaveDemoGame("resources-designated.png"); Click("orders-close");
+                SaveDemoGame("resources-designated.png"); Click("orders-open");
                 if (System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_RESOURCE_CARRY") == "1")
                 {
                     foreach (var step in CaptureResourceCarry(camera)) yield return step;

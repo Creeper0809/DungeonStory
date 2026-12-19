@@ -18,7 +18,7 @@
             float4 _Haze, _Sky;
             float4 _MainTex_TexelSize;
             float _TopFade, _SeededClip, _GroundInset;
-            float4 _HeightLookup, _NativeLayer;
+            float4 _HeightLookup, _NativeLayer, _PlayableMapBounds;
             float4 _Canopy;
             float _CanopyOffset, _SnowCoverage;
             float4x4 _BackdropWorldToLocal, _BackdropLocalToWorld;
@@ -56,9 +56,34 @@
                     float column=(floor(v.local.x/_HeightLookup.z)+.5)*_HeightLookup.z;
                     ground=SAMPLE_TEXTURE2D_LOD(_Heights,sampler_Heights,
                         float2((column-_HeightLookup.x)*_HeightLookup.y,.5),0).rg;
-                    clip(v.local.y-ground.x+_GroundInset);
+                    float clipGround = (_PlayableMapBounds.y > .5 && v.local.x >= _PlayableMapBounds.x && v.local.x < _PlayableMapBounds.y)
+                        ? (ground.x - _PlayableMapBounds.w * 2.0) : ground.x;
+                    clip(v.local.y-clipGround+_GroundInset);
                     if (_NativeLayer.y > 0)
                     {
+                        // Ground-hugging foreground meadow smoothly tracks a C0-continuous averaged terrain contour
+                        // (manual linear interpolation across Point-filtered _Heights -> zero 1-cell vertical cuts!).
+                        if (_NativeLayer.w > .5)
+                        {
+                            float stepX = _HeightLookup.z;
+                            float cellPos = v.local.x / stepX - 0.5;
+                            float cell0 = floor(cellPos);
+                            float fracX = cellPos - cell0;
+                            float sumA = 0, sumB = 0, wsum = 0;
+                            [unroll] for (int k = -3; k <= 3; k++)
+                            {
+                                float wt = 4.0 - abs((float)k);
+                                float xA = (cell0 + k + 0.5) * stepX;
+                                float xB = (cell0 + k + 1.5) * stepX;
+                                sumA += SAMPLE_TEXTURE2D_LOD(_Heights, sampler_Heights,
+                                    float2((xA - _HeightLookup.x) * _HeightLookup.y, .5), 0).r * wt;
+                                sumB += SAMPLE_TEXTURE2D_LOD(_Heights, sampler_Heights,
+                                    float2((xB - _HeightLookup.x) * _HeightLookup.y, .5), 0).r * wt;
+                                wsum += wt;
+                            }
+                            float smoothGround = lerp(sumA, sumB, fracX) / wsum;
+                            uv.y += (_NativeLayer.x - smoothGround) / _NativeLayer.y;
+                        }
                         // Authored cliffs and trunks stay rigid. Extend only their bottom row
                         // behind lower foreground ground instead of shearing artwork by column.
                         if (_Canopy.x > 0 && uv.y > .9)
@@ -125,18 +150,16 @@
                 half l=dot(c.rgb,half3(.2126,.7152,.0722));
                 c.rgb=lerp(l.xxx,c.rgb,_Haze.y);
                 c.rgb=lerp(c.rgb,_Sky.rgb,_Haze.x);
-                // Starbound-style inter-layer atmospheric valley mist along the lower band of each parallax layer
+                // Starbound-style inter-layer atmospheric valley mist along the lower band of each parallax layer.
+                // Never sample discrete per-column ground.x here or vertical fog rectangles appear above stair steps.
                 float depth01 = saturate(_Haze.x * 2.0);
                 if (depth01 > .01)
                 {
-                    float pxWorld = max(_NativeLayer.y * _MainTex_TexelSize.y, 0.0001);
-                    float altPx = (_SeededClip > .5 && _NativeLayer.y > 0)
-                        ? max(0.0, (v.local.y - ground.x) / pxWorld)
-                        : (uv.y * _MainTex_TexelSize.w);
+                    float altPx = max(0.0, uv.y) * _MainTex_TexelSize.w;
                     float mistHeightPx = max(55.0, (depth01 - 0.20) * 500.0);
                     half mistBand = (half)pow(saturate(1.0 - altPx / mistHeightPx), 1.35);
                     half3 mistSky = lerp(_Sky.rgb, half3(0.646h, 0.672h, 0.678h), 0.30h);
-                    c.rgb = lerp(c.rgb, mistSky, mistBand * (half)(0.46 * depth01));
+                    c.rgb = lerp(c.rgb, mistSky, mistBand * (half)(0.42 * depth01));
                 }
                 c.rgb *= v.color.rgb;
                 c.a*=v.color.a;

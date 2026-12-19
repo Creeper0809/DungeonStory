@@ -1,0 +1,505 @@
+fileFormatVersion: 2
+guid: cf1adf23b82f0f547b0a6278c1f6f63b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2019030628590340301
+    second: surface-life_0
+  - first:
+      213: 808120767646888770
+    second: surface-life_1
+  - first:
+      213: -7281856903336953109
+    second: surface-life_2
+  - first:
+      213: -751800205601597975
+    second: surface-life_3
+  - first:
+      213: -1291671201871392589
+    second: surface-life_4
+  - first:
+      213: 4183012505445061800
+    second: surface-life_5
+  - first:
+      213: -4902236853620683214
+    second: surface-life_6
+  - first:
+      213: -3607052731638715648
+    second: surface-life_7
+  - first:
+      213: 8488456730380186234
+    second: surface-life_8
+  - first:
+      213: -8177915835212421189
+    second: surface-life_9
+  - first:
+      213: 3422539404055044597
+    second: surface-life_10
+  - first:
+      213: -8541896962342984713
+    second: surface-life_11
+  - first:
+      213: -8893093099427763821
+    second: surface-life_12
+  - first:
+      213: 9060505696945670138
+    second: surface-life_13
+  - first:
+      213: -2658565193720141778
+    second: surface-life_14
+  - first:
+      213: -3223498036865992287
+    second: surface-life_15
+  - first:
+      213: -7811839813730051630
+    second: surface-life_16
+  - first:
+      213: -8693299292306950704
+    second: surface-life_17
+  - first:
+      213: -4799588744154036790
+    second: surface-life_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fallen-log
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 128
+        height: 62
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 967794c05c518104286e7e1b7ae5bdff
+      internalID: -974994547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boulder
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 4
+        width: 110
+        height: 95
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09f85d9e7fc486749bb750192b393ef7
+      internalID: 761429736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fishing
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 4
+        width: 100
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28b585ab51c124f4f9742e1a74039f2b
+      internalID: -1894454037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ruins
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 4
+        width: 210
+        height: 192
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9b49081736fab64ea3c64805806f1db
+      internalID: 402227511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old-camp
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 4
+        width: 158
+        height: 100
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68cb66127e93c554bba3a3d354bbc568
+      internalID: 2008306963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: berry-bush
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 4
+        width: 88
+        height: 68
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 812e0b3073e69c842b152eafb7eb07a2
+      internalID: -1792472890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: herb
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 4
+        width: 60
+        height: 52
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f607e9d854abbea429863f1a6f052926
+      internalID: -82466950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hive
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 4
+        width: 76
+        height: 80
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f61d27c1a1197e347b93d7ea605ffd19
+      internalID: 72708012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollow
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 4
+        width: 108
+        height: 64
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83f64db4baa37524992ecdbfe8e65191
+      internalID: 174559480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: reed
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 4
+        width: 72
+        height: 76
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b635c4b51b134840a1ec21bebaebf25
+      internalID: 1630056054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mushroom
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 4
+        width: 60
+        height: 45
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4abb648659a7b8b43b0fd176586b6f1a
+      internalID: 1986146659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ancient-oak
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 4
+        width: 430
+        height: 600
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53df188586fa69a40b38b00eb4c42382
+      internalID: -251658758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ancient-pine
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 4
+        width: 322
+        height: 550
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6418ae2ddfd2d1c4795a57ec6754ac68
+      internalID: 2090050998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 56cf4b7955dd5d746bfc95ddad699ca6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ancient-oak: -251658758
+      ancient-pine: 2090050998
+      berry-bush: -1792472890
+      boulder: 761429736
+      fallen-log: -974994547
+      fishing: -1894454037
+      herb: -82466950
+      hive: 72708012
+      hollow: 174559480
+      mushroom: 1986146659
+      old-camp: 2008306963
+      reed: 1630056054
+      ruins: 402227511
+      surface-life_0: 2019030628590340301
+      surface-life_1: 808120767646888770
+      surface-life_10: 3422539404055044597
+      surface-life_11: -8541896962342984713
+      surface-life_12: -8893093099427763821
+      surface-life_13: 9060505696945670138
+      surface-life_14: -2658565193720141778
+      surface-life_15: -3223498036865992287
+      surface-life_16: -7811839813730051630
+      surface-life_17: -8693299292306950704
+      surface-life_18: -4799588744154036790
+      surface-life_2: -7281856903336953109
+      surface-life_3: -751800205601597975
+      surface-life_4: -1291671201871392589
+      surface-life_5: 4183012505445061800
+      surface-life_6: -4902236853620683214
+      surface-life_7: -3607052731638715648
+      surface-life_8: 8488456730380186234
+      surface-life_9: -8177915835212421189
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

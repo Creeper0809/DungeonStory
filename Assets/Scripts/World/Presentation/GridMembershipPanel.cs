@@ -36,6 +36,11 @@ namespace DungeonStory.World.Presentation
             escortResidents.formatListItemCallback = escortResidents.formatSelectedValueCallback = id => GridDisplayNames.Character(host.World, id);
             captureButton = capture.Q<Button>("facility-capture");
             redirectButton = capture.Q<Button>("facility-redirect-prisoner");
+            HudIcons.Apply(captureButton, "lock", true, 16);
+            HudIcons.Apply(redirectButton, "move", true, 16);
+            HudIcons.Apply(assign, "villager", true, 16);
+            HudIcons.Apply(release, "cancel", true, 16);
+            HudIcons.Apply(resume, "play", true, 16);
             persuade = interview.Q<Button>("facility-persuade");
             intimidate = interview.Q<Button>("facility-intimidate");
             convert = interview.Q<Button>("facility-convert");

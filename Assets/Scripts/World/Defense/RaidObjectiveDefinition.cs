@@ -41,6 +41,7 @@ namespace DungeonStory.World.Industry
         internal double Windup { get; }
         internal string WorkTask { get; }
         internal string OutcomePerformance { get; }
+        internal virtual bool IsScout => false;
         internal virtual string LootItem => null;
         internal virtual int CarryLimit => 0;
         internal virtual bool CanSeekAnother(int cargo) => false;
@@ -56,8 +57,20 @@ namespace DungeonStory.World.Industry
         }
         public static RaidObjectiveDefinition Core(string id, string label, double windup, int damage, string workTask, string formula = null) =>
             new Siege(id, label, windup, damage, workTask, formula);
+        public static RaidObjectiveDefinition Scout(string id, string label, double windup, string workTask = null, string formula = null) =>
+            new Reconnaissance(id, label, windup, workTask, formula);
         public static RaidObjectiveDefinition Plunder(string id, string label, double windup, string item, int units, string workTask, string formula = null, bool visitMoreTargets = false) =>
             new Theft(id, label, windup, item, units, workTask, formula, visitMoreTargets);
+
+        private sealed class Reconnaissance : RaidObjectiveDefinition
+        {
+            internal Reconnaissance(string id, string label, double windup, string workTask, string formula) : base(id, label, windup, workTask, formula) { }
+            internal override bool IsScout => true;
+            internal override bool Accepts(IRaidTarget target) => target.HasCore;
+            internal override bool HasWork(IRaidTarget target) => target.CoreHealth > 0;
+            internal override RaidWorkResult Perform(IRaidFacilities facilities, IRaidTarget target, double factor, int cargo, StockInventory.TransferPort bag) =>
+                new(RaidNextAction.Retreat);
+        }
 
         private sealed class Siege : RaidObjectiveDefinition
         {
