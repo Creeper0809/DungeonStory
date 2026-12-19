@@ -81,6 +81,9 @@ namespace DungeonStory.World.Editor
             Assert.That(host.World.Appearance.TryRead(demoActor, out var demoLook) && demoLook.Species == "beastfolk", Is.True, "New residents use the configured beastfolk species.");
             Click("colonist-" + demoActor); Click("inspect-tab-equipment");
             for (int i=0;i<8;i++) yield return null;
+            Click("equipment-dye-toggle");
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.That(root.Q("dye-color-10").worldBound.width, Is.Positive);
             Click("dye-color-10");
             for (int i=0;i<8;i++) yield return null;
             SaveDemoGame("demo-character-dye-ui.png");
@@ -102,6 +105,9 @@ namespace DungeonStory.World.Editor
             CharacterAppearanceVisualVerification.CaptureRow(world, actors, Path.Combine(folder,"characters-original.png"));
             Click("colonist-" + actors[0]); Click("inspect-tab-equipment");
             for (int i = 0; i < 8; i++) yield return null;
+            Click("equipment-dye-toggle");
+            for (int i = 0; i < 4; i++) yield return null;
+            Assert.That(root.Q("dye-color-10").worldBound.width, Is.Positive);
             Click("dye-color-10");
             Assert.That(world.Appearance.TryRead(actors[0], out var dyed) && dyed.Dyes.Hair == 10, Is.True, "Actual dye UI command");
             for (int i = 0; i < 8; i++) yield return null;

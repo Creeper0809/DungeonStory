@@ -9,6 +9,20 @@ namespace DungeonStory.World.Runtime
         private readonly List<EnvironmentSource> combatLightSources = new();
         private Func<string, string, bool> combatLightEquipment;
 
+        internal void InitializeLighting(EnvironmentStepInputs inputs)
+        {
+            Environment.InitializeLighting(IncludeCombatSources(FacilitySimulation.ReadEnvironmentSources(ReadEnvironmentInputs(inputs))));
+            lightingExternalInputs = inputs;
+        }
+
+        public void RefreshLighting(EnvironmentStepInputs inputs)
+        {
+            if (inputs == null) throw new ArgumentNullException(nameof(inputs));
+            Environment.RefreshLighting(IncludeCombatSources(FacilitySimulation.ReadEnvironmentSources(ReadEnvironmentInputs(inputs))));
+            lightingExternalInputs = inputs;
+            RefreshExploration();
+        }
+
         private EnvironmentStepInputs IncludeCombatSources(EnvironmentStepInputs inputs)
         {
             combatLightSources.Clear();

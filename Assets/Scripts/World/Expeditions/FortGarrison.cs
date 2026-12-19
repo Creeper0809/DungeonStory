@@ -79,6 +79,7 @@ namespace DungeonStory.World.Expeditions
             return false;
         }
         internal int Rations => pantry.UsableCount(fort.RationItem);
+        internal int AvailableRations => pantry.Available(fort.RationItem);
         private void BindPantry(SavedStockLot[] food) => bindStorage?.Invoke(pantry, () => board.Terrain.TemperatureAt(fort.DiningCell), food);
         internal bool Alarm { get; private set; }
         private readonly HashSet<string> openedContainers = new(StringComparer.Ordinal);
@@ -677,6 +678,7 @@ namespace DungeonStory.World.Expeditions
             foreach(var row in fort.Economy.InitialStock){quantities.TryGetValue(row.Item,out int count);quantities[row.Item]=checked(count+row.Count);}
             var rows=new InventoryStack[quantities.Count];int i=0;foreach(var pair in quantities)rows[i++]=new(pair.Key,pair.Value);return rows;
         }
+        internal int AvailableRaidSupplies(string item)=>depot?.Inventory.Available(item)??0;
         internal bool TryPrepareRaidSupplies(string owner,IReadOnlyList<StockTransferTarget> targets,out StockInventory.TransferBatch batch,out string reason)
         {
             batch=null;

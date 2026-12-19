@@ -60,12 +60,16 @@ namespace DungeonStory.World.Presentation
             { Slot = Worst = slot; Contour = contour; Origin = origin; Visual = visual; InternalOverlay = internalOverlay; }
         }
 
-        internal GridBodyHealthView(CharacterAppearanceCatalogSO source, Action<string> select)
+        internal GridBodyHealthView(CharacterAppearanceCatalogSO source, Action<string> select, VisualElement summary, VisualElement medicalPanel)
         {
             name = "body-health-view";
             catalog = source.Compile(); this.select = select;
             var row = new VisualElement { name = "health-body-row" };
-            row.Add(figure); row.Add(list); Add(row); Add(systemic);
+            var details = new VisualElement { name = "health-details" };
+            details.Add(summary);
+            details.Add(medicalPanel);
+            details.Add(list);
+            row.Add(figure); row.Add(details); Add(row); Add(systemic);
             figure.RegisterCallback<PointerDownEvent>(PickRegion);
             selection.generateVisualContent += DrawSelection;
         }

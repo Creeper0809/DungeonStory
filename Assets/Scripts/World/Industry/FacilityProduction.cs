@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using DungeonStory.World.Inventory;
 using DungeonStory.World.Persistence;
 using DungeonStory.World.Production;
+using DungeonStory.World.Spatial;
 
 namespace DungeonStory.World.Industry
 {
     // A physical processor has one working position. The queue counts primary product units,
     // even when a recipe also produces by-products.
-    internal sealed class FacilityProduction
+    internal sealed partial class FacilityProduction
     {
         private ProductionQueue<FacilityRecipe> orders = new();
         private long identityOrder;
@@ -138,8 +139,9 @@ namespace DungeonStory.World.Industry
         {
             view=default;if(recipe==null || !plans.TryGetValue(recipe,out var row))return false;
             var supply=Supply(row);
-            var waiting=node.WorkPowerFraction<=0?ProductionRefillStatus.WaitingPower:
-                !(node.HasProductionSpace(row.Recipe) && row.Recipe.PossibleBatches(stock)>0 || CanPrepareIntake(row.Recipe) || automatic == row && PreparingIntake)?ProductionRefillStatus.WaitingResources:
+            var waiting=!node.HasProductionWater?ProductionRefillStatus.WaitingResources:
+                node.WorkPowerFraction<=0?ProductionRefillStatus.WaitingPower:
+                !(CanStartUnlocked(row.Recipe) || automatic == row && PreparingIntake)?ProductionRefillStatus.WaitingResources:
                 node.Definition.RequiresProductionResident && Worker==null?ProductionRefillStatus.WaitingWorker:ProductionRefillStatus.Refilling;
             view=row.Plan.Read(supply,row.Batch?.InProgress??0,NetUnits(row.Recipe,row.Recipe.Product),row.Scope,waiting);return true;
         }
@@ -182,7 +184,8 @@ namespace DungeonStory.World.Industry
             canStart = CanStart;
             reservationOwner = "production/" + node.Id;
             foreach(var plan in node.Definition.ProductionPlans) Configure(node.Definition.FindProductionRecipe(plan.RecipeKey),plan.Start,plan.Target,plan.Scope);
-            if (node.Definition.RequiresProductionResident) workArea = new Construction.WorkArea(node.Cell, node.Definition.ShapeAt(node.Rotation)).WithBodyHeightSideApproaches();
+            if (node.Definition.RequiresProductionResident && !node.Definition.RequiresWaterBank)
+                workArea = new Construction.WorkArea(node.Cell, node.Definition.ShapeAt(node.Rotation)).WithBodyHeightSideApproaches();
         }
 
         internal string Worker { get; private set; }
@@ -208,7 +211,7 @@ namespace DungeonStory.World.Industry
         {
             get
             {
-                if(!node.Definition.RequiresProductionResident)return false;
+                if (!node.Definition.RequiresProductionResident || !node.HasProductionWater) return false;
                 if(Worker!=null || Servicing)return true;
                 if(node.WorkPowerFraction<=0)return false;
                 if(orders.FindReady(canStart)!=0)return true;
@@ -339,8 +342,14 @@ namespace DungeonStory.World.Industry
             if(Worker!=null) { IncomingWorker=resident;node.ProductionSupplyChanged();return true; }
             return BeginWork(resident,ReadyFor(resident));
         }
-        internal void ReportPresence(string resident, bool atStation)
+        internal void ReportPresence(string resident, CellCoord? stand)
         {
+            bool atStation = stand.HasValue;
+            if (atStation && node.Definition.RequiresWaterBank)
+            {
+                if (!CheckWorkArea(out var area)) return;
+                atStation = stand.Value == area.Origin;
+            }
             if(IncomingWorker==resident && atStation)
             {
                 long ready=ReadyFor(resident);
@@ -431,17 +440,19 @@ namespace DungeonStory.World.Industry
             if(!orders.CancelOrder(orderId))return false;
             ReconsiderWorker();node.ProductionSupplyChanged();return true;
         }
-        private void ReconsiderWorker()
+        internal bool ReconsiderWorker()
         {
-            if(Worker!=null && !node.CanProductionWorkerOperate(Worker,workArea,present))Release(Worker);
-            if (Servicing) return;
+            if (!CheckWorkArea(out var area)) return false;
+            if (IncomingWorker != null && !node.CanProductionWorkerOperate(IncomingWorker, area, false)) Release(IncomingWorker);
+            if (Worker != null && !node.CanProductionWorkerOperate(Worker, area, present)) Release(Worker);
+            if (Servicing) return true;
             if(IncomingWorker!=null)
             {
                 long incoming=ReadyFor(IncomingWorker);
                 if(incoming==0 || Worker!=null && automatic==null && !orders.IsHigherPriority(incoming,orders.CurrentId))
                     IncomingWorker=null;
             }
-            if(Worker==null)return;
+            if (Worker == null) return true;
             long ready=ReadyFor(Worker);
             bool allowed=automatic!=null || orders.AllowsWorker(orders.CurrentId,Worker);
             if(!allowed || ready!=0 && (automatic!=null || orders.IsHigherPriority(ready,orders.CurrentId)))
@@ -451,11 +462,21 @@ namespace DungeonStory.World.Industry
                 if(ready!=0 && BeginWork(resident,ready))present=wasPresent;
                 node.ProductionSupplyChanged();
             }
+            return true;
         }
-        internal void CheckOperator(Func<string, Construction.WorkArea, bool, bool> canOperate)
+        private bool CheckWorkArea(out Construction.WorkArea area)
         {
-            if (IncomingWorker != null && !canOperate(IncomingWorker, workArea, false)) Release(IncomingWorker);
-            ReconsiderWorker();
+            area = workArea;
+            if (!node.Definition.RequiresWaterBank) return true;
+            if (node.TryGetWaterBank(out var stand))
+            {
+                area = Construction.WorkArea.ForStandingCell(stand);
+                return true;
+            }
+            // Release the station, keeping the reserved batch and work already done.
+            if (IncomingWorker != null) Release(IncomingWorker);
+            if (Worker != null) Release(Worker);
+            return false;
         }
 
         internal double PrepareExtraction(double poweredSeconds)

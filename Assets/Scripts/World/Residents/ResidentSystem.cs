@@ -695,6 +695,16 @@ namespace DungeonStory.World.Residents
                                 (activities[i] == fixation.Recovery || actor.Mood.Episode?.Definition.Recovery == activities[i] || actor.Mood.Episode?.Definition.Aftercare == activities[i]);
                             careMargins[i] = !episodeOwnsCare && actor.CanAct(activities[i].Executor) && (fixation == null || activities[i].SurvivalCare || activities[i] == fixation.Recovery) && (DirectedWork?.IsDrafted(actor.Id)!=true || activities[i].SurvivalCare)
                                 ? activities[i].UrgencyMargin(in context) : double.NegativeInfinity;
+                            // Start a real care trip while still in the authored priority band if
+                            // waiting until the end of the walk would already be an emergency.
+                            if (careMargins[i] < 0 && double.IsFinite(careMargins[i]) && actor.Worker.FieldReturnSeconds > 0 &&
+                                (activities[i].Executor is ResidentFacilityUseExecutor { SleepingPlaceTag: not null } ||
+                                 activities[i].Executor is ResidentConsumeExecutor && !actor.Worker.PackedForWork) &&
+                                activities[i].PrefersCare(in context))
+                            {
+                                var arrival = new ResidentDecisionContext(actor.Needs, context.FreeTime, decisionAvailable, actor.Worker.FieldReturnSeconds);
+                                if (activities[i].NeedsCare(in arrival)) careMargins[i] = 0;
+                            }
                             if (careMargins[i] >= 0 && Outranks(i, urgent, in context)) urgent = i;
                         }
                         for (; urgent >= 0; urgent = NextUrgentCare(in context))
@@ -794,6 +804,17 @@ namespace DungeonStory.World.Residents
                         if (TryBeginWork(actor, committedOnly: true))
                         {
                             if (rejected == null) decisionsLeft--;
+                            continue;
+                        }
+                        if (actor.Worker.PackedForWork && actor.WorkPolicy.Priority(ResidentWorkKinds.Harvesting) > 0 &&
+                            AllowsScheduled(actor, ResidentWorkExecutor.Instance) && actor.CanAct(ResidentWorkExecutor.Instance) &&
+                            TryAssignFieldWork(actor, FieldWork.Harvesting))
+                        {
+                            actor.Target = actor.Worker.WorkTarget;
+                            actor.Phase = "Working";
+                            actor.WorkOrders++;
+                            RecordWork();
+                            decisionsLeft--;
                             continue;
                         }
                         // An accepted delivery owns the cargo until the worker delivers or returns it.

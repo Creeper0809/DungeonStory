@@ -33,8 +33,10 @@ namespace DungeonStory.World.Content
         internal RaidRouteSO Route => route;
 
         internal RaidSourceDefinition Compile(Predicate<string> knownParty, Predicate<string> knownKind,
-            Predicate<string> knownObjective, Predicate<WorldSiteSO> knownSite = null, Predicate<WorldItemSO> knownItem = null)
+            Predicate<string> knownObjective, Predicate<WorldSiteSO> knownSite = null, Predicate<WorldItemSO> knownItem = null,
+            RaidRosterSO rosterOverride = null)
         {
+            var selectedRoster = rosterOverride ? rosterOverride : roster;
             if (!route || (!invader && !roster) || !objective)
                 throw new ArgumentException("Missing raid route, invader or objective on " + name);
             var origin = route.CompileOrigin();
@@ -44,7 +46,7 @@ namespace DungeonStory.World.Content
                 throw new ArgumentException("Unregistered invader " + invader.Id + " on raid source " + name);
             if (!knownObjective(objective.Id))
                 throw new ArgumentException("Unregistered raid objective " + objective.Id + " on raid source " + name);
-            var entries=roster?roster.Compile(knownKind):new[]{new RaidRosterEntry(invader.Id,count,recruitment?recruitment.Id:null)};
+            var entries=selectedRoster?selectedRoster.Compile(knownKind):new[]{new RaidRosterEntry(invader.Id,count,recruitment?recruitment.Id:null)};
             var plan=new RaidPlanDefinition(objective.Id,entries,new CellCoord(entry.x,entry.y),preparationWork,admissionInterval,supplies?supplies.Compile(knownKind,knownItem):null);
             if(stages==null)throw new ArgumentException("Missing stage list on "+name);
             var compiledStages=new RaidStageDefinition[stages.Length];

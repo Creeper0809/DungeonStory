@@ -30,6 +30,17 @@ namespace DungeonStory.World.Industry
             {
                 get { long count=owner.ActiveCount; foreach(var plan in owner.raidPlans.Plans)count+=plan.Remaining; return (int)Math.Min(int.MaxValue,count); }
             }
+            public int OperationalCount
+            {
+                get
+                {
+                    long count = 0;
+                    foreach (var actor in owner.incoming)
+                        if (actor.Active && !owner.characters.IsDowned(actor.CharacterId)) count++;
+                    foreach (var plan in owner.raidPlans.Plans) count += plan.Remaining;
+                    return (int)Math.Min(int.MaxValue, count);
+                }
+            }
             public int CountAwaitingMuster(string siteId,string source=null)
             {
                 long count=0;
@@ -38,6 +49,17 @@ namespace DungeonStory.World.Industry
                 return (int)Math.Min(int.MaxValue,count);
             }
             public bool HasOpenPlan(string sourceId) { foreach(var p in owner.raidPlans.Plans)if(p.SourceId==sourceId)return true;return false; }
+            public bool HasOperationalPlan(string sourceId)
+            {
+                foreach (var plan in owner.raidPlans.Plans)
+                {
+                    if (plan.SourceId != sourceId) continue;
+                    if (plan.Remaining > 0) return true;
+                    foreach (var actor in owner.incoming)
+                        if (actor.PlanId == plan.PlanId && actor.Active && !owner.characters.IsDowned(actor.CharacterId)) return true;
+                }
+                return false;
+            }
             public bool TryReadPlan(long id,out RaidPlanView plan) {var p=owner.raidPlans.Find(id);if(p==null){plan=default;return false;}plan=owner.PlanView(p);return true;}
             public void CopyPlans(List<RaidPlanView> output)
             {if(output==null)throw new ArgumentNullException(nameof(output));output.Clear();foreach(var p in owner.raidPlans.Plans)output.Add(owner.PlanView(p));}
@@ -57,7 +79,7 @@ namespace DungeonStory.World.Industry
                 if(request.Sequence!=receipt.Sequence+1){reason="습격 발급 차수가 연속되지 않습니다.";return false;}
             }
             else if(request.Sequence!=1){reason="첫 습격 발급 차수가 아닙니다.";return false;}
-            if(PlanQuery.HasOpenPlan(request.SourceId)){reason="해당 출발지의 습격이 진행 중입니다.";return false;}
+            if(PlanQuery.HasOperationalPlan(request.SourceId)){reason="해당 출발지의 습격이 진행 중입니다.";return false;}
             var ready=raidReadiness.Read(request.SourceId);
             if(!ready.Available){reason=ready.Reason;return false;}
             string targetId=null;
@@ -65,6 +87,12 @@ namespace DungeonStory.World.Industry
                 foreach(var target in facilities.Targets)
                     if(objective.Accepts(target)&&objective.HasWork(target)&&(targetId==null||string.CompareOrdinal(target.Id,targetId)<0))targetId=target.Id;
             if(!TryCreateRosterPlan(d,targetId,request.SourceId,request.Sequence,out id,out reason))return false;
+            // Preserve incapacitated bodies in their original plans. If they recover after
+            // a new deployment is accepted, they return instead of restarting the old mission.
+            foreach (var prior in raidPlans.Plans)
+                if (prior.SourceId == request.SourceId && prior.PlanId != id)
+                    foreach (var actor in incoming)
+                        if (actor.PlanId == prior.PlanId) Retreat(actor);
             raidPlans.Receipts[request.SourceId]=new RaidReceipt(request,id);
             return true;
         }

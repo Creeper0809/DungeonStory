@@ -13,10 +13,11 @@ namespace DungeonStory.World.Presentation
         private readonly VisualElement panel;
         private readonly DropdownField recipeChoice;
         private readonly Label recipe, counts;
+        private readonly Label readiness = new() { name = "production-readiness", enableRichText = false };
         private readonly System.Action<string> choose;
         private readonly ScrollView waiting;
         private readonly IntegerField units;
-        private readonly Button add, cancel;
+        private readonly Button add, cancel, decrease, increase;
         private readonly VisualElement services = new() { name = "production-item-services" };
         private readonly Button pauseService;
         private readonly VisualElement heldServices = new();
@@ -56,9 +57,18 @@ namespace DungeonStory.World.Presentation
             recipeChoice.formatSelectedValueCallback = FormatChoice;
             recipe = panel.Q<Label>("production-recipe");
             counts = panel.Q<Label>("production-status");
+            readiness.style.whiteSpace = WhiteSpace.Normal;
+            readiness.style.marginTop = 4;
+            refillStatus.style.whiteSpace = WhiteSpace.Normal;
+            counts.parent.Insert(counts.parent.IndexOf(counts) + 1, readiness);
             waiting = panel.Q<ScrollView>("production-waiting");
             waiting.Q<Label>("production-queue").RemoveFromHierarchy();
             units = panel.Q<IntegerField>("production-units");
+            decrease = BatchButton("production-units-minus", "minus", -1);
+            increase = BatchButton("production-units-plus", "plus", 1);
+            units.parent.Insert(units.parent.IndexOf(units) + 1, decrease);
+            units.parent.Insert(units.parent.IndexOf(decrease) + 1, increase);
+            units.RegisterValueChangedCallback(QuantityChanged);
             add = panel.Q<Button>("facility-production-add");
             cancel = panel.Q<Button>("facility-production-cancel");
             cancel.text = "수동 첫 주문 취소";
@@ -67,12 +77,17 @@ namespace DungeonStory.World.Presentation
                 if (world != null && world.Facilities.TryReadProduction(id, out var active) && active.IsItemService &&
                     !world.Facilities.TryPauseProductionPlan(id, active.RecipeKey)) counts.text = "현재 작업을 보류할 수 없습니다.";
             }) { text = "작업 보류", name = "production-service-pause" };
+            HudIcons.Apply(add, "plus", true, 14);
+            HudIcons.Apply(cancel, "cancel", true, 14);
+            HudIcons.Apply(pauseService, "pause", true, 14);
             services.Add(pauseService); services.Add(heldServices); panel.Add(services);
             refill = new VisualElement { name = "production-refill" };
             var controls = new VisualElement { name = "production-refill-controls" };
             controls.Add(refillStart); controls.Add(refillTarget); controls.Add(refillScope);
             refillApply = new Button { name = "facility-production-refill-apply", text = "자동 보충 적용·재개" };
             refillPause = new Button { name = "facility-production-refill-pause", text = "자동 보충 일시중지" };
+            HudIcons.Apply(refillApply, "play", true, 14);
+            HudIcons.Apply(refillPause, "pause", true, 14);
             controls.Add(refillApply); controls.Add(refillPause); refill.Add(controls); refill.Add(refillStatus);
             panel.Add(refill);
             recipeChoice.RegisterValueChangedCallback(OnRecipeChanged);
@@ -82,9 +97,13 @@ namespace DungeonStory.World.Presentation
         internal void Unbind()
         {
             CancelDrag();
+            units.UnregisterValueChangedCallback(QuantityChanged);
+            decrease.RemoveFromHierarchy();
+            increase.RemoveFromHierarchy();
             recipeChoice.UnregisterValueChangedCallback(OnRecipeChanged);
             recipeChoice.formatListItemCallback = null;
             recipeChoice.formatSelectedValueCallback = null;
+            readiness.RemoveFromHierarchy();
             refill.RemoveFromHierarchy();
             services.RemoveFromHierarchy();
         }
@@ -151,6 +170,10 @@ namespace DungeonStory.World.Presentation
             }
             RefreshRefill(false);
             RefreshItemServices(order.IsItemService);
+            string detail = !order.IsItemService && (order.IsContinuous || order.IsAutomatic || order.QueuedOrders > 0 || order.InProgress > 0)
+                ? ReadinessText(order.RecipeKey) : string.Empty;
+            if (readiness.text != detail) readiness.text = detail;
+            readiness.style.display = detail.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             var state = (order.RecipeKey, order.Target, order.InProgress, order.Remaining, order.Completed, order.QueuedOrders, order.IsContinuous, order.IsAutomatic);
             if (shownStatus == state) return;
             shownStatus = state;
@@ -175,10 +198,12 @@ namespace DungeonStory.World.Presentation
             foreach (var service in held)
             {
                 string instance = service.Instance;
-                heldServices.Add(new Button(() =>
+                var resume = new Button(() =>
                 {
                     if (world != null && !world.Facilities.TryResumeItemService(id, instance)) counts.text = "작업물을 재개할 수 없습니다.";
-                }) { text = host.Definition.ItemDisplayName(service.Item) + (service.Dismantle ? " 분해 재개" : " 수선 재개"), name = "production-service-resume-" + instance });
+                }) { text = host.Definition.ItemDisplayName(service.Item) + (service.Dismantle ? " 분해 재개" : " 수선 재개"), name = "production-service-resume-" + instance };
+                HudIcons.Apply(resume, "play", true, 14);
+                heldServices.Add(resume);
             }
         }
 
@@ -242,14 +267,97 @@ namespace DungeonStory.World.Presentation
                 ProductionRefillStatus.WaitingWorker => "작업자 대기",
                 _ => throw new System.ArgumentOutOfRangeException(nameof(plan.Status))
             };
+            if (plan.Status == ProductionRefillStatus.WaitingResources || plan.Status == ProductionRefillStatus.WaitingPower ||
+                plan.Status == ProductionRefillStatus.WaitingWorker || plan.Status == ProductionRefillStatus.Refilling)
+            {
+                string detail = ReadinessText(option.Key);
+                if (detail.Length > 0) status = detail;
+            }
             if(world.Facilities.TryReadStoredProductionPlan(id,option.Key,out var storedProgress))status=$"작업물 보관 {storedProgress:P0}";
             refillStatus.text = $"{FormatChoice(option.Key)} · {status} · 재고 {plan.Ready}개 · 예정 변동 {plan.Committed}개 · 생산 중 {plan.InProgress}개 · 보충 잔량 {plan.Remaining}개";
+        }
+
+        private string ReadinessText(string recipeKey)
+        {
+            if (world == null || !world.Facilities.TryReadProductionReadiness(id, recipeKey, out var state)) return string.Empty;
+            switch (state.Kind)
+            {
+                case ProductionReadinessKind.MissingMaterials:
+                case ProductionReadinessKind.MissingFluid:
+                    var parts = new List<string>();
+                    bool needsFluid = false;
+                    foreach (var row in state.Shortages)
+                    {
+                        needsFluid |= row.Reservoir != null;
+                        string location = row.Reservoir == null ? "" : "급수 ";
+                        if (row.Reservoir != null && world.Facilities.TryGetSnapshot(id, out var facility))
+                            foreach (var tank in facility.Reservoirs)
+                                if (tank.Key == row.Reservoir) { location = tank.Label + " · "; break; }
+                        parts.Add($"{location}{host.Definition.ItemDisplayName(row.Item)} {row.Missing}개 부족 (가용 {row.Available} / 필요 {row.Required})");
+                    }
+                    if (parts.Count == 0) return "급수·정수 조건 대기 · 물 공급과 정수 부산물의 배출 공간을 확인하세요.";
+                    return string.Join("\n", parts) + (state.Kind == ProductionReadinessKind.MissingFluid
+                        ? "\n배관 공급이나 취수 위치를 확인하세요." : needsFluid
+                            ? "\n필요 재료를 이 시설로 운반하고 급수 재료를 공급하세요."
+                            : "\n필요 재료를 이 시설로 운반하세요.");
+                case ProductionReadinessKind.OutputFull: return "출력 공간 부족 · 완제품·부산물을 옮기거나 출력 탱크를 비우세요. 입고 예정량도 공간을 차지합니다.";
+                case ProductionReadinessKind.NoPower: return "전력 대기 · 발전기 연료와 전력망 연결을 확인하세요.";
+                case ProductionReadinessKind.NoWorker: return "제작자 대기 · 주민의 제작 업무와 주문 담당자를 확인하세요.";
+                case ProductionReadinessKind.WorkerTravelling: return "제작자 이동 중 · 작업면까지 통로가 열려 있어야 합니다.";
+                case ProductionReadinessKind.CollectingFluid: return "취수 중 · 물이 모이면 제작을 시작합니다.";
+                case ProductionReadinessKind.WorkPositionBusy: return "작업 위치 사용 중 · 진행 중인 제작·조리가 끝나면 시작합니다.";
+                case ProductionReadinessKind.Ruined: return "시설 파손 · 재건한 뒤 제작할 수 있습니다.";
+                case ProductionReadinessKind.Submerged: return "침수 정지 · 시설의 물을 빼거나 침수 조건을 해소하세요.";
+                case ProductionReadinessKind.WaterBankRequired: return "물 부족 · 물이 차면 작업을 재개합니다.";
+                case ProductionReadinessKind.ResearchRequired: return "생산법 미해금 · 먼저 이 생산법을 해금하세요.";
+                case ProductionReadinessKind.StoredWorkpiece: return "작업물 보관 · 주문을 우선하거나 제작 담당자가 재개할 때 이어집니다.";
+                case ProductionReadinessKind.Working: return "제작 중";
+                case ProductionReadinessKind.Ready: return "다음 배치 준비 완료";
+                case ProductionReadinessKind.SupplyConditions: return "입출고 조건 대기 · 시설 재고와 배관의 수용 조건을 확인하세요.";
+                default: throw new System.ArgumentOutOfRangeException(nameof(state.Kind), state.Kind, "Unknown production readiness.");
+            }
+        }
+
+        private Button BatchButton(string name, string icon, int direction)
+        {
+            var button = new Button(() =>
+            {
+                if (!TryStep(direction, out int target)) return;
+                units.value = target;
+            }) { name = name, text = direction < 0 ? "주문 수량 줄이기" : "주문 수량 늘리기" };
+            button.AddToClassList("hud-owned");
+            HudIcons.Apply(button, icon, false, 14);
+            return button;
+        }
+
+        private bool TryStep(int direction, out int target)
+        {
+            target = 0;
+            if (options == null) return false;
+            int index = recipeChoice.choices.IndexOf(recipeChoice.value);
+            if (index < 0 || index >= options.Count) return false;
+            var option = options[index];
+            long next = units.value + (long)direction * option.UnitsPerBatch;
+            if (next <= 0 || next > int.MaxValue || !option.AcceptsTarget((int)next)) return false;
+            target = (int)next;
+            return true;
+        }
+
+        private void QuantityChanged(ChangeEvent<int> evt) => RefreshQuantity();
+
+        private void RefreshQuantity()
+        {
+            decrease.SetEnabled(TryStep(-1, out _));
+            increase.SetEnabled(TryStep(1, out _));
         }
 
         private void SetBatch(ProductionRecipeOption option, bool reset)
         {
             if (reset || !option.AcceptsTarget(units.value))
                 units.SetValueWithoutNotify(option.UnitsPerBatch);
+            RefreshQuantity();
+            decrease.tooltip = $"수량 {option.UnitsPerBatch}개 줄이기";
+            increase.tooltip = $"수량 {option.UnitsPerBatch}개 늘리기";
             string staffing = requiresResident ? "주민 작업" : "무인 가동";
             recipe.text = $"{staffing} · 한 번에 {option.UnitsPerBatch}개";
         }
@@ -298,7 +406,10 @@ namespace DungeonStory.World.Presentation
                     worker.RegisterValueChangedCallback(evt => choose("facility-production-worker:" + entry.OrderId + ":" + evt.newValue));
                     row.Add(worker);
                 }
-                row.Add(new Button(() => choose("facility-production-remove:" + entry.OrderId)) { name = "facility-production-remove:" + entry.OrderId, text = "취소" });
+                var remove = new Button(() => choose("facility-production-remove:" + entry.OrderId))
+                    { name = "facility-production-remove:" + entry.OrderId, text = FormatChoice(entry.RecipeKey) + " 주문 취소" };
+                HudIcons.Apply(remove, "cancel", false, 14);
+                row.Add(remove);
                 queueRows.Add(row); waiting.Add(row);
             }
         }

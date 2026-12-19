@@ -256,11 +256,10 @@ namespace DungeonStory.World.Editor
             dp.Apply();
             floraImp.SaveAndReimport();
 
-            var floraSprites = new Sprite[8];
-            var allFlora = AssetDatabase.LoadAllAssetsAtPath(floraPath);
-            for (int i = 0; i < 8; i++)
-                foreach (var obj in allFlora)
-                    if (obj is Sprite s && s.name == floraNames[i]) floraSprites[i] = s;
+            // Preserve all atlas slices, but reserve rocks for harvestable resources.
+            var allFlora = AssetDatabase.LoadAllAssetsAtPath(floraPath).OfType<Sprite>().ToDictionary(s => s.name);
+            var floraSprites = floraNames.Where(name => name != "meadow_mossy_rock")
+                .Select(name => allFlora[name]).ToArray();
 
             foreach (string sitePath in new[] { "Assets/Settings/World/Demo/DemoSiteArt.asset", "Assets/Scripts/World/Presentation/Resources/DungeonSiteArt.asset" })
             {

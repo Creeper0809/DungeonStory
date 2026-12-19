@@ -153,22 +153,30 @@ namespace DungeonStory.World.Construction
         internal bool TryGetSite(string id, out ConstructionSite site)
         { site = null; return id != null && byId.TryGetValue(id, out site); }
         public bool CanStart(string id, string definitionId, CellCoord cell, int rotation, out string error) =>
-            CanStartDefinition(id, definitionId, cell, rotation, out var definition, out error) &&
+            CanStart(id, definitionId, cell, rotation, null, out error);
+
+        public bool CanStart(string id, string definitionId, CellCoord cell, int rotation, string materialId, out string error) =>
+            CanStartDefinition(id, definitionId, cell, rotation, materialId, out var definition, out error) &&
             facilitySites.CanPlaceSite(id, definition, cell, rotation, out error);
 
-        private bool CanStartDefinition(string id, string definitionId, CellCoord cell, int rotation, out FacilityDefinition definition, out string error)
+        private bool CanStartDefinition(string id, string definitionId, CellCoord cell, int rotation, string materialId, out FacilityDefinition definition, out string error)
         {
             definition = null;
             if (string.IsNullOrWhiteSpace(id) || byId.ContainsKey(id) || (uint)rotation > 3 ||
-                !facilitySites.TryGetDefinition(definitionId, out definition))
+                !facilitySites.TryGetDefinition(definitionId, out var blueprint))
             { error = "Invalid facility, orientation or existing site ID."; return false; }
+            if (!blueprint.TrySelectMaterial(materialId, out definition))
+            { error = "이 시설에 사용할 수 없는 구조재입니다."; return false; }
             if (!facilitySites.AllowsConstruction(definition)) { error = "이 시설을 건설하려면 연구가 필요합니다."; return false; }
             return definition.Construction.Allows(space, cell, definition.Network, rotation, out error);
         }
 
-        public bool TryStart(string id, string definitionId, CellCoord cell, int rotation, out string error)
+        public bool TryStart(string id, string definitionId, CellCoord cell, int rotation, out string error) =>
+            TryStart(id, definitionId, cell, rotation, null, out error);
+
+        public bool TryStart(string id, string definitionId, CellCoord cell, int rotation, string materialId, out string error)
         {
-            if (!CanStartDefinition(id, definitionId, cell, rotation, out var definition, out error) ||
+            if (!CanStartDefinition(id, definitionId, cell, rotation, materialId, out var definition, out error) ||
                 !facilitySites.TryReserveSite(id, definition, cell, rotation, out var change, out error)) return false;
             RegisterSite(new ConstructionSite(id, cell, definition, rotation,
                 inventory => BindStorage?.Invoke(inventory, id, cell, null)));

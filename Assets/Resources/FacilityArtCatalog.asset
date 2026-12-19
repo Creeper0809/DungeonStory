@@ -24,12 +24,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -55,12 +66,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.46875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -86,12 +108,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0.25}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0.65
     activitySource: 2
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -117,12 +150,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -148,12 +192,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.09375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -179,12 +234,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -213,12 +279,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.546875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -244,12 +321,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.5, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -275,12 +363,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.5, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -306,12 +405,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -337,12 +447,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.96875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -368,12 +489,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.546875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -399,12 +531,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.0625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -430,12 +573,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.734375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -461,12 +615,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.921875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -492,12 +657,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -523,12 +699,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.359375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 5
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -554,12 +741,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.359375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 5
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -585,12 +783,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -616,12 +825,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -650,12 +870,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.859375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -681,12 +912,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 64}
     mountOffset: {x: 0, y: 0.234375}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0.65
     activitySource: 4
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -712,12 +954,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 10}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.09375}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -743,12 +996,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.921875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -774,12 +1038,23 @@ MonoBehaviour:
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.25, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -805,12 +1080,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.578125}
     contactShadowSize: {x: 2.125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -836,12 +1122,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.453125}
     contactShadowSize: {x: 2.328125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -867,12 +1164,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -898,12 +1206,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.0625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -929,12 +1248,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0.015625}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0.65
     activitySource: 2
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -960,12 +1290,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.8125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -991,12 +1332,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.75, y: 0.1}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1022,12 +1374,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1053,12 +1416,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.8125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1084,12 +1458,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.71875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1115,12 +1500,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.65, y: 0.1}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1146,12 +1542,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.21875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1180,12 +1587,23 @@ MonoBehaviour:
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.75, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1211,12 +1629,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.46875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1242,12 +1671,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.84375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1273,12 +1713,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.015625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1304,12 +1755,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.921875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1335,12 +1797,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: -0.015625}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1366,12 +1839,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.5625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1397,12 +1881,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.234375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1428,12 +1923,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1459,12 +1965,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.671875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1490,12 +2007,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1522,12 +2050,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.546875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1553,12 +2092,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1586,12 +2136,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.640625, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 1
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1617,12 +2178,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.28125, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1648,12 +2220,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1679,12 +2262,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.09375, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1710,12 +2304,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1741,12 +2346,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.22, y: 0.08}
     contactShadowOpacity: 0.65
     activitySource: 5
     flame: {fileID: 11400000, guid: 25f3355692465da47a081776ff59c530, type: 2}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 1
@@ -1772,12 +2388,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.75, y: 0.1}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1803,12 +2430,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.96875, y: 0.125}
     contactShadowOpacity: 0.65
     activitySource: 1
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 1
@@ -1834,12 +2472,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.65, y: 0.1}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1865,12 +2514,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.65, y: 0.1}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1896,12 +2556,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.6, y: 0.1}
     contactShadowOpacity: 0.65
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 1
     showStoredItems: 0
@@ -1927,12 +2598,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
     contactShadowOpacity: 0.35
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -1958,12 +2640,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
     contactShadowOpacity: 0.35
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -1989,12 +2682,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
     contactShadowOpacity: 0.35
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2020,12 +2724,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.8, y: 0.08}
     contactShadowOpacity: 0.35
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2051,12 +2766,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: -0.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2082,12 +2808,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: -0.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2113,12 +2850,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.012
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 23
+      y: 33
+      width: 82
+      height: 68
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2144,12 +2892,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.012
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 24
+      y: 34
+      width: 80
+      height: 68
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2175,12 +2934,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.012
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 13
+      y: 17
+      width: 38
+      height: 34
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2206,12 +2976,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.012
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 16
+      y: 30
+      width: 32
+      height: 76
+    wallCutoutArch: 1
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2237,12 +3018,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2268,12 +3060,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2299,12 +3102,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2330,12 +3144,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2361,12 +3186,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2392,12 +3228,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2423,12 +3270,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2454,12 +3312,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2485,12 +3354,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: -1.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2516,12 +3396,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: -1.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2547,12 +3438,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: -1.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2578,12 +3480,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2609,18 +3522,113 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
     workpieces: []
     constructionMaterials: {fileID: 0}
     constructionHeight: 1
+    constructionWidth: 2
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: 4951ba678d7dd1f4a8211679da2ca7cb, type: 2}
+    body: {fileID: 21300000, guid: 5d509844dad77f6489ef74b6a1362e7e, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 21300000, guid: 5d509844dad77f6489ef74b6a1362e7e, type: 3}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0.045
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 0.8, y: 0.12}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    fishingFloat: {fileID: 21300000, guid: 44cca29c14efaa341a53a5c187d6ef00, type: 3}
+    rodTipPixel: {x: 56.5, y: 58.5}
+    hookedFish: {fileID: 21300000, guid: 0b0a13c8d218d6d4685fba9941c57afe, type: 3}
+    mouthPixel: {x: 41.5, y: 9.5}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1
+    constructionWidth: 1
+    detailOrigin: {x: 0, y: 0.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: a73ba97d78fba8b40903d49f8e679063, type: 2}
+    body: {fileID: 21300000, guid: 824f91f1c1d4df54aad437b77c9df093, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 32
+    floorPixel: {x: 32, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.7, y: 0.16}
+    contactShadowOpacity: 0.55
+    activitySource: 0
+    flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
+    activityLiftPixels: 0
+    showSurfaceDetails: 0
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 2
     constructionWidth: 2
     detailOrigin: {x: 0, y: 0.25}
     detailWidth: 0.55
@@ -2640,12 +3648,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2671,12 +3690,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2702,12 +3732,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2733,12 +3774,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2764,12 +3816,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2795,12 +3858,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2826,12 +3900,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2857,12 +3942,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2888,12 +3984,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2919,12 +4026,23 @@ MonoBehaviour:
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2950,12 +4068,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.025
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -2981,12 +4110,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.025
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3012,12 +4152,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.025
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3043,12 +4194,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0.18
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3074,12 +4236,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: -0.18}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3105,12 +4278,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: -0.18}
     depthOffset: -0.005
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3136,12 +4320,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.008
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3167,12 +4362,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.008
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3198,12 +4404,23 @@ MonoBehaviour:
     floorPixel: {x: 160, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.006
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3229,12 +4446,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.004
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3260,12 +4488,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3291,12 +4530,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3322,12 +4572,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3353,12 +4614,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3384,12 +4656,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.025
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3415,12 +4698,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.012
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 23
+      y: 33
+      width: 82
+      height: 68
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3446,12 +4740,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.5500002, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3477,12 +4782,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.5500002, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3508,12 +4824,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3539,12 +4866,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3570,12 +4908,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3601,12 +4950,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3632,12 +4992,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.025
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3663,12 +5034,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0.18
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3694,12 +5076,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0.19
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3725,12 +5118,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0.185
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3756,12 +5160,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3787,12 +5202,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: -0.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3818,12 +5244,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: -2.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3849,12 +5286,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3880,12 +5328,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.012
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3911,12 +5370,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3942,12 +5412,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -3973,12 +5454,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4004,12 +5496,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.025
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4035,12 +5538,23 @@ MonoBehaviour:
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: -0.34}
     depthOffset: 0.012
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4066,12 +5580,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.5500002, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4097,12 +5622,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4128,12 +5664,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.5500002, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4159,12 +5706,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.004
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4190,12 +5748,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4221,12 +5790,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4252,12 +5832,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4283,12 +5874,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4314,12 +5916,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: -0.34}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4345,12 +5958,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4376,12 +6000,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.5500002, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4407,12 +6042,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4438,12 +6084,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4469,12 +6126,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4500,12 +6168,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.025
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4531,12 +6210,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0.18
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4562,12 +6252,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0.008
-    alignToWalkSurface: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4593,12 +6294,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4624,12 +6336,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.01
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4655,12 +6378,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0.85, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4686,12 +6420,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4717,12 +6462,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.015
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4748,12 +6504,23 @@ MonoBehaviour:
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: -0.014
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4779,12 +6546,23 @@ MonoBehaviour:
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: -1.34}
     depthOffset: -0.008
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4810,12 +6588,23 @@ MonoBehaviour:
     floorPixel: {x: 64, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 1.7, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4841,12 +6630,23 @@ MonoBehaviour:
     floorPixel: {x: 96, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 1
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 2.5500002, y: 0.1}
     contactShadowOpacity: 0.55
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4872,12 +6672,23 @@ MonoBehaviour:
     floorPixel: {x: 32, y: 0}
     mountOffset: {x: 0, y: 0}
     depthOffset: 0.18
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0
@@ -4903,12 +6714,23 @@ MonoBehaviour:
     floorPixel: {x: 128, y: 0}
     mountOffset: {x: 0, y: -1.34}
     depthOffset: -0.008
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
     alignToWalkSurface: 0
     cropRootOffset: {x: 0, y: 0.08}
     contactShadowSize: {x: 0, y: 0}
     contactShadowOpacity: 0
     activitySource: 0
     flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
     activityLiftPixels: 0
     showSurfaceDetails: 0
     showStoredItems: 0

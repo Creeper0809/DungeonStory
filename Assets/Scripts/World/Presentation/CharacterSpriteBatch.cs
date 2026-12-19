@@ -133,7 +133,7 @@ namespace DungeonStory.World.Presentation
             internal long MotionGeneration;
             internal Vector2 MotionUp;
             internal Vector2 MotionTarget;
-            internal bool PoseAnchored;
+            internal bool PoseAnchored, FeetPlanted;
             internal Vector3 BaseRight, BaseUp;
             internal float ShadowHopFactor;
             internal CharacterWalkBounce.State WalkBounce;
@@ -234,6 +234,7 @@ namespace DungeonStory.World.Presentation
         private double lastAnimationSeconds=double.NaN;
         private string selectedActor;
         private readonly ContactShadowBatch contactShadows;
+        private readonly ProjectedSilhouetteBatch projectedShadows;
         private readonly CharacterWaterDrops waterDrops;
         private readonly ItemSpriteBatch carriedItems;
         private readonly CharacterClothingWetness clothingWetness = new();
@@ -353,6 +354,7 @@ namespace DungeonStory.World.Presentation
             root = new GameObject(name) { layer = parent.gameObject.layer };
             root.transform.SetParent(parent, false);
             contactShadows=new ContactShadowBatch(root.transform,"Character contact shadows");
+            projectedShadows=new ProjectedSilhouetteBatch(root.transform,"Character projected silhouettes");
             waterDrops=new CharacterWaterDrops(root.transform);
             carriedItems=new ItemSpriteBatch(root.transform);
             contactShadowSize=catalog.ContactShadowSize;contactShadowOpacity=catalog.ContactShadowOpacity;
@@ -494,15 +496,15 @@ namespace DungeonStory.World.Presentation
                     figure.PendingLanding=false;figure.ShadowVisible=!figure.WasAirborne;
                 }
                 var origin=figure.TargetOrigin+mapping.MultiplyVector(offset);
-                bool canBounce = pixelWalkEnabled && !figure.Swimming && !figure.WasAirborne && !figure.PendingLanding
-                    && figure.MotionUp.y > 0.5f && Mathf.Abs(figure.MotionUp.x) < 0.25f;
-                bool canBreathe = !figure.Swimming && !figure.WasAirborne && !figure.PendingLanding
+                // A stationary work pose owns the displayed offset. It must not feed
+                // its pixel shifts back into footsteps, tilt or squash and stretch.
+                bool canBreathe = !figure.FeetPlanted && !figure.Swimming && !figure.WasAirborne && !figure.PendingLanding
                     && figure.MotionUp.y > 0.5f && Mathf.Abs(figure.MotionUp.x) < 0.25f;
                 CharacterWalkBounce.Evaluate(
                     ref figure.WalkBounce,
                     figure.MotionTarget + offset,
                     figure.Motion.Direction(now),
-                    canBounce,
+                    pixelWalkEnabled && canBreathe,
                     canBreathe,
                     now,
                     stepLength,
@@ -631,7 +633,7 @@ namespace DungeonStory.World.Presentation
             posesDirty = false;
         }
 
-        internal void Draw(string actor, Vector2 center, Vector2 right, Vector2 up, Color32 tint, float depth = .144f, float nativeAxisMultiplier = 1, Vector2? visibleCorner = null, float? partDepthRange = null, bool groundContact = true, Vector2? coveredUpperRight = null, Vector2? locomotionAnchor = null, float poseSpeed = 0, float passageOpacity = 1, Vector4? passageWindows = null, Vector2? flightLanding = null, bool synchronizedPose = false)
+        internal void Draw(string actor, Vector2 center, Vector2 right, Vector2 up, Color32 tint, float depth = .144f, float nativeAxisMultiplier = 1, Vector2? visibleCorner = null, float? partDepthRange = null, bool groundContact = true, Vector2? coveredUpperRight = null, Vector2? locomotionAnchor = null, float poseSpeed = 0, float passageOpacity = 1, Vector4? passageWindows = null, Vector2? flightLanding = null, bool synchronizedPose = false, bool feetPlanted = false)
         {
             using var timing = DrawMarker.Auto();
 #if DUNGEONSTORY_GRID_RENDERED_QA
@@ -720,6 +722,8 @@ namespace DungeonStory.World.Presentation
             figure.ShadowVisible=footContact;
             figure.ShadowFoot=center-up*GridActorSymbols.PivotHeight;
             figure.ShadowSize=contactShadowSize*up.magnitude;
+            figure.FeetPlanted = feetPlanted;
+            synchronizedPose |= feetPlanted;
             bool continuous=!synchronizedPose && figure.MotionGeneration==generation-1;
             if(synchronizedPose) locomotionAnchor=null;
             var logicalAnchor = locomotionAnchor ?? center;
@@ -773,7 +777,7 @@ namespace DungeonStory.World.Presentation
                 var movement=figure.Motion.Direction(motionSeconds);
                 if (Mathf.Abs(movement.x)>.001f) right.x=Mathf.Abs(right.x)*Mathf.Sign(movement.x);
             }
-            if(forcedMoving)ResetWalk(figure);
+            if(forcedMoving || feetPlanted)ResetWalk(figure);
             var walk = Vector3.zero;
             figure.CarriedItemPosition = center + right*(carriedItemPixelOffset.x*figure.PixelSize) +
                 up*(carriedItemPixelOffset.y*figure.PixelSize-GridActorSymbols.PivotHeight) + figure.WalkTranslation;
@@ -1242,7 +1246,7 @@ namespace DungeonStory.World.Presentation
                 if (drawing.Count != drawingCount) { drawing.RemoveRange(drawingCount, drawing.Count - drawingCount); topologyDirty = true; }
             }
             renderer.enabled = vertexCount > 0;
-            if (vertexCount == 0) { RefreshOutline(); return; } // Retain capacity; no stale indices are drawn.
+            if (vertexCount == 0) { projectedShadows.Begin(mapping);projectedShadows.End();RefreshOutline(); return; } // Retain capacity; no stale indices are drawn.
             // The existing mesh already represents these exact inputs. Camera movement alone
             // does not change its vertices; appearance/order changes still rebuild topology.
             if (!topologyDirty && !posesDirty) { RefreshOutline(); return; }
@@ -1259,6 +1263,7 @@ namespace DungeonStory.World.Presentation
             fixed (Vertex* destination = vertices)
                 TransformVertices(source, actors, destination, drawingCount, ref min, ref max);
             mesh.SetVertexBufferData(vertices, 0, 0, vertexCount, 0, UploadFlags);
+            RefreshProjectedShadows();
             if (topologyDirty)
             {
                 // Reducing subMeshCount can truncate Unity's native index buffer. Re-establish it
@@ -1286,10 +1291,32 @@ namespace DungeonStory.World.Presentation
             posesDirty = false;
             RefreshOutline();
         }
+        private void RefreshProjectedShadows()
+        {
+            projectedShadows.Begin(mapping);
+            var inverse=mapping.inverse;
+            for(int f=0;f<drawingCount;f++)
+            {
+                var figure=drawing[f];
+                if(!figure.ShadowVisible)continue;
+                int start=poses[f].Start;
+                var foot=figure.ShadowFoot+figure.DisplayOffset;
+                foreach(var segment in figure.Segments)
+                    for(int i=0;i<segment.Indices.Length;i+=3)
+                    {
+                        var a=vertices[start+segment.Indices[i]];var b=vertices[start+segment.Indices[i+1]];var c=vertices[start+segment.Indices[i+2]];
+                        projectedShadows.AddTriangle(segment.Material.mainTexture,
+                            inverse.MultiplyPoint3x4(a.Position),inverse.MultiplyPoint3x4(b.Position),inverse.MultiplyPoint3x4(c.Position),
+                            a.Uv,b.Uv,c.Uv,foot,a.Color.a,a.ClipDistance,b.ClipDistance,c.ClipDistance);
+                    }
+            }
+            projectedShadows.End();
+        }
         public void Dispose()
         {
             digestion.Dispose();composer.Dispose();
             contactShadows.Dispose();
+            projectedShadows.Dispose();
             carriedItems.Dispose();
             waterDrops.Dispose();clothingWetness.Dispose();
             if (outlineMesh != null) UnityEngine.Object.Destroy(outlineMesh);

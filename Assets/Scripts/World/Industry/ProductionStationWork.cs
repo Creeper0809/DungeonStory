@@ -120,7 +120,7 @@ namespace DungeonStory.World.Industry
         void IResidentStationWork.ReportPresence(string resident, string station, CellCoord? stand)
         {
             if (facilities.TryGet(station, out var node) && node.HoldsProductionWorker(resident))
-                node.SetProductionPresence(resident, stand.HasValue);
+                node.SetProductionPresence(resident, stand);
         }
 
         void IResidentStationWork.ReportUnreachable(string resident, string station)

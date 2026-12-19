@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: crate-WorldItemSO-crate
   m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
   id: crate
-  displayName: 
+  displayName: "\uC0C1\uC790"
   handling: 0
   unitMassGrams: 1000
   tags:

@@ -26,6 +26,8 @@ namespace DungeonStory.World.Residents
         private readonly CharacterSpecies species;
         private readonly string form;
         private CharacterDyes dyes;
+        private bool generatedDyes;
+        internal bool HasCustomDyes => !generatedDyes && !dyes.Equals(CharacterDyes.Original);
         private long appearanceRevision;
         internal CharacterAppearanceView Appearance
         {
@@ -39,7 +41,7 @@ namespace DungeonStory.World.Residents
         internal bool TryDye(CharacterDyes value)
         {
             if (species == null || !species.Accepts(value)) return false;
-            if (!dyes.Equals(value)) { dyes = value; appearanceRevision++; }
+            if (!dyes.Equals(value)) { dyes = value; generatedDyes = false; appearanceRevision++; }
             return true;
         }
         private CellCoord cell;
@@ -139,10 +141,10 @@ namespace DungeonStory.World.Residents
 
         internal WorldActor(string id, string displayName, CellCoord cell, ResidentBody body, CharacterSex sex, Func<string, double?> movement, HashSet<string> proficiencies,
             Func<string, IReadOnlyList<string>> readEquipment, Action<string, CellCoord, CellCoord> moved, Action presenceChanged,
-            CharacterSpecies species, string form, CharacterDyes dyes)
+            CharacterSpecies species, string form, CharacterDyes dyes, bool generatedDyes)
         {
             Id = id;
-            this.species = species; this.form = form; this.dyes = dyes;
+            this.species = species; this.form = form; this.dyes = dyes; this.generatedDyes = generatedDyes;
             DisplayName = displayName;
             Sex = sex;
             this.cell = cell;
@@ -183,8 +185,14 @@ namespace DungeonStory.World.Residents
             var saved = Body?.Capture() ?? new SavedBody();
             saved.sex = Sex;
             saved.displayName = DisplayName;
-            saved.appearance = species == null ? null : new SavedCharacterAppearance { species = species.Id, form = form,
-                cloth = dyes.Cloth, metal = dyes.Metal, leather = dyes.Leather, hair = dyes.Hair };
+            saved.appearance = species == null ? null : new SavedCharacterAppearance
+            {
+                species = species.Id, form = form, generatedDyes = generatedDyes,
+                cloth = dyes.Cloth, metal = dyes.Metal, leather = dyes.Leather, hair = dyes.Hair,
+                hasSeparateClothDyes = species.SeparateClothDyes,
+                trousers = species.SeparateClothDyes ? dyes.Trousers : 0,
+                accent = species.SeparateClothDyes ? dyes.Accent : 0
+            };
             return saved;
         }
     }
@@ -232,6 +240,7 @@ namespace DungeonStory.World.Residents
         }
         private readonly Random generation = new();
         private readonly Random nameGeneration = new();
+        private readonly Random dyeGeneration = new();
         private string[] characterNames = { "모르", "루미", "도란", "니아", "코르", "세라", "나린", "로아", "토비", "미루", "노엘", "리안", "아린", "루카", "노아", "엘라", "레오", "유리", "로렌", "모나", "테오", "라니", "네르", "루엔" };
         private readonly Dictionary<string, WorldActor> away = new(StringComparer.Ordinal);
         public ResidentBodySystem Bodies { get; }
@@ -390,7 +399,7 @@ namespace DungeonStory.World.Residents
         {
             if (id == null || (!TryFind(id, out var actor) && !away.TryGetValue(id, out actor))) return false;
             return actor.Practice != null || ownsPersonalItems?.Invoke(id) == true || actor.EquippedItems.Count != 0 || actor.Body?.HasIndividualCondition == true ||
-                actor.Appearance.Species != null && !actor.Appearance.Dyes.Equals(CharacterDyes.Original);
+                actor.HasCustomDyes;
         }
         public bool CanForgetAbsentVisitor(string id) => TryFindVisitor(away, id, out _) && !HasPersistentPersonalState(id);
         public bool TryForgetAbsentVisitor(string id) => CanForgetAbsentVisitor(id) && away.Remove(id);
@@ -549,6 +558,13 @@ namespace DungeonStory.World.Residents
                 ? random.NextDouble() < .5 ? CharacterSex.Female : CharacterSex.Male
                 : body.Plan.GenerateSex(random.NextDouble()));
             if (!TryPrepareAppearance(body?.Plan.Id, sex, saved, origin, out var speciesDefinition, out var formId, out var selectedDyes)) return false;
+            // Even pre-body saves supply a restored sex. Never roll their appearance on load.
+            bool generatedDyes = saved?.appearance?.generatedDyes == true;
+            if (!restoredSex.HasValue && speciesDefinition != null)
+            {
+                selectedDyes = speciesDefinition.RollDyes(origin?.Seed, dyeGeneration);
+                generatedDyes = !selectedDyes.Equals(CharacterDyes.Original);
+            }
             if (saved != null) body.Restore(saved, sex);
             if (newborn) body.RestoreAge(true, 0);
             // Older saves used the starting resident's Korean name as its key. Preserve it on migration.
@@ -556,7 +572,7 @@ namespace DungeonStory.World.Residents
             if (string.IsNullOrWhiteSpace(displayName))
                 displayName = id.IndexOf(':') < 0 && id[0] >= '\uac00' && id[0] <= '\ud7a3'
                     ? id : characterNames[nameGeneration.Next(characterNames.Length)];
-            actor = new WorldActor(id, displayName, cell, body, sex, movement, proficiencies, readEquipment, ReportMoved, PresenceChanged, speciesDefinition, formId, selectedDyes);
+            actor = new WorldActor(id, displayName, cell, body, sex, movement, proficiencies, readEquipment, ReportMoved, PresenceChanged, speciesDefinition, formId, selectedDyes, generatedDyes);
             if (origin != null)
                 foreach (var entry in origin.Proficiencies)
                     if (entry.Experience > 0) actor.CreditPractice(entry.SkillId, entry.Experience, CharacterPractice.Maximum);

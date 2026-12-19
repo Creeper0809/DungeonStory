@@ -1,4 +1,4 @@
-using DungeonStory.World.Inventory;
+﻿using DungeonStory.World.Inventory;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -34,7 +34,7 @@ namespace DungeonStory.World.Presentation
         private readonly Label shopStatus;
         private readonly GridDiningPanel dining;
         private readonly GridProductionPanel production;
-        private readonly GridResearchPanel research;
+        private readonly GridFacilityUpgrade upgrade;
         private readonly GridCultivationPanel cultivation;
         private readonly GridCoolingPanel cooling;
         private readonly GridDrainagePanel drainage;
@@ -71,6 +71,7 @@ namespace DungeonStory.World.Presentation
         private bool ExternalSelected => selectedSubject is GridInspectionSubject.Invader or GridInspectionSubject.Customer or GridInspectionSubject.Prisoner;
         private bool CharacterSelected => selectedId != null && (selectedSubject == GridInspectionSubject.Worker || ExternalSelected);
         private CellCoord? groundCell;
+        private long selectedWildlifeId;
         private CellCoord? invasionEntry;
         private static readonly string[] GroundTools = { "facility-resource", "facility-harvest" };
         private readonly List<(GridInspectionSubject subject, string id)> candidates = new List<(GridInspectionSubject, string)>();
@@ -84,21 +85,26 @@ namespace DungeonStory.World.Presentation
         private readonly IntegerField units, target;
         private readonly FloatField rate;
         private readonly Button rotate, panel, place, inspect;
+        private readonly Button groundHarvest, groundHarvestCancel;
+        private readonly GridWorkOrderGroups orderGroups;
+        private readonly Foldout logistics;
         private GridWorld selectedWorld;
         private string selectedId, ejectorId;
         private int rotation;
+        private string plannedSiteId;
         private bool open;
         private float nextRead;
-        private readonly Label summary;
+        private readonly Label summary, selectionFacts;
         private readonly Foldout constructionOptions;
         private readonly GridInspectionTabs inspectionTabs;
+        private GridFacilityInspectionTabs facilityTabs;
         private readonly GridBuildPalette buildPalette;
         private long sampledEjectorRevision = -1;
         private long previousDispatch;
         private int displayedUnlockCount = -1;
         private double previousSeconds, measuredRate;
 
-        public GridFacilityPanel(GridWorldBehaviour host, VisualElement toolbar, Label status, Action<string> chooseTool, GridEquipmentPanel equipment)
+        public GridFacilityPanel(GridWorldBehaviour host, VisualElement toolbar, Label status, Action<string> chooseTool, GridEquipmentPanel equipment, GridWorkOrderGroups orderGroups)
         {
             this.host = host;
             GridCommandTiles.Decorate(toolbar.Q<Button>("facility-remove"), "철거", GridCommandTiles.Symbol.Demolish);
@@ -106,7 +112,7 @@ namespace DungeonStory.World.Presentation
             shopStatus = toolbar.Q<Label>("shop-status");
             dining = new GridDiningPanel(toolbar, host);
             production = new GridProductionPanel(toolbar, host, chooseTool);
-            research = new GridResearchPanel(toolbar, host);
+            upgrade = new GridFacilityUpgrade(toolbar, host);
             cultivation = new GridCultivationPanel(toolbar);
             cooling = new GridCoolingPanel(toolbar);
             drainage = new GridDrainagePanel(toolbar);
@@ -139,9 +145,19 @@ namespace DungeonStory.World.Presentation
             shelfSettings.style.display = DisplayStyle.None;
             this.toolbar = toolbar;
             this.status = status;
+            this.orderGroups = orderGroups;
+            logistics = toolbar.Q<Foldout>("logistics-settings");
+            var actions = toolbar.Q("facility-command-buttons");
+            var initial = GridWorkOrderGroups.Command("gather");
+            groundHarvest = GridCommandTiles.Create("selected-ground-harvest", initial.Label, initial.Icon, () => OrderSelectedGround(false));
+            groundHarvestCancel = GridCommandTiles.Create("selected-ground-harvest-cancel", "지시 취소", GridCommandTiles.Symbol.Cancel, () => OrderSelectedGround(true));
+            actions.Add(groundHarvest);
+            actions.Add(groundHarvestCancel);
+            groundHarvest.style.display = groundHarvestCancel.style.display = DisplayStyle.None;
             summary = toolbar.Q<Label>("selection-summary");
+            selectionFacts = toolbar.Q<Label>("selection-facts");
             constructionOptions = toolbar.Q<Foldout>("construction-options");
-            characters = new GridCharacterInspector(host,toolbar,status);
+            characters = new GridCharacterInspector(host,toolbar,status,DescribeInventory,orderGroups);
             doorPanel = new GridDoorPanel(host, toolbar);
             details = toolbar.Q<Label>("facility-details");
             membership = new GridMembershipPanel(toolbar, host);
@@ -159,7 +175,7 @@ namespace DungeonStory.World.Presentation
             harvestSource.formatListItemCallback = HarvestLabel;
             harvestSource.formatSelectedValueCallback = HarvestLabel;
             raid = new GridRaidTools(host, toolbar);
-            inspectionTabs = new GridInspectionTabs(host, toolbar, equipment, RefreshCharacterPage);
+            inspectionTabs = new GridInspectionTabs(host, toolbar, equipment, characters.Profile, RefreshCharacterPage);
             buildPalette = new GridBuildPalette(host, toolbar, id => { definition.value = id; chooseTool("facility-place"); });
             bodyPlan = toolbar.Q<DropdownField>("body-plan");
             fluidOrigin = toolbar.Q<DropdownField>("fluid-origin");
@@ -172,6 +188,13 @@ namespace DungeonStory.World.Presentation
             target = toolbar.Q<IntegerField>("facility-target"); rate = toolbar.Q<FloatField>("facility-rate");
             rotate = toolbar.Q<Button>("facility-rotate"); panel = toolbar.Q<Button>("facility-panel");
             place = toolbar.Q<Button>("facility-place"); inspect = toolbar.Q<Button>("facility-inspect");
+            HudIcons.Apply(rotate, "rotate-right");
+            HudIcons.Apply(toolbar.Q<Button>("facility-preview"), "preview");
+            HudIcons.Apply(place, "build", true);
+            HudIcons.Apply(toolbar.Q<Button>("facility-next"), "target-next");
+            HudIcons.Apply(toolbar.Q<Button>("facility-shop-cashier"), "villager", true, 16);
+            HudIcons.Apply(toolbar.Q<Button>("facility-shop-close"), "exit", true, 16);
+            HudIcons.Apply(toolbar.Q<Button>("facility-shop-open"), "coin", true, 16);
             definition.RegisterValueChangedCallback(OnConstructionChoice);
             RefreshConstructionChoice();
             selectedWorld = host.World;
@@ -185,7 +208,7 @@ namespace DungeonStory.World.Presentation
             membership.Unbind();
             raid.Dispose();
             production.Unbind();
-            research.Unbind();
+            upgrade.Hide();
             cultivation.Unbind();
             cooling.Unbind();
             drainage.Unbind();
@@ -195,7 +218,8 @@ namespace DungeonStory.World.Presentation
             definition.UnregisterValueChangedCallback(OnConstructionChoice);
             definition.formatListItemCallback = null;
             definition.formatSelectedValueCallback = null;
-            inspectionTabs.Hide();
+            inspectionTabs.Dispose();
+            facilityTabs?.Dispose();
             sleeping.Unbind();
             externalChoice.formatListItemCallback = null;
             externalChoice.formatSelectedValueCallback = null;
@@ -223,9 +247,11 @@ namespace DungeonStory.World.Presentation
             string previous = definition.value;
             definition.choices = choices;
             definition.SetValueWithoutNotify(choices[Math.Max(0, choices.IndexOf(previous))]);
-            if (toolbar.parent.ClassListContains("play-hud") && !host.Definition.Content.TryReadFacilityLabel(definition.value, out _, out _))
+            if (toolbar.parent.ClassListContains("play-hud") && (!host.Definition.Content.TryReadConstructionLabel(definition.value, out _, out _) ||
+                !host.World.Facilities.IsConstructionUnlocked(definition.value)))
                 foreach (string id in choices)
-                    if (host.Definition.Content.TryReadFacilityLabel(id, out _, out _)) { definition.SetValueWithoutNotify(id); break; }
+                    if (host.Definition.Content.TryReadConstructionLabel(id, out _, out _) &&
+                        host.World.Facilities.IsConstructionUnlocked(id)) { definition.SetValueWithoutNotify(id); break; }
             var sources = new List<string>();
             foreach (var source in host.World.Construction.Ground.HarvestDefinitions) sources.Add(source.Id);
             GridSandboxTools.SetChoices(harvestSource, sources);
@@ -238,9 +264,37 @@ namespace DungeonStory.World.Presentation
         private string ConstructionLabel(string id) => string.IsNullOrEmpty(id) || host.World.Facilities.IsConstructionUnlocked(id)
             ? FacilityLabel(id) : FacilityLabel(id) + " (연구 필요)";
 
-        private void OnConstructionChoice(ChangeEvent<string> change) => RefreshConstructionChoice();
-        private void RefreshConstructionChoice() => place.SetEnabled(!string.IsNullOrEmpty(definition.value) &&
-            host.World.Facilities.IsConstructionUnlocked(definition.value));
+        private void OnConstructionChoice(ChangeEvent<string> change)
+        {
+            RefreshConstructionChoice();
+            buildPalette.Refresh(definition.value);
+        }
+        private void RefreshConstructionChoice()
+        {
+            bool selected=!string.IsNullOrEmpty(definition.value);
+            bool unlocked=selected && host.World.Facilities.IsConstructionUnlocked(definition.value);
+            place.SetEnabled(unlocked);
+            definition.tooltip=selected ? GridBuildPalette.ConstructionUnlockReason(host.World,definition.value) : string.Empty;
+            place.tooltip=definition.tooltip;
+        }
+
+        internal bool Building => open && constructionOptions.value && toolbar.parent.ClassListContains("play-hud");
+        internal bool HasPlacement => Building && plannedSiteId != null && buildPalette.Placement?.Id == definition.value;
+        internal void RotatePlacement()
+        {
+            rotation = (rotation + 1) % Facing.Length;
+            status.text = string.Empty;
+        }
+
+        internal void PreviewPlacement(GridPlacementPreview preview, CellCoord cell)
+        {
+            var choice = buildPalette.Placement;
+            bool valid = host.World.Construction.CanStart(plannedSiteId, choice.Id, cell, rotation, choice.FrameMaterialId, out _);
+            preview.Show(choice, cell, rotation, valid);
+        }
+        internal bool DismissBuildPanel() => buildPalette.Dismiss();
+        internal bool CloseMaterialMenu() => Building && buildPalette.CloseMenus();
+        internal bool CycleMaterial(float delta, Vector2 panelPoint) => Building && buildPalette.Cycle(delta, panelPoint);
 
         public void Choose(string choice, ref string mode)
         {
@@ -248,8 +302,11 @@ namespace DungeonStory.World.Presentation
             if (choice == "facility-panel" || choice == "facility-close")
             {
                 open = choice != "facility-close" && (!open || !constructionOptions.value);
+                plannedSiteId = null;
+                buildPalette.ResetPanels();
+                if (open && toolbar.parent.ClassListContains("play-hud")) RefreshDefinitions();
                 if (!open) { HideShelfSettings(); cultivation.Hide(); cooling.Hide(); drainage.Hide(); furnishings.Hide(); trapTuning.Hide(); maintenance.Hide(); }
-                if (!open) { dining.Hide(); inspectionTabs.Hide(); }
+                if (!open) { dining.Hide(); inspectionTabs.Hide(); facilityTabs?.Hide(); }
                 toolbar.EnableInClassList("industry-active", open);
                 mode = open ? "facility-inspect" : "select";
                 ejectorId = null;
@@ -266,13 +323,14 @@ namespace DungeonStory.World.Presentation
                 || Array.IndexOf(GroundTools, choice) >= 0)
             {
                 mode = choice;
+                if (choice == "facility-place") plannedSiteId = definition.value + "-" + Guid.NewGuid().ToString("N");
                 ejectorId = null;
                 invasionEntry = null;
                 if (choice == "facility-inspect") SelectAt(host.Selection.SelectedCell, false);
                 status.text = mode switch
                 {
                     "facility-preview" => "배치할 위치를 선택하세요.",
-                    "facility-place" => "착공할 위치를 선택하세요.",
+                    "facility-place" => Building ? string.Empty : "착공할 위치를 선택하세요.",
                     "facility-worker" => "Click a walkable cell to place a resident.",
                     "facility-invade" => "Click the invader's entry cell, then a reachable destination. Try opposite ends of a walkable row.",
                     "facility-supply" => "Click a walkable cell for an empty stockpile. Residents can unload harvested materials here.",
@@ -289,11 +347,8 @@ namespace DungeonStory.World.Presentation
                 status.text = sleeping.Assign(host.World, selectedSubject == GridInspectionSubject.Worker ? selectedId : null, choice == "facility-sleep-clear");
             else if (choice.StartsWith("facility-production-", StringComparison.Ordinal))
                 status.text = production.Choose(choice, host.World, selectedSubject == GridInspectionSubject.Facility ? selectedId : null);
-            else if (choice.StartsWith("facility-research-", StringComparison.Ordinal))
-            {
-                status.text = research.Submit(choice, host.World, selectedSubject == GridInspectionSubject.Facility ? selectedId : null);
-                research.RefreshState();
-            }
+            else if (choice == "facility-upgrade")
+                status.text = upgrade.Open(selectedSubject == GridInspectionSubject.Facility ? selectedId : null);
             else if (choice == "facility-staff-auto")
             {
                 status.text = selectedSubject == GridInspectionSubject.Facility && selectedId != null &&
@@ -357,9 +412,10 @@ namespace DungeonStory.World.Presentation
             else if (choice == "facility-raid-announce") status.text = raid.Announce(ref mode);
             else if (choice == "facility-rotate")
             {
-                rotation = (rotation + 1) % Facing.Length;
+                RotatePlacement();
                 rotate.text = "방향: " + new[] { "오른쪽", "위", "왼쪽", "아래" }[rotation];
-                status.text = string.Empty;
+                rotate.tooltip = rotate.text;
+                HudIcons.Apply(rotate, new[] { "rotate-right", "rotate-up", "rotate-left", "rotate-down" }[rotation]);
             }
             else if (choice == "facility-next") SelectAt(host.Selection.SelectedCell, true);
             else if (choice == "facility-inspect-external")
@@ -434,13 +490,45 @@ namespace DungeonStory.World.Presentation
             Refresh();
         }
 
+        internal void IncludeSelection(GridMultiSelection group)
+        {
+            if (open && selectedWorld == host.World)
+                group.IncludeInspector(CurrentSelection, groundCell, selectedWildlifeId, selectedDoor);
+        }
+
+        internal bool CollapseInspectionTab() => open && (inspectionTabs.Collapse() || facilityTabs?.Collapse() == true);
+        internal bool ShowingResident => open && inspectionTabs.ShowingResident;
+
+        internal void LeaveInspection(ref string mode)
+        {
+            if (open) Choose("facility-close", ref mode);
+            SelectAt(null, false);
+        }
+
+        internal static bool IsUpgradeableCore(in FacilitySnapshot node) =>
+            node.Definition.CoreCapacity > 0 && node.Definition.SupportsStageUpgrade;
+
+        internal static bool TryDemolish(GridWorld world, string id, bool facility, out string reason)
+        {
+            if (facility)
+            {
+                if (!world.Facilities.TryGetSnapshot(id, out var node)) { reason = "시설이 없습니다."; return false; }
+                if (IsUpgradeableCore(node)) { reason = "던전석은 철거할 수 없습니다."; return false; }
+                if (node.Ruined) return world.Construction.TryRequestDemolition(id, out reason);
+            }
+            if (!world.Facilities.CanRemove(id, out reason)) return false;
+            bool ok = world.TryRemove(id, out _, out var failure);
+            reason = ok ? string.Empty : GridDisplayNames.Failure(failure);
+            return ok;
+        }
+
         private void OperateConstruction(string choice)
         {
             var construction = host.World.Construction;
             if (choice == "facility-remove" && selectedSubject == GridInspectionSubject.Supply && selectedId != null)
             {
-                bool ok = host.World.TryRemove(selectedId, out _, out var failure);
-                status.text = ok ? string.Empty : GridDisplayNames.Failure(failure);
+                bool ok = TryDemolish(host.World, selectedId, false, out var reason);
+                status.text = ok ? string.Empty : reason;
                 if (ok) SelectAt(host.Selection.SelectedCell, false);
                 return;
             }
@@ -484,15 +572,8 @@ namespace DungeonStory.World.Presentation
             switch (choice)
             {
                 case "facility-remove":
-                    if (node.Ruined)
-                    {
-                        ok = host.World.Construction.TryRequestDemolition(node.Id, out var reason);
-                        detail = ok ? string.Empty : reason;
-                        break;
-                    }
-                    ok = host.World.TryRemove(node.Id, out _, out var failure);
-                    detail = ok ? string.Empty : GridDisplayNames.Failure(failure);
-                    if (ok) SelectAt(host.Selection.SelectedCell, false);
+                    ok = TryDemolish(host.World, node.Id, true, out detail);
+                    if (ok && !node.Ruined) SelectAt(host.Selection.SelectedCell, false);
                     break;
                 case "facility-add":
                 case "facility-take":
@@ -560,15 +641,15 @@ namespace DungeonStory.World.Presentation
                 selectedSubject = GridInspectionSubject.Ground;
                 selectedId = null;
                 groundCell = cell;
+                selectedWildlifeId = ground.TryReadNode(cell, out var chosenGround) ? chosenGround.Wildlife.Id : 0;
                 if (units.value <= 0) status.text = "Enter a positive number of units.";
                 else if (mode == "facility-harvest")
                 {
                     if (!ground.TryReadNode(cell, out var node)) status.text = "Select a resource with material remaining.";
                     else
                     {
-                        status.text = ground.TryOrderHarvest(cell, units.value)
-                            ? $"Ordered {units.value} {node.Item} at {cell}. A resident will harvest it and leave it on the ground."
-                            : $"Harvest order rejected at {cell}. {node.Units} {node.Item} remaining, {node.OrderedUnits} already ordered.";
+                        int requested = node.Wildlife.Id > 0 ? node.Units - node.OrderedUnits : units.value;
+                        status.text = (node.Wildlife.Id>0 ? ground.TryOrderHunt(node.Wildlife.Id) : ground.TryOrderHarvest(cell, requested)) ? string.Empty : "현재 이 작업을 지시할 수 없습니다.";
                     }
                 }
                 else
@@ -621,14 +702,26 @@ namespace DungeonStory.World.Presentation
             else if (mode == "facility-preview")
             {
                 string id = definition.value + "-" + Guid.NewGuid().ToString("N");
-                bool ok = host.World.Construction.CanStart(id, definition.value, cell, rotation, out var reason);
+                bool ok = host.World.Construction.CanStart(id, definition.value, cell, rotation, buildPalette.MaterialId, out var reason);
                 status.text = ok ? $"{FacilityLabel(definition.value)} 배치 가능" : reason;
             }
             else if (mode == "facility-place")
             {
-                string id = definition.value + "-" + Guid.NewGuid().ToString("N");
-                bool ok = host.World.Construction.TryStart(id, definition.value, cell, rotation, out var reason);
-                if (ok) { selectedId = id; selectedSubject = GridInspectionSubject.Site; }
+                string id = plannedSiteId ?? definition.value + "-" + Guid.NewGuid().ToString("N");
+                bool ok = host.World.Construction.TryStart(id, definition.value, cell, rotation, buildPalette.MaterialId, out var reason);
+                if (ok)
+                {
+                    plannedSiteId = null;
+                    selectedId = id;
+                    selectedSubject = GridInspectionSubject.Site;
+                    if (toolbar.parent.ClassListContains("play-hud"))
+                    {
+                        buildPalette.ResetPanels();
+                        constructionOptions.value = false;
+                        mode = "facility-inspect";
+                        place.RemoveFromClassList("chosen");
+                    }
+                }
                 status.text = ok ? string.Empty : reason;
             }
             else if (mode == "facility-assign-site")
@@ -741,6 +834,114 @@ namespace DungeonStory.World.Presentation
             OpenInspection(ref mode); return true;
         }
 
+        internal bool InspectingGround => selectedSubject == GridInspectionSubject.Ground;
+
+        private bool TryReadSelectedGround(out GroundNodeSnapshot node)
+        {
+            node = default;
+            if (!InspectingGround || !groundCell.HasValue) return false;
+            var ground = host.World.Construction.Ground;
+            if (selectedWildlifeId > 0)
+            {
+                if (!ground.TryReadWildlife(selectedWildlifeId, out node) ||
+                    !LocalExplorationVisibility.CanInspect(host.World, node.Cell)) return false;
+                groundCell = node.Cell;
+                return true;
+            }
+            if (!LocalExplorationVisibility.CanInspect(host.World, groundCell.Value) || !ground.TryReadNode(groundCell.Value, out node)) return false;
+            return node.Wildlife.Id == 0;
+        }
+
+        private static string WildlifeActivity(in GroundNodeSnapshot node) => node.Wildlife.Phase switch
+        {
+            HuntPhase.Approach => "접근 중",
+            HuntPhase.Aim => "조준 중",
+            HuntPhase.Flight => "공격 진행 중",
+            HuntPhase.Reel => "작살 회수 중",
+            HuntPhase.Dress => "사체 손질 중",
+            _ => node.OrderedUnits > 0 ? "사냥 지정" : "미지정"
+        };
+
+        private static string WildlifeMoodLabel(WildlifeMood mood) => mood switch
+        {
+            WildlifeMood.Alert => "경계",
+            WildlifeMood.Flee => "도주",
+            WildlifeMood.Threat => "위협",
+            WildlifeMood.Charge => "돌진",
+            WildlifeMood.Recover => "숨 고르기",
+            WildlifeMood.Dead => "사체",
+            WildlifeMood.Hooked => "작살에 걸림",
+            _ => "평온"
+        };
+
+        private static bool CanSplit(in GroundNodeSnapshot node) =>
+            !node.ExcavatesTerrain && node.Wildlife.Id == 0 && node.Units - node.OrderedUnits > 1;
+
+        private void OrderSelectedGround(bool cancel)
+        {
+            if (!InspectingGround || !groundCell.HasValue) return;
+            var ground = host.World.Construction.Ground;
+            nextRead = 0;
+            if (cancel && selectedWildlifeId > 0)
+            {
+                status.text = ground.TryCancelHunt(selectedWildlifeId) ? string.Empty : "현재 이 사냥 지시를 취소할 수 없습니다.";
+                return;
+            }
+            if (!TryReadSelectedGround(out var node)) { status.text = "대상을 찾을 수 없습니다."; return; }
+            if (cancel)
+            {
+                status.text = ground.TryCancelHarvest(node.Cell, !node.ExcavatesTerrain, node.ExcavatesTerrain)
+                    ? string.Empty : "현재 이 지시를 취소할 수 없습니다.";
+                return;
+            }
+            bool wildlife = node.Wildlife.Id > 0;
+            bool ok;
+            if (wildlife) ok = ground.TryOrderHunt(node.Wildlife.Id);
+            else
+            {
+                int remaining = ground.OrderableHarvestUnits(node.Cell);
+                int requested = CanSplit(node) && logistics.value ? units.value : remaining;
+                if (remaining > 0 && (requested <= 0 || requested > remaining))
+                {
+                    status.text = $"1~{remaining}개까지 지정할 수 있습니다.";
+                    return;
+                }
+                ok = remaining > 0 && (node.ExcavatesTerrain && host.World.Exploration != null
+                    ? ground.TryRequestExcavationPlan(node.Cell)
+                    : ground.TryOrderHarvest(node.Cell, requested));
+            }
+            if (ok) { status.text = string.Empty; return; }
+            string reason = wildlife ? ground.HuntOrderBlockReason(node.Cell) : ground.HarvestWaitReason(node.Cell);
+            status.text = string.IsNullOrEmpty(reason) ? "현재 이 작업을 지시할 수 없습니다." : reason;
+        }
+
+        private void RefreshGroundActions()
+        {
+            var ground = host.World.Construction.Ground;
+            bool found = TryReadSelectedGround(out var node);
+            bool wildlife = selectedWildlifeId > 0 && InspectingGround;
+            bool planned = found && node.ExcavatesTerrain && ground.HasExcavationPlan(node.Cell);
+            bool canOrder = found && !planned && node.Units > node.OrderedUnits;
+            bool canCancel;
+            if (wildlife)
+                canCancel = found ? node.OrderedUnits > 0 : ground.TryReadWildlife(selectedWildlifeId, out var last) && last.OrderedUnits > 0;
+            else canCancel = found && ground.CanCancelHarvest(node.Cell, !node.ExcavatesTerrain, node.ExcavatesTerrain);
+            logistics.text = InspectingGround ? "수량 지정" : "물류 · 채취";
+            logistics.style.display = CharacterSelected || selectedSubject == GridInspectionSubject.Door ||
+                InspectingGround && !(found && CanSplit(node)) ? DisplayStyle.None : DisplayStyle.Flex;
+            groundHarvest.style.display = canOrder ? DisplayStyle.Flex : DisplayStyle.None;
+            groundHarvestCancel.style.display = canCancel ? DisplayStyle.Flex : DisplayStyle.None;
+            if (canCancel) GridCommandTiles.SetLabel(groundHarvestCancel, wildlife ? "사냥 취소" : "지시 취소");
+            if (!canOrder) return;
+
+            string tool = node.ExcavatesTerrain ? "excavate" : orderGroups.Resolve(node.DefinitionId, node.OrderGroup, wildlife).Tool;
+            var (label, icon) = wildlife && node.Wildlife.Mood == WildlifeMood.Dead
+                ? ("손질", "meat") : GridWorkOrderGroups.Command(tool);
+            GridCommandTiles.Decorate(groundHarvest, label, icon);
+            groundHarvest.SetEnabled(wildlife ? ground.HuntOrderBlockReason(node.Cell).Length == 0 :
+                ground.OrderableHarvestUnits(node.Cell) > 0);
+        }
+
         internal bool InspectCell(CellCoord cell, ref string mode)
         {
             SyncWorld(); SelectAt(cell, false);
@@ -751,6 +952,20 @@ namespace DungeonStory.World.Presentation
             }
             OpenInspection(ref mode);
             return true;
+        }
+
+        internal bool InspectFacility(string id,CellCoord cell,ref string mode)
+        {
+            if(string.IsNullOrEmpty(id) || !host.World.Facilities.TryGetSnapshot(id,out _) ||
+                !LocalExplorationVisibility.CanInspect(host.World,cell))return false;
+            SyncWorld();SelectAt(cell,false);
+            foreach(var candidate in candidates)
+                if(candidate.subject==GridInspectionSubject.Facility && candidate.id==id)
+                {
+                    selectedSubject=candidate.subject;selectedId=candidate.id;
+                    OpenInspection(ref mode);return true;
+                }
+            return false;
         }
 
         private void OpenInspection(ref string mode)
@@ -765,39 +980,138 @@ namespace DungeonStory.World.Presentation
             status.text = string.Empty; nextRead = 0; Refresh();
         }
 
-        private string SelectionSummary()
+        private string GroundSummary(CellCoord cell, out string facts)
         {
+            facts = null;
+            var ground = host.World.Construction.Ground;
+            var info = new StringBuilder();
+            if (TryReadSelectedGround(out var node))
+            {
+                string name = host.Definition.Content.HarvestDisplayName(node.DefinitionId);
+                string itemName = host.Definition.ItemDisplayName(node.Item);
+                info.Append(name);
+                if (node.Wildlife.Id > 0)
+                {
+                    var animal = node.Wildlife;
+                    info.Append("  ·  ").Append(WildlifeMoodLabel(animal.Mood));
+                    if (animal.Mood != WildlifeMood.Dead) info.Append("  ·  체력 ").Append(animal.Health.ToString("0.#"));
+                    info.Append('\n').Append(itemName).Append("  최대 ").Append(node.Units).Append("개");
+                    if (node.OrderedUnits > 0 || animal.Phase != HuntPhase.None)
+                    {
+                        info.Append('\n').Append(WildlifeActivity(node));
+                        if (!string.IsNullOrEmpty(animal.Hunter)) info.Append("  ·  ").Append(host.World.CharacterDisplayName(animal.Hunter));
+                    }
+                    string reason = node.OrderedUnits > 0 || animal.Phase != HuntPhase.None
+                        ? animal.Reason : ground.HuntOrderBlockReason(node.Cell);
+                    if (!string.IsNullOrEmpty(reason)) info.Append('\n').Append(reason);
+                    return info.ToString();
+                }
+                if (node.ExcavatesTerrain)
+                {
+                    if (itemName == name) info.Clear();
+                    else info.Append("  ·  ");
+                    info.Append("굴착 시 ").Append(itemName);
+                }
+                else if (itemName != name) info.Append("  ·  ").Append(itemName);
+                info.Append(" ×").Append(node.Units);
+                if (node.OrderedUnits > 0)
+                    info.Append(node.OrderedUnits == node.Units ? "  ·  지정됨" : $"  ·  {node.OrderedUnits}개 지정");
+                else if (node.ExcavatesTerrain && ground.HasExcavationPlan(cell)) info.Append("  ·  계획됨");
+                if (node.GrowthRemaining > 0)
+                {
+                    if (node.OrderedUnits > 0) info.Append("\n채취 지시 중 재생 정지");
+                    else info.Append("\n재생까지 ").Append(Math.Ceiling(node.GrowthRemaining)).Append("초");
+                }
+                string wait = ground.HarvestWaitReason(cell);
+                if (!string.IsNullOrEmpty(wait)) info.Append('\n').Append(wait);
+            }
+            else if (selectedWildlifeId > 0) return $"마지막 목격 {cell} · 현재 보이지 않음";
+
+            var piles = ground.ReadPilesAt(cell);
+            int headingLength = info.Length;
+            for (int i = 0; i < piles.Count; i++)
+            {
+                var pile = piles[i];
+                if (info.Length > 0) info.Append('\n');
+                info.Append("바닥  ·  ").Append(host.Definition.ItemDisplayName(pile.Item)).Append(" ×").Append(pile.Inventory.Count(pile.Item));
+                int reserved = pile.Inventory.UsableCount(pile.Item) - pile.Inventory.Available(pile.Item);
+                if (reserved > 0) info.Append("  ·  예약 ").Append(reserved);
+                if (headingLength == 0) headingLength = info.Length;
+            }
+            return info.Length == 0 ? "비어 있음" : SplitSummary(info, headingLength, out facts);
+        }
+
+        // Lists grow with the world. Only the heading stays outside the scroll viewport.
+        private static string SplitSummary(StringBuilder text, int headingLength, out string facts)
+        {
+            int start = headingLength;
+            if (start < text.Length && text[start] == '\n') start++;
+            facts = start < text.Length ? text.ToString(start, text.Length - start) : null;
+            return text.ToString(0, headingLength);
+        }
+
+        private void AppendFacilityReadings(StringBuilder text, in FacilitySnapshot facility)
+        {
+            var definition = facility.Definition;
+            if (definition.HasPowerPort)
+            {
+                if (definition.Generation > 0) text.Append("\n발전 용량  ").Append(definition.Generation);
+                if (definition.Demand > 0)
+                    text.Append("\n필요 전력  ").Append(definition.Demand)
+                        .Append("  ·  공급률  ").Append(Mathf.RoundToInt(facility.PowerFraction * 100)).Append('%');
+                else if (definition.Generation == 0)
+                    text.Append(facility.Operational ? "\n송전 가능" : "\n송전 중지");
+            }
+            if (definition.FluidCapacity > 0 && definition.Transport is not (TransportRole.Pipe or TransportRole.PipeSorter))
+                AppendTank("저장량", facility.FluidKind, facility.FluidUnits, definition.FluidCapacity);
+            foreach (var tank in facility.Reservoirs)
+                AppendTank(tank.Label, tank.Kind, tank.Units, tank.Capacity);
+
+            void AppendTank(string label, string kind, int units, int capacity) =>
+                text.Append('\n').Append(label).Append("  ").Append(units).Append(" / ").Append(capacity)
+                    .Append("  ·  ").Append(units == 0 ? "비어 있음" : host.Definition.ItemDisplayName(kind));
+        }
+
+        private string SelectionSummary(out string facts)
+        {
+            facts = null;
             var world = host.World;
             if (selectedSubject == GridInspectionSubject.Door && selectedDoor.HasValue)
                 return world.Construction.TryReadBoundaryIntegrity(selectedDoor.Value,out var integrity) && integrity.Broken?"파괴됨":
                     world.Grid.GetBoundary(selectedDoor.Value).Kind == BoundaryKind.OpenDoor ? "열림" : "닫힘";
+            if (selectedSubject == GridInspectionSubject.Worker && toolbar.parent.ClassListContains("play-hud"))
+                return string.Empty;
             if (selectedSubject == GridInspectionSubject.Worker && world.Construction.Workforce.TryReadWorker(selectedId, out var worker))
             {
-                string activity = worker.Paused ? "중지" : worker.Escorting ? "호송" : worker.Stage switch
-                {
-                    ConstructionWorkerStage.Building => "시공",
-                    ConstructionWorkerStage.Harvesting => "채취",
-                    ConstructionWorkerStage.ToSupply or ConstructionWorkerStage.ToRestockSupply or ConstructionWorkerStage.GroundPickup => "수거",
-                    ConstructionWorkerStage.ToSite or ConstructionWorkerStage.ToRestockDestination or ConstructionWorkerStage.GroundDeposit => "운반",
-                    ConstructionWorkerStage.ToRecovery or ConstructionWorkerStage.Returning => "자재 회수",
-                    _ => "생활 중"
-                };
-                var text = new StringBuilder("· ").Append(activity);
-                if (world.Residents.TryRead(selectedId, out var resident))
-                {
-                    if (resident.Evacuating) text.Append("  ·  대피 중");
-                    if (resident.SelfCareStatus != null) text.Append("\n").Append(resident.SelfCareStatus);
-                }
-                if (worker.Bag.Total > 0) text.Append("\n소지품  ").Append(DescribeInventory(worker.Bag));
+                var text = new StringBuilder("· ").Append(characters.CurrentAction(worker));
+                if (world.Construction.Workforce.TryReadCarryLoad(selectedId, out long carried, out long limit))
+                    text.Append($"  ·  무게 {carried / 1000d:0.##} / {limit / 1000d:0.##} kg");
+                if (worker.Bag.Total > 0) facts = "소지품  " + DescribeInventory(worker.Bag);
                 return text.ToString();
             }
             if (selectedSubject == GridInspectionSubject.Facility && world.Facilities.TryGetSnapshot(selectedId, out var facility))
             {
                 var text = new StringBuilder(FacilityLabel(facility.Definition.Id));
                 if (facility.Ruined) text.Append("  ·  잔해");
-                else if (facility.Definition.HasPowerPort) text.Append("  ·  전력 ").Append(facility.PowerFraction.ToString("P0"));
-                if (facility.Inventory.Capacity > 0) text.Append("\n재고  ").Append(DescribeInventory(facility.Inventory));
+                else if ((facility.Definition.SupportsStageUpgrade || facility.Definition.CoreCapacity > 0) && world.Research.CurrentStage != null)
+                {
+                    string level = world.Research.CurrentStage.Label;
+                    if (level.StartsWith(text.ToString() + " ", StringComparison.Ordinal)) text.Clear();
+                    else text.Append("  ·  ");
+                    text.Append(level);
+                }
+                else if (facilityTabs == null && facility.Definition.HasPowerPort) text.Append("  ·  전력 ").Append(facility.PowerFraction.ToString("P0"));
+                if (facility.Definition.FrameMaterialId is string frameMaterial)
+                    text.Append("  ·  ").Append(host.Definition.ItemDisplayName(frameMaterial));
                 if (facility.Definition.Seats > 0) text.Append("  ·  사용 ").Append(facility.OccupiedSeats).Append('/').Append(facility.Definition.Seats);
+                if (facility.Definition.CoreCapacity > 0)
+                    text.Append("\n체력  ").Append(facility.CoreHealth).Append('/').Append(facility.Definition.CoreCapacity);
+                else if (facility.Definition.Durability is { } durability)
+                    text.Append("\n내구도  ").Append(facility.Durability.ToString("0.#")).Append(" / ").Append(durability.Capacity.ToString("0.#"));
+                int headingLength = text.Length;
+                if (facility.Inventory.Capacity > 0 && (facilityTabs == null || !GridFacilityInspectionTabs.HasStock(facility)))
+                    text.Append("\n재고  ").Append(DescribeInventory(facility.Inventory));
+                if (facilityTabs != null) AppendFacilityReadings(text, facility);
                 if (facility.Immersed) text.Append("\n침수로 가동 중단");
                 var changes=world.Facilities.RecentStateChanges;
                 for(int i=changes.Count-1,shown=0;i>=0&&shown<3;i--)
@@ -806,22 +1120,32 @@ namespace DungeonStory.World.Presentation
                     text.Append("\n").Append(change.Time.ToString("0.#")).Append("초 · ")
                         .Append(change.Kind==FacilityStateChangeKind.ImmersionStopped?"침수로 가동 중단":"배수 후 가동 복구");shown++;
                 }
-                return text.ToString();
+                return SplitSummary(text, headingLength, out facts);
             }
             if (selectedSubject == GridInspectionSubject.Site)
                 foreach (var site in world.Construction.SiteSnapshots)
                     if (site.Id == selectedId)
                     {
-                        var text = new StringBuilder(site.Definition is BoundaryConstructionDefinition boundary ? boundary.DisplayName : FacilityLabel(site.Definition.Id)).Append("  ·  시공 ").Append(site.WorkDone.ToString("0.#")).Append('/').Append(site.WorkRequired.ToString("0.#"));
+                        var text = new StringBuilder(site.Definition is BoundaryConstructionDefinition boundary ? boundary.DisplayName : FacilityLabel(site.Definition.Id))
+                            .Append("  ·  시공 ").Append(GridBuildMaterials.FormatWork(site.WorkDone))
+                            .Append(" / ").Append(GridBuildMaterials.FormatWork(site.WorkRequired));
+                        if (site.Definition is FacilityDefinition building && building.FrameMaterialId is string materialId)
+                            text.Append("  ·  ").Append(host.Definition.ItemDisplayName(materialId));
+                        int headingLength = text.Length;
                         foreach (string material in site.MaterialItems)
                         {
                             int missing = site.RemainingNeed(material);
-                            if (missing > 0) text.Append("\n필요  ").Append(host.Definition.ItemDisplayName(material)).Append(' ').Append(missing);
+                            if (missing > 0)
+                            {
+                                text.Append("\n미도착 자재  ").Append(host.Definition.ItemDisplayName(material)).Append(' ').Append(missing).Append("개");
+                                int assigned=world.Construction.Workforce.AssignedUnits(site.Id,material);
+                                text.Append(assigned>0 ? " · 운반 배정 "+assigned+"개" : " · 운반 미배정");
+                            }
                         }
-                        return text.ToString();
+                        return SplitSummary(text, headingLength, out facts);
                     }
             if (CharacterSelected) return "· " + (selectedSubject == GridInspectionSubject.Customer ? "손님" : selectedSubject == GridInspectionSubject.Prisoner ? "수감자" : "침입자");
-            if (selectedSubject == GridInspectionSubject.Ground) return "바닥 자원";
+            if (InspectingGround && groundCell.HasValue) return GroundSummary(groundCell.Value, out facts);
             if (selectedSubject == GridInspectionSubject.Supply) return "적재 구역";
             return "건설";
         }
@@ -831,6 +1155,7 @@ namespace DungeonStory.World.Presentation
             if (cell.HasValue && !LocalExplorationVisibility.CanInspect(host.World,cell.Value)) cell=null;
             candidates.Clear(); doorCandidates.Clear(); selectedDoor = null;
             groundCell = cell;
+            selectedWildlifeId = 0;
             if (!demandDestinationOnly && host.Selection.LastClickWorld is Vector3 point &&
                 cell.HasValue && host.Coordinates.WorldToCell(point).Equals(cell.Value) && host.GetComponent<GridView>().TryPickDoor(point, out var door))
             {
@@ -854,9 +1179,17 @@ namespace DungeonStory.World.Presentation
                     foreach (var supply in construction.SupplySnapshots)
                         if (supply.IsStockpile && supply.Cell == cell.Value) candidates.Add((GridInspectionSubject.Supply, supply.Id));
                     var ground = construction.Ground;
-                    if (ground.TryReadNode(cell.Value, out _) || ground.ReadPilesAt(cell.Value).Count > 0)
+                    if (ground.TryReadNode(cell.Value, out var staticGround) && staticGround.Wildlife.Id == 0 || ground.ReadPilesAt(cell.Value).Count > 0)
                         candidates.Add((GridInspectionSubject.Ground, null));
                     facilityView ??= host.GetComponent<GridFacilityView>();
+                    long clickedWildlife=0;
+                    if (host.Selection.LastClickWorld is Vector3 wildlifePoint && host.Coordinates.WorldToCell(wildlifePoint).Equals(cell.Value) &&
+                        facilityView.TryPickWildlife(wildlifePoint,out var pickedWildlife))
+                        clickedWildlife=pickedWildlife;
+                    else if (ground.TryReadWildlifeAt(cell.Value,out var atWildlife)) clickedWildlife=atWildlife.Wildlife.Id;
+                    if (clickedWildlife>0 && ground.TryReadWildlife(clickedWildlife,out var visibleWildlife) &&
+                        LocalExplorationVisibility.CanInspect(host.World,visibleWildlife.Cell))
+                        candidates.Insert(0,(GridInspectionSubject.Ground,"wild:"+clickedWildlife));
                     var workers = construction.Workforce.WorkerSnapshots;
                     for (int i = 0; i < workers.Count; i++)
                     {
@@ -893,6 +1226,13 @@ namespace DungeonStory.World.Presentation
             int index = cycle ? candidates.IndexOf((selectedSubject, selectedId)) + 1 : 0;
             if (candidates.Count == 0) { selectedId = null; selectedSubject = GridInspectionSubject.Facility; return; }
             (selectedSubject, selectedId) = candidates[index % candidates.Count];
+            if (InspectingGround) logistics.SetValueWithoutNotify(false);
+            if (InspectingGround && selectedId != null && selectedId.StartsWith("wild:",StringComparison.Ordinal) &&
+                long.TryParse(selectedId.Substring(5),out var pickedId))
+            {
+                selectedWildlifeId = pickedId;
+                TryReadSelectedGround(out _);
+            }
             if (selectedSubject == GridInspectionSubject.Door) selectedDoor = doorCandidates[selectedId];
         }
 
@@ -943,31 +1283,7 @@ namespace DungeonStory.World.Presentation
                     }
                 return $"Visitor {selectedId} has departed.";
             }
-            if (selectedSubject == GridInspectionSubject.Ground && groundCell.HasValue)
-            {
-                var cell = groundCell.Value;
-                var ground = construction.Ground;
-                var info = new StringBuilder().Append("Ground ").Append(cell);
-                bool any = false;
-                if (ground.TryReadNode(cell, out var node))
-                {
-                    info.Append(" | ").Append(node.DefinitionId).Append(": ").Append(node.Units).Append(' ').Append(node.Item)
-                        .Append(" remaining, ").Append(node.OrderedUnits).Append(" ordered");
-                    any = true;
-                }
-                var piles = ground.ReadPilesAt(cell);
-                for (int i = 0; i < piles.Count; i++)
-                {
-                    var pile = piles[i];
-                    int count = pile.Inventory.Count(pile.Item);
-                    info.Append(" | Loose ").Append(pile.Item).Append(' ').Append(count);
-                    int reserved = pile.Inventory.UsableCount(pile.Item) - pile.Inventory.Available(pile.Item);
-                    if (reserved > 0) info.Append(" (").Append(reserved).Append(" reserved)");
-                    any = true;
-                }
-                if (!any) info.Append(" | Clear");
-                return info.ToString();
-            }
+            if (InspectingGround && groundCell.HasValue) return $"바닥 {groundCell.Value}";
             if (selectedSubject == GridInspectionSubject.Site)
                 foreach (var site in construction.SiteSnapshots)
                     if (site.Id == selectedId)
@@ -980,8 +1296,18 @@ namespace DungeonStory.World.Presentation
                         foreach (string material in site.MaterialItems)
                         {
                             int assigned = construction.Workforce.AssignedUnits(site.Id, material);
-                            info.Append($" | {material}: {site.Delivered.Count(material)} on site, {site.Consumed(material)} used, {site.RemainingNeed(material)} needed");
-                            if (assigned > 0) info.Append($", {assigned} assigned for delivery");
+                            info.Append("\n").Append(host.Definition.ItemDisplayName(material)).Append(": 현장 ").Append(site.Delivered.Count(material))
+                                .Append("개 · 소비 ").Append(site.Consumed(material)).Append("개 · 미도착 ").Append(site.RemainingNeed(material)).Append("개");
+                            info.Append(assigned>0 ? " · 운반 배정 "+assigned+"개" : " · 운반 미배정");
+                        }
+                        if(!site.IsCancelled)
+                        {
+                            int builders=0,approaching=0;
+                            foreach(var builder in construction.Workforce.WorkerSnapshots)
+                                if(builder.SiteId==site.Id && !builder.Paused)
+                                { if(builder.Stage==ConstructionWorkerStage.Building)builders++;else approaching++; }
+                            if(builders+approaching>0)info.Append("\n작업자 배정: 시공 ").Append(builders).Append("명 · 이동/준비 ").Append(approaching).Append("명");
+                            else info.Append("\n시공자 배정 대기");
                         }
                         return info.ToString();
                     }
@@ -1147,12 +1473,17 @@ namespace DungeonStory.World.Presentation
         {
             if (ReferenceEquals(host.World, selectedWorld)) return;
             selectedWorld = host.World;
+            plannedSiteId = null;
+            rotation = 0;
+            selectedWildlifeId = 0;
             externalRoster = null;
             characters.ResetWorld();
+            inspectionTabs.Hide();
+            facilityTabs?.Hide();
             HideShelfSettings();
             dining.Hide();
             production.Hide();
-            research.Hide();
+            upgrade.Hide();
             cultivation.Hide();
             cooling.Hide();
             drainage.Hide();
@@ -1190,6 +1521,7 @@ namespace DungeonStory.World.Presentation
         {
             ValidateObservedCharacterSelection();
             characters.Refresh(CurrentSelection, page);
+            characters.RefreshOverview(inspectionTabs.ShowingResident, page == "profile");
             if (page == "social") sleeping.Refresh(host.World, selectedSubject == GridInspectionSubject.Worker ? selectedId : null);
             if (page == "info") membership.Refresh(host.World, CharacterSelected ? selectedId : null, selectedSubject == GridInspectionSubject.Invader);
         }
@@ -1199,7 +1531,8 @@ namespace DungeonStory.World.Presentation
             if (!open) return;
             SyncWorld();
             ValidateObservedCharacterSelection();
-            if (!CharacterSelected && groundCell.HasValue && !LocalExplorationVisibility.CanInspect(host.World,groundCell.Value))
+            if (InspectingGround && selectedWildlifeId > 0) TryReadSelectedGround(out _);
+            if (!CharacterSelected && (!InspectingGround || selectedWildlifeId == 0) && groundCell.HasValue && !LocalExplorationVisibility.CanInspect(host.World,groundCell.Value))
             { SelectAt(null,false);nextRead=0; }
             if (shownDefinitionCount != host.World.Facilities.Definitions.Count ||
                 harvestSource.choices.Count != host.World.Construction.Ground.HarvestDefinitions.Count) RefreshDefinitions();
@@ -1214,16 +1547,24 @@ namespace DungeonStory.World.Presentation
                     !(host.World.Construction.TryReadBoundaryIntegrity(selectedDoor.Value,out var integrity) && integrity.Broken))
                 { selectedDoor = null; selectedId = null; selectedSubject = GridInspectionSubject.Facility; }
             }
-            summary.text = SelectionSummary();
+            if (facilityTabs == null && toolbar.parent.ClassListContains("play-hud"))
+                facilityTabs = new GridFacilityInspectionTabs(host, toolbar);
+            summary.text = SelectionSummary(out var facts);
+            selectionFacts.text = facts ?? string.Empty;
+            selectionFacts.style.display = facts == null ? DisplayStyle.None : DisplayStyle.Flex;
             bool isDoor = selectedSubject == GridInspectionSubject.Door && selectedDoor.HasValue;
             doorPanel.Refresh(isDoor ? selectedDoor : null);
             toolbar.EnableInClassList("building-inspection", selectedId == null && constructionOptions.value);
             toolbar.EnableInClassList("character-inspection", CharacterSelected);
             toolbar.Q("character-orders").style.display = CharacterSelected ? DisplayStyle.Flex : DisplayStyle.None;
             toolbar.Q("facility-command-buttons").style.display = CharacterSelected || isDoor ? DisplayStyle.None : DisplayStyle.Flex;
-            toolbar.Q("shop-operations").style.display = CharacterSelected || isDoor ? DisplayStyle.None : DisplayStyle.Flex;
-            toolbar.Q("logistics-settings").style.display = CharacterSelected || isDoor ? DisplayStyle.None : DisplayStyle.Flex;
-            toolbar.Q("selection-actions").style.display = selectedId != null || groundCell.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            toolbar.EnableInClassList("ground-inspection", InspectingGround);
+            bool canCycle = !(InspectingGround || selectedSubject == GridInspectionSubject.Worker) || candidates.Count > 1;
+            toolbar.Q<Button>("facility-next").style.display = canCycle ? DisplayStyle.Flex : DisplayStyle.None;
+            toolbar.Q("shop-operations").style.display = CharacterSelected || isDoor || InspectingGround || selectedSubject == GridInspectionSubject.Site ? DisplayStyle.None : DisplayStyle.Flex;
+            toolbar.Q("selection-actions").style.display = (InspectingGround ? candidates.Count > 1 : selectedId != null || groundCell.HasValue)
+                ? DisplayStyle.Flex : DisplayStyle.None;
+            RefreshGroundActions();
             toolbar.Q<Button>("facility-remove").style.display = selectedSubject == GridInspectionSubject.Facility && selectedId != null ? DisplayStyle.Flex : DisplayStyle.None;
             toolbar.Q<Button>("facility-cancel").style.display = selectedSubject == GridInspectionSubject.Site && selectedId != null ? DisplayStyle.Flex : DisplayStyle.None;
             if (displayedUnlockCount != host.World.Research.CompletionLog.Count)
@@ -1238,7 +1579,9 @@ namespace DungeonStory.World.Presentation
             {
                 shownShop = activity;
                 string admission = activity.PatronEntrance is CellCoord entry ? $"자동 영업 · 입구 {entry}" : "자동 영업 닫힘";
-                string service = shop.IsEvacuating ? activity.Count>0?"대피 중":"영업 중단":activity.admissionBlocked?"외부 통로 단절":"접객 중";
+                string service = shop.IsEvacuating ? activity.Count>0?"대피 중":"영업 중단":
+                    !activity.PatronEntrance.HasValue ? "입구 미지정 · 신규 입장 닫힘":
+                    activity.admissionBlocked?"외부 통로 단절":activity.Count>0?"접객 중":"손님 대기";
                 shopStatus.text = $"{service} · 손님 {activity.Count}명 · 매출 {shop.Revenue}";
                 shopStatus.tooltip = activity.admissionBlocked ? admission+"\n신규 손님 대기" : admission;
             }
@@ -1246,6 +1589,7 @@ namespace DungeonStory.World.Presentation
             var defense = host.World.Defense;
             raid.Refresh();
             RefreshExternalChoices();
+            if (CharacterSelected) facilityTabs?.Hide();
             inspectionTabs.Refresh(CurrentSelection);
             RefreshCharacterPage(inspectionTabs.ActivePage);
             if (isDoor)
@@ -1262,10 +1606,11 @@ namespace DungeonStory.World.Presentation
             if (selectedId == null || selectedSubject != GridInspectionSubject.Facility && selectedSubject != GridInspectionSubject.Site
                 || !host.World.Facilities.TryGetSnapshot(selectedId, out var n))
             {
+                facilityTabs?.Hide();
                 HideShelfSettings();
                 dining.Hide();
                 production.Hide();
-                research.Hide();
+                upgrade.Hide();
                 cultivation.Hide();
                 cooling.Hide();
                 drainage.Hide();
@@ -1277,11 +1622,21 @@ namespace DungeonStory.World.Presentation
                 return;
             }
             selectedSubject = GridInspectionSubject.Facility;
-            toolbar.Q<Button>("facility-remove").style.display = n.Ruined ? DisplayStyle.None : DisplayStyle.Flex;
+            facilityTabs?.Refresh(n);
+            if (facilityTabs != null && !n.Definition.CanConfigureDispatch && !n.Definition.FilterMedium.HasValue)
+                logistics.style.display = DisplayStyle.None;
+            bool core = IsUpgradeableCore(n);
+            toolbar.Q<Button>("facility-remove").style.display = n.Ruined || core ? DisplayStyle.None : DisplayStyle.Flex;
+            if (core)
+            {
+                toolbar.Q("shop-operations").style.display = DisplayStyle.None;
+                toolbar.Q("logistics-settings").style.display = DisplayStyle.None;
+                if (candidates.Count <= 1) toolbar.Q("selection-actions").style.display = DisplayStyle.None;
+            }
             RefreshShelfSettings(n);
             dining.Refresh(host.World, n);
             production.Refresh(host.World, n);
-            research.Refresh(host.World, n);
+            upgrade.Refresh(n);
             cultivation.Refresh(host.World, n);
             cooling.Refresh(host.World, n);
             drainage.Refresh(host.World, n);
@@ -1315,7 +1670,7 @@ namespace DungeonStory.World.Presentation
             if (shop.TryReadShopRoom(n.Id, out var room))
                 info.Append($" | Room {room.RoomId} · {room.ShelfCount} shelves · {room.CheckoutCount} checkouts · {room.CashierCount} assigned cashiers · {room.CompletedSales} sales ({room.Revenue} gold)");
             if (n.Definition.CoreCapacity > 0)
-                info.Append($" | core HP {n.CoreHealth}/{n.Definition.CoreCapacity}");
+                info.Append($" | 체력 {n.CoreHealth}/{n.Definition.CoreCapacity}");
             if (n.Definition.HasPowerPort)
                 info.Append(" | power ").Append(n.PowerFraction.ToString("P0"));
             if (n.Inventory.Capacity > 0)
@@ -1329,8 +1684,7 @@ namespace DungeonStory.World.Presentation
                     .Append(reservoir.Kind == null ? "비어 있음" : host.Definition.ItemDisplayName(reservoir.Kind))
                     .Append(' ').Append(reservoir.Units).Append('/').Append(reservoir.Capacity);
             if (n.CapturedPollutionMass > 0) info.Append($" | 포집 오염 {n.CapturedPollutionMass:0.##}");
-            if (n.Definition.Durability != null)
-                info.Append(n.Ruined ? " | 파괴된 잔해 · 재고/유체/예약 정리와 진화 후 철거" : $" | 내구 {n.Durability:F1}/{n.Definition.Durability.Capacity:F1}");
+            if (n.Ruined) info.Append(" | 파괴된 잔해 · 재고/유체/예약 정리와 진화 후 철거");
             for (int i = 0; i < n.FluidLots.Count; i++)
             {
                 var lot = n.FluidLots[i];

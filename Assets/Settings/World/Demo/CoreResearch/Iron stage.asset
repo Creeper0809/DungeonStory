@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Iron stage
   m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchStageSO
   id: stage:iron
-  label: "\uCCA0\uAE30"
+  label: "\uB358\uC804\uC11D Lv.2"
   previous: {fileID: 11400000, guid: 94576c5d835e16d47aef8d1fa7da6f0a, type: 2}
   entryProject: {fileID: 11400000, guid: 10541f649c6375840b86fed2300a330b, type: 2}
   projects:
@@ -22,3 +22,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 404f7c80705d1684b8d65928f947b2b0, type: 2}
   - {fileID: 11400000, guid: 7fb9b1590ee2dde46866e5954cc87107, type: 2}
   - {fileID: 11400000, guid: 44585131f65bc5c40b5ead22cb8b981f, type: 2}
+  - {fileID: 11400000, guid: a5602ec6d56e98e44a457e67fa5c5b52, type: 2}
+  - {fileID: 11400000, guid: 3529d17b23e479b409feeefe05835d72, type: 2}

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: processor-FacilityBlueprintSO-processor
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: processor
-  displayName: 
+  displayName: "\uAC00\uACF5\uAE30"
   buildCategory: 
+  showInBuildMenu: 1
   cells:
   - {x: 0, y: 0}
   portCells: []
@@ -24,6 +25,7 @@ MonoBehaviour:
   blocksMovement: 0
   requiresEnclosedRoom: 0
   allowsWaterPlacement: 0
+  minimumSaleCondition: 0.8
   buildSeconds: 4
   materials:
   - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}

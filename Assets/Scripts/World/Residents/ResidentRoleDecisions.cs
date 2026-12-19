@@ -92,6 +92,60 @@ namespace DungeonStory.World.Residents
             return true;
         }
 
+        private bool TryReadFieldResident(string id, out ResidentAgent actor)
+        {
+            actor = null;
+            return routine != null && id != null && !expedition.ContainsKey(id) && !capturedResidents.ContainsKey(id) &&
+                agents.TryGetValue(id, out actor) && !actor.Worker.Paused &&
+                actor.CanAct(ResidentWorkExecutor.Instance) && actor.Mood.AcceptsRoutineCommands();
+        }
+
+        internal int FieldServingCount(string id, string item, double secondsAway, Func<string, string, bool> matches)
+        {
+            if (string.IsNullOrWhiteSpace(item) || matches == null || !(secondsAway > 0) || !double.IsFinite(secondsAway) ||
+                !TryReadFieldResident(id, out var actor)) return 0;
+            long total = 0;
+            for (int slot = 0; slot < routine.Needs.Length; slot++)
+            {
+                int count = 0;
+                foreach (var activity in routine.Activities)
+                    if (activity.Executor is ResidentConsumeExecutor serving && serving.FieldNeedSlot == slot &&
+                        actor.CanAct(serving) && serving.AcceptsItem(item, matches))
+                        count = Math.Max(count, serving.FieldServingCount(this, actor, secondsAway));
+                // One consumption applies one purpose. Distinct needs require separate units;
+                // alternate activities for the same need must not be counted twice.
+                total += count;
+            }
+            return total <= int.MaxValue ? (int)total : 0;
+        }
+
+        internal bool TryConsumeFieldServing(string id, string item, Func<string, string, bool> matches,
+            Func<bool> consume, out double seconds)
+        {
+            seconds = 0;
+            if (string.IsNullOrWhiteSpace(item) || matches == null || consume == null || !TryReadFieldResident(id, out var actor) ||
+                actor.Responding || actor.Escape != null || actor.UsingFacility || actor.ReceivingAssistedRest || actor.RestaurantMeal || actor.PickupMeal ||
+                actor.NaturalIntakeTarget.HasValue || Services.HoldsSeat(id) ||
+                actor.Activity != null && actor.Activity.Executor != ResidentWorkExecutor.Instance) return false;
+            var state = new ResidentDecisionContext(actor.Needs, IsFreeTime, false);
+            ResidentConsumeExecutor selected = null;
+            string selectedId = null;
+            double best = double.NegativeInfinity;
+            foreach (var activity in routine.Activities)
+            {
+                if (activity.Executor is not ResidentConsumeExecutor serving || !actor.CanAct(serving) ||
+                    !serving.AcceptsItem(item, matches) || !serving.CanServeInField(this, actor) ||
+                    serving.Satisfaction(actor.Needs) > .5 || !activity.HasCareSignal ||
+                    !activity.TryAssessAssistedCare(in state, out double urgency)) continue;
+                if (selected != null && (urgency < best || urgency == best && string.CompareOrdinal(activity.Id, selectedId) >= 0)) continue;
+                selected = serving; selectedId = activity.Id; best = urgency;
+            }
+            if (selected == null || !consume()) return false;
+            selected.ApplyServing(this, actor, item, selected.FieldServingDetail);
+            seconds = selected.FieldServingSeconds;
+            return true;
+        }
+
         internal string VisitingRest(string id, Func<ServiceLocation, long?> routeCost, out ServiceLocation place, bool force = false)
         {
             place = default;

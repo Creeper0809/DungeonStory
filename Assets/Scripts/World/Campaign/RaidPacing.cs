@@ -80,7 +80,7 @@ namespace DungeonStory.World.Campaign
             this.sources = sources;
         }
         internal double RecheckInterval => definition.RecheckInterval;
-        internal Allowance Assess(RaidSourceDefinition source, double now, int? requestedCount = null)
+        internal Allowance Assess(RaidSourceDefinition source, double now, int? requestedCount = null, bool autonomous = false)
         {
             if (sampledAt != now)
             {
@@ -93,7 +93,8 @@ namespace DungeonStory.World.Campaign
             if (!troops.TryReadAvailable(source.SiteId, out int available, out string reason, source.Recruitment)) return new(0, reason: reason);
             int supply = Math.Max(0, available - source.RetainedGuards - AwaitingMuster(source));
             int limit = Math.Max(1,(int)Math.Min(int.MaxValue, Math.Floor(observation.ReadyResidents * definition.InvadersPerReadyResident)));
-            int room = Math.Max(0, limit - plans.CommittedCount);
+            // In autonomous campaigns the garrison budgets its own force. Recovery only moderates pressure.
+            int room = autonomous ? supply : Math.Max(0, limit - plans.CommittedCount);
             bool strained = observation.Burden >= definition.StrainThreshold;
             int requested=requestedCount??source.Plan.Count;
             int desired = strained ? Math.Max(1, (int)Math.Floor(requested * definition.ReducedFraction)) : requested;

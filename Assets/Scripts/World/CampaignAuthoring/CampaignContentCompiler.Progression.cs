@@ -24,6 +24,8 @@ namespace DungeonStory.World.Content
                     throw new ArgumentException("Duplicate campaign map fortress " + site.Id + " on " + actualMap.name);
 
             var sourceAssets = source.Sources;
+            var rosterOverrides = source.Autonomy ? source.Autonomy.CompileRosterOverrides(sourceAssets) : null;
+            var autonomy = source.Autonomy ? source.Autonomy.Compile(knownObjective) : null;
             var sourceRefs = new HashSet<RaidSourceSO>();
             var sourceIds = new HashSet<string>(StringComparer.Ordinal);
             var parties = new List<TravelPartySO>();
@@ -38,7 +40,9 @@ namespace DungeonStory.World.Content
                     throw new ArgumentException("Duplicate raid source ID " + item.Id + " on " + source.name);
                 if (!item.Route || !sites.Contains(item.Route.Origin) || !item.Route.Origin.Battlefield)
                     throw new ArgumentException("Raid route origin must belong to the campaign map on " + item.name);
-                sources[i] = item.Compile(knownParty, knownKind, knownObjective, sites.Contains, knownItem);
+                RaidRosterSO rosterOverride = null;
+                rosterOverrides?.TryGetValue(item, out rosterOverride);
+                sources[i] = item.Compile(knownParty, knownKind, knownObjective, sites.Contains, knownItem, rosterOverride);
                 if (partyRefs.Add(item.Route.Party)) parties.Add(item.Route.Party);
             }
             foreach (var party in CompileTravelParties(parties))
@@ -77,7 +81,8 @@ namespace DungeonStory.World.Content
                 if (!goalSites.Contains(primary))
                     throw new ArgumentException("Campaign goals must include each world map primary objective on " + source.name + ": " + primary.Id);
             return new CampaignDefinition(sources, effects, goals, source.Pacing ? source.Pacing.Compile() : null,
-                source.FirstRaid ? source.FirstRaid.Compile() : null, source.Awareness ? source.Awareness.Compile() : null);
+                source.FirstRaid ? source.FirstRaid.Compile() : null, source.Awareness ? source.Awareness.Compile() : null,
+                autonomy: autonomy);
         }
     }
 }

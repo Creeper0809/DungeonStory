@@ -4,6 +4,8 @@
 
 같은 기능의 범위나 효과 값이 다른 방어시설은 에셋으로 만든다. 침공별 진행 상태와 재진입 때의 발동 판정은 Defense에 둔다.
 
+ScoutRaidObjectiveSO는 실제 현지 진입 뒤 수행할 정찰 관측 시간을 기존 RaidObjectiveSO의 windup으로 작성한다. 핵이 있는 본거지를 대상으로 선택하지만 핵 피해와 물품 출고를 수행하지 않는다. 실제 외곽 진입·관측·철수·중복 사건 방지는 Defense가 소유하며, SO에 관측 결과나 보고 상태를 저장하지 않는다.
+
 `TrapFrameSO`는 가변 슬롯·질량/출력 예산·재무장 시간·허용 정책·충전물 목록을 불변 `TrapFrameDefinition`으로 컴파일한다. `TrapPayloadSO`는 실제 `WorldItemSO`의 질량·개별 실물 여부와 공유 `WeaponMaterialSO`를 참조하며 소비·회수·재사용 정책과 효과를 조립한다. `TrapEffectSO`의 타격·열·채널·상태 구현은 해당 실행 전략을 선택한다. 직접 대상 상태는 Combat의 허용된 `AmmunitionEffects`를 사용한다.
 
 SO에는 선택된 인물·재고·무장·쿨다운을 저장하지 않는다. `DefenseAreaSO`·`DefenseTriggerSO`·`DefenseTargetSO`는 기존 정책을 재사용하며 자격은 `DefenseEligibilitySO`로 분리한다. 실제 인물의 적대/통과 허가 사실은 소유자가 제공한다.

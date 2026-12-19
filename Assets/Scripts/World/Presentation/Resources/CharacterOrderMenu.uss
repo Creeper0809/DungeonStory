@@ -3,12 +3,13 @@
     font-size: 14px;
     position: absolute;
     max-width: 95%;
-    padding: 10px;
-    background-color: rgba(18, 34, 42, 0.97);
-    color: rgb(205, 221, 211);
-    border-left-width: 2px;
-    border-left-color: rgb(187, 153, 96);
-    border-radius: 5px;
+    padding: 12px 13px;
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_rivet.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(236, 232, 222);
+    border-width: 0;
+    border-radius: 0;
 }
 .directed-selection { left: 12px; top: 96px; width: 280px; }
 .directed-selection.directed-embedded {
@@ -29,20 +30,21 @@
     min-height: 30px;
     margin-top: 3px;
     margin-bottom: 3px;
-    padding: 6px 8px;
-    background-color: rgb(35, 54, 60);
-    color: rgb(225, 231, 214);
-    border-width: 1px;
-    border-color: rgb(92, 111, 102);
-    border-radius: 3px;
+    padding: 6px 10px;
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(238, 233, 222);
+    border-width: 0;
+    border-radius: 0;
     flex-shrink: 0;
 }
-.directed-action:hover { background-color: rgb(52, 73, 74); border-color: rgb(187, 153, 96); }
-.directed-action:active { background-color: rgb(65, 82, 75); }
-.directed-action:disabled { color: rgb(151, 163, 156); background-color: rgb(28, 42, 48); }
-.directed-reason { color: rgb(215, 178, 151); font-size: 12px; white-space: normal; margin-left: 8px; margin-bottom: 5px; }
-.directed-draft { margin-top: 8px; border-color: rgb(187, 153, 96); }
-.directed-drafted { background-color: rgb(75, 53, 43); color: rgb(255, 218, 164); }
-.directed-cancel { border-color: rgb(151, 113, 87); }
+.directed-action:hover { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_hover.png"); color: rgb(253, 243, 237); }
+.directed-action:active { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_active.png"); color: rgb(247, 215, 137); }
+.directed-action:disabled { color: rgb(142, 136, 136); opacity: 0.55; }
+.directed-reason { color: rgb(228, 164, 108); font-size: 12px; white-space: normal; margin-left: 8px; margin-bottom: 5px; }
+.directed-draft { margin-top: 8px; }
+.directed-drafted { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_active.png"); color: rgb(247, 215, 137); }
+.directed-cancel { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_danger.png"); }
 .directed-hidden { display: none; }
 

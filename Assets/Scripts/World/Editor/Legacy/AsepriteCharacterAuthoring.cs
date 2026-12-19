@@ -14,6 +14,26 @@ namespace DungeonStory.World.Editor
     {
         private const string Art = "Assets/Art/Characters/Aseprite/";
         private const string Output = "Assets/Settings/World/CharacterAppearance";
+        [MenuItem("DungeonStory/World/Enable Beastfolk Starting Dyes")]
+        internal static void EnableBeastfolkDyes()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Leave Play before authoring.");
+            var species = Require<CharacterSpeciesSO>(Output + "/beastfolk species.asset");
+            if (species.Id != "beastfolk" || EditorUtility.IsDirty(species))
+                throw new InvalidOperationException("Expected the saved beastfolk definition.");
+            using var edit = new SerializedObject(species);
+            EnableStartingDyes(edit);
+            if (edit.ApplyModifiedPropertiesWithoutUndo()) AssetDatabase.SaveAssetIfDirty(species);
+        }
+
+        private static void EnableStartingDyes(SerializedObject edit)
+        {
+            edit.FindProperty("randomizeHairDye").boolValue = true;
+            edit.FindProperty("randomizeClothDye").boolValue = true;
+            edit.FindProperty("separateClothDyes").boolValue = true;
+            edit.FindProperty("appearanceDyeLabel").stringValue = "머리·귀·꼬리";
+        }
+
         [MenuItem("DungeonStory/World/Tune Shared Pixel Walk")]
         public static void TuneSharedPixelWalk()
         {
@@ -96,6 +116,7 @@ namespace DungeonStory.World.Editor
                     so.FindProperty("displayName").stringValue = id == "human" ? "인간" : "수인";
                     so.FindProperty("body").objectReferenceValue = body;
                     so.FindProperty("dyeCount").intValue = manifest.palettes.rampNames.Length;
+                    if (id == "beastfolk") EnableStartingDyes(so);
                     var forms = so.FindProperty("forms"); var variants = manifest.variants.Where(v => v.speciesId == id).ToArray();
                     forms.arraySize = variants.Length;
                     for (int i = 0; i < variants.Length; i++)

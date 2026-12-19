@@ -101,7 +101,7 @@ namespace DungeonStory.World.Industry
         {
             if(!double.IsFinite(seconds) || seconds<0)throw new ArgumentOutOfRangeException(nameof(seconds));
             int i=CombatIndex(actor);arrived=false;
-            if(i<0 || !CanStandForCombat(actor,cell) || characters.IsDowned(actor))return false;
+            if(i<0 || incoming[i].Objective?.IsScout == true || !CanStandForCombat(actor,cell) || characters.IsDowned(actor))return false;
             var person=incoming[i];
             if(person.CombatGoal!=cell)
             {
@@ -123,7 +123,19 @@ namespace DungeonStory.World.Industry
             InvalidateRoute(person,preserveStep);person.CombatGoal=null;
         }
         internal void ReportAggression(string victim,string attacker)
-        {int i=CombatIndex(victim);if(i>=0 && incoming[i].Active && !characters.IsDowned(victim) && victim!=attacker)incoming[i].Aggressor=attacker;}
+        {
+            int i=CombatIndex(victim);
+            if(i<0 || !incoming[i].Active || characters.IsDowned(victim) || victim==attacker)return;
+            var actor=incoming[i];
+            if (actor.Objective?.IsScout == true)
+            {
+                actor.Aggressor = null;
+                PersonalCombat?.Stop(victim);
+                Retreat(actor);
+                return;
+            }
+            actor.Aggressor=attacker;
+        }
         private void CompleteCombatStep(int index,CellCoord next)
         {
             var actor=incoming[index];var previous=actor.Cell;actor.Cell=next;

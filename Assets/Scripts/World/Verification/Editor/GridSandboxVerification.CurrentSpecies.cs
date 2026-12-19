@@ -63,6 +63,12 @@ namespace DungeonStory.World.Editor
                     Assert.That(world.Appearance.TryRead(actor, out var appearance), Is.True);
                     Assert.That(appearance.Species, Is.EqualTo(species));
                     Assert.That(appearance.Form, Does.Contain(female ? "female" : "male"));
+                    if (species == "beastfolk")
+                    {
+                        AssertBeastfolkDyes(appearance.Dyes);
+                        Assert.That(world.Appearance.TryDye(actor, CharacterDyes.Original, out var resetReason), Is.True, resetReason);
+                        Assert.That(world.Appearance.TryRead(actor, out appearance), Is.True);
+                    }
                     Assert.That(appearance.Dyes, Is.EqualTo(CharacterDyes.Original));
                     Assert.That(world.TryGrantStartingEquipmentForSetup(actor, new[] {
                         "equipment-item:clothing:underwear", "equipment-item:clothing:shirt",

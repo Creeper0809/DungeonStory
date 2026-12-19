@@ -119,7 +119,8 @@ namespace DungeonStory.World.Presentation
                 Pan((previousPointer - pointer) * (2f * camera.orthographicSize / Mathf.Max(1, camera.pixelHeight)));
             previousPointer = pointer;
             float scroll = zoom.ReadValue<float>();
-            if (!blocked && camera.pixelRect.Contains(pointer) && scroll != 0f)
+            if (!blocked && camera.pixelRect.Contains(pointer) && scroll != 0f &&
+                selection.TryConsumeWheel?.Invoke(scroll, pointer) != true)
             {
                 following = false;
                 float units = InputSystem.settings.scrollDeltaBehavior == InputSettings.ScrollDeltaBehavior.KeepPlatformSpecificInputRange ? scroll / 120f : scroll;

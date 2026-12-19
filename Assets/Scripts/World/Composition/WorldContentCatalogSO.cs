@@ -14,6 +14,18 @@ namespace DungeonStory.World.Content
     [CreateAssetMenu(menuName = "DungeonStory/World/Content Catalog")]
     public sealed partial class WorldContentCatalogSO : ScriptableObject
     {
+        [Serializable] private struct AccessEntry
+        {
+            public WorldItemSO item;
+            public bool descend;
+            [Min(1)] public int reach;
+            [Min(1)] public int costPerCell;
+            [Min(.01f)] public float setupSeconds;
+        }
+        [SerializeField] private AccessEntry[] fieldAccess = Array.Empty<AccessEntry>();
+        [SerializeField] private WorldItemSO[] fieldProvisions = Array.Empty<WorldItemSO>();
+        [SerializeField, Min(0)] private float fieldTripSeconds = 45;
+        [SerializeField, Min(1)] private int fieldPortions = 2;
         [SerializeField] private WorldCalendarSO calendar;
         [SerializeField] private BoundaryConstructionSO[] boundaryConstruction = Array.Empty<BoundaryConstructionSO>();
         [SerializeField] private LocalExplorationProfileSO localExploration;
@@ -54,6 +66,7 @@ namespace DungeonStory.World.Content
         public IEnumerable<string> FluidQualities { get { foreach (var quality in fluidQualities) yield return quality.Id; } }
         [SerializeField] private WorldHarvestSourceSO[] harvestSources = Array.Empty<WorldHarvestSourceSO>();
         [SerializeField] private FacilityBlueprintSO[] facilities = Array.Empty<FacilityBlueprintSO>();
+        [SerializeField] private FacilityDurabilityDefaults facilityDurability = new();
         [SerializeField] private InvaderBlueprintSO[] invaders = Array.Empty<InvaderBlueprintSO>();
         [SerializeField] private RaidObjectiveSO[] raidObjectives = Array.Empty<RaidObjectiveSO>();
         [SerializeField] private ResearchCatalogSO research;
@@ -184,7 +197,8 @@ namespace DungeonStory.World.Content
             Index(species, value => value.Id);
             var knownOrigins = Index(fluidOrigins, o => o.Id);
             var knownQualities = Index(fluidQualities, q => q.Id);
-            Index(harvestSources, s => s.Id);
+            var knownHarvestSources = Index(harvestSources, s => s.Id);
+            foreach (var source in harvestSources) source.ValidateLinks(knownHarvestSources);
             Index(facilities, f => f.Id);
             Index(invaders, invader => invader.Id);
             Index(raidObjectives, objective => objective.Id);
@@ -298,14 +312,14 @@ namespace DungeonStory.World.Content
             candidate.DefenseSimulation.ConfigureObjectives(Array.ConvertAll(raidObjectives, objective => objective.Compile(relations.Item, relations.Performance)));
             candidate.ConfigureIncomingRoutes(raidRoute ? CampaignContentCompiler.CompileRaidOrigin(raidRoute) : null,
                 CampaignContentCompiler.CompileCaravanRoutes(caravanRoutes, EquipmentItem));
-            foreach (var source in harvestSources) candidate.WorkforceSimulation.RegisterHarvestSource(source.Create(relations.Item, relations.WorkSpeed));
+            foreach (var source in harvestSources) candidate.WorkforceSimulation.RegisterHarvestSource(source.Create(relations.Item, relations.WorkSpeed, EquipmentItem));
             foreach (var boundary in boundaryConstruction)
             {
                 if (!boundary) throw new ArgumentException("Missing boundary construction definition in " + name);
                 candidate.WorkforceSimulation.RegisterBoundaryConstruction(boundary.Compile(relations.Item, relations.Skill));
             }
             candidate.ValidateSiegeDefinitions();
-            foreach (var facility in facilities) facility.Register(candidate.FacilitySimulation, relations);
+            foreach (var facility in facilities) facility.Register(candidate.FacilitySimulation, relations, facilityDurability);
             candidate.ConfigureStockExposure(Array.ConvertAll(stockExposure ?? throw new ArgumentException("Missing stock exposure list."),
                 exposure => exposure ? exposure.Compile(relations.Item, IsRegisteredGas) : throw new ArgumentException("Missing stock exposure definition.")));
             if (fireResponse) candidate.ConfigureFireResponse(fireResponse.Compile(relations.Item));
@@ -321,6 +335,15 @@ namespace DungeonStory.World.Content
                         ? definition : null;
                 candidate.ConfigureResidentRoutine(residentRoutine.Compile(knownTags.Contains, FindChannel, bodyContent.RequiredNeeds, objectiveTasks, f => f is CharacterPerformanceSO formula && !formula.RequiresSkillContext && formulas.Contains(formula), bodyContent.RequireProficiency, knownItems.Contains,
                     pathogen => bodyPlans.Length > 0 && Array.TrueForAll(bodyPlans, plan => plan.SupportsPathogen(pathogen))));
+            }
+            if (fieldAccess.Length != 0 || fieldProvisions.Length != 0)
+            {
+                string Registered(WorldItemSO source) => source && knownItems.Contains(source) ? source.Id :
+                    throw new ArgumentException(name + " contains unregistered field supplies.");
+                candidate.ConfigureFieldWork(new FieldWorkPolicy(
+                    Array.ConvertAll(fieldAccess, tool => new FieldAccessTool(Registered(tool.item), tool.descend,
+                        tool.reach, tool.costPerCell, tool.setupSeconds)), Array.ConvertAll(fieldProvisions, Registered),
+                    fieldTripSeconds, fieldPortions));
             }
             candidate.ConfigureJourneyCare(CampaignContentCompiler.CompileJourneyCare(travelParties, relations.Item));
             candidate.ConfigureQuests(quests, relations);

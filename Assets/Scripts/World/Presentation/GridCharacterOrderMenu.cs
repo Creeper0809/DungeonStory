@@ -66,6 +66,7 @@ namespace DungeonStory.World.Presentation
             cancelButton = new Button(Cancel) { name = "directed-cancel", text = "현재 지시 취소" };
             cancelButton.AddToClassList("directed-action");
             cancelButton.AddToClassList("directed-cancel");
+            HudIcons.Apply(cancelButton, "cancel", true, 16);
             menu.Add(heading);
             menu.Add(rows);
             menu.Add(menuOrder);
@@ -115,6 +116,18 @@ namespace DungeonStory.World.Presentation
                         tooltip = offer.Reason
                     };
                     button.AddToClassList("directed-action");
+                    var target = offer.Target;
+                    string icon = target.Source switch
+                    {
+                        "tactics" when target.Detail == "attack" => "attack",
+                        "tactics" when target.Detail == "retreat" => "back",
+                        "tactics" when target.Detail == "move" => "move",
+                        "ground" => "haul",
+                        "production" or "cooking" => "craft",
+                        "equip" => "equipment",
+                        _ => null
+                    };
+                    if (icon != null) HudIcons.Apply(button, icon, true, 16);
                     button.SetEnabled(offer.Allowed);
                     rows.Add(button);
                     if (!offer.Allowed && !string.IsNullOrEmpty(offer.Reason))

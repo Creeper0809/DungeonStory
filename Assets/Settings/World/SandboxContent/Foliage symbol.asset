@@ -13,5 +13,15 @@ MonoBehaviour:
   m_Name: Foliage symbol
   m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldSymbolProfileSO
   shape: 3
-  color: {r: 0.2823529411764706, g: 0.6352941176470588, b: 0.3607843137254902, a: 1}
-  accent: {r: 0.2823529411764706, g: 0.6352941176470588, b: 0.3607843137254902, a: 1}
+  color: {r: 0.28235295, g: 0.63529414, b: 0.36078432, a: 1}
+  accent: {r: 0.28235295, g: 0.63529414, b: 0.36078432, a: 1}
+  groundSprite: {fileID: 959132796, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  attachmentSprite: {fileID: 0}
+  attachmentPixelsPerCell: 64
+  attachmentAnchor: {x: 0.5, y: 0}
+  cargoUnitsAtFull: 10
+  carriedSprites: []
+  groundHeight: 0.64
+  groundTreeVariants: []
+  embeddedVeinSprites: []
+  groundPixelsPerCell: 64

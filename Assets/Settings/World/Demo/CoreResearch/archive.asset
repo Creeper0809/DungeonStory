@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
   id: research:core-archive
   label: "\uAE08\uC11C\uC758 \uC11C\uACE0"
-  requiredWork: 60
+  requiredWork: 285
   prerequisites:
   - {fileID: 11400000, guid: 307a086cce9958e469f35520567e9ca6, type: 2}
   - {fileID: 11400000, guid: 0da07ebc2a8ffd54caa5a916c4a77f11, type: 2}
@@ -23,6 +23,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 097f366c1cc6418abdba31f1164543cf, type: 2}
   unlockedRecipes: []
   samples: []
+  legacyPrerequisites: []
+  legacySamples: []
+  legacyRequiredWork: 0
   stationTags:
   - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
   materialSubmission: 0

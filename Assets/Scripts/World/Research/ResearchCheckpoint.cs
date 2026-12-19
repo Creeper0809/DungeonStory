@@ -21,6 +21,8 @@ namespace DungeonStory.World.Research
         {
             public string source, project;
         }
+        public int formatVersion;
+        public string[] legacyProjects;
         public UnlockGrant[] grants;
         public Progress[] progress;
         public Completion[] completed;
@@ -42,11 +44,45 @@ namespace DungeonStory.World.Research
             }
             var unlocks = new List<UnlockGrant>();
             foreach (var grant in research.UnlockSources) unlocks.Add(new UnlockGrant { source = grant.Key, project = grant.Value });
-            return new ResearchCheckpoint { progress = rows.ToArray(), completed = log, grants = unlocks.ToArray() };
+            var legacy = new List<string>();
+            foreach (var definition in research.Projects)
+                if (definition.UsesLegacyConditions) legacy.Add(definition.Id);
+            return new ResearchCheckpoint { formatVersion = 1, legacyProjects = legacy.ToArray(), progress = rows.ToArray(), completed = log, grants = unlocks.ToArray() };
 
             void Add(ResearchProject project) => rows.Add(new Progress { project = project.Definition.Id,
                 work = project.Work, materialSubmitted = project.MaterialSubmitted, materialStation = project.MaterialStation,
                 queueSequence = project.QueueSequence, queued = project.Queued, worker = project.Worker, station = project.Station });
+        }
+
+        internal ResearchDefinition[] SelectDefinitions(IReadOnlyList<ResearchDefinition> definitions, ResearchProgressionDefinition progression)
+        {
+            if (formatVersion < 0 || formatVersion > 1 || progress == null || completed == null ||
+                formatVersion == 0 && legacyProjects != null && legacyProjects.Length != 0 ||
+                formatVersion == 1 && legacyProjects == null)
+                throw new ArgumentException("Invalid research checkpoint format.");
+            var history = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var row in completed) if (row?.project != null) history.Add(row.project);
+            foreach (var row in progress)
+                if (row?.project != null && (row.queued || row.work > 0 || row.materialSubmitted || row.queueSequence > 0)) history.Add(row.project);
+            var upgrades = new HashSet<string>(StringComparer.Ordinal);
+            if (progression != null)
+                foreach (var stage in progression.Stages) if (stage.EntryProject != null) upgrades.Add(stage.EntryProject);
+            var selected = new HashSet<string>(StringComparer.Ordinal);
+            if (formatVersion == 1)
+                foreach (string id in legacyProjects)
+                    if (id == null || !selected.Add(id) || !history.Contains(id) || !upgrades.Contains(id))
+                        throw new ArgumentException("Invalid legacy research selection: " + id);
+            var result = new ResearchDefinition[definitions.Count];
+            for (int i = 0; i < definitions.Count; i++)
+            {
+                var definition = definitions[i];
+                bool legacy = formatVersion == 0
+                    ? upgrades.Contains(definition.Id) && history.Contains(definition.Id) && definition.LegacyDefinition != null
+                    : selected.Remove(definition.Id);
+                result[i] = legacy ? definition.UseLegacyConditions() : definition;
+            }
+            if (selected.Count != 0) throw new ArgumentException("Unknown legacy research selection.");
+            return result;
         }
 
         internal void Apply(ResearchLedger research, Predicate<string> benchExists)
@@ -75,7 +111,7 @@ namespace DungeonStory.World.Research
                 if (row.queueSequence < 0) throw new ArgumentException("Invalid research queue sequence.");
                 research.RestoreProgress(project, row.work, row.queued, row.materialSubmitted);
                 project.QueueSequence = row.queueSequence == 0 && row.queued ? 1 : row.queueSequence;
-                research.RestorePreparation(row.project, row.materialStation);
+                research.RestorePreparation(row.project, row.materialStation, row.station);
                 if (string.IsNullOrEmpty(row.worker) && string.IsNullOrEmpty(row.station)) continue;
                 if (!row.queued || string.IsNullOrWhiteSpace(row.worker) || !benchExists(row.station) ||
                     project.Definition.Materials.Count > 0 && !project.MaterialSubmitted)

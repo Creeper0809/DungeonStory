@@ -30,9 +30,12 @@ namespace DungeonStory.World.Presentation
         private readonly Dictionary<(Vector3Int,int), TileChangeData> drawn = new();
         private readonly Material material;
         private readonly ContactShadowBatch contactShadows;
+        private readonly ProjectedSilhouetteBatch projectedShadows;
         private readonly FacilityDetailBatch details;
         private readonly FacilityFlameView flames;
-        private readonly ItemSpriteBatch workpieces, constructionPiles, selectionOutline;
+        private readonly FishingCastView fishing;
+        private readonly WindowCutoutBatch windowCutouts;
+        private readonly ItemSpriteBatch workpieces, constructionPiles, constructionPlans, selectionOutline;
         private string selectedFacility;
         private readonly ConstructionMaterialStyleSO constructionStyle;
         private readonly HashSet<string> outputItems = new(StringComparer.Ordinal);
@@ -45,6 +48,20 @@ namespace DungeonStory.World.Presentation
         private int phase = -1;
         private Matrix4x4 mapping;
         private FacilitySystem owner;
+        private string hiddenFacility;
+        private bool visibilityChanged;
+        internal void HideFacility(string id)
+        {
+            if (hiddenFacility == id) return;
+            hiddenFacility = id; visibilityChanged = true;
+        }
+        internal bool TryReadFractureArt(in FacilitySnapshot node, out FacilityArtCatalogSO.Entry picture, out Vector2 foot)
+        {
+            foot = default;
+            if (!art.TryGetValue(node.Definition.Id, out picture)) return false;
+            foot = Foot(node) + picture.MountOffset;
+            return true;
+        }
         private WorldGrid ground;
         private WorldSiteArtSO groundArt;
         private float groundAspect;
@@ -62,13 +79,19 @@ namespace DungeonStory.World.Presentation
             constructionStyle = catalog ? catalog.ConstructionMaterials : null;
             root = new GameObject("Facility sprite layers", typeof(UnityEngine.Grid)); root.transform.SetParent(parent, false);
             contactShadows = new ContactShadowBatch(root.transform,"Furniture contact shadows");
+            projectedShadows = new ProjectedSilhouetteBatch(root.transform,"Furniture projected silhouettes");
             details = new FacilityDetailBatch(root.transform);
             flames = new FacilityFlameView(root.transform);
+            fishing = new FishingCastView(root.transform);
+            windowCutouts = new WindowCutoutBatch(root.transform);
             selectionOutline = new ItemSpriteBatch(root.transform,"Selected facility outline",silhouette:true);
             workpieces = new ItemSpriteBatch(root.transform,"Production workpieces");
             constructionPiles = new ItemSpriteBatch(root.transform,"Delivered construction materials");
+            // Draw after harvestable scenery, while respecting the depth of people and supplied materials.
+            constructionPlans = new ItemSpriteBatch(root.transform, "Construction plans", "ConstructionPlan", sortingOrder: 3);
             material = new Material(Resources.Load<Shader>("LayeredCharacter")) { name = "Facility pixel atlas" };
             material.SetFloat("_SurfaceLighting", 1);
+            material.EnableKeyword("DUNGEON_FACILITY_FRAME");
             for (int i=0;i<maps.Length;i++)
             {
                 var child = new GameObject(new[]{"Body","Stock","Activity","Foreground"}[i],typeof(Tilemap),typeof(TilemapRenderer));
@@ -79,6 +102,8 @@ namespace DungeonStory.World.Presentation
             }
         }
         internal bool Contains(string definition) => art.ContainsKey(definition);
+        internal bool HasFishingRod(string definition) =>
+            art.TryGetValue(definition, out var entry) && entry.FishingFloat;
         internal Vector2 CropRootOffset(string definition) => art.TryGetValue(definition,out var entry)
             ? entry.MountOffset+entry.CropRootOffset : new Vector2(0,.08f);
         internal Vector2 CropRootPosition(string definition, CellCoord cell)
@@ -104,12 +129,21 @@ namespace DungeonStory.World.Presentation
                     entry.OccupantCoveredUpperRight is Vector2 cover ? Foot(node)+entry.MountOffset+cover : null);
             return original;
         }
-        private Vector2 Foot(in FacilitySnapshot node)
+        private Vector2 Foot(in FacilitySnapshot node) =>
+            Foot(node.Definition.Id, node.Cell, node.Definition.ShapeAt(node.Rotation));
+
+        private Vector2 Foot(string id, CellCoord cell, Footprint shape)
         {
-            int minX=0,maxX=0,minY=0;var shape=node.Definition.ShapeAt(node.Rotation);
+            int minX=0,maxX=0,minY=0;
             for(int s=0;s<shape.Count;s++){var p=shape.GetOffset(s);minX=Math.Min(minX,p.X);maxX=Math.Max(maxX,p.X);minY=Math.Min(minY,p.Y);}
-            var foot = new Vector2(node.Cell.X+(minX+maxX+1)*.5f,node.Cell.Y+minY);
-            return art.TryGetValue(node.Definition.Id, out var picture) ? GroundedFoot(foot, picture) : foot;
+            var foot = new Vector2(cell.X+(minX+maxX+1)*.5f,cell.Y+minY);
+            return art.TryGetValue(id, out var picture) ? GroundedFoot(foot, picture) : foot;
+        }
+        internal FacilityArtCatalogSO.Entry PlacementArt(string id, CellCoord cell, Footprint shape, out Vector2 foot)
+        {
+            foot = Foot(id, cell, shape);
+            art.TryGetValue(id, out var picture);
+            return picture;
         }
         private Vector2 GroundedFoot(Vector2 foot, FacilityArtCatalogSO.Entry picture)
         {
@@ -133,11 +167,14 @@ namespace DungeonStory.World.Presentation
             constructionOwner=jobs;constructionRevision=jobs.Revision;constructionMapping=transform;
             constructionGroundRevision=groundRevision;
             constructionPiles.Begin();
+            constructionPlans.Begin();
             if(constructionStyle)
                 foreach(var pile in jobs.SupplySnapshots)
                 {
                     if(!pile.IsStockpile)continue;
                     var foot=new Vector2(pile.Cell.X+.5f,pile.Cell.Y);
+                    if(ground != null && groundArt)
+                        foot.y += DungeonTerrainView.WalkingOffset(ground, groundArt, foot.x, foot.y) * groundAspect;
                     if(constructionStyle.StockpileBase)
                         constructionPiles.Add(constructionStyle.StockpileBase,foot,constructionStyle.PixelSize,.124f,Color.white,transform);
                     DrawMaterials(pile.Inventory,foot+constructionStyle.StockpileMaterialOffset,1,constructionStyle,transform,itemArt);
@@ -193,20 +230,13 @@ namespace DungeonStory.World.Presentation
                 DrawMaterials(site.Delivered,foot+style.Offset,maxX-minX+1,style,transform,itemArt);
             }
             constructionPiles.End();
+            constructionPlans.End();
         }
         private void DrawConstructionPlan(Vector2 foot,float width,float height,float pixel,Matrix4x4 transform)
         {
-            // Unfilled bounds identify the reservation without depicting delivered wood or built beams.
-            var color=new Color32(150,197,207,210);
-            float left=Mathf.Round((foot.x-width*.5f)/pixel)*pixel;
-            float bottom=Mathf.Round(foot.y/pixel)*pixel;
-            width=Mathf.Round(width/pixel)*pixel;height=Mathf.Round(height/pixel)*pixel;
-            Line(new Vector2(left+width*.5f,bottom+pixel*.5f),width,pixel);
-            Line(new Vector2(left+width*.5f,bottom+height-pixel*.5f),width,pixel);
-            Line(new Vector2(left+pixel*.5f,bottom+height*.5f),pixel,height);
-            Line(new Vector2(left+width-pixel*.5f,bottom+height*.5f),pixel,height);
-            void Line(Vector2 center,float w,float h) => constructionPiles.AddQuad(center,
-                new Vector2(w*.5f,0),new Vector2(0,h*.5f),.094f,color,transform);
+            var origin = new Vector2(Mathf.Round((foot.x - width * .5f) / pixel), Mathf.Round(foot.y / pixel)) * pixel;
+            var size = new Vector2(Mathf.Round(width / pixel), Mathf.Round(height / pixel));
+            constructionPlans.AddPixelRect(origin, size, pixel, .11f, transform);
         }
         private void DrawConstructionFrame(Vector2 foot,float width,float height,ConstructionMaterialStyleSO style,Matrix4x4 transform)
         {
@@ -267,7 +297,8 @@ namespace DungeonStory.World.Presentation
             }
         }
         internal void Refresh(FacilitySystem system, Matrix4x4 transform, EnvironmentSimulation environment = null, ILiquidQuery water = null,
-            Func<string, WorldSymbolProfileSO> itemArt = null, string selected = null, WorldParticleView particles = null)
+            Func<string, WorldSymbolProfileSO> itemArt = null, string selected = null, WorldParticleView particles = null,
+            GroundResourceField banks = null, DungeonWaterView surface = null)
         {
             bool reset=!ReferenceEquals(system,owner)||mapping!=transform||groundChanged;
             groundChanged=false;
@@ -278,21 +309,23 @@ namespace DungeonStory.World.Presentation
                 ? environment.GetChannelRevision(EnvironmentChannels.Smoke) : -1;
             long wet = water?.Revision ?? -1;
             long cosmetic = details.HasCosmeticHistory ? (long)system.SimulatedSeconds : -1;
-            if(!reset && selectedFacility==selected && !occupantsChanged && layout==system.LayoutRevision && stock==system.StockAndSeatingRevision && operation==system.OperationRevision && phase==currentPhase
+            if(!reset && !visibilityChanged && selectedFacility==selected && !occupantsChanged && layout==system.LayoutRevision && stock==system.StockAndSeatingRevision && operation==system.OperationRevision && phase==currentPhase
                 && lightRevision==light && smokeRevision==smoke && waterRevision==wet && cosmeticSecond==cosmetic)
-            { flames.Tick(system.SimulatedSeconds,transform,particles);return; }
+            { flames.Tick(system.SimulatedSeconds,transform,particles); fishing.Tick(system.SimulatedSeconds, transform, surface); return; }
             lightRevision=light;smokeRevision=smoke;waterRevision=wet;
             cosmeticSecond=cosmetic;
             selectedFacility = selected;
             occupantsChanged = false;
-            bool layoutChanged = reset || layout != system.LayoutRevision;
+            bool layoutChanged = reset || visibilityChanged || layout != system.LayoutRevision;
+            visibilityChanged = false;
             owner=system;mapping=transform;layout=system.LayoutRevision;stock=system.StockAndSeatingRevision;operation=system.OperationRevision;phase=currentPhase;
             if (layoutChanged)
             {
                 contactShadows.Begin();
+                windowCutouts.Begin();
                 seen.Clear();
                 foreach (var node in system.Snapshots)
-                    if (!node.Ruined && art.ContainsKey(node.Definition.Id)) seen.Add(node.Id);
+                    if (!node.Ruined && node.Id != hiddenFacility && art.ContainsKey(node.Definition.Id)) seen.Add(node.Id);
                 // Remove before assigning positions: demolition and replacement can share a cell.
                 removed.Clear(); foreach (var pair in slots) if (!seen.Contains(pair.Key)) removed.Add(pair.Key);
                 foreach (var id in removed)
@@ -303,16 +336,37 @@ namespace DungeonStory.World.Presentation
                 }
             }
             selectionOutline.Begin();
+            projectedShadows.Begin(mapping);
             details.Begin(mapping,system);
             workpieces.Begin();
             flames.Begin(system);
+            fishing.Begin(system);
             foreach(var node in system.Snapshots)
             {
-                if(node.Ruined || !art.TryGetValue(node.Definition.Id,out var picture)) continue;
+                if(node.Ruined || node.Id == hiddenFacility || !art.TryGetValue(node.Definition.Id,out var picture)) continue;
                 var foot=Foot(node)+picture.MountOffset;
                 flames.Add(node,picture,foot);
                 outputItems.Clear();
                 system.TryReadProduction(node.Id,out var order);
+                int direction = 1;
+                if (picture.FishingFloat && banks != null &&
+                    system.TryReadProductionBank(node.Id, out var stand, out _) &&
+                    banks.TryReadBankWater(stand, out var edge))
+                {
+                    direction = Math.Sign(edge.X - stand.X);
+                    if (surface != null && node.Operational && node.Progress > 0 && node.OperatingFraction > 0 &&
+                        !string.IsNullOrEmpty(order.RecipeKey) &&
+                        system.TryReadProductionReadiness(node.Id, order.RecipeKey, out var state) && state.Kind == ProductionReadinessKind.Working)
+                    {
+                        var options = node.Definition.ProductionOptions;
+                        for (int i = 0; i < options.Count; i++)
+                            if (options[i].Key == order.RecipeKey)
+                            {
+                                fishing.Add(node, picture, foot, direction, surface.CastTarget(edge, direction), options[i].Seconds);
+                                break;
+                            }
+                    }
+                }
                 var queue = picture.WorkpieceCount>0 ? system.ReadProductionQueue(node.Id) : null;
                 int storedIndex=0;
                 bool stageVisible=false;
@@ -336,7 +390,12 @@ namespace DungeonStory.World.Presentation
                 }
                 bool illustrated=stageVisible || outputItems.Count>0;
                 details.Add(system,node,picture,foot,environment?.Query,water,itemArt,illustrated);
-                if(layoutChanged)contactShadows.Add(mapping,foot,picture.ContactShadowSize,picture.ContactShadowOpacity);
+                if(layoutChanged)
+                {
+                    contactShadows.Add(mapping,foot,picture.ContactShadowSize,picture.ContactShadowOpacity);
+                    if(picture.WallCutoutPixels.width>0 && picture.WallCutoutPixels.height>0)
+                        windowCutouts.Add(mapping,foot,picture);
+                }
                 if (!slots.TryGetValue(node.Id, out var key))
                 {
                     var localFoot = mapping.MultiplyPoint3x4(new Vector3(foot.x, foot.y, 0));
@@ -347,6 +406,13 @@ namespace DungeonStory.World.Presentation
                 bool producing=picture.IsActive(node);
                 bool stocked=node.Definition.BuffetTarget>0?node.HasPreparedServings:node.Inventory.Total>0 || node.FluidUnits>0;
                 var cover = picture.OccupiedForeground && occupants.Contains(node.Id) ? picture.OccupiedForeground : picture.Foreground;
+                // Only the frame layers carry palette selectors. Stock, workpieces and effects retain their authored colors.
+                var frame = node.Definition.FrameStyle switch
+                {
+                    FacilityFrameStyle.Masonry => Color.red,
+                    FacilityFrameStyle.Metal => Color.blue,
+                    _ => Color.white
+                };
                 Draw(0,picture.Body != cover ? picture.Body : null,0); Draw(1,picture.ShowStoredItems && stocked && !illustrated ? picture.Contents:null,0);
                 Draw(2,producing && !illustrated && !picture.Flame?picture.Activity:null,phase==1?picture.ActivityLiftPixels:0);
                 Draw(3,cover,0);
@@ -357,11 +423,14 @@ namespace DungeonStory.World.Presentation
                     if(sprite && node.Id==selectedFacility)
                     {
                         float pixel=1/picture.PixelsPerCell;
+                        var outlineMapping = mapping;
+                        if (direction < 0)
+                            outlineMapping *= Matrix4x4.TRS(new Vector3(2 * foot.x, 0, 0), Quaternion.identity, new Vector3(-1, 1, 1));
                         var anchor=foot+(sprite.pivot-picture.FloorPixel+new Vector2(0,offsetY))*pixel;
                         for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)
                             if(x!=0 || y!=0)
                                 selectionOutline.Add(sprite,anchor+new Vector2(x,y)*pixel,pixel,.099f,
-                                    new Color32(255,232,151,255),mapping);
+                                    new Color32(255,232,151,255),outlineMapping);
                     }
                     var cacheKey=(key,layer);
                     if(!sprite) { if(drawn.Remove(cacheKey)) maps[layer].SetTile(key,null); return; }
@@ -370,8 +439,13 @@ namespace DungeonStory.World.Presentation
                     // remain in front of both, including a clinician beside an occupied bed.
                     float depth = layer == 3 ? .137f + picture.DepthOffset : .10f + layer * .01f + picture.DepthOffset;
                     var pivot=(sprite.pivot-picture.FloorPixel+new Vector2(0,offsetY))/picture.PixelsPerCell;
-                    var matrix=Matrix4x4.Translate(-(Vector3)key)*mapping*Matrix4x4.TRS(new Vector3(foot.x+pivot.x,foot.y+pivot.y,depth),Quaternion.identity,Vector3.one*(sprite.pixelsPerUnit/picture.PixelsPerCell));
-                    if(drawn.TryGetValue(cacheKey,out var previous)&&previous.tile==tile&&previous.transform==matrix)return;
+                    pivot.x *= direction;
+                    var scale = new Vector3(direction, 1, 1) * (sprite.pixelsPerUnit / picture.PixelsPerCell);
+                    projectedShadows.AddSprite(sprite,foot+pivot,scale,foot);
+                    var matrix=Matrix4x4.Translate(-(Vector3)key)*mapping*Matrix4x4.TRS(new Vector3(foot.x+pivot.x,foot.y+pivot.y,depth),Quaternion.identity,scale);
+                    var tint = layer == 0 || layer == 3 ? frame : Color.white;
+                    if (drawn.TryGetValue(cacheKey, out var previous) && previous.tile == tile &&
+                        previous.transform == matrix && previous.color == tint) return;
                     // Bound only the local sprite overhang, not the distance from a synthetic index to the facility.
                     var bounds = sprite.bounds; var padding = renderers[layer].chunkCullingBounds;
                     for (int corner = 0; corner < 4; corner++)
@@ -381,16 +455,168 @@ namespace DungeonStory.World.Presentation
                         padding = Vector3.Max(padding, new Vector3(Mathf.Abs(point.x), Mathf.Abs(point.y), Mathf.Abs(point.z)));
                     }
                     if (renderers[layer].chunkCullingBounds != padding) renderers[layer].chunkCullingBounds = padding;
-                    var change=new TileChangeData(key,tile,Color.white,matrix);maps[layer].SetTile(change,true);drawn[cacheKey]=change;
+                    var change=new TileChangeData(key,tile,tint,matrix);maps[layer].SetTile(change,true);drawn[cacheKey]=change;
                 }
             }
-            if(layoutChanged)contactShadows.End();
+            if(layoutChanged){contactShadows.End();windowCutouts.End();}
+            projectedShadows.End();
             selectionOutline.End();
             details.End();
             workpieces.End();
             flames.End();flames.Tick(system.SimulatedSeconds,mapping,particles);
+            fishing.Tick(system.SimulatedSeconds, mapping, surface);
             cosmeticSecond=details.HasCosmeticHistory ? (long)system.SimulatedSeconds : -1;
         }
-        public void Dispose() { flames.Dispose();selectionOutline.Dispose();workpieces.Dispose();constructionPiles.Dispose();details.Dispose();contactShadows.Dispose();UnityEngine.Object.Destroy(root);UnityEngine.Object.Destroy(material);foreach(var tile in tiles.Values)UnityEngine.Object.Destroy(tile); }
+        public void Dispose() { windowCutouts.Dispose();flames.Dispose();fishing.Dispose();selectionOutline.Dispose();workpieces.Dispose();constructionPiles.Dispose();constructionPlans.Dispose();details.Dispose();contactShadows.Dispose();projectedShadows.Dispose();UnityEngine.Object.Destroy(root);UnityEngine.Object.Destroy(material);foreach(var tile in tiles.Values)UnityEngine.Object.Destroy(tile); }
+
+        private sealed class WindowCutoutBatch : IDisposable
+        {
+            private readonly GameObject cutoutObj, sheenObj;
+            private readonly Mesh cutoutMesh, sheenMesh;
+            private readonly Material cutoutMaterial, sheenMaterial;
+            private readonly List<Vector3> cutoutVerts = new(), sheenVerts = new();
+            private readonly List<Vector2> sheenUvs = new();
+            private readonly List<Color32> sheenColors = new();
+            private readonly List<int> cutoutTris = new(), sheenTris = new();
+
+            internal WindowCutoutBatch(Transform parent)
+            {
+                cutoutMesh = new Mesh { name = "Window wall cutouts" };
+                cutoutMesh.MarkDynamic();
+                cutoutObj = new GameObject("Window wall cutouts", typeof(MeshFilter), typeof(MeshRenderer));
+                cutoutObj.transform.SetParent(parent, false);
+                cutoutObj.GetComponent<MeshFilter>().sharedMesh = cutoutMesh;
+                var cutoutShader = Resources.Load<Shader>("WindowWallCutout");
+                if (cutoutShader)
+                {
+                    cutoutMaterial = new Material(cutoutShader) { name = "Window wall cutout stencil" };
+                    var r = cutoutObj.GetComponent<MeshRenderer>();
+                    r.sharedMaterial = cutoutMaterial;
+                    r.sortingOrder = -1;
+                }
+
+                sheenMesh = new Mesh { name = "Window glass sheen" };
+                sheenMesh.MarkDynamic();
+                sheenObj = new GameObject("Window glass sheen", typeof(MeshFilter), typeof(MeshRenderer));
+                sheenObj.transform.SetParent(parent, false);
+                sheenObj.GetComponent<MeshFilter>().sharedMesh = sheenMesh;
+                var sheenShader = Resources.Load<Shader>("WindowGlassSheen");
+                if (sheenShader)
+                {
+                    sheenMaterial = new Material(sheenShader) { name = "Window glass sheen" };
+                    var r = sheenObj.GetComponent<MeshRenderer>();
+                    r.sharedMaterial = sheenMaterial;
+                    r.sortingOrder = 1;
+                }
+            }
+
+            internal void Begin()
+            {
+                cutoutVerts.Clear(); cutoutTris.Clear();
+                sheenVerts.Clear(); sheenUvs.Clear(); sheenColors.Clear(); sheenTris.Clear();
+            }
+
+            internal void Add(Matrix4x4 mapping, Vector2 foot, FacilityArtCatalogSO.Entry picture)
+            {
+                if (!cutoutMaterial) return;
+                var rect = picture.WallCutoutPixels;
+                float inv = 1f / picture.PixelsPerCell;
+                float x0 = foot.x + (rect.xMin - picture.FloorPixel.x) * inv;
+                float x1 = foot.x + (rect.xMax - picture.FloorPixel.x) * inv;
+                float y0 = foot.y + (rect.yMin - picture.FloorPixel.y) * inv;
+                float y1 = foot.y + (rect.yMax - picture.FloorPixel.y) * inv;
+                const float sheenDepth = 0.05f;
+                var tint = new Color32(255, 255, 255, 255);
+
+                if (picture.WallCutoutArch && rect.width > 0 && rect.height > rect.width * 0.5f)
+                {
+                    float rx = (x1 - x0) * 0.5f;
+                    float ry = (rect.width * 0.5f) * inv;
+                    float cx = (x0 + x1) * 0.5f;
+                    float archCy = y1 - ry;
+                    // Rectangular lower portion
+                    EmitQuad(mapping, x0, y0, x1, archCy, 0f, (archCy - y0) / (y1 - y0), sheenDepth, tint);
+                    // Semicircular arch fan
+                    const int segs = 10;
+                    int cCut = cutoutVerts.Count;
+                    int cSh = sheenVerts.Count;
+                    cutoutVerts.Add(mapping.MultiplyPoint3x4(new Vector3(cx, archCy, 0f)));
+                    sheenVerts.Add(mapping.MultiplyPoint3x4(new Vector3(cx, archCy, sheenDepth)));
+                    sheenUvs.Add(new Vector2(0.5f, (archCy - y0) / (y1 - y0)));
+                    sheenColors.Add(tint);
+                    for (int i = 0; i <= segs; i++)
+                    {
+                        float ang = Mathf.PI * i / segs;
+                        float px = cx + Mathf.Cos(ang) * rx;
+                        float py = archCy + Mathf.Sin(ang) * ry;
+                        cutoutVerts.Add(mapping.MultiplyPoint3x4(new Vector3(px, py, 0f)));
+                        sheenVerts.Add(mapping.MultiplyPoint3x4(new Vector3(px, py, sheenDepth)));
+                        sheenUvs.Add(new Vector2((px - x0) / (x1 - x0), (py - y0) / (y1 - y0)));
+                        sheenColors.Add(tint);
+                        if (i > 0)
+                        {
+                            cutoutTris.Add(cCut); cutoutTris.Add(cCut + i); cutoutTris.Add(cCut + i + 1);
+                            sheenTris.Add(cSh); sheenTris.Add(cSh + i); sheenTris.Add(cSh + i + 1);
+                        }
+                    }
+                    return;
+                }
+                EmitQuad(mapping, x0, y0, x1, y1, 0f, 1f, sheenDepth, tint);
+            }
+
+            private void EmitQuad(Matrix4x4 mapping, float x0, float y0, float x1, float y1, float v0, float v1, float sheenDepth, Color32 tint)
+            {
+                int vc = cutoutVerts.Count;
+                cutoutVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x0, y0, 0f)));
+                cutoutVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x1, y0, 0f)));
+                cutoutVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x1, y1, 0f)));
+                cutoutVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x0, y1, 0f)));
+                cutoutTris.Add(vc); cutoutTris.Add(vc + 1); cutoutTris.Add(vc + 2);
+                cutoutTris.Add(vc); cutoutTris.Add(vc + 2); cutoutTris.Add(vc + 3);
+
+                int vs = sheenVerts.Count;
+                sheenVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x0, y0, sheenDepth)));
+                sheenVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x1, y0, sheenDepth)));
+                sheenVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x1, y1, sheenDepth)));
+                sheenVerts.Add(mapping.MultiplyPoint3x4(new Vector3(x0, y1, sheenDepth)));
+                sheenUvs.Add(new Vector2(0f, v0));
+                sheenUvs.Add(new Vector2(1f, v0));
+                sheenUvs.Add(new Vector2(1f, v1));
+                sheenUvs.Add(new Vector2(0f, v1));
+                sheenColors.Add(tint); sheenColors.Add(tint); sheenColors.Add(tint); sheenColors.Add(tint);
+                sheenTris.Add(vs); sheenTris.Add(vs + 1); sheenTris.Add(vs + 2);
+                sheenTris.Add(vs); sheenTris.Add(vs + 2); sheenTris.Add(vs + 3);
+            }
+
+            internal void End()
+            {
+                cutoutMesh.Clear();
+                if (cutoutVerts.Count > 0)
+                {
+                    cutoutMesh.SetVertices(cutoutVerts);
+                    cutoutMesh.SetTriangles(cutoutTris, 0);
+                    cutoutMesh.RecalculateBounds();
+                }
+                sheenMesh.Clear();
+                if (sheenVerts.Count > 0)
+                {
+                    sheenMesh.SetVertices(sheenVerts);
+                    sheenMesh.SetUVs(0, sheenUvs);
+                    sheenMesh.SetColors(sheenColors);
+                    sheenMesh.SetTriangles(sheenTris, 0);
+                    sheenMesh.RecalculateBounds();
+                }
+            }
+
+            public void Dispose()
+            {
+                UnityEngine.Object.Destroy(cutoutMesh);
+                UnityEngine.Object.Destroy(sheenMesh);
+                if (cutoutMaterial) UnityEngine.Object.Destroy(cutoutMaterial);
+                if (sheenMaterial) UnityEngine.Object.Destroy(sheenMaterial);
+                UnityEngine.Object.Destroy(cutoutObj);
+                UnityEngine.Object.Destroy(sheenObj);
+            }
+        }
     }
 }

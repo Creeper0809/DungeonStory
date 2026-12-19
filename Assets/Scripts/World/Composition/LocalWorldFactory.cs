@@ -121,7 +121,8 @@ namespace DungeonStory.World
                 outdoor.Add(new OutdoorGas(content.RequireChannel(gas.Channel), gas.Concentration));
             }
             inputs = candidate.ReadEnvironmentInputs(new EnvironmentStepInputs(outdoorTemperature, outdoorLight, outdoorGases: outdoor));
-            candidate.Environment.ValidateStep(0, inputs);
+            if (generated != null) candidate.InitializeLighting(inputs);
+            else candidate.Environment.ValidateStep(0, inputs);
             return candidate;
         }
 

@@ -48,7 +48,7 @@ MonoBehaviour:
     requiredSlot: {fileID: 0}
     keepShapeWhenOtherPartsMissing: 0
   - rgba: {fileID: 2800000, guid: 3bb96833787068248baf1da1ef122a70, type: 3}
-    data: {fileID: 2800000, guid: 4966a220b1fd7e7429fecda880f4a76c, type: 3}
+    data: {fileID: 2800000, guid: da412131cc623294d926ab51e1364185, type: 3}
     occlusion: {fileID: 0}
     effects: {fileID: 2800000, guid: 41a8a2d221472eb47abf7d8a97f3cbef, type: 3}
     occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
@@ -60,7 +60,7 @@ MonoBehaviour:
   appendages:
   - kind: 1
     rgba: {fileID: 2800000, guid: 4db1e0bf8c2fea24a8cc7e0eadcad12e, type: 3}
-    data: {fileID: 2800000, guid: 88f7a499dc165a149865d36a6b810c4f, type: 3}
+    data: {fileID: 2800000, guid: 89790014ceb47974cb7b0f1afabc90b4, type: 3}
     effects: {fileID: 2800000, guid: 93133918ec454c54baa6b63a207b9020, type: 3}
     occlusionGroup: {fileID: 11400000, guid: 0d7bd319420b7b8468e966bd0a74ed71, type: 2}
     requiredSlot: {fileID: 11400000, guid: 12e675ecdd71adf4187d9b85979413a6, type: 2}
@@ -68,7 +68,7 @@ MonoBehaviour:
     behindBody: 1
   - kind: 2
     rgba: {fileID: 2800000, guid: 5464e8bf6b5c56649b7e27519e5a86aa, type: 3}
-    data: {fileID: 2800000, guid: 2f788ffd69d7c2d4e96bbbaa56aa524c, type: 3}
+    data: {fileID: 2800000, guid: 382086b8396f54843bc49d671b875aa2, type: 3}
     effects: {fileID: 2800000, guid: ae1035b53f24c644380f0b015beea908, type: 3}
     occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
     requiredSlot: {fileID: 11400000, guid: 98df3d72696c35c4bb095ca71699da77, type: 2}
@@ -76,7 +76,7 @@ MonoBehaviour:
     behindBody: 0
   - kind: 3
     rgba: {fileID: 2800000, guid: b67a6adaef9d68e4b9aa0451c0b69802, type: 3}
-    data: {fileID: 2800000, guid: 3e30446afe0e75a47a344eb7f826cf94, type: 3}
+    data: {fileID: 2800000, guid: 0a409bae03d0e474f8ef2faa84d17986, type: 3}
     effects: {fileID: 2800000, guid: 925bb12b3e863d941a0ae4b65a01acb9, type: 3}
     occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
     requiredSlot: {fileID: 11400000, guid: 98df3d72696c35c4bb095ca71699da77, type: 2}
@@ -510,7 +510,7 @@ MonoBehaviour:
     clipping: 1
     layers:
     - rgba: {fileID: 2800000, guid: 6f8110fe4e899a34fbb235cd30916735, type: 3}
-      data: {fileID: 2800000, guid: e36846e09d762a94c96ff3547fd48489, type: 3}
+      data: {fileID: 2800000, guid: b3f2f3b3433e6824ca730950c570db0c, type: 3}
       occlusion: {fileID: 0}
       effects: {fileID: 0}
       occlusionGroup: {fileID: 0}
@@ -1302,7 +1302,7 @@ MonoBehaviour:
     clipping: 1
     layers:
     - rgba: {fileID: 2800000, guid: 18de7bc8d29e99549aa2788d79dca136, type: 3}
-      data: {fileID: 2800000, guid: 5f64c2f83cd80bb4ea1f67e1394a789e, type: 3}
+      data: {fileID: 2800000, guid: 56563af1f3a13a04aafbaae67f63d7ab, type: 3}
       occlusion: {fileID: 0}
       effects: {fileID: 0}
       occlusionGroup: {fileID: 0}
@@ -1325,7 +1325,7 @@ MonoBehaviour:
     clipping: 1
     layers:
     - rgba: {fileID: 2800000, guid: 3d6d9053d338c5142b9e8fd56fbf94a5, type: 3}
-      data: {fileID: 2800000, guid: 4e2f6c8485ff5d6479ac85f7ba7aeb02, type: 3}
+      data: {fileID: 2800000, guid: ebd1e17684cf00149912bb8e3dcdf737, type: 3}
       occlusion: {fileID: 0}
       effects: {fileID: 0}
       occlusionGroup: {fileID: 0}

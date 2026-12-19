@@ -59,6 +59,7 @@ namespace DungeonStory.World.Presentation
             panel.style.width = Length.Percent(90); panel.style.maxWidth = 520; panel.style.maxHeight = Length.Percent(84); panel.style.top = 24;
             var heading = Row(); heading.Add(Text("퀘스트"));
             close = new Button(Hide) { name = "quest-close", text = "닫기" }; heading.Add(close); panel.Add(heading);
+            HudIcons.Apply(close, "close", false, 16);
             var content = new ScrollView(ScrollViewMode.Vertical) { name = "quest-content", horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             content.style.flexShrink = 1; panel.Add(content);
             var proposal = new Foldout { name = "quest-proposal", text = "의뢰 제안 · 대상 설정", value = false };
@@ -72,6 +73,7 @@ namespace DungeonStory.World.Presentation
             targetChoice.choices = new List<string> { "" }; targetChoice.SetValueWithoutNotify("");
             proposal.Add(Text("대상 선택은 새 의뢰 제안과 명시적인 대상 변경에 사용합니다.")); proposal.Add(offerRelations);
             offer = new Button(Offer) { name = "quest-offer", text = "의뢰 제안 받기" }; offer.AddToClassList("campaign-primary"); proposal.Add(offer);
+            HudIcons.Apply(offer, "quest", true, 16);
             content.Add(Text("의뢰 목록")); list.style.maxHeight = 160; list.style.minHeight = 42; content.Add(list);
             content.Add(description); picture.style.height = 180; picture.style.flexShrink = 0; content.Add(picture);
             content.Add(state); content.Add(progress); content.Add(rewards);
@@ -80,6 +82,10 @@ namespace DungeonStory.World.Presentation
             abandon = new Button(Abandon) { name = "quest-abandon", text = "포기" };
             claim = new Button(Claim) { name = "quest-claim", text = "보상 받기" }; claim.AddToClassList("campaign-primary");
             rebind = new Button(Rebind) { name = "quest-rebind-target", text = "기본 대상 변경" };
+            HudIcons.Apply(accept, "check", true, 14);
+            HudIcons.Apply(abandon, "cancel", true, 14);
+            HudIcons.Apply(claim, "reward", true, 16);
+            HudIcons.Apply(rebind, "swap", true, 14);
             commands.Add(accept); commands.Add(abandon); commands.Add(claim); commands.Add(rebind); content.Add(commands); content.Add(result);
             root.Add(panel); definition.RegisterValueChangedCallback(DefinitionChanged); targetChoice.RegisterValueChangedCallback(TargetChanged);
             panel.RegisterCallback<KeyDownEvent>(OnKey); panel.RegisterCallback<DetachFromPanelEvent>(Detached);

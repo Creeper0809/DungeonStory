@@ -19,22 +19,33 @@ namespace DungeonStory.World.Navigation
         public uint RequiredAccess { get; }
         public bool Bidirectional { get; }
         public int OpeningWidth { get; }
+        public string InstalledItem { get; }
         public bool IsSlope => Kind == TraversalKind.Walk;
         public const int StairWidthCells = 3;
         // Floors crossed by the stair have an opening behind their front walking rim.
         public int StairColumnAt(int floorY)
         {
             if (From.Y == To.Y) return From.X;
+            // The line hangs on the low side of the cliff. Cross the lip only at its top.
+            if (InstalledItem != null)
+            {
+                var upper = From.Y > To.Y ? From : To;
+                return floorY >= upper.Y ? upper.X : From.Y < To.Y ? From.X : To.X;
+            }
             double t = (floorY - From.Y) / (double)(To.Y - From.Y);
             return (int)Math.Round(From.X + (To.X - From.X) * t, MidpointRounding.AwayFromZero);
         }
-        public TraversalLink(string id, CellCoord from, CellCoord to, TraversalKind kind, int cost, bool bidirectional = true, uint requiredAccess = 0, int openingWidth = 3)
+        public TraversalLink(string id, CellCoord from, CellCoord to, TraversalKind kind, int cost, bool bidirectional = true, uint requiredAccess = 0, int openingWidth = 3, string installedItem = null)
         {
             if (string.IsNullOrWhiteSpace(id) || from == to || cost <= 0 || openingWidth <= 0
                 || (kind != TraversalKind.Stairs && kind != TraversalKind.Elevator && kind != TraversalKind.Portal && kind != TraversalKind.Walk)
                 || (kind == TraversalKind.Walk && (Math.Abs((long)from.X - to.X) != 1 || Math.Abs((long)from.Y - to.Y) != 1)))
                 throw new ArgumentException("Invalid traversal link.");
             Id = id; From = from; To = to; Kind = kind; Cost = cost; Bidirectional = bidirectional; RequiredAccess = requiredAccess;
+            if (installedItem != null && (string.IsNullOrWhiteSpace(installedItem) || kind != TraversalKind.Stairs ||
+                from.Y == to.Y || openingWidth != 1 || !bidirectional || requiredAccess != 0))
+                throw new ArgumentException("Invalid installed climbing equipment.");
+            InstalledItem = installedItem;
             OpeningWidth = openingWidth;
         }
     }

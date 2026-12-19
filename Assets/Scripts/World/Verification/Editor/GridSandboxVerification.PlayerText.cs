@@ -16,6 +16,23 @@ namespace DungeonStory.World.Editor
     public static partial class GridSandboxVerification
     {
         // Narrow visual check; uses existing assets and the real UI, without authoring or performance runs.
+        // Retired-species art checks need an explicit subject, independent of the player roster.
+        private static void UseSlimeArtFixture(DemoStartFlow flow)
+        {
+            using var title = new SerializedObject(flow);
+            var source = title.FindProperty("scenario");
+            var fixture = Object.Instantiate((DemoScenarioSO)source.objectReferenceValue);
+            using var edit = new SerializedObject(fixture);
+            var choices = edit.FindProperty("startingSpecies");
+            choices.arraySize = edit.FindProperty("partyCount").intValue;
+            var slime = AssetDatabase.LoadAssetAtPath<CharacterSpeciesSO>("Assets/Settings/World/Slime/Slime species.asset");
+            Assert.That(slime, Is.Not.Null);
+            choices.GetArrayElementAtIndex(choices.arraySize - 1).objectReferenceValue = slime;
+            edit.ApplyModifiedPropertiesWithoutUndo();
+            source.objectReferenceValue = fixture;
+            title.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static IEnumerator CapturePlayerText()
         {
             try
@@ -33,7 +50,11 @@ namespace DungeonStory.World.Editor
                     yield break;
                 }
                 for (int i = 0; i < 25; i++) yield return null;
-                var root = Object.FindFirstObjectByType<DemoStartFlow>().GetComponent<UIDocument>().rootVisualElement;
+                var flow = Object.FindFirstObjectByType<DemoStartFlow>();
+                if (new[] { "SLIME", "SLIME_LIQUID", "SLIME_DIGESTION", "DINING_LIFE", "VISUAL_METADATA" }
+                    .Any(key => System.Environment.GetEnvironmentVariable("DUNGEONSTORY_AUDIT_" + key) == "1"))
+                    UseSlimeArtFixture(flow);
+                var root = flow.GetComponent<UIDocument>().rootVisualElement;
                 void Click(string name)
                 {
                     var button = root.Q<Button>(name);
@@ -492,6 +513,9 @@ namespace DungeonStory.World.Editor
                 Assert.That(host.Selection.TrySelect(host.Coordinates.GetCellCenterWorld(location)), Is.True);
                 Click("facility-inspect");
                 for (double until = Time.realtimeSinceStartupAsDouble + .3; Time.realtimeSinceStartupAsDouble < until;) yield return null;
+                Click("facility-tab-production");
+                for (int frame = 0; frame < 4; frame++) yield return null;
+                Assert.That(root.Q("facility-page-production").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
                 var recipes = root.Q<DropdownField>("production-recipe-choice");
                 Assert.That(recipes.choices.Count, Is.GreaterThan(0));
                 var option = production.ProductionOptions.First(o => o.Key == recipes.value);

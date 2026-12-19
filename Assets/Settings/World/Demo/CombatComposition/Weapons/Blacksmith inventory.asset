@@ -67,12 +67,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9fef67d25116ff7428859e62c43ad184, type: 2}
   - {fileID: 11400000, guid: b4fea2495a936d644a1573f41294f4da, type: 2}
   - {fileID: 11400000, guid: 2be4bba29657b5848956db211cd1839c, type: 2}
+  - {fileID: 11400000, guid: a03384e3e4ad6c645a73f2619e4f7d8f, type: 2}
+  - {fileID: 11400000, guid: 9de81201698d1c341a668ce47ed05f91, type: 2}
+  - {fileID: 11400000, guid: 2b1e83f2a054a4e4bbb83c4b65617796, type: 2}
   replenishmentTargets:
   - item: {fileID: 11400000, guid: d7a8baa6d1175fd49b9a1c95a271ee34, type: 2}
     units: 8
   - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
     units: 4
   - item: {fileID: 11400000, guid: 9619c429c912c2c42966864f5fa3dcd8, type: 2}
+    units: 2
+  - item: {fileID: 11400000, guid: a03384e3e4ad6c645a73f2619e4f7d8f, type: 2}
+    units: 4
+  - item: {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
     units: 2
   beltIn: 15
   beltOut: 0

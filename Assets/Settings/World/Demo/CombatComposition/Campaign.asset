@@ -25,3 +25,4 @@ MonoBehaviour:
   pacing: {fileID: 11400000, guid: 91c8ebc8b4baaa243b038dacb733dab7, type: 2}
   firstRaid: {fileID: 11400000, guid: 221347a55e63e93409b58f345de37f63, type: 2}
   awareness: {fileID: 11400000, guid: 3d6dddf72d190db4bba843ae0f57949a, type: 2}
+  autonomy: {fileID: 11400000, guid: 263843aafda71354da6107f32b9e5294, type: 2}

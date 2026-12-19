@@ -66,7 +66,7 @@ namespace DungeonStory.World.Content
             throw new ArgumentException($"Recipe {recipe?.name} does not belong to the facility {name}.");
         }
 
-        public void Register(FacilitySimulation simulation, ContentRelations relations)
+        public void Register(FacilitySimulation simulation, ContentRelations relations, FacilityDurabilityDefaults durabilityDefaults = null)
         {
             var attributes = new FacilityFeatures(this);
             var unique = new HashSet<FacilityFeatureSO>();
@@ -96,6 +96,7 @@ namespace DungeonStory.World.Content
                 ? new BuildSpecification(buildSeconds, ItemAmount.CompileAll(materials, relations.Item), conditions.ToArray())
                 : new BuildSpecification(Array.ConvertAll(stages, stage =>
                     stage != null ? stage.Compile(relations.Item, relations.Skill) : throw new ArgumentException($"Missing construction stage on {name}.")), conditions.ToArray());
+            durabilityDefaults?.Apply(attributes, build, relations, cells[0]);
             var definition = new FacilityDefinition(Id, attributes.Role, capacity: attributes.Capacity,
                 fluidCapacity: attributes.FluidCapacity, seats: attributes.Seats, generation: attributes.Generation,
                 demand: attributes.Demand, power: attributes.Power, fluidIn: attributes.FluidIn, fluidOut: attributes.FluidOut,
@@ -113,7 +114,9 @@ namespace DungeonStory.World.Content
                     ProductionStaffing.Unattended => false,
                     _ => throw new ArgumentException("Invalid production staffing on " + name)
                 }, productionPlans: attributes.ProductionPlans, disposalTargets: attributes.DisposalTargets, thermalControl: attributes.ThermalControl,
-                combustion: attributes.Combustion, durability: attributes.Durability, sprinkler: attributes.Sprinkler, furnishing: attributes.Furnishing, trapFrame: attributes.TrapFrame, liquidTransfer: attributes.LiquidTransfer, extraction: attributes.Extraction, immersion: attributes.Immersion, drainageControl: attributes.DrainageControl, serviceDischarge: attributes.ServiceDischarge, maximumOutputPollutionConcentration: attributes.MaximumOutputPollutionConcentration, allowsWaterPlacement: allowsWaterPlacement, mealTags: attributes.MealTags, seatCells: attributes.SeatCells, diningService: attributes.DiningService, reservoirs: attributes.Reservoirs, itemServices: attributes.ItemServices, minimumSaleCondition: minimumSaleCondition, equipmentReturnPriority: attributes.EquipmentReturnPriority, serviceResources: attributes.ServiceResources, stockExport: attributes.StockExport, stockExposureFactor: attributes.StockExposureFactor);
+                combustion: attributes.Combustion, durability: attributes.Durability, sprinkler: attributes.Sprinkler, furnishing: attributes.Furnishing, trapFrame: attributes.TrapFrame, liquidTransfer: attributes.LiquidTransfer, extraction: attributes.Extraction, immersion: attributes.Immersion, drainageControl: attributes.DrainageControl, serviceDischarge: attributes.ServiceDischarge, maximumOutputPollutionConcentration: attributes.MaximumOutputPollutionConcentration, allowsWaterPlacement: allowsWaterPlacement, mealTags: attributes.MealTags, seatCells: attributes.SeatCells, diningService: attributes.DiningService, reservoirs: attributes.Reservoirs, itemServices: attributes.ItemServices, minimumSaleCondition: minimumSaleCondition, equipmentReturnPriority: attributes.EquipmentReturnPriority, serviceResources: attributes.ServiceResources, stockExport: attributes.StockExport, stockExposureFactor: attributes.StockExposureFactor, supportsStageUpgrade: attributes.SupportsStageUpgrade);
+            if (durabilityDefaults != null)
+                definition = durabilityDefaults.AddFrameChoices(definition, attributes, relations, cells[0]);
             if (!simulation.Facilities.TryRegisterDefinition(definition)) throw new ArgumentException($"Duplicate or invalid facility {Id}.");
         }
     }

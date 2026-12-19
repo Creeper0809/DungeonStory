@@ -41,8 +41,9 @@ namespace DungeonStory.World.Construction
         internal static bool TryDispatch(ConstructionWorker worker, GroundResourcePile pile, out string reason, long costLimit = long.MaxValue)
         {
             if (!TryPlanDispatch(worker, pile, out var store, out var approach, out int units, out reason, costLimit)) return false;
+            worker.PrepareFieldStop(pile.Area, ref approach, 0, store, pile.Item, ref units);
             if (!worker.ReserveGroundPickup(pile, store, units))
-            { reason = "다른 작업이 먼저 예약해 더미를 맡을 수 없습니다."; return false; }
+            { worker.CancelFieldStop(); reason = "다른 작업이 먼저 예약해 더미를 맡을 수 없습니다."; return false; }
             worker.Navigation.SetPath(approach);
             return true;
         }

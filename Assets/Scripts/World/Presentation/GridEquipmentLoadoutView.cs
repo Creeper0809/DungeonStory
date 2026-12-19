@@ -18,6 +18,12 @@ namespace DungeonStory.World.Presentation
             horizontalScrollerVisibility = ScrollerVisibility.Hidden };
         private readonly Dictionary<string, (VisualElement row, Button remove, Label detail)> rows = new(StringComparer.Ordinal);
         private readonly List<string> removedRows = new();
+        private readonly VisualElement pager = new() { name = "equipment-pager" };
+        private readonly Label pageLabel = new();
+        private readonly Button previous, next;
+        private bool compact;
+        private int page;
+        private const int InspectorPageSize = 5;
         private readonly List<(string slot, Button button, List<string> items)> slots = new();
         private readonly List<(Vector2 start, Vector2 end)> links = new();
         private ResidentBodySystem bodies;
@@ -35,7 +41,36 @@ namespace DungeonStory.World.Presentation
             appearance = new CharacterAppearanceComposer(source);
             this.selectionChanged = selectionChanged; this.unequip = unequip;
             figure.generateVisualContent += DrawLinks;
-            Add(figure); Add(items);
+            var column = new VisualElement { name = "equipment-column" };
+            previous = new Button(() => Page(page - 1)) { text = "‹", tooltip = "이전 장비", name = "equipment-previous" };
+            next = new Button(() => Page(page + 1)) { text = "›", tooltip = "다음 장비", name = "equipment-next" };
+            previous.AddToClassList("hud-owned");
+            next.AddToClassList("hud-owned");
+            pager.Add(previous); pager.Add(pageLabel); pager.Add(next);
+            pager.style.display = DisplayStyle.None;
+            column.Add(items); column.Add(pager);
+            Add(figure); Add(column);
+        }
+
+        internal void SetCompact(bool value)
+        {
+            if (compact == value) return;
+            compact = value;
+            shown = null;
+            page = 0;
+            items.scrollOffset = Vector2.zero;
+        }
+
+        private void Page(int index)
+        {
+            int count = (rows.Count + InspectorPageSize - 1) / InspectorPageSize;
+            page = compact ? Mathf.Clamp(index, 0, Mathf.Max(0, count - 1)) : 0;
+            pager.style.display = compact && count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            pageLabel.text = $"{page + 1}/{count}";
+            previous.SetEnabled(page > 0);
+            next.SetEnabled(page + 1 < count);
+            for (int i = 0; i < items.childCount; i++)
+                items[i].style.display = !compact || i / InspectorPageSize == page ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         internal void Refresh(string id, ResidentBodySystem body, IReadOnlyList<EquippedItemView> loadout, ICharacterAppearance source)
@@ -68,9 +103,13 @@ namespace DungeonStory.World.Presentation
         private void BuildFigure(CharacterRenderRigSO.CompiledRig rig, CharacterDrawPlan plan, IReadOnlyList<EquippedItemView> loadout)
         {
             figure.Clear(); slots.Clear(); links.Clear();
-            const int portraitSize = 110;
+            int width = compact ? 184 : 280, slotWidth = compact ? 54 : 76;
+            int portraitSize = compact ? 92 : 110;
+            int pitch = compact ? 26 : 28;
+            var origin = new Vector2((width - portraitSize) / 2f, 10);
+            figure.style.width = width;
             var portrait = CharacterPortraitView.Create(plan, portraitSize);
-            portrait.style.position = Position.Absolute; portrait.style.left = 85; portrait.style.top = 10;
+            portrait.style.position = Position.Absolute; portrait.style.left = origin.x; portrait.style.top = origin.y;
             figure.Add(portrait);
             var points = new Dictionary<string, Vector2>(StringComparer.Ordinal);
             foreach (var piece in rig.Pieces) points.TryAdd(piece.Slot, piece.Position);
@@ -84,22 +123,36 @@ namespace DungeonStory.World.Presentation
             {
                 if (!bodies.TryReadPart(actor, point.Key, out var part)) continue;
                 var mounted = new List<string>();
+                bool holdsWeapon = false;
                 foreach (var item in loadout)
                     foreach (var binding in item.Bindings)
-                        if (binding.Slot == point.Key) { mounted.Add(item.Instance); break; }
+                        if (binding.Slot == point.Key)
+                        {
+                            mounted.Add(item.Instance);
+                            foreach (var feature in item.Definition.Features)
+                                if (feature.Weapon != null || feature.Attack(item.Condition).HasValue) { holdsWeapon = true; break; }
+                            break;
+                        }
                 bool onLeft = point.Value.x < 0 || point.Value.x == 0 && left <= right;
                 int index = onLeft ? left++ : right++;
-                float x = onLeft ? 0 : 204, y = 5 + index * 28;
+                float x = onLeft ? 0 : width - slotWidth, y = 5 + index * pitch;
                 var button = new Button(() => SelectSlot(mounted)) { name = "equipment-slot-" + point.Key,
                     text = part.Label + (mounted.Count == 0 ? "" : " " + mounted.Count) };
                 button.AddToClassList("equipment-slot");
+                button.style.width = slotWidth;
+                if (mounted.Count > 0 && !compact)
+                {
+                    HudIcons.Apply(button, holdsWeapon ? "attack" : "equipment", true, 12);
+                    button.style.paddingLeft = 18;
+                    button.style.paddingRight = 0;
+                }
                 button.style.left = x; button.style.top = y;
                 button.SetEnabled(mounted.Count > 0);
                 button.tooltip = part.Missing ? "신체 부위가 없습니다." : part.Label;
                 slots.Add((point.Key, button, mounted)); figure.Add(button);
-                links.Add((new Vector2(onLeft ? 76 : 204, y + 13), new Vector2(85, 10) + CharacterPortraitView.Project(plan, portraitSize, point.Value)));
+                links.Add((new Vector2(onLeft ? slotWidth : width - slotWidth, y + pitch / 2 - 1), origin + CharacterPortraitView.Project(plan, portraitSize, point.Value)));
             }
-            figure.style.height = Mathf.Max(120, Mathf.Max(left, right) * 28 + 8);
+            figure.style.height = Mathf.Max(portraitSize + 10, Mathf.Max(left, right) * pitch + 8);
             figure.MarkDirtyRepaint();
         }
 
@@ -148,6 +201,8 @@ namespace DungeonStory.World.Presentation
                 choose.tooltip = detail.text + (string.IsNullOrEmpty(item.UnusableReason) ? "" : "\n" + item.UnusableReason);
                 var remove = new Button(() => unequip(instance)) { text = "벗기" };
                 remove.AddToClassList("equipment-item-remove");
+                HudIcons.Apply(remove, "minus", true, 12);
+                remove.style.width = 58;
                 row.Add(choose); row.Add(remove); items.Insert(index++, row); rows.Add(instance, (row, remove, detail));
             }
         }
@@ -157,7 +212,14 @@ namespace DungeonStory.World.Presentation
             if (mounted.Count == 0) return;
             int current = mounted.IndexOf(SelectedInstance);
             Select(mounted[(current + 1) % mounted.Count]);
-            if (rows.TryGetValue(SelectedInstance, out var row)) items.ScrollTo(row.row);
+            if (!rows.TryGetValue(SelectedInstance, out var row)) return;
+            if (compact) return;
+            for (var view = items; view != null && view.contentContainer.Contains(row.row); view = view.GetFirstAncestorOfType<ScrollView>())
+            {
+                if (view.verticalScroller.highValue <= 0) continue;
+                view.ScrollTo(row.row);
+                break;
+            }
         }
 
         private void Select(string instance)
@@ -174,8 +236,12 @@ namespace DungeonStory.World.Presentation
                 pair.Value.row.EnableInClassList("equipment-selected", selected);
                 pair.Value.remove.name = selected ? "equipment-unequip" : "equipment-remove-" + pair.Key;
                 pair.Value.remove.style.visibility = selected ? Visibility.Visible : Visibility.Hidden;
+                pair.Value.remove.style.display = !compact || selected ? DisplayStyle.Flex : DisplayStyle.None;
+                pair.Value.remove.style.width = compact ? 50 : 58;
                 pair.Value.detail.style.display = selected ? DisplayStyle.Flex : DisplayStyle.None;
             }
+            Page(SelectedInstance != null && rows.TryGetValue(SelectedInstance, out var selectedRow)
+                ? items.contentContainer.IndexOf(selectedRow.row) / InspectorPageSize : 0);
             foreach (var slot in slots) slot.button.EnableInClassList("equipment-selected", SelectedInstance != null && slot.items.Contains(SelectedInstance));
         }
 

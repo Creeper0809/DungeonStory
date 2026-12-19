@@ -102,7 +102,9 @@ namespace DungeonStory.World.Presentation
             foreach (var item in equipment)
             {
                 string id = item.Definition?.Id ?? throw new ArgumentException("Missing equipped definition.", nameof(equipment));
-                ids.Append(id.Length).Append(':').Append(id).Append('/').Append(CharacterAppearanceComposer.WearTier(item.Condition));
+                int wearTier = CharacterAppearanceComposer.WearTier(item.Condition);
+                ids.Append(id.Length).Append(':').Append(id).Append('/').Append(wearTier);
+                if (wearTier > 0) ids.Append('#').Append(CharacterGarmentDamage.PatternVariant(item.Instance));
             }
             var key = new Key(style, dyes, missingParts, ids.ToString(), treated, burden, residue, bandaged, splinted);
             if (entries.TryGetValue(key, out var found)) return new Lease(found);

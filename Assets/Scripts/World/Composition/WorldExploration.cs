@@ -59,17 +59,18 @@ namespace DungeonStory.World.Runtime
                 if (!currentExplorationObservers.Contains(id)) Exploration.RemoveObserver(id);
             explorationObservers.Clear();
             foreach (string id in currentExplorationObservers) explorationObservers.Add(id);
+            bool initialSurvey = !Exploration.Initialized && currentExplorationObservers.Count > 0;
             if (observedLightRevision != lightRevision || observedTopologyRevision != Grid.Revision)
             {
                 if (!Environment.Query.TryGetCellValues(explorationDefinition.LightChannel, out var levels))
                     throw new InvalidOperationException("Exploration requires a cell lighting field.");
-                Exploration.UpdateIllumination(levels, explorationDefinition.VisibilityThreshold);
+                Exploration.UpdateIllumination(levels, explorationDefinition.VisibilityThreshold, initialSurvey);
                 observedLightRevision = lightRevision; observedTopologyRevision = Grid.Revision;
                 // UpdateIllumination has already observed all visible liquid and facility details.
                 exploredLiquidRevision = liquids?.Revision ?? -1;
                 exploredGridRevision = Grid.Revision;
             }
-            if (!Exploration.Initialized && currentExplorationObservers.Count > 0)
+            if (initialSurvey)
             {
                 // The authored starting settlement is familiar even before its first lamp is built.
                 // This records navigation memory only; illumination still owns screen visibility.

@@ -18,6 +18,12 @@ namespace DungeonStory.World.Presentation
         private readonly Material material;
         private long lastLayoutRevision = -1;
         private long lastTerrainRevision = -1;
+        private string hiddenFacility;
+        internal void HideFacility(string id)
+        {
+            if (hiddenFacility == id) return;
+            hiddenFacility = id; lastLayoutRevision = -1;
+        }
 
         private readonly List<Vector3> verts = new();
         private readonly List<Vector4> uv0 = new();
@@ -63,7 +69,7 @@ namespace DungeonStory.World.Presentation
 
             foreach (var node in facilities.Snapshots)
             {
-                if (node.Ruined) continue;
+                if (node.Ruined || node.Id == hiddenFacility) continue;
                 EmitForFacility(node);
             }
 

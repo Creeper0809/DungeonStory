@@ -60,7 +60,11 @@ namespace DungeonStory.World.Exploration
         public void CopyVisibleCells(List<CellCoord> destination) => knowledge.CopyVisibleCells(destination);
         public void BindObservedCellDetails(IObservedCellDetails source) => knowledge.BindDetails(source);
         public void UseLightingVisibility() => knowledge.UseLightingVisibility();
-        public void UpdateIllumination(ReadOnlySpan<float> levels, float threshold) => knowledge.UpdateIllumination(levels, threshold);
+        public void UpdateIllumination(ReadOnlySpan<float> levels, float threshold, bool initialSurvey = false)
+        {
+            if (initialSurvey && Initialized) throw new InvalidOperationException("Initial settlement memory is already finalized.");
+            knowledge.UpdateIllumination(levels, threshold, initialSurvey);
+        }
         public void RefreshVisibleDetails() => knowledge.RefreshVisibleDetails();
         public void CopyDiscoveries(List<DiscoverySnapshot> destination) => knowledge.CopyDiscoveries(destination);
         public bool TryMarkDiscoveryRead(long id) => knowledge.ChangeDiscoveryState(id, false);
@@ -88,6 +92,7 @@ namespace DungeonStory.World.Exploration
         public bool TryAdvanceSurvey(string resident, CellCoord origin, Predicate<CellCoord> canReach, out SurveyAssignment assignment, int observationRadius = 0, Predicate<BoundaryCoord> canOpenDoor = null) => surveys.TryAdvance(resident, origin, canReach, out assignment, observationRadius, canOpenDoor);
         public void ReleaseSurvey(string resident) => surveys.Release(resident);
         public void CopySurveyOrders(List<SurveyOrderSnapshot> destination) => surveys.CopyOrders(destination);
+        public void CopySurveyTargets(List<(string OrderId, CellCoord Cell)> destination) => surveys.CopyTargets(destination);
         public bool IsSurveyCellAllowed(string resident, CellCoord cell) => surveys.IsAllowed(resident, cell);
         public ExplorationCheckpoint Capture()
         {

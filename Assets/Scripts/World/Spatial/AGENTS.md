@@ -93,3 +93,5 @@ BoundaryProfile은 등록 경계 정의의 안정 ID·개구 높이·개폐 상�
 수평 개폐 경계는 기존 ClosedDoor/OpenDoor 상태와 BoundaryProfile.Axis=Horizontal로 작성한다. 닫힘은 지지, 열림은 지지 제거이며 실제 개폐 원본은 Grid에만 둔다. 수평 개구는 양쪽 셀의 암반·지지 제공/차단 시설을 검사하고, 닫힘의 신체 점유는 호출자가 제공하는 공통 경계 점유 조회로 거절한다. 일반 보행 출입 metadata와 DoorPassages 자동 닫힘은 수직문에만 적용한다. 프로필 ID와 기존 종류가 축·개폐 복원의 원본이다.
 
 EnvironmentSimulation의 CanConsumeGas/TryConsumeGas는 등록 기체의 공개 농도만 동기 소비한다. GasField는 활성 셀·채널 revision·인접 준비 밴드를 갱신하고 이미 누적된 미공개 입력을 보존한다. 파생 공기질/광량은 기체 자원으로 소비할 수 없다.
+
+EnvironmentSimulation.InitializeLighting은 새 지형을 만들 때 첫 탐사 기억보다 먼저 검증된 기후 입력으로 조명의 초기 전파를 계산한다. 기존 조명 해석기를 사용하고 환경 시계와 다른 채널은 진행하지 않는다. 조명 입력을 이미 받은 뒤의 재초기화는 거절한다.

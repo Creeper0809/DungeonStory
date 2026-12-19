@@ -23,6 +23,8 @@ namespace DungeonStory.World.Inventory
         private int remainingUnits;
         private long remainingSpace;
         public bool IsOverloaded { get; }
+        public long? LimitGrams { get; }
+        public long? CommittedGrams { get; }
 
         internal InventoryAllowance(int capacity, int total, long usedGrams, double factor, Func<string, int> massGrams,
             string acceptedItem, Predicate<string> acceptsItem, Predicate<string> requiresIdentity)
@@ -33,6 +35,8 @@ namespace DungeonStory.World.Inventory
             this.requiresIdentity = requiresIdentity;
             long limit = massGrams == null ? capacity : 1000L * capacity;
             if (!(factor >= 1)) limit = factor > 0 ? (long)(limit * factor) : 0;
+            LimitGrams = massGrams == null ? null : limit;
+            CommittedGrams = massGrams == null ? null : usedGrams;
             remainingUnits = int.MaxValue - total;
             IsOverloaded = (massGrams == null ? total : usedGrams) > limit;
             remainingSpace = Math.Max(0, limit - (massGrams == null ? total : usedGrams));

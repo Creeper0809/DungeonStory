@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DungeonSiteArt
   m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.DungeonSiteArt
   material: {fileID: 2100000, guid: 3eb44b9b1e1356642aa73cba75934691, type: 2}
-  undergroundScenery: {fileID: 0}
+  undergroundScenery: {fileID: 11400000, guid: 118e4012e78fef14bb958823f43c6dc1, type: 2}
   hallway: {fileID: 11400000, guid: f07c700b1d51b7e4f8034b0a78485add, type: 2}
   wall: {fileID: 11400000, guid: c36488650fff5e5468d5f6c3880586c3, type: 2}
   floor: {fileID: 11400000, guid: 93ee47c052851a3498337782c013a4c6, type: 2}
@@ -30,6 +30,7 @@ MonoBehaviour:
   openGate: {fileID: -2678942034265693381, guid: aba8074f98ef8154f84e301844210a26, type: 3}
   nativePixelsPerCell: 64
   floorWalkDepthPixels: 16
+  floorTopInsetPixels: 12
   surfaceDepthPixels: 24
   stairLandingHeightCells: 3
   backdropParallax:
@@ -75,11 +76,14 @@ MonoBehaviour:
   - {fileID: 1745840528, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
   - {fileID: -991085756, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
   - {fileID: 1122065894, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
-  - {fileID: 1111114664, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
   - {fileID: -1968277936, guid: 14979b00ad2ebff49bdae8605afefff0, type: 3}
+  - {fileID: 21300001, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
+  - {fileID: 21300002, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
+  - {fileID: 21300004, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
   bankProps:
   - {fileID: 1321331327910625429, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
   - {fileID: -2181125131451213649, guid: da891fff2e9773a4599131cc9aba6e96, type: 3}
+  - {fileID: 21300006, guid: f3b02026a1c44e9d8b71234567890042, type: 3}
   sceneryDensity: 0.84
   gateBottomPadding: 0
   backdrop:

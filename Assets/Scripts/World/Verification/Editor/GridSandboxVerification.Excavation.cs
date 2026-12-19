@@ -157,12 +157,12 @@ namespace DungeonStory.World.Editor
                 AssertOrders(true);
                 foreach(var step in Drag(cells[3],cells[0])) yield return step;
                 AssertOrders(true);
-                Click("orders-harvest-cancel");
+                Click("orders-cancel");
                 foreach(var step in Drag(cells[0],cells[3])) yield return step;
                 AssertOrders(false); Conserve();
                 Click("orders-excavate");
                 foreach(var step in Drag(cells[0],cells[3])) yield return step;
-                AssertOrders(true); Click("orders-close");
+                AssertOrders(true); Click("orders-open");
                 Snapshot("designated");
                 host.SetSimulationSpeed(4);
                 while(!Digging()) { CheckDeadline("arrival/start"); yield return null; }
@@ -366,7 +366,7 @@ namespace DungeonStory.World.Editor
                 foreach(var frame in InputFrames()) yield return frame;
                 TracePointer("released",screen);
                 Assert.That(host.World.Construction.Ground.TryReadNode(cell,out var n) && n.OrderedUnits==n.Units,Is.True,"Real UI designation "+cell+"; selected="+host.Selection.SelectedCell+"; pointer="+screen+"; camera="+camera.pixelRect);
-                Click("orders-close");
+                Click("orders-open");
             }
             IEnumerable Open(CellCoord cell)
             {

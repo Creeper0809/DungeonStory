@@ -40,6 +40,8 @@ namespace DungeonStory.World.Presentation
             progress = toolbar.Q<Label>("medical-progress");
             start = toolbar.Q<Button>("facility-medical-start");
             cancel = toolbar.Q<Button>("facility-medical-cancel");
+            HudIcons.Apply(start, "medical", true, 16);
+            HudIcons.Apply(cancel, "cancel", true, 14);
             controls = toolbar.Q("medical-controls");
             controls.Insert(1, tissueControls);
             procedure.formatListItemCallback = ProcedureLabel;
@@ -69,6 +71,7 @@ namespace DungeonStory.World.Presentation
 
         internal void Refresh(GridWorld world, string patient, string slot, bool acceptsOrders)
         {
+            panel.parent.EnableInClassList("medical-open", expanded.value);
             panel.style.display = expanded.value ? DisplayStyle.Flex : DisplayStyle.None;
             if (!expanded.value) return;
             var body = world.Bodies;

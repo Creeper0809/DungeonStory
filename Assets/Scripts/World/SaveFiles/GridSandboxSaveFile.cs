@@ -63,6 +63,9 @@ namespace DungeonStory.World.Persistence
         public bool hasSelection;
         public SavedCell selection;
         public string gasChannel;
+        // Older checkpoints have no preference marker. An explicit empty pin list stays empty.
+        public bool hasStockDisplay;
+        public string[] stockPins, expandedStockGroups;
     }
     public static class GridSandboxSaveFile
     {
@@ -74,6 +77,10 @@ namespace DungeonStory.World.Persistence
         public static void Write(string path, GridSandboxSaveData data)
         {
             if (data == null || data.world == null || !Supports(data.version)) throw new ArgumentException("Invalid sandbox save.");
+            WriteJson(path, JsonUtility.ToJson(data));
+        }
+        internal static void WriteJson(string path, string json, Action<string> verify = null, string backup = null, bool replace = true)
+        {
             path = Path.GetFullPath(path);
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
@@ -84,7 +91,6 @@ namespace DungeonStory.World.Persistence
                     using (var zip = new GZipStream(file, System.IO.Compression.CompressionLevel.Fastest, true))
                     using (var writer = new StreamWriter(zip, Utf8))
                     {
-                        string json = JsonUtility.ToJson(data);
                         // UTF-8 needs at most three bytes per UTF-16 code unit.
                         if (json.Length > MaxDecodedBytes / 3 && Utf8.GetByteCount(json) > MaxDecodedBytes)
                             throw new InvalidDataException(SizeLimitError);
@@ -92,12 +98,22 @@ namespace DungeonStory.World.Persistence
                     }
                     file.Flush(true);
                 }
-                if (File.Exists(path)) File.Replace(temporary, path, null);
+                verify?.Invoke(temporary);
+                if (replace && File.Exists(path)) File.Replace(temporary, path, backup);
                 else File.Move(temporary, path);
             }
             finally { if (File.Exists(temporary)) File.Delete(temporary); }
         }
-        public static GridSandboxSaveData Read(string path)
+        public static GridSandboxSaveData Read(string path) => Decode(ReadJson(path));
+
+        internal static GridSandboxSaveData Decode(string json)
+        {
+            var data = JsonUtility.FromJson<GridSandboxSaveData>(json);
+            if (data == null || data.world == null || !Supports(data.version)) throw new InvalidDataException("Unsupported or missing sandbox save version.");
+            return data;
+        }
+
+        internal static string ReadJson(string path)
         {
             using (var file = File.OpenRead(path))
             using (var zip = new GZipStream(file, CompressionMode.Decompress))
@@ -114,9 +130,7 @@ namespace DungeonStory.World.Persistence
                 file.Position = file.Length - sizeof(uint);
                 using var trailer = new BinaryReader(file, Utf8, true);
                 if (trailer.ReadUInt32() != memory.Length) throw new InvalidDataException("Grid save has an incomplete gzip trailer.");
-                var data = JsonUtility.FromJson<GridSandboxSaveData>(Utf8.GetString(memory.GetBuffer(), 0, (int)memory.Length));
-                if (data == null || data.world == null || !Supports(data.version)) throw new InvalidDataException("Unsupported or missing sandbox save version.");
-                return data;
+                return Utf8.GetString(memory.GetBuffer(), 0, (int)memory.Length);
             }
         }
     }

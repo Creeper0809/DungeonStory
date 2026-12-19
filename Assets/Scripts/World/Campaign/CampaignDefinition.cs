@@ -90,7 +90,8 @@ namespace DungeonStory.World.Campaign
         public RaidPacingDefinition Pacing { get; }
         public FirstRaidDefinition FirstRaid { get; }
         public CampaignAwarenessDefinition Awareness { get; }
-        public CampaignDefinition(RaidSourceDefinition[] sources, CampaignEffectDefinition[] effects, string[] goalSites, RaidPacingDefinition pacing = null, FirstRaidDefinition firstRaid = null, CampaignAwarenessDefinition awareness = null)
+        public AutonomousRaidDefinition Autonomy { get; }
+        public CampaignDefinition(RaidSourceDefinition[] sources, CampaignEffectDefinition[] effects, string[] goalSites, RaidPacingDefinition pacing = null, FirstRaidDefinition firstRaid = null, CampaignAwarenessDefinition awareness = null, AutonomousRaidDefinition autonomy = null)
         {
             if (sources == null || effects == null || goalSites == null) throw new ArgumentException("Missing campaign definition.");
             var ids = new HashSet<string>(StringComparer.Ordinal);
@@ -106,7 +107,13 @@ namespace DungeonStory.World.Campaign
             Sources = Array.AsReadOnly((RaidSourceDefinition[])sources.Clone());
             Effects = Array.AsReadOnly((CampaignEffectDefinition[])effects.Clone());
             GoalSites = Array.AsReadOnly((string[])goalSites.Clone());
-            Pacing = pacing; FirstRaid = firstRaid; Awareness = awareness;
+            Pacing = pacing; FirstRaid = firstRaid; Awareness = awareness; Autonomy = autonomy;
+            if (autonomy != null && (firstRaid == null || pacing == null || sources.Length == 0))
+                throw new ArgumentException("Autonomous raids need campaign sources, a first raid record and a pacing policy.");
+            if (autonomy != null)
+                foreach (var source in Sources)
+                    if (source.Plan.ObjectiveId == autonomy.ScoutObjective)
+                        throw new ArgumentException("Scouting and hostilities require distinct objectives: " + source.Id);
             foreach(var source in Sources)foreach(var stage in source.Stages)
                 if(stage.MinimumAwareness > (awareness?.Maximum ?? 0))throw new ArgumentException("Raid awareness condition has no compatible campaign policy.");
         }

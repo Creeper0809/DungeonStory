@@ -18,9 +18,9 @@ namespace DungeonStory.World.Presentation
         internal const float PivotHeight = .43f;
         internal const float StandingHeight = BodyScale * PivotHeight;
         private static readonly Color32 Mark = new(210, 231, 226, 255);
-        internal static void Resident(IGridSymbolCanvas canvas, Vector2 c, Color32 color, int facing = 1)
+        internal static void Resident(IGridSymbolCanvas canvas, Vector2 c, Color32 color, int facing = 1, bool insideFixture = false)
         {
-            if (canvas is ICharacterSymbolCanvas figures && figures.TryDrawCharacter(c, Vector2.right * facing, Vector2.up)) return;
+            if (canvas is ICharacterSymbolCanvas figures && figures.TryDrawCharacter(c, Vector2.right * facing, Vector2.up, insideFixture)) return;
             canvas.Box(c, Vector2.right * .085f, Vector2.up * .12f, color, .135f);
             canvas.Box(c + Vector2.up * .145f, Vector2.right * .065f, Vector2.up * .064f, Mark, .136f);
         }

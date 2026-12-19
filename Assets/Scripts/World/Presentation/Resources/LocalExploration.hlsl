@@ -13,7 +13,7 @@ float4 _DungeonVisibilityOutside;
 // Native pixel density (x/y), edge softness, fully clear light.
 float4 _DungeonVisibilityStyle;
 // R: unknown 0; remembered interior/exterior 127/96; visible interior/exterior 255/224.
-// G: authored cutaway lip depth below this supported air cell, in logical cells.
+// G: floor lip in cells. B: last observed rock. A: remembered boundary bits / 255.
 struct DungeonVisibilityCell
 {
     float light, warm, known, open, exterior, lip;
@@ -29,7 +29,8 @@ DungeonVisibilityCell DungeonReadVisibilityCell(int2 cell)
         result.light=light.r; result.warm=light.g; result.open=light.a;
         result.known=step(.75,knowledge.r); result.lip=knowledge.g;
         result.edges=(uint)round(light.b*255);
-        result.exterior=light.a*step(light.g,.5);
+        // Indoor tint is diffused across doorways. Use the observed area for visibility.
+        result.exterior = light.a * step(.8,knowledge.r) * (1-step(.95,knowledge.r));
     }
     else
     {
@@ -63,6 +64,18 @@ bool DungeonCellIsVisibleFloorSlab(int2 cell)
     DungeonVisibilityCell above=DungeonReadVisibilityCell(cell+int2(0,1));
     return above.known>.5 && above.lip>0;
 }
+void DungeonAccumulateRockLight(float2 p, int2 nearCell, DungeonVisibilityCell source,
+    inout float visibility, inout half3 incident)
+{
+    float2 delta=max(max(nearCell-p,p-nearCell-1),0);
+    float maxReach = source.exterior > .5 ? 2.0 : 1.0;
+    float reach=1-smoothstep(.16,maxReach,length(delta));
+    visibility=max(visibility,reach*lerp(.5,1,smoothstep(0,_DungeonVisibilityStyle.w,source.light)));
+    half3 sunshine=half3(1+_DungeonDayLook.x*.35,1+_DungeonDayLook.x*.1,1-_DungeonDayLook.x);
+    half3 tint=lerp(_DungeonDarkTint.rgb,lerp(sunshine,_DungeonWarmTint.rgb,source.warm),saturate(source.light));
+    incident=max(incident,tint*reach);
+}
+
 // One surface rule for playable cells and generated scenery. The storage adapter above
 // is the only place which distinguishes them. Walls gate light from both directions.
 float DungeonSurfaceVisibility(float2 p,out half3 incident)
@@ -95,9 +108,18 @@ float DungeonSurfaceVisibility(float2 p,out half3 incident)
         }
         float4 response;
         incident=DungeonLightAtCell(half3(1,1,1),p,response);
-        float visibility=smoothstep(0,_DungeonVisibilityStyle.z,distanceToDark)*smoothstep(0,_DungeonVisibilityStyle.w,response.z);
-        return floor(visibility*16+.5)/16;
+        // The light field already shades the art. Keep currently visible walking surfaces
+        // legible right up to a survey boundary without extending sight through that boundary.
+        float daylight = smoothstep(0,_DungeonVisibilityStyle.w,response.z);
+        float border = smoothstep(0,max(.001,_DungeonVisibilityStyle.z),distanceToDark);
+        // Feather the visible side only. The first few pixels meet the unknown region
+        // at black while the centre of even a one-cell tunnel stays readable.
+        float feather = smoothstep(0,max(.001,_DungeonVisibilityStyle.z*.42),distanceToDark);
+        float visibility = lerp(.58,1,daylight) * lerp(.85,1,border);
+        return feather * lerp(visibility,1,smoothstep(.45,.95,1-center.warm));
     }
+    bool inMap = all(cell>=0) && all(cell<(int2)_DungeonLocalKnowledgeSize.xy);
+    if (center.known<.5 && inMap) return 0;
     float visibility=0;
     [unroll] for(int y=-1;y<=1;y++)
     [unroll] for(int x=-1;x<=1;x++)
@@ -116,14 +138,22 @@ float DungeonSurfaceVisibility(float2 p,out half3 incident)
             DungeonVisibilityCell vertical=DungeonReadVisibilityCell(cell+int2(0,y));
             if((horizontal.edges & yEdge)!=0u || (vertical.edges & xEdge)!=0u)continue;
         }
-        float2 delta=max(max(nearCell-p,p-nearCell-1),0);
-        float reach=1-smoothstep(.15,1,length(delta));
-        visibility=max(visibility,reach*smoothstep(0,_DungeonVisibilityStyle.w,source.light));
-        half3 sunshine=half3(1+_DungeonDayLook.x*.35,1+_DungeonDayLook.x*.1,1-_DungeonDayLook.x);
-        half3 tint=lerp(_DungeonDarkTint.rgb,lerp(sunshine,_DungeonWarmTint.rgb,source.warm),saturate(source.light));
-        incident=max(incident,tint*reach);
+        DungeonAccumulateRockLight(p,nearCell,source,visibility,incident);
     }
-    return floor(visibility*16+.5)/16;
+    // Second ring (radius 2.0) for exterior sky light so vertical cliffs, diagonal stairs,
+    // and outside-map terrain fade seamlessly with zero cell-boundary notches.
+    [unroll] for(int dy=-1;dy<=2;dy++)
+    [unroll] for(int dx=-2;dx<=2;dx++)
+    {
+        if (abs(dx) <= 1 && dy <= 1) continue;
+        int2 nearCell=cell+int2(dx,dy);
+        DungeonVisibilityCell source=DungeonReadVisibilityCell(nearCell);
+        if(source.exterior<.5 || source.known<.5 || source.light<_DungeonVisibilityOutside.y)continue;
+        uint blocked = (dy > 0 ? 4u : dy < 0 ? 8u : 0u) | (dx < 0 ? 2u : dx > 0 ? 1u : 0u);
+        if ((source.edges & blocked) != 0u) continue;
+        DungeonAccumulateRockLight(p,nearCell,source,visibility,incident);
+    }
+    return saturate(visibility);
 }
 bool DungeonKnowledgeIsKnownExterior(float3 world)
 {

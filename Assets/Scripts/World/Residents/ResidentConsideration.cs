@@ -5,9 +5,11 @@ namespace DungeonStory.World.Residents
         private readonly ResidentNeeds needs;
         internal readonly bool FreeTime, WorkAvailable;
 
-        internal ResidentDecisionContext(ResidentNeeds needs, bool freeTime, bool workAvailable)
-        { this.needs = needs; FreeTime = freeTime; WorkAvailable = workAvailable; }
-        internal double NeedDeficit(int index) => needs.DeficitFraction(index);
+        private readonly double forecastSeconds;
+        internal ResidentDecisionContext(ResidentNeeds needs, bool freeTime, bool workAvailable, double forecastSeconds = 0)
+        { this.needs = needs; FreeTime = freeTime; WorkAvailable = workAvailable; this.forecastSeconds = forecastSeconds; }
+        internal double NeedDeficit(int index) => forecastSeconds <= 0 ? needs.DeficitFraction(index) :
+            System.Math.Min(1, needs.DeficitFraction(index) + needs.FieldDrain(index, forecastSeconds));
         internal HygieneReading Hygiene => needs.Hygiene;
     }
 

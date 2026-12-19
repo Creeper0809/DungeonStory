@@ -19,6 +19,8 @@ namespace DungeonStory.World.Presentation
         private readonly VisualElement root, toolbar, layer, window, chart, viewport, entries, roster;
         private readonly GridBattlefieldScene scene;
         private readonly VisualElement victoryBanner;
+        private readonly Label victoryTitle;
+        private readonly Button acknowledgeVictory;
         private readonly Label title, phaseText, mapTitle, status, gate, objective, rosterTitle, count, result;
         private readonly Label modeText, patrolText, alarmText, targetHint;
         private Vector2? hoverPoint;
@@ -89,9 +91,9 @@ namespace DungeonStory.World.Presentation
             victoryBanner.style.backgroundColor=new Color(.07f,.14f,.16f,.98f);
             victoryBanner.style.borderTopWidth=victoryBanner.style.borderBottomWidth=victoryBanner.style.borderLeftWidth=victoryBanner.style.borderRightWidth=2;
             victoryBanner.style.borderTopColor=victoryBanner.style.borderBottomColor=victoryBanner.style.borderLeftColor=victoryBanner.style.borderRightColor=new Color(.84f,.68f,.39f);
-            var victoryTitle=new Label("목표 달성") {name="campaign-victory-title"};victoryTitle.style.fontSize=30;victoryTitle.style.color=new Color(1,.86f,.59f);
-            var acknowledge=new Button(()=>{var port=host.World.CampaignNotifications;if(port!=null&&port.TryAcknowledgeCompletion(out _))victoryBanner.style.display=DisplayStyle.None;}) {text="계속 플레이",name="campaign-victory-ack"};
-            acknowledge.AddToClassList("campaign-primary");victoryBanner.Add(victoryTitle);victoryBanner.Add(acknowledge);
+            victoryTitle=new Label("목표 달성") {name="campaign-victory-title"};victoryTitle.style.fontSize=30;victoryTitle.style.color=new Color(1,.86f,.59f);
+            acknowledgeVictory=new Button(()=>{var port=host.World.CampaignNotifications;if(port!=null&&port.TryAcknowledgeCompletion(out _))victoryBanner.style.display=DisplayStyle.None;}) {text="계속 플레이",name="campaign-victory-ack"};
+            acknowledgeVictory.AddToClassList("campaign-primary");victoryBanner.Add(victoryTitle);victoryBanner.Add(acknowledgeVictory);
             victoryBanner.style.display=DisplayStyle.None;toolbar.parent.Add(victoryBanner);
 
             open = root.Q<Button>("world-map-open");
@@ -158,6 +160,14 @@ namespace DungeonStory.World.Presentation
             reconnaissance.AddToClassList("campaign-entry");
             modeChoices.Add(reconnaissance);
             enterSite = layer.Q<Button>("campaign-enter-site");
+            HudIcons.Apply(close, "home", true, 16);
+            HudIcons.Apply(direct, "attack", true, 14);
+            HudIcons.Apply(automatic, "fort", true, 14);
+            HudIcons.Apply(reconnaissance, "compass", true, 14);
+            HudIcons.Apply(deploy, "move", true, 16);
+            HudIcons.Apply(withdraw, "back", true, 16);
+            HudIcons.Apply(returnViaTransfer, "back", true, 14);
+            HudIcons.Apply(transferHome, "home", true, 14);
             enterSite.clicked += SwitchMap;
             close.clicked += Close;
             depart.clicked += Depart;
@@ -218,7 +228,7 @@ namespace DungeonStory.World.Presentation
             close.Focus();
         }
 
-        private void Close()
+        internal void Close()
         {
             IsOpen = false;
             containerId = shownContainerId = null;
@@ -245,8 +255,12 @@ namespace DungeonStory.World.Presentation
         internal void Refresh()
         {
             var current = host.World;
+            string completionTitle = current.HasDemoGoal ? "주성 점령" : "목표 달성";
+            string acknowledgement = current.HasDemoGoal ? "확인" : "계속 플레이";
+            if (victoryTitle.text != completionTitle) victoryTitle.text = completionTitle;
+            if (acknowledgeVictory.text != acknowledgement) acknowledgeVictory.text = acknowledgement;
             var progress=current.CampaignProgress?.ReadProgress();
-            victoryBanner.style.display=progress.HasValue&&progress.Value.Completed&&!progress.Value.CompletionAcknowledged?DisplayStyle.Flex:DisplayStyle.None;
+            victoryBanner.style.display=!current.DemoEnded&&progress.HasValue&&progress.Value.Completed&&!progress.Value.CompletionAcknowledged?DisplayStyle.Flex:DisplayStyle.None;
             encounters.Refresh(current, IsOpen && !visitingSite && battleId == null);
             var phase = current.Campaign.Phase;
             bool transition = current != observedWorld || phase != observedPhase;
@@ -256,7 +270,7 @@ namespace DungeonStory.World.Presentation
             else if (transition && IsShowingFortress) Open();
             else if (IsOpen && (transition || Time.unscaledTime >= refreshAt)) RefreshNow();
             scene.AnimateEffects();
-            if(progress.HasValue&&progress.Value.Completed&&!progress.Value.CompletionAcknowledged&&
+            if(!current.DemoEnded&&progress.HasValue&&progress.Value.Completed&&!progress.Value.CompletionAcknowledged&&
                 victoryBanner.parent.IndexOf(victoryBanner)!=victoryBanner.parent.childCount-1)
                 victoryBanner.BringToFront();
         }
@@ -326,6 +340,7 @@ namespace DungeonStory.World.Presentation
             if (preparation != null) { selected.Clear(); foreach (var id in preparation.Crew) selected.Add(id); }
             Show(enterSite, phase == ExpeditionPhase.Siege);
             enterSite.text = siege ? "월드맵" : "요새로 이동";
+            HudIcons.Apply(enterSite, siege ? "world" : "fort", true, 16);
             title.text = siege ? fort.Label : "월드맵";
             phaseText.text = phase switch
             {
@@ -411,6 +426,8 @@ namespace DungeonStory.World.Presentation
                 depart.text = selectedCell.HasValue ? "선택한 칸으로 이동" : "요새 진입";
             }
             else if (selectedCell.HasValue) depart.text = "원정대 이동";
+            HudIcons.Apply(depart, ContinuingTravel && !selectedCell.HasValue ? "fort" :
+                world.Outfitting.IsPreparing && !selectedCell.HasValue ? "supplies" : "move", true, 16);
             depart.SetEnabled(ContinuingTravel ? canPlan : home && (world.Outfitting.IsPreparing || canPlan && selected.Count > 0));
             depart.tooltip = canPlan || world.Outfitting.IsPreparing ? "" : departureReason;
             deploy.text = "선택 예비대 투입";
@@ -448,6 +465,7 @@ namespace DungeonStory.World.Presentation
             Show(modeChoices, false); Show(entries, false); Show(orders, false); Show(gate, false); Show(objective, false);
             Show(patrolText, false); Show(alarmText, false); Show(depart, false); Show(deploy, false);
             Show(enterSite, true); enterSite.text = "월드맵";
+            HudIcons.Apply(enterSite, "world", true, 16);
             Show(withdraw, true); withdraw.text = "조우에서 철수"; withdraw.SetEnabled(battle.Phase == FieldBattlePhase.Fighting);
             ResumeWorldCamera(); scene.Show(battle, world.Battlefields); FrameFortress();
         }

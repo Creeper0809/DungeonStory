@@ -772,7 +772,7 @@ namespace DungeonStory.World.Industry
         internal bool CanAssignProductionWorker(string resident) => Operational && CanUseProcessingPosition && production?.CanAssign(resident)==true;
         internal bool TryAssignProductionWorker(string id) => Operational && CanUseProcessingPosition && production?.TryAssign(id) == true;
         internal void ReleaseProductionWorker(string id) => production?.Release(id);
-        internal void SetProductionPresence(string id, bool here) => production?.ReportPresence(id, here && CanUseProcessingPosition);
+        internal void SetProductionPresence(string id, CellCoord? stand) => production?.ReportPresence(id, CanUseProcessingPosition ? stand : null);
         internal void FinishedProduction(string resident, string product, int units)
         { MarkProducedFood(resident, product, units); owner.ReportProduction(resident, Id, product, units); }
 
@@ -910,7 +910,7 @@ namespace DungeonStory.World.Industry
             }
             var recipe = Definition.Recipe;
             if (recipe == null) return previous != OperatingFraction;
-            production?.CheckOperator(owner.CanOperate);
+            if (production != null && !production.ReconsiderWorker()) return previous != OperatingFraction;
             double power = WorkPowerFraction;
             if (seconds <= 0 || power <= 0) return previous != OperatingFraction;
             if (production != null)

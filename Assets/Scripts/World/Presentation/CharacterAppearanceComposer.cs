@@ -171,7 +171,9 @@ namespace DungeonStory.World.Presentation
             for (int i = 0; i < before.Count; i++)
             {
                 var a = before[i]; var b = after[i];
-                if (WearTier(a.Condition) != WearTier(b.Condition)) return false;
+                int tierA = WearTier(a.Condition), tierB = WearTier(b.Condition);
+                if (tierA != tierB) return false;
+                if (tierA > 0 && CharacterGarmentDamage.PatternVariant(a.Instance) != CharacterGarmentDamage.PatternVariant(b.Instance)) return false;
                 if (!ReferenceEquals(a.Definition, b.Definition) || b.Bindings == null || a.Bindings.Count != b.Bindings.Count) return false;
                 // Binding kind/function affects usability, while the selected slot
                 // determines the render anchor and SelectedMountOnly filter.
@@ -180,7 +182,7 @@ namespace DungeonStory.World.Presentation
             }
             return true;
         }
-        internal static int WearTier(double condition) => condition < .3 ? 2 : condition < .65 ? 1 : 0;
+        internal static int WearTier(double condition) => CharacterGarmentDamage.WearTier(condition);
         private static int ComparePieces(OrderedPiece a, OrderedPiece b)
         {
             int order = a.Band.CompareTo(b.Band);

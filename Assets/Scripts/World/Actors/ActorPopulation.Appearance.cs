@@ -44,10 +44,11 @@ namespace DungeonStory.World.Residents
             definition = null; form = null; dyes = CharacterDyes.Original;
             var record = saved?.appearance;
             if (!string.IsNullOrEmpty(record?.species) && string.IsNullOrWhiteSpace(record.form)) return false;
+            if (record != null && !record.hasSeparateClothDyes && (record.trousers != 0 || record.accent != 0)) return false;
             // Old saves and body-only fixtures have no appearance record. Never reinterpret a populated unknown record.
             string id = record?.species ?? origin?.Species;
             bool explicitChoice = !string.IsNullOrEmpty(id);
-            if (!explicitChoice && record != null && (!string.IsNullOrEmpty(record.form) ||
+            if (!explicitChoice && record != null && (record.generatedDyes || record.hasSeparateClothDyes || !string.IsNullOrEmpty(record.form) ||
                 !(record.cloth == -1 && record.metal == -1 && record.leather == -1 && record.hair == -1 ||
                   record.cloth == 0 && record.metal == 0 && record.leather == 0 && record.hair == 0)))
                 return false;
@@ -61,7 +62,10 @@ namespace DungeonStory.World.Residents
             }
             if (!definition.SupportsSex(sex)) return false;
             form = !string.IsNullOrEmpty(record?.form) ? record.form : definition.DefaultForm(sex);
-            dyes = !explicitChoice || record == null ? CharacterDyes.Original : new(record.cloth, record.metal, record.leather, record.hair);
+            if (explicitChoice && record != null)
+                dyes = record.hasSeparateClothDyes
+                    ? new(record.cloth, record.metal, record.leather, record.hair, record.trousers, record.accent)
+                    : new(record.cloth, record.metal, record.leather, record.hair);
             return definition.Accepts(form, sex) && definition.Accepts(dyes);
         }
 

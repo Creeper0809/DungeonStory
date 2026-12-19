@@ -12,7 +12,7 @@ namespace DungeonStory.World.Presentation
         {
             internal Sprite Sprite;
             internal Material Material;
-            internal float Width, Height, Scale, Parallax;
+            internal float Width, Height, Scale, Parallax, SeedOffset;
             internal int Order;
             internal BackdropScatterLayer Scatter;
             internal int SeedSalt;
@@ -30,6 +30,7 @@ namespace DungeonStory.World.Presentation
         private readonly List<Layer> layers = new();
         private readonly float pixel, horizon, center;
         private readonly float treeGroundOffset;
+        private readonly bool[] dryLand;
         private Color tint = Color.white;
         private float lastSnowCoverage = -1f;
         private Rect lastBounds;
@@ -48,9 +49,9 @@ namespace DungeonStory.World.Presentation
         }
 
         internal BackdropCoverageView(Transform parent, WorldSiteArtSO art, IReadOnlyList<Material> materials,
-            float cellWidth, float cellHeight, float horizon, float center, int seed, int mapColumns, int[] mapSurface=null)
+            float cellWidth, float cellHeight, float horizon, float center, int seed, int mapColumns, int[] mapSurface, bool[] dryLand)
         {
-            root = parent; this.horizon = horizon; this.center = center;
+            root = parent; this.horizon = horizon; this.center = center; this.dryLand = dryLand;
             this.art = art; this.cellWidth = cellWidth; this.cellHeight = cellHeight;
             treeGroundOffset = art.FloorWalkOffset * cellWidth;
             pixel = cellWidth / art.NativePixelsPerCell;
@@ -81,9 +82,12 @@ namespace DungeonStory.World.Presentation
                 material.SetVector("_TurfRect", new Vector4(turfRect.x/turf.texture.width, turfRect.y/turf.texture.height,
                     turfRect.width/turf.texture.width, turfRect.height/turf.texture.height));
                 material.SetVector("_TurfSize", new Vector4(turfRect.width, turfRect.height, cellWidth, cellHeight));
+                var playableBounds = new Vector4(0, mapColumns * cellWidth, 0, cellHeight);
+                material.SetVector("_PlayableMapBounds", playableBounds);
                 treeMaterials = new[] { new Material(materials[1]), new Material(materials[materials.Count-1]) };
                 treeCrownMaterials = new[] { new Material(materials[1]), new Material(materials[materials.Count-1]) };
-                foreach (var crownMat in treeCrownMaterials) crownMat.SetFloat(SnowCoverageId, 0);
+                foreach (var tm in treeMaterials) tm.SetVector("_PlayableMapBounds", playableBounds);
+                foreach (var crownMat in treeCrownMaterials) { crownMat.SetFloat(SnowCoverageId, 0); crownMat.SetVector("_PlayableMapBounds", playableBounds); }
             }
             var soil = art.Soil.sprite;
             material.SetTexture("_Soil", soil.texture);
@@ -128,13 +132,19 @@ namespace DungeonStory.World.Presentation
                 if (landscape != null)
                 {
                     materials[i].SetFloat("_SeededClip", 1);
+                    materials[i].SetVector("_PlayableMapBounds", new Vector4(0, mapColumns * cellWidth, 0, cellHeight));
                     materials[i].SetVector("_NativeLayer", scatter == null ? new Vector4(horizon, sprite.rect.height * pixel,
-                        (art.BackdropReliefCells * 3 + 8) * cellHeight, i < 3 ? 1 : 0) : Vector4.zero);
+                        (art.BackdropReliefCells * 3 + 8) * cellHeight, i == art.BackdropCount - 1 ? 1 : 0) : Vector4.zero);
                 }
+                int salt = 400 + i * 13;
+                float layerWidth = sprite.rect.width * pixel;
+                float seedOffset = landscape != null
+                    ? Mathf.Round(landscape.Random(salt, 907) * layerWidth / pixel) * pixel
+                    : 0f;
                 layers.Add(new Layer { Sprite = sprite, Material = materials[i],
-                    Width = sprite.rect.width * pixel, Height = sprite.rect.height * pixel,
+                    Width = layerWidth, Height = sprite.rect.height * pixel,
                     Scale = sprite.pixelsPerUnit * pixel, Parallax = art.BackdropParallax(i), Order = -100 + i,
-                    Scatter = scatter, SeedSalt = 400 + i * 13 });
+                    Scatter = scatter, SeedSalt = salt, SeedOffset = seedOffset });
             }
         }
 
@@ -228,7 +238,7 @@ namespace DungeonStory.World.Presentation
             foreach (var layer in layers)
             {
                 if (layer.Scatter != null) { ShowScatter(layer, min, max, shift); continue; }
-                float offset = center + Mathf.Round(shift * (1 - layer.Parallax) / pixel) * pixel;
+                float offset = center + layer.SeedOffset + Mathf.Round(shift * (1 - layer.Parallax) / pixel) * pixel;
                 layer.Material.SetFloat("_CanopyOffset", offset);
                 int first = Mathf.FloorToInt((min.x - offset) / layer.Width + .5f);
                 int last = Mathf.CeilToInt((max.x - offset) / layer.Width - .5f);
@@ -311,29 +321,54 @@ namespace DungeonStory.World.Presentation
             target.SetFloat("_GroundInset", -treeGroundOffset);
         }
 
-        private Color TreeTint(int depth) => tint * Color.Lerp(Color.white, art.SkyColor, depth == 0 ? .58f : .32f);
+        private Color TreeTint(int depth) => tint * Color.Lerp(Color.white, art.SkyColor, depth == 0 ? .58f : .38f);
 
         private void ShowTrees(Vector2 min, Vector2 max)
         {
-            float spacing = art.BackdropTreeSpacingCells * cellWidth;
-            int first = Mathf.FloorToInt((min.x - 8 * cellWidth) / spacing);
-            int last = Mathf.CeilToInt((max.x + 8 * cellWidth) / spacing);
+            float margin = 0;
+            for (int i = 0; i < art.BackdropTrees.GroundTreeVariantCount; i++)
+                margin = Mathf.Max(margin, art.BackdropTrees.ReadGroundTreeVariant(i).Trunk.rect.width *
+                    cellWidth / art.BackdropTrees.GroundPixelsPerCell);
             int used = 0;
             for (int depth = 0; depth < 2; depth++)
+            {
+                float spacing = art.BackdropTreeSpacingCells * cellWidth * (depth == 0 ? .58f : .85f);
+                int first = Mathf.FloorToInt((min.x - margin) / spacing);
+                int last = Mathf.CeilToInt((max.x + margin) / spacing);
                 for (int slot = first; slot <= last; slot++)
                 {
-                    float cluster = landscape.Random(Mathf.FloorToInt(slot / 5f), depth + 100);
-                    if (landscape.Random(slot, depth + 120) > art.BackdropTreeDensity * (.7f + .3f * cluster)) continue;
+                    int group = Mathf.FloorToInt(slot / 5f);
+                    float blend = Mathf.SmoothStep(0, 1, slot / 5f - group);
+                    float cluster = Mathf.Lerp(landscape.Random(group, depth + 100),
+                        landscape.Random(group + 1, depth + 100), blend);
+                    float density = art.BackdropTreeDensity * Mathf.Lerp(.10f, 1.65f, cluster);
+                    if (landscape.Random(slot, depth + 120) >= Mathf.Clamp01(density)) continue;
                     float x = (slot + .15f + .7f * landscape.Random(slot, depth + 140)) * spacing;
                     x = Mathf.Round(x / pixel) * pixel;
-                    // The playable ground owns harvestable trees and water. Supplemental
-                    // scenery must not plant unharvestable trunks in its lakes or buildings.
-                    if (landscape.IsPlayableColumn(x)) continue;
-                    float y = landscape.Surface(x);
+                    // Only the quiet rear ridge continues behind the playable surface.
+                    // Near trunks remain outside the ground owned by harvestable resources.
+                    if (depth != 0 && landscape.IsPlayableColumn(x)) continue;
+                    bool behindMap = landscape.IsPlayableColumn(x);
+                    float scaleFactor = 1;
+                    float y;
+                    if (behindMap)
+                    {
+                        // RearSurface is the skyline, not ground. Tuck the roots behind
+                        // the actual terrain and leave cave mouths and steep cliff faces clear.
+                        int column = Mathf.FloorToInt(x / cellWidth);
+                        if (!dryLand[column]) continue;
+                        x = (column + .5f) * cellWidth;
+                        float centre = landscape.Surface(x);
+                        float low = Mathf.Min(centre, Mathf.Min(landscape.Surface(x - cellWidth), landscape.Surface(x + cellWidth)));
+                        float high = Mathf.Max(centre, Mathf.Max(landscape.Surface(x - cellWidth), landscape.Surface(x + cellWidth)));
+                        if (high - low > cellHeight * 1.6f) continue;
+                        y = low - cellHeight * .32f;
+                        scaleFactor = .72f + landscape.Random(slot, depth + 202) * .48f;
+                    }
+                    else y = depth == 0 ? landscape.RearSurface(x) : landscape.Surface(x);
                     y = Mathf.Round((y + treeGroundOffset) / pixel) * pixel;
                     int variant = (int)(landscape.Random(slot, depth + 160) * art.BackdropTrees.GroundTreeVariantCount);
                     var artwork = art.BackdropTrees.ReadGroundTreeVariant(variant);
-                    float scale = cellWidth * artwork.Trunk.pixelsPerUnit / art.BackdropTrees.GroundPixelsPerCell;
                     float height = artwork.Trunk.rect.height * cellWidth / art.BackdropTrees.GroundPixelsPerCell;
                     if (y > max.y || y + height < min.y) continue;
                     if (used == trees.Count)
@@ -346,18 +381,22 @@ namespace DungeonStory.World.Presentation
                         trees.Add((Create("trunk"), Create("crown"), depth));
                     }
                     var pair = trees[used]; pair.depth = depth; trees[used++] = pair;
-                    Place(pair.trunk, artwork.Trunk, treeMaterials[depth]); Place(pair.crown, artwork.Crown, treeCrownMaterials[depth]);
+                    bool flip = landscape.Random(slot, depth + 180) > .5f;
+                    Place(pair.trunk, artwork.Trunk, artwork.Crown ? treeMaterials[depth] : treeCrownMaterials[depth]);
+                    Place(pair.crown, artwork.Crown, treeCrownMaterials[depth]);
                     void Place(SpriteRenderer view, Sprite sprite, Material mat)
                     {
-                        view.enabled = sprite != null; if (!sprite) return;
-                        view.sprite = sprite; view.sharedMaterial = mat; view.sortingOrder = -94 + depth;
-                        view.color = TreeTint(depth);
+                        view.enabled = sprite != null; view.sprite = sprite; if (!sprite) return;
+                        view.sharedMaterial = mat; view.sortingOrder = -94 + depth;
+                        view.color = TreeTint(depth); view.flipX = flip;
+                        float scale = scaleFactor * cellWidth * sprite.pixelsPerUnit / art.BackdropTrees.GroundPixelsPerCell;
                         view.transform.localScale = new Vector3(scale, scale, 1);
                         view.transform.localPosition = new Vector3(x, y, 0) -
-                            new Vector3((sprite.rect.width * .5f - sprite.pivot.x) / sprite.pixelsPerUnit,
+                            new Vector3((sprite.rect.width * .5f - sprite.pivot.x) / sprite.pixelsPerUnit * (flip ? -1 : 1),
                                 -sprite.pivot.y / sprite.pixelsPerUnit, 0) * scale;
                     }
                 }
+            }
             for (int i = used; i < trees.Count; i++) trees[i].trunk.enabled = trees[i].crown.enabled = false;
         }
 

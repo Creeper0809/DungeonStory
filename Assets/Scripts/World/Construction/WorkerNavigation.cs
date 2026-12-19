@@ -172,7 +172,7 @@ namespace DungeonStory.World.Construction
         private Predicate<CellCoord> activityAllowed;
         internal bool Evacuating { get; private set; }
         private long activityPlacementRevision;
-        private string activityApproachId;
+        private (string Id, CellCoord? StandingCell) activityApproach;
         private WorkArea activityArea;
         internal bool HasActivityRoute => activityDestination.HasValue || activityPlacementRevision != 0;
         private int index, end;
@@ -197,7 +197,7 @@ namespace DungeonStory.World.Construction
             if(IsMovementHeld)return;
             var previousAllowed=activityAllowed;
             var previousAccessScope=activityAccessScope;
-            activityDestination = null; activityPlacementRevision = 0; activityApproachId = null; Evacuating = false;
+            activityDestination = null; activityPlacementRevision = 0; activityApproach = default; Evacuating = false;
             activityAllowed = null; activityAccessScope = TraversalAccessScope.GeneralWork;
             if (path != null && index < end && elapsed > 0)
             {
@@ -224,7 +224,7 @@ namespace DungeonStory.World.Construction
             // resume an old independent stride after transport releases the body.
             path=null;index=end=0;duration=elapsed=0;
             pendingOpenDoor=pendingCloseDoor=null;openedCurrentStepDoor=false;doorPauseRemaining=doorPauseConsumedThisStep=0;
-            activityDestination=null;activityPlacementRevision=0;activityApproachId=null;activityAllowed=null;Evacuating=false;
+            activityDestination=null;activityPlacementRevision=0;activityApproach=default;activityAllowed=null;Evacuating=false;
             completingCancelledStep=false;replacementDestination=null;cancelledStepAllowed=null;
             activityAccessScope=cancelledAccessScope=TraversalAccessScope.GeneralWork;
             cancelledStepConsumedTick=true;cancelledStepResult=MovementResult.Moving;
@@ -347,6 +347,9 @@ namespace DungeonStory.World.Construction
             long costLimit = long.MaxValue, CellCoord? returnTo = null)
             => TryPlan(world, from, target, delivery, out best, out bestDelivery, out _, true,
                 requiredRoomAt, routeQuery, costLimit, returnTo);
+
+        internal bool TryApproachCost(IActorTravelWorld world, WorkArea target, long limit, out long cost) =>
+            TryPlan(world, actor.Cell, target, null, out _, out _, out cost, false, costLimit: limit);
 
         private bool TryPlan(IActorTravelWorld world, CellCoord from, WorkArea target, WorkArea? delivery,
             out PathResult best, out PathResult bestDelivery, out long selectedCost, bool materialize,
@@ -512,14 +515,16 @@ namespace DungeonStory.World.Construction
         {
             if(begin && IsMovementHeld){cost=0;return false;}
             var policy = Policy.WithCellAccess(accessScope);
-            if (begin && path != null && activityApproachId == facility.Id && activityPlacementRevision == facility.Revision && activityAccessScope == accessScope && CanWalk)
+            if (begin && path != null && activityApproach == (facility.Id, facility.StandingCell) &&
+                activityPlacementRevision == facility.Revision && activityAccessScope == accessScope && CanWalk)
             {
                 cost = path.Cost;
                 return true;
             }
             cost = 0;
-            var area = new WorkArea(facility.Origin, facility.Shape).WithBodyHeightSideApproaches();
-            if ((!requireSameRoom || world.IsInSameRoom(facility.Origin, actor.Cell)) &&
+            var area = WorkArea.ForApproach(facility);
+            var roomAt = facility.StandingCell ?? facility.Origin;
+            if ((!requireSameRoom || world.IsInSameRoom(roomAt, actor.Cell)) &&
                 area.CanInteract(world.Navigation, policy, actor.Cell))
             {
                 if (begin)
@@ -532,19 +537,19 @@ namespace DungeonStory.World.Construction
                         var settlingRoute=world.Navigation.FindPath(actor.Cell,stand,policy);
                         if(settlingRoute.Status!=PathStatus.Success)return false;
                         SetPath(settlingRoute);
-                        activityPlacementRevision=facility.Revision;activityApproachId=facility.Id;activityArea=area;activityAccessScope=accessScope;
+                        activityPlacementRevision=facility.Revision;activityApproach=(facility.Id,facility.StandingCell);activityArea=area;activityAccessScope=accessScope;
                     }
                     else StopActivityMovement();
                 }
                 return true;
             }
             if (!TryPlan(world, actor.Cell, area, null, out var route, out _, out cost, begin,
-                requireSameRoom ? facility.Origin : (CellCoord?)null, routeQuery: routeQuery, costLimit: costLimit, traversalPolicy: policy)) return false;
+                requireSameRoom ? roomAt : (CellCoord?)null, routeQuery: routeQuery, costLimit: costLimit, traversalPolicy: policy)) return false;
             if (begin)
             {
                 SetPath(route);
                 activityPlacementRevision = facility.Revision;
-                activityApproachId = facility.Id;
+                activityApproach = (facility.Id, facility.StandingCell);
                 activityArea = area; activityAccessScope = accessScope;
             }
             return true;
@@ -554,8 +559,8 @@ namespace DungeonStory.World.Construction
         {
             if(IsMovementHeld)return MovementResult.Moving;
             var policy = Policy.WithCellAccess(accessScope);
-            if (activityApproachId != facility.Id || activityPlacementRevision != facility.Revision || activityAccessScope != accessScope ||
-                requireSameRoom && !world.IsInSameRoom(facility.Origin, PathDestination))
+            if (activityApproach != (facility.Id, facility.StandingCell) || activityPlacementRevision != facility.Revision || activityAccessScope != accessScope ||
+                requireSameRoom && !world.IsInSameRoom(facility.StandingCell ?? facility.Origin, PathDestination))
             {
                 StopActivityMovement();
                 if (!TryPlanActivityFacility(world, facility, true, out _, requireSameRoom, accessScope: accessScope)) return MovementResult.Unreachable;
@@ -565,10 +570,23 @@ namespace DungeonStory.World.Construction
             // A door-change observer may close an approach or remove the facility while we move.
             if (result != MovementResult.Interrupted && (!world.IsCurrent(facility) ||
                 result == MovementResult.Arrived && (!activityArea.CanInteract(world.Navigation, policy, actor.Cell) ||
-                    requireSameRoom && !world.IsInSameRoom(facility.Origin, actor.Cell))))
+                    requireSameRoom && !world.IsInSameRoom(facility.StandingCell ?? facility.Origin, actor.Cell))))
                 result = MovementResult.Unreachable;
             if (result == MovementResult.Unreachable) StopActivityMovement();
             return result;
+        }
+
+        internal MovementResult ApproachAnchor(IActorTravelWorld world, CellCoord anchor, ref double seconds)
+        {
+            if (path == null)
+            {
+                if (actor.Cell == anchor) return MovementResult.Arrived;
+                var approach = world.Navigation.FindPath(actor.Cell, anchor, Policy);
+                if (approach.Status != PathStatus.Success || !CanWalk) return MovementResult.Unreachable;
+                SetPath(approach);
+            }
+            var result = Follow(world, ref seconds);
+            return result == MovementResult.Arrived && actor.Cell != anchor ? MovementResult.Unreachable : result;
         }
 
         internal MovementResult Approach(IActorTravelWorld world, WorkArea target, ref double seconds, double walkingRate = 1, double capacityLimit = double.PositiveInfinity)

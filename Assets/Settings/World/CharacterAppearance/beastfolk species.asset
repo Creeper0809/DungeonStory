@@ -16,8 +16,13 @@ MonoBehaviour:
   displayName: "\uC218\uC778"
   body: {fileID: 11400000, guid: 1b38408173ba4d641859e69fbf6c02ff, type: 2}
   dyeCount: 16
+  randomizeHairDye: 1
+  randomizeClothDye: 1
+  separateClothDyes: 1
+  appearanceDyeLabel: "\uBA38\uB9AC\xB7\uADC0\xB7\uAF2C\uB9AC"
   forms:
   - id: beastfolk/female_legacy128
     sex: 1
   - id: beastfolk/male_legacy128
     sex: 2
+  ageForms: []

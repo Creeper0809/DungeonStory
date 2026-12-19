@@ -36,7 +36,7 @@ AsepriteCharacterAuthoring은 복사된 manifest와 PNG를 lossless PPU128 콘�
 
 AuthoredCharacterRevisionImporter는 새 native에서 추출한 정지 아트의 PPU·기준점·표시층을 보존한 프리팹을 작성한다. 완성된 의상 조합과 몸을 별도 에셋으로 유지하며, 피팅이 없는 장비나 종족 신체·인구 생성 규칙을 아트 가져오기 과정에서 추측해 등록하지 않는다.
 
-SlimeSpeciesAuthoring/SlimeBodyAuthoring은 기존 종족·외형·신체·시작 설정 SO를 작성한다. 유년기와 성년기는 같은 신체의 나이별 외형이며 실행 중 종족 분기는 추가하지 않는다. 원본 Aseprite 계약에서 몸빛 픽셀을 추출하고 피팅이 없는 장비는 시작 보급에 넣지 않는다.
+SlimeSpeciesAuthoring/SlimeBodyAuthoring은 기존 저장과 외형 검사용 종족·외형·신체 SO를 작성한다. 데모 시작 명단이나 지급품에 슬라임을 다시 등록하지 않는다. 유년기와 성년기는 같은 신체의 나이별 외형이며 실행 중 종족 분기는 추가하지 않는다. 원본 Aseprite 계약에서 몸빛 픽셀을 추출하고 피팅이 없는 장비는 시작 보급에 넣지 않는다.
 
 CurrentCharacterBodyAuthoring은 기존 인간형 form의 안정 ID·종족별 머리/꼬리를 유지하며 최신 성별 몸과 완성된 의상 파츠를 SO에 연결한다. 상의/바지/신발은 실제 EquipmentDefinition으로 표시하고 기본 몸에 합치지 않는다. 새 보급은 새 게임에서만 지급하며 기존 저장에 추가 지급하지 않는다. 원본 native/PNG는 수정하지 않는다.
 
@@ -77,7 +77,7 @@ TorchVfxAuthoring은 기존 횃불의 활동 표시를 선택적 FacilityFlameSt
 
 TorchVfx 검증은 동일 정지 지상 화면의 후광 on/off 비교로 나무 삭제/어두워짐을 검사하고, 주민이 설치한 기존 지하 횃불 저장을 복원해 실제 불꽃·표면 조명과 pause를 촬영한다. 검증 화면용으로 환경 광량이나 시야를 강제 변경하지 않는다.
 
-DungeonStoneStartAuthoring은 명시적 메뉴 또는 해당 QA 실행에서 새 게임 시나리오만 구성한다. 기존 방어 핵심과 창고 기능·원화를 SO로 조립하며 저장 파일을 읽거나 수정하지 않는다.
+DungeonStoneStartAuthoring은 명시적 메뉴 또는 해당 QA 실행에서 새 게임 시나리오만 구성한다. 시작 주민 전원은 데모 카탈로그의 기본 종족인 수인과 공용 지급품을 사용한다. 기존 방어 핵심과 창고 기능·원화를 SO로 조립하며 저장 파일을 읽거나 수정하지 않는다.
 
 FacilityGridAuthoring은 최신 시설 카탈로그의 native64 원화를 정수 캔버스로 가져오고 실제 Blueprint 점유 영역을 명세대로 작성한다. 불꽃/김은 설치 크기 산정에서 제외하며 상호작용의 원점 이동은 공유 참조 충돌을 사전 검사한다. 원본 픽셀·침대/작업물 상대 앵커·생산 규칙은 보존하고 기존 저장의 footprint 불일치 거절을 우회하지 않는다.
 

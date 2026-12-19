@@ -36,6 +36,7 @@ namespace DungeonStory.Tests.WorldContracts
         private static void Rules(LocalTerrainProfileSO profile, params (string key, ResourceSiteDefinitionSO definition)[] values) => Edit(profile, data =>
         {
             data.FindProperty("surface").intValue = 24;
+            data.FindProperty("guaranteeStartingLandmarks").boolValue = false;
             data.FindProperty("caveFrequency").enumValueIndex = 0;
             var rules = data.FindProperty("resourceRules"); rules.arraySize = values.Length;
             for (int i = 0; i < rules.arraySize; i++)
@@ -50,6 +51,7 @@ namespace DungeonStory.Tests.WorldContracts
                 row.FindPropertyRelative("edgeMargin").intValue = 1;
                 row.FindPropertyRelative("excludeStartColumns").boolValue = false;
                 row.FindPropertyRelative("preferExposedCaveFloor").boolValue = false;
+                row.FindPropertyRelative("startingPlacement").enumValueIndex = (int)StartingResourcePlacement.None;
                 row.FindPropertyRelative("patchWidth").intValue = 12;
                 row.FindPropertyRelative("patchHeight").intValue = 10;
                 row.FindPropertyRelative("minimumSpacing").intValue = 2;

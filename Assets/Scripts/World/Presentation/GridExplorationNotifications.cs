@@ -39,9 +39,11 @@ namespace DungeonStory.World.Presentation
                 long id=discovery.Id; present.Add(id);
                 if(!rows.TryGetValue(id,out var row))
                 {
-                    row=new VisualElement {name="exploration-discovery-"+id}; row.style.flexDirection=FlexDirection.Row;
+                    row=new VisualElement {name="exploration-discovery-"+id}; row.style.flexDirection=FlexDirection.Row; row.style.flexShrink=0;
                     var read=new Button(() => { if(world==host.World) world.Exploration.TryMarkDiscoveryRead(id); }) {name="discovery-read"};
-                    read.style.flexGrow=1;read.AddToClassList("event-letter");
+                    read.style.flexGrow=1;read.style.minWidth=0;read.AddToClassList("event-letter");
+                    var icon=HudIcons.Image(discovery.Kind==DiscoveryKind.Liquid ? "water" : "cave",18);
+                    icon.style.marginRight=5;read.Add(icon);
                     var copy=new VisualElement();copy.AddToClassList("event-letter-copy");
                     copy.Add(new Label {name="discovery-title",pickingMode=PickingMode.Ignore});
                     copy.Add(new Label {name="discovery-observed",pickingMode=PickingMode.Ignore});read.Add(copy);

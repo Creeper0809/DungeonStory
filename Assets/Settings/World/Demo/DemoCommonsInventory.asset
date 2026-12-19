@@ -13,15 +13,27 @@ MonoBehaviour:
   m_Name: DemoCommonsInventory
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityInventorySO
   transport: 1
-  capacity: 24
+  capacity: 31
   fluidCapacity: 0
   offersHauling: 0
+  equipmentReturnPriority: 0
+  initialDispatchItem: {fileID: 0}
   allowedItems: []
   replenishmentTargets:
   - item: {fileID: 11400000, guid: 34d6e5211c914a92bb52fce9adb82df8, type: 2}
     units: 12
   - item: {fileID: 11400000, guid: 1174b6b797365c2448eccb66ffb35069, type: 2}
     units: 12
+  - item: {fileID: 11400000, guid: 53ffcea180cdf4448bb928766f5ffc00, type: 2}
+    units: 2
+  - item: {fileID: 11400000, guid: bfdb4540272551646be9a85a22f4eb27, type: 2}
+    units: 2
+  - item: {fileID: 11400000, guid: 2789171d2b1556e41b881d61ca883606, type: 2}
+    units: 1
+  - item: {fileID: 11400000, guid: 29b3c13417cafd24e9af191d44c43d1a, type: 2}
+    units: 1
+  - item: {fileID: 11400000, guid: 81dd075f0fd78ce46961004040a13f95, type: 2}
+    units: 1
   beltIn: 15
   beltOut: 0
   fluidIn: 0
