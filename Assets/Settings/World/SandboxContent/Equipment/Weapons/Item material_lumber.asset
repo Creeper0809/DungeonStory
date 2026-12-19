@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item material_lumber
   m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
   id: material:lumber
-  displayName: "\uBAA9\uC7AC"
+  displayName: "\uBB34\uAE30\uC6A9 \uBAA9\uC7AC"
   handling: 0
   unitMassGrams: 1200
   tags: []

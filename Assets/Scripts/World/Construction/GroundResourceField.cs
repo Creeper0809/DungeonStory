@@ -15,6 +15,12 @@ namespace DungeonStory.World.Construction
         int ManualOrderedUnits { get; }
         string WorkerId { get; }
         double PartialYield { get; }
+        double GrowthElapsed { get; }
+        CellCoord PreviousCell { get; }
+        double MovedAt { get; }
+        double SwimDuration { get; }
+        int PreviousHeading { get; }
+        WildlifeState Wild { get; }
     }
 
     public sealed partial class GroundResourceField : DungeonStory.World.Industry.IRaidLootGround
@@ -26,41 +32,68 @@ namespace DungeonStory.World.Construction
             public WorkArea Area { get; private set; }
             public string Item => Definition.Item;
             public int Units { get; private set; }
-            public int OrderedUnits => clearingRequired ? Units : ManualOrderedUnits;
+            public int OrderedUnits => clearingRequired && Wild == null ? Units : ManualOrderedUnits;
             public int ManualOrderedUnits { get; private set; }
             private bool clearingRequired;
             public string WorkerId { get; private set; }
             public double PartialYield { get; private set; }
+            public double GrowthElapsed { get; set; }
+            public CellCoord PreviousCell { get; set; }
+            public double MovedAt { get; set; } = -1;
+            public double SwimDuration { get; set; }
+            public int PreviousHeading { get; set; }
+            public WildlifeState Wild { get; private set; }
+            internal void Spawn(long id)
+            {
+                if (Definition.Life?.Wildlife is WildlifeProfile profile)
+                    Wild = new WildlifeState { Id = id, Health = profile.Health, Heading = id % 2 == 0 ? -1 : 1,
+                        SenseSeconds = id % 5 * .05, Random = unchecked((uint)(id * 2654435761L)) };
+            }
+            internal bool Clearing => clearingRequired;
+            internal double Waited;
 
             internal GroundResourceNode(CellCoord cell, HarvestDefinition definition, int units)
             {
-                Cell = cell; Definition = definition; Units = units;
-                WorkArea area = cell;
-                Area = definition.ExcavatesTerrain ? area.WithUpperSideApproaches(requireIntermediateSupport: false).WithBodyHeightSideApproaches().ExcludingStand(new CellCoord(cell.X, cell.Y + 1)) : area.WithBodyHeightSideApproaches();
+                PreviousCell = cell; Cell = cell; Definition = definition; Units = units;
+                Area = InteractionArea(cell);
             }
+            private WorkArea InteractionArea(CellCoord cell)
+            {
+                WorkArea area = cell;
+                if (Definition.ExcavatesTerrain || Definition.Life?.Swims == true)
+                    area = area.WithUpperSideApproaches(requireIntermediateSupport: false);
+                if (Definition.ExcavatesTerrain) area = area.ExcludingStand(new CellCoord(cell.X, cell.Y + 1));
+                return area.WithBodyHeightSideApproaches();
+            }
+            internal bool CanOrder(int units) =>
+                units > 0 && units <= Units - ManualOrderedUnits &&
+                (!Definition.ExcavatesTerrain || units == Units && ManualOrderedUnits == 0);
             internal bool TryOrder(int units)
             {
-                if (Definition.ExcavatesTerrain && (units != Units || ManualOrderedUnits != 0)) return false;
-                if (units <= 0 || units > Units - ManualOrderedUnits) return false;
+                if (!CanOrder(units)) return false;
                 ManualOrderedUnits += units;
                 return true;
             }
             internal void CancelOrder()
             {
                 ManualOrderedUnits = 0;
-                if (!clearingRequired) { WorkerId = null; PartialYield = 0; }
+                // A released line remains in the hand until the last recovery, even after cancellation.
+                if (Wild?.Busy == true && Definition.Life.Swims) return;
+                if (Wild != null || !clearingRequired) { WorkerId = null; PartialYield = 0; }
             }
             internal bool SetClearingRequired(bool required)
             {
                 if (clearingRequired == required) return false;
                 clearingRequired = required;
+                if (Wild != null) return true;
                 if (OrderedUnits == 0) { WorkerId = null; PartialYield = 0; }
                 else if (PartialYield >= Math.Min(Definition.YieldUnits, OrderedUnits)) PartialYield = 0;
                 return true;
             }
             internal bool TryClaim(string workerId)
             {
-                if (WorkerId != null || OrderedUnits <= 0 || string.IsNullOrWhiteSpace(workerId)) return false;
+                if (WorkerId != null || string.IsNullOrWhiteSpace(workerId)) return false;
+                if (OrderedUnits <= 0 && !(Wild?.Busy == true && Wild.Hunter == workerId && Definition.Life.Swims)) return false;
                 WorkerId = workerId;
                 return true;
             }
@@ -71,7 +104,7 @@ namespace DungeonStory.World.Construction
                 return true;
             }
             internal void Relocate(CellCoord cell)
-            { Cell = cell; WorkArea area = cell; Area = area.WithBodyHeightSideApproaches(); WorkerId = null; }
+            { MovedAt = -1; PreviousCell = cell; Cell = cell; Area = InteractionArea(cell); if (Wild == null) WorkerId = null; }
             internal void Harvested(int units)
             {
                 Units -= units;
@@ -93,6 +126,7 @@ namespace DungeonStory.World.Construction
         private readonly HashSet<CellCoord> pendingExcavationCells = new();
         private Predicate<CellCoord> excavationKnown, excavationWorkAllowed;
         public IReadOnlyList<CellCoord> PendingExcavationPlans { get; }
+        public bool HasExcavationPlan(CellCoord cell) => pendingExcavationCells.Contains(cell);
         public void BindExcavationKnowledge(Predicate<CellCoord> isKnown, Predicate<CellCoord> workAllowed)
         {
             if (excavationKnown != null) throw new InvalidOperationException("Excavation knowledge is already bound.");
@@ -142,6 +176,16 @@ namespace DungeonStory.World.Construction
         private readonly List<GroundResourceNode> nodes = new List<GroundResourceNode>();
         private readonly GroundStock stock;
         private readonly Dictionary<CellCoord, int> nodeSlots = new Dictionary<CellCoord, int>();
+        private readonly Dictionary<CellCoord, int> animalSlots = new();
+        private Dictionary<CellCoord, int> Slots(GroundResourceNode node) => node.Wild == null ? nodeSlots : animalSlots;
+        private bool FindAnimal(CellCoord cell, out GroundResourceNode node)
+        {
+            if (animalSlots.TryGetValue(cell, out int slot)) { node = nodes[slot]; return true; }
+            node = null; return false;
+        }
+        private bool FindSavedNode(CellCoord cell, string definition, out GroundResourceNode node) =>
+            definition != null && definitions.TryGetValue(definition, out var source) && source.Life?.Wildlife != null
+                ? FindAnimal(cell, out node) : FindNode(cell, out node);
         public IReadOnlyList<GroundNodeSnapshot> NodeSnapshots { get; }
         public IReadOnlyList<GroundPileSnapshot> PileSnapshots => stock.Snapshots;
         internal IGroundProduction Production => stock.Production;
@@ -160,10 +204,11 @@ namespace DungeonStory.World.Construction
             for (int i = 0; supportedGridRevision != grid.Revision && i < nodes.Count; i++)
             {
                 var node = nodes[i];
-                if (node.Definition.ExcavatesTerrain) continue;
+                if (node.Definition.ExcavatesTerrain || node.Definition.Life?.Swims == true) continue;
                 var landing = grid.FindDropLanding(node.Cell);
-                if (landing.Equals(node.Cell) || nodeSlots.ContainsKey(landing)) continue;
-                nodeSlots.Remove(node.Cell); node.Relocate(landing); nodeSlots.Add(landing, i);
+                var slots = Slots(node);
+                if (landing.Equals(node.Cell) || slots.ContainsKey(landing)) continue;
+                slots.Remove(node.Cell); node.Relocate(landing); slots.Add(landing, i);
                 Revision++; system.MarkChanged();
             }
             supportedGridRevision = grid.Revision; supportedStockRevision = Revision;
@@ -210,7 +255,8 @@ namespace DungeonStory.World.Construction
             for (int i = 0; i < footprint.Count; i++)
             {
                 var offset = footprint.GetOffset(i);
-                if (nodeSlots.ContainsKey(new CellCoord(checked(origin.X + offset.X), checked(origin.Y + offset.Y))))
+                var occupied = new CellCoord(checked(origin.X + offset.X), checked(origin.Y + offset.Y));
+                if (nodeSlots.ContainsKey(occupied) || animalSlots.ContainsKey(occupied))
                     return false;
             }
             return true;
@@ -223,8 +269,9 @@ namespace DungeonStory.World.Construction
             for (int i = 0; i < footprint.Count; i++)
             {
                 var offset = footprint.GetOffset(i);
-                if (FindNode(new CellCoord(origin.X + offset.X, origin.Y + offset.Y), out var node))
-                    changed |= node.SetClearingRequired(required);
+                var occupied = new CellCoord(origin.X + offset.X, origin.Y + offset.Y);
+                if (nodeSlots.TryGetValue(occupied, out int slot)) changed |= nodes[slot].SetClearingRequired(required);
+                if (FindAnimal(occupied, out var animal)) changed |= animal.SetClearingRequired(required);
             }
             if (changed) { Revision++; system.MarkChanged(); }
         }
@@ -232,7 +279,7 @@ namespace DungeonStory.World.Construction
         private bool FindNode(CellCoord cell, out GroundResourceNode node)
         {
             if (nodeSlots.TryGetValue(cell, out int slot)) { node = nodes[slot]; return true; }
-            node = null; return false;
+            return FindAnimal(cell, out node);
         }
         internal bool TryGetNode(CellCoord cell, out IHarvestNode node)
         {
@@ -241,8 +288,14 @@ namespace DungeonStory.World.Construction
             return found;
         }
 
-        internal bool RestorePartialYield(CellCoord cell, double partialYield) =>
-            FindNode(cell, out var node) && node.RestorePartialYield(partialYield);
+        internal bool TryGetAssignment(CellCoord cell, string worker, out IHarvestNode node)
+        {
+            if (FindAnimal(cell, out var prey) && prey.Wild.Hunter == worker) { node = prey; return true; }
+            return TryGetNode(cell, out node);
+        }
+
+        internal bool RestorePartialYield(CellCoord cell, string definition, double partialYield) =>
+            FindSavedNode(cell, definition, out var node) && node.RestorePartialYield(partialYield);
 
         internal bool TryGetPile(CellCoord cell, string item, out GroundResourcePile pile) => stock.TryGetPile(cell, item, out pile);
         internal IReadOnlyList<GroundResourcePile> At(CellCoord cell) => stock.At(cell);
@@ -278,31 +331,65 @@ namespace DungeonStory.World.Construction
 
         public bool TryAddNode(CellCoord cell, string item, int units)
         {
-            if (units <= 0 || item == null || !definitions.TryGetValue(item, out var definition) || !system.Travel.Contains(cell) || nodeSlots.ContainsKey(cell)) return false;
+            if (units <= 0 || item == null || !definitions.TryGetValue(item, out var definition) || !system.Travel.Contains(cell) ||
+                (definition.Life?.Wildlife == null ? nodeSlots : animalSlots).ContainsKey(cell)) return false;
             if (definition.ExcavatesTerrain && (units != definition.YieldUnits || system.Excavation == null || !system.Excavation.ContainsExcavatableTerrain(cell))) return false;
-            nodeSlots.Add(cell, nodes.Count); nodes.Add(new GroundResourceNode(cell, definition, units));
+            var added = new GroundResourceNode(cell, definition, units);
+            if (definition.Life?.Wildlife != null) added.Spawn(++lastWildId);
+            RegisterNode(added);
             Revision++; system.MarkChanged(); return true;
+        }
+        // Construction clearance already covers the entire node, even with no manual order.
+        public int OrderableHarvestUnits(CellCoord cell)
+        {
+            if (!FindNode(cell, out var node)) return 0;
+            int remaining = node.Units - node.OrderedUnits;
+            return node.CanOrder(remaining) && HarvestWaitReason(cell).Length == 0 ? remaining : 0;
         }
         public bool TryOrderHarvest(CellCoord cell, int units)
         {
-            if (!FindNode(cell, out var node) || !node.TryOrder(units)) return false;
-            Revision++; system.MarkChanged(); return true;
+            if (HarvestWaitReason(cell).Length > 0) return false;
+            return RestoreOrder(cell, units);
         }
-        public bool TryCancelHarvest(CellCoord cell)
+        internal bool RestoreOrder(CellCoord cell, int units, string definition = null)
         {
-            if(siegeExcavations.ContainsKey(cell))return false;
-            bool changed = pendingExcavationCells.Remove(cell);
-            if (changed) pendingExcavations.Remove(cell);
-            if (FindNode(cell, out var node) && node.ManualOrderedUnits > 0)
-            {
-                node.CancelOrder();
-                changed = true;
-            }
-            if (!changed) return false;
+            return FindSavedNode(cell, definition, out var node) && OrderNode(node, units);
+        }
+        private bool OrderNode(GroundResourceNode node, int units)
+        {
+            if (node.Wild != null && (node.Wild.Busy || units != node.Units) ||
+                !node.TryOrder(units)) return false;
+            if (node.Wild != null) { node.Wild.LastSeen = node.Cell; node.Wild.Retry = 0; node.Wild.AwaitingChange = false; node.Wild.Reason = null; }
             Revision++; system.MarkChanged(); return true;
         }
-        internal bool TryClaimHarvest(CellCoord cell, string workerId) =>
-            !siegeExcavations.ContainsKey(cell) && FindNode(cell, out var node) && node.TryClaim(workerId);
+        public bool CanCancelHarvest(CellCoord cell) => CanCancelHarvest(cell, true, true);
+        public bool CanCancelHarvest(CellCoord cell, bool includeHarvest, bool includeExcavation) =>
+            TryFindCancellableHarvest(cell, includeHarvest, includeExcavation, out _);
+        private bool TryFindCancellableHarvest(CellCoord cell, bool includeHarvest, bool includeExcavation,
+            out GroundResourceNode manualOrder)
+        {
+            manualOrder = null;
+            if ((!includeHarvest && !includeExcavation) || siegeExcavations.ContainsKey(cell)) return false;
+            if (FindNode(cell, out var node) && node.ManualOrderedUnits > 0 &&
+                (node.Definition.ExcavatesTerrain ? includeExcavation : includeHarvest)) manualOrder = node;
+            return manualOrder != null || (includeExcavation && HasExcavationPlan(cell));
+        }
+        public bool TryCancelHarvest(CellCoord cell) => TryCancelHarvest(cell, true, true);
+        public bool TryCancelHarvest(CellCoord cell, bool includeHarvest, bool includeExcavation)
+        {
+            if (!TryFindCancellableHarvest(cell, includeHarvest, includeExcavation, out var manualOrder)) return false;
+            if (includeExcavation && pendingExcavationCells.Remove(cell)) pendingExcavations.Remove(cell);
+            if (manualOrder?.Wild is WildlifeState wild)
+            {
+                wild.Reason = null;
+                if (!wild.Busy) wild.End();
+            }
+            manualOrder?.CancelOrder();
+            Revision++; system.MarkChanged(); return true;
+        }
+        internal bool TryClaimHarvest(IHarvestNode target, string workerId) =>
+            target is GroundResourceNode node && !siegeExcavations.ContainsKey(node.Cell) &&
+            Slots(node).TryGetValue(node.Cell, out int slot) && nodes[slot] == node && node.TryClaim(workerId);
         internal bool TryGetOrderedExcavationAbove(IHarvestNode node, out IHarvestNode above)
         {
             above = null;
@@ -310,30 +397,41 @@ namespace DungeonStory.World.Construction
                 !queued.Definition.ExcavatesTerrain || queued.OrderedUnits <= 0) return false;
             above = queued; return true;
         }
-        internal bool CanWorkHarvest(IHarvestNode node) =>
+        internal bool CanWorkHarvest(IHarvestNode node, CellCoord? workerCell = null) =>
+            HabitatWaitReason(node.Definition.Life, node.Cell).Length == 0 &&
             (!node.Definition.ExcavatesTerrain || system.Excavation != null && system.Excavation.CanExcavate(node.Cell)) &&
-            stock.CanDrop(node.Cell, node.Item, Math.Min(node.OrderedUnits, node.Definition.YieldUnits));
+            (node.Wild != null && !workerCell.HasValue || node.Definition.Life?.Swims == true && !workerCell.HasValue ||
+             stock.CanDrop(HarvestDestination(node, workerCell), node.Item, Math.Min(node.OrderedUnits, node.Definition.YieldUnits)));
+
+        private static CellCoord HarvestDestination(IHarvestNode node, CellCoord? workerCell) =>
+            node.Definition.Life?.Swims == true ? workerCell.Value : node.Cell;
         internal bool ReleaseHarvest(CellCoord cell, string workerId) =>
-            FindNode(cell, out var node) && node.Release(workerId);
-        internal bool WorkHarvest(CellCoord cell, string workerId, double seconds)
+            FindNode(cell, out var node) && node.Release(workerId) || FindAnimal(cell, out var wild) && wild.Release(workerId);
+        internal bool WorkHarvest(CellCoord cell, string workerId, double seconds, CellCoord? workerCell = null)
         {
             if (string.IsNullOrWhiteSpace(workerId) || !(seconds > 0) || double.IsInfinity(seconds)
-                || !FindNode(cell, out var node) || node.WorkerId != workerId || node.OrderedUnits <= 0 || !CanWorkHarvest(node) ||
-                TryGetOrderedExcavationAbove(node, out var above) && above.WorkerId != null) return false;
+                || !FindNode(cell, out var node) || node.WorkerId != workerId || node.OrderedUnits <= 0 || node.Definition.Life?.Swims == true && !workerCell.HasValue ||
+                !CanWorkHarvest(node, workerCell) || TryGetOrderedExcavationAbove(node, out var above) && above.WorkerId != null) return false;
             int batch = node.Definition.YieldUnits;
-            int room = TryGetPile(cell, node.Item, out var pile) ? pile.Inventory.FreeUnitsFor(node.Item) : int.MaxValue;
-            if (room < Math.Min(batch, node.OrderedUnits)) return false;
+            var destination = HarvestDestination(node, workerCell);
+            int room = TryGetPile(destination, node.Item, out var pile) ? pile.Inventory.FreeUnitsFor(node.Item) : int.MaxValue;
+            if (node.Wild != null || room < Math.Min(batch, node.OrderedUnits)) return false;
             double previous = node.PartialYield;
             double worked = Math.Min(node.OrderedUnits, previous + seconds * (batch / node.Definition.WorkSeconds));
             int ready = (int)Math.Min(Math.Min(room, node.OrderedUnits), Math.Floor(worked + 1e-10));
             // A completed cycle drops its whole yield. The last order may request less than a full cycle.
             int units = ready == node.OrderedUnits ? ready : ready - ready % batch;
-            if (units > 0 && !HarvestToGround(node, units)) return false;
+            if (units > 0 && !HarvestToGround(node, units, destination)) return false;
             node.KeepFractionalWork(room - units < Math.Min(batch, node.OrderedUnits) ? 0 : worked - units);
             if (node.Definition.WorkSpeedFormula != null)
                 system.Workforce.AwardHarvest(workerId, node.Definition.WorkSpeedFormula,
                     Math.Max(0, units + node.PartialYield - previous) / batch * node.Definition.WorkSeconds);
-            if (units > 0) Harvested?.Invoke(workerId, node.Item, units, cell);
+            if (units > 0)
+            {
+                Harvested?.Invoke(workerId, node.Item, units, cell);
+                if (node.Units == 0 && !string.IsNullOrWhiteSpace(node.Definition.Life?.Discovery))
+                    DiscoveryCompleted?.Invoke(workerId, node.Definition.Life.Discovery, node.Item, units, cell);
+            }
             return true;
         }
         bool DungeonStory.World.Industry.IRaidLootGround.CanDrop(CellCoord cell, string item, int units) => CanDrop(cell, item, units);
@@ -354,23 +452,33 @@ namespace DungeonStory.World.Construction
         }
         internal bool RestorePile(CellCoord cell, string item, int units, Inventory.SavedStockLot[] food) =>
             system.ItemRules.AcceptsCountedItem(item) && system.Travel.Contains(cell) && stock.TryRestore(cell, item, units, food);
-        private bool HarvestToGround(GroundResourceNode node, int units)
+        private void RemoveNode(GroundResourceNode node)
         {
-            if (!stock.CanDrop(node.Cell, node.Item, units)) return false;
+            var slots = Slots(node);
+            int slot = slots[node.Cell], last = nodes.Count - 1;
+            nodes[slot] = nodes[last]; Slots(nodes[slot])[nodes[slot].Cell] = slot;
+            nodes.RemoveAt(last); slots.Remove(node.Cell);
+            if (Timed(node.Definition)) living.Remove(node);
+        }
+        private bool HarvestToGround(GroundResourceNode node, int units, CellCoord destination)
+        {
+            if (!stock.CanDrop(destination, node.Item, units)) return false;
             GridChange terrain = default;
             bool excavating = node.Definition.ExcavatesTerrain;
             if (excavating && (units != node.Units || system.Excavation == null || !system.Excavation.TryExcavate(node.Cell, out terrain))) return false;
+            if (node.Wild != null && node.Wild.Carcass?.Count(node.Item) != node.Units) return false;
             node.Harvested(units);
             if (node.Units == 0)
             {
-                int slot = nodeSlots[node.Cell], last = nodes.Count - 1;
-                nodes[slot] = nodes[last]; nodeSlots[nodes[slot].Cell] = slot;
-                nodes.RemoveAt(last); nodeSlots.Remove(node.Cell);
+                RemoveNode(node);
+                if (!node.Clearing && node.Definition.Life is { Remains: not null } life)
+                    RegisterNode(new GroundResourceNode(node.Cell, definitions[life.Remains], life.RemainsUnits));
             }
             // The stock notification observes the completed change on both sides of the harvest.
-            bool dropped = stock.TryDrop(node.Cell, node.Item, units);
+            bool dropped = node.Wild == null ? stock.TryDrop(destination, node.Item, units) : DropCarcass(node, destination, units);
             if (!dropped) throw new InvalidOperationException("Validated harvest output could not be committed.");
             if (excavating) system.PublishTerrain(terrain);
+            if (node.Definition.Life?.Remains != null || excavating) AlarmWildlife(node.Cell, 7);
             return true;
         }
     }

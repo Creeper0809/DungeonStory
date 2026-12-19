@@ -23,7 +23,7 @@ namespace DungeonStory.World.Content
         [SerializeField, Range(.1f,.8f)] private float swimmingBodyDepth = .55f;
         [SerializeField] private TraversalKind allowedKinds = TraversalKind.All;
         [SerializeField, Min(1)] private int walkCost = 100;
-        [SerializeField, Min(0)] private int doorCost = 200;
+        [SerializeField, Min(0)] private int doorCost = 40;
         [SerializeField] private bool canStepLedges = true;
         [SerializeField, Min(0)] private float minimumLedgeWalking = .5f;
         [SerializeField] private DoorAccessSO[] grants = Array.Empty<DoorAccessSO>();

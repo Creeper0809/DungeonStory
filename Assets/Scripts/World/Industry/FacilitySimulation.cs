@@ -91,6 +91,8 @@ namespace DungeonStory.World.Industry
         public bool TryReadApproach(string id, out WorkplaceApproach target) => Facilities.TryReadApproach(id, out target);
         public bool IsCurrent(WorkplaceApproach target) => Facilities.IsCurrent(target);
         public bool CanRemove(string id) => Facilities.CanRemove(id);
+        // Composition assigns a required starting instance after installation or restoration.
+        public void ProtectPlacement(string id, string reason) => Facilities.ProtectPlacement(id, reason);
         public bool HasRestockRequests(string id) => Facilities.HasRestockRequests(id);
         public void Removed(string id) => Facilities.Removed(id);
 

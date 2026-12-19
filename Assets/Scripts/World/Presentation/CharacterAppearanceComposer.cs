@@ -12,8 +12,10 @@ namespace DungeonStory.World.Presentation
         internal Vector2 Position { get; }
         internal Vector2 Scale { get; }
         internal int Order { get; }
-        internal CharacterDrawPiece(Sprite sprite, Vector2 position, Vector2 scale, int order)
-        { Sprite = sprite; Position = position; Scale = scale; Order = order; }
+        internal CharacterVisualStyleSO.AppendageKind Appendage { get; }
+        internal CharacterDrawPiece(Sprite sprite, Vector2 position, Vector2 scale, int order,
+            CharacterVisualStyleSO.AppendageKind appendage = CharacterVisualStyleSO.AppendageKind.None)
+        { Sprite = sprite; Position = position; Scale = scale; Order = order; Appendage = appendage; }
     }
 
     internal sealed class CharacterDrawPlan
@@ -169,7 +171,9 @@ namespace DungeonStory.World.Presentation
             for (int i = 0; i < before.Count; i++)
             {
                 var a = before[i]; var b = after[i];
-                if (WearTier(a.Condition) != WearTier(b.Condition)) return false;
+                int tierA = WearTier(a.Condition), tierB = WearTier(b.Condition);
+                if (tierA != tierB) return false;
+                if (tierA > 0 && CharacterGarmentDamage.PatternVariant(a.Instance) != CharacterGarmentDamage.PatternVariant(b.Instance)) return false;
                 if (!ReferenceEquals(a.Definition, b.Definition) || b.Bindings == null || a.Bindings.Count != b.Bindings.Count) return false;
                 // Binding kind/function affects usability, while the selected slot
                 // determines the render anchor and SelectedMountOnly filter.
@@ -178,7 +182,7 @@ namespace DungeonStory.World.Presentation
             }
             return true;
         }
-        internal static int WearTier(double condition) => condition < .3 ? 2 : condition < .65 ? 1 : 0;
+        internal static int WearTier(double condition) => CharacterGarmentDamage.WearTier(condition);
         private static int ComparePieces(OrderedPiece a, OrderedPiece b)
         {
             int order = a.Band.CompareTo(b.Band);
@@ -219,7 +223,36 @@ namespace DungeonStory.World.Presentation
             // Normalize authored facing once when building the cached geometry. The
             // caller's axes still express actual travel/facing and hand attachments.
             var sourceScale = new Vector2(style.SourceFacesLeft ? -1 : 1, 1);
-            var plan = new CharacterDrawPlan(new[] { new CharacterDrawPiece(lease.Sprite, Vector2.zero, sourceScale, 0) }, style.DisplayScale, nativePixelScale: true, silhouette: lease.Silhouette);
+            CharacterDrawPiece[] drawPieces;
+            var appendages = lease.Appendages;
+            if (appendages.Length == 0)
+            {
+                drawPieces = new[] { new CharacterDrawPiece(lease.Sprite, Vector2.zero, sourceScale, 0) };
+            }
+            else
+            {
+                drawPieces = new CharacterDrawPiece[1 + appendages.Length];
+                int order = 0;
+                for (int i = 0; i < appendages.Length; i++)
+                {
+                    var app = appendages[i];
+                    if (!app.BehindBody) continue;
+                    var pos = Vector2.Scale(app.LocalOffset, sourceScale);
+                    drawPieces[order] = new CharacterDrawPiece(app.Sprite, pos, sourceScale, order, app.Kind);
+                    order++;
+                }
+                drawPieces[order] = new CharacterDrawPiece(lease.Sprite, Vector2.zero, sourceScale, order);
+                order++;
+                for (int i = 0; i < appendages.Length; i++)
+                {
+                    var app = appendages[i];
+                    if (app.BehindBody) continue;
+                    var pos = Vector2.Scale(app.LocalOffset, sourceScale);
+                    drawPieces[order] = new CharacterDrawPiece(app.Sprite, pos, sourceScale, order, app.Kind);
+                    order++;
+                }
+            }
+            var plan = new CharacterDrawPlan(drawPieces, style.DisplayScale, nativePixelScale: true, silhouette: lease.Silhouette);
             if (old == null) cache.Add(actor, old = new CachedPlan(bodyPlan, revision, equipped, plan));
             else { old.Lease?.Release(); old.Refresh(bodyPlan, revision, equipped, plan); }
             old.Lease = lease; old.Appearance = appearance; old.Missing = missing;

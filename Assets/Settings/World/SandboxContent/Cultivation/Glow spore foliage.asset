@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 361d11d6d8324cd8a751fbdb59575fdf, type: 3}
+  m_Name: Glow spore foliage
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldSymbolProfileSO
+  shape: 3
+  color: {r: 0.38, g: 0.62, b: 0.8, a: 1}
+  accent: {r: 0.52, g: 0.42, b: 0.66, a: 1}
+  groundSprite: {fileID: 6298121136330467894, guid: 85224abe37ceafa4199ed7355a7cbb56, type: 3}
+  attachmentSprite: {fileID: 0}
+  attachmentPixelsPerCell: 64
+  attachmentAnchor: {x: 0.5, y: 0}
+  cargoUnitsAtFull: 10
+  carriedSprites: []
+  groundHeight: 1
+  groundTreeVariants: []
+  groundPixelsPerCell: 64

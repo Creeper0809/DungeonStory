@@ -31,7 +31,7 @@ namespace DungeonStory.World.Presentation
             internal readonly List<Vector2> Uvs=new();
             internal readonly List<Color32> Colors=new();
             internal readonly List<int> Indices=new();
-            internal Page(Transform parent)
+            internal Page(Transform parent, WorldSiteArtSO art)
             {
                 Root=new GameObject("Opaque knowledge mask");
                 Root.layer=parent.gameObject.layer; Root.transform.SetParent(parent,false);
@@ -39,7 +39,16 @@ namespace DungeonStory.World.Presentation
                 Root.AddComponent<MeshFilter>().sharedMesh=Mesh;
                 Material=new Material(Resources.Load<Shader>("LocalExploration")) { mainTexture=Texture2D.whiteTexture };
                 Material.renderQueue=4900;
-                Material.SetFloat("_RememberedArt",0);
+                BindMemoryTexture("_SurveyStone",art.Soil.sprite);
+                BindMemoryTexture("_SurveyWall",art.WallpaperColumn(0));
+                void BindMemoryTexture(string name, Sprite sprite)
+                {
+                    var rect = sprite.textureRect;
+                    var texture = sprite.texture;
+                    Material.SetTexture(name,texture);
+                    Material.SetVector(name+"Rect",new Vector4((rect.x+.5f)/texture.width,(rect.y+.5f)/texture.height,
+                        (rect.width-1)/texture.width,(rect.height-1)/texture.height));
+                }
                 var renderer=Root.AddComponent<MeshRenderer>(); renderer.sharedMaterial=Material;
                 renderer.sortingOrder=32750;
                 renderer.shadowCastingMode=ShadowCastingMode.Off; renderer.receiveShadows=false;
@@ -169,7 +178,7 @@ namespace DungeonStory.World.Presentation
                         : world.Grid.TryGetCell(cell, out var data) && data.Area == CellArea.Exterior;
                     int slot = y * world.Grid.Width + x;
                     if (mask != null)
-                        pixelsChanged |= mask.UpdatePixel(cell, slot, (y - y0) * ChunkSize + x - x0, known, sky, depthChanged);
+                        pixelsChanged |= mask.UpdatePixel(cell, slot, (y - y0) * ChunkSize + x - x0, known, sky, known ? memory.Data : default, depthChanged);
                     if (opaque[slot] == !sky) continue;
                     opaque[slot] = !sky;
                     geometryChanged = true;
@@ -182,7 +191,7 @@ namespace DungeonStory.World.Presentation
                 for (int x = x0; x < x0 + ChunkSize && x < world.Grid.Width; x++)
                 {
                     if (!opaque[y * world.Grid.Width + x]) continue;
-                    page ??= pages[index] = new Page(root.transform);
+                    page ??= pages[index] = new Page(root.transform, art);
                     Quad(page, mapping, x, y);
                 }
                 page?.Upload();

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DungeonStory.World.Authoring;
 using DungeonStory.World.Content;
+using DungeonStory.World.Construction;
 using DungeonStory.World.Environment;
 using DungeonStory.World.GameStart;
 using DungeonStory.World.Runtime;
@@ -23,12 +24,13 @@ namespace DungeonStory.World.Presentation
         [Serializable] private struct Deposit { public WorldHarvestSourceSO source; public RectInt bounds; [Min(1)] public int units; }
         [SerializeField] private Deposit[] deposits = Array.Empty<Deposit>();
         [SerializeField] private WorldHarvestSourceSO generatedRock;
+        [SerializeField] private SurfaceHabitatSO surfaceHabitat;
         [SerializeField] private UndergroundHarvestProfileSO[] undergroundHarvests = Array.Empty<UndergroundHarvestProfileSO>();
         [SerializeField] private GridDefinitionSO grid;
         [SerializeField, Min(1)] private int partyCount = 3;
         [SerializeField] private bool centerStartingSettlement = true;
         [SerializeField, Min(0), Tooltip("Dry building ground reserved on each side of the starting settlement.")]
-        private int initialLandMargin = 18;
+        private int initialLandMargin = 2;
         [SerializeField] private int[] mapWidths = { 128, 192, 256 };
         [SerializeField] private int[] undergroundDepths = { 24, 48, 72 };
         [SerializeField] private string[] names = { "모르", "루미", "도란", "니아", "코르", "세라" };
@@ -45,6 +47,31 @@ namespace DungeonStory.World.Presentation
         private CharacterSpeciesSO[] startingSpecies = Array.Empty<CharacterSpeciesSO>();
         [Serializable] private struct SpeciesLoadout { public CharacterSpeciesSO species; public WorldItemSO[] items; }
         [SerializeField] private SpeciesLoadout[] speciesLoadouts = Array.Empty<SpeciesLoadout>();
+        [SerializeField] private string demoCoreId;
+        internal string DemoCoreId => demoCoreId;
+
+        internal void CopyStartingSupplies(List<string> items)
+        {
+            items.Clear();
+            foreach (var placement in facilities)
+                if (placement.stock != null)
+                    foreach (var stock in placement.stock)
+                        if (stock.item && stock.count > 0 && !items.Contains(stock.item.Id)) items.Add(stock.item.Id);
+        }
+        [SerializeField] private ResearchStageSO demoCompletionStage;
+        internal void ApplyDemoGoal(GridWorld world)
+        {
+            if (!demoCompletionStage || string.IsNullOrWhiteSpace(demoCoreId))
+                throw new InvalidOperationException("데모 목표 레벨과 보호할 던전석을 지정하세요.");
+            foreach (var placement in facilities)
+                if (placement.id == demoCoreId && placement.definition)
+                {
+                    world.ConfigureDemoGoal(demoCoreId, placement.definition.Id, demoCompletionStage.Id);
+                    return;
+                }
+            throw new InvalidOperationException("시작 배치에 지정한 던전석이 없습니다.");
+        }
+
         [SerializeField] private string gameScene = "Demo";
         [SerializeField] private string titleScene;
         [SerializeField] private string saveDirectory;
@@ -58,6 +85,7 @@ namespace DungeonStory.World.Presentation
 
         internal ReadOnlySpan<int> MapWidths => mapWidths;
         internal ReadOnlySpan<int> UndergroundDepths => undergroundDepths;
+        internal bool GuaranteeStartingLandmarks => grid.TerrainProfile.GuaranteeStartingLandmarks;
         internal LocalGenerationSettings GenerationDefaults => grid.TerrainProfile.GenerationDefaults.WithMapSize(grid.DefaultMapSize);
         internal IReadOnlyList<ResourceSiteGenerationOption> ResourceOptions => grid.TerrainProfile.ResourceOptions;
 
@@ -133,13 +161,15 @@ namespace DungeonStory.World.Presentation
                     throw new InvalidOperationException("Invalid or duplicate starting species loadout.");
             }
             StartingSettlement.Populate(world, draft, boundaries, placed, spawns, bagCapacity, equipment, loadouts);
-            if (generated != null) PopulateNaturalRock(world);
+            if (generated != null) PopulateNaturalRock(world, draft.Region.Seed);
+            bool useHabitat = generated != null && surfaceHabitat;
             int resourceIndex = 0;
             var resourceRandom=new System.Random(unchecked(draft.Region.Seed ^ 0x524553));
             foreach (var resource in naturalResources)
             {
                 if (!resource.source) throw new InvalidOperationException("Missing natural resource definition.");
                 bool tree = resource.source.GenerationGroup == HarvestGenerationGroup.Tree;
+                if (useHabitat && tree) { resourceIndex++; continue; }
                 int percent = generated == null ? 100 : tree ? draft.Generation?.TreePercent ?? 100 : draft.Generation?.ResourcePercent ?? 100;
                 int copies=generated==null?1:0;
                 if(generated!=null)
@@ -153,13 +183,19 @@ namespace DungeonStory.World.Presentation
                         int preferred = centerStartingSettlement || copy > 0
                             ? (int)((unchecked((uint)draft.Region.Seed * 1664525u + (uint)resourceIndex * 1013904223u + (uint)copy * 374761393u)) % (uint)world.Grid.Width)
                             : cell.X;
-                        cell = SurfaceCell(world, preferred, footprint.Y + offset.Y);
+                        int leftClear = resource.source.Swims || !resource.source.Appearance ? 0 : resource.source.Appearance.GroundLeftClearanceCells;
+                        int rightClear = resource.source.Swims || !resource.source.Appearance ? 0 : resource.source.Appearance.GroundRightClearanceCells;
+                        cell = SurfaceCell(world, preferred, footprint.Y + offset.Y,
+                            footprint.X + offset.X, footprint.Width, useHabitat, leftClear, rightClear);
                     }
                     if (!world.Construction.Ground.TryAddNode(cell, resource.source.Id, resource.units))
                         throw new InvalidOperationException($"Invalid starting natural resource at {cell}: {resource.source.name}");
                 }
                 resourceIndex++;
             }
+            if (useHabitat)
+                surfaceHabitat.Populate(world, draft.Region.Seed, footprint.X + offset.X, footprint.Width,
+                    footprint.Y + offset.Y, draft.Generation?.TreePercent ?? 100, draft.Generation?.ResourcePercent ?? 100);
             foreach (var deposit in generated == null ? deposits : Array.Empty<Deposit>())
             {
                 if (!deposit.source || deposit.bounds.width <= 0 || deposit.bounds.height <= 0 || deposit.units < 1)
@@ -170,6 +206,7 @@ namespace DungeonStory.World.Presentation
                         throw new InvalidOperationException($"Invalid starting deposit at ({x}, {y}): {deposit.source.name}");
             }
             if (generated != null) PopulateUndergroundHarvests(world, draft.Region.Seed);
+            if (demoCompletionStage || !string.IsNullOrEmpty(demoCoreId)) ApplyDemoGoal(world);
             return world;
         }
 
@@ -178,6 +215,7 @@ namespace DungeonStory.World.Presentation
             foreach (var distribution in undergroundHarvests ?? throw new InvalidOperationException("Missing underground harvest distributions."))
             {
                 if (!distribution || !distribution.Source) throw new InvalidOperationException("Missing underground harvest source.");
+                if (distribution.VeinSite) continue;
                 bool registered = false;
                 foreach (var source in world.Construction.Ground.HarvestDefinitions)
                     if (source.Id == distribution.Source.Id) { registered = !source.ExcavatesTerrain; break; }
@@ -193,7 +231,7 @@ namespace DungeonStory.World.Presentation
                         world.Liquids != null && world.Liquids.DepthAt(cell) > 0 ||
                         world.Grid.GetPlacements(cell).Count != 0 || world.Construction.Ground.TryReadNode(cell, out _)) continue;
                     bool sitePresent = false;
-                    foreach (var site in world.NaturalResourceSites) if (site.Cell == cell) { sitePresent = true; break; }
+                    foreach (var site in world.NaturalResourceSites) if (OccupiesSite(site.Cell, cell)) { sitePresent = true; break; }
                     if (!sitePresent) candidates.Add(cell);
                 }
                 foreach (var cell in distribution.SelectCells(seed, candidates))
@@ -221,59 +259,114 @@ namespace DungeonStory.World.Presentation
                 rooms.Length > 0 ? CellArea.Interior : CellArea.Exterior, centerStartingSettlement, initialLandMargin);
         }
 
-        private void PopulateNaturalRock(GridWorld world)
+        private void PopulateNaturalRock(GridWorld world, int seed)
         {
-            if (!generatedRock) throw new InvalidOperationException("Generated terrain requires a rock harvest source.");
-            int units = 0;
-            foreach (var definition in world.Construction.Ground.HarvestDefinitions)
-                if (definition.Id == generatedRock.Id && definition.ExcavatesTerrain) { units = definition.YieldUnits; break; }
-            if (units < 1) throw new InvalidOperationException("Generated rock source must be a registered excavation definition: " + generatedRock.name);
+            var ground = world.Construction.Ground;
+            HarvestDefinition Excavation(WorldHarvestSourceSO source)
+            {
+                if (!source) throw new InvalidOperationException("Missing rock excavation source in " + name);
+                foreach (var definition in ground.HarvestDefinitions)
+                    if (definition.Id == source.Id && definition.ExcavatesTerrain) return definition;
+                throw new InvalidOperationException("Unregistered rock excavation source: " + source.name);
+            }
+            var rock = Excavation(generatedRock);
+            var veins = new Dictionary<CellCoord, HarvestDefinition>();
+            var reserved = new HashSet<CellCoord>();
+            foreach (var site in world.NaturalResourceSites) reserved.Add(site.Cell);
+            foreach (var profile in undergroundHarvests ?? throw new InvalidOperationException("Missing underground harvest distributions."))
+            {
+                if (!profile) throw new InvalidOperationException("Missing underground harvest profile in " + name);
+                if (!profile.VeinSite) continue;
+                var ore = Excavation(profile.Source);
+                if (ore.Item != profile.VeinSite.ResourceKind)
+                    throw new InvalidOperationException("Vein and excavation yield different items: " + profile.name);
+                foreach (var site in world.NaturalResourceSites)
+                {
+                    if (site.DefinitionId != profile.VeinSite.Id) continue;
+                    if (site.EmitsLiquid || site.PumpOnlyLiquid)
+                        throw new InvalidOperationException("Liquid site cannot seed a rock vein: " + profile.name);
+                    bool Available(CellCoord cell) => (cell == site.Cell || !reserved.Contains(cell)) &&
+                        cell.Y > 0 && !veins.ContainsKey(cell) && Solid(cell);
+                    foreach (var cell in profile.GrowVein(seed, site.Cell, Available, Exposed))
+                        veins.Add(cell, ore);
+                }
+            }
+
+            // A rock cell owns one finite yield. The permanent extractor site is independent.
             for (int y = 0; y < world.Grid.Height; y++)
             for (int x = 0; x < world.Grid.Width; x++)
             {
                 var cell = new CellCoord(x, y);
-                if (world.Grid.TryGetCell(cell, out var data) && data.IsNaturalTerrain && data.Area == CellArea.Blocked &&
-                    !world.Construction.Ground.TryAddNode(cell, generatedRock.Id, units))
-                    throw new InvalidOperationException("Cannot create generated rock at " + cell);
+                if (!Solid(cell)) continue;
+                var source = veins.TryGetValue(cell, out var mineral) ? mineral : rock;
+                if (!ground.TryAddNode(cell, source.Id, source.YieldUnits))
+                    throw new InvalidOperationException("Cannot create " + source.Id + " at " + cell);
             }
+            bool Solid(CellCoord cell) => world.Grid.TryGetCell(cell, out var data) &&
+                data.IsNaturalTerrain && data.Area == CellArea.Blocked;
+            bool Open(int x, int y) => world.Grid.TryGetCell(new CellCoord(x, y), out var data) &&
+                (data.IsNaturalCavity || data.Area == CellArea.Exterior);
+            bool Exposed(CellCoord cell) => Open(cell.X, cell.Y + 1) || Open(cell.X, cell.Y - 1) ||
+                Open(cell.X - 1, cell.Y) || Open(cell.X + 1, cell.Y);
         }
 
-        private static CellCoord SurfaceCell(GridWorld world, int preferredX, int surfaceDatum)
+        private static bool OccupiesSite(CellCoord site, CellCoord cell) =>
+            site == cell || site.Y + 1 == cell.Y && site.X == cell.X;
+
+        private static CellCoord SurfaceCell(GridWorld world, int preferredX, int surfaceDatum, int start, int width, bool reserveBanks, int leftClear = 0, int rightClear = 0)
         {
             if (preferredX < 0 || preferredX >= world.Grid.Width)
                 throw new InvalidOperationException("Starting resource column is outside the generated terrain: " + preferredX);
             // Authored order reserves each accepted cell. Search by horizontal distance,
             // choosing the left bank first on a tie, so equal inputs keep the same layout.
+            bool Available(int x, out CellCoord candidate)
+            {
+                candidate = default;
+                if (!((!reserveBanks || x < start || x >= start + width) &&
+                    TrySurface(world, x, surfaceDatum, out candidate) &&
+                    (!reserveBanks || !world.Construction.Ground.IsBank(candidate))))
+                    return false;
+                for (int dx = -leftClear; dx <= rightClear; dx++)
+                {
+                    if (dx == 0) continue;
+                    int nx = x + dx;
+                    if (nx <= 0 || nx >= world.Grid.Width - 1) return false;
+                    if (reserveBanks && nx >= start && nx < start + width) return false;
+                    if (!TrySurface(world, nx, surfaceDatum, out var side) || side.Y != candidate.Y) return false;
+                }
+                return true;
+            }
             for (int distance = 0; distance < world.Grid.Width; distance++)
             {
                 int left = preferredX - distance, right = preferredX + distance;
-                if (left >= 0 && TrySurface(left, out var cell)) return cell;
-                if (distance > 0 && right < world.Grid.Width && TrySurface(right, out cell)) return cell;
+                if (left >= 0 && Available(left, out var cell)) return cell;
+                if (distance > 0 && right < world.Grid.Width && Available(right, out cell)) return cell;
             }
             throw new InvalidOperationException("No unoccupied dry natural surface for starting resource at x=" + preferredX);
 
-            bool TrySurface(int x, out CellCoord cell)
+        }
+
+        internal static bool TrySurface(GridWorld world, int x, int surfaceDatum, out CellCoord cell)
+        {
+            cell = default;
+            // Surface resources belong on dry land above the basin datum.
+            for (int y = world.Grid.Height - 1; y >= surfaceDatum; y--)
             {
-                cell = default;
-                // Surface resources belong on dry land above the basin datum.
-                for (int y = world.Grid.Height - 1; y >= surfaceDatum; y--)
-                {
-                    var candidate = new CellCoord(x, y);
-                    if (!world.Grid.TryGetCell(candidate, out var open) || open.Area != CellArea.Exterior ||
-                        !world.Grid.TryGetCell(new CellCoord(x, y - 1), out var below) ||
-                        below.Area != CellArea.Blocked || !below.IsNaturalTerrain ||
-                        world.Liquids != null && world.Liquids.DepthAt(candidate) > 0 ||
-                        world.Construction.Ground.TryReadNode(candidate, out _) || world.Grid.GetPlacements(candidate).Count != 0)
-                        continue;
-                    bool resourceSite = false;
-                    foreach (var site in world.NaturalResourceSites)
-                        if (site.Cell == candidate) { resourceSite = true; break; }
-                    if (resourceSite) continue;
-                    cell = candidate;
-                    return true;
-                }
-                return false;
+                var candidate = new CellCoord(x, y);
+                if (!world.Grid.TryGetCell(candidate, out var open) || open.Area != CellArea.Exterior ||
+                    !world.Grid.TryGetCell(new CellCoord(x, y - 1), out var below) ||
+                    below.Area != CellArea.Blocked || !below.IsNaturalTerrain ||
+                    world.Liquids != null && world.Liquids.DepthAt(candidate) > 0 ||
+                    world.Construction.Ground.TryReadNode(candidate, out _) || world.Grid.GetPlacements(candidate).Count != 0)
+                    continue;
+                bool resourceSite = false;
+                foreach (var site in world.NaturalResourceSites)
+                    if (OccupiesSite(site.Cell, candidate)) { resourceSite = true; break; }
+                if (resourceSite) continue;
+                cell = candidate;
+                return true;
             }
+            return false;
         }
     }
 }

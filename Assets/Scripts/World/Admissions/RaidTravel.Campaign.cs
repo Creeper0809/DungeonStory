@@ -25,6 +25,7 @@ namespace DungeonStory.World.Runtime
         private ItemInstances supplyItems;
         private Func<string,double> supplyCapacity;
         public event Action<string,string> ReturnedToGarrison;
+        public event Action<string,string,long,string> DeploymentReturned;
         public void ConfigureSupplies(IRaidOriginSupply origins,ItemInstances items,Func<string,double> carryingFactor)
         {
             if(originSupply!=null)throw new InvalidOperationException("Raid supply is already configured.");
@@ -140,6 +141,18 @@ namespace DungeonStory.World.Runtime
             }
             return site.Id!=null;
         }
+        public bool IsReturningFrom(string source, long plan, string character)
+        {
+            if (garrisons == null || !garrisons.TryReadDeployment(character, out var deployment) ||
+                deployment.PlanId != plan || deployment.SourceId != source) return false;
+            var map = region();
+            returningParties.Clear();
+            travel.CollectParties(returningParties);
+            foreach (var party in returningParties)
+                if (party.Origin == map.Home && ContainsMember(party.Id, character)) return true;
+            return false;
+        }
+
         public void AdvanceReturns()
         {
             if(garrisons==null)return;
@@ -158,9 +171,12 @@ namespace DungeonStory.World.Runtime
                 if(!party.Arrived)continue;
                 foreach(var member in party.Members)
                 {
+                    if(!garrisons.TryReadDeployment(member,out var deployment))
+                        throw new InvalidOperationException("Missing returning deployment: "+member);
                     if(!travel.TryTransferArrivedMember(party.Id,member,()=>garrisons.TryReceiveReturn(member,site,out _),out var problem))
                         throw new InvalidOperationException("Cannot receive returning guard: "+problem);
                     admissions.RecordRaidJourney(member,"부상과 소지품을 유지한 채 주둔 거점으로 귀환했다 · "+site);
+                    DeploymentReturned?.Invoke(site,deployment.SourceId,deployment.PlanId,member);
                     ReturnedToGarrison?.Invoke(member,site);
                 }
                 people.CompleteTransferredParty(party.Id);

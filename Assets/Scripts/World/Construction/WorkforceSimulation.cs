@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DungeonStory.World.Hauling;
 using DungeonStory.World.Inventory;
 using DungeonStory.World.Industry;
@@ -25,6 +26,11 @@ namespace DungeonStory.World.Construction
         public MedicalWorkforce MedicalWorkforce { get; }
         public bool HasActors => Construction.HasActors;
         public void BindCollectionSources(IWorkSupplyDirectory sources) => Construction.BindCollectionSources(sources);
+        public void ConfigureFieldWork(FieldWorkPolicy policy, Func<string, string, double, int> portions,
+            ConsumeFieldSupply serve, Action<string, IReadOnlyList<FoodExposureDose>> exposure,
+            Func<TraversalLink, bool> deploy, Action<string, string> installed) =>
+            Workers.BindFieldWork(policy, portions, serve, exposure, deploy, installed);
+
         public void ConfigureDefaultTraversal(TraversalPolicy policy) => Workers.ConfigureDefaultTraversal(policy);
         public IGroundProduction GroundProduction => Construction.Ground.Production;
         public IActivitySupplies CreateActivitySupplies(Predicate<string> ownsActivity) => new ActivitySupplies(Workers, ownsActivity);
@@ -171,6 +177,8 @@ namespace DungeonStory.World.Construction
                 throw new ArgumentException($"Invalid or duplicate harvest source {source.Id}.");
         }
 
+        public void BindSurfaceWater(Func<CellCoord, double> depthAt, Predicate<CellCoord> water) => Construction.Ground.BindWater(depthAt, water);
+        public void AdvanceSurface(Grid grid, double seconds, double now) => Construction.Ground.AdvanceSurface(grid, seconds, now);
         public void Advance(double seconds) => Construction.Advance(seconds);
 
         public void CopyDefinitionsTo(WorkforceSimulation target)

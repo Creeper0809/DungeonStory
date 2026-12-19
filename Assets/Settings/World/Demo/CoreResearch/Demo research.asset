@@ -24,5 +24,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 404f7c80705d1684b8d65928f947b2b0, type: 2}
   - {fileID: 11400000, guid: 7fb9b1590ee2dde46866e5954cc87107, type: 2}
   - {fileID: 11400000, guid: 44585131f65bc5c40b5ead22cb8b981f, type: 2}
+  - {fileID: 11400000, guid: a5602ec6d56e98e44a457e67fa5c5b52, type: 2}
+  - {fileID: 11400000, guid: 71a1eef1a6d837e4db19c8b3e8e43c2e, type: 2}
+  - {fileID: 11400000, guid: 3529d17b23e479b409feeefe05835d72, type: 2}
   workRateFormula: {fileID: 11400000, guid: 6ea9c4625bfcc8d42840d34432860f02, type: 2}
   progression: {fileID: 11400000, guid: 19e40da41af5447458239966e7a24e36, type: 2}

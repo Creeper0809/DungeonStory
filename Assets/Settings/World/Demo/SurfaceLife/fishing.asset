@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77038670b91044dea309fdc9d0f79a5d, type: 3}
+  m_Name: fishing
+  m_EditorClassIdentifier: DungeonStory.World.Construction.Authoring::DungeonStory.World.Content.WorldHarvestSourceSO
+  id: surface:fishing
+  displayName: "\uBB3C\uACE0\uAE30 \uB5BC"
+  item: {fileID: 11400000, guid: 29b3c13417cafd24e9af191d44c43d1a, type: 2}
+  yieldUnits: 1
+  workSeconds: 10
+  workSpeed: {fileID: 11400000, guid: fd3b8858059f99a478b99aeaa98fdef1, type: 2}
+  appearance: {fileID: 11400000, guid: 210b1fe104f4ef8459fd2df8266aa862, type: 2}
+  excavatesTerrain: 0
+  generationGroup: 0
+  sharesOrderWith: {fileID: 11400000, guid: 057ad2b42f8027b41a7bec6853b1ce0b, type: 2}
+  orderLabel: "\uB09A\uC2DC"
+  afterHarvest: {fileID: 11400000, guid: 7a958ade380202f4aa7bafd9eed33a62, type: 2}
+  remainsUnits: 1
+  growsInto: {fileID: 0}
+  matureUnits: 0
+  growthSeconds: 0
+  roamSeconds: 0
+  requiresShore: 1
+  swims: 0
+  discovery: 

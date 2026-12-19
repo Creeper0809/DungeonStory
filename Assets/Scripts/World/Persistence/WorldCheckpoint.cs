@@ -13,6 +13,20 @@ namespace DungeonStory.World.Persistence
 {
     public sealed class WorldCheckpoint
     {
+        private Fire.SavedFire[] RestoreFireTargets(GridWorldSaveData data)
+        {
+            if (data.industry.includesMaterialDurability || data.fires == null) return data.fires;
+            List<Fire.SavedFire> expanded = null;
+            foreach (var saved in data.industry.facilities)
+            {
+                if (!facilities.Facilities.TryGetSnapshot(saved.id, out var node) ||
+                    node.Definition.Durability?.UsesMaterialFuel != true) continue;
+                expanded ??= new List<Fire.SavedFire>(data.fires);
+                expanded.Add(new Fire.SavedFire { id = saved.id, fuel = node.Definition.Combustion.Material.Fuel });
+            }
+            return expanded?.ToArray() ?? data.fires;
+        }
+
         private static bool AllCapturedResidents(IReadOnlyList<string> members,Construction.ConstructionWorkforce workforce)
         {foreach(var id in members)if(!workforce.HasCapturedResident(id))return false;return members.Count>0;}
         public const int CurrentVersion = 125;
@@ -238,7 +252,7 @@ namespace DungeonStory.World.Persistence
             data.placements = placements.ToArray();
             var links = new List<SavedLink>();
             foreach (var item in space.Navigation.Links) links.Add(new SavedLink { id = item.Id, from = new SavedCell(item.From), to = new SavedCell(item.To),
-                kind = (int)item.Kind, cost = item.Cost, openingWidth = item.OpeningWidth, requiredAccess = item.RequiredAccess, bidirectional = item.Bidirectional });
+                kind = (int)item.Kind, cost = item.Cost, openingWidth = item.OpeningWidth, installedItem = item.InstalledItem, requiredAccess = item.RequiredAccess, bidirectional = item.Bidirectional });
             data.links = links.ToArray();
             var gases = new List<SavedGasDefinition>();
             foreach (var item in space.Environment.GasDefinitions)
@@ -257,6 +271,7 @@ namespace DungeonStory.World.Persistence
             { if (rows != null) foreach (var row in rows) Lots(read(row)); }
             Rows(data.industry?.facilities, row => row?.food);
             Rows(data.construction?.sites, row => row?.food); Rows(data.construction?.piles, row => row?.food);
+            Rows(data.construction?.wildlife, row => row?.food);
             Rows(data.construction?.groundStock, row => row?.food); Rows(data.construction?.workers, row => row?.food);
             Rows(data.shops?.customers, row => row?.boughtFood);
             if (data.shops?.customers != null) foreach (var customer in data.shops.customers) Rows(customer?.basket, row => row?.food);
@@ -388,7 +403,7 @@ namespace DungeonStory.World.Persistence
                 foreach (var item in data.links)
                 {
                     Require(item != null && item.requiredAccess >= 0 && item.requiredAccess <= uint.MaxValue, "Invalid traversal record.");
-                    var link = new TraversalLink(item.id, item.from.Coordinate, item.to.Coordinate, (TraversalKind)item.kind, item.cost, item.bidirectional, (uint)item.requiredAccess, item.openingWidth);
+                    var link = new TraversalLink(item.id, item.from.Coordinate, item.to.Coordinate, (TraversalKind)item.kind, item.cost, item.bidirectional, (uint)item.requiredAccess, item.openingWidth, string.IsNullOrEmpty(item.installedItem) ? null : item.installedItem);
                     Require(core.TryAddTraversalLink(link, out var error), "Invalid traversal link: " + error);
                 }
                 var candidate = compose(core, restoredLiquid, restoredSites);
@@ -471,7 +486,7 @@ namespace DungeonStory.World.Persistence
                 }
                 if (data.version >= 80)
                 {
-                    candidate.fire.Restore(data.fires);
+                    candidate.fire.Restore(candidate.RestoreFireTargets(data));
                     candidate.fireWork.Restore(data.fireDuties);
                 }
                 if (data.version >= 13)
@@ -520,11 +535,11 @@ namespace DungeonStory.World.Persistence
                     Require(data.shops != null, "Missing shop checkpoint.");
                     if (candidate.defense.Defense.RaidInProgress)
                         Require(data.shops.closed, "Shops must be closed during a raid.");
-                    Require(data.shops.customers != null && DefenseSystem.CanShareSettlement(candidate.defense.Defense.ActiveCount > 0,
+                    Require(data.shops.customers != null && DefenseSystem.CanShareSettlement(candidate.defense.Defense.HasHostilePresence,
                         data.shops.customers.Length > 0, data.shops.closed), "Customers must be evacuating while raiders occupy the settlement.");
                     candidate.shops.Restore(data.shops, data.version, candidate.residents.CancelRestoredResidentMeal);
                 }
-                else if (candidate.defense.Defense.ActiveCount > 0) candidate.shops.Shops.BeginEvacuation();
+                else if (candidate.defense.Defense.HasHostilePresence) candidate.shops.Shops.BeginEvacuation();
                 if (data.version >= 54)
                     candidate.caravans.Restore(data.trade, core.Grid.Contains, item =>
                     {
@@ -543,6 +558,7 @@ namespace DungeonStory.World.Persistence
                 else candidate.expeditions.RestoreLegacy();
                 if (candidate.expeditions.Map.Region != null) foreach (var site in candidate.expeditions.Map.Region.Sites)
                     Require(site.OwnerFactionId == null || candidate.travel.Parties.HasFaction(site.OwnerFactionId), "Unknown saved site owner: " + site.Id);
+                candidate.patronTravel.Restore(data.patronTraffic, data.version < 69);
                 if(data.version>=84) {
                     Require(data.hasStrategicCampaign==(candidate.strategicCampaign!=null), "Campaign definition/save binding differs.");
                     if(data.hasStrategicCampaign)
@@ -559,14 +575,26 @@ namespace DungeonStory.World.Persistence
                             accepted.Remove(receipt.source);
                         }
                         Require(accepted.Count==0,"Campaign issue has no accepted raid receipt.");
+                        if (data.strategicCampaign.autonomyVersion == 1)
+                        {
+                            var autonomy = data.strategicCampaign.autonomy;
+                            Require(autonomy.completedVisits <= candidate.patronTravel.CompletedTrips, "Campaign has unrecorded visitor returns.");
+                            foreach (var mission in autonomy.sites)
+                            {
+                                if (mission.planId == 0) continue;
+                                Require(Array.Exists(data.defense.raidReceipts, receipt => receipt.source == mission.source &&
+                                    receipt.planId == mission.planId && receipt.count == mission.strength),
+                                    "Campaign mission has no matching accepted receipt.");
+                            }
+                        }
                     }
                     else if(data.strategicCampaign!=null)
                         Require(!data.strategicCampaign.completed&&!data.strategicCampaign.acknowledged&&data.strategicCampaign.completedAt==0&&
                             data.strategicCampaign.now==0&&(data.strategicCampaign.sources==null||data.strategicCampaign.sources.Length==0)&&
+                            data.strategicCampaign.autonomyVersion==0&&!(data.strategicCampaign.autonomy?.sites?.Length>0)&&
                             !data.strategicCampaign.hasRaidPacing&&(data.strategicCampaign.raidPacing==null||
                             data.strategicCampaign.raidPacing.recoveryUntil==0&&data.strategicCampaign.raidPacing.nextRecoveryAt==0),"Unexpected campaign state without its presence marker.");
                 }
-                candidate.patronTravel.Restore(data.patronTraffic, data.version < 69);
                 if (data.version >= 64)
                 {
                     candidate.defense.ValidateTravelAfterRestore();

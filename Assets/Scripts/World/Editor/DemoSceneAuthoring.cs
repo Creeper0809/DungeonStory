@@ -273,7 +273,7 @@ namespace DungeonStory.World.Editor
             var catalog = Require<WorldContentCatalogSO>(Folder + "/DemoCatalog.asset");
             var wood = Registered<WorldHarvestSourceSO>(catalog, "harvestSources", "Wood logging");
             var stone = Registered<WorldHarvestSourceSO>(catalog, "harvestSources", "Stone quarrying");
-            var rows = new[] { (wood, 39, 12), (stone, 41, 4), (wood, 44, 16), (stone, 47, 12), (wood, 50, 12), (wood, 54, 20), (stone, 57, 16), (wood, 60, 16) };
+            var rows = new[] { (wood, 39, 12), (stone, 41, 4), (wood, 44, 16), (stone, 47, 5), (wood, 50, 12), (wood, 54, 20), (stone, 57, 6), (wood, 60, 16) };
             resources.arraySize = rows.Length;
             for (int i = 0; i < rows.Length; i++)
             {
@@ -284,7 +284,11 @@ namespace DungeonStory.World.Editor
             }
             const string forest = "Assets/Images/TINY FOREST 2.0 - ADDED WATERFALL/TINY FOREST 2.0 - ADDED WATERFALL/";
             SetGroundSprite(wood.Appearance, Require<Sprite>(forest + "TREE 1 - DAY SUMMER.png"), 3.6f);
-            SetGroundSprite(stone.Appearance, Require<Sprite>(forest + "ROCK 1.png"), .65f);
+            if (!stone.Appearance.GroundSprite)
+            {
+                var rock = ForestSceneryAuthoring.SmallStone();
+                SetGroundSprite(stone.Appearance, rock, rock.rect.height / rock.pixelsPerUnit);
+            }
             edit.ApplyModifiedPropertiesWithoutUndo();
             AssetDatabase.SaveAssets();
         }

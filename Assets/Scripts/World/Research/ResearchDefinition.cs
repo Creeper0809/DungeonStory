@@ -61,6 +61,8 @@ namespace DungeonStory.World.Research
         public IReadOnlyList<string> StationTags { get; }
         public ResearchMaterialSubmission Submission { get; }
         public string RequiredStageProject { get; }
+        public ResearchDefinition LegacyDefinition { get; }
+        internal bool UsesLegacyConditions { get; private set; }
 
         public ResearchDefinition(string id, string label, double requiredWork, string[] prerequisites,
             string[] facilities, ResearchRecipeTarget[] recipes, ResearchMaterialRequirement? material = null)
@@ -69,7 +71,7 @@ namespace DungeonStory.World.Research
 
         public ResearchDefinition(string id, string label, double requiredWork, string[] prerequisites,
             string[] facilities, ResearchRecipeTarget[] recipes, IReadOnlyList<ResearchMaterialRequirement> materials,
-            string[] stationTags = null, ResearchMaterialSubmission submission = ResearchMaterialSubmission.OnQueue, string requiredStageProject = null)
+            string[] stationTags = null, ResearchMaterialSubmission submission = ResearchMaterialSubmission.OnQueue, string requiredStageProject = null, ResearchDefinition legacyDefinition = null)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(label) ||
                 !double.IsFinite(requiredWork) || requiredWork <= 0)
@@ -99,12 +101,21 @@ namespace DungeonStory.World.Research
             if (!Enum.IsDefined(typeof(ResearchMaterialSubmission), submission) || requiredStageProject != null && string.IsNullOrWhiteSpace(requiredStageProject))
                 throw new ArgumentException("Invalid research submission or stage.");
             Submission = submission; RequiredStageProject = requiredStageProject;
+            if (legacyDefinition != null && (legacyDefinition.Id != id || legacyDefinition.LegacyDefinition != null))
+                throw new ArgumentException("Invalid legacy research definition: " + id);
+            LegacyDefinition = legacyDefinition;
         }
 
-        internal ResearchDefinition WithStage(string project) => new(Id, Label, RequiredWork, Copy(Prerequisites), Copy(Facilities),
-            Copy(Recipes), Materials, Copy(StationTags), Submission, project);
+        internal ResearchDefinition WithStage(string project) => new ResearchDefinition(Id, Label, RequiredWork, Copy(Prerequisites), Copy(Facilities),
+            Copy(Recipes), Materials, Copy(StationTags), Submission, project, LegacyDefinition?.WithStage(project)) { UsesLegacyConditions = UsesLegacyConditions };
+        internal ResearchDefinition UseLegacyConditions()
+        {
+            var legacy = LegacyDefinition ?? throw new ArgumentException("Missing legacy conditions: " + Id);
+            return new ResearchDefinition(Id, Label, legacy.RequiredWork, Copy(legacy.Prerequisites), Copy(Facilities),
+                Copy(Recipes), legacy.Materials, Copy(StationTags), Submission, RequiredStageProject) { UsesLegacyConditions = true };
+        }
         private static T[] Copy<T>(IReadOnlyList<T> values) { var result = new T[values.Count]; for (int i = 0; i < result.Length; i++) result[i] = values[i]; return result; }
-        internal bool Accepts(IReadOnlyList<string> tags)
+        public bool Accepts(IReadOnlyList<string> tags)
         {
             for (int i = 0; i < StationTags.Count; i++)
             {

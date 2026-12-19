@@ -27,6 +27,8 @@ namespace DungeonStory.World.TerrainGeneration
         }
     }
 
+    public enum StartingResourcePlacement { None, NearSettlement, CaveEntrance }
+
     public sealed class ResourceSiteGenerationRule
     {
         public string Key { get; }
@@ -41,17 +43,21 @@ namespace DungeonStory.World.TerrainGeneration
         public int PatchHeight { get; }
         public int MinimumSpacing { get; }
         public int? ExactCount { get; }
+        public StartingResourcePlacement StartingPlacement { get; }
         public ResourceSiteGenerationRule(string key, string definitionId, GenerationFrequency frequency,
             int minimumY = 1, int surfaceClearance = 1, int edgeMargin = 1, bool excludeStartColumns = false,
-            bool preferExposedCaveFloor = false, int patchWidth = 12, int patchHeight = 10, int minimumSpacing = 3, int? exactCount = null)
+            bool preferExposedCaveFloor = false, int patchWidth = 12, int patchHeight = 10, int minimumSpacing = 3, int? exactCount = null,
+            StartingResourcePlacement startingPlacement = StartingResourcePlacement.None)
         {
             if (string.IsNullOrWhiteSpace(key) || string.IsNullOrWhiteSpace(definitionId) || (uint)frequency > 3 ||
-                minimumY < 0 || surfaceClearance < 1 || edgeMargin < 0 || patchWidth < 1 || patchHeight < 1 || minimumSpacing < 1 || exactCount < 0)
+                minimumY < 0 || surfaceClearance < 1 || edgeMargin < 0 || patchWidth < 1 || patchHeight < 1 || minimumSpacing < 1 || exactCount < 0 ||
+                (uint)startingPlacement > (uint)StartingResourcePlacement.CaveEntrance ||
+                exactCount.HasValue && startingPlacement != StartingResourcePlacement.None)
                 throw new ArgumentException("Invalid resource site generation rule: " + key);
             Key = key; DefinitionId = definitionId; Frequency = frequency; MinimumY = minimumY;
             SurfaceClearance = surfaceClearance; EdgeMargin = edgeMargin; ExcludeStartColumns = excludeStartColumns;
             PreferExposedCaveFloor = preferExposedCaveFloor; PatchWidth = patchWidth; PatchHeight = patchHeight;
-            MinimumSpacing = minimumSpacing; ExactCount = exactCount;
+            MinimumSpacing = minimumSpacing; ExactCount = exactCount; StartingPlacement = startingPlacement;
         }
         internal bool AcceptsColumn(int x, TerrainStartFootprint start) => !ExcludeStartColumns || x < start.X - 1 || x > (long)start.X + start.Width;
     }

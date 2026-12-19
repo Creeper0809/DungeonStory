@@ -252,13 +252,20 @@ namespace DungeonStory.World.Industry
         //////////////////////////////
         internal bool TryReadApproach(string id, out WorkplaceApproach target)
         {
-            bool found = TryGetShopNode(id, out var node) && node.Operational;
-            target = found ? new WorkplaceApproach(node.Id, node.PlacementRevision, node.Cell, node.Definition.ShapeAt(node.Rotation)) : default;
-            return found;
+            target = default;
+            if (!TryGetShopNode(id, out var node) || !node.Operational) return false;
+            target = new WorkplaceApproach(node.Id, node.PlacementRevision, node.Cell,
+                node.Definition.ShapeAt(node.Rotation), InteractionStand(node));
+            return true;
         }
 
+        // Work and direct pickup share the bank. A dry facility still allows pickup from its perimeter.
+        private static CellCoord? InteractionStand(FacilityNode node) =>
+            node.Definition.RequiresWaterBank && node.TryGetWaterBank(out var stand) ? stand : (CellCoord?)null;
+
         internal bool IsCurrent(WorkplaceApproach target) =>
-            TryGet(target.Id, out var node) && node.Operational && node.PlacementRevision == target.Revision;
+            TryGet(target.Id, out var node) && node.Operational && node.PlacementRevision == target.Revision &&
+            target.StandingCell == InteractionStand(node);
 
         public bool Contains(string id) => id != null && byId.ContainsKey(id);
         internal bool AllowsConstruction(string definitionId) => canBuildDefinition == null || canBuildDefinition(definitionId);
@@ -340,12 +347,15 @@ namespace DungeonStory.World.Industry
             out PlacementRequest request, out string error)
         {
             request = default;
+            if (!AllowsRemoval(id, out error)) return false;
             if (id != null && id.StartsWith("service:", StringComparison.Ordinal))
             { error = "The service: namespace is reserved for facility interaction addresses."; return false; }
             if (!ServiceAddressesAvailable(id, definition))
             { error = "A facility interaction address is already in use."; return false; }
             if (!connections.Fits(cell, definition.Network, rotation))
             { error = "A port of the same network already occupies this cell."; return false; }
+            if (definition.RequiresWaterBank && !TryGetWaterBank(definition, cell, rotation, out _))
+            { error = "물가에 지어야 합니다."; return false; }
             if(definition.Extraction is { } extraction)
             {
                 var source=definition.WorldCell(cell,rotation,extraction.SourceOffset);
@@ -560,11 +570,37 @@ namespace DungeonStory.World.Industry
                     throw new ArgumentException("Invalid in-transit facility claim.");
         }
 
-        internal bool CanRemove(string id) => !TryGet(id, out var node) ||
-            (node.StockTotal == 0 && !node.HasFluidContents && node.OccupiedSeats == 0 &&
-             node.FreeStockSpace == node.Definition.Capacity && node.RestockReserved == 0 &&
-             (fireQuery == null || !fireQuery.TryRead(id, out var burning) || !burning.Burning) &&
-             (individualItems == null || individualItems.CanRemoveContainer(IndividualContainerKey.Facility(id))));
+        private string protectedPlacementId, protectedPlacementReason;
+        internal void ProtectPlacement(string id, string reason)
+        {
+            if (string.IsNullOrWhiteSpace(id) || !TryGet(id, out _))
+                throw new ArgumentException("Removal protection requires an installed facility.", nameof(id));
+            if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Removal protection requires a reason.", nameof(reason));
+            if (protectedPlacementId != null)
+            {
+                if (protectedPlacementId == id && protectedPlacementReason == reason) return;
+                throw new InvalidOperationException("A required facility placement is already protected.");
+            }
+            protectedPlacementId = id; protectedPlacementReason = reason;
+        }
+        internal bool AllowsRemoval(string id, out string reason)
+        {
+            if (protectedPlacementId != null && string.Equals(protectedPlacementId, id, StringComparison.Ordinal))
+            { reason = protectedPlacementReason; return false; }
+            reason = null; return true;
+        }
+        internal bool CanRemove(string id) => CanRemove(id, out _);
+        public bool CanRemove(string id, out string reason)
+        {
+            if (!AllowsRemoval(id, out reason)) return false;
+            if (!TryGet(id, out var node)) return true;
+            if (node.StockTotal != 0 || node.HasFluidContents || node.OccupiedSeats != 0 ||
+                node.FreeStockSpace != node.Definition.Capacity || node.RestockReserved != 0 ||
+                fireQuery != null && fireQuery.TryRead(id, out var burning) && burning.Burning ||
+                individualItems != null && !individualItems.CanRemoveContainer(IndividualContainerKey.Facility(id)))
+            { reason = "시설의 물품·유체·예약·사용자와 화재를 먼저 정리하세요."; return false; }
+            return true;
+        }
 
         internal void Removed(string id)
         {

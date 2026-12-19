@@ -69,6 +69,9 @@ namespace DungeonStory.World.Presentation
                 row.Apply = new Button(() => Request(row)) { text = "설치 요청", name = "furnishing-apply-" + slot.Id };
                 row.Remove = new Button(() => Remove(row)) { text = "장식 해제", name = "furnishing-remove-" + slot.Id };
                 row.Cancel = new Button(() => Cancel(row)) { text = "설치 취소", name = "furnishing-cancel-" + slot.Id };
+                HudIcons.Apply(row.Apply, "plus", true, 14);
+                HudIcons.Apply(row.Remove, "minus", true, 14);
+                HudIcons.Apply(row.Cancel, "cancel", true, 14);
                 tools.Add(row.Apply); tools.Add(row.Remove); tools.Add(row.Cancel);
                 body.Add(block); rows.Add(row);
             }

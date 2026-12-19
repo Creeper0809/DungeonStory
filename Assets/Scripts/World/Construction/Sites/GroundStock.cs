@@ -153,6 +153,30 @@ namespace DungeonStory.World.Construction
         private bool hasChanges, quantityChanges;
         internal void BindStorage(StockInventory stock, CellCoord cell, SavedStockLot[] food) => bindStorage?.Invoke(stock, cell, food);
 
+        // The wildlife owner retains this storage; it never becomes a hauling source or ground pile.
+        public StockInventory CreateCarcassStorage(CellCoord cell, string item, int units, SavedStockLot[] food = null)
+        {
+            if (units <= 0 || string.IsNullOrWhiteSpace(item)) throw new ArgumentException("Invalid carcass contents.");
+            if (bindStorage == null) throw new InvalidOperationException("Carcass storage requires its world preservation binding.");
+            if (food != null)
+            {
+                // One death creates one age cohort; this private store never receives other food.
+                if (food.Length > 1) throw new ArgumentException("A carcass must preserve its single original food lot.");
+                long total = 0;
+                foreach (var lot in food)
+                {
+                    if (lot == null || lot.item != item || lot.units <= 0) throw new ArgumentException("Invalid carcass food lot.");
+                    total += lot.units;
+                }
+                if (food.Length > 0 && total != units) throw new ArgumentException("Carcass food quantity does not match its remaining yield.");
+            }
+            var contents = new StockInventory(units, item);
+            if (!contents.TryAdd(item, units)) throw new InvalidOperationException("Cannot initialize carcass storage.");
+            try { BindStorage(contents, cell, food); }
+            catch { contents.TryRetire(); throw; }
+            return contents;
+        }
+
         public IReadOnlyList<GroundResourcePile> Piles { get; }
         public IReadOnlyList<GroundPileSnapshot> Snapshots { get; }
         public IGroundProduction Production { get; }

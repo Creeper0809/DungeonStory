@@ -26,7 +26,13 @@ namespace DungeonStory.World.Presentation
         private long layout = -1;
         private double? shownBonus, shownPenalty;
         private readonly VisualElement keepsakes = new() { name = "resident-bedside-keepsakes" };
-        private readonly Label keepsakeMessage = new() { name = "resident-keepsake-message" };
+        private readonly VisualElement keepsakeHeader = new() { name = "resident-keepsake-header" };
+        private readonly VisualElement keepsakePager = new() { name = "resident-keepsake-pager" };
+        private readonly Label keepsakeTitle = new() { name = "resident-keepsake-title", enableRichText = false };
+        private readonly Label keepsakePage = new() { name = "resident-keepsake-page" };
+        private readonly Label keepsakeMessage = new() { name = "resident-keepsake-message", enableRichText = false };
+        private readonly Button previousSlot, nextSlot;
+        private int slotIndex;
         private string keepsakeBed, keepsakeResident;
         private long keepsakeRevision = -1;
 
@@ -44,6 +50,17 @@ namespace DungeonStory.World.Presentation
             otherResident = panel.Q<DropdownField>("resident-romance-other");
             otherResident.formatListItemCallback = otherResident.formatSelectedValueCallback = id => GridDisplayNames.Character(world, id);
             relationshipHistory = panel.Q<Label>("resident-romance-history");
+            otherResident.parent.AddToClassList("social-relationship");
+            previousSlot = new Button(() => ShowSlot(slotIndex - 1)) { name = "resident-keepsake-previous", text = "‹", tooltip = "이전 소품 자리" };
+            nextSlot = new Button(() => ShowSlot(slotIndex + 1)) { name = "resident-keepsake-next", text = "›", tooltip = "다음 소품 자리" };
+            previousSlot.AddToClassList("hud-owned");
+            nextSlot.AddToClassList("hud-owned");
+            keepsakePager.Add(previousSlot);
+            keepsakePager.Add(keepsakePage);
+            keepsakePager.Add(nextSlot);
+            keepsakeHeader.Add(keepsakeTitle);
+            keepsakeHeader.Add(keepsakePager);
+            panel.Add(keepsakeHeader);
             panel.Add(keepsakes);
             keepsakeMessage.AddToClassList("status");
             panel.Add(keepsakeMessage);
@@ -65,6 +82,7 @@ namespace DungeonStory.World.Presentation
             if (changed)
             {
                 selected = resident;
+                keepsakeResident = null;
                 displayedHealth = null;
                 displayedRelationship = null;
                 otherResident.SetValueWithoutNotify(null);
@@ -98,8 +116,8 @@ namespace DungeonStory.World.Presentation
                 shownBonus = currentBonus;
                 shownPenalty = currentPenalty;
                 string bed = assigned == null ? "미배정" : PlaceLabel(assigned);
-                string bonus = currentBonus > 0 ? $"\n함께 잔 기분 +{currentBonus.Value * 100:0.#}" : "";
-                string discomfort = currentPenalty > 0 ? $"\n불편한 동침 −{currentPenalty.Value * 100:0.#}" : "";
+                string bonus = currentBonus > 0 ? $"  ·  함께 잔 기분 +{currentBonus.Value * 100:0.#}" : "";
+                string discomfort = currentPenalty > 0 ? $"  ·  불편한 동침 −{currentPenalty.Value * 100:0.#}" : "";
                 status.text = $"잠자리 · {bed}{bonus}{discomfort}";
             }
             RefreshReproductiveHealth(resident);
@@ -110,8 +128,11 @@ namespace DungeonStory.World.Presentation
         private void RefreshKeepsakes(string resident, string bed)
         {
             if (keepsakeResident == resident && keepsakeBed == bed && keepsakeRevision == world.Facilities.FurnishingRevision) return;
+            if (keepsakeBed != bed || keepsakeResident != resident) slotIndex = 0;
             keepsakeResident = resident; keepsakeBed = bed; keepsakeRevision = world.Facilities.FurnishingRevision;
-            keepsakes.Clear(); keepsakeMessage.text = "";
+            keepsakes.Clear();
+            keepsakeHeader.style.display = DisplayStyle.None;
+            SetKeepsakeMessage("");
             if (bed == null || !world.Facilities.TryGetSnapshot(bed, out var facility) || facility.Definition.Furnishing == null) return;
             var applied = world.Facilities.ReadAttachments(bed);
             foreach (var slot in facility.Definition.Furnishing.Slots)
@@ -121,31 +142,57 @@ namespace DungeonStory.World.Presentation
                 foreach (var value in applied) if (value.SlotId == slot.Id) { state = value; break; }
                 string owner = state.Requester == null ? "빈 자리" : GridDisplayNames.Character(world, state.Requester);
                 string item = state.AppliedItem ?? state.DesiredItem;
-                keepsakes.Add(new Label($"소품 · {owner}" + (item == null ? "" : " · " + host.Definition.ItemDisplayName(item) + (state.Pending ? " 도착 대기" : ""))));
+                var row = new VisualElement();
+                row.AddToClassList("keepsake-row");
+                row.userData = $"개인 소품 · {owner}" + (item == null ? "" : " · " + host.Definition.ItemDisplayName(item) + (state.Pending ? " 도착 대기" : ""));
+                keepsakes.Add(row);
                 var ids = new List<string>(); var labels = new List<string>();
                 foreach (string allowed in slot.AllowedItems)
                     if (world.Facilities.AcceptsCountedItem(allowed)) { ids.Add(allowed); labels.Add(host.Definition.ItemDisplayName(allowed)); }
                 var selection = new DropdownField("개인 소품", labels, labels.Count == 0 ? -1 : 0) { name = "resident-keepsake-item-" + slot.Id };
                 bool mine = state.Requester == null || state.Requester == resident;
-                selection.SetEnabled(mine && !facility.Ruined && ids.Count > 0); keepsakes.Add(selection);
+                selection.SetEnabled(mine && !facility.Ruined && ids.Count > 0); row.Add(selection);
                 string slotId = slot.Id;
                 var request = new Button(() =>
                 {
                     if (world != host.World || selected != resident || selection.index < 0 || selection.index >= ids.Count) return;
-                    keepsakeMessage.text = world.TryRequestPersonalBedsideItem(resident, slotId, ids[selection.index], out var reason) ? "" : reason;
+                    SetKeepsakeMessage(world.TryRequestPersonalBedsideItem(resident, slotId, ids[selection.index], out var reason) ? "" : reason);
                 }) { text = "소품 요청", name = "resident-keepsake-apply-" + slotId };
-                request.SetEnabled(mine && !facility.Ruined && ids.Count > 0); keepsakes.Add(request);
+                request.SetEnabled(mine && !facility.Ruined && ids.Count > 0); row.Add(request);
                 var cancel = new Button(() => ClearKeepsake(resident, slotId, true)) { text = "요청 취소", name = "resident-keepsake-cancel-" + slotId };
-                cancel.SetEnabled(state.Requester == resident && state.Pending); keepsakes.Add(cancel);
+                cancel.SetEnabled(state.Requester == resident && state.Pending); row.Add(cancel);
                 var remove = new Button(() => ClearKeepsake(resident, slotId, false)) { text = "소품 제거", name = "resident-keepsake-remove-" + slotId };
-                remove.SetEnabled(state.Requester == resident && state.AppliedItem != null); keepsakes.Add(remove);
+                remove.SetEnabled(state.Requester == resident && state.AppliedItem != null); row.Add(remove);
             }
+            if (keepsakes.childCount == 0) return;
+            keepsakeHeader.style.display = DisplayStyle.Flex;
+            keepsakePager.style.display = keepsakes.childCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            ShowSlot(System.Math.Min(slotIndex, keepsakes.childCount - 1));
+        }
+
+        private void ShowSlot(int index)
+        {
+            if (index < 0 || index >= keepsakes.childCount) return;
+            slotIndex = index;
+            for (int i = 0; i < keepsakes.childCount; i++)
+                keepsakes[i].style.display = i == index ? DisplayStyle.Flex : DisplayStyle.None;
+            keepsakeTitle.text = (string)keepsakes[index].userData;
+            keepsakePage.text = $"{index + 1}/{keepsakes.childCount}";
+            previousSlot.SetEnabled(index > 0);
+            nextSlot.SetEnabled(index + 1 < keepsakes.childCount);
+            SetKeepsakeMessage("");
+        }
+
+        private void SetKeepsakeMessage(string message)
+        {
+            keepsakeMessage.text = message;
+            keepsakeMessage.style.display = string.IsNullOrEmpty(message) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         private void ClearKeepsake(string resident, string slot, bool pendingOnly)
         {
             if (world != host.World || selected != resident) return;
-            keepsakeMessage.text = world.TryClearPersonalBedsideItem(resident, slot, pendingOnly, out var reason) ? "" : reason;
+            SetKeepsakeMessage(world.TryClearPersonalBedsideItem(resident, slot, pendingOnly, out var reason) ? "" : reason);
         }
 
         private void RefreshRelationship(string resident, bool changed)
@@ -168,6 +215,7 @@ namespace DungeonStory.World.Presentation
                 otherResident.SetEnabled(others.Count != 0);
             }
             string other = otherResident.value;
+            relationshipHistory.style.display = string.IsNullOrEmpty(other) ? DisplayStyle.None : DisplayStyle.Flex;
             if (string.IsNullOrEmpty(other))
             {
                 displayedRelationship = null;
@@ -211,6 +259,9 @@ namespace DungeonStory.World.Presentation
 
         internal void Unbind()
         {
+            keepsakeHeader.RemoveFromHierarchy();
+            keepsakes.RemoveFromHierarchy();
+            keepsakeMessage.RemoveFromHierarchy();
             choice.formatListItemCallback = null;
             choice.formatSelectedValueCallback = null;
             otherResident.formatListItemCallback = otherResident.formatSelectedValueCallback = null;

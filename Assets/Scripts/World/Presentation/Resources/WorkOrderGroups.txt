@@ -1,0 +1,22 @@
+gather source:grass 풀·갈대
+gather surface:berry-bush 열매
+gather surface:herb 약초
+gather surface:mushroom 버섯
+gather source:wild-cave-mushroom 동굴 버섯
+gather surface:grain 곡식
+gather surface:hive 꿀
+gather stone 돌
+gather harvest:ancient-core-fragment 암반 핵 파편
+gather harvest:loose-iron-ore 철광석 노두
+log wood 나무
+log surface:fallen-log 쓰러진 나무
+clear surface:sapling 묘목
+clear surface:stump 그루터기
+clear surface:bare-bush 덤불
+hunt surface:deer 사슴
+hunt surface:rabbit 토끼
+hunt surface:boar 멧돼지
+hunt surface:river-fish 물고기
+survey surface:old-camp 야영지
+survey surface:hollow 작은 굴
+survey surface:ruins 폐허

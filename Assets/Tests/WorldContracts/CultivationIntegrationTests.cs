@@ -240,5 +240,113 @@ namespace DungeonStory.Tests.WorldContracts
             }
             finally { foreach (var copy in copies) Object.DestroyImmediate(copy); copies.Clear(); }
         }
+
+        [Test]
+        public void OutdoorRainWatersOpenSkyPlotWhileRoofedPlotRemainsDry()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>(Folder + "WorldCatalog.asset");
+            var cells = new CellData[12 * 5];
+            for (int y = 0; y < 5; y++)
+                for (int x = 0; x < 12; x++)
+                    cells[y * 12 + x] = new CellData(TerrainKind.Ground, y == 0 ? CellArea.Blocked : CellArea.Exterior,
+                        isNaturalTerrain: y == 0);
+            var world = catalog.CreateWorld(12, 5, new CellData(TerrainKind.Ground, CellArea.Exterior),
+                null, Array.Empty<BuilderProfileSO>(), cells,
+                new NaturalEnvironmentSetup(
+                    new DungeonStory.World.Liquids.LiquidDefinition("water", 100, 50, 0.1),
+                    Array.Empty<DungeonStory.World.Liquids.LiquidCellVolume>(),
+                    Array.Empty<DungeonStory.World.ResourceSites.ResourceSiteDefinition>(),
+                    Array.Empty<DungeonStory.World.ResourceSites.ResourceSitePlacement>()));
+            var edges = new List<BoundaryEdit>();
+            // Build a solid roof at y=3 over x=6..10 so the right planter is sheltered from rain.
+            for (int x = 6; x <= 10; x++) edges.Add(new BoundaryEdit(new BoundaryCoord(x, 3, BoundaryAxis.Horizontal), new CellBoundary(BoundaryKind.Roof)));
+            Assert.That(world.TryChangeBoundaries(edges.ToArray(), out _, out var boundaryFailure), Is.True, boundaryFailure.ToString());
+            // Place two soil planters on ground level y=1: open-sky (x=1..3) and roofed (x=7..9).
+            Assert.That(world.Facilities.TryPlaceForSetup("open-farm", "soil-planter", new CellCoord(1, 1), 0, out var reason), Is.True, reason);
+            Assert.That(world.Facilities.TryPlaceForSetup("roofed-farm", "soil-planter", new CellCoord(7, 1), 0, out reason), Is.True, reason);
+            Assert.That(world.Crops.TrySelectCrop("open-farm", "slot-1", "sun-grain", out reason), Is.True, reason);
+            Assert.That(world.Crops.TrySelectCrop("roofed-farm", "slot-1", "sun-grain", out reason), Is.True, reason);
+            Assert.That(world.Construction.Workforce.TryAdd("farmer", new CellCoord(5, 1), 8), Is.True);
+            Assert.That(world.Residents.TryEnroll("farmer"), Is.True);
+            Assert.That(world.Residents.TrySetWorkPriority("farmer", ResidentWorkKinds.Cultivation, 1), Is.True);
+
+            // Advance until both slots are sown (no water supplied so both enter CultivationJob.Water at Moisture == 0).
+            var clearEnv = new EnvironmentStepInputs(22, 80);
+            for (int i = 0; i < 600; i++)
+            {
+                world.Tick(0.1, clearEnv);
+                world.Crops.TryRead("open-farm", "slot-1", out var a);
+                world.Crops.TryRead("roofed-farm", "slot-1", out var b);
+                if (a.GrowingCrop == "sun-grain" && b.GrowingCrop == "sun-grain") break;
+            }
+            Assert.That(world.Crops.TryRead("open-farm", "slot-1", out var openBefore), Is.True);
+            Assert.That(world.Crops.TryRead("roofed-farm", "slot-1", out var roofBefore), Is.True);
+            Assert.That(openBefore.GrowingCrop, Is.EqualTo("sun-grain"));
+            Assert.That(roofBefore.GrowingCrop, Is.EqualTo("sun-grain"));
+            Assert.That(openBefore.Job, Is.EqualTo(CultivationJob.Water));
+            Assert.That(roofBefore.Job, Is.EqualTo(CultivationJob.Water));
+            Assert.That(openBefore.Moisture, Is.Zero);
+            Assert.That(roofBefore.Moisture, Is.Zero);
+
+            // Configure deterministic rainy weather + surface precipitation via the public scene-reload save contract.
+            var save = GridWorldPersistence.CaptureForSceneReload(world);
+            save.calendar = new DungeonStory.World.Calendar.CalendarCheckpoint
+            {
+                enabled = true,
+                elapsedSeconds = 0,
+                secondsPerDay = 600,
+                startHour = 12,
+                dailyTemperatureSwing = 2,
+                nightLight = 18,
+                dayLight = 94,
+                seasons = new[]
+                {
+                    new DungeonStory.World.Calendar.SavedCalendarSeason
+                    { id = "summer", name = "여름", days = 30, temperature = 18, daylightHours = 14 }
+                }
+            };
+            var rainProfile = new WeatherDefinition(
+                seed: 7,
+                clearWeather: new WeatherEventDefinition("weather:clear", "맑음", WeatherKind.Clear),
+                choices: new[]
+                {
+                    new WeatherWeightedChoice(
+                        new WeatherEventDefinition("weather:rain", "비", WeatherKind.Rain, lightMultiplier: 0.7f, temperatureOffset: -2f),
+                        new WeatherEventDefinition("weather:snow", "눈", WeatherKind.Snow, lightMultiplier: 0.8f, temperatureOffset: -4f),
+                        1.0)
+                },
+                cycleMinutes: 1440,
+                minimumPrecipitationMinutes: 1400,
+                maximumPrecipitationMinutes: 1400,
+                transitionMinutes: 1,
+                precipitationProbability: 1.0f,
+                minimumIntensity: 1.0f,
+                maximumIntensity: 1.0f,
+                snowTemperature: 0f);
+            save.weather = SavedWeatherProfile.Capture(rainProfile);
+            save.naturalEnvironment.hasPrecipitation = true;
+            save.naturalEnvironment.precipitationFluid = "water";
+            save.naturalEnvironment.rainUnitsPerSecond = 0.05;
+            save.naturalEnvironment.snowUnitsPerSecond = 0.05;
+            save.naturalEnvironment.naturalDrainageUnitsPerSecond = 0.08;
+            save.naturalEnvironment.meltTemperature = 0f;
+            save.naturalEnvironment.meltUnitsPerSecond = 0.1;
+            save.naturalEnvironment.snowThicknessRatio = 4.5f;
+            save.naturalEnvironment.precipitation = "{\"version\":2,\"width\":12,\"height\":5,\"overflow\":0,\"cells\":[]}";
+
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out var rainyWorld, out reason), Is.True, reason);
+            // Advance 120s? No, calendar start minute 0 is already past transition after 1 minute; tick 15s into full rain.
+            rainyWorld.Tick(10, clearEnv);
+            Assert.That(rainyWorld.Weather.Kind, Is.EqualTo(WeatherKind.Rain));
+            Assert.That(rainyWorld.Weather.PrecipitationIntensity, Is.GreaterThan(0.5f));
+            for (int i = 0; i < 20; i++) rainyWorld.Tick(1, clearEnv);
+
+            Assert.That(rainyWorld.Crops.TryRead("open-farm", "slot-1", out var openAfter), Is.True);
+            Assert.That(rainyWorld.Crops.TryRead("roofed-farm", "slot-1", out var roofAfter), Is.True);
+            Assert.That(openAfter.Moisture, Is.GreaterThan(0.35), "Open-sky plot must gain moisture during rain.");
+            Assert.That(openAfter.Job, Is.EqualTo(CultivationJob.None), "Open-sky plot watering job must clear once rain raises moisture above threshold.");
+            Assert.That(roofAfter.Moisture, Is.Zero, "Roofed plot must not receive outdoor rain.");
+            Assert.That(roofAfter.Job, Is.EqualTo(CultivationJob.Water));
+        }
     }
 }

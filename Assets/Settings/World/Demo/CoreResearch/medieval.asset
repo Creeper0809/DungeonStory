@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab686dc0f8904973b04b954b1ea8a0bb, type: 3}
+  m_Name: medieval
+  m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
+  id: research:core-medieval
+  label: "\uB358\uC804\uC11D Lv.3 \uC5C5\uADF8\uB808\uC774\uB4DC"
+  requiredWork: 30
+  prerequisites:
+  - {fileID: 11400000, guid: 10541f649c6375840b86fed2300a330b, type: 2}
+  - {fileID: 11400000, guid: 3529d17b23e479b409feeefe05835d72, type: 2}
+  unlockedFacilities: []
+  unlockedRecipes: []
+  samples:
+  - item: {fileID: 11400000, guid: 9de81201698d1c341a668ce47ed05f91, type: 2}
+    units: 8
+  legacyPrerequisites:
+  - {fileID: 11400000, guid: 10541f649c6375840b86fed2300a330b, type: 2}
+  legacySamples:
+  - item: {fileID: 11400000, guid: 9de81201698d1c341a668ce47ed05f91, type: 2}
+    units: 8
+  legacyRequiredWork: 120
+  stationTags:
+  - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
+  materialSubmission: 1
+  sample: {fileID: 0}
+  sampleCount: 1

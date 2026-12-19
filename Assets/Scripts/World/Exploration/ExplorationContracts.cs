@@ -131,6 +131,7 @@ namespace DungeonStory.World.Exploration
         public SavedExploredBoundary[] boundaries = Array.Empty<SavedExploredBoundary>();
         public SavedSurveyOrder[] surveys = Array.Empty<SavedSurveyOrder>();
         public int detailVersion;
+        public int liquidDiscoveryVersion;
         public SavedRememberedFacility[] facilities = Array.Empty<SavedRememberedFacility>();
         public long nextDiscoveryId = 1;
         public SavedDiscovery[] discoveries = Array.Empty<SavedDiscovery>();
@@ -164,6 +165,7 @@ namespace DungeonStory.World.Exploration
         public long id;
         public int kind, firstX, firstY;
         public bool read, dismissed, notificationSent;
+        public bool liquidNotificationEligible;
         public long[] mergedIds = Array.Empty<long>();
         public SavedSurveyCell[] cells = Array.Empty<SavedSurveyCell>();
     }

@@ -1,14 +1,14 @@
 {
   "artifact_kind": "dungeonstory-content-database",
   "generator": "tools/Documentation/generate_content_database.py",
-  "output_digest": "7f53f329715eb725da338adda6338ab7451de78c66dc26a067918ef0c3e3721e",
+  "output_digest": "339484a25dffa1104f8b9fa272359ebbc9a34a5990f12c7db775e19b7d93b9ab",
   "output_file_count": 491,
-  "output_files_manifest_sha256": "6687b190f0f09c3ba8c20718fd6cc1537532d179188024701bfe665114f90bbe",
+  "output_files_manifest_sha256": "d81df8011c85f0959b83f0e6186a9bcaa201ed93eed702b9baa3cf5ff9128501",
   "output_root": "docs_final/content-db",
   "schema_version": 1,
-  "source_digest": "31bab8452678e9a8165dce984f3d824c8e606068754fc2958d6a45c9ccb05712",
-  "source_file_count": 29915,
-  "source_files_manifest_sha256": "014e799ea1484c25fa5ec38e6bde3da0006e2f9320a0e3825d603fd0be952cc2",
+  "source_digest": "0c315008a18c4251d6f9cc18b3c895f1da12447555ec790bb348e1114cea612a",
+  "source_file_count": 30954,
+  "source_files_manifest_sha256": "4dbc3fadfc1d15b4573011ce010eb64b781eee9aa7fa2c20ccca5cf97a19585b",
   "source_specs": [
     {
       "name": "unity-authored-assets",
@@ -42,10 +42,10 @@
   ],
   "statistics": {
     "code_consumer_csv_count": 75,
-    "code_consumer_row_count": 1545,
+    "code_consumer_row_count": 1546,
     "content_csv_count": 75,
     "duplicate_typed_id_groups": 10,
-    "excluded_asset_type_count": 408,
+    "excluded_asset_type_count": 413,
     "field_csv_count": 75,
     "generated_from": "Assets/**/*.asset",
     "group_counts": {

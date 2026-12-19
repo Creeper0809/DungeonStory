@@ -65,3 +65,7 @@ TryReadGateSummary는 실제 전장의 전체/개방 개수를 반환한다. 성
 월드 저장106은 고정시간 원정 상태를 지원하지 않는다. 활동 중 원정은 실제 Region/Travelparty가 필요하고 은퇴한 travel 잔여값은 0이어야 한다. 지도 없는 로컬 시뮬레이션은 유효하며 원정 명령을 거절한다. 기존105 이하 파일은 후보를 만들기 전에 거절하고 원본을 유지한다.
 
 IRaidOriginSupply는 실제 배치되고 제압/교전 중이 아닌 출발지의 기존 depot에서 Inventory.TransferBatch를 준비하는 최소 출고 경계다. 원정 임무·전투 규칙을 바꾸지 않고 재고와 예약은 Inventory에 둔다. FortEconomyDefinition.InitialStock은 신규게임의 유한 실물 입력이며 기존 CreateDepot에서 입고한다. 복원에는 저장된 stock/lot를 사용하고 초기 보급을 다시 지급하지 않는다.
+
+IRaidOriginSupply.Available은 같은 출발지 가용성 검사와 기존 지연 초기화 경로를 사용해 depot.Inventory.Available만 읽는다. 운반·제작 예약과 사용 불가 물량을 제외하며 조회로 예약하거나 보급을 생성하지 않는다. 이미 구성한 주둔지·복원 재고를 재사용하고, 없는 지점·품목·depot과 제압/교전 중인 출발지는 0을 반환한다. Campaign은 이 조회를 계획 판단에 사용하되 실제 출발의 TryPrepare 예약·재검사를 유지한다.
+
+AvailableRations는 주둔대의 실제 식량 보관소에서 예약하지 않은 배급식만 조회한다. 출정 여력을 비교할 때 사용하며 휴대 보급품의 출고 창고나 출고 규칙은 변경하지 않는다.

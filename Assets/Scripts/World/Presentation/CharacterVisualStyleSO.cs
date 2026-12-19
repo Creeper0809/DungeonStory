@@ -45,6 +45,24 @@ namespace DungeonStory.World.Presentation
             [SerializeField, HideInInspector] internal Texture2D headMask, backMask, bodyMask;
             [SerializeField, HideInInspector] internal bool headAlpha, backAlpha, bodyAlpha;
         }
+        public enum AppendageKind : byte
+        {
+            None = 0,
+            Tail = 1,
+            FarEar = 2,
+            NearEar = 3,
+        }
+        [Serializable] private sealed class Appendage
+        {
+            [SerializeField] internal AppendageKind kind = AppendageKind.Tail;
+            [SerializeField] internal Texture2D rgba, data, effects;
+            [SerializeField] internal CharacterOcclusionGroupSO occlusionGroup;
+            [SerializeField] internal BodySlotSO requiredSlot;
+            [SerializeField, Tooltip("Attachment pivot in 128x128 top-left source pixel coordinates.")]
+            internal Vector2 pivotPixel;
+            [SerializeField, Tooltip("Render behind the body (e.g., tail) instead of in front of the head (e.g., ears).")]
+            internal bool behindBody = true;
+        }
         [Serializable] private sealed class Region
         {
             [SerializeField] internal BodySlotSO slot;
@@ -70,6 +88,7 @@ namespace DungeonStory.World.Presentation
         [SerializeField, Range(0,64), Tooltip("Mouth contact offset toward the facing direction, in native body pixels.")]
         private float mouthForwardPixels = 14;
         [SerializeField] private Layer[] body = Array.Empty<Layer>();
+        [SerializeField] private Appendage[] appendages = Array.Empty<Appendage>();
         [SerializeField] private Outfit[] outfits = Array.Empty<Outfit>();
         [SerializeField] private Region[] missingRegions = Array.Empty<Region>();
         private CompiledStyle compiled;
@@ -188,6 +207,68 @@ namespace DungeonStory.World.Presentation
                     }
                 }
             }
+            internal readonly struct AppendageSpec
+            {
+                internal readonly AppendageKind Kind;
+                internal readonly RectInt Bounds; // Unity bottom-left pixel rect within 128x128 tile
+                internal readonly Vector2 PivotPixel; // Top-left source pixel coordinates
+                internal readonly bool BehindBody;
+                internal readonly uint RequiredRegion;
+                internal AppendageSpec(AppendageKind kind, RectInt bounds, Vector2 pivotPixel, bool behindBody, uint requiredRegion)
+                { Kind = kind; Bounds = bounds; PivotPixel = pivotPixel; BehindBody = behindBody; RequiredRegion = requiredRegion; }
+            }
+            private sealed class CompiledAppendage
+            {
+                internal readonly AppendageKind Kind;
+                internal readonly Pixels Pixels;
+                internal readonly RectInt Bounds;
+                internal readonly Vector2 PivotPixel;
+                internal readonly bool BehindBody;
+                internal CompiledAppendage(Appendage source, Dictionary<CharacterOcclusionGroupSO, int> groups)
+                {
+                    if (source == null || source.kind == AppendageKind.None || !source.rgba || !source.data)
+                        throw new ArgumentException("Incomplete character appendage.");
+                    if (!float.IsFinite(source.pivotPixel.x) || !float.IsFinite(source.pivotPixel.y) ||
+                        source.pivotPixel.x < 0 || source.pivotPixel.x > 128 || source.pivotPixel.y < 0 || source.pivotPixel.y > 128)
+                        throw new ArgumentException("Appendage pivot outside 128x128 canvas.");
+                    Kind = source.kind;
+                    PivotPixel = source.pivotPixel;
+                    BehindBody = source.behindBody;
+                    var layer = new Layer
+                    {
+                        rgba = source.rgba,
+                        data = source.data,
+                        effects = source.effects,
+                        occlusionGroup = source.occlusionGroup,
+                        requiredSlot = source.requiredSlot,
+                        stage = source.behindBody ? 0 : 10,
+                        keepShapeWhenOtherPartsMissing = true,
+                    };
+                    Pixels = new Pixels(layer, groups, true);
+                    int minX = 128, minY = 128, maxX = -1, maxY = -1;
+                    for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++)
+                        if (Pixels.Color[y * 128 + x].a > 0)
+                        {
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y < minY) minY = y;
+                            if (y > maxY) maxY = y;
+                        }
+                    if (maxX < minX) Bounds = new RectInt(0, 0, 0, 0);
+                    else
+                    {
+                        int x0 = Math.Max(0, minX - 1), y0 = Math.Max(0, minY - 1);
+                        int x1 = Math.Min(127, maxX + 1), y1 = Math.Min(127, maxY + 1);
+                        Bounds = new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+                    }
+                }
+            }
+            internal int AppendageCount => compiledAppendages.Length;
+            internal AppendageSpec GetAppendage(int index)
+            {
+                var item = compiledAppendages[index];
+                return new AppendageSpec(item.Kind, item.Bounds, item.PivotPixel, item.BehindBody, item.Pixels.RequiredRegion);
+            }
             internal CharacterWetnessSO Wetness { get; }
             internal CharacterDigestionStyleSO.Definition Digestion { get; }
             internal string Key { get; }
@@ -204,6 +285,7 @@ namespace DungeonStory.World.Presentation
             private readonly float liquidStrength, liquidFlowSpeed, liquidBubbles;
             private static readonly Color32[] EmptyLiquid = new Color32[128 * 128];
             private readonly Pixels[] body;
+            private readonly CompiledAppendage[] compiledAppendages;
             private readonly int[] stages;
             private readonly Dictionary<string, Wardrobe> outfits = new(StringComparer.Ordinal);
             private readonly string[] regions;
@@ -237,7 +319,16 @@ namespace DungeonStory.World.Presentation
                     if (layer.occlusionGroup && !groups.ContainsKey(layer.occlusionGroup))
                         groups.Add(layer.occlusionGroup, groups.Count);
                 }
+                if (source.appendages != null)
+                {
+                    foreach (var app in source.appendages)
+                        if (app != null && app.occlusionGroup && !groups.ContainsKey(app.occlusionGroup))
+                            groups.Add(app.occlusionGroup, groups.Count);
+                }
                 body = Array.ConvertAll(source.body, layer => new Pixels(layer, groups, true));
+                compiledAppendages = source.appendages == null || source.appendages.Length == 0
+                    ? Array.Empty<CompiledAppendage>()
+                    : Array.ConvertAll(source.appendages, app => new CompiledAppendage(app, groups));
                 bool hasLiquid = false;
                 foreach (var layer in body) hasLiquid |= layer.HasVisibleLiquid();
                 if (liquidStrength > 0 && !hasLiquid)
@@ -301,6 +392,7 @@ namespace DungeonStory.World.Presentation
                     }
                 }
                 foreach (var layer in body) layer.BindRegions(regions);
+                foreach (var app in compiledAppendages) app.Pixels.BindRegions(regions);
                 foreach (var outfit in outfits.Values) foreach (var layer in outfit.Layers) layer.BindRegions(regions);
             }
             internal uint Missing(string actor, Func<string, string, bool> present)
@@ -370,6 +462,66 @@ namespace DungeonStory.World.Presentation
                     }
                 }
             }
+            internal Color32[] ComposeAppendages(IReadOnlyList<EquippedItemView> equipped, CharacterDyes dyes, uint missing, out Color32[] surface, out Color32[] liquid, bool wetVariant = false)
+            {
+                var result = new Color32[128 * 128];
+                var response = new Color32[result.Length];
+                liquid = EmptyLiquid;
+                var wear = new List<Wardrobe>(equipped.Count);
+                foreach (var item in equipped) wear.Add(RequireOutfit(item.Definition.Id));
+                foreach (var app in compiledAppendages)
+                {
+                    var layer = app.Pixels;
+                    if ((layer.RequiredRegion & missing) != 0) continue;
+                    for (int i = 0; i < result.Length; i++)
+                    {
+                        var pixel = layer.Color[i];
+                        if (pixel.a == 0) continue;
+                        int alpha = Mathf.RoundToInt(pixel.a * bodyOpacity);
+                        if (layer.OcclusionGroup >= 0)
+                            foreach (var worn in wear)
+                            {
+                                byte[] mask = worn.OcclusionMasks[layer.OcclusionGroup];
+                                int covered = mask?[i] ?? 0;
+                                if (wetVariant && worn.Transmission > 0) covered = Mathf.RoundToInt(covered * (1 - worn.Transmission));
+                                alpha = alpha * (255 - covered) / 255;
+                            }
+                        if (alpha == 0) continue;
+                        var data = layer.Data[i];
+                        pixel = palette.Resolve(pixel, data, dyes);
+                        pixel.a = (byte)alpha;
+                        byte effects = layer.Effects?[i] ?? 0;
+                        int kind = (effects & FurSurface) != 0 ? 3 : 1;
+                        if (!wetVariant) response[i].a = Wetness ? (byte)Mathf.RoundToInt(Wetness.Highlights[kind - 1] * 255) : (byte)0;
+                        if (wetVariant && Wetness)
+                        {
+                            var tint = Wetness.Tint(kind);
+                            if (data.g != 2) pixel = Shade(pixel, tint.r, tint.g, tint.b);
+                            response[i].a = (byte)(kind == 3 ? 2 : 1);
+                        }
+                        var below = result[i];
+                        int a = alpha * 255 + below.a * (255 - alpha);
+                        if (a == 0) continue;
+                        response[i].b = (byte)(((data.g == 2 ? 255 : 0) * alpha * 255 +
+                            response[i].b * below.a * (255 - alpha) + a / 2) / a);
+                        result[i] = new Color32((byte)((pixel.r * alpha * 255 + below.r * below.a * (255 - alpha) + a / 2) / a),
+                            (byte)((pixel.g * alpha * 255 + below.g * below.a * (255 - alpha) + a / 2) / a),
+                            (byte)((pixel.b * alpha * 255 + below.b * below.a * (255 - alpha) + a / 2) / a), (byte)((a + 127) / 255));
+                    }
+                }
+                for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++)
+                {
+                    int i = y * 128 + x;
+                    int left = x > 0 && result[i - 1].a >= 128 ? 1 : 0;
+                    int right = x < 127 && result[i + 1].a >= 128 ? 1 : 0;
+                    int down = y > 0 && result[i - 128].a >= 128 ? 1 : 0;
+                    int up = y < 127 && result[i + 128].a >= 128 ? 1 : 0;
+                    response[i].r = (byte)((left - right + 1) * 127 + 1);
+                    response[i].g = (byte)((down - up + 1) * 127 + 1);
+                }
+                surface = response;
+                return result;
+            }
             internal Color32[] Compose(IReadOnlyList<EquippedItemView> equipped, CharacterDyes dyes, uint missing, out Color32[] surface, out Color32[] liquid, uint treated = 0, uint burden = 0, int residue = 0, uint bandaged = 0, uint splinted = 0, bool wetVariant = false)
             {
                 var result = new Color32[128 * 128];
@@ -378,22 +530,27 @@ namespace DungeonStory.World.Presentation
                 bool paintLiquid=liquidStrength>0 && !wetVariant;
                 var liquidPixels = paintLiquid ? new Color32[result.Length] : EmptyLiquid;
                 WetChannelCount(equipped);
-                var wear = new List<(Wardrobe pixels, int order, int sequence, int channel, bool clip, int damage)>(equipped.Count);
+                var wear = new List<(Wardrobe pixels, int order, int sequence, int channel, bool clip, int damage, byte[] damageMask)>(equipped.Count);
                 int channel = 3;
                 foreach (var item in equipped)
                 {
                     var layers = RequireOutfit(item.Definition.Id);
+                    int damage = CharacterAppearanceComposer.WearTier(item.Condition);
+                    byte[] damageMask = damage > 0
+                        ? CharacterGarmentDamage.BuildMask(layers.Coverage, layers.Layers.Length > 0 ? layers.Layers[0].Data : null,
+                            damage, item.Definition.Layer.Order, CharacterGarmentDamage.PatternVariant(item.Instance), out _)
+                        : null;
                     wear.Add((layers, item.Definition.Layer.Order, wear.Count, channel, layers.Clipping == Outfit.Clipping.FollowBody ||
-                        layers.Clipping == Outfit.Clipping.ByMount && !item.Definition.ExclusiveMounts, CharacterAppearanceComposer.WearTier(item.Condition)));
+                        layers.Clipping == Outfit.Clipping.ByMount && !item.Definition.ExclusiveMounts, damage, damageMask));
                     channel += layers.WetSurfaceKeys.Length;
                 }
                 wear.Sort((a, b) => a.order == b.order ? a.sequence.CompareTo(b.sequence) : a.order.CompareTo(b.order));
                 foreach (int stage in stages)
                 {
                     foreach (var layer in body)
-                        if (layer.Stage == stage) Paint(layer, true, true, 0, 0, 0);
+                        if (layer.Stage == stage) Paint(layer, true, true, 0, null, 0, 0);
                     foreach (var outfit in wear) foreach (var layer in outfit.pixels.Layers)
-                        if (layer.Stage == stage) Paint(layer, false, outfit.clip, outfit.damage, outfit.pixels.Transmission, outfit.channel + layer.WetSurfaceIndex);
+                        if (layer.Stage == stage) Paint(layer, false, outfit.clip, outfit.damage, outfit.damageMask, outfit.pixels.Transmission, outfit.channel + layer.WetSurfaceIndex);
                 }
                 // One source-pixel inner edge, computed only when appearance changes.
                 // Neighbours are bounded to this tile, never another actor's atlas slot.
@@ -418,7 +575,7 @@ namespace DungeonStory.World.Presentation
                 }
                 liquid=liquidPixels; surface = response;
                 return result;
-                void Paint(Pixels layer, bool baseLayer, bool clip, int damage, float transmission, int wetChannel)
+                void Paint(Pixels layer, bool baseLayer, bool clip, int damage, byte[] damageMask, float transmission, int wetChannel)
                 {
                     if ((layer.RequiredRegion & missing) != 0) return;
                     clip &= !layer.KeepShape;
@@ -426,11 +583,13 @@ namespace DungeonStory.World.Presentation
                     {
                         var pixel = layer.Color[i];
                         if (pixel.a == 0 || clip && (regionPixels[i] & missing) != 0) continue;
+                        if (!baseLayer && damageMask != null && damageMask[i] == CharacterGarmentDamage.Torn) continue;
                         int alpha = pixel.a * (255 - (layer.Mask?[i] ?? 0)) / 255;
                         if (baseLayer) alpha = Mathf.RoundToInt(alpha * bodyOpacity);
                         if (baseLayer)
                             foreach (var worn in wear)
                             {
+                                if (worn.damageMask != null && worn.damageMask[i] == CharacterGarmentDamage.Torn) continue;
                                 byte[] mask = layer.OcclusionGroup < 0 ? null : worn.pixels.OcclusionMasks[layer.OcclusionGroup];
                                 int covered=mask?[i]??0;
                                 if(wetVariant && worn.pixels.Transmission>0) covered=Mathf.RoundToInt(covered*(1-worn.pixels.Transmission));
@@ -438,15 +597,18 @@ namespace DungeonStory.World.Presentation
                             }
                         if (alpha == 0) continue;
                         var data = layer.Data[i];
-                        int row = data.g switch { 1 => dyes.Cloth, 2 => dyes.Metal, 3 => dyes.Leather, 4 => dyes.Hair, _ => -1 };
-                        pixel = palette.Resolve(pixel, data, row); pixel.a = (byte)alpha;
+                        pixel = palette.Resolve(pixel, data, dyes); pixel.a = (byte)alpha;
                         byte effects = layer.Effects?[i] ?? 0;
                         if(paintLiquid) liquidPixels[i]=baseLayer && (effects & LiquidEffect) != 0
                             ? new Color32((byte)(liquidStrength*255),0,(byte)(liquidFlowSpeed/4*255),(byte)(liquidBubbles*255)) : default;
                         int x = i % 128, y = i / 128;
-                        // Integer source pixels preserve palette-art edges and the authored region masks.
-                        if (!baseLayer && damage > 0 && (x * 7 + y * 11) % 23 < damage)
-                            pixel = Shade(pixel, .56f, .52f, .49f);
+                        // Native-pixel frayed/cracked tear rim (soft fold shadow + crisp frayed thread tips, zero dirty noise).
+                        if (!baseLayer && damageMask != null)
+                        {
+                            byte dm = damageMask[i];
+                            if (dm == CharacterGarmentDamage.RimShadow || dm == CharacterGarmentDamage.RimThread)
+                                pixel = CharacterGarmentDamage.ShadeRim(pixel, dm, data.g, x, y);
+                        }
                         if (!baseLayer && ((residue >> 2) & 3) > 0 && (x * 3 + y * 7) % 19 < ((residue >> 2) & 3) * 2)
                             pixel = Shade(pixel, .68f, .54f, .37f);
                         // Blood is a finite cosmetic stain from a newly observed injury event.
@@ -473,7 +635,8 @@ namespace DungeonStory.World.Presentation
                         if(wetVariant && Wetness)
                         {
                             var tint=Wetness.Tint(kind);
-                            float through=!baseLayer && data.g!=2 && data.g!=3 ? transmission*Wetness.WhiteFactor(pixel):0;
+                            // Keep wet pale fabric visibly clingy rather than overly hollow/transparent.
+                            float through=!baseLayer && data.g!=2 && data.g!=3 ? transmission*Wetness.WhiteFactor(pixel)*0.58f:0;
                             // Preserve the silhouette and dark seams. Actual lower clothing/body is already painted.
                             bool edge=x==0||x==127||y==0||y==127||layer.Color[i-1].a==0||layer.Color[i+1].a==0||layer.Color[i-128].a==0||layer.Color[i+128].a==0;
                             if(!edge && result[i].a>=128) alpha=Mathf.RoundToInt(alpha*(1-through));

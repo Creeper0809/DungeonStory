@@ -129,6 +129,11 @@ namespace DungeonStory.World.Cultivation
         internal void AdvanceGrowth(double seconds, ICultivationConditions conditions)
         {
             if (Crop == null) return;
+            double rainRate = conditions.ReadOutdoorRainUnitsPerSecond(Location.Origin, Crop.PipeWater);
+            if (!double.IsFinite(rainRate) || rainRate < 0)
+                throw new InvalidOperationException("Invalid outdoor rain watering rate at " + Location.Origin);
+            if (rainRate > 0)
+                Moisture = Math.Min(1, Moisture + rainRate * seconds * (Crop.WaterGain / Crop.WaterUnits));
             Moisture = Math.Max(0, Moisture - Crop.WaterLossPerSecond * seconds);
             var effect = Crop.EvaluateGrowth(Moisture, Location.Origin, conditions);
             double demand = effect.WaterLoss * seconds;

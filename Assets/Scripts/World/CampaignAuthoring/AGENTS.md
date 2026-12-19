@@ -48,3 +48,5 @@ FirstRaidSO는 준비 조건과 첫 습격의 시간·수량 제한을 불변 �
 RaidRosterSO는 병종 SO·정확한 인원·선택적 징집 프로필의 가변 목록을 작성한다. RaidStageSO는 편성과 등록된 실제 함락 거점·첫 습격 완료·최소 경계도 조건을 연결하며 RaidSourceSO의 순서로 우선순위를 정한다. CampaignAwarenessSO는 상한·실제 귀환 보고의 증가량·초당 감쇠를 정의하고 Scenario가 선택한다. 경계도 조건에 맞는 원장이 없으면 조립을 거절한다. 종류명·단계 번호로 실행 분기하지 않는다.
 
 RaiderSupplySO는 등록된 InvaderBlueprintSO·수량 WorldItemSO·인당 휴대 목표량을 작성하고 RaidSourceSO.supplies에서 불변 계획에 전달한다. CompileCampaign의 knownItem resolver로 실제 카탈로그 등록을 확인한다. FortEconomyProfileSO.initialStock은 원래 출발지의 유한 신규게임 재고를 작성한다.
+
+AutonomousRaidSO는 등록된 ScoutRaidObjectiveSO와 탐색·소문·정보 수명·판단 간격·귀환 유예·주도성의 불변 정책을 작성한다. 선택적 sourceRosters는 해당 CampaignScenarioSO에 등록된 RaidSourceSO와 RaidRosterSO의 관계이며 중복·외부 출발지·누락 참조를 거절한다. 컴파일할 때만 출발지 기본 편성을 대체하고 공유 RaidSourceSO·단계 편성·과거 발급 계획은 변경하지 않는다. 실제 탐색·판단·정보·편성 축소와 저장은 Campaign의 책임이다.

@@ -276,13 +276,6 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 .unity-base-dropdown__item:checked .unity-base-dropdown__checkmark { background-color: rgb(244, 201, 121); }
 .unity-base-dropdown__separator { height: 1px; margin: 2px 5px; background-color: rgb(59, 83, 90); }
 #production-settings { align-self: flex-start; padding: 4px 10px; background-color: rgb(33, 53, 58); }
-#research-settings {
-    align-self: flex-start; padding: 5px 10px;
-    background-color: rgb(33, 53, 58);
-    border-left-width: 3px; border-left-color: rgb(110, 194, 164);
-}
-#research-project > Label { min-width: 0; margin-right: 6px; }
-#research-queue { color: rgb(176, 213, 205); }
 #facility-definition { -unity-font: url("/Assets/Font/Maplestory Light.ttf"); }
 #production-recipe { margin-right: 12px; }
 #production-recipe-choice > Label { min-width: 0; margin-right: 6px; }
@@ -603,3 +596,283 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 #door-residents .unity-toggle:checked .unity-toggle__input { background-color: rgb(57, 66, 47); }
 #door-residents .unity-toggle__text { flex-grow: 1; }
 
+/* === Warm Slate & Brass 9-Slice Pixel Theme (Option A, base32 anchored) === */
+.toolbar {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_rivet.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    color: rgb(236, 232, 222);
+}
+.preservation-notice {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_inset.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(114, 52, 42, 0.35);
+    border-width: 0;
+    border-radius: 0;
+    color: rgb(247, 215, 137);
+}
+Button {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(236, 232, 222);
+    border-width: 0;
+    border-radius: 0;
+}
+Button:hover {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_hover.png");
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(253, 243, 237);
+}
+Button:focus {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_hover.png");
+    background-color: rgba(0, 0, 0, 0);
+}
+Button:active, Button.chosen {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_active.png");
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(247, 215, 137);
+}
+.toolbar .unity-base-field__input,
+#quest-panel .unity-base-field__input,
+#production-refill-controls .unity-base-field__input,
+#equipment-panel .unity-base-field__input,
+#equipment-policy-panel .unity-base-field__input,
+#work-search,
+#work-bulk-kind,
+#work-bulk-priority {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_inset.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(236, 232, 222);
+    border-width: 0;
+    border-radius: 0;
+    padding: 4px 7px;
+}
+.toolbar .unity-toggle__input,
+.toolbar .unity-foldout__toggle > .unity-base-field__input,
+#quest-panel .unity-toggle__input,
+#equipment-panel .unity-toggle__input,
+#equipment-policy-panel .unity-toggle__input,
+#door-residents .unity-toggle__input {
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    padding: 0;
+}
+#door-residents .unity-toggle:checked .unity-toggle__input {
+    background-color: rgba(163, 128, 72, 0.25);
+}
+.facility-controls,
+#game-menu > .unity-foldout__content,
+#quest-panel,
+#trade-card,
+.work-board,
+.campaign-header,
+.campaign-dock,
+#equipment-panel,
+.unity-base-dropdown__container-outer {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_rivet.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    color: rgb(236, 232, 222);
+}
+.selection-summary,
+.hud-title,
+.trade-title,
+.campaign-title,
+.campaign-map-title,
+.campaign-subtitle,
+.work-title,
+#equipment-title {
+    color: rgb(247, 215, 137);
+}
+#health-figure,
+#equipment-figure,
+#equipment-current,
+#work-board-list,
+.trade-column,
+.trade-banner,
+#production-settings,
+#buffet-plan {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_inset.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+}
+#buffet-plan { border-left-width: 2px; border-left-color: rgb(146, 179, 98); }
+.trade-title-rule { background-color: rgb(163, 128, 72); }
+.trade-wallet { border-left-color: rgb(91, 86, 86); }
+.trade-grand-total { border-top-color: rgb(91, 86, 86); }
+.trade-progress-track {
+    height: 6px;
+    padding: 1px;
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_inset.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 0;
+}
+#trade-progress-fill {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_bar_green.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+}
+#trade-order,
+#work-apply,
+#facility-buffet-apply,
+#equipment-panel #equipment-equip,
+.campaign-window .campaign-primary,
+#equipment-policy-panel Button.campaign-primary {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_primary.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(253, 243, 237);
+}
+#trade-order:hover,
+#work-apply:hover,
+#facility-buffet-apply:hover,
+#equipment-panel #equipment-equip:hover,
+.campaign-window .campaign-primary:hover,
+#equipment-policy-panel Button.campaign-primary:hover {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_hover.png");
+    color: rgb(253, 243, 237);
+}
+.campaign-window .campaign-retreat {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_danger.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(253, 243, 237);
+}
+.campaign-window .selected,
+.campaign-window .campaign-node.selected,
+.work-board .mode-active,
+.hud-primary-group .speed-active,
+.toolbar.map-tools-open #map-tools-toggle {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_active.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(247, 215, 137);
+}
+#trade-panel > .unity-foldout__toggle {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button.png");
+    -unity-slice-scale: 1px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    color: rgb(247, 215, 137);
+}
+#trade-panel > .unity-foldout__toggle:hover {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_hover.png");
+    background-color: rgba(0, 0, 0, 0);
+}
+.work-board-layer { background-color: rgba(16, 15, 18, 0.74); }
+.work-head {
+    background-color: rgb(58, 55, 59);
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(163, 128, 72);
+    color: rgb(247, 215, 137);
+}
+.work-row { border-bottom-color: rgb(47, 44, 48); }
+.work-row.striped { background-color: rgba(61, 58, 62, 0.38); }
+.work-row.marked { background-color: rgba(163, 128, 72, 0.24); }
+.work-count, .work-selected { color: rgb(227, 173, 96); }
+.work-guide { color: rgb(186, 186, 182); }
+.work-check .unity-toggle__checkmark,
+#cultivation-settings .unity-toggle__checkmark,
+#equipment-policy-panel .unity-toggle__checkmark,
+#door-residents .unity-toggle__checkmark {
+    border-color: rgb(148, 144, 140);
+    background-color: rgb(28, 26, 30);
+}
+.marked .unity-toggle__checkmark,
+#cultivation-settings .unity-toggle:checked .unity-toggle__checkmark,
+#equipment-policy-panel .unity-toggle:checked .unity-toggle__checkmark,
+#door-residents .unity-toggle:checked .unity-toggle__checkmark {
+    background-color: rgb(146, 179, 98);
+    border-color: rgb(247, 215, 137);
+}
+#equipment-header { border-bottom-color: rgb(108, 92, 66); }
+#equipment-policy-panel .equipment-policy-row {
+    background-color: rgb(43, 41, 45);
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(28, 26, 30);
+    border-radius: 0;
+}
+.unity-base-dropdown__item:hover,
+.unity-base-dropdown__item:focus {
+    background-color: rgb(74, 71, 75);
+}
+.unity-base-dropdown__separator { background-color: rgb(88, 84, 86); }
+#health-parts .unity-scroller--vertical,
+#trade-scroll .unity-scroller--vertical,
+#work-board-list .unity-scroller--vertical,
+#equipment-scroll .unity-scroller--vertical {
+    background-color: rgb(26, 24, 28);
+}
+#health-parts .unity-scroller--vertical .unity-base-slider__dragger,
+#trade-scroll .unity-scroller--vertical .unity-base-slider__dragger,
+#work-board-list .unity-scroller--vertical .unity-base-slider__dragger,
+#equipment-scroll .unity-scroller--vertical .unity-base-slider__dragger,
+.campaign-layer .unity-base-slider__dragger {
+    background-color: rgb(148, 126, 86);
+    border-radius: 0;
+}
+
+/* Preserve flat/row/cell buttons without opaque 9-slice button chrome */
+#health-parts .health-part-row,
+#equipment-panel .equipment-item-select,
+#equipment-panel.embedded-equipment .equipment-item-select,
+.work-board .work-cell {
+    background-image: none;
+}
+#health-parts .health-part-row:hover { background-color: rgba(114, 108, 100, 0.25); }
+#health-parts .health-selected { background-color: rgba(163, 128, 72, 0.34); }
+#equipment-panel .equipment-slot,
+#equipment-panel.embedded-equipment .equipment-slot {
+    background-image: none;
+    background-color: rgb(43, 41, 45);
+    border-width: 1px;
+    border-color: rgb(105, 101, 99);
+    color: rgb(236, 232, 222);
+}
+#equipment-panel .equipment-slot:hover,
+#equipment-panel.embedded-equipment .equipment-slot:hover {
+    background-image: none;
+    background-color: rgb(65, 62, 66);
+    border-color: rgb(198, 157, 94);
+}
+#equipment-panel .equipment-slot.equipment-selected,
+#equipment-panel.embedded-equipment .equipment-slot.equipment-selected {
+    background-image: none;
+    background-color: rgb(88, 72, 46);
+    border-color: rgb(247, 215, 137);
+    color: rgb(253, 243, 237);
+}
+#equipment-panel .equipment-item-select:hover,
+#equipment-panel.embedded-equipment .equipment-item-select:hover {
+    background-image: none;
+    background-color: rgba(163, 128, 72, 0.16);
+}
+.work-board .work-cell {
+    border-width: 1px;
+    border-color: rgb(74, 71, 74);
+    border-radius: 0;
+}
+.work-board .work-cell:hover {
+    background-image: none;
+    border-color: rgb(247, 215, 137);
+}
+.work-board .work-cell:active { background-image: none; }
+.work-cell.rank-one { background-color: rgb(60, 96, 62); color: rgb(230, 248, 216); }
+.work-cell.rank-two { background-color: rgb(56, 78, 96); color: rgb(214, 235, 248); }
+.work-cell.rank-three { background-color: rgb(66, 63, 78); color: rgb(224, 222, 236); }
+.work-cell.rank-four, .work-cell.rank-off { background-color: rgb(42, 41, 46); color: rgb(168, 168, 170); }
+.work-cell.slot-anything { background-color: rgb(56, 60, 68); color: rgb(236, 232, 222); }
+.work-cell.slot-work { background-color: rgb(132, 95, 42); color: rgb(253, 243, 224); }
+.work-cell.slot-leisure { background-color: rgb(54, 102, 72); color: rgb(224, 248, 226); }
+.work-cell.slot-sleep { background-color: rgb(68, 66, 114); color: rgb(232, 228, 252); }

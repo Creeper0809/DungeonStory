@@ -20,6 +20,14 @@ namespace DungeonStory.World.Presentation
             [SerializeField, Min(1)] private float pixelsPerCell = 64;
             [SerializeField] private Vector2 floorPixel;
             [SerializeField] private Vector2 mountOffset;
+            [SerializeField, Tooltip("Optional Z depth offset for backwall finishes and wall fixtures.")] private float depthOffset;
+            internal float DepthOffset => depthOffset;
+            [SerializeField, Tooltip("Optional transparent window opening in source pixels (x, y from bottom-left, width, height) that cuts through indoor wallpaper.")]
+            private Rect wallCutoutPixels;
+            internal Rect WallCutoutPixels => wallCutoutPixels;
+            [SerializeField, Tooltip("Round the top of wallCutoutPixels into a semicircle arch.")]
+            private bool wallCutoutArch;
+            internal bool WallCutoutArch => wallCutoutArch;
             [SerializeField, Tooltip("Place floor-standing artwork on the same visible walking surface as its users.")] private bool alignToWalkSurface;
             internal bool AlignToWalkSurface => alignToWalkSurface;
             [SerializeField, Tooltip("Crop root position relative to each cultivation slot, in cells.")]
@@ -29,6 +37,18 @@ namespace DungeonStory.World.Presentation
             [SerializeField, Range(0,1)] private float contactShadowOpacity=.65f;
             [SerializeField] private ActivitySource activitySource;
             [SerializeField] private FacilityFlameStyleSO flame;
+            [SerializeField, Tooltip("Float cast from this fixture while its operator works on the bank.")]
+            private Sprite fishingFloat;
+            [SerializeField, Tooltip("Rod tip measured in source pixels from the bottom left of the body.")]
+            private Vector2 rodTipPixel;
+            [SerializeField, Tooltip("Catch shown on the line, facing right.")]
+            private Sprite hookedFish;
+            [SerializeField, Tooltip("Line attachment in pixels from the bottom left of the catch sprite.")]
+            private Vector2 mouthPixel;
+            internal Sprite HookedFish => hookedFish;
+            internal Vector2 MouthPixel => mouthPixel;
+            internal Sprite FishingFloat => fishingFloat;
+            internal Vector2 RodTip => (rodTipPixel - floorPixel) / pixelsPerCell;
             internal FacilityFlameStyleSO Flame=>flame;
             [SerializeField,Range(0,2)] private int activityLiftPixels;
             [SerializeField] private bool showSurfaceDetails = true;
@@ -85,6 +105,10 @@ namespace DungeonStory.World.Presentation
             internal void Validate()
             {
                 if(flame)flame.Validate();
+                if (fishingFloat && (!body || !new Rect(Vector2.zero, body.rect.size).Contains(rodTipPixel)))
+                    throw new InvalidOperationException("Fishing rod tip must be within the facility sprite.");
+                if (fishingFloat && (!hookedFish || !new Rect(Vector2.zero, hookedFish.rect.size).Contains(mouthPixel)))
+                    throw new InvalidOperationException($"Check the catch sprite and mouth attachment for {definition?.name}.");
                 if (!float.IsFinite(cropRootOffset.x) || !float.IsFinite(cropRootOffset.y))
                     throw new InvalidOperationException("Invalid crop root offset.");
                 var keys = new HashSet<string>(StringComparer.Ordinal);

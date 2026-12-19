@@ -48,7 +48,7 @@ namespace DungeonStory.World.Presentation
         private readonly WorldGrid grid;
         private readonly WorldSiteArtSO art;
         private readonly GameObject terrain;
-        private readonly Tilemap caves, caveEdges, caveFloors, naturalRock;
+        private readonly Tilemap caves, caveEdges, caveFloors, naturalRock, waterBanks;
         private readonly Material terrainMaterial, earthMaterial, floorMaterial;
         private readonly DungeonBuildingBoundaryView building;
         private readonly DungeonCaveTerrainView caveTerrain;
@@ -71,27 +71,33 @@ namespace DungeonStory.World.Presentation
         private readonly bool concealLocalTerrain;
         private int daylightLevel = -1;
         private DungeonPrecipitationView precipitation;
-        internal void ShowWeather(DungeonStory.World.Environment.WeatherReading weather, Camera camera, float speed, DungeonWaterView water = null)
+        private Color seasonSkyTint = Color.white;
+        internal void ShowWeather(DungeonStory.World.Environment.WeatherReading weather, Camera camera, float speed,
+            DungeonWaterView water = null, float simulatedSeconds = -1f, float snowCoverageOverride = -1f)
         {
             if (art.NativePixelsPerCell > 0 && camera != null)
             {
-                camera.backgroundColor = art.SkyColor * Color.Lerp(art.NightBackdropTint,Color.white,Mathf.Max(0,daylightLevel)*.01f);
+                camera.backgroundColor = art.SkyColor * Color.Lerp(art.NightBackdropTint, seasonSkyTint, Mathf.Max(0, daylightLevel) * .01f);
                 backdropCoverage?.Show(camera);
             }
-            backdropCoverage?.SetSnowCoverage(water?.BackdropSnowCoverage ?? 0);
-            precipitation.Show(weather, camera, speed, water);
+            float snowCov = snowCoverageOverride >= 0f ? snowCoverageOverride : (water?.BackdropSnowCoverage ?? 0);
+            backdropCoverage?.SetSnowCoverage(snowCov);
+            precipitation.Show(weather, camera, speed, water, simulatedSeconds);
         }
-        internal void ShowDaylight(float daylight)
+        internal void ShowDaylight(float daylight, Color? skyTint = null)
         {
+            var nextTint = skyTint ?? Color.white;
             int level = Mathf.RoundToInt(Mathf.Clamp01(daylight) * 100);
-            if (daylightLevel == level) return;
+            if (daylightLevel == level && seasonSkyTint == nextTint) return;
             daylightLevel = level;
-            var color = Color.Lerp(art.NightBackdropTint, Color.white, level * .01f);
+            seasonSkyTint = nextTint;
+            var color = Color.Lerp(art.NightBackdropTint, seasonSkyTint, level * .01f);
             foreach (var renderer in backdropRenderers) renderer.color = color;
             backdropCoverage?.SetTint(color);
             for (int i = 0; i < backdropMaterials.Count; i++)
             {
-                float depth = 1 - i / (float)Math.Max(1, art.BackdropCount - 1);
+                // Retain subtle minimum atmospheric separation (depth >= 0.30) on all backdrop layers behind the playable ground.
+                float depth = 1f - 0.70f * (i / (float)Math.Max(1, art.BackdropCount - 1));
                 float day = level * .01f;
                 backdropMaterials[i].SetVector("_Haze", new Vector4(
                     art.Atmosphere.DistantHaze * depth * day,
@@ -126,6 +132,8 @@ namespace DungeonStory.World.Presentation
                 caves = Map("Excavated earth", 0);
                 naturalRock = Map("Natural rock", 1);
                 naturalRock.GetComponent<TilemapRenderer>().sharedMaterial = earthMaterial;
+                waterBanks = Map("Water banks", 13);
+                waterBanks.GetComponent<TilemapRenderer>().sharedMaterial = earthMaterial;
                 earthBackdrop = Map("Outside earth", 1);
                 earthBackdrop.GetComponent<TilemapRenderer>().sharedMaterial = earthMaterial;
                 caveEdges = Map("Earth cut faces", 1);
@@ -134,7 +142,7 @@ namespace DungeonStory.World.Presentation
                 building = new DungeonBuildingBoundaryView(grid, art, tileWidth, tileHeight, Map, floorMaterial,
                     edge => precipitation?.InvalidateBoundary(edge));
                 caveTerrain = new DungeonCaveTerrainView(grid, art, liquid, tileWidth, tileHeight,
-                    caves, caveEdges, caveFloors, naturalRock);
+                    caves, caveEdges, caveFloors, naturalRock, waterBanks, scenerySeed);
                 float backdropPixelsPerCell = BuildBackdrop();
                 BuildSoil();
                 building.ReadBoundaries();
@@ -190,6 +198,10 @@ namespace DungeonStory.World.Presentation
                 caveTerrain.DrawCave(new CellCoord(cell.X + 1, cell.Y));
                 caveTerrain.DrawCave(new CellCoord(cell.X, cell.Y - 1));
                 caveTerrain.DrawCave(new CellCoord(cell.X, cell.Y + 1));
+                caveTerrain.DrawCave(new CellCoord(cell.X - 1, cell.Y - 1));
+                caveTerrain.DrawCave(new CellCoord(cell.X + 1, cell.Y - 1));
+                caveTerrain.DrawCave(new CellCoord(cell.X - 1, cell.Y + 1));
+                caveTerrain.DrawCave(new CellCoord(cell.X + 1, cell.Y + 1));
                 building.UpdateBoundary(new BoundaryCoord(cell.X, cell.Y, BoundaryAxis.Horizontal));
                 building.UpdateBoundary(new BoundaryCoord(cell.X, cell.Y + 1, BoundaryAxis.Horizontal));
                 building.UpdateBoundary(new BoundaryCoord(cell.X, cell.Y, BoundaryAxis.Vertical));
@@ -303,9 +315,16 @@ namespace DungeonStory.World.Presentation
                 // Surface geometry is shared with the surrounding landscape. Visibility still
                 // masks underground cells; hiding terrain must not replace the edge height.
                 var mapSurface=new int[grid.Width];
-                for(int x=0;x<grid.Width;x++)mapSurface[x]=LandscapeSurface(x);
+                var dryLand=new bool[grid.Width];
+                for(int x=0;x<grid.Width;x++)
+                {
+                    mapSurface[x]=LandscapeSurface(x);
+                    var surface=new CellCoord(x,mapSurface[x]);
+                    dryLand[x]=grid.TryGetCell(surface,out var cell) && cell.Area==CellArea.Exterior &&
+                        (liquid==null || liquid.DepthAt(surface)<=.08);
+                }
                 backdropCoverage = new BackdropCoverageView(background, art, backdropMaterials, tileWidth, tileHeight * TilesPerFloor,
-                    LandscapeHorizon(grid, art) * TilesPerFloor * tileHeight, grid.Width * tileWidth * .5f, scenerySeed, grid.Width,mapSurface);
+                    LandscapeHorizon(grid, art) * TilesPerFloor * tileHeight, grid.Width * tileWidth * .5f, scenerySeed, grid.Width,mapSurface,dryLand);
                 return art.NativePixelsPerCell;
             }
             float height = grid.Height * TilesPerFloor;
@@ -343,12 +362,15 @@ namespace DungeonStory.World.Presentation
         // An elevated map edge must not raise the entire forest and bury the lower dry ground.
         internal static int LandscapeHorizon(WorldGrid grid, WorldSiteArtSO art) =>
             Math.Min(LandscapeSurface(grid,art,0),LandscapeSurface(grid,art,grid.Width-1));
-        internal static int LandscapeSurface(WorldGrid grid, WorldSiteArtSO art, int x)
+        internal static int LandscapeSurface(WorldGrid grid, WorldSiteArtSO art, int x) =>
+            NaturalSurface(grid, x) ?? art.LandscapeSurfaceRow;
+
+        internal static int? NaturalSurface(WorldGrid grid, int x)
         {
             for (int y = grid.Height - 1; y >= 0; y--)
                 if (grid.TryGetCell(new CellCoord(x, y), out var cell) && cell.IsNaturalTerrain && cell.Area == CellArea.Blocked)
                     return y + 1;
-            return art.LandscapeSurfaceRow;
+            return null;
         }
 
         private Tilemap Map(string name, int order, int chunkCells = 64,

@@ -21,10 +21,13 @@ namespace DungeonStory.World.Editor
             public string id, species, sex, form, templateStyle, stylePath, speciesPath, speciesLabel, sourcePath;
             public float pivotX, pivotY;
             public Layer[] layers;
+            public Appendage[] appendages;
             public Outfit[] outfits;
         }
         [Serializable] private sealed class Layer
-        { public string rgbaPath, dataPath, group, slot, effects; public int stage; }
+        { public string rgbaPath, dataPath, group, slot, effects, wetSurface; public int stage; }
+        [Serializable] private sealed class Appendage
+        { public string kind, rgbaPath, dataPath, group, slot, effects; public float pivotX, pivotY; public bool behindBody; }
         [Serializable] private sealed class Outfit { public string equipmentPath; public int equipmentOrder; public Layer[] layers; }
 
         [MenuItem("DungeonStory/Art/Connect Current Species Artwork")]
@@ -41,6 +44,7 @@ namespace DungeonStory.World.Editor
                     throw new InvalidDataException("Missing/duplicate current species form: " + entry.id);
                 Require<CharacterVisualStyleSO>(entry.templateStyle);
                 foreach (var layer in entry.layers) Validate(layer);
+                foreach (var app in entry.appendages ?? Array.Empty<Appendage>()) ValidateAppendage(app);
                 foreach (var outfit in entry.outfits ?? Array.Empty<Outfit>())
                 { Require<EquipmentDefinitionSO>(outfit.equipmentPath); foreach (var layer in outfit.layers) Validate(layer); }
             }
@@ -104,6 +108,7 @@ namespace DungeonStory.World.Editor
                 data.FindProperty("form").stringValue = entry.form;
                 data.FindProperty("pivot").vector2Value = new Vector2(entry.pivotX, entry.pivotY);
                 SetLayers(data.FindProperty("body"), entry.layers, entry.species);
+                SetAppendages(data.FindProperty("appendages"), entry.appendages, entry.species);
                 var outfits = data.FindProperty("outfits");
                 foreach (var authored in entry.outfits ?? Array.Empty<Outfit>())
                 {
@@ -125,6 +130,7 @@ namespace DungeonStory.World.Editor
                 Save(data);
             }
             AssetDatabase.SaveAssets();
+            if (species.ContainsKey("beastfolk")) BeastfolkDyeAuthoring.Rebuild();
             Debug.Log("CURRENT_SPECIES_ART=IMPORTED " + manifest.entries.Length + " existing/new forms; actor identities, dyes and equipment ownership retained.");
 
             void Validate(Layer layer)
@@ -132,6 +138,12 @@ namespace DungeonStory.World.Editor
                 AddPath(layer.rgbaPath, false); AddPath(layer.dataPath, true);
                 if (!string.IsNullOrEmpty(layer.effects)) AddPath(layer.effects, true);
                 if (!string.IsNullOrEmpty(layer.group)) Require<CharacterOcclusionGroupSO>("Assets/Settings/World/CharacterOcclusionGroups/" + layer.group + ".asset");
+            }
+            void ValidateAppendage(Appendage app)
+            {
+                AddPath(app.rgbaPath, false); AddPath(app.dataPath, true);
+                if (!string.IsNullOrEmpty(app.effects)) AddPath(app.effects, true);
+                if (!string.IsNullOrEmpty(app.group)) Require<CharacterOcclusionGroupSO>("Assets/Settings/World/CharacterOcclusionGroups/" + app.group + ".asset");
             }
             void AddPath(string relative, bool data)
             {
@@ -157,7 +169,7 @@ namespace DungeonStory.World.Editor
                 row.FindPropertyRelative("effects").objectReferenceValue = string.IsNullOrEmpty(source.effects) ? null : Require<Texture2D>(Root + source.effects);
                 row.FindPropertyRelative("occlusionGroup").objectReferenceValue = string.IsNullOrEmpty(source.group) ? null : Require<CharacterOcclusionGroupSO>("Assets/Settings/World/CharacterOcclusionGroups/" + source.group + ".asset");
                 row.FindPropertyRelative("stage").intValue = source.stage;
-                row.FindPropertyRelative("wetSurface").stringValue = string.Empty;
+                row.FindPropertyRelative("wetSurface").stringValue = source.wetSurface ?? string.Empty;
                 string slot = source.slot;
                 string slotPath = string.IsNullOrEmpty(slot) ? null : slot.StartsWith("Assets/", StringComparison.Ordinal) ? slot : species == "slime"
                     ? "Assets/Settings/World/Slime/Slot " + slot + ".asset" : "Assets/Settings/World/SandboxContent/Human body slots/" + slot + ".asset";
@@ -165,7 +177,35 @@ namespace DungeonStory.World.Editor
                 row.FindPropertyRelative("keepShapeWhenOtherPartsMissing").boolValue = slotPath != null;
             }
         }
-        private static void Import(string path, bool data)
+        private static void SetAppendages(SerializedProperty target, Appendage[] appendages, string species)
+        {
+            if (target == null) return;
+            int count = appendages?.Length ?? 0;
+            target.arraySize = count;
+            for (int i = 0; i < count; i++)
+            {
+                var row = target.GetArrayElementAtIndex(i); var source = appendages[i];
+                int kind = source.kind switch
+                {
+                    "Tail" => (int)CharacterVisualStyleSO.AppendageKind.Tail,
+                    "FarEar" => (int)CharacterVisualStyleSO.AppendageKind.FarEar,
+                    "NearEar" => (int)CharacterVisualStyleSO.AppendageKind.NearEar,
+                    _ => throw new InvalidDataException("Unknown appendage kind: " + source.kind)
+                };
+                row.FindPropertyRelative("kind").enumValueIndex = kind;
+                row.FindPropertyRelative("rgba").objectReferenceValue = Require<Texture2D>(Root + source.rgbaPath);
+                row.FindPropertyRelative("data").objectReferenceValue = Require<Texture2D>(Root + source.dataPath);
+                row.FindPropertyRelative("effects").objectReferenceValue = string.IsNullOrEmpty(source.effects) ? null : Require<Texture2D>(Root + source.effects);
+                row.FindPropertyRelative("occlusionGroup").objectReferenceValue = string.IsNullOrEmpty(source.group) ? null : Require<CharacterOcclusionGroupSO>("Assets/Settings/World/CharacterOcclusionGroups/" + source.group + ".asset");
+                string slot = source.slot;
+                string slotPath = string.IsNullOrEmpty(slot) ? null : slot.StartsWith("Assets/", StringComparison.Ordinal) ? slot : species == "slime"
+                    ? "Assets/Settings/World/Slime/Slot " + slot + ".asset" : "Assets/Settings/World/SandboxContent/Human body slots/" + slot + ".asset";
+                row.FindPropertyRelative("requiredSlot").objectReferenceValue = slotPath == null ? null : Require<BodySlotSO>(slotPath);
+                row.FindPropertyRelative("pivotPixel").vector2Value = new Vector2(source.pivotX, source.pivotY);
+                row.FindPropertyRelative("behindBody").boolValue = source.behindBody;
+            }
+        }
+        internal static void Import(string path, bool data)
         {
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);

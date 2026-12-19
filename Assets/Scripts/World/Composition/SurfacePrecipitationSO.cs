@@ -17,9 +17,10 @@ namespace DungeonStory.World.Content
         [SerializeField] private float freezeTemperature;
         [SerializeField,Min(0)] private double freezeUnitsPerSecond=.1;
         [SerializeField,Min(.01f)] private double maximumSurfaceIceUnits=50;
+        [SerializeField, Min(0)] private double naturalDrainageUnitsPerSecond;
         internal SurfacePrecipitationDefinition Compile(Converter<WorldItemSO, string> resolve) => new(
             liquid ? resolve(liquid) : throw new ArgumentException("Missing precipitation liquid on " + name),
             rainUnitsPerSecond, snowUnitsPerSecond, meltTemperature, meltUnitsPerSecond, snowThicknessRatio,
-            freezingEnabled,freezeTemperature,freezeUnitsPerSecond,maximumSurfaceIceUnits);
+            freezingEnabled,freezeTemperature,freezeUnitsPerSecond,maximumSurfaceIceUnits,naturalDrainageUnitsPerSecond);
     }
 }

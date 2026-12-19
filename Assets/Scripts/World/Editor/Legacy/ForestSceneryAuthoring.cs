@@ -11,6 +11,12 @@ namespace DungeonStory.World.Editor
     public static class ForestSceneryAuthoring
     {
         private const string Root="Assets/Art/Environment/ForestDetails/";
+
+        internal static Sprite SmallStone() =>
+            AssetDatabase.LoadAllAssetsAtPath(Root + "forest-details.png").OfType<Sprite>()
+                .SingleOrDefault(sprite => sprite.name == "moss-stones")
+            ?? throw new InvalidOperationException("Missing moss-stones sprite in forest-details.png.");
+
         [Serializable] private sealed class Manifest { public Slice[] sprites; }
         [Serializable] private sealed class Slice { public string name; public int x,y,width,height; }
         [MenuItem("DungeonStory/Art/Install Forest Scenery")]
@@ -54,7 +60,7 @@ namespace DungeonStory.World.Editor
                 var art=AssetDatabase.LoadAssetAtPath<WorldSiteArtSO>(AssetDatabase.GUIDToAssetPath(guid));
                 if(art.NativePixelsPerCell!=64)continue;
                 using var edit=new SerializedObject(art);
-                Set("meadowProps",new[]{"fern","low-shrub","moss-stones"});Set("bankProps",new[]{"bank-reeds","fern"});
+                Set("meadowProps",new[]{"fern","low-shrub"});Set("bankProps",new[]{"bank-reeds","fern"});
                 edit.FindProperty("sceneryDensity").floatValue=.38f;
                 edit.ApplyModifiedPropertiesWithoutUndo();palettes++;
                 void Set(string field,string[] names)
@@ -67,7 +73,7 @@ namespace DungeonStory.World.Editor
             if(!File.ReadAllText(profilePath).Contains("\n  surfaceLakeCount:"))
             {using var edit=new SerializedObject(profile);edit.FindProperty("surfaceLakeCount").intValue=1;edit.ApplyModifiedPropertiesWithoutUndo();}
             profile.Compile();AssetDatabase.SaveAssets();
-            Debug.Log("FOREST_ART=PASS palettes="+palettes+" native64 tall trees2 props4; surface lake setting migrated");
+            Debug.Log("FOREST_ART=PASS palettes="+palettes+" native64 tall trees2 props3; surface lake setting migrated");
         }
     }
 }

@@ -45,11 +45,11 @@ MonoBehaviour:
   workFormula: {fileID: 11400000, guid: e032cb8a0d306044fa10484c0924af7b, type: 2}
   visuals:
   - stage: sprout
-    appearance: {fileID: 11400000, guid: 1297f0def801da24e821e1f54cea745b, type: 2}
+    appearance: {fileID: 11400000, guid: 737eb5dc1fd724344aee3c4a07b8b410, type: 2}
     size: {x: 0.25, y: 0.25}
   - stage: growing
-    appearance: {fileID: 11400000, guid: f2fd5a48f45be5e4a816446ed314161e, type: 2}
+    appearance: {fileID: 11400000, guid: 3bdb9937623bfdb4eb21e5357b0a502d, type: 2}
     size: {x: 0.45, y: 0.45}
   - stage: ripe
-    appearance: {fileID: 11400000, guid: f2fd5a48f45be5e4a816446ed314161e, type: 2}
+    appearance: {fileID: 11400000, guid: 691eed4a8fa741f4ca613987ead76d72, type: 2}
     size: {x: 0.65, y: 0.65}

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections;
-using System.IO;
+using DungeonStory.World.Persistence;
 using DungeonStory.World.Environment;
 using DungeonStory.World.GameStart;
 using DungeonStory.World.Residents;
@@ -20,9 +20,10 @@ namespace DungeonStory.World.Presentation
         internal static GridWorld World;
         internal static EnvironmentStepInputs Inputs;
         internal static bool Continue;
-        internal static string SavePath;
+        internal static string SavePath, SelectedSave;
+        internal static bool NewStory;
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() { World = null; Inputs = null; Continue = false; SavePath = null; }
+        private static void Reset() { World = null; Inputs = null; Continue = NewStory = false; SavePath = SelectedSave = null; }
         internal static void Clear() => Reset();
     }
 
@@ -55,6 +56,7 @@ namespace DungeonStory.World.Presentation
         private void Start()
         {
             if (!scenario || !document) throw new InvalidOperationException("The title scene is missing its starting scenario or document.");
+            bool newStory = DemoLaunch.NewStory;
             DemoLaunch.Clear();
             root = document.rootVisualElement;
             InitializeGenerationControls();
@@ -72,13 +74,13 @@ namespace DungeonStory.World.Presentation
             Bind("reroll-one", () => { if (draft.TryReroll(selectedResident)) RebuildPreview(); });
             Bind("reroll-all", () => { if (draft.RerollUnlocked() > 0) RebuildPreview(); });
             Bind("begin-game", () => StartCoroutine(Launch(false)));
-            Bind("continue-game", () => StartCoroutine(Launch(true)));
+            Bind("continue-game", ChooseSave);
             Bind("quit-game", Application.Quit);
-            root.Q<Button>("continue-game").SetEnabled(File.Exists(scenario.SavePath));
+            root.Q<Button>("continue-game").SetEnabled(DemoDialog.HasSave(new DemoSaveFile(scenario.SavePath)));
             root.Q<TextField>("seed-field").value = new System.Random().Next(1, int.MaxValue).ToString();
             try { backdrop.SetPreview(scenario.Grid.Content.CreateRegion(61429)); }
             catch (Exception e) { Debug.LogError("Title map configuration: " + e.Message); }
-            Show("title");
+            Show(newStory ? "seed" : "title");
         }
 
         private void Bind(string name, Action action)
@@ -150,6 +152,11 @@ namespace DungeonStory.World.Presentation
             Frequency("generation-surface-lakes",generationDefaults.SurfaceLakeFrequency);
             Frequency("generation-underground-lakes",generationDefaults.UndergroundLakeFrequency);
             Frequency("generation-caves",generationDefaults.CaveFrequency);
+            if (scenario.GuaranteeStartingLandmarks)
+            {
+                root.Q<DropdownField>("generation-surface-lakes").label = "추가 지상 호수";
+                root.Q<DropdownField>("generation-caves").label = "추가 동굴";
+            }
             InitializeResourceControls();
             var size=root.Q<DropdownField>("generation-lake-width");
             size.choices=new List<string>{"작게","보통","크게"};size.SetValueWithoutNotify(size.choices[(int)generationDefaults.LakeSize]);
@@ -382,7 +389,14 @@ namespace DungeonStory.World.Presentation
             if (draft == null || preview == null) return;
             draft.TryLock(selectedResident, e.newValue); RenderRoster();
         }
-        private IEnumerator Launch(bool continueSaved)
+        private void ChooseSave()
+        {
+            var dialog = new DemoDialog(root, "이어서 하기", "불러올 저장을 선택하세요. 기존 저장은 그대로 남습니다.");
+            dialog.ListFiles(new DemoSaveFile(scenario.SavePath), path => { dialog.Close(); StartCoroutine(Launch(true, path)); });
+            dialog.Add("demo-cancel", "취소", dialog.Close);
+        }
+
+        private IEnumerator Launch(bool continueSaved, string selectedSave = null)
         {
             if (busy || !continueSaved && preview == null) yield break;
             busy = true; Display("busy-overlay", true);
@@ -391,6 +405,7 @@ namespace DungeonStory.World.Presentation
             DemoLaunch.Inputs = continueSaved ? null : previewInputs;
             DemoLaunch.Continue = continueSaved;
             DemoLaunch.SavePath = scenario.SavePath;
+            DemoLaunch.SelectedSave = selectedSave;
             AsyncOperation loading = null;
             try { loading = SceneManager.LoadSceneAsync(scenario.GameScene); }
             catch (Exception e)

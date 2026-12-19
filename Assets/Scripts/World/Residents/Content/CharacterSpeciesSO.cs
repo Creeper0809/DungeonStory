@@ -15,6 +15,9 @@ namespace DungeonStory.World.Content
         [SerializeField] private string displayName;
         [SerializeField] private BodyPlanSO body;
         [SerializeField, Min(1)] private int dyeCount = 16;
+        [SerializeField] private bool randomizeHairDye;
+        [SerializeField] private bool randomizeClothDye;
+        [SerializeField] private bool separateClothDyes;
         [SerializeField] private string appearanceDyeLabel = "머리·꼬리";
         [SerializeField] private Form[] forms = Array.Empty<Form>();
         [SerializeField] private AgeForm[] ageForms = Array.Empty<AgeForm>();
@@ -28,7 +31,8 @@ namespace DungeonStory.World.Content
             var stages = new CharacterSpecies.AgeForm[ageForms?.Length ?? 0];
             for (int i = 0; i < stages.Length; i++)
                 stages[i] = new(ageForms[i].minimumYears, ageForms[i].femaleForm, ageForms[i].maleForm, ageForms[i].asexualForm);
-            return new(Id, displayName, body.Id, dyeCount, values, stages, appearanceDyeLabel);
+            return new(Id, displayName, body.Id, dyeCount, values, stages, appearanceDyeLabel,
+                randomizeHairDye, randomizeClothDye, separateClothDyes);
         }
     }
 }

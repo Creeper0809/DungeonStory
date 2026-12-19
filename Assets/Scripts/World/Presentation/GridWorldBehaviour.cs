@@ -27,7 +27,8 @@ namespace DungeonStory.World.Presentation
         public GridCoordinates Coordinates { get; private set; }
         public GridSelectionInput Selection => selectionInput;
         public Camera WorldCamera => worldCamera;
-        public float SimulationSpeed { get; private set; } = 1;
+        internal float SelectedSpeed { get; private set; } = 1;
+        public float SimulationSpeed => GameplayBlocked ? 0 : SelectedSpeed;
         internal bool HomePresentationVisible { get; private set; } = true;
         internal void ShowHomePresentation(bool visible) => HomePresentationVisible = visible;
         private int previousCrewStepFrame = -2, isolatedCrewStepFrame = -1;
@@ -41,10 +42,15 @@ namespace DungeonStory.World.Presentation
         private Action<GridChange> removalObserver;
         private readonly Dictionary<string, long> outputRevisions = new Dictionary<string, long>(StringComparer.Ordinal);
 
+        internal bool DemoModalOpen { get; set; }
+        internal bool UpgradePromptOpen { get; set; }
+        internal bool GameplayBlocked => DemoModalOpen || UpgradePromptOpen || World?.DemoEnded == true;
+
         public void SetSimulationSpeed(float speed)
         {
             if (float.IsNaN(speed) || float.IsInfinity(speed) || speed < 0) throw new ArgumentOutOfRangeException(nameof(speed));
-            SimulationSpeed = speed;
+            if (UpgradePromptOpen) return;
+            SelectedSpeed = World?.DemoEnded == true ? 0 : speed;
         }
         public void SetEnvironmentInputs(EnvironmentStepInputs inputs)
             => SetInputs(inputs, null);
@@ -54,6 +60,7 @@ namespace DungeonStory.World.Presentation
             var target = World;
             ValidateInputs(target, inputs);
             if (!ReferenceEquals(World, target)) throw new InvalidOperationException("World changed during input validation.");
+            target.RefreshLighting(inputs);
             environmentInputs = inputs;
             RecordOutputs(inputs, replacedProducer);
         }
@@ -107,10 +114,11 @@ namespace DungeonStory.World.Presentation
             // One frame delta feeds the world-owned simulation and calendar clocks.
             try
             {
-                if (World == null) return;
+                if (World == null || GameplayBlocked) return;
                 var crew = World.Construction;
                 long before = crew.Revision;
                 World.AdvanceFrame(Time.unscaledDeltaTime * SimulationSpeed, environmentInputs);
+                if (World.DemoEnded) SelectedSpeed = 0;
                 var clock = World.Calendar;
                 int daylight = clock.Enabled ? Mathf.RoundToInt(clock.Daylight * World.Weather.LightMultiplier * 100) : 100;
                 if (daylight != shownDaylight)
@@ -144,6 +152,7 @@ namespace DungeonStory.World.Presentation
             view.ValidateBinding(candidate, mapping);
             bool sameWorld = ReferenceEquals(previous, candidate);
             var selection = sameWorld ? selectionInput.SelectedCell : null;
+            if (!sameWorld) candidate.RefreshLighting(inputs);
             view.Bind(candidate, mapping, definition.Appearance);
             selectionInput.Bind(candidate.Grid, mapping, view, worldCamera);
             if (selection.HasValue) selectionInput.TrySelectCell(selection.Value);

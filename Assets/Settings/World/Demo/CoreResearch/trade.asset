@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
   id: research:core-trade
   label: "\uBB38\uD131\uACFC \uAC70\uB798"
-  requiredWork: 45
+  requiredWork: 165
   prerequisites:
   - {fileID: 11400000, guid: 7dc90e9bf7282f641b18a5fcaa2af150, type: 2}
   unlockedFacilities:
@@ -24,8 +24,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 866512ad717058d4d8b2676c2610ae7c, type: 2}
   - {fileID: 11400000, guid: 259d7718f418439cbd28350dba5681f8, type: 2}
   - {fileID: 11400000, guid: 38b977c3c43f89e4d859c89fa926565e, type: 2}
-  unlockedRecipes: []
+  unlockedRecipes:
+  - facility: {fileID: 11400000, guid: 38b977c3c43f89e4d859c89fa926565e, type: 2}
+    recipe: {fileID: 11400000, guid: 7e9a6268b4b672540ae35d5ac2ccd6b9, type: 2}
   samples: []
+  legacyPrerequisites: []
+  legacySamples: []
+  legacyRequiredWork: 0
   stationTags:
   - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
   materialSubmission: 0

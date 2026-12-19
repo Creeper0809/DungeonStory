@@ -496,6 +496,16 @@ internal static class IsolatedUnityLauncher
         if (method == "DungeonStory.World.Editor.HealthExpansionVerification.VerifyOrgans") return true;
         if (method == "DungeonStory.World.Editor.HealthExpansionVerification.InstallContent") return true;
         if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyDemoStartContracts") return true;
+        if (method == "DungeonStory.World.Editor.DemoUpgradeAuthoring.Install") return true;
+        if (method == "DungeonStory.World.Editor.DemoUpgradeAuthoring.InstallStonework") return true;
+        if (method == "DungeonStory.World.Editor.DemoFieldEquipmentAuthoring.Install") return true;
+        if (method == "DungeonStory.World.Editor.WildlifeHuntingSuppliesAuthoring.Install") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyFieldWork") return true;
+        if (method == "DungeonStory.World.Editor.AutonomousRaidAuthoring.Install") return true;
+        if (method == "DungeonStory.World.Editor.StartingTerrainAuthoring.Install") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyDemoRun") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyAutonomousRaids") return true;
+        if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyStartingTerrain") return true;
         if (method == "DungeonStory.World.Editor.GridSandboxVerification.VerifyDiningCultureContracts") return true;
         if (method == "DungeonStory.World.Editor.WorldMapAuthoring.ConfigureForBatch") return true;
         if (method == "DungeonStory.World.Editor.WorldTravelContentAuthoring.SetupForBatch") return true;
@@ -559,6 +569,12 @@ internal static class IsolatedUnityLauncher
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestQuestPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDemoStartPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDemoRunPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestFieldWorkPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestSurfaceLife"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestLocalMapPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestAutonomousRaidPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestStartingTerrainPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDiningCulturePlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestTrapTuningPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestCombatCompositionPlay"
@@ -663,6 +679,12 @@ internal static class IsolatedUnityLauncher
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestQuestPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDemoStartPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDemoRunPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestFieldWorkPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestSurfaceLife"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestLocalMapPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestAutonomousRaidPlay"
+            || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestStartingTerrainPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestDiningCulturePlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestTrapTuningPlay"
             || method == "DungeonStory.World.Editor.GridSandboxVerification.RequestCombatCompositionPlay"

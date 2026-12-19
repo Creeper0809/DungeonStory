@@ -31,10 +31,17 @@
             }
             float hash(float p) { return frac(sin(p*127.1)*43758.5453); }
             half4 frag(Output i) : SV_Target
-            { DungeonKnowledgeClip(i.world);
+            {
+                DungeonFloorKnowledgeClip(i.world);
+                float pixelX = floor(i.uv.z*_Pixels);
+                float depthPixels = floor(i.water.w/max(.001,_Aspect)*_Pixels);
+                float clump = floor(pixelX/7);
+                // Cut the skyline on the same world pixel grid as the roots.
+                float tips = floor(hash(clump)*4 + hash(pixelX)*3);
+                float wet = step(.001, i.water.y) * step(i.water.z, i.water.x);
+                clip(max(depthPixels - tips * _BankRect.w, wet - .5));
                 float2 texel = _MainTex_TexelSize.xy;
                 float2 uv = i.rect.xy + i.uv.xy * i.rect.zw;
-                float wet = step(.001, i.water.y) * step(i.water.z, i.water.x);
                 float t = floor(_WaterClock * 12) / 12 * _Style.y;
                 float2 wave = float2(sin(i.uv.w * 6.7 + t * 1.8) + sin(i.uv.z * 3.3 - t),
                     sin(i.uv.z * 5.1 + t * 1.3)) * .5;
@@ -54,9 +61,6 @@
                 // No new collision silhouette: this is behind the playable bank.
                 half3 bank = SAMPLE_TEXTURE2D(_BankTex,sampler_BankTex,
                     float2(_BankRect.x + frac(i.uv.z*.03125)*_BankRect.z,_BankRect.y)).rgb;
-                float pixelX = floor(i.uv.z*_Pixels);
-                float depthPixels = floor(i.water.w/max(.001,_Aspect)*_Pixels);
-                float clump = floor(pixelX/7);
                 float hem = 7 + floor(hash(clump)*12) + floor(sin(pixelX*.4)*2);
                 float soilMix = smoothstep(hem,hem+22,depthPixels);
                 soilMix = floor(soilMix*5+.5)/5;
@@ -64,7 +68,7 @@
                 float root = step(.77,hash(floor((pixelX+floor(depthPixels*.17))/4))) *
                     step(hem,depthPixels) * (1-smoothstep(hem+5,hem+26,depthPixels));
                 half3 edge = bank*_BankTint.rgb * (1-root*.32);
-                earth = lerp(edge,earth,lerp(1,soilMix,_BankRect.w));
+                earth = lerp(earth,edge,(1-soilMix)*(1-wet)*_BankRect.w);
                 return half4(earth, soil.a);
             }
             ENDHLSL

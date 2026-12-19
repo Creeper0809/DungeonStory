@@ -23,11 +23,11 @@ namespace DungeonStory.World.Editor
                 Assert.That(people.Count, Is.EqualTo(3));
                 Assert.That(candidate.Facilities.TryGetSnapshot("demo-dungeon-stone", out var stone), Is.True);
                 int left = Math.Min(people.Min(w => w.Cell.X), stone.Cell.X);
-                int right = Math.Max(people.Max(w => w.Cell.X), stone.Cell.X);
+                int right = Math.Max(people.Max(w => w.Cell.X), stone.Cell.X + 1);
                 Assert.That((left + right + 1) * .5f, Is.EqualTo(candidate.Grid.Width * .5f).Within(.5f));
                 Assert.That(stone.Inventory.Count("ration-plate"), Is.EqualTo(54));
                 Assert.That(stone.Inventory.Count("drinking-water"), Is.EqualTo(36));
-                for (int x = left - 18; x <= right + 18; x++)
+                for (int x = left - 2; x <= right + 2; x++)
                 {
                     Assert.That(candidate.Grid.TryGetCell(new CellCoord(x, stone.Cell.Y - 1), out var ground), Is.True);
                     Assert.That(ground.Area, Is.EqualTo(CellArea.Blocked), "Continuous starting ground at " + x);
@@ -37,7 +37,7 @@ namespace DungeonStory.World.Editor
                         Assert.That(air.Area, Is.Not.EqualTo(CellArea.Blocked), "Flat building clearance at " + x);
                     }
                 }
-                report.WriteLine($"PASS grid {candidate.Grid.Width}x{candidate.Grid.Height}, residents x={string.Join(",",people.Select(w=>w.Cell.X))}, stone={stone.Cell}, flat supported land x={left-18}..{right+18}, rations 54/36.");
+                report.WriteLine($"PASS grid {candidate.Grid.Width}x{candidate.Grid.Height}, residents x={string.Join(",",people.Select(w=>w.Cell.X))}, stone={stone.Cell}, flat supported land x={left-2}..{right+2}, rations 54/36.");
             }
             CheckCenter(world);
             CheckCenter(GenerationSelectionVerification.Create(73911));

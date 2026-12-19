@@ -105,6 +105,16 @@ namespace DungeonStory.World.Industry
             foreach(var p in raidPlans.Plans)if(p.Dispatched)
             {
                 (raidTravel??throw new ArgumentException("Missing raid travel route.")).Validate(p.TravellingParty,p.Remaining,p.SourceId);
+                // A prior checkpoint could still contain a closed schedule for the tick
+                // in which the last member left. Verify the real transfer before retiring it.
+                if (p.Remaining == 0 && p.Active == 0)
+                {
+                    bool returning = false;
+                    if (raidTravel is IRaidRosterTravel returnRoute)
+                        foreach (var member in p.Members)
+                            if (returnRoute.IsReturningFrom(p.SourceId, p.PlanId, member.Key)) { returning = true; break; }
+                    if (!returning) throw new ArgumentException("Closed raid plan has no returning deployment.");
+                }
                 if(p.Remaining>0 && p.Members.Count>0)
                 {
                     if(raidTravel is not IRaidRosterTravel rosterTravel)throw new ArgumentException("Missing roster travel validation.");
@@ -112,11 +122,16 @@ namespace DungeonStory.World.Industry
                     if(present!=p.Remaining)throw new ArgumentException("Travelling members disagree with accepted roster.");
                 }
             }
+            raidPlans.Plans.RemoveAll(p => p.Remaining == 0 && p.Active == 0);
         }
         private long lastRaidPlanId;
         private bool HasRaidSchedule => raidPlans.Plans.Count != 0;
+        public bool HasHostilePresence
+        {
+            get { foreach (var actor in incoming) if (actor.Active && actor.Objective?.IsScout != true) return true; return false; }
+        }
         public bool RaidInProgress {
-            get { if (ActiveCount > 0) return true; foreach (var p in raidPlans.Plans) if (p.Remaining > 0 && p.PreparationRemaining <= 0 && (raidTravel == null || p.LocalAdmissionStarted)) return true; return false; }
+            get { if (HasHostilePresence) return true; foreach (var p in raidPlans.Plans) if (!p.Objective.IsScout && p.Remaining > 0 && p.PreparationRemaining <= 0 && (raidTravel == null || p.LocalAdmissionStarted)) return true; return false; }
         }
 
         public bool TryScheduleRaid(string objectiveId, string targetId, string invaderKind, CellCoord entry,
@@ -147,13 +162,13 @@ namespace DungeonStory.World.Industry
                 targetId == null || !facilities.TryGet(targetId, out var target) || !objective.Accepts(target) || !objective.HasWork(target))
                 reason = "해당 목표를 수행할 시설을 선택하세요.";
             else if (invaderKind == null || !definitions.TryGetValue(invaderKind, out var kind) || !grid.Contains(entry) ||
-                !TryResolveRaidEntrance(entry,kind.Traversal,false,out entry,kind))
+                !TryResolveRaidEntrance(entry,kind.Traversal,false,out entry,objective.IsScout ? null : kind))
                 reason = "침입자가 설 수 있는 입구와 침입자 종류를 선택하세요.";
             else
             {
                 var created = new RaidSchedule(objective, targetId, new RaidNotice(objective, target), kind, entry, count, intervalSeconds, ++lastRaidPlanId, preparationSeconds) { SourceId = source, Sequence = sequence };
                 raidPlans.Plans.Add(created); id = created.PlanId;
-                if (preparationSeconds == 0 && raidTravel == null) evacuate();
+                if (!objective.IsScout && preparationSeconds == 0 && raidTravel == null) evacuate();
                 Revision++;
                 reason = null;
                 return true;
@@ -169,9 +184,10 @@ namespace DungeonStory.World.Industry
         private bool TryCreateRosterPlan(RaidPlanDefinition definition, string target, string source, long sequence, out long id, out string reason)
         {
             id=0;
+            bool scout = objectives.TryGetValue(definition.ObjectiveId, out var objective) && objective.IsScout;
             if(!ValidProvisions(definition.Provisions)){reason="Raid provisions refer to an unknown kind or registered supply item.";return false;}
             foreach(var row in definition.Roster)
-                if(!definitions.TryGetValue(row.InvaderKind,out var kind) || !TryResolveRaidEntrance(definition.Entry,kind.Traversal,false,out _,kind))
+                if(!definitions.TryGetValue(row.InvaderKind,out var kind) || !TryResolveRaidEntrance(definition.Entry,kind.Traversal,false,out _,scout ? null : kind))
                 { reason="A roster member has an unknown kind or invalid entrance: "+row.InvaderKind; return false; }
             if((definition.Provisions.Count>0 || definition.Roster.Count>1 && raidTravel!=null) && raidTravel is not IRaidRosterTravel)
             { reason="Raid travel does not support mixed rosters."; return false; }
@@ -263,7 +279,7 @@ namespace DungeonStory.World.Industry
                 seconds -= elapsed;
                 if (plan.PreparationRemaining > 1e-9) return;
                 plan.PreparationRemaining = 0;
-                if (raidTravel == null) evacuate();
+                if (!plan.Objective.IsScout && raidTravel == null) evacuate();
                 Revision++;
             }
             string arriving = null;
@@ -290,7 +306,7 @@ namespace DungeonStory.World.Industry
                     plan.Withdrawn += returned; plan.Remaining = 0; plan.TravellingParty = null; Revision++; return;
                 }
                 if (!raidTravel.TryPeekArrival(plan.TravellingParty, out arriving)) return;
-                if (!plan.LocalAdmissionStarted) { plan.LocalAdmissionStarted = true; evacuate(); Revision++; }
+                if (!plan.LocalAdmissionStarted) { plan.LocalAdmissionStarted = true; if (!plan.Objective.IsScout) evacuate(); Revision++; }
             }
             if (plan.UntilNext > 0) plan.UntilNext -= seconds;
             if (plan.UntilNext > 1e-9) return;
@@ -336,12 +352,12 @@ namespace DungeonStory.World.Industry
             lastRaidPlanId = version >= 62 ? savedLastPlanId : 0;
             rows ??= Array.Empty<SavedRaidSchedule>();
             if (version < 84 && rows.Length > 1) throw new ArgumentException("Invalid legacy raid count.");
-            var seen = new HashSet<long>(); var sources = new HashSet<string>(StringComparer.Ordinal);
+            var seen = new HashSet<long>(); var sources = new HashSet<(string source, long sequence)>();
             foreach (var p in rows) {
                 string source = string.IsNullOrEmpty(p?.source) ? null : p.source;
                 long id = version >= 62 ? p?.planId ?? 0 : ++lastRaidPlanId;
                 if (p == null || id <= 0 || id > lastRaidPlanId || !seen.Add(id) ||
-                    source != null && (!sources.Add(source) || p.sequence < 1 || raidReadiness == null || raidReadiness.Read(source).SiteId == null) ||
+                    source != null && (!sources.Add((source, p.sequence)) || p.sequence < 1 || raidReadiness == null || raidReadiness.Read(source).SiteId == null) ||
                     p.objective == null || !objectives.TryGetValue(p.objective, out var objective) || p.kind == null || !definitions.TryGetValue(p.kind, out var kind) ||
                     string.IsNullOrWhiteSpace(p.target) || !grid.Contains(p.entry.Coordinate) || p.planned < 1 || p.remaining < 0 || p.remaining > p.planned ||
                     p.withdrawn < 0 || p.withdrawn > p.planned-p.remaining || !double.IsFinite(p.interval) || p.interval <= 0 ||
@@ -383,14 +399,34 @@ namespace DungeonStory.World.Industry
                 }
                 foreach(var row in plan.Roster)
                 { int active=0;foreach(var actor in incoming)if(actor.PlanId==id && actor.Kind.Id==row.InvaderKind)active++;if(active>row.Count)throw new ArgumentException("Active raiders exceed accepted roster group."); }
-                if (plan.Active > p.planned-p.remaining-p.withdrawn || p.remaining == 0 && plan.Active == 0) throw new ArgumentException("Invalid plan headcount.");
+                if (plan.Active > p.planned-p.remaining-p.withdrawn || p.remaining == 0 && plan.Active == 0 &&
+                    (source == null || !p.dispatched || !p.localAdmissionStarted || plan.Members.Count != p.planned))
+                    throw new ArgumentException("Invalid plan headcount.");
                 raidPlans.Plans.Add(plan);
             }
             foreach (var actor in incoming) if (actor.PlanId != 0 && !seen.Contains(actor.PlanId)) throw new ArgumentException("Missing raider plan.");
             if (version >= 84) {
                 if (receipts == null) throw new ArgumentException("Missing raid receipts.");
                 foreach (var row in receipts) { if(version>=122 && row?.roster==null)throw new ArgumentException("Missing saved raid receipt roster.");var r = RaidReceipt.Restore(row); if(!ValidProvisions(r.Provisions))throw new ArgumentException("Saved raid receipt provisions refer to missing definitions."); if (r.PlanId > lastRaidPlanId || !raidPlans.Receipts.TryAdd(r.Source,r)) throw new ArgumentException("Invalid raid receipt."); }
-                foreach (var p in raidPlans.Plans) if (p.SourceId != null && (!raidPlans.Receipts.TryGetValue(p.SourceId,out var r) || r.PlanId != p.PlanId || r.Sequence != p.Sequence || !r.MatchesSchedule(new RaidPlanDefinition(p.Objective.Id,CopyRoster(p.Roster),p.Entry,0,p.Interval,CopyProvisions(p.Provisions))))) throw new ArgumentException("Raid receipt disagrees.");
+                foreach (var p in raidPlans.Plans)
+                {
+                    if (p.SourceId == null) continue;
+                    if (!raidPlans.Receipts.TryGetValue(p.SourceId, out var r) || p.Sequence > r.Sequence || p.PlanId > r.PlanId)
+                        throw new ArgumentException("Raid receipt disagrees.");
+                    if (p.Sequence == r.Sequence)
+                    {
+                        if (p.PlanId != r.PlanId || !r.MatchesSchedule(new RaidPlanDefinition(p.Objective.Id, CopyRoster(p.Roster), p.Entry, 0, p.Interval, CopyProvisions(p.Provisions))))
+                            throw new ArgumentException("Raid receipt disagrees.");
+                    }
+                    else
+                    {
+                        if (p.PlanId >= r.PlanId || p.Remaining != 0)
+                            throw new ArgumentException("An older raid plan still owns unadmitted members.");
+                        foreach (var actor in incoming)
+                            if (actor.PlanId == p.PlanId && !characters.IsDowned(actor.CharacterId) && actor.Activity != RaidActivity.Retreating)
+                                throw new ArgumentException("An older raid plan still owns an operational mission.");
+                    }
+                }
             }
         }
     }

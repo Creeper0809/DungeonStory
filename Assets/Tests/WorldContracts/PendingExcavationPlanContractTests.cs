@@ -1,15 +1,101 @@
 using DungeonStory.World.Construction;
+using DungeonStory.World.Content;
 using DungeonStory.World.Persistence;
 using DungeonStory.World.Environment;
 using DungeonStory.World.Navigation;
 using DungeonStory.World.Runtime;
 using DungeonStory.World.Spatial;
 using NUnit.Framework;
+using UnityEditor;
 
 namespace DungeonStory.Tests.WorldContracts
 {
     public sealed class PendingExcavationPlanContractTests
     {
+        [Test]
+        public void HarvestPreviewCountsOnlyNewOutputAcrossPartialOrdersAndCancellation()
+        {
+            var ground = ContractFacilityContent.CreateWorld(8).Construction.Ground;
+            var cell = new CellCoord(4, 0);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.Zero);
+            Assert.That(ground.TryDefineHarvest("test:tree", "wood", 3, 7), Is.True);
+            Assert.That(ground.TryAddNode(cell, "test:tree", 11), Is.True);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.EqualTo(11));
+            Assert.That(ground.TryOrderHarvest(cell, 4), Is.True);
+            long before = ground.Revision;
+            int remaining = ground.OrderableHarvestUnits(cell);
+            Assert.That(remaining, Is.EqualTo(7));
+            Assert.That(ground.TryOrderHarvest(cell, remaining + 1), Is.False);
+            Assert.That(ground.Revision, Is.EqualTo(before));
+            Assert.That(ground.TryOrderHarvest(cell, remaining), Is.True);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.Zero);
+            Assert.That(ground.TryCancelHarvest(cell), Is.True);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.EqualTo(11));
+        }
+
+        [Test]
+        public void HuntPreviewFollowsOrdersAndHabitatWithoutConsumingTheTarget()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/Demo/DemoCatalog.asset");
+            var world = catalog.CreateWorld(8, 3, new CellData(TerrainKind.Ground, CellArea.Interior),
+                naturalEnvironment: new NaturalEnvironmentSetup(new DungeonStory.World.Liquids.LiquidDefinition("water", 100, 20, .1), null, null, null));
+            var ground = world.Construction.Ground;
+            var cell = new CellCoord(4, 1);
+            Assert.That(ground.TryAddNode(cell, "surface:rabbit", 1), Is.True);
+            Assert.That(ground.TryReadWildlifeAt(cell, out var rabbit), Is.True);
+            Assert.That(ground.HuntOrderBlockReason(cell), Does.Contain("보이지"));
+            Assert.That(ground.TryOrderHunt(rabbit.Wildlife.Id), Is.False);
+            var dry = new CellCoord(5, 1);
+            var light = new float[world.Grid.CellCount];
+            System.Array.Fill(light, 100f);
+            world.Exploration.UpdateIllumination(light, 1f);
+            Assert.That(world.Exploration.TrySetWorkAccess(new[] { cell }, false, out _), Is.True);
+            Assert.That(ground.HuntOrderBlockReason(cell), Does.Contain("금지"));
+            Assert.That(ground.TryOrderHunt(rabbit.Wildlife.Id), Is.False);
+            world.Exploration.AllowInitialArea(new[] { cell, dry });
+            long before = ground.Revision;
+            Assert.That(ground.HuntOrderBlockReason(cell), Is.Empty);
+            Assert.That(ground.Revision, Is.EqualTo(before));
+            Assert.That(ground.TryOrderHunt(rabbit.Wildlife.Id), Is.True);
+            Assert.That(ground.HuntOrderBlockReason(cell), Is.Not.Empty);
+            Assert.That(ground.TryOrderHunt(rabbit.Wildlife.Id), Is.False);
+            Assert.That(ground.TryCancelHunt(rabbit.Wildlife.Id), Is.True);
+            Assert.That(ground.HuntOrderBlockReason(cell), Is.Empty);
+
+            Assert.That(ground.TryAddNode(dry, "surface:river-fish", 1), Is.True);
+            Assert.That(ground.TryReadWildlifeAt(dry, out var fish), Is.True);
+            Assert.That(ground.HuntOrderBlockReason(dry), Does.Contain("물"));
+            Assert.That(ground.TryOrderHunt(fish.Wildlife.Id), Is.False);
+        }
+
+        [Test]
+        public void DryFishingSpotOffersNoHarvest()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/Demo/DemoCatalog.asset");
+            var world = catalog.CreateWorld(8, 3, new CellData(TerrainKind.Ground, CellArea.Interior),
+                naturalEnvironment: new NaturalEnvironmentSetup(new DungeonStory.World.Liquids.LiquidDefinition("water", 100, 20, .1), null, null, null));
+            var ground = world.Construction.Ground;
+            var cell = new CellCoord(4, 1);
+            Assert.That(ground.TryAddNode(cell, "surface:fishing", 2), Is.True);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.Zero);
+            Assert.That(ground.TryOrderHarvest(cell, 2), Is.False);
+            Assert.That(ground.CanCancelHarvest(cell), Is.False);
+        }
+
+        [Test]
+        public void SiegeClaimProtectsAnExcavationFromPlayerCancellation()
+        {
+            var ground = ContractFacilityContent.CreateWorld(8, 3, new CellData(TerrainKind.Ground, CellArea.Blocked)).Construction.Ground;
+            var cell = new CellCoord(4, 1);
+            Assert.That(ground.TryDefineHarvest("test:rock", "stone", 2, 1, true), Is.True);
+            Assert.That(ground.TryAddNode(cell, "test:rock", 2), Is.True);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.EqualTo(2));
+            Assert.That(ground.TryClaimSiegeExcavation(cell, "test:rock", "breach", "sapper"), Is.True);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.Zero);
+            Assert.That(ground.CanCancelHarvest(cell), Is.False);
+            Assert.That(ground.TryCancelHarvest(cell), Is.False);
+        }
+
         [Test]
         public void HiddenCoordinateIntentPersistsAndKnownEmptySpaceClearsWithoutYield()
         {
@@ -27,7 +113,9 @@ namespace DungeonStory.Tests.WorldContracts
             var saved = GridWorldPersistence.CaptureForSceneReload(world);
             Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var restored, out var reason), Is.True, reason);
             Assert.That(restored.Construction.Ground.PendingExcavationPlans, Is.EqualTo(new[] { cell }));
+            Assert.That(restored.Construction.Ground.HasExcavationPlan(cell), Is.True);
             Assert.That(restored.Construction.Ground.TryCancelExcavationPlan(cell), Is.True);
+            Assert.That(restored.Construction.Ground.HasExcavationPlan(cell), Is.False);
             Assert.That(restored.Construction.Ground.TryCancelExcavationPlan(cell), Is.False);
             known = true; ground.RefreshExcavationPlans();
             Assert.That(ground.PendingExcavationPlans, Is.Empty);
@@ -46,13 +134,41 @@ namespace DungeonStory.Tests.WorldContracts
             if (pending) Assert.That(ground.TryRequestExcavationPlan(cell), Is.True);
             if (manual) Assert.That(ground.TryOrderHarvest(cell, 3), Is.True);
             long before = ground.Revision;
+            Assert.That(ground.HasExcavationPlan(cell), Is.EqualTo(pending));
+            Assert.That(ground.CanCancelHarvest(cell), Is.EqualTo(pending || manual));
+            Assert.That(ground.Revision, Is.EqualTo(before));
             Assert.That(ground.TryCancelHarvest(cell), Is.EqualTo(pending || manual));
+            Assert.That(ground.HasExcavationPlan(cell), Is.False);
+            Assert.That(ground.CanCancelHarvest(cell), Is.False);
             Assert.That(ground.Revision, Is.EqualTo(before + (pending || manual ? 1 : 0)));
             Assert.That(ground.PendingExcavationPlans, Is.Empty);
             Assert.That(ground.TryReadNode(cell, out var node), Is.True);
             Assert.That(node.OrderedUnits, Is.Zero);
             Assert.That(node.Units, Is.EqualTo(4));
             Assert.That(ground.TryCancelHarvest(cell), Is.False);
+        }
+
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(true, true)]
+        [TestCase(false, false)]
+        public void CancellationFilterPreservesUnselectedOrdersOnTheSameCell(bool harvest, bool excavation)
+        {
+            var ground = ContractFacilityContent.CreateWorld(8).Construction.Ground;
+            var cell = new CellCoord(4, 0);
+            Assert.That(ground.TryAddNode(cell, "wood", 4), Is.True);
+            Assert.That(ground.TryOrderHarvest(cell, 3), Is.True);
+            Assert.That(ground.TryRequestExcavationPlan(cell), Is.True);
+
+            long before = ground.Revision;
+            Assert.That(ground.CanCancelHarvest(cell, harvest, excavation), Is.EqualTo(harvest || excavation));
+            Assert.That(ground.TryCancelHarvest(cell, harvest, excavation), Is.EqualTo(harvest || excavation));
+            Assert.That(ground.CanCancelHarvest(cell, harvest, excavation), Is.False);
+            Assert.That(ground.TryCancelHarvest(cell, harvest, excavation), Is.False);
+            Assert.That(ground.Revision, Is.EqualTo(before + (harvest || excavation ? 1 : 0)));
+            Assert.That(ground.HasExcavationPlan(cell), Is.EqualTo(!excavation));
+            Assert.That(ground.TryReadNode(cell, out var node), Is.True);
+            Assert.That(node.OrderedUnits, Is.EqualTo(harvest ? 0 : 3));
         }
 
         [Test]
@@ -67,14 +183,23 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(ground.TryRequestExcavationPlan(cell), Is.True);
             ground.RefreshExcavationPlans();
             Assert.That(ground.PendingExcavationPlans, Is.Empty);
+            Assert.That(ground.HasExcavationPlan(cell), Is.False);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.Zero);
             Assert.That(ground.TryReadNode(cell, out var ordered) && ordered.OrderedUnits == 2, Is.True);
             var saved = GridWorldPersistence.CaptureForSceneReload(world);
             Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var restored, out var reason), Is.True, reason);
             ground = restored.Construction.Ground;
+            Assert.That(ground.CanCancelHarvest(cell), Is.True);
+            Assert.That(ground.CanCancelHarvest(cell, true, false), Is.False);
+            Assert.That(ground.TryCancelHarvest(cell, true, false), Is.False);
+            Assert.That(ground.CanCancelHarvest(cell, false, true), Is.True);
             Assert.That(ground.TryCancelHarvest(cell), Is.True);
             Assert.That(ground.TryReadNode(cell, out var cancelled) && cancelled.Units == 2 && cancelled.OrderedUnits == 0, Is.True);
             Assert.That(ground.PileSnapshots, Is.Empty);
             Assert.That(ground.TryCancelHarvest(cell), Is.False);
+            Assert.That(ground.TryOrderHarvest(cell, 2), Is.True);
+            Assert.That(ground.TryCancelHarvest(cell, false, true), Is.True);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.EqualTo(2));
         }
 
         [Test]
@@ -94,8 +219,11 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(ground.Revision, Is.EqualTo(before + 1));
             Assert.That(ground.PendingExcavationPlans, Is.Empty);
             Assert.That(ground.TryReadNode(cell, out var clearing) && clearing.OrderedUnits == 8, Is.True);
+            Assert.That(ground.CanCancelHarvest(cell), Is.False);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.Zero);
             Assert.That(ground.TryCancelHarvest(cell), Is.False);
             Assert.That(world.Construction.TryCancel("build", out reason), Is.True, reason);
+            Assert.That(ground.OrderableHarvestUnits(cell), Is.EqualTo(8));
             Assert.That(ground.TryReadNode(cell, out var cancelled) && cancelled.OrderedUnits == 0 && cancelled.Units == 8, Is.True);
         }
         [TestCase(false)]

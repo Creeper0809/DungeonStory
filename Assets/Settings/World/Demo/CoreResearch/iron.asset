@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: iron
   m_EditorClassIdentifier: DungeonStory.World.Research.Authoring::DungeonStory.World.Content.ResearchProjectSO
   id: research:core-iron
-  label: "\uCCA0\uAE30 \uC2B9\uAE09"
-  requiredWork: 120
+  label: "\uB358\uC804\uC11D Lv.2 \uC5C5\uADF8\uB808\uC774\uB4DC"
+  requiredWork: 30
   prerequisites:
   - {fileID: 11400000, guid: 7dc90e9bf7282f641b18a5fcaa2af150, type: 2}
   - {fileID: 11400000, guid: 307a086cce9958e469f35520567e9ca6, type: 2}
   - {fileID: 11400000, guid: 0da07ebc2a8ffd54caa5a916c4a77f11, type: 2}
   - {fileID: 11400000, guid: eb40fc8ba5ae9554c9dde7861d20e1b5, type: 2}
   - {fileID: 11400000, guid: 066fbb01f85e5104f8f6a6083a636a06, type: 2}
+  - {fileID: 11400000, guid: 71a1eef1a6d837e4db19c8b3e8e43c2e, type: 2}
   unlockedFacilities:
   - {fileID: 11400000, guid: f17a3e68455fdd6409b9c8ef7c7cb926, type: 2}
   - {fileID: 11400000, guid: 3305d3b2faac89d4b8b5025d46f5033d, type: 2}
@@ -31,11 +32,28 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3260d42a92c7dcb45bfe020c28877498, type: 2}
   - {fileID: 11400000, guid: 82966a928ad52f34cb2ac953b2cee2bd, type: 2}
   unlockedRecipes:
-  - facility: {fileID: 11400000, guid: c663e68c63ccd2b4383abee9a680529b, type: 2}
+  - facility: {fileID: 11400000, guid: cb8c060962980644b9cafbcecc18fa9b, type: 2}
     recipe: {fileID: 11400000, guid: 2d0ce1e72d91f5241aa9174014086b54, type: 2}
-  - facility: {fileID: 11400000, guid: c663e68c63ccd2b4383abee9a680529b, type: 2}
+  - facility: {fileID: 11400000, guid: cb8c060962980644b9cafbcecc18fa9b, type: 2}
     recipe: {fileID: 11400000, guid: 47025310fe8c5664a967dae9a7cf98fb, type: 2}
+  - facility: {fileID: 11400000, guid: cb8c060962980644b9cafbcecc18fa9b, type: 2}
+    recipe: {fileID: 11400000, guid: 832b802da3eab62429e953cd92c5b0bb, type: 2}
   samples:
+  - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
+    units: 12
+  - item: {fileID: 11400000, guid: a03384e3e4ad6c645a73f2619e4f7d8f, type: 2}
+    units: 24
+  - item: {fileID: 11400000, guid: cf34ce3aa5f580f4096ad7101b5fcbd2, type: 2}
+    units: 8
+  - item: {fileID: 11400000, guid: 97a54fbb076a44e4fb7a890ee45cfd93, type: 2}
+    units: 1
+  legacyPrerequisites:
+  - {fileID: 11400000, guid: 7dc90e9bf7282f641b18a5fcaa2af150, type: 2}
+  - {fileID: 11400000, guid: 307a086cce9958e469f35520567e9ca6, type: 2}
+  - {fileID: 11400000, guid: 0da07ebc2a8ffd54caa5a916c4a77f11, type: 2}
+  - {fileID: 11400000, guid: eb40fc8ba5ae9554c9dde7861d20e1b5, type: 2}
+  - {fileID: 11400000, guid: 066fbb01f85e5104f8f6a6083a636a06, type: 2}
+  legacySamples:
   - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
     units: 12
   - item: {fileID: 11400000, guid: 6975bf1b69d73cc458891be351618969, type: 2}
@@ -44,6 +62,7 @@ MonoBehaviour:
     units: 8
   - item: {fileID: 11400000, guid: 97a54fbb076a44e4fb7a890ee45cfd93, type: 2}
     units: 1
+  legacyRequiredWork: 120
   stationTags:
   - {fileID: 11400000, guid: 2d052f78685436b44ad8b3f189983ece, type: 2}
   materialSubmission: 1

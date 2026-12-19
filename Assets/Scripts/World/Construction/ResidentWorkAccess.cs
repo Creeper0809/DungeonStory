@@ -196,7 +196,7 @@ namespace DungeonStory.World.Construction
             for (int i = 0; i < facilities.Count; i++)
             {
                 if (!travel.TryReadApproach(facilities[i], out var target)) continue;
-                var area = new WorkArea(target.Origin, target.Shape).WithBodyHeightSideApproaches();
+                var area = WorkArea.ForApproach(target);
                 long lower = long.MaxValue;
                 for (int stand = 0; stand < area.GetStandCount(policy); stand++)
                     lower = Math.Min(lower, travel.Navigation.MinimumRouteCost(worker.Cell, area.Stand(stand, policy), policy));

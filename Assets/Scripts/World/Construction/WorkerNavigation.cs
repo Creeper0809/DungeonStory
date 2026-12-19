@@ -65,6 +65,7 @@ namespace DungeonStory.World.Construction
         bool TryReadApproach(string id, out WorkplaceApproach target);
         NavigationService Navigation { get; }
         bool TryOpenDoor(BoundaryCoord boundary);
+        bool TryCloseDoor(BoundaryCoord boundary) => false;
         bool IsCurrent(WorkplaceApproach facility);
         bool IsInSameRoom(CellCoord stationOrigin, CellCoord stand);
     }
@@ -171,11 +172,15 @@ namespace DungeonStory.World.Construction
         private Predicate<CellCoord> activityAllowed;
         internal bool Evacuating { get; private set; }
         private long activityPlacementRevision;
-        private string activityApproachId;
+        private (string Id, CellCoord? StandingCell) activityApproach;
         private WorkArea activityArea;
         internal bool HasActivityRoute => activityDestination.HasValue || activityPlacementRevision != 0;
         private int index, end;
         private double duration, elapsed;
+        private const double DoorBeatSeconds = 0.16;
+        private double doorPauseRemaining, doorPauseConsumedThisStep;
+        private BoundaryCoord? pendingOpenDoor, pendingCloseDoor;
+        private bool openedCurrentStepDoor;
         private bool completingCancelledStep, advancingCancelledStep, cancelledStepConsumedTick;
         private CellCoord? replacementDestination;
         private MovementResult cancelledStepResult;
@@ -192,7 +197,7 @@ namespace DungeonStory.World.Construction
             if(IsMovementHeld)return;
             var previousAllowed=activityAllowed;
             var previousAccessScope=activityAccessScope;
-            activityDestination = null; activityPlacementRevision = 0; activityApproachId = null; Evacuating = false;
+            activityDestination = null; activityPlacementRevision = 0; activityApproach = default; Evacuating = false;
             activityAllowed = null; activityAccessScope = TraversalAccessScope.GeneralWork;
             if (path != null && index < end && elapsed > 0)
             {
@@ -209,6 +214,8 @@ namespace DungeonStory.World.Construction
             }
             completingCancelledStep = false; replacementDestination = null;cancelledStepAllowed=null;
             path = route; index = 0; end = steps ?? route?.Steps.Count ?? 0; elapsed = duration = 0;
+            pendingOpenDoor = null; openedCurrentStepDoor = false;
+            if (!pendingCloseDoor.HasValue) doorPauseRemaining = 0;
         }
 
         internal void TransferToExternalMovement()
@@ -216,7 +223,8 @@ namespace DungeonStory.World.Construction
             // A carrier/shared escort now owns CompleteStep. Its passenger must not
             // resume an old independent stride after transport releases the body.
             path=null;index=end=0;duration=elapsed=0;
-            activityDestination=null;activityPlacementRevision=0;activityApproachId=null;activityAllowed=null;Evacuating=false;
+            pendingOpenDoor=pendingCloseDoor=null;openedCurrentStepDoor=false;doorPauseRemaining=doorPauseConsumedThisStep=0;
+            activityDestination=null;activityPlacementRevision=0;activityApproach=default;activityAllowed=null;Evacuating=false;
             completingCancelledStep=false;replacementDestination=null;cancelledStepAllowed=null;
             activityAccessScope=cancelledAccessScope=TraversalAccessScope.GeneralWork;
             cancelledStepConsumedTick=true;cancelledStepResult=MovementResult.Moving;
@@ -225,6 +233,20 @@ namespace DungeonStory.World.Construction
         internal void BeginWorkStep(IActorTravelWorld world, double seconds, bool canAdvance)
         {
             itemHandling.BeginStep(seconds);
+            doorPauseConsumedThisStep = 0;
+            if (canAdvance && !IsMovementHeld && pendingCloseDoor.HasValue)
+            {
+                double used = Math.Min(seconds, doorPauseRemaining);
+                doorPauseRemaining -= used;
+                doorPauseConsumedThisStep = used;
+                if (doorPauseRemaining <= 1e-9)
+                {
+                    var closeEdge = pendingCloseDoor.Value;
+                    pendingCloseDoor = null;
+                    doorPauseRemaining = 0;
+                    world.TryCloseDoor(closeEdge);
+                }
+            }
             cancelledStepConsumedTick = false;
             if (!completingCancelledStep || !canAdvance) return;
             advancingCancelledStep = true;
@@ -325,6 +347,9 @@ namespace DungeonStory.World.Construction
             long costLimit = long.MaxValue, CellCoord? returnTo = null)
             => TryPlan(world, from, target, delivery, out best, out bestDelivery, out _, true,
                 requiredRoomAt, routeQuery, costLimit, returnTo);
+
+        internal bool TryApproachCost(IActorTravelWorld world, WorkArea target, long limit, out long cost) =>
+            TryPlan(world, actor.Cell, target, null, out _, out _, out cost, false, costLimit: limit);
 
         private bool TryPlan(IActorTravelWorld world, CellCoord from, WorkArea target, WorkArea? delivery,
             out PathResult best, out PathResult bestDelivery, out long selectedCost, bool materialize,
@@ -490,14 +515,16 @@ namespace DungeonStory.World.Construction
         {
             if(begin && IsMovementHeld){cost=0;return false;}
             var policy = Policy.WithCellAccess(accessScope);
-            if (begin && path != null && activityApproachId == facility.Id && activityPlacementRevision == facility.Revision && activityAccessScope == accessScope && CanWalk)
+            if (begin && path != null && activityApproach == (facility.Id, facility.StandingCell) &&
+                activityPlacementRevision == facility.Revision && activityAccessScope == accessScope && CanWalk)
             {
                 cost = path.Cost;
                 return true;
             }
             cost = 0;
-            var area = new WorkArea(facility.Origin, facility.Shape).WithBodyHeightSideApproaches();
-            if ((!requireSameRoom || world.IsInSameRoom(facility.Origin, actor.Cell)) &&
+            var area = WorkArea.ForApproach(facility);
+            var roomAt = facility.StandingCell ?? facility.Origin;
+            if ((!requireSameRoom || world.IsInSameRoom(roomAt, actor.Cell)) &&
                 area.CanInteract(world.Navigation, policy, actor.Cell))
             {
                 if (begin)
@@ -510,19 +537,19 @@ namespace DungeonStory.World.Construction
                         var settlingRoute=world.Navigation.FindPath(actor.Cell,stand,policy);
                         if(settlingRoute.Status!=PathStatus.Success)return false;
                         SetPath(settlingRoute);
-                        activityPlacementRevision=facility.Revision;activityApproachId=facility.Id;activityArea=area;activityAccessScope=accessScope;
+                        activityPlacementRevision=facility.Revision;activityApproach=(facility.Id,facility.StandingCell);activityArea=area;activityAccessScope=accessScope;
                     }
                     else StopActivityMovement();
                 }
                 return true;
             }
             if (!TryPlan(world, actor.Cell, area, null, out var route, out _, out cost, begin,
-                requireSameRoom ? facility.Origin : (CellCoord?)null, routeQuery: routeQuery, costLimit: costLimit, traversalPolicy: policy)) return false;
+                requireSameRoom ? roomAt : (CellCoord?)null, routeQuery: routeQuery, costLimit: costLimit, traversalPolicy: policy)) return false;
             if (begin)
             {
                 SetPath(route);
                 activityPlacementRevision = facility.Revision;
-                activityApproachId = facility.Id;
+                activityApproach = (facility.Id, facility.StandingCell);
                 activityArea = area; activityAccessScope = accessScope;
             }
             return true;
@@ -532,8 +559,8 @@ namespace DungeonStory.World.Construction
         {
             if(IsMovementHeld)return MovementResult.Moving;
             var policy = Policy.WithCellAccess(accessScope);
-            if (activityApproachId != facility.Id || activityPlacementRevision != facility.Revision || activityAccessScope != accessScope ||
-                requireSameRoom && !world.IsInSameRoom(facility.Origin, PathDestination))
+            if (activityApproach != (facility.Id, facility.StandingCell) || activityPlacementRevision != facility.Revision || activityAccessScope != accessScope ||
+                requireSameRoom && !world.IsInSameRoom(facility.StandingCell ?? facility.Origin, PathDestination))
             {
                 StopActivityMovement();
                 if (!TryPlanActivityFacility(world, facility, true, out _, requireSameRoom, accessScope: accessScope)) return MovementResult.Unreachable;
@@ -543,10 +570,23 @@ namespace DungeonStory.World.Construction
             // A door-change observer may close an approach or remove the facility while we move.
             if (result != MovementResult.Interrupted && (!world.IsCurrent(facility) ||
                 result == MovementResult.Arrived && (!activityArea.CanInteract(world.Navigation, policy, actor.Cell) ||
-                    requireSameRoom && !world.IsInSameRoom(facility.Origin, actor.Cell))))
+                    requireSameRoom && !world.IsInSameRoom(facility.StandingCell ?? facility.Origin, actor.Cell))))
                 result = MovementResult.Unreachable;
             if (result == MovementResult.Unreachable) StopActivityMovement();
             return result;
+        }
+
+        internal MovementResult ApproachAnchor(IActorTravelWorld world, CellCoord anchor, ref double seconds)
+        {
+            if (path == null)
+            {
+                if (actor.Cell == anchor) return MovementResult.Arrived;
+                var approach = world.Navigation.FindPath(actor.Cell, anchor, Policy);
+                if (approach.Status != PathStatus.Success || !CanWalk) return MovementResult.Unreachable;
+                SetPath(approach);
+            }
+            var result = Follow(world, ref seconds);
+            return result == MovementResult.Arrived && actor.Cell != anchor ? MovementResult.Unreachable : result;
         }
 
         internal MovementResult Approach(IActorTravelWorld world, WorkArea target, ref double seconds, double walkingRate = 1, double capacityLimit = double.PositiveInfinity)
@@ -582,6 +622,23 @@ namespace DungeonStory.World.Construction
         {
             if(IsMovementHeld)return MovementResult.Moving;
             seconds = itemHandling.MovementSeconds(seconds);
+            if (doorPauseConsumedThisStep > 0)
+            {
+                double consumed = Math.Min(seconds, doorPauseConsumedThisStep);
+                seconds -= consumed;
+                doorPauseConsumedThisStep -= consumed;
+            }
+            if (pendingCloseDoor.HasValue)
+            {
+                double used = Math.Min(seconds, doorPauseRemaining);
+                doorPauseRemaining -= used;
+                seconds -= used;
+                if (doorPauseRemaining > 1e-9) return MovementResult.Moving;
+                var closeEdge = pendingCloseDoor.Value;
+                pendingCloseDoor = null;
+                doorPauseRemaining = 0;
+                world.TryCloseDoor(closeEdge);
+            }
             if (completingCancelledStep && !advancingCancelledStep)
             {
                 if(!externalDuty)return cancelledStepResult;
@@ -614,13 +671,33 @@ namespace DungeonStory.World.Construction
                         return RejectInvalidStep(replanTraversal: true);
                     if (step.Kind == TraversalKind.Walk && !step.IsLedge && !step.IsFall && world.GetBoundary(step.WalkBoundary).Kind == BoundaryKind.ClosedDoor)
                     {
+                        // Brief pause right before opening a closed door; once opened, walk through at full speed.
+                        if (!pendingOpenDoor.HasValue || !pendingOpenDoor.Value.Equals(step.WalkBoundary))
+                        {
+                            pendingOpenDoor = step.WalkBoundary;
+                            doorPauseRemaining = DoorBeatSeconds;
+                        }
+                        if (doorPauseRemaining > 1e-9)
+                        {
+                            double used = Math.Min(seconds, doorPauseRemaining);
+                            doorPauseRemaining -= used;
+                            seconds -= used;
+                            if (doorPauseRemaining > 1e-9)
+                            {
+                                duration = 0;
+                                return MovementResult.Moving;
+                            }
+                        }
+                        pendingOpenDoor = null;
+                        doorPauseRemaining = 0;
                         var openingPath = path;
                         if (!world.TryOpenDoor(step.WalkBoundary)) return RejectInvalidStep();
                         // Door observers can change the route, destination or body while the door opens.
                         if (path != openingPath) return MovementResult.Interrupted;
                         policy = Policy;
                         if (world.GetBoundary(step.WalkBoundary).Kind == BoundaryKind.ClosedDoor ||
-                            !TraversalProgress.TryReadDuration(navigation, step, policy, ref duration)) return RejectInvalidStep();
+                            !TraversalProgress.TryReadDuration(navigation, step, policy, ref duration, refreshDuration: true)) return RejectInvalidStep();
+                        openedCurrentStepDoor = true;
                         speed = Walking;
                         if (speed <= 0) return MovementResult.Unreachable;
                     }
@@ -643,7 +720,28 @@ namespace DungeonStory.World.Construction
                 WalkedSteps++;
                 if (StepsByReason != null) StepsByReason[MovementReason(passenger != null)]++;
 #endif
+                bool shouldCloseDoor = step.Kind == TraversalKind.Walk && !step.IsLedge && !step.IsFall &&
+                    !Evacuating && policy.CellAccessScope != TraversalAccessScope.Emergency &&
+                    (openedCurrentStepDoor || world.GetBoundary(step.WalkBoundary).Kind == BoundaryKind.OpenDoor) &&
+                    world.GetBoundary(step.WalkBoundary).Kind == BoundaryKind.OpenDoor;
+                var crossedDoor = step.WalkBoundary;
+                openedCurrentStepDoor = false;
                 index++; elapsed = duration = 0;
+                if (shouldCloseDoor)
+                {
+                    // Brief pause right after clearing the doorway, then shut the door behind.
+                    pendingCloseDoor = crossedDoor;
+                    doorPauseRemaining = DoorBeatSeconds;
+                    double used = Math.Min(seconds, doorPauseRemaining);
+                    doorPauseRemaining -= used;
+                    seconds -= used;
+                    if (doorPauseRemaining <= 1e-9)
+                    {
+                        pendingCloseDoor = null;
+                        doorPauseRemaining = 0;
+                        world.TryCloseDoor(crossedDoor);
+                    }
+                }
                 if (completingCancelledStep)
                 {
                     var destination=replacementDestination;

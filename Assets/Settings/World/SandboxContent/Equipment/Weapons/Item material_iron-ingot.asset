@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Item material_iron-ingot
   m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
   id: material:iron-ingot
-  displayName: "\uCCA0\uAD34"
+  displayName: "\uBB34\uAE30\uC6A9 \uCCA0\uAD34"
   handling: 0
   unitMassGrams: 900
   tags: []

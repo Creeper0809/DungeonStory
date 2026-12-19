@@ -6,6 +6,7 @@ using DungeonStory.World.Spatial;
 using UnityEditor;
 using UnityEngine;
 using DungeonStory.World.Inventory;
+using DungeonStory.World.Industry;
 using DungeonStory.World.Persistence;
 using DungeonStory.World.Production;
 using DungeonStory.World.Residents;
@@ -39,6 +40,50 @@ namespace DungeonStory.Tests.WorldContracts
         private static void Step(GridWorld world,int ticks=100)
         {for(int i=0;i<ticks;i++)world.Tick(.1,Ambient);}
         private static int Stock(GridWorld world,string item)=>world.Facilities.Snapshots.Sum(s=>s.Inventory.Count(item));
+
+        [Test]
+        public static void ProductionReadinessUsesAuthoritativeMaterialsAndReservedBatches()
+        {
+            foreach (bool automatic in new[] { false, true })
+            {
+                var world = WorkingWorld();
+                Place(world, "generator", "wood-generator", 2); Deposit(world, "generator", "wood", 6);
+                Place(world, "kiln", "smelting-kiln", 5);
+                Step(world, 10);
+                if (automatic) Assert.That(world.Facilities.TrySetProductionPlan("kiln", "ingot", 0, 2), Is.True);
+                else Assert.That(world.Facilities.TryQueueProduction("kiln", "ingot", 1), Is.True);
+                Assert.That(world.Facilities.TryReadProductionReadiness("missing", "ingot", out _), Is.False);
+                Assert.That(world.Facilities.TryReadProductionReadiness("kiln", "missing", out _), Is.False);
+                Assert.That(world.Facilities.TryReadProductionReadiness("kiln", "ingot", out var blocked), Is.True);
+                Assert.That(blocked.Kind, Is.EqualTo(ProductionReadinessKind.MissingMaterials));
+                var ore = blocked.Shortages.Single(row => row.Item == "ore");
+                var wood = blocked.Shortages.Single(row => row.Item == "wood");
+                Assert.That((ore.Required, ore.Available, ore.Missing), Is.EqualTo((2, 0, 2)));
+                Assert.That((wood.Required, wood.Available, wood.Missing), Is.EqualTo((1, 0, 1)));
+                Deposit(world, "kiln", "ore", 2); Deposit(world, "kiln", "wood", 1);
+                Assert.That(world.Facilities.TryReadProductionReadiness("kiln", "ingot", out var ready), Is.True);
+                Assert.That(ready.Kind, Is.EqualTo(ProductionReadinessKind.Ready));
+                Assert.That(Facility(world, "kiln").Inventory.Available("ore"), Is.EqualTo(2), "Reading must not reserve a batch.");
+                Step(world, 1);
+                Assert.That(world.Facilities.TryReadProductionReadiness("kiln", "ingot", out var working), Is.True);
+                Assert.That(working.Kind, Is.EqualTo(ProductionReadinessKind.Working));
+                Assert.That(working.Shortages, Is.Empty, "The current batch already owns its ingredients and output space.");
+                Assert.That(blocked.Shortages.Single(row => row.Item == "ore").Available, Is.Zero, "An earlier snapshot stays unchanged.");
+            }
+        }
+
+        [Test]
+        public static void ProductionReadinessReportsPowerAndWorkerBlockers()
+        {
+            var world = WorkingWorld(); Place(world, "kiln", "smelting-kiln", 5);
+            Step(world, 1);
+            Assert.That(world.Facilities.TryReadProductionReadiness("kiln", "ingot", out var unpowered), Is.True);
+            Assert.That(unpowered.Kind, Is.EqualTo(ProductionReadinessKind.NoPower));
+            world = CreateStaffedScene(); Step(world, 10);
+            Assert.That(world.Facilities.TryQueueProduction("kiln", "ingot", 1), Is.True);
+            Assert.That(world.Facilities.TryReadProductionReadiness("kiln", "ingot", out var unstaffed), Is.True);
+            Assert.That(unstaffed.Kind, Is.EqualTo(ProductionReadinessKind.NoWorker));
+        }
 
         [Test]
         public static void TypedFacilityFeatureCreatesItsDefaultPlanAndRejectsAnUnregisteredRecipe()

@@ -107,8 +107,10 @@ namespace DungeonStory.World.Industry
     public interface IRaidPlanQuery
     {
         int CommittedCount { get; }
+        int OperationalCount => CommittedCount;
         int CountAwaitingMuster(string siteId,string source=null);
         bool HasOpenPlan(string sourceId);
+        bool HasOperationalPlan(string sourceId) => HasOpenPlan(sourceId);
         bool TryReadPlan(long planId, out RaidPlanView plan);
         void CopyPlans(List<RaidPlanView> output);
     }

@@ -34,9 +34,14 @@ namespace DungeonStory.World.Runtime
                 CheckRoster(source.Plan.Roster);
                 foreach (var stage in source.Stages) CheckRoster(stage.Roster);
             }
+            double TravelDuration(RaidSourceDefinition source) =>
+                Campaign.Region.TryGetSite(source.SiteId, out var site) &&
+                travel.Parties.TryEstimateTravel(source.TravelDefinition, site.Cell, Campaign.Region.Home, out var seconds)
+                    ? seconds : double.PositiveInfinity;
             var candidate=new CampaignSimulation(definition,expeditions.CampaignQuery,Defense.PlanCommands,Defense.PlanQuery,()=>SimulatedWorkSeconds,
                 (source,reason)=>UnityEngine.Debug.LogWarning($"캠페인 습격 계획 대기 · {source}: {reason}"),
-                new CampaignRecoveryAccess(this,id=>actors.TryFind(id,out var actor)?actor:null),expeditions.Mobilization,new SettlementReadinessAccess(this));
+                new CampaignRecoveryAccess(this,id=>actors.TryFind(id,out var actor)?actor:null),expeditions.Mobilization,new SettlementReadinessAccess(this),
+                () => patronTravel.CompletedTrips, TravelDuration, expeditions.RaidSupply);
             var origins=new RaidTravelOrigin[definition.Sources.Count];
             for(int i=0;i<origins.Length;i++) {
                 var source=definition.Sources[i];
@@ -45,7 +50,12 @@ namespace DungeonStory.World.Runtime
             var travelRuntime=new RaidTravel(admissions,journeyPopulation,travel.Parties,null,()=>Campaign.Region);
             travelRuntime.ConfigureCampaignOrigins(origins,expeditions.Mobilization,expeditions.CampaignQuery);
             travelRuntime.ConfigureSupplies(expeditions.RaidSupply,individualItems,CarryingCapacityFactor);
-            travelRuntime.ReturnedToGarrison += (_,site)=>candidate.ObserveGarrisonReturn(site);
+            DefenseSimulation.ScoutObserved += candidate.ObserveScout;
+            travelRuntime.DeploymentReturned += (site, source, plan, member) =>
+            {
+                if (actors.TryFindRemote(member, out var actor) && actor.HasCombatBody && !actor.IsDowned && !actor.CapturedAway)
+                    candidate.ObserveGarrisonReturn(site, source, plan, member);
+            };
             DefenseSimulation.ConfigureTravel(travelRuntime);
             DefenseSimulation.ConfigureReadiness(candidate.Readiness);
             admissions.ConfigureRaidReturns(travelRuntime);

@@ -115,27 +115,8 @@ namespace DungeonStory.World.Editor
                 foreach (var style in styles) Merge(so.FindProperty("styles"), style);
                 Save(so);
             }
-            using (var so = new SerializedObject(Require<DemoScenarioSO>("Assets/Settings/World/Demo/DemoScenario.asset")))
-            {
-                var chosen = so.FindProperty("startingSpecies");
-                if (chosen.arraySize == 0)
-                {
-                    chosen.arraySize = so.FindProperty("partyCount").intValue;
-                    for (int i = 0; i < chosen.arraySize; i++) chosen.GetArrayElementAtIndex(i).objectReferenceValue = null;
-                    chosen.GetArrayElementAtIndex(chosen.arraySize - 1).objectReferenceValue = species;
-                }
-                var loadouts = so.FindProperty("speciesLoadouts"); bool present = false;
-                for (int i = 0; i < loadouts.arraySize; i++) present |= loadouts.GetArrayElementAtIndex(i).FindPropertyRelative("species").objectReferenceValue == species;
-                if (!present)
-                {
-                    int i = loadouts.arraySize++; var row = loadouts.GetArrayElementAtIndex(i);
-                    row.FindPropertyRelative("species").objectReferenceValue = species;
-                    row.FindPropertyRelative("items").arraySize = 0; // Unfitted clothes are not granted or silently drawn.
-                }
-                Save(so);
-            }
             AssetDatabase.SaveAssets();
-            Debug.Log("Slime content: continuous gel anatomy, age 0 blob / 18 humanoid, shared body dye, one demo starting resident.");
+            Debug.Log("Slime content: continuous gel anatomy, age 0 blob / 18 humanoid, shared body dye.");
         }
 
         private static void Layer(SerializedProperty rows, int index, string key, int stage, string slot)

@@ -194,6 +194,10 @@ namespace DungeonStory.World.Residents
         public bool EndVisitingRest(string id, string service) => Residents.EndVisitingRest(id, service);
         public void AdvanceVisitingNeeds(string id, double elapsed, bool working) => Residents.AdvanceVisitingNeeds(id, elapsed, working);
         public bool SupportsServing(string item, Func<string,string,bool> matches, string activityId = null) => Residents.SupportsServing(item, matches, activityId);
+        public int FieldServingCount(string id, string item, double secondsAway, Func<string, string, bool> matches) =>
+            Residents.FieldServingCount(id, item, secondsAway, matches);
+        public bool TryConsumeFieldServing(string id, string item, Func<string, string, bool> matches, Func<bool> consume, out double seconds) =>
+            Residents.TryConsumeFieldServing(id, item, matches, consume, out seconds);
         public bool TrySelectServing(string id, string item, Func<string,string,bool> matches, bool urgent, out string activityId) =>
             Residents.TrySelectServing(id, item, matches, urgent, out activityId);
         public bool ConsumeSelectedServing(string id, string item, string activityId, Func<string,string,bool> matches,

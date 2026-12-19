@@ -21,3 +21,13 @@ MonoBehaviour:
   appearance: {fileID: 11400000, guid: a75c13a9e17a4e8382eaa34e08b4c2f5, type: 2}
   excavatesTerrain: 0
   generationGroup: 1
+  sharesOrderWith: {fileID: 0}
+  orderLabel: "\uBC8C\uBAA9"
+  afterHarvest: {fileID: 0}
+  remainsUnits: 0
+  growsInto: {fileID: 0}
+  matureUnits: 0
+  growthSeconds: 0
+  roamSeconds: 0
+  requiresShore: 0
+  discovery:

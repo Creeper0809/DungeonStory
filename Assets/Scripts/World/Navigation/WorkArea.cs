@@ -16,21 +16,31 @@ namespace DungeonStory.World.Construction
         private readonly bool upperSideApproaches;
         private readonly bool bodyHeightSideApproaches;
         private readonly CellCoord? requiredStand;
+        private readonly bool workOnCell;
         private readonly bool unsupportedReach;
         private readonly BoundaryCoord? boundary;
         private readonly CellCoord[] footprintCells;
         private int DirectStandCount => boundary.HasValue ? 2 : perimeter?.Length ?? 4;
         public int StandCount => requiredStand.HasValue ? 1 : DirectStandCount + (upperSideApproaches ? 2 : 0);
 
-        private WorkArea(CellCoord cell) { Origin = cell; perimeter = null; excludedStand = null; upperSideApproaches = false; bodyHeightSideApproaches = false; requiredStand = null; unsupportedReach = false; boundary = null; footprintCells = null; }
+        private WorkArea(CellCoord cell, bool workOnCell = false)
+        {
+            this = default;
+            Origin = cell;
+            this.workOnCell = workOnCell;
+            if (workOnCell) requiredStand = cell;
+        }
         private WorkArea(WorkArea area, CellCoord excluded)
-        { Origin = area.Origin; perimeter = area.perimeter; excludedStand = excluded; upperSideApproaches = area.upperSideApproaches; bodyHeightSideApproaches = area.bodyHeightSideApproaches; requiredStand = area.requiredStand; unsupportedReach = area.unsupportedReach; boundary = area.boundary; footprintCells = area.footprintCells; }
+        { this = area; excludedStand = excluded; }
         private WorkArea(WorkArea area, bool upperSides, bool requireIntermediateSupport)
-        { Origin = area.Origin; perimeter = area.perimeter; excludedStand = area.excludedStand; upperSideApproaches = upperSides; bodyHeightSideApproaches = area.bodyHeightSideApproaches; requiredStand = area.requiredStand; unsupportedReach = !requireIntermediateSupport; boundary = area.boundary; footprintCells = area.footprintCells; }
+        { this = area; upperSideApproaches = upperSides; unsupportedReach = !requireIntermediateSupport; }
         private WorkArea(WorkArea area, CellCoord stand, bool restrict)
-        { Origin = area.Origin; perimeter = area.perimeter; excludedStand = area.excludedStand; upperSideApproaches = area.upperSideApproaches; bodyHeightSideApproaches = area.bodyHeightSideApproaches; requiredStand = stand; unsupportedReach = area.unsupportedReach; boundary = area.boundary; footprintCells = area.footprintCells; }
+        { this = area; requiredStand = stand; }
         private WorkArea(WorkArea area, bool bodySides)
-        { Origin = area.Origin; perimeter = area.perimeter; excludedStand = area.excludedStand; upperSideApproaches = area.upperSideApproaches; bodyHeightSideApproaches = bodySides; requiredStand = area.requiredStand; unsupportedReach = area.unsupportedReach; boundary = area.boundary; footprintCells = area.footprintCells; }
+        { this = area; bodyHeightSideApproaches = bodySides; }
+        public static WorkArea ForStandingCell(CellCoord cell) => new WorkArea(cell, workOnCell: true);
+        public static WorkArea ForApproach(WorkplaceApproach approach) => approach.StandingCell is CellCoord stand
+            ? ForStandingCell(stand) : new WorkArea(approach.Origin, approach.Shape).WithBodyHeightSideApproaches();
         public WorkArea WithBodyHeightSideApproaches()
         {
             if (boundary.HasValue) throw new System.InvalidOperationException("Boundary work areas already define body-height approaches.");
@@ -39,6 +49,7 @@ namespace DungeonStory.World.Construction
         public static WorkArea ForBoundary(BoundaryCoord edge) => new WorkArea(edge);
         private WorkArea(BoundaryCoord edge)
         {
+            workOnCell = false;
             Origin = new CellCoord(edge.X, edge.Y);
             perimeter = null; excludedStand = null; requiredStand = null;
             upperSideApproaches = false; bodyHeightSideApproaches = false; unsupportedReach = false;
@@ -70,6 +81,7 @@ namespace DungeonStory.World.Construction
 
         public WorkArea(CellCoord origin, Footprint shape)
         {
+            workOnCell = false;
             Origin = origin;
             perimeter = null;
             excludedStand = null;
@@ -122,6 +134,7 @@ namespace DungeonStory.World.Construction
         {
             if (requiredStand.HasValue && requiredStand.Value != stand) return false;
             if (excludedStand == stand) return false;
+            if (workOnCell) return CanStandOnCell(navigation, policy, stand);
             if (boundary.HasValue) return CanReachBoundary(navigation, policy, stand);
             if (perimeter != null && bodyHeightSideApproaches) return CanInteractMulti(navigation, policy, stand);
             if (IsBodySide(stand, policy)) return CanReachFromBodySide(navigation, policy, stand);
@@ -231,10 +244,14 @@ namespace DungeonStory.World.Construction
                 && (unsupportedReach ? navigation.CanReachAcross(upper, Origin, policy) : navigation.CanInteractAcross(upper, Origin, policy));
         }
 
+        private bool CanStandOnCell(NavigationService navigation, TraversalPolicy policy, CellCoord cell) =>
+            cell == Origin && navigation.CanOccupy(cell, policy) && !navigation.TryGetSwimmingSurface(cell, out _);
+
         public bool CanInteract(NavigationService navigation, TraversalPolicy policy, CellCoord from)
         {
             if (requiredStand.HasValue && requiredStand.Value != from) return false;
             if (excludedStand == from) return false;
+            if (workOnCell) return CanStandOnCell(navigation, policy, from);
             if (boundary.HasValue) return CanReachBoundary(navigation, policy, from);
             if (perimeter != null && bodyHeightSideApproaches) return CanInteractMulti(navigation, policy, from);
             if (IsBodySide(from, policy)) return CanReachFromBodySide(navigation, policy, from);

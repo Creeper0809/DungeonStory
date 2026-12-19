@@ -41,6 +41,11 @@ namespace DungeonStory.World.Presentation
             buffetTarget = buffetPlan.Q<IntegerField>("buffet-target");
             buffetCounts = buffetPlan.Q<Label>("buffet-counts");
             stopRefill = buffetPlan.Q<Button>("facility-buffet-cancel");
+            HudIcons.Apply(settings.Q<Button>("facility-dining-list"), "coin", true, 16);
+            HudIcons.Apply(settings.Q<Button>("facility-dining-unlist"), "cancel", true, 16);
+            HudIcons.Apply(assignCook, "villager", true, 16);
+            HudIcons.Apply(buffetPlan.Q<Button>("facility-buffet-apply"), "stew", true, 16);
+            HudIcons.Apply(stopRefill, "pause", true, 16);
             settings.style.display = DisplayStyle.None;
         }
 

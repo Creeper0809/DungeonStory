@@ -169,6 +169,38 @@ namespace DungeonStory.World.Construction
         }
 
         public int Quantity(string item) => item != null && amounts.TryGetValue(item, out var amount) ? amount : 0;
+
+        public BuildSpecification WithFrameMaterial(string source, int units, string replacement, double timeMultiplier)
+        {
+            if (string.IsNullOrWhiteSpace(source)) throw new ArgumentException("Missing frame material.", nameof(source));
+            if (string.IsNullOrWhiteSpace(replacement)) throw new ArgumentException("Missing replacement material.", nameof(replacement));
+            if (units <= 0 || units > Quantity(source)) throw new ArgumentOutOfRangeException(nameof(units));
+            if (!double.IsFinite(timeMultiplier) || timeMultiplier <= 0) throw new ArgumentOutOfRangeException(nameof(timeMultiplier));
+            if (source == replacement) return this;
+
+            // The frame uses the first requested units across stages. Later uses of the same item stay fixed.
+            var changed = (ConstructionStage[])stages.Clone();
+            for (int i = 0; i < stages.Length && units > 0; i++)
+            {
+                var stage = stages[i];
+                int take = Math.Min(units, stage.Quantity(source));
+                if (take == 0) continue;
+                var materials = new List<ConstructionMaterial>(stage.Items.Count + 1);
+                foreach (string item in stage.Items)
+                {
+                    int count = stage.Quantity(item);
+                    if (item == source) count -= take;
+                    if (item == replacement) count = checked(count + take);
+                    if (count > 0) materials.Add(new ConstructionMaterial(item, count));
+                    if (item == source && stage.Quantity(replacement) == 0)
+                        materials.Add(new ConstructionMaterial(replacement, take));
+                }
+                changed[i] = new ConstructionStage(stage.Id, stage.Seconds * timeMultiplier, materials, stage.RequiredSkills);
+                units -= take;
+            }
+            return new BuildSpecification(changed, conditions);
+        }
+
         // Repair keeps the same stage/material rules, scaled to the damage present when ordered.
         public BuildSpecification ForFraction(double fraction)
         {

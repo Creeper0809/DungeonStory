@@ -27,7 +27,11 @@ namespace DungeonStory.World.Presentation
             observedAt = now;
             if (position == target && !landing.HasValue) return;
             double remainingWaypoint = System.Math.Max(0, WaypointAt-now);
+            var previousTarget = target;
             from = Read(now); target = position; started = now;
+            if (!airborne && !landing.HasValue && remainingWaypoint <= 0 &&
+                Mathf.Abs(target.y - previousTarget.y) < 0.01f && Mathf.Abs(from.y - target.y) > 0.05f)
+                from.y = target.y;
             // A rendered frame can observe several simulation ticks at once. Do not
             // compress their complete displacement into one work tick.
             travelSeconds = System.Math.Max(duration, interval);

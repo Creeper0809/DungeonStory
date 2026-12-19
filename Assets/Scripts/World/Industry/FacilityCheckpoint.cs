@@ -111,7 +111,7 @@ namespace DungeonStory.World.Persistence
     }
     [Serializable] public sealed class SavedFacility
     {
-        public string id, definition, fluid, filter, destination, item, claim;
+        public string id, definition, frameMaterial, fluid, filter, destination, item, claim;
         public SavedShelfOffer[] shelfOffers;
         public int rotation, units, target;
         public int coreHealth;
@@ -143,13 +143,16 @@ namespace DungeonStory.World.Persistence
     {
         public double remainder;
         public SavedFacility[] facilities;
+        public bool includesMaterialDurability;
+        public bool includesFrameMaterials;
         public long stateChangeSequence;
         public double stateHistoryTime;
         public Industry.SavedFacilityStateChange[] stateChanges;
 
         internal static FacilityCheckpoint Capture(FacilitySystem system)
         {
-            var snapshot = new FacilityCheckpoint { remainder = system.SecondsSinceLastStep, facilities = new SavedFacility[system.Nodes.Count],
+            var snapshot = new FacilityCheckpoint { includesMaterialDurability = true, includesFrameMaterials = true,
+                remainder = system.SecondsSinceLastStep, facilities = new SavedFacility[system.Nodes.Count],
                 stateChangeSequence=system.StateChangeSequence,stateHistoryTime=system.StateHistoryTime,stateChanges=system.CaptureStateChanges() };
             var requests = new List<KeyValuePair<string, int>>();
             for (int i = 0; i < system.Nodes.Count; i++)
@@ -167,6 +170,7 @@ namespace DungeonStory.World.Persistence
                 var seats = new string[node.Definition.Seats];
                 for (int slot = 0; slot < seats.Length; slot++) seats[slot] = node.SeatHolder(slot);
                 snapshot.facilities[i] = new SavedFacility { id = node.Id, definition = node.Definition.Id, rotation = node.Rotation,
+                    frameMaterial = node.Definition.FrameMaterialId,
                     fluid = node.FluidKind, units = fluidLots == null ? node.FluidUnits : 0, fluidLots = fluidLots, reservoirs = CaptureReservoirs(node.Reservoirs), filter = node.Filter, destination = node.DestinationId,
                     item = node.Item, target = node.DestinationId == null ? node.Target : 0, rate = node.Rate, credit = node.Credit, progress = production?.hasItemService == true ? 0 : node.Progress,
                     claim = node.ClaimId, fuelRemaining = node.FuelRemaining, pumpRemainder = facility.PumpRemainder, capturedPollutionMass = node.CapturedPollutionMass, coreHealth = node.CoreHealth,
@@ -182,6 +186,22 @@ namespace DungeonStory.World.Persistence
             return snapshot;
         }
 
+        // Installed facilities and their unfinished work must use the same registered variant.
+        public static FacilityDefinition ResolveFrameMaterial(FacilityDefinition blueprint, string frameMaterial,
+            bool includesFrameMaterials, string id)
+        {
+            if (blueprint == null) throw new ArgumentNullException(nameof(blueprint));
+            if (!includesFrameMaterials || blueprint.FrameMaterialId == null)
+            {
+                if (!string.IsNullOrEmpty(frameMaterial))
+                    throw new ArgumentException("Unexpected frame material for " + id + ": " + frameMaterial);
+                return blueprint;
+            }
+            if (string.IsNullOrEmpty(frameMaterial) || !blueprint.TrySelectMaterial(frameMaterial, out var selected))
+                throw new ArgumentException("Missing or invalid frame material for " + id + ": " + frameMaterial);
+            return selected;
+        }
+
         internal void Restore(FacilitySystem system, Grid grid, int version)
         {
             Require(facilities != null, "Missing facilities.");
@@ -191,18 +211,25 @@ namespace DungeonStory.World.Persistence
             {
                 var saved = facilities[i];
                 Require(saved != null && saved.rotation >= 0 && saved.rotation < 4, "Invalid facility orientation.");
-                if (!system.TryGetDefinition(saved.definition, out var definition) || !grid.TryGetPlacement(saved.id, out var placement))
+                if (!system.TryGetDefinition(saved.definition, out var blueprint) || !grid.TryGetPlacement(saved.id, out var placement))
                     throw new ArgumentException("Missing facility placement or definition.");
+                var definition = ResolveFrameMaterial(blueprint, saved.frameMaterial, includesFrameMaterials, saved.id);
                 Require(placement.Footprint.HasSameShapeAndRules(definition.ShapeAt(saved.rotation)), "Facility footprint differs.");
                 Require(saved.seats != null, "Missing facility seats.");
+                // Older worlds did not record integrity or a repair policy for these facilities.
+                bool initialize = !includesMaterialDurability && definition.Durability?.FromMaterials == true;
+                if (initialize)
+                    Require(!saved.hasDurability && saved.durability == 0 && !saved.automaticRepair && saved.repairPriority == 0,
+                        "Unexpected legacy facility durability: " + saved.id);
                 var stock = SavedFacilityStack.Decode(saved.stock);
                 system.RestoreFacility(saved.id, definition, placement.Origin, saved.rotation, stock, saved.seats,
                     (saved.fluid, saved.units), (Optional(saved.item), Optional(saved.filter), Optional(saved.destination),
                     saved.target, saved.rate, saved.credit, saved.progress), SavedFluidLot.Decode(saved.fluidLots), saved.fuelRemaining,
                     version >= 15 ? saved.coreHealth : definition.CoreCapacity, saved.food,
-                    saved.hasDurability, saved.durability, version, saved.reservoirs);
+                    initialize || saved.hasDurability, initialize ? definition.Durability.Capacity : saved.durability,
+                    version, saved.reservoirs);
                 system.TryGet(saved.id, out var restoredNode);
-                if (version >= 82)
+                if (version >= 82 && !initialize)
                 {
                     if (definition.Durability != null)
                     {

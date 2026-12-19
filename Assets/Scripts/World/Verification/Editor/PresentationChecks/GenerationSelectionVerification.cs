@@ -47,18 +47,22 @@ namespace DungeonStory.World.Presentation
                     resources: scenario.ResourceOptions.Select(option => new ResourceSiteFrequency(option.Key, GenerationFrequency.None)).ToArray());
                 var rich = new LocalGenerationSettings(3,3,3,1,2,150,150,
                     resources: scenario.ResourceOptions.Select(option => new ResourceSiteFrequency(option.Key, GenerationFrequency.Frequent)).ToArray());
-                int Count(LocalGenerationSettings settings, out int water, out int sites)
+                int Count(LocalGenerationSettings settings, out int water, out int sites, out int minerals)
                 {
                     var draft=scenario.CreateDraft(seed,settings);
                     if(!draft.TryChooseSettlement(draft.Region.Home,out var reason)) throw new InvalidOperationException(reason);
                     var world=scenario.CreateWorld(draft,out _);
                     water=world.Liquids.OccupiedCells.Count;sites=world.NaturalResourceSites.Count;
+                    minerals = world.Construction.Ground.NodeSnapshots.Count(n =>
+                        n.ExcavatesTerrain && world.Facilities.MatchesItem(n.Item, "#mineral"));
                     return world.Construction.Ground.NodeSnapshots.Count(n=>world.Grid.TryGetCell(n.Cell,out var cell)&&cell.Area==CellArea.Exterior);
                 }
-                int lowNodes=Count(low,out int lowWater,out int lowSites);
-                int highNodes=Count(rich,out int highWater,out int highSites);
-                bool invalidSites = scenario.ResourceOptions.Count == 0 ? highSites != 0 : highSites <= 0;
-                if(lowWater!=0||lowSites!=0||highWater<=0||invalidSites||highNodes<=lowNodes)
+                int lowNodes=Count(low,out int lowWater,out int lowSites,out int lowMinerals);
+                int highNodes=Count(rich,out int highWater,out int highSites,out int highMinerals);
+                if (lowMinerals != 0 || highMinerals == 0)
+                    throw new InvalidOperationException($"Unexpected embedded ore counts for seed {seed}: {lowMinerals}/{highMinerals}.");
+                lines.Add($"PASS seed={seed} embedded ore cells, disabled {lowMinerals}, frequent {highMinerals}");
+                if (lowWater <= 0 || lowSites != 1 || highWater <= lowWater || highSites <= lowSites || highNodes <= lowNodes)
                     throw new InvalidOperationException($"Generation settings did not change real world: {seed}, {lowNodes}/{highNodes}, {lowWater}/{highWater}, {lowSites}/{highSites}");
                 lines.Add($"PASS seed={seed} real scenario: surface nodes {lowNodes}->{highNodes}, water cells {lowWater}->{highWater}, sites {lowSites}->{highSites}");
             }

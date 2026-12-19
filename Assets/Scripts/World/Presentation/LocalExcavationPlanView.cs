@@ -28,7 +28,7 @@ namespace DungeonStory.World.Presentation
             mesh=new Mesh {name="Player excavation plan cells",indexFormat=IndexFormat.UInt32};mesh.MarkDynamic();
             root.AddComponent<MeshFilter>().sharedMesh=mesh;
             material=new Material(Resources.Load<Shader>("LocalExploration")) {mainTexture=Texture2D.whiteTexture,renderQueue=4904};
-            material.SetFloat("_RememberedArt",0);
+            material.SetFloat("_PlanOverlay",1);
             var renderer=root.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;renderer.sortingOrder=32754;
             renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
             Refresh();

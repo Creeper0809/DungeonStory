@@ -22,3 +22,5 @@ FacilityDiningSO는 식사 기능의 명시적 선택을 FacilityFeatures.Dining
 FacilityKitchenSO.preparesFood는 현장 조리 여부를 선택한다. false인 배식대는 양수 servingTargets와 완성 음식 재고·좌석을 사용하고 조리 원료 예약·조리 작업은 제공하지 않는다. 메뉴가 참조하는 레시피는 완성 품목·식사·가격·연구 관계에 재사용한다. 조리대의 일반 제작 레시피와 보충 계획은 같은 기존 제작 기능으로 별도 조립한다.
 
 FacilityRecipeSO.OrderKey는 실제 계획 조립자가 타입이 맞는 레시피 참조를 안정된 주문 키로 변환하는 읽기 전용 계약이다. 레시피 입력·진척·예약에 대한 쓰기 권한은 열지 않는다.
+
+카탈로그에서 켠 FacilityDurabilityDefaults는 공사 단계 전체의 자재별 수량과 방어·생산·보관 등 시설 기능에서 기본 최대 내구도를 계산한다. 개별 FacilityDurabilitySO와 던전석 체력이 우선한다. 혼합 자재의 연소 설정은 카탈로그 순서상 첫 번째 가연 자재를 쓰며 시설의 명시적 연소 설정을 유지한다.

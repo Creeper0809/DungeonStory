@@ -1,0 +1,157 @@
+work
+build
+orders
+world
+equipment
+quest
+trade
+zone
+menu
+wood item/wood item/material:lumber
+logging order/wood
+stone item/stone item/slag order/stone
+grass order/source:grass
+cave-mushroom item/food:cave-mushroom order/source:wild-cave-mushroom
+fragment item/item:ancient-core-fragment order/harvest:ancient-core-fragment
+ore item/ore order/harvest:loose-iron-ore
+bush order/surface:bare-bush
+sapling order/surface:sapling
+stump order/surface:stump
+berry item/food:berry order/surface:berry-bush
+herb item/material:medicinal-herb item/crop:hops order/surface:herb
+mushroom order/surface:mushroom
+grain item/food:grain order/surface:grain
+fish item/food:river-fish order/surface:river-fish
+fishing order/surface:fishing
+honey item/food:wild-honey order/surface:hive
+hunt order/surface:deer
+tracks order/surface:old-camp
+excavate
+harvest
+harvest-cancel
+survey
+survey-cancel
+work-allow
+work-hold
+direct
+site-cancel
+demolish
+draft
+attack
+repair
+upgrade
+research
+research-add
+research-remove
+target-next
+preview
+core
+heart
+goal
+population
+sun
+rain
+snow
+temperature
+raid
+hit
+join
+medical
+blocked
+water item/drinking-water item/water item/raw-water
+cave
+rations item/ration-plate item/food:grain-ration item/survival:preserved_food
+ladder item/field-ladder
+rope item/field-rope
+ingot item/ingot
+brick item/dressed-stone item/material:stone-block
+plate item/dungeon-stone-plate
+crate item/crate
+seed item/seed:mushroom-spores item/seed:grain
+stew item/food:mushroom-stew item/stew
+meat item/food:game-meat
+potato item/food:potato
+craft
+haul
+wagon
+reward
+home
+fort
+compass
+supplies
+check
+close
+cancel
+select-none
+select-all
+plus
+minus
+pause
+play
+rotate-up
+rotate-right
+rotate-down
+rotate-left
+back
+earlier
+later
+swap
+free
+leisure
+sleep
+move
+reload
+unload
+lock
+map
+fit
+fold
+expand
+help
+save
+load
+exit
+restart
+cloth item/material:cotton item/material:cloth
+medicine
+shield item/equipment:directional-shield
+bag item/compost
+villager
+fire
+gem item/food:glow-spore
+leaf
+danger
+clock
+rice item/meal
+straw item/resource:grass-straw
+scroll
+coin
+mouse-left
+mouse-right
+filter
+filter-idle
+filter-hover
+order-gather
+order-log
+order-clear
+order-excavate
+order-hunt
+order-survey
+order-work-area
+order-direct
+order-demolish
+order-cancel
+time-pause
+time-speed1
+time-speed3
+time-speed4
+map-open
+map-open-hover
+mini-minus
+mini-minus-hover
+mini-plus
+mini-plus-hover
+mini-fold
+mini-fold-hover
+mini-expand
+mini-expand-hover

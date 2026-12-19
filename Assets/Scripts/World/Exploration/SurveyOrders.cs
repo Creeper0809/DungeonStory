@@ -210,6 +210,12 @@ namespace DungeonStory.World.Exploration
             if (destination == null) throw new ArgumentNullException(nameof(destination));
             foreach (var order in orders.Values) destination.Add(new SurveyOrderSnapshot(order.Id, order.Resident, order.Area.Count, order.Destination, order.Status));
         }
+        internal void CopyTargets(List<(string OrderId, CellCoord Cell)> destination)
+        {
+            if (destination == null) throw new ArgumentNullException(nameof(destination));
+            foreach (var order in orders.Values)
+                foreach (var cell in order.Area) destination.Add((order.Id, cell));
+        }
         internal void Capture(ExplorationCheckpoint data)
         {
             data.nextSurveyId = nextId;

@@ -57,7 +57,25 @@ namespace DungeonStory.World.Construction
         public int Units { get; }
         public int OrderedUnits { get; }
         internal double PartialYield { get; }
+        public string OrderGroup { get; }
+        public bool Roams { get; }
+        public WildlifeSnapshot Wildlife { get; }
+        public bool Swims { get; }
+        public double SwimDuration { get; }
+        public int PreviousHeading { get; }
+        public CellCoord PreviousCell { get; }
+        public double MovedAt { get; }
+        public double GrowthRemaining { get; }
         internal GroundNodeSnapshot(IHarvestNode node)
-        { Cell = node.Cell; DefinitionId = node.Definition.Id; Item = node.Item; Units = node.Units; OrderedUnits = node.OrderedUnits; PartialYield = node.PartialYield; ExcavatesTerrain = node.Definition.ExcavatesTerrain; }
+        {
+            Wildlife = new WildlifeSnapshot(node.Wild);
+            OrderGroup = node.Definition.OrderGroup;
+            Roams = node.Definition.Life?.RoamSeconds > 0;
+            SwimDuration = node.SwimDuration;
+            PreviousHeading = node.PreviousHeading;
+            Swims = node.Definition.Life?.Swims == true;
+            PreviousCell = node.PreviousCell; MovedAt = node.MovedAt;
+            GrowthRemaining = Math.Max(0, (node.Definition.Life?.GrowthSeconds ?? 0) - node.GrowthElapsed);
+            Cell = node.Cell; DefinitionId = node.Definition.Id; Item = node.Item; Units = node.Units; OrderedUnits = node.OrderedUnits; PartialYield = node.PartialYield; ExcavatesTerrain = node.Definition.ExcavatesTerrain; }
     }
 }

@@ -32,25 +32,30 @@ namespace DungeonStory.World.TerrainGeneration
         public int SurfaceLakeCount { get; }
         public IReadOnlyList<ResourceSiteGenerationRule> Resources { get; }
         public LocalCaveProfile Caves { get; }
+        public bool GuaranteeStartingLandmarks { get; }
         public LocalGenerationSettings Distribution { get; }
         public LocalTerrainProfile(int surface, int relief, int lakeWidth, int lakeHeight, int capacityPerCell,
             IReadOnlyList<ResourceSiteGenerationRule> resources, int lakeCount = 1,
-            int surfaceLakeCount = 0, LocalCaveProfile caves = null, LocalGenerationSettings distribution = null)
+            int surfaceLakeCount = 0, LocalCaveProfile caves = null, LocalGenerationSettings distribution = null,
+            bool guaranteeStartingLandmarks = false)
         {
             if (surface < 5 || relief < 0 || lakeWidth < 2 || lakeHeight < 1 || capacityPerCell < 1 ||
-                lakeCount < 0 || surfaceLakeCount < 0 || resources == null)
+                lakeCount < 0 || surfaceLakeCount < 0 || resources == null || guaranteeStartingLandmarks && distribution == null)
                 throw new ArgumentException("Invalid local terrain profile.");
             Surface = surface; Relief = relief; LakeWidth = lakeWidth; LakeHeight = lakeHeight;
             CapacityPerCell = capacityPerCell;
             LakeCount = lakeCount;
             SurfaceLakeCount = surfaceLakeCount;
             Caves = caves; Distribution=distribution;
+            GuaranteeStartingLandmarks = guaranteeStartingLandmarks;
             var copy = new ResourceSiteGenerationRule[resources.Count];
             var keys = new Dictionary<string, ResourceSiteGenerationRule>(StringComparer.Ordinal);
             for (int i = 0; i < copy.Length; i++)
             {
                 var rule = resources[i];
                 if (rule == null || !keys.TryAdd(rule.Key, rule)) throw new ArgumentException("Missing or duplicate resource generation rule.");
+                if (rule.StartingPlacement != StartingResourcePlacement.None && !guaranteeStartingLandmarks)
+                    throw new ArgumentException("Starting resource needs the starting landmarks profile: " + rule.Key);
                 copy[i] = rule;
             }
             if (distribution != null) foreach (var value in distribution.ResourceFrequencies)
@@ -108,10 +113,28 @@ namespace DungeonStory.World.TerrainGeneration
             uint state = unchecked((uint)seed) ^ 2166136261u;
             foreach (char c in siteKey) state = unchecked((state ^ c) * 16777619u);
             int Next(int count) { state = unchecked(state * 1664525u + 1013904223u); return (int)(state % (uint)count); }
+            // Small modulus draws on the LCG alternate parity. Use high bits for
+            // independent orientation and distance choices in the starting area.
+            int Position(int count) => (int)((long)Next(1 << 24) * count >> 24);
             int surface = profile.Surface;
             var offset = new CellCoord(start.CenterHorizontally ? (width - start.Width) / 2 - start.X : 0, surface - start.Y);
             start = new TerrainStartFootprint(start.X + offset.X, start.Y, start.Width, start.Height, start.Area, dryLandMargin: start.DryLandMargin);
             long landLeft = (long)start.X - start.DryLandMargin, landRight = (long)start.X + start.Width + start.DryLandMargin;
+            CellCoord? pumpSite = null;
+            foreach (var rule in profile.Resources)
+            {
+                if (rule.StartingPlacement != StartingResourcePlacement.NearSettlement) continue;
+                // The source is under the leftmost column of its three-column shelf.
+                // Include the existing dry border when reserving the required support.
+                bool right = Position(2) == 1;
+                int gap = Position(3);
+                int x = right ? start.X + start.Width + gap : start.X - gap - 3;
+                if (x < 0 || x + 3 > width) throw new ArgumentException("Insufficient room for the starting resource shelf.");
+                pumpSite = new CellCoord(x, surface - 1);
+                landLeft = Math.Min(landLeft, x + 1);
+                landRight = Math.Max(landRight, x + 2);
+                break;
+            }
             if (landLeft < 0 || landRight > width)
                 throw new ArgumentException($"Terrain seed {seed}, site {siteKey}: map width {width} cannot fit the starting footprint and dry-land margin {start.DryLandMargin}.");
             var protectedStart = new TerrainStartFootprint((int)landLeft, start.Y, (int)(landRight - landLeft), start.Height, start.Area);
@@ -157,8 +180,17 @@ namespace DungeonStory.World.TerrainGeneration
                 for (int i = values.Count - 1; i > 0; i--) { int other = Next(i + 1); var value = values[i]; values[i] = values[other]; values[other] = value; }
             }
             var lakes = new List<GeneratedLakeCell>();
-            if(profile.Distribution!=null)
-                NaturalLakeDistribution.Carve(cells,width,height,tops,profile,protectedStart,lakes,Next);
+            CellCoord entrance = default;
+            if (profile.Distribution != null)
+            {
+                var layout = profile.GuaranteeStartingLandmarks
+                    ? StartingLandmarkLayout.Choose(width, profile, start, protectedStart, Position) : default;
+                NaturalLakeDistribution.CarveSurface(cells, width, height, tops, profile, protectedStart,
+                    layout, lakes, profile.GuaranteeStartingLandmarks ? Position : Next);
+                if (profile.GuaranteeStartingLandmarks)
+                    entrance = StartingCave.Carve(cells, width, height, tops, profile, protectedStart, layout, Position);
+                NaturalLakeDistribution.CarveUnderground(cells, width, tops, profile, lakes, Next);
+            }
             else
             {
             // Reserve the shore approaches as well as the water. Relief bounds how many
@@ -234,7 +266,7 @@ namespace DungeonStory.World.TerrainGeneration
                 caves=count==0?null:new LocalCaveProfile(count,caves.ChamberWidth,caves.PassageHeight,caves.SurfaceCover);
             }
             if(caves!=null) NaturalCaveCarver.Carve(cells,width,height,tops,caves,protectedStart,surface,lakes,Next,profile.Distribution!=null);
-            var sites = ResourceSiteDistribution.Place(siteKey, cells, width, height, profile, start, Next);
+            var sites = ResourceSiteDistribution.Place(siteKey, cells, width, height, profile, start, entrance, pumpSite, Next);
             return new LocalTerrainResult(width, height, cells, offset, lakes, sites);
         }
     }

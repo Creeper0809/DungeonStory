@@ -1,5 +1,6 @@
 using DungeonStory.World.Content;
 using DungeonStory.World.Environment;
+using DungeonStory.World.Industry;
 using DungeonStory.World.Runtime;
 using DungeonStory.World.Spatial;
 using NUnit.Framework;
@@ -81,8 +82,13 @@ namespace DungeonStory.Tests.WorldContracts
                 Assert.That(blocked.Inventory.Count("ore"), Is.EqualTo(1));
                 Assert.That(blocked.Inventory.Count("ingot"), Is.Zero, "The last slot belongs to the incoming delivery.");
                 Assert.That(blocked.Progress, Is.Zero);
+                Assert.That(world.Facilities.TryReadProductionReadiness("processor", production.RecipeKey, out var readiness), Is.True);
+                Assert.That(readiness.Kind, Is.EqualTo(ProductionReadinessKind.OutputFull));
+                Assert.That(readiness.Shortages, Is.Empty);
                 Assert.That(world.Construction.Workforce.SetPaused("carrier", true), Is.True);
                 Assert.That(world.Facilities.IncomingUnits("processor", "ore"), Is.Zero);
+                Assert.That(world.Facilities.TryReadProductionReadiness("processor", production.RecipeKey, out readiness), Is.True);
+                Assert.That(readiness.Kind, Is.EqualTo(ProductionReadinessKind.Ready));
                 for (int i = 0; i < 20; i++) world.Tick(.1, air);
                 Assert.That(world.Facilities.TryGetSnapshot("processor", out var completed), Is.True);
                 Assert.That(completed.Inventory.Count("ore"), Is.Zero);

@@ -61,21 +61,23 @@ namespace DungeonStory.World.Editor
                 SaveDemoGame("research-materials-inspector-probe.png");
                 Assert.That(host.Selection.SelectedCell, Is.EqualTo(new CellCoord(5, 0)),
                     "The queued mouse click must select the research bench cell. pointer=" + screen + " camera=" + camera.pixelRect);
+                SelectTool("research-open", false);
+                for (int i = 0; i < 4; i++) yield return null;
                 var panel = controls.Q("research-settings");
                 Assert.That(panel.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-                panel.Q<DropdownField>("research-project").value = fixture.ProjectAsset.Id;
+                SelectStudy(controls, fixture.ProjectAsset.Id);
                 yield return null;
                 var description = panel.Q<Label>("research-status");
                 Assert.That(description.text, Does.Contain(fixture.Wood.DisplayName + " 3개"));
                 Assert.That(description.text, Does.Contain(fixture.Stone.DisplayName + " 2개"));
                 var scroll = description.GetFirstAncestorOfType<ScrollView>();
-                Assert.That(scroll, Is.Not.Null, "The play inspector must expose its research section through scrolling.");
+                Assert.That(scroll, Is.Not.Null, "The research detail must scroll.");
                 scroll.ScrollTo(description);
                 for (int i = 0; i < 3; i++) yield return null;
                 Assert.That(description.worldBound.yMax, Is.LessThanOrEqualTo(scroll.contentViewport.worldBound.yMax + 1));
                 SaveDemoGame("research-materials-before.png");
-                Assert.That(panel.Q<Button>("facility-research-add").enabledSelf, Is.True);
-                SelectTool("facility-research-add", false);
+                Assert.That(panel.Q<Button>("research-add").enabledSelf, Is.True);
+                SelectTool("research-add", false);
                 for (int i = 0; i < 3; i++) yield return null;
                 Assert.That(world.Research.TryRead(fixture.ProjectAsset.Id, out var submitted) && submitted.IsQueued && submitted.MaterialSubmitted, Is.True);
                 Assert.That(description.text, Does.Contain("표본 제출됨"));
@@ -89,7 +91,7 @@ namespace DungeonStory.World.Editor
                 Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var restored, out reason), Is.True, reason);
                 Assert.That(restored.Research.TryRead(fixture.ProjectAsset.Id, out var resumed) && resumed.IsQueued && resumed.MaterialSubmitted, Is.True);
                 Assert.That(restored.Construction.SupplySnapshots.Single(value => value.Id == "samples").Inventory.Total, Is.Zero);
-                File.AppendAllText(EvidencePath(report), "PASS actual research inspector shows both sample labels/quantities; its queue button consumes both once, and JSON retains the submitted queue without replay. Controlled sample world.\n");
+                File.AppendAllText(EvidencePath(report), "PASS actual research tab shows both sample labels/quantities; its queue button consumes both once, and JSON retains the submitted queue without replay. Controlled sample world.\n");
             }
             finally
             {

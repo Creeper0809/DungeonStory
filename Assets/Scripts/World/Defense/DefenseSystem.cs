@@ -80,8 +80,10 @@ namespace DungeonStory.World.Industry
         public double WalkingCellsPerSecond { get; }
         public float ArrivalOffsetX { get; }
         public int FacingX { get; }
-        internal InvaderView(long id, string characterId, float x, float y, double readiness, bool downed, RaidActivity activity, string objective, string target, string cargo, int units, double walking, float arrivalOffset, int facing)
-        { Id = id; CharacterId = characterId; X = x; Y = y; Readiness = readiness; IsDowned = downed; Activity = activity; ObjectiveId = objective; TargetId = target; CargoItem = cargo; CargoUnits = units; WalkingCellsPerSecond = walking; ArrivalOffsetX = arrivalOffset; FacingX = facing; }
+        public CellCoord Cell { get; }
+        public bool IsScout { get; }
+        internal InvaderView(long id, string characterId, float x, float y, double readiness, bool downed, RaidActivity activity, string objective, string target, string cargo, int units, double walking, float arrivalOffset, int facing, CellCoord cell, bool isScout)
+        { Id = id; CharacterId = characterId; X = x; Y = y; Readiness = readiness; IsDowned = downed; Activity = activity; ObjectiveId = objective; TargetId = target; CargoItem = cargo; CargoUnits = units; WalkingCellsPerSecond = walking; ArrivalOffsetX = arrivalOffset; FacingX = facing; Cell = cell; IsScout = isScout; }
     }
 
     public readonly struct DefenseShotView
@@ -177,7 +179,7 @@ namespace DungeonStory.World.Industry
                 int facing = ArrivalOffset != 0 ? -Math.Sign(ArrivalOffset) :
                     Math.Sign((Path != null && Step < Path.Steps.Count ? Path.Steps[Step].To.X : Goal.X) - Cell.X);
                 if (facing == 0) facing = Entry.X > Cell.X ? -1 : 1;
-                return new InvaderView(Id, CharacterId, x, y, characters.Readiness(CharacterId), characters.IsDowned(CharacterId), Activity, Objective?.Id, TargetId, CarriedItem, Cargo, Kind.Speed*characters.Walking(CharacterId)*100/Kind.Traversal.WalkCost, (float)ArrivalOffset, facing);
+                return new InvaderView(Id, CharacterId, x, y, characters.Readiness(CharacterId), characters.IsDowned(CharacterId), Activity, Objective?.Id, TargetId, CarriedItem, Cargo, Kind.Speed*characters.Walking(CharacterId)*100/Kind.Traversal.WalkCost, (float)ArrivalOffset, facing, Cell, Objective?.IsScout == true);
             }
         }
         private IDefenseOccupants defenseOccupants;
@@ -324,7 +326,7 @@ namespace DungeonStory.World.Industry
             else actor.CharacterId = characters.ArriveArmed(serial, () => actor.Cell, kind.Equipment, kind.Species);
             if (string.IsNullOrWhiteSpace(actor.CharacterId)) return false;
             InitializeLoot(actor);
-            if (!HasRaidSchedule && incoming.Count == 0) evacuate();
+            if (actor.Objective?.IsScout != true && !HasRaidSchedule && !HasHostilePresence) evacuate();
             if(kind.Risk!=null)actor.Risk=new RaidRiskMemory(kind.Risk);
             incoming.Add(actor);
             if (planId != 0) (raidPlans.Find(planId) ?? throw new InvalidOperationException("Missing admitted raid plan.")).Active++;
@@ -548,10 +550,15 @@ namespace DungeonStory.World.Industry
                     double available = seconds;
                     if (entrance.TryEnter(actor.Entry, InvaderPolicy(actor)))
                         WorldEntrance.Advance(ref actor.ArrivalOffset, actor.Kind.Speed * characters.Walking(actor.CharacterId) * 100 / actor.Kind.Traversal.WalkCost, ref available);
-                    else AdvanceExteriorBreach(actor,ref available);
+                    else if (actor.Objective?.IsScout != true) AdvanceExteriorBreach(actor,ref available);
                     continue;
                 }
                 if(ConsumeCombatSteering(actor,i,seconds))continue;
+                if (actor.Objective?.IsScout == true)
+                {
+                    AdvanceScoutMission(i, seconds);
+                    continue;
+                }
                 if(AdvanceHostileCapture(actor,i,seconds))continue;
                 BeginDefenseTimingPhase(DefenseTimingPhase.BehaviorTree);
                 executableRoleActions.Clear();
@@ -675,7 +682,12 @@ namespace DungeonStory.World.Industry
 
         private void RemoveAt(int i)
         {
-            var plan = raidPlans.Find(incoming[i].PlanId); if (plan != null) plan.Active--;
+            var plan = raidPlans.Find(incoming[i].PlanId);
+            if (plan != null)
+            {
+                plan.Active--;
+                if (plan.Active == 0 && plan.Remaining == 0) raidPlans.Plans.Remove(plan);
+            }
             int last = incoming.Count - 1;
             incoming[i] = incoming[last]; incoming.RemoveAt(last);
 

@@ -8,7 +8,9 @@ namespace DungeonStory.World.Presentation
 {
     internal sealed class GridCharacterDyePanel : VisualElement
     {
-        private readonly DropdownField material = new() { choices = new List<string> { "머리·꼬리", "천", "금속", "가죽" }, index = 0 };
+        private enum Channel { Hair, Cloth, Trousers, Accent, Metal, Leather }
+        private readonly DropdownField material = new() { name = "dye-material" };
+        private readonly List<Channel> channels = new(6);
         private readonly Label species = new(), error = new();
         private readonly Button[] swatches;
         private readonly Button original;
@@ -32,7 +34,7 @@ namespace DungeonStory.World.Presentation
                 button.style.backgroundColor = palette.DyeColor(i);
                 colors.Add(button); swatches[i] = button;
             }
-            original = new Button(() => Apply(-1)) { text = "원색" }; colors.Add(original);
+            original = new Button(() => Apply(-1)) { name = "dye-original", text = "원색" }; colors.Add(original);
             Add(colors); Add(error);
             material.RegisterValueChangedCallback(_ => UpdateSelection());
             style.display = DisplayStyle.None;
@@ -45,23 +47,48 @@ namespace DungeonStory.World.Presentation
             bool visible = found && current.Species != null && swatches.Length > 0;
             style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             if (!visible) { actor = null; source = owner; return; }
-            if (actor == id && ReferenceEquals(source, owner) && shown.Revision == current.Revision &&
+            bool channelsChanged = shown.AppearanceDyeLabel != current.AppearanceDyeLabel ||
+                shown.SeparateClothDyes != current.SeparateClothDyes;
+            if (!channelsChanged && actor == id && ReferenceEquals(source, owner) && shown.Revision == current.Revision &&
                 shown.Species == current.Species && shown.Form == current.Form) return;
             actor = id; source = owner; shown = current;
-            if (material.choices[0] != current.AppearanceDyeLabel)
-            {
-                int selection = material.index;
-                material.choices = new List<string> { current.AppearanceDyeLabel, "천", "금속", "가죽" };
-                material.SetValueWithoutNotify(material.choices[Math.Max(0, selection)]);
-            }
+            if (channelsChanged) SetChannels();
             species.text = current.SpeciesLabel; error.text = ""; UpdateSelection();
         }
 
-        private int SelectedColor => material.index switch
-        { 0 => shown.Dyes.Hair, 1 => shown.Dyes.Cloth, 2 => shown.Dyes.Metal, _ => shown.Dyes.Leather };
+        private void SetChannels()
+        {
+            var selected = channels.Count == 0 ? Channel.Hair : channels[material.index];
+            var labels = new List<string>(6);
+            channels.Clear();
+            AddChannel(Channel.Hair, shown.AppearanceDyeLabel);
+            AddChannel(Channel.Cloth, shown.SeparateClothDyes ? "상의" : "천");
+            if (shown.SeparateClothDyes)
+            {
+                AddChannel(Channel.Trousers, "하의");
+                AddChannel(Channel.Accent, "보조색");
+            }
+            else if (selected is Channel.Trousers or Channel.Accent) selected = Channel.Cloth;
+            AddChannel(Channel.Metal, "금속");
+            AddChannel(Channel.Leather, "가죽");
+            material.choices = labels;
+            material.SetValueWithoutNotify(labels[channels.IndexOf(selected)]);
+
+            void AddChannel(Channel channel, string label) { channels.Add(channel); labels.Add(label); }
+        }
+
         private void UpdateSelection()
         {
-            int selected = SelectedColor;
+            int selected = channels[material.index] switch
+            {
+                Channel.Hair => shown.Dyes.Hair,
+                Channel.Cloth => shown.Dyes.Cloth,
+                Channel.Trousers => shown.Dyes.Trousers,
+                Channel.Accent => shown.Dyes.Accent,
+                Channel.Metal => shown.Dyes.Metal,
+                Channel.Leather => shown.Dyes.Leather,
+                _ => throw new InvalidOperationException()
+            };
             original.SetEnabled(selected != -1);
             for (int i = 0; i < swatches.Length; i++) swatches[i].SetEnabled(i != selected);
         }
@@ -70,8 +97,15 @@ namespace DungeonStory.World.Presentation
             changed();
             if (source == null || actor == null || !source.TryRead(actor, out var current)) return;
             var d = current.Dyes;
-            var next = new CharacterDyes(material.index == 1 ? color : d.Cloth, material.index == 2 ? color : d.Metal,
-                material.index == 3 ? color : d.Leather, material.index == 0 ? color : d.Hair);
+            var channel = channels[material.index];
+            int cloth = channel == Channel.Cloth ? color : d.Cloth;
+            int metal = channel == Channel.Metal ? color : d.Metal;
+            int leather = channel == Channel.Leather ? color : d.Leather;
+            int hair = channel == Channel.Hair ? color : d.Hair;
+            var next = current.SeparateClothDyes
+                ? new CharacterDyes(cloth, metal, leather, hair, channel == Channel.Trousers ? color : d.Trousers,
+                    channel == Channel.Accent ? color : d.Accent)
+                : new CharacterDyes(cloth, metal, leather, hair);
             if (!source.TryDye(actor, next, out var reason)) { error.text = reason; return; }
             error.text = ""; Refresh(actor, source); changed();
         }

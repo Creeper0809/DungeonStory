@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: meal-WorldItemSO-meal
   m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.WorldItemSO
   id: meal
-  displayName: 
+  displayName: "\uC2DD\uC0AC"
   handling: 0
   unitMassGrams: 1000
   tags:

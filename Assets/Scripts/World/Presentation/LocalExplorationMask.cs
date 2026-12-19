@@ -46,16 +46,33 @@ namespace DungeonStory.World.Presentation
         }
         internal bool DepthChanged(int block) => depthRevisions[block] != world.Grid.TerrainRevision;
 
-        internal bool UpdatePixel(CellCoord cell, int index, int offset, bool known, bool exterior, bool depthChanged)
+        internal bool UpdatePixel(CellCoord cell, int index, int offset, bool known, bool exterior, CellData observed, bool depthChanged)
         {
             var state = known ? world.Exploration.Read(cell) : Exploration.CellKnowledge.Unknown;
             byte visible = state == Exploration.CellKnowledge.Visible ? (exterior ? (byte)224 : (byte)255) :
                 state == Exploration.CellKnowledge.Remembered ? (exterior ? (byte)96 : (byte)127) : (byte)0;
-            var pixel = new Color(visible / 255f, depthChanged ? SurfaceDepth(cell) : lastPixels[index].g, 0, 0);
+            // Memory silhouettes use only previously observed cells and boundaries.
+            bool solid = known && observed.Area == CellArea.Blocked;
+            float relief = solid ? 1 : known && (observed.IsExcavated || observed.IsNaturalCavity) ? .5f : 0;
+            int edges = state == Exploration.CellKnowledge.Remembered && !exterior && !solid ? RememberedEdges(cell) : 0;
+            var pixel = new Color(visible / 255f, depthChanged ? SurfaceDepth(cell) : lastPixels[index].g, relief, edges / 255f);
             pixels[offset] = pixel;
-            if (lastPixels[index].r == pixel.r && lastPixels[index].g == pixel.g) return false;
+            if (lastPixels[index].Equals(pixel)) return false;
             lastPixels[index] = pixel;
             return true;
+        }
+
+        private int RememberedEdges(CellCoord cell)
+        {
+            int mask = 0;
+            if (Solid(cell.X, cell.Y, BoundaryAxis.Vertical)) mask |= 1;
+            if (Solid(cell.X + 1, cell.Y, BoundaryAxis.Vertical)) mask |= 2;
+            if (Solid(cell.X, cell.Y, BoundaryAxis.Horizontal)) mask |= 4;
+            if (Solid(cell.X, cell.Y + 1, BoundaryAxis.Horizontal)) mask |= 8;
+            return mask;
+
+            bool Solid(int x, int y, BoundaryAxis axis) =>
+                world.Exploration.TryReadRememberedBoundary(new BoundaryCoord(x,y,axis), out var edge) && edge.Boundary.IsSolid;
         }
 
         internal void SubmitChunk(int block, int left, int bottom, bool changed)
@@ -95,9 +112,9 @@ namespace DungeonStory.World.Presentation
                 bindTerrain(commands,camera);
                 float pixels=art.NativePixelsPerCell>0?art.NativePixelsPerCell:art.Soil.sprite.rect.width;
                 commands.SetGlobalVector("_DungeonVisibilityStyle",new Vector4(pixels,
-                    pixels*coordinates.CellHeight/coordinates.CellWidth,art.DarknessEdgeCells,art.DarknessClearLight/100f));
-                commands.SetGlobalVector("_DungeonVisibilityOutside",new Vector4(outdoor/100f,
-                    (world.Exploration.Definition?.VisibilityThreshold ?? 1)/100f,
+                    pixels*coordinates.CellHeight/coordinates.CellWidth,art.DarknessEdgeCells,art.DarknessClearLight/DungeonLightingView.LightScale));
+                commands.SetGlobalVector("_DungeonVisibilityOutside",new Vector4(Mathf.Clamp01(outdoor/DungeonLightingView.LightScale),
+                    (world.Exploration.Definition?.VisibilityThreshold ?? 1)/DungeonLightingView.LightScale,
                     art.SurfaceDepth*coordinates.CellWidth/coordinates.CellHeight,0));
             }
             context.ExecuteCommandBuffer(commands);

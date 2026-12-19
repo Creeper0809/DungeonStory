@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Presentation::DungeonStory.World.Presentation.CharacterWetnessSO
   soakingSeconds: {x: 5, y: 12, z: 9}
   dryingSeconds: {x: 12, y: 30, z: 22}
-  skinTint: {r: 0.98, g: 0.99, b: 1, a: 1}
-  fabricTint: {r: 0.94, g: 0.96, b: 0.98, a: 1}
-  hairTint: {r: 0.94, g: 0.96, b: 0.98, a: 1}
-  highlights: {x: 0.6, y: 0.4, z: 0.55}
-  dripInterval: 1.1
+  skinTint: {r: 0.94, g: 0.96, b: 0.99, a: 1}
+  fabricTint: {r: 0.76, g: 0.8, b: 0.85, a: 1}
+  hairTint: {r: 0.8, g: 0.83, b: 0.88, a: 1}
+  highlights: {x: 0.75, y: 0.65, z: 0.7}
+  dripInterval: 0.65
   dripThreshold: 0.35
   dripColor: {r: 0.66, g: 0.83, b: 0.87, a: 0.9}
   whiteBrightness: 0.65

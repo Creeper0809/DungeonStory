@@ -37,11 +37,15 @@ namespace DungeonStory.World.Content
         [SerializeField, Min(0)] private float nativePixelsPerCell;
         [SerializeField, Min(0), Tooltip("Walking line below the rear edge of the floor's top face, in source pixels. Does not change navigation.")]
         private int floorWalkDepthPixels = 16;
+        [SerializeField, Min(0), Tooltip("Vertical inset below the logical cell boundary where built and cave floor top faces start, aligning them with the outdoor turf top.")]
+        private int floorTopInsetPixels = 12;
         [SerializeField, Min(0), Tooltip("Shared top-face depth of floor, turf and thresholds in source pixels.")]
         private int surfaceDepthPixels = 24;
         [SerializeField, Min(1)] private float stairLandingHeightCells = 3;
         public int SurfaceDepthPixels => nativePixelsPerCell > 0 ? surfaceDepthPixels : 0;
         public float SurfaceDepth => nativePixelsPerCell > 0 ? surfaceDepthPixels / nativePixelsPerCell : 0;
+        public int FloorTopInsetPixels => nativePixelsPerCell > 0 ? floorTopInsetPixels : 0;
+        public float FloorTopInset => nativePixelsPerCell > 0 ? floorTopInsetPixels / nativePixelsPerCell : 0;
         public float FloorWalkOffset => nativePixelsPerCell > 0 ? -floorWalkDepthPixels / nativePixelsPerCell : 0;
         [SerializeField] private float[] backdropParallax = Array.Empty<float>();
         [SerializeField, Tooltip("Per-layer canopy edge: height variation and horizontal span, in cells. Zero keeps the authored edge.")]
@@ -149,14 +153,19 @@ namespace DungeonStory.World.Content
         public PrecipitationAppearance RainAppearance => rain ?? throw new InvalidOperationException("Rain appearance is not assigned on " + name);
         public PrecipitationAppearance SnowAppearance => snow ?? throw new InvalidOperationException("Snow appearance is not assigned on " + name);
         [SerializeField] private Sprite[] wallpaperColumns;
+        [SerializeField] private Sprite[] aboveGroundWallpaperColumns = Array.Empty<Sprite>();
         [SerializeField, Min(1)] private int wallpaperBaseRows = 16, wallpaperCorniceRows = 16;
         public Sprite WallpaperColumn(int x) => wallpaperColumns[x % wallpaperColumns.Length];
+        public Sprite WallpaperColumn(int x, bool aboveGround) =>
+            aboveGround && aboveGroundWallpaperColumns != null && aboveGroundWallpaperColumns.Length > 0
+                ? aboveGroundWallpaperColumns[x % aboveGroundWallpaperColumns.Length]
+                : WallpaperColumn(x);
         public int WallpaperColumnCount => wallpaperColumns.Length;
 
-        public bool CanJoinWallpaperColumns(int left, int right)
+        public bool CanJoinWallpaperColumns(int left, int right, bool aboveGround = false)
         {
-            var first = WallpaperColumn(left);
-            var next = WallpaperColumn(right);
+            var first = WallpaperColumn(left, aboveGround);
+            var next = WallpaperColumn(right, aboveGround);
             if (first.packed || next.packed || first.texture.filterMode != FilterMode.Point) return false;
             var a = first.rect;
             var b = next.rect;

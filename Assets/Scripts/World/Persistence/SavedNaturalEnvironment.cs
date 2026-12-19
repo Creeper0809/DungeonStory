@@ -13,7 +13,7 @@ namespace DungeonStory.World.Persistence
         public double flowUnitsPerSecond, stepSeconds;
         public ResourceSitesCheckpoint resources;
         public bool hasPrecipitation;
-        public double rainUnitsPerSecond, snowUnitsPerSecond, meltUnitsPerSecond;
+        public double rainUnitsPerSecond, snowUnitsPerSecond, meltUnitsPerSecond, naturalDrainageUnitsPerSecond;
         public float meltTemperature, snowThicknessRatio;
         public int surfaceFreezingVersion;
         public bool freezingEnabled;
@@ -25,7 +25,7 @@ namespace DungeonStory.World.Persistence
         // JsonUtility creates empty inline objects for absent optional systems.
         internal bool HasPayload => materials?.Length > 0 || capacityPerCell != 0 || flowUnitsPerSecond != 0 || stepSeconds != 0 ||
             resources?.definitions?.Length > 0 || resources?.sites?.Length > 0 || hasPrecipitation || rainUnitsPerSecond != 0 ||
-            snowUnitsPerSecond != 0 || meltUnitsPerSecond != 0 || meltTemperature != 0 || snowThicknessRatio != 0 ||
+            snowUnitsPerSecond != 0 || meltUnitsPerSecond != 0 || naturalDrainageUnitsPerSecond != 0 || meltTemperature != 0 || snowThicknessRatio != 0 ||
             !string.IsNullOrEmpty(precipitation) || !string.IsNullOrEmpty(naturalDrinkingWater) ||
             !string.IsNullOrEmpty(naturalDrinkingFluid) || !string.IsNullOrEmpty(precipitationFluid) || HasFreezingPayload;
         private bool HasFreezingPayload=>surfaceFreezingVersion!=0||freezingEnabled||freezeTemperature!=0||freezeUnitsPerSecond!=0||maximumSurfaceIceUnits!=0;
@@ -34,7 +34,7 @@ namespace DungeonStory.World.Persistence
             if (!hasPrecipitation)
             {
                 if (!string.IsNullOrEmpty(precipitation) || !string.IsNullOrEmpty(precipitationFluid) || rainUnitsPerSecond != 0 || snowUnitsPerSecond != 0 ||
-                    meltUnitsPerSecond != 0 || meltTemperature != 0 || snowThicknessRatio != 0 || HasFreezingPayload)
+                    meltUnitsPerSecond != 0 || naturalDrainageUnitsPerSecond != 0 || meltTemperature != 0 || snowThicknessRatio != 0 || HasFreezingPayload)
                     throw new ArgumentException("Unexpected disabled precipitation state.");
                 return null;
             }
@@ -42,9 +42,10 @@ namespace DungeonStory.World.Persistence
                 throw new ArgumentException("Invalid surface freezing definition schema.");
             // Earlier precipitation definitions had no phase settings; their registered material remains non-freezing.
             var definition=surfaceFreezingVersion==0
-                ?new SurfacePrecipitationDefinition(precipitationFluid,rainUnitsPerSecond,snowUnitsPerSecond,meltTemperature,meltUnitsPerSecond,snowThicknessRatio)
+                ?new SurfacePrecipitationDefinition(precipitationFluid,rainUnitsPerSecond,snowUnitsPerSecond,meltTemperature,meltUnitsPerSecond,snowThicknessRatio,
+                    naturalDrainageUnitsPerSecond:naturalDrainageUnitsPerSecond)
                 :new SurfacePrecipitationDefinition(precipitationFluid,rainUnitsPerSecond,snowUnitsPerSecond,meltTemperature,meltUnitsPerSecond,snowThicknessRatio,
-                    freezingEnabled,freezeTemperature,freezeUnitsPerSecond,maximumSurfaceIceUnits);
+                    freezingEnabled,freezeTemperature,freezeUnitsPerSecond,maximumSurfaceIceUnits,naturalDrainageUnitsPerSecond);
             var state = new SurfacePrecipitationSimulation(grid, liquid, definition);
             state.RestoreCheckpoint(precipitation);
             return state;
@@ -74,6 +75,7 @@ namespace DungeonStory.World.Persistence
                 rainUnitsPerSecond = surface?.Definition.RainUnitsPerSecond ?? 0,
                 snowUnitsPerSecond = surface?.Definition.SnowUnitsPerSecond ?? 0,
                 meltUnitsPerSecond = surface?.Definition.MeltUnitsPerSecond ?? 0,
+                naturalDrainageUnitsPerSecond = surface?.Definition.NaturalDrainageUnitsPerSecond ?? 0,
                 meltTemperature = surface?.Definition.MeltTemperature ?? 0,
                 snowThicknessRatio = surface?.Definition.SnowThicknessRatio ?? 0,
                 precipitation = surface?.CaptureCheckpoint(), precipitationFluid = surface?.Definition.FluidKind,

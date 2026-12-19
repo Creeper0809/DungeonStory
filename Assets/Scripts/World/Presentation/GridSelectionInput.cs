@@ -17,27 +17,36 @@ namespace DungeonStory.World.Presentation
         private GridView view;
         private Camera inputCamera;
         private InputAction point, press, context;
-        private CellCoord? areaStart;
-        private CellCoord areaEnd;
-        internal Func<bool> UsesArea { get; set; }
-        internal event Action<CellCoord,CellCoord> AreaSelected;
-        internal Rect? AreaPreviewScreen
+        private CellCoord? areaStart, selectionStart;
+        private Vector2 pressPoint;
+        private bool draggingSelection, adding;
+        internal Func<bool> UsesSelectionBox { get; set; }
+        internal event Action<CellCoord,CellCoord,bool> BoxSelected;
+        internal bool AddingSingle { get; private set; }
+
+        internal bool CancelBox()
         {
-            get
-            {
-                if (!areaStart.HasValue || grid==null || UsesArea?.Invoke()!=true) return null;
-                int minX=Math.Min(areaStart.Value.X,areaEnd.X), minY=Math.Min(areaStart.Value.Y,areaEnd.Y);
-                int maxX=Math.Max(areaStart.Value.X,areaEnd.X)+1, maxY=Math.Max(areaStart.Value.Y,areaEnd.Y)+1;
-                var bounds=new Rect();
-                for (int i=0;i<4;i++)
-                {
-                    var screen=inputCamera.WorldToScreenPoint(coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(i%2==0 ? minX : maxX,i<2 ? minY : maxY,0)));
-                    if (i==0) bounds=new Rect(screen.x,screen.y,0,0);
-                    else bounds=Rect.MinMaxRect(Mathf.Min(bounds.xMin,screen.x),Mathf.Min(bounds.yMin,screen.y),Mathf.Max(bounds.xMax,screen.x),Mathf.Max(bounds.yMax,screen.y));
-                }
-                return bounds;
-            }
+            bool active = selectionStart.HasValue;
+            selectionStart = null;
+            draggingSelection = false;
+            return active;
         }
+
+        internal bool TryGetSelectionBox(out CellCoord start, out CellCoord end, out bool additive)
+        {
+            start = selectionStart.GetValueOrDefault();
+            end = default;
+            additive = adding;
+            return selectionStart.HasValue && draggingSelection && press.IsPressed() && TryAreaEnd(out end);
+        }
+        internal Func<bool> UsesArea { get; set; }
+        internal Func<bool> UsesSurface { get; set; }
+        internal Vector3 AreaOffset => UsesSurface?.Invoke() == true ? view.SurfaceOffset : Vector3.zero;
+        internal Func<bool> TryDismissOnRightClick { get; set; }
+        internal Func<bool> TryDismissBeforeWorldClick { get; set; }
+        internal Func<float, Vector2, bool> TryConsumeWheel { get; set; }
+        internal event Action<CellCoord,CellCoord> AreaSelected;
+        internal Vector2 PointerScreen => point.ReadValue<Vector2>();
         internal event Action<CellCoord> CellClicked;
         internal event Action<CellCoord,Vector2> CellRightClicked;
         internal Func<Vector2, bool> BlocksPointer { get; set; }
@@ -52,6 +61,7 @@ namespace DungeonStory.World.Presentation
         {
             if (target == null || mapping == null || targetView == null || camera == null)
                 throw new ArgumentNullException();
+            areaStart = null; CancelBox();
             grid = target;
             coordinates = mapping;
             view = targetView;
@@ -83,7 +93,45 @@ namespace DungeonStory.World.Presentation
             var plane = new Plane(coordinates.Normal, coordinates.Origin);
             Ray ray = inputCamera.ScreenPointToRay(screenPoint);
             if (!plane.Raycast(ray, out float distance)) { view.ShowSelection(null); return false; }
-            return TrySelect(ray.GetPoint(distance));
+            var hit = ray.GetPoint(distance);
+            if (UsesSurface?.Invoke() == true && view.TryPickGround(hit, out var resource))
+            {
+                LastClickWorld = hit;
+                return TrySelectCell(resource);
+            }
+            return TrySelect(hit);
+        }
+
+        internal bool TryGetOrderArea(bool allowHover, out CellCoord start, out CellCoord end, out bool hovering)
+        {
+            start = end = default;
+            hovering = !areaStart.HasValue;
+            if (grid == null || !isActiveAndEnabled || context.IsPressed() || context.WasPressedThisFrame() ||
+                UsesArea?.Invoke() != true) return false;
+            if (hovering)
+            {
+                if (!allowHover || press.IsPressed() || press.WasReleasedThisFrame() || !TryAreaEnd(out end)) return false;
+                start = end;
+                return true;
+            }
+            start = areaStart.Value;
+            return press.IsPressed() && TryAreaEnd(out end);
+        }
+
+        private bool IsBlocked(Vector2 screen) =>
+            EventSystem.current != null && EventSystem.current.IsPointerOverGameObject() || BlocksPointer?.Invoke(screen) == true;
+
+        private bool TryAreaEnd(out CellCoord cell)
+        {
+            var screen = PointerScreen;
+            cell = default;
+            return !IsBlocked(screen) && TryAreaCell(screen, out cell);
+        }
+
+        internal bool TryGetPlacementCell(out CellCoord cell)
+        {
+            cell = default;
+            return grid != null && isActiveAndEnabled && TryAreaEnd(out cell) && view.CanInspect(cell);
         }
 
         private bool TryAreaCell(Vector2 screen, out CellCoord cell)
@@ -93,11 +141,11 @@ namespace DungeonStory.World.Presentation
             var ray=inputCamera.ScreenPointToRay(screen);
             var plane=new Plane(coordinates.Normal,coordinates.Origin);
             if (!plane.Raycast(ray,out float distance)) return false;
-            cell=coordinates.WorldToCell(ray.GetPoint(distance));
+            cell=coordinates.WorldToCell(ray.GetPoint(distance) - AreaOffset);
             return grid.Contains(cell);
         }
 
-        internal void Unbind() { areaStart=null; grid = null; coordinates = null; view = null; inputCamera = null; }
+        internal void Unbind() { areaStart=null; CancelBox(); grid = null; coordinates = null; view = null; inputCamera = null; }
         private void OnEnable()
         {
             point ??= new InputAction("Grid Point", InputActionType.Value, "<Pointer>/position");
@@ -114,28 +162,43 @@ namespace DungeonStory.World.Presentation
         {
             bool right=context?.WasPressedThisFrame()==true;
             if (grid == null) return;
+            if (selectionStart.HasValue)
+            {
+                if (right || Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+                {
+                    CancelBox();
+                    TryDismissOnRightClick?.Invoke();
+                    return;
+                }
+                if (UsesSelectionBox?.Invoke() != true) { CancelBox(); return; }
+                var pointNow = PointerScreen;
+                draggingSelection |= (pointNow - pressPoint).sqrMagnitude >= 25f;
+                if (press.WasReleasedThisFrame()) FinishSelection(pointNow);
+                else if (!press.IsPressed()) CancelBox();
+                return;
+            }
             if (areaStart.HasValue)
             {
-                Vector2 pointer=point.ReadValue<Vector2>();
-                bool blocked=EventSystem.current != null && EventSystem.current.IsPointerOverGameObject() || BlocksPointer?.Invoke(pointer)==true;
                 if (right || UsesArea?.Invoke()!=true) areaStart=null;
                 else if (press.WasReleasedThisFrame())
                 {
                     var start=areaStart.Value;
                     areaStart=null;
-                    if (!blocked && TryAreaCell(pointer, out var finish)) AreaSelected?.Invoke(start,finish);
+                    if (TryAreaEnd(out var finish)) AreaSelected?.Invoke(start,finish);
                     return;
                 }
                 else
                 {
-                    if (!blocked && TryAreaCell(pointer,out var finish)) areaEnd=finish;
+                    if (!press.IsPressed()) areaStart = null;
                     return;
                 }
             }
             if (!press.WasPressedThisFrame() && !right) return;
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
-            Vector2 screen = point.ReadValue<Vector2>();
-            if (BlocksPointer?.Invoke(screen) == true) return;
+            // Dismissing an open command does not require an inspectable map cell.
+            if (right && TryDismissOnRightClick?.Invoke()==true) return;
+            Vector2 screen = PointerScreen;
+            if (IsBlocked(screen)) return;
+            if (!right && TryDismissBeforeWorldClick?.Invoke() == true) return;
             if(right)
             {
                 if(!inputCamera.pixelRect.Contains(screen))return;
@@ -148,9 +211,41 @@ namespace DungeonStory.World.Presentation
             if (UsesArea?.Invoke()==true)
             {
                 if (!TryAreaCell(screen,out var areaCell)) return;
-                areaStart=areaEnd=areaCell;
+                if (press.IsPressed()) areaStart = areaCell;
+                else if (press.WasReleasedThisFrame()) AreaSelected?.Invoke(areaCell, areaCell);
                 return;
             }
+            if (UsesSelectionBox?.Invoke() == true)
+            {
+                if (!TryAreaCell(screen, out var first)) return;
+                selectionStart = first;
+                pressPoint = screen;
+                adding = Keyboard.current?.shiftKey.isPressed == true;
+                draggingSelection = false;
+                if (press.WasReleasedThisFrame()) FinishSelection(screen);
+                return;
+            }
+            Click(screen);
+        }
+
+        private void FinishSelection(Vector2 screen)
+        {
+            var first = selectionStart.Value;
+            bool box = draggingSelection;
+            CancelBox();
+            if (IsBlocked(screen)) return;
+            if (box)
+            {
+                if (TryAreaCell(screen, out var last)) BoxSelected?.Invoke(first, last, adding);
+                return;
+            }
+            AddingSingle = adding;
+            try { Click(screen); }
+            finally { AddingSingle = false; }
+        }
+
+        private void Click(Vector2 screen)
+        {
             if (!TrySelectScreenPoint(screen)) return;
             if (CellClicked == null) return;
             var clickedGrid = grid;
@@ -161,8 +256,8 @@ namespace DungeonStory.World.Presentation
                 observer(cell);
             }
         }
-        private void OnApplicationFocus(bool focused) { if (!focused) areaStart=null; }
-        private void OnDisable() { areaStart=null; point?.Disable(); press?.Disable(); context?.Disable(); }
+        private void OnApplicationFocus(bool focused) { if (!focused) { areaStart=null; CancelBox(); } }
+        private void OnDisable() { areaStart=null; CancelBox(); point?.Disable(); press?.Disable(); context?.Disable(); }
         private void OnDestroy() { point?.Dispose(); press?.Dispose(); context?.Dispose(); Unbind(); }
     }
 }

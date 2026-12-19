@@ -24,6 +24,7 @@ namespace DungeonStory.World.Presentation
         private GridView waterPresentation;
         private GridSandboxTools selectionTools;
         private GroundHarvestView harvestView;
+        private HuntingView huntingView;
         private GroundResourceField fallingGround;
         private readonly List<GroundFall> groundFalls = new();
         private double groundFallSeconds;
@@ -41,6 +42,47 @@ namespace DungeonStory.World.Presentation
             if (from.Y > to.Y) groundFalls.Add(new GroundFall(from, to, item, units, groundFallSeconds));
         }
         private FacilitySpriteView facilitySprites;
+        internal FacilityArtCatalogSO.Entry PlacementArt(string id, CellCoord cell, Footprint shape, out Vector2 foot)
+        {
+            foot = new Vector2(cell.X, cell.Y);
+            return facilitySprites?.PlacementArt(id, cell, shape, out foot);
+        }
+        private CoreFractureView coreFracture;
+        private GridWorld coreFractureWorld;
+        private string fracturedFacility;
+        internal void SetCoreFracture(string facilityId, float elapsed)
+        {
+            if (!float.IsFinite(elapsed) || elapsed < 0) throw new ArgumentOutOfRangeException(nameof(elapsed));
+            if (host?.World == null || !host.World.Facilities.TryGetSnapshot(facilityId, out var facility))
+                throw new InvalidOperationException("The core fracture target is missing.");
+            if (coreFractureWorld != host.World || fracturedFacility != facilityId) ClearCoreFracture();
+            facilitySprites ??= new FacilitySpriteView(transform);
+            facilitySprites.BindGround(host.World.Grid, walkingArt ??= WorldSiteArtSO.Resolve(host.Definition.Appearance), host.Coordinates.CellWidth / host.Coordinates.CellHeight);
+            if (!facilitySprites.TryReadFractureArt(facility, out var artwork, out var foot))
+                throw new InvalidOperationException("The core fracture target has no authored artwork.");
+            if (coreFracture == null)
+            {
+                coreFracture = new CoreFractureView(transform, artwork);
+                coreFractureWorld = host.World; fracturedFacility = facilityId;
+                facilitySprites.HideFacility(facilityId);
+                waterPresentation = host.GetComponent<GridView>();
+                waterPresentation?.HideFacilityAmbience(facilityId);
+            }
+            var basis = transform.worldToLocalMatrix * host.Coordinates.CellToWorld;
+            var depth = transform.worldToLocalMatrix.MultiplyVector(-host.Coordinates.Normal);
+            basis.SetColumn(2, new Vector4(depth.x, depth.y, depth.z, 0));
+            coreFracture.SetVisible(host.HomePresentationVisible && isActiveAndEnabled);
+            // Debris lands on the visible floor, including terrain drawn below the cell boundary.
+            if (!artwork.AlignToWalkSurface) foot.y += WalkingOffset(foot.x, foot.y);
+            coreFracture.Show(elapsed, foot, basis);
+        }
+        internal void ClearCoreFracture()
+        {
+            coreFracture?.Dispose(); coreFracture = null;
+            coreFractureWorld = null; fracturedFacility = null;
+            facilitySprites?.HideFacility(null);
+            waterPresentation?.HideFacilityAmbience(null);
+        }
         private TableMealView tableMeals;
         private WorldPropArtSO propArt;
         private ItemSpriteBatch groundProps, beltProps, installedProps;
@@ -110,7 +152,7 @@ namespace DungeonStory.World.Presentation
         private Vector2? characterMotionAnchor;
         private Vector2? characterFlightLanding;
         private float characterPoseSpeed;
-        private bool characterSynchronizedPose;
+        private bool characterSynchronizedPose, characterFeetPlanted;
         private (int crew, int visitors, int hostiles, int prisoners) characterCounts;
         private int drawingCharacterOrder;
         private float characterOrderStep = 1;
@@ -118,7 +160,7 @@ namespace DungeonStory.World.Presentation
         private float characterPassageOpacity = 1;
         private Vector4? characterPassageWindows;
         private void BeginCharacter(string id, int order)
-        { characterSynchronizedPose = false; drawingCharacter = id; drawingCharacterOrder = order; drawingInsideFixture = false; characterMotionAnchor = characterFlightLanding = null; characterPoseSpeed = 0; characterPassageOpacity = 1; characterPassageWindows = null; }
+        { characterSynchronizedPose = characterFeetPlanted = false; drawingCharacter = id; drawingCharacterOrder = order; drawingInsideFixture = false; characterMotionAnchor = characterFlightLanding = null; characterPoseSpeed = 0; characterPassageOpacity = 1; characterPassageWindows = null; }
 
         private void ObserveLedgeLanding(CellCoord from, CellCoord? destination, float fraction, float lift)
         {
@@ -187,7 +229,7 @@ namespace DungeonStory.World.Presentation
             drawingInsideFixture = insideFixture;
             activeCharacters.Draw(drawingCharacter, center, right * (GridActorSymbols.BodyScale * characterScale), up * (GridActorSymbols.BodyScale * characterScale), Color.white,
                 depth: CharacterDepth(.144f), nativeAxisMultiplier: 1 / GridActorSymbols.BodyScale, visibleCorner: visibleCorner,
-                partDepthRange: (insideFixture ? .006f : .160f) * characterOrderStep * .04f, groundContact: !insideFixture, coveredUpperRight: coveredUpperRight, locomotionAnchor: characterMotionAnchor, poseSpeed: characterPoseSpeed, passageOpacity: characterPassageOpacity, passageWindows: characterPassageWindows, flightLanding: characterFlightLanding, synchronizedPose: characterSynchronizedPose);
+                partDepthRange: (insideFixture ? .006f : .160f) * characterOrderStep * .04f, groundContact: !insideFixture, coveredUpperRight: coveredUpperRight, locomotionAnchor: characterMotionAnchor, poseSpeed: characterPoseSpeed, passageOpacity: characterPassageOpacity, passageWindows: characterPassageWindows, flightLanding: characterFlightLanding, synchronizedPose: characterSynchronizedPose, feetPlanted: characterFeetPlanted);
             return true;
         }
         private static readonly Vector2[] Sides = { Vector2.right, Vector2.up, Vector2.left, Vector2.down };
@@ -282,6 +324,8 @@ namespace DungeonStory.World.Presentation
         private readonly Dictionary<(string facility, string item), int> itemsInHands = new();
         private GridInteractionArt interactionArt;
         private bool hasCareFixture, hasCheckout;
+        private readonly List<string> fishingFixtures = new();
+        private readonly Dictionary<CellCoord, (string worker, int facing)> bankOperators = new();
         private long shopRevision = -1;
         private bool compactCustomers;
         private Mesh customersMesh;
@@ -289,7 +333,7 @@ namespace DungeonStory.World.Presentation
         internal int DrawnCustomerCount { get; private set; }
         // Profiles are resolved once per content identity for the bound world.
         private readonly Dictionary<string, WorldSymbolProfileSO> itemArt = new(StringComparer.Ordinal);
-        private readonly Dictionary<string, WorldSymbolProfileSO> harvestArt = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, (WorldSymbolProfileSO profile, bool mineral)> harvestArt = new(StringComparer.Ordinal);
         private WorldSymbolProfileSO ItemArt(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -300,14 +344,16 @@ namespace DungeonStory.World.Presentation
             }
             return profile;
         }
-        private WorldSymbolProfileSO HarvestArt(string id)
+        private (WorldSymbolProfileSO profile, bool mineral) HarvestArt(in GroundNodeSnapshot node)
         {
-            if (!harvestArt.TryGetValue(id, out var profile))
+            if (!harvestArt.TryGetValue(node.DefinitionId, out var art))
             {
-                profile = host.Definition.Content?.FindHarvestAppearance(id);
-                harvestArt.Add(id, profile);
+                art.profile = host.Definition.Content?.FindHarvestAppearance(node.DefinitionId);
+                art.mineral = DungeonResourceSiteView.IsMineral(host.World, node.Item);
+                if (art.mineral && !art.profile) art.profile = ItemArt(node.Item);
+                harvestArt.Add(node.DefinitionId, art);
             }
-            return profile;
+            return art;
         }
         private Color32 ItemColor(string id, Color32 unconfigured) => ItemArt(id) is { } art ? art.Color : unconfigured;
         private GridWorldBehaviour host;
@@ -546,7 +592,11 @@ namespace DungeonStory.World.Presentation
                 crewCharacters?.Animate(); visitorCharacters?.Animate();
                 hostileCharacters?.Animate(); captiveCharacters?.Animate();
             }
-            if(host.World != null && host.HomePresentationVisible) harvestView?.UpdateMotion(host.World.Facilities.SimulatedSeconds);
+            if(host.World != null && host.HomePresentationVisible)
+            {
+                harvestView?.UpdateMotion(host.World.Facilities.SimulatedSeconds);
+                huntingView?.Tick(host.World.Facilities.SimulatedSeconds, symbolToLocal, waterPresentation?.Water);
+            }
             if (host.World != null && host.HomePresentationVisible && actor != null &&
                 (crewCharacters != null && crewCharacters.TryReadBodyCenter(host.World, actor, out var pathPosition, out var pathHeight) ||
                  visitorCharacters != null && visitorCharacters.TryReadBodyCenter(host.World, actor, out pathPosition, out pathHeight) ||
@@ -561,6 +611,7 @@ namespace DungeonStory.World.Presentation
 
         private void RefreshView()
         {
+            if (coreFracture != null && coreFractureWorld != host.World) ClearCoreFracture();
 #if DUNGEONSTORY_GRID_RENDERED_QA
             using var cpu = new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.FacilityView);
 #endif
@@ -650,6 +701,7 @@ namespace DungeonStory.World.Presentation
                 workerPoseLayoutChanged = RebuildLayoutGeometry(system, worldChanged);
                 indicators.Clear(); conveyors.Clear(); continuousIndicators.Clear(); fixtures.Clear(); sprinklerIndices.Clear();
                 hasCareFixture = hasCheckout = false;
+                fishingFixtures.Clear();
                 for (int i = 0; i < layoutNodes.Count; i++)
                 {
                     var node = layoutNodes[i];
@@ -663,6 +715,7 @@ namespace DungeonStory.World.Presentation
                             hasCheckout |= f.Kind == FacilityInteractionKind.Checkout;
                         }
                     if (def.Sprinkler != null && !node.Ruined) sprinklerIndices.Add(i);
+                    if (!node.Ruined && facilitySprites.HasFishingRod(def.Id)) fishingFixtures.Add(node.Id);
                     string primary = def.Interaction == null ? node.Id : def.InteractionStationId(node.Id, def.Interaction);
                     fixtures.TryGetValue(primary, out var fixture);
                     if (fixture.Valid && (fixture.Kind is FacilityInteractionKind.Shelf or FacilityInteractionKind.Tap) ||
@@ -789,7 +842,9 @@ namespace DungeonStory.World.Presentation
                 symbolToLocal.MultiplyVector(Vector3.up).magnitude * .6f, host.SimulationSpeed, host.WorldCamera, defense: true);
             pendingSymbolLayout |= layout;
             pendingSymbolRead |= shopChanged;
-            facilitySprites.Refresh(system, symbolToLocal, host.World.Environment, host.World.Liquids, ItemArt, selectionTools?.SelectedFacilityId, waterPresentation?.Particles);
+            if (!waterPresentation) waterPresentation = host.GetComponentInChildren<GridView>();
+            facilitySprites.Refresh(system, symbolToLocal, host.World.Environment, host.World.Liquids, ItemArt, selectionTools?.SelectedFacilityId,
+                waterPresentation?.Particles, host.World.Construction.Ground, waterPresentation?.Water);
             facilitySprites.RefreshConstruction(construction, symbolToLocal, ItemArt);
             if (!crewCargoChanged && !worldChanged && !resuming && deferredSymbolsFrame < 0 && host.CanDeferWorkVisuals(construction.Revision))
             {
@@ -1079,7 +1134,7 @@ namespace DungeonStory.World.Presentation
                         if (art.GroundSprite)
                         {
                             float pixels = art.GroundPixelsPerCell;
-                            var root = new Vector2(plot.Cell.X+.5f,plot.Cell.Y)+facilitySprites.CropRootOffset(facility.Definition.Id);
+                            var root = facilitySprites.CropRootPosition(facility.Definition.Id, plot.Cell);
                             root = new Vector2(Mathf.Round(root.x*pixels),Mathf.Round(root.y*pixels))/pixels;
                             cropSprites.Add(art.GroundSprite,root,1/pixels,.13f,Color.white,symbolToLocal);
                             continue;
@@ -1103,21 +1158,42 @@ namespace DungeonStory.World.Presentation
             groundProps ??= new ItemSpriteBatch(transform, "Ground item art");
             groundProps.Begin();
             harvestView ??= new GroundHarvestView(transform, host.Definition.Appearance);
-            harvestView.Begin(symbolToLocal);
+            harvestView.Begin(symbolToLocal, host.World.Facilities.SimulatedSeconds);
+            huntingView ??= new HuntingView(transform);
+            huntingView.Begin();
             ClearBatch();
             for (int i = 0; i < ground.NodeSnapshots.Count; i++)
             {
                 var node = ground.NodeSnapshots[i];
                 var center = new Vector2(node.Cell.X + .5f, node.Cell.Y + .53f);
-                var appearance = HarvestArt(node.DefinitionId);
+                var (appearance, mineral) = HarvestArt(node);
                 var color = appearance ? appearance.Color : Foliage;
                 var accent = appearance ? appearance.Accent : Foliage;
                 bool terrainBackgroundPresent = node.ExcavatesTerrain && host.World.Grid.TryGetCell(node.Cell, out var groundCell) && groundCell.IsNaturalTerrain;
-                if (appearance && (appearance.GroundSprite || appearance.GroundTreeVariantCount > 0 || node.ExcavatesTerrain))
+                if (node.Roams && appearance && appearance.GroundSprite)
                 {
-                    harvestView.Draw(node.Cell.X, node.Cell.Y, appearance, node.ExcavatesTerrain,
+                    var previous = node.MovedAt < 0 ? node.Cell : node.PreviousCell;
+                    float Foot(CellCoord cell)
+                    {
+                        if (!node.Swims) return WalkingOffset(cell.X, cell.Y);
+                        // A rendered liquid column is shifted down by the artwork's floor depth.
+                        // Use the same band as the water mesh, without the shore walking offset.
+                        var art = walkingArt ??= WorldSiteArtSO.Resolve(host.Definition.Appearance);
+                        float offset = art.FloorWalkOffset * host.Coordinates.CellWidth / host.Coordinates.CellHeight;
+                        return offset + (Mathf.Clamp01(host.World.Liquids.DepthAt(cell)) - appearance.GroundHeight) * .5f;
+                    }
+                    harvestView.DrawWildlife(node.Cell.X, node.Cell.Y, previous.X, previous.Y, node.MovedAt,
+                        appearance, Foot(node.Cell), Foot(previous), node.Swims, node.SwimDuration, node.PreviousHeading, node.Wildlife);
+                    var origin = node.Wildlife.Origin;
+                    var aim = node.Wildlife.Aim;
+                    huntingView.Add(node, appearance, new Vector2(aim.X + .5f, aim.Y + (node.Swims ? Foot(aim) + appearance.GroundHeight * .5f : WalkingOffset(aim.X, aim.Y) + appearance.GroundHeight * .5f)),
+                        new Vector2(origin.X + .5f, origin.Y + WalkingOffset(origin.X, origin.Y)));
+                }
+                else if (mineral || appearance && (appearance.GroundSprite || appearance.GroundTreeVariantCount > 0 || node.ExcavatesTerrain))
+                {
+                    harvestView.Draw(node.Cell.X, node.Cell.Y, appearance, mineral, node.ExcavatesTerrain,
                         !host.World.Grid.TryGetCell(new CellCoord(node.Cell.X, node.Cell.Y + 1), out var above) || above.Area == CellArea.Exterior, terrainBackgroundPresent, WalkingOffset(node.Cell.X, node.Cell.Y));
-                    if (node.ExcavatesTerrain && !appearance.GroundSprite && !terrainBackgroundPresent)
+                    if (node.ExcavatesTerrain && !mineral && !appearance.GroundSprite && !terrainBackgroundPresent)
                     {
                         Strip(center - new Vector2(.30f,.18f), center + new Vector2(.02f,.08f), .04f, accent, .122f);
                         Strip(center + new Vector2(.08f,-.12f), center + new Vector2(.31f,.15f), .03f, accent, .122f);
@@ -1228,6 +1304,11 @@ namespace DungeonStory.World.Presentation
             var residents = host.World.Residents;
             bool hasConversations = residents.ConversationSpeakerIds.Count > 0;
             conversationHeads.Clear();
+            bankOperators.Clear();
+            foreach (var id in fishingFixtures)
+                if (host.World.Facilities.TryReadProductionBank(id, out var bank, out var assigned) && assigned != null &&
+                    jobs.Ground.TryReadBankWater(bank, out var water))
+                    bankOperators[bank] = (assigned, Math.Sign(water.X - bank.X));
             drawnCrewIds.Clear();
             drawnCrewCargo.Clear();
             for (int i = 0; i < workers.Count; i++)
@@ -1305,6 +1386,36 @@ namespace DungeonStory.World.Presentation
             using (new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.CrewMemberLook))
 #endif
                 form = GridInteractionArt.MemberLook.ForWorker(host.World, worker.Id);
+            if (!held && !worker.NextCell.HasValue && !IsForcedMoving(worker.Id) && huntingView != null && huntingView.TryReadFacing(worker.Id, out int huntingFacing))
+            {
+                characterFeetPlanted = true;
+                GridActorSymbols.Resident(this, c, Water, huntingFacing);
+                huntingView.SetHand(worker.Id, c, TryReadDisplayedHand(out var huntingHand) ? huntingHand : c + new Vector2(.22f * huntingFacing, .35f));
+                return c;
+            }
+            // Use the fixture's existing depth interval. The operator stands behind the mounted rod.
+            if (!held && !worker.NextCell.HasValue && bankOperators.TryGetValue(worker.Cell, out var angler) &&
+                worker.Id == angler.worker && !IsForcedMoving(worker.Id))
+            {
+                characterFeetPlanted = true;
+                GridActorSymbols.Resident(this, c, Water, angler.facing, insideFixture: true);
+                return c;
+            }
+            if (!held && worker.Stage == ConstructionWorkerStage.InstallingAccess && !IsForcedMoving(worker.Id) &&
+                host.World.Construction.Workforce.TryReadAccessInstallation(worker.Id, out var landing, out float installationProgress))
+            {
+                facing = landing.X < worker.Cell.X ? -1 : 1;
+                float floor = walkingArt.FloorWalkOffset * host.Coordinates.CellWidth / host.Coordinates.CellHeight;
+                var start = new Vector2(worker.Cell.X + .5f, worker.Cell.Y + floor);
+                var end = new Vector2(landing.X + .5f, landing.Y + floor);
+                var installation = new FieldInstallationArt(this, start, end, facing, installationProgress);
+                // Use the existing whole sprite, keeping the offset local to this drawing pass.
+                characterFeetPlanted = true;
+                c += installation.WorkerOffset();
+                GridActorSymbols.Resident(this, c, Water, facing);
+                installation.Draw(TryReadDisplayedHand(out var hand) ? hand : c + new Vector2(.28f * facing, .39f));
+                return c;
+            }
             if (playRole != ResidentPlayRole.None)
             {
                 interactionArt.DrawPlay(c, facing, playRole, worker.TravelFraction, form);
@@ -1355,6 +1466,8 @@ namespace DungeonStory.World.Presentation
 #if DUNGEONSTORY_GRID_RENDERED_QA
             using var cargoAllocationScope = new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.CrewCargo);
 #endif
+            if (worker.Stage == ConstructionWorkerStage.Harvesting && huntingView != null &&
+                huntingView.IsHunter(worker.Id)) return c;
             bool carryingEquipment = host.World.EquipmentQuery.TryReadTask(worker.Id, out var equipmentTask) &&
                 (equipmentTask.Source == equipmentTask.Destination || equipmentTask.Kind == DungeonStory.World.Equipment.EquipmentTaskKind.Return &&
                     host.World.IndividualItems.TryRead(equipmentTask.Instance, out var returningGear) &&
@@ -1491,6 +1604,15 @@ namespace DungeonStory.World.Presentation
             playRole = IsForcedMoving(worker.Id) ? ResidentPlayRole.None : host.World.Residents.ReadPlayRole(worker.Id);
             var position = WorkerPosition(worker, index, held);
             var nextCell = worker.NextCell ?? worker.Cell;
+            if (!held && bankOperators.Count != 0 && playRole == ResidentPlayRole.None && !IsForcedMoving(worker.Id))
+            {
+                // The rod faces the pool. Leave room behind it for another resident collecting food.
+                float arrival = worker.NextCell.HasValue ? worker.TravelFraction : 0;
+                float offset = position.x - Mathf.Lerp(worker.Cell.X, nextCell.X, arrival) - .5f;
+                float BankOffset(CellCoord cell, string actor) => bankOperators.TryGetValue(cell, out var bank)
+                    ? bank.facing * (bank.worker == actor ? .06f : -.44f) : offset;
+                position.x += Mathf.Lerp(BankOffset(worker.Cell, worker.Id), BankOffset(nextCell, worker.Id), arrival) - offset;
+            }
             walkingOffset = IsForcedMoving(worker.Id) ? 0 : WalkingOffset(Mathf.Lerp(worker.Cell.X, nextCell.X, worker.TravelFraction),
                 Mathf.Lerp(worker.Cell.Y, nextCell.Y, worker.TravelFraction));
             position.y += walkingOffset;
@@ -1535,6 +1657,14 @@ namespace DungeonStory.World.Presentation
             facing=0;
             return crewCharacters!=null && crewCharacters.TryReadRenderedFacing(actor,out facing);
         }
+        internal bool TryPickWildlife(Vector3 point, out long id)
+        {
+            id = 0;
+            if (harvestView == null || !host.HomePresentationVisible) return false;
+            Vector3 local = symbolToLocal.inverse.MultiplyPoint3x4(transform.InverseTransformPoint(point));
+            return harvestView.TryPickWildlife(local, out id);
+        }
+
         internal bool TryReadRenderedWorker(string actor,out Vector2 position,out double seconds)
         {
             seconds=crewCharacters?.RenderedSeconds ?? double.NaN;
@@ -1731,12 +1861,20 @@ namespace DungeonStory.World.Presentation
                 return;
             }
             if (node.Ruined) return;
+            // The procedural symbols have no texture. Change their structural surfaces only.
+            Color32? accent = d.FrameStyle switch
+            {
+                FacilityFrameStyle.Masonry => new Color32(94, 90, 98, 255),
+                FacilityFrameStyle.Metal => new Color32(126, 162, 185, 255),
+                _ => null
+            };
+            Color32 frame = accent ?? Housing, planks = accent ?? Timber;
             if (d.Shape.Count > 1 && host.World.Grid.TryGetPlacement(node.Id, out var placement))
             {
                 for (int i = 0; i < placement.Footprint.Count; i++)
                 {
                     var cell = placement.GetCell(i);
-                    Box(new Vector2(cell.X + .5f, cell.Y + .5f), Vector2.right * .43f, Vector2.up * .29f, Housing, .081f);
+                    Box(new Vector2(cell.X + .5f, cell.Y + .5f), Vector2.right * .43f, Vector2.up * .29f, frame, .081f);
                 }
             }
             for (PortMedium medium = PortMedium.Power; medium <= PortMedium.Belt; medium++)
@@ -1770,26 +1908,26 @@ namespace DungeonStory.World.Presentation
             }
             if (d.HasDiningService && d.Interactions.Count > 0)
             {
-                Box(center + lateral * .29f, facing * .24f, lateral * .075f, Timber, .108f);
+                Box(center + lateral * .29f, facing * .24f, lateral * .075f, planks, .108f);
                 Box(center + lateral * .29f, facing * .09f, lateral * .045f, Mark, .109f);
                 for (int slot = 0; slot < d.Seats; slot++)
                     Box(center + lateral * .40f + facing * ((slot - (d.Seats - 1) * .5f) * .26f),
-                        facing * .09f, lateral * .065f, Timber, .108f);
+                        facing * .09f, lateral * .065f, planks, .108f);
             }
             var role = d.Transport;
             if (d.PrisonCapacity > 0)
             {
                 for (int i = -2; i <= 2; i++)
                     Box(center + Vector2.right * (i * .15f), Vector2.right * .015f, Vector2.up * .30f, Conveyor, .104f);
-                Box(center + Vector2.up * .29f, Vector2.right * .34f, Vector2.up * .028f, Housing, .105f);
-                Box(center - Vector2.up * .29f, Vector2.right * .34f, Vector2.up * .028f, Housing, .105f);
+                Box(center + Vector2.up * .29f, Vector2.right * .34f, Vector2.up * .028f, frame, .105f);
+                Box(center - Vector2.up * .29f, Vector2.right * .34f, Vector2.up * .028f, frame, .105f);
             }
             bool pipe = role == TransportRole.Pipe || role == TransportRole.PipeSorter;
             if (d.CoreCapacity > 0)
                 Box(center, new Vector2(.16f, .16f), new Vector2(-.16f, .16f), Water, .101f);
             if (d.HasDefense)
             {
-                Box(center, Vector2.right * .20f, Vector2.up * .16f, Housing, .103f);
+                Box(center, Vector2.right * .20f, Vector2.up * .16f, frame, .103f);
                 Box(center + facing * .13f, facing * .18f, lateral * .045f, Tracer, .104f);
             }
             if (d.IsConveyor || pipe || d.CanConfigureDispatch)
@@ -1805,7 +1943,7 @@ namespace DungeonStory.World.Presentation
             }
             else if (d.ResearchWorkRate > 0)
             {
-                Box(center, facing * .37f, lateral * .19f, Timber, .103f);
+                Box(center, facing * .37f, lateral * .19f, planks, .103f);
                 Box(center - facing * .10f, facing * .15f, lateral * .11f, Mark, .104f);
                 Box(center - facing * .10f, facing * .01f, lateral * .11f, Housing, .105f);
                 Box(center + facing * .21f, facing * .055f, lateral * .066f, Water, .104f);
@@ -1813,16 +1951,16 @@ namespace DungeonStory.World.Presentation
             }
             else if (d.BuffetTarget > 0)
             {
-                Box(center, facing * .42f, lateral * .18f, Timber, .092f);
+                Box(center, facing * .42f, lateral * .18f, planks, .092f);
                 Box(center + lateral * .09f, facing * .43f, lateral * .10f, Mark, .095f);
                 for (int pan = -1; pan <= 1; pan++)
                     Box(center + facing * (.25f * pan) + lateral * .09f, facing * .095f, lateral * .063f, Housing, .097f);
             }
             else if (d.IsRestaurantKitchen)
             {
-                Box(center, facing * .34f, lateral * .22f, Housing, .092f);
+                Box(center, facing * .34f, lateral * .22f, frame, .092f);
                 Box(center + lateral * .09f, facing * .37f, lateral * .044f, Mark, .095f);
-                Box(center - lateral * .05f, facing * .18f, lateral * .065f, Timber, .097f);
+                Box(center - lateral * .05f, facing * .18f, lateral * .065f, planks, .097f);
                 Box(center + lateral * .15f, facing * .12f, lateral * .059f, Conveyor, .099f);
                 Box(center + facing * .16f + lateral * .17f, facing * .06f, lateral * .018f, Mark, .098f);
             }
@@ -1837,10 +1975,10 @@ namespace DungeonStory.World.Presentation
             }
             else
             {
-                Box(center, facing * .27f, lateral * .23f, Housing, .089f);
+                Box(center, facing * .27f, lateral * .23f, frame, .089f);
                 if (d.Seats > 0)
                 {
-                    Box(center, facing * .21f, lateral * .105f, new Color32(185, 129, 81, 255), .097f);
+                    Box(center, facing * .21f, lateral * .105f, accent ?? new Color32(185, 129, 81, 255), .097f);
                     for (int i = 0; i < d.Seats; i++)
                         DrawSeat(center, facing, lateral, i, d.Seats, Mark, .099f);
                 }
@@ -1903,6 +2041,18 @@ namespace DungeonStory.World.Presentation
         {
             var def = state.Definition;
             DrawFluidTransfer(state);
+            if(def.CoreCapacity>0 && state.CoreHealth<def.CoreCapacity)
+            {
+                var shape=def.ShapeAt(state.Rotation);
+                int minX=shape.GetOffset(0).X;
+                for(int i=1;i<shape.Count;i++)minX=Math.Min(minX,shape.GetOffset(i).X);
+                var bar=state.Position+new Vector2((minX+shape.MaxX)*.5f,shape.MaxY+.15f);
+                float halfWidth=Mathf.Max(.32f,(shape.MaxX-minX+1)*.35f);
+                float fraction=Mathf.Clamp01((float)state.CoreHealth/def.CoreCapacity);
+                Box(bar,Vector2.right*halfWidth,Vector2.up*.04f,Housing,.115f);
+                if(fraction>0)Box(bar-Vector2.right*(halfWidth*(1-fraction)),Vector2.right*(halfWidth*fraction),
+                    Vector2.up*.04f,fraction<.5f?Invader:Food,.116f);
+            }
             if (facilitySprites != null && facilitySprites.Contains(def.Id)) return;
             var fixture = state.Fixture;
             if (fixture.Valid && fixture.Kind != FacilityInteractionKind.Shelf)
@@ -1920,15 +2070,6 @@ namespace DungeonStory.World.Presentation
                     Box(dish, facing * .084f, lateral * .050f, Mark, .115f);
                     Box(dish + lateral * .014f, facing * .060f, lateral * .032f, Freight, .116f);
                 }
-            }
-            if (def.CoreCapacity > 0)
-            {
-                var bar = center + Vector2.up * .32f;
-                float fraction = (float)state.CoreHealth / def.CoreCapacity;
-                Box(bar, Vector2.right * .32f, Vector2.up * .035f, Housing, .115f);
-                if (fraction > 0)
-                    Box(bar - Vector2.right * (.32f * (1 - fraction)),
-                        Vector2.right * (.32f * fraction), Vector2.up * .035f, fraction < .5f ? Invader : Food, .116f);
             }
             if (!fixture.Valid)
             {
@@ -2152,13 +2293,15 @@ namespace DungeonStory.World.Presentation
             deferredSymbolsFrame = -1; pendingSymbolLayout = pendingSymbolRead = true;
             ShowDrawings(true);
         }
-        private void OnDisable() { shotEffects?.Suspend(); selectedPath?.Hide(); ShowDrawings(false); }
+        private void OnDisable() { ClearCoreFracture(); shotEffects?.Suspend(); selectedPath?.Hide(); ShowDrawings(false); }
         private void ShowDrawings(bool show)
         {
+            coreFracture?.SetVisible(show);
             groundProps?.SetVisible(show); beltProps?.SetVisible(show); installedProps?.SetVisible(show);
             tableMeals?.Show(show);
             facilitySprites?.SetVisible(show);
             harvestView?.SetVisible(show);
+            huntingView?.SetVisible(show);
             crewCharacters?.SetVisible(show);
             visitorCharacters?.SetVisible(show);
             hostileCharacters?.SetVisible(show);
@@ -2176,6 +2319,7 @@ namespace DungeonStory.World.Presentation
         }
         private void OnDestroy()
         {
+            ClearCoreFracture();
             selectedPath?.Dispose();
             if (fallingGround != null) fallingGround.ItemSettled -= OnGroundSettled;
             groundProps?.Dispose(); beltProps?.Dispose(); installedProps?.Dispose();
@@ -2183,6 +2327,7 @@ namespace DungeonStory.World.Presentation
             tableMeals?.Dispose();
             facilitySprites?.Dispose();
             harvestView?.Dispose();
+            huntingView?.Dispose();
             layoutGeometry.Clear(); layoutNodes.Clear(); recordingLayout = null;
             shotEffects?.Dispose();
             crewCharacters?.Dispose(); visitorCharacters?.Dispose(); hostileCharacters?.Dispose(); captiveCharacters?.Dispose();

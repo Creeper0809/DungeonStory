@@ -521,7 +521,7 @@ MonoBehaviour:
   - equipment: {fileID: 11400000, guid: bfddf1e7d5b89334da514cd11f96da67, type: 2}
     rainBlocking: 0.85
     bodyContactWetness: 0
-    wetTransmission: 0.2
+    wetTransmission: 0.45
     clipping: 1
     layers:
     - rgba: {fileID: 2800000, guid: dc4b111d7d06b954a9023c3fc8bd6bf8, type: 3}

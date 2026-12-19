@@ -34,6 +34,24 @@ namespace DungeonStory.Tests.WorldContracts
             .Where(row => row.KindId == "journal:facility-use" && row.Description.Contains(Machine + " / ")).Sum(row => row.Count);
 
         [Test]
+        public static void ProductionReadinessReportsNamedFluidShortages()
+        {
+            using var content = new Content(); var world = content.World(); content.Place(world);
+            Assert.That(world.Facilities.TryDepositItem(Machine, "wood", 1), Is.True);
+            Assert.That(world.Facilities.TryReadProductionReadiness(Machine, Recipe, out var blocked), Is.True);
+            Assert.That(blocked.Kind, Is.EqualTo(ProductionReadinessKind.MissingFluid));
+            var water = blocked.Shortages.Single(row => row.Reservoir == "feed-water");
+            var oil = blocked.Shortages.Single(row => row.Reservoir == "feed-oil");
+            Assert.That((water.Item, water.Required, water.Available, water.Missing), Is.EqualTo(("water", 2, 0, 2)));
+            Assert.That((oil.Item, oil.Required, oil.Available, oil.Missing), Is.EqualTo((Oil, 1, 0, 1)));
+            Assert.That(world.Facilities.TryFillReservoir(Machine, "feed-water", "water", 1), Is.True);
+            Assert.That(world.Facilities.TryReadProductionReadiness(Machine, Recipe, out var partial), Is.True);
+            Assert.That(partial.Shortages.Single(row => row.Reservoir == "feed-water").Missing, Is.EqualTo(1));
+            Assert.That(Tank(world, "feed-water").Units, Is.EqualTo(1), "Reading must not consume or reserve fluid.");
+            Assert.That(blocked.Shortages.Single(row => row.Reservoir == "feed-water").Available, Is.Zero);
+        }
+
+        [Test]
         public void ActualWorkerConsumesTwoFluidsAndSolidAndCreatesAllOutputsOnceAfterJson()
         {
             using var content = new Content(); var world = content.World(); content.Place(world);

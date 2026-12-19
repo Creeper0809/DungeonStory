@@ -187,7 +187,10 @@ namespace DungeonStory.World.Presentation
                 if (!publish) return;
                 Array.Copy(fixedHeights, heights, heights.Length);
                 foreach (var door in doors)
-                    if (grid.GetBoundary(door).IsSolid) Project(Segment(door), heights, false, Direction);
+                {
+                    var b = grid.GetBoundary(door);
+                    if (b.IsSolid) Project(DoorSegment(door, b.OpeningHeight), heights, false, Direction);
+                }
                 texture.SetPixelData(heights, 0); texture.Apply(false, false);
             }
             doorsDirty = false;
@@ -245,13 +248,35 @@ namespace DungeonStory.World.Presentation
         private static Vector4 Segment(BoundaryCoord edge) => edge.Axis == BoundaryAxis.Horizontal
             ? new Vector4(edge.X, edge.Y, edge.X + 1, edge.Y)
             : new Vector4(edge.X, edge.Y, edge.X, edge.Y + 1);
+        private static Vector4 DoorSegment(BoundaryCoord edge, int openingHeight) => edge.Axis == BoundaryAxis.Horizontal
+            ? new Vector4(edge.X, edge.Y, edge.X + 1, edge.Y)
+            : new Vector4(edge.X, edge.Y, edge.X, edge.Y + Math.Max(1, openingHeight));
+        private bool IsUpperDoorSpan(BoundaryCoord edge, CellBoundary boundary)
+        {
+            if (edge.Axis != BoundaryAxis.Vertical || boundary.Kind != BoundaryKind.Wall) return false;
+            int upper = grid.OpeningHeightUpperBound;
+            for (int offset = 1; offset < upper && edge.Y >= offset; offset++)
+            {
+                var below = grid.GetBoundary(new BoundaryCoord(edge.X, edge.Y - offset, BoundaryAxis.Vertical));
+                if (IsDoor(below.Kind)) return offset < below.OpeningHeight;
+                if (below.Kind != BoundaryKind.Wall) break;
+            }
+            return false;
+        }
         private void IndexBoundary(BoundaryCoord edge, CellBoundary boundary)
         {
-            if (IsDoor(boundary.Kind)) { doors.Add(edge); masonry.Remove(edge); }
+            if (IsDoor(boundary.Kind))
+            {
+                doors.Add(edge);
+                masonry.Remove(edge);
+                for (int dy = 1; dy < boundary.OpeningHeight && edge.Y + dy < grid.Height; dy++)
+                    masonry.Remove(new BoundaryCoord(edge.X, edge.Y + dy, BoundaryAxis.Vertical));
+            }
             else
             {
                 doors.Remove(edge);
-                if (boundary.IsSolid) masonry[edge] = Segment(edge); else masonry.Remove(edge);
+                if (boundary.IsSolid && !IsUpperDoorSpan(edge, boundary)) masonry[edge] = Segment(edge);
+                else masonry.Remove(edge);
             }
         }
         private float MinimumInBlock(int block, float[] target)
