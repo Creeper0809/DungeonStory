@@ -246,6 +246,7 @@ namespace DungeonStory.World.Presentation
             else equipment.HideInInspector();
             if (layout != null) layout.SetVisible(character);
             else strip.style.display = character ? DisplayStyle.Flex : DisplayStyle.None;
+            layout?.Panel.EnableInClassList("health-expanded", character && page == "health");
             content.style.display = character && page != null ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var entry in pages) entry.Value.style.display = character && entry.Key == page ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var entry in buttons) entry.Value.EnableInClassList("tab-selected", entry.Key == page);

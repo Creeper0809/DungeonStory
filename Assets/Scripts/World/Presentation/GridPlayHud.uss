@@ -412,19 +412,64 @@ Label.character-name-hostile { color: rgb(255, 105, 105); }
 .play-hud #health-summary #medical-expanded { position: absolute; top: 0; right: 0; margin: 0; font-size: 12px; }
 .play-hud #health-summary #resident-hygiene, .play-hud #health-summary #body-sex { padding-right: 52px; }
 .play-hud #health-parts .health-part-row { min-height: 20px; padding: 1px 3px; }
+#inspect-expansion.health-expanded { max-height: 324px; }
 .play-hud .medical-open #health-parts, .play-hud .medical-open #body-sex, .play-hud .medical-open #resident-hygiene { display: none; }
-.play-hud .medical-open #health-summary #body-status { padding: 5px 48px 0 0; border-width: 0; margin: 0; min-height: 25px; }
-.play-hud #medical-panel .tools { flex-direction: row; align-items: center; flex-wrap: wrap; }
-.play-hud #medical-panel .unity-base-field { flex-direction: row; align-items: center; min-width: 0; margin: 2px 0; width: 100%; height: 24px; }
-.play-hud #medical-panel .unity-base-field__label { min-width: 0; width: 51px; margin: 0; padding: 0; font-size: 12px; }
-.play-hud #medical-panel .unity-base-field__input { min-width: 0; flex-grow: 1; min-height: 23px; font-size: 12px; }
-.play-hud #medical-panel .unity-base-popup-field__text { min-width: 0; flex-shrink: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.play-hud #medical-panel .status { width: 100%; margin: 3px 0; padding: 0; font-size: 12px; white-space: normal; }
-.play-hud #medical-panel Button {
-    width: 49%; min-width: 0; min-height: 25px; margin: 2px 0; padding: 0 4px;
-    font-size: 11px; white-space: nowrap; -unity-text-align: middle-center;
+.play-hud .medical-open #health-summary #body-status {
+    padding: 5px 0 0; border-width: 0; margin: 0; color: rgb(222, 221, 212);
 }
-.play-hud #medical-panel #facility-medical-start { margin-right: 2%; }
+.play-hud #body-inspector #medical-procedure, .play-hud .medical-open #body-part,
+.play-hud #medical-panel .unity-base-field {
+    flex-direction: row; align-items: center; min-width: 0; margin: 0; width: 100%; min-height: 28px;
+}
+.play-hud #body-inspector #medical-procedure { margin-bottom: 10px; }
+.play-hud .medical-open #body-part { display: flex; margin-top: 8px; }
+.play-hud #body-inspector .unity-base-popup-field__text {
+    flex-grow: 1; min-width: 0; flex-shrink: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    -unity-text-align: middle-left; align-self: stretch; margin: 0; padding: 0;
+}
+.play-hud #body-inspector .unity-base-popup-field__arrow {
+    align-self: center; width: 7px; height: 7px; margin: 0 4px 3px 6px;
+    border-right-width: 2px; border-bottom-width: 2px; border-color: rgb(210, 198, 172); rotate: 45deg;
+}
+.play-hud #body-inspector #medical-procedure > Label, .play-hud .medical-open #body-part > Label,
+.play-hud #medical-panel .unity-base-field__label {
+    min-width: 0; width: 52px; margin: 0; padding: 0; font-size: 12px; color: rgb(247, 215, 137);
+}
+.play-hud .medical-open #body-part > Label { width: 35px; }
+.play-hud #body-inspector #medical-procedure > .unity-base-field__input,
+.play-hud .medical-open #body-part > .unity-base-field__input, .play-hud #medical-panel .unity-base-field__input {
+    flex-direction: row; align-items: center; min-width: 0; flex-grow: 1; min-height: 27px; padding: 2px 6px; font-size: 12px;
+}
+.play-hud #body-inspector #medical-procedure > .unity-base-field__input { min-height: 30px; font-size: 13px; }
+.play-hud #medical-target-title {
+    min-height: 25px; padding: 0; margin: 0 0 5px; -unity-text-align: middle-left; font-size: 12px; color: rgb(247, 215, 137);
+}
+#medical-target-list { flex-direction: row; flex-wrap: wrap; }
+.play-hud #medical-target-list Button {
+    min-width: 47%; flex-grow: 1; background-image: none; background-color: rgb(31, 57, 54);
+    border-color: rgb(79, 150, 131); border-width: 1px; color: rgb(155, 238, 212);
+    margin: 1px 3px 3px 0; padding: 3px 5px; min-height: 26px; font-size: 12px; -unity-text-align: middle-center;
+}
+.play-hud #medical-target-list Button:hover { background-color: rgb(50, 83, 76); }
+.play-hud #medical-target-list Button.target-selected {
+    border-color: rgb(247, 215, 137); background-color: rgb(79, 60, 43); color: rgb(247, 215, 137);
+}
+.play-hud #medical-panel { margin-top: 10px; }
+.play-hud #medical-panel .tools { flex-direction: row; align-items: center; flex-wrap: wrap; }
+.play-hud #medical-panel .status { margin: 0; padding: 0; font-size: 12px; white-space: normal; }
+.play-hud #health-summary #health-course { display: none; }
+.play-hud .medical-open #health-summary #health-course { display: flex; margin: 3px 0 0; color: rgb(199, 197, 190); }
+.play-hud #medical-panel #medical-actions {
+    border-top-width: 1px; border-top-color: rgb(82, 76, 75); padding-top: 7px; flex-wrap: nowrap;
+}
+.play-hud #medical-panel #medical-progress { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
+.play-hud #medical-panel Button {
+    min-width: 85px; min-height: 27px; margin: 0 0 0 5px; padding: 0 6px; flex-shrink: 0;
+    font-size: 12px; white-space: nowrap; -unity-text-align: middle-center;
+}
+.play-hud #medical-panel #facility-medical-start:enabled {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_primary.png");
+}
 
 #inspect-expansion #equipment-panel, #inspect-expansion #equipment-controls { margin: 0; padding: 0; min-height: 0; background-image: none; }
 #inspect-expansion #equipment-fitting-actions { flex-direction: row; flex-wrap: nowrap; margin: 0 0 6px; }

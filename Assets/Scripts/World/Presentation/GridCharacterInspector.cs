@@ -35,7 +35,7 @@ namespace DungeonStory.World.Presentation
         private readonly Label action, age, species, affiliation, sex, lifeStage, load, inventory;
         private readonly VisualElement bodyInspector;
         private readonly GridMedicalPanel medical;
-        private readonly VisualElement healthSummary, medicalPanel;
+        private readonly VisualElement healthSummary;
         private readonly JournalColumn activityColumn = new("최근 기록", "resident-journal-text");
         private readonly JournalColumn rumorColumn = new("소문", "resident-rumor-text");
         private readonly GridBodyHealthView healthView;
@@ -90,7 +90,7 @@ namespace DungeonStory.World.Presentation
             columns.Add(activityColumn);
             columns.Add(rumorColumn);
             residentJournal.style.display=DisplayStyle.None;
-            bodyPart=toolbar.Q<DropdownField>("body-part");bodyInspector=toolbar.Q("body-inspector");medical=new GridMedicalPanel(toolbar, host);
+            bodyPart=toolbar.Q<DropdownField>("body-part");bodyInspector=toolbar.Q("body-inspector");medical=new GridMedicalPanel(toolbar, host, RefreshBodyInspector);
 #if UNITY_EDITOR || DUNGEONSTORY_GRID_RENDERED_QA
             bodyDebugTools=toolbar.Q("body-debug-tools");bodyAmount=bodyDebugTools.Q<FloatField>("body-amount");
 #else
@@ -98,12 +98,11 @@ namespace DungeonStory.World.Presentation
 #endif
             bodyStatus=toolbar.Q<Label>("body-status");bodySex=toolbar.Q<Label>("body-sex");
             healthSummary = bodyInspector.Q("health-summary");
-            medicalPanel = bodyInspector.Q("medical-panel");
-            healthView = new GridBodyHealthView(host.Definition.CharacterAppearance, SelectBodyPart, healthSummary, medicalPanel);
-            bodyInspector.Insert(0, healthView);
+            healthView = new GridBodyHealthView(host.Definition.CharacterAppearance, SelectBodyPart, healthSummary);
+            bodyInspector.Insert(1, healthView);
             implantActivation = new Button(ChangeImplantActivation) { name = "implant-activation" };
             implantReason = new Label { name = "implant-activation-reason" };
-            bodyInspector.Insert(1, implantActivation); bodyInspector.Insert(2, implantReason);
+            bodyInspector.Insert(2, implantActivation); bodyInspector.Insert(3, implantReason);
             implantActivation.style.display = implantReason.style.display = DisplayStyle.None;
             bodyPart.RegisterValueChangedCallback(OnBodyPartChanged);
         }
@@ -222,8 +221,10 @@ namespace DungeonStory.World.Presentation
             medical.Unbind();
             bodyPart.UnregisterValueChangedCallback(OnBodyPartChanged);
             healthView.Reset();
-            bodyInspector.Insert(0, healthSummary);
-            bodyInspector.Insert(1, medicalPanel);
+            bodyInspector.Insert(1, healthSummary);
+            implantActivation.RemoveFromHierarchy();
+            implantReason.RemoveFromHierarchy();
+            bodyPart.formatListItemCallback = bodyPart.formatSelectedValueCallback = null;
             healthView.RemoveFromHierarchy();
             activityColumn.RemoveFromHierarchy();
             rumorColumn.RemoveFromHierarchy();
@@ -442,10 +443,16 @@ namespace DungeonStory.World.Presentation
                 bodyPart.formatSelectedValueCallback = PartLabel;
                 inspectedBodyId = selectedId;
             }
-            medical.Refresh(host.World, selectedId, bodyPart.value, selectedSubject == GridInspectionSubject.Worker || selectedSubject == GridInspectionSubject.Prisoner);
-            healthView.Refresh(bodies, selectedId, bodyPart.value);
-            bool activationKnown = bodies.TryReadImplantActivation(selectedId, bodyPart.value, out var activation);
             bool canControl = selectedSubject == GridInspectionSubject.Worker || selectedSubject == GridInspectionSubject.Prisoner;
+            medical.Refresh(host.World, selectedId, canControl);
+            healthView.Refresh(bodies, selectedId, bodyPart.value, medical);
+            if (string.IsNullOrEmpty(bodyPart.value))
+            {
+                bodyStatus.text = string.Empty;
+                implantActivation.style.display = implantReason.style.display = DisplayStyle.None;
+                return;
+            }
+            bool activationKnown = bodies.TryReadImplantActivation(selectedId, bodyPart.value, out var activation);
             implantActivation.style.display = activationKnown && canControl ? DisplayStyle.Flex : DisplayStyle.None;
             implantActivation.text = activation.Active ? "억제" : "개방";
             implantActivation.SetEnabled(activation.Active || activation.CanOpen);
@@ -458,7 +465,9 @@ namespace DungeonStory.World.Presentation
                 bodyStatus.text = "신체 정보 없음";
                 return;
             }
-            var info = new StringBuilder(selected.Label).Append(selected.Missing ? " · 소실" : $" · 건강 {selected.Health:0.##}/{selected.MaxHealth:0.##}");
+            var info = new StringBuilder();
+            if (!medical.IsOpen) info.Append(selected.Label).Append(" · ");
+            info.Append(selected.Missing ? "소실" : $"건강 {selected.Health:0.##}/{selected.MaxHealth:0.##}");
             if (selected.AcuteLoss > 0) info.Append($"\n부상 {selected.AcuteLoss:0.##}");
             if (selected.LastingLoss > 0) info.Append($"\n누적 손상 {selected.LastingLoss:0.##} · 영구 손상 {selected.PermanentLoss:0.##}");
             bodyStatus.tooltip = string.Empty;
@@ -475,7 +484,7 @@ namespace DungeonStory.World.Presentation
             status.text = changed ? string.Empty : implantReason.text.Length > 0 ? implantReason.text : "이식물 상태를 변경할 수 없음";
         }
 
-        private string PartLabel(string id) => host.World.Bodies.TryReadPart(selectedId, id, out var part) ? part.Label : "부위 선택";
+        private string PartLabel(string id) => !string.IsNullOrEmpty(id) && host.World.Bodies.TryReadPart(selectedId, id, out var part) ? part.Label : "부위 선택";
         private void SelectBodyPart(string slot)
         {
             bodyPart.SetValueWithoutNotify(slot);

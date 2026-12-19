@@ -837,9 +837,25 @@ namespace DungeonStory.World.Editor
             CheckResidentPageFits(panel);
             var figure = panel.Q("health-figure");
             var treatment = panel.Q("medical-panel");
-            Assert.That(treatment.worldBound.width, Is.Positive);
-            Assert.That(figure.worldBound.size, Is.EqualTo(original.size));
-            Assert.That(figure.worldBound.xMax, Is.LessThanOrEqualTo(treatment.worldBound.xMin));
+            var procedure = panel.Q("medical-procedure");
+            var parts = panel.Q("body-part");
+            Assert.That(procedure.worldBound.width, Is.Positive);
+            Assert.That(procedure.worldBound.yMax, Is.LessThanOrEqualTo(figure.worldBound.yMin));
+            Assert.That(parts.worldBound.width, Is.Positive);
+            // Translated UI Toolkit rects can differ in the last float bit at 1.5x.
+            // Check the exact on-screen pixels and the untransformed layout size.
+            float scale = uiTarget.width / panel.panel.visualTree.worldBound.width;
+            Vector2Int PixelSize(Rect rect) => new Vector2Int(
+                Mathf.RoundToInt(rect.xMax * scale) - Mathf.RoundToInt(rect.xMin * scale),
+                Mathf.RoundToInt(rect.yMax * scale) - Mathf.RoundToInt(rect.yMin * scale));
+            Assert.That(PixelSize(figure.worldBound), Is.EqualTo(PixelSize(original)));
+            Assert.That(PixelSize(figure.worldBound), Is.EqualTo(
+                new Vector2Int(Mathf.RoundToInt(166f * scale), Mathf.RoundToInt(180f * scale))));
+            Assert.That(Mathf.Approximately(figure.layout.width, 166f) && Mathf.Approximately(figure.layout.height, 180f),
+                Is.True, $"Unexpected medical figure layout {figure.layout.width:R} x {figure.layout.height:R}");
+            Assert.That(figure.worldBound.xMax, Is.LessThanOrEqualTo(parts.worldBound.xMin));
+            Assert.That(treatment.worldBound.yMin, Is.GreaterThanOrEqualTo(figure.worldBound.yMax));
+            Assert.That(treatment.worldBound.xMax, Is.LessThanOrEqualTo(panel.contentViewport.worldBound.xMax + 1));
             Assert.That(panel.contentViewport.worldBound.Contains(figure.worldBound.center), Is.True);
             Assert.That(figure.panel.Pick(figure.worldBound.center), Is.SameAs(figure));
         }
