@@ -5,6 +5,12 @@ using DungeonStory.World.Inventory;
 
 namespace DungeonStory.World.Equipment
 {
+    public interface IWeaponTargetPolicy
+    {
+        bool CanEngage(WeaponEngagement engagement, string instance, out bool support, out bool safeProjectile);
+        bool TryStrike(WeaponEngagement engagement, uint seed, WeaponDamage damage);
+    }
+
     [Serializable] public sealed class SavedWeaponUse
     {
         public string instance, actor, ammunition, reloadItem;
@@ -167,12 +173,24 @@ namespace DungeonStory.World.Equipment
             advancedActors[context.Attacker]=generation;
             if (!world.TryReadCombatant(context.Attacker, out var attacker) || !world.TryReadCombatant(context.Defender, out var defender) || attacker.Down || !attacker.CanAct || attacker.AttackSpeed == 0 || defender.Down)
             { InterruptWeapon(context.Attacker); return; }
-            if(!prepareWeapon(context,seconds))return;
-            var weapon = worn(context.Attacker); if(weapon.Spec==null)return;
+            var targeting = world as IWeaponTargetPolicy;
+            bool support = false, safeProjectile = false;
+            var weapon = worn(context.Attacker);
+            if (targeting != null && weapon.Spec != null &&
+                !targeting.CanEngage(context, weapon.Instance, out support, out safeProjectile)) return;
+            // A support shot must keep the selected support weapon through the entire engagement.
+            if (!support)
+            {
+                if (!prepareWeapon(context, seconds)) return;
+                weapon = worn(context.Attacker);
+            }
+            if (weapon.Spec == null) return;
             var u = State(context.Attacker, weapon);
             u.LastEngagement = context;
             var spec = weapon.Spec; var verb = spec.Verbs[u.Verb];
-            if (!spec.TryReadRange(context.Distance, out var range) || !context.HasLineOfSight || context.FriendlyFireRisk && !context.ForceFire)
+            if (targeting != null && !targeting.CanEngage(context, weapon.Instance, out support, out safeProjectile) ||
+                !spec.TryReadRange(context.Distance, out var range) || !context.HasLineOfSight ||
+                context.FriendlyFireRisk && !context.ForceFire && !safeProjectile)
             { u.Engaged = false; return; }
             if (!u.Engaged)
             {
@@ -220,20 +238,23 @@ namespace DungeonStory.World.Equipment
                 penetration = verb.Penetration * WeaponRules.Quality(u.Quality) * spec.Material.Penetration * spec.GrowthBaseMultiplier * power * (ammunition?.Penetration ?? 1);
             }
             var harm = new WeaponDamage(damage, penetration, verb.DamageKind, ammunition?.Nonlethal ?? false, (spec.Traits & WeaponTraits.ArmorBreaker) != 0 ? tuning.ArmorWearMultiplier : 1);
-            if(kind==WeaponOutcomeKind.Hit && verb.Kind!=WeaponAttackKind.Melee && verb.PhysicalProjectile && world is IWeaponProjectileDefense guard && guard.TryBlockProjectile(context,harm))kind=WeaponOutcomeKind.Blocked;
+            if (support) harm = default;
+            if(!support && kind==WeaponOutcomeKind.Hit && verb.Kind!=WeaponAttackKind.Melee && verb.PhysicalProjectile && world is IWeaponProjectileDefense guard && guard.TryBlockProjectile(context,harm))kind=WeaponOutcomeKind.Blocked;
             if (verb.Kind == WeaponAttackKind.RecoverableThrow && !world.TryDropWeapon(context.Attacker, weapon.Instance, context.Site, context.ToX, context.ToY)) throw new InvalidOperationException("Cannot preserve a thrown physical weapon.");
-            if (kind == WeaponOutcomeKind.Hit && !world.TryApplyWeaponDamage(context.Defender, u.Random, harm)) throw new InvalidOperationException("Cannot apply weapon strike to its original body.");
+            if (!support && kind == WeaponOutcomeKind.Hit && !(targeting != null
+                ? targeting.TryStrike(context, u.Random, harm)
+                : world.TryApplyWeaponDamage(context.Defender, u.Random, harm))) throw new InvalidOperationException("Cannot apply weapon strike to its original body.");
             double suppression = kind == WeaponOutcomeKind.Misfire ? 0 : WeaponRules.Suppression(verb, u.Mode, kind == WeaponOutcomeKind.Hit) * (ammunition?.Suppression ?? 1);
             if ((spec.Traits & WeaponTraits.ShotgunSuppression) != 0) suppression *= tuning.SuppressionMultiplier;
-            if (defender.HasBody && kind != WeaponOutcomeKind.Misfire) world.ApplyWeaponStatus(context,
+            if (!support && defender.HasBody && kind != WeaponOutcomeKind.Misfire) world.ApplyWeaponStatus(context,
                 kind == WeaponOutcomeKind.Hit ? ammunition?.Effects ?? AmmunitionEffects.None : (ammunition?.Effects ?? AmmunitionEffects.None) & (AmmunitionEffects.SmokeScreen | AmmunitionEffects.SignalSupport),
                 ammunition?.Potency ?? 0, ammunition?.Duration ?? 0, suppression,
                 kind == WeaponOutcomeKind.Hit && ammunition != null ? new WeaponGasExposure(ammunition.AirborneGas, ammunition.AirborneExposure) : default);
-            if (defender.HasBody && kind == WeaponOutcomeKind.Hit && (spec.Traits & WeaponTraits.PullOnHit) != 0) world.PullTarget(context.Defender, context);
+            if (!support && defender.HasBody && kind == WeaponOutcomeKind.Hit && (spec.Traits & WeaponTraits.PullOnHit) != 0) world.PullTarget(context.Defender, context);
             var discharge = new WeaponGasExposure(spec.DischargeGas, spec.SmokeExposure);
             var ammunitionDischarge = ammunition != null && (ammunition.Effects & AmmunitionEffects.SmokeScreen) != 0
                 ? new WeaponGasExposure(ammunition.AirborneGas, ammunition.AirborneExposure) : default;
-            Publish(u, kind, context, harm, verb.ProjectileSpeed, discharge, kind.ToString(), ammunitionDischarge, spec.ImpactTag, ammunition?.ImpactTag);
+            Publish(u, kind, context, harm, verb.ProjectileSpeed, discharge, kind.ToString(), ammunitionDischarge, support ? null : spec.ImpactTag, support ? null : ammunition?.ImpactTag);
         }
         private void Unavailable(Use u, string reason)
         { if (u.LastFailure == reason) return; u.LastFailure = reason; Publish(u, WeaponOutcomeKind.Unavailable, u.LastEngagement, default, 0, default, reason); }

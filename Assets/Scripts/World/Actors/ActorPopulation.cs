@@ -245,10 +245,18 @@ namespace DungeonStory.World.Residents
         private readonly Dictionary<string, WorldActor> away = new(StringComparer.Ordinal);
         public ResidentBodySystem Bodies { get; }
         public void BindProtection(IBodyProtection protection) => Bodies.BindProtection(protection);
-        public bool TryApplyCombatHit(string id, uint hitSeed, double damageFraction, out BodyPartSnapshot hit)
+        public event Action<string, string, bool> Damaged;
+
+        public bool TryApplyCombatHit(string id, uint hitSeed, double damageFraction, out BodyPartSnapshot hit) =>
+            TryApplyCombatHit(id, hitSeed, damageFraction, out hit, null);
+
+        public bool TryApplyCombatHit(string id, uint hitSeed, double damageFraction, out BodyPartSnapshot hit, string source)
         {
             hit = default;
-            bool applied = TryFindParticipant(id, out var actor) && Bodies.TryApplyParticipantHit(actor.Body, hitSeed, damageFraction, out hit);
+            if (!TryFindParticipant(id, out var actor)) return false;
+            long before = actor.InjuryRevision;
+            bool applied = Bodies.TryApplyParticipantHit(actor.Body, hitSeed, damageFraction, out hit);
+            if (applied && before != actor.InjuryRevision) Damaged?.Invoke(id, source, false);
             if (applied) CombatContact?.Invoke(id);
             return applied;
         }
@@ -264,6 +272,12 @@ namespace DungeonStory.World.Residents
                 catch (Exception error) { ReportObserverError(error); }
         }
         public IEnumerable<WorldActor> Members => actors.Values;
+        public void CollectLocalActorIds(List<string> output)
+        {
+            output.Clear();
+            foreach (var actor in actors.Values)
+                if (!actor.OnExpedition) output.Add(actor.Id);
+        }
         internal IEnumerable<WorldActor> ParticipatingActors()
         {
             foreach (var actor in actors.Values) yield return actor;

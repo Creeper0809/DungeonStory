@@ -10,6 +10,12 @@ namespace DungeonStory.World.Quests.Integration
         bool TryReceiveItems(string target, string item, int units, out string reason);
         bool TryApplyMood(string character, string source, Residents.MoodEffectDefinition effect, out string reason);
         bool TryGrantKnowledge(string source, string research, out string reason);
+        bool TryGrantRune(string runeId, int count, out string reason)
+        { reason = "기질 보상 수신자가 연결되지 않았습니다."; return false; }
+        bool TryGrantPattern(string patternId, string instanceId, out string reason)
+        { reason = "문양 보상 수신자가 연결되지 않았습니다."; return false; }
+        bool TryGrantEngravingCharges(int reengrave, int corrupt, out string reason)
+        { reason = "각인권 보상 수신자가 연결되지 않았습니다."; return false; }
     }
 
     // Each stream represents an already committed owner result. It carries no mutation capability.

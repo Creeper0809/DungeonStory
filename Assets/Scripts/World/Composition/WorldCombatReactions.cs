@@ -155,7 +155,7 @@ namespace DungeonStory.World.Runtime
             public bool TryCorrodeArmor(string actor, double fraction) => world.equipment.TryCorrodeArmor(actor, fraction);
             public bool TryAddStatus(string actor, string status, double amount, string source) => world.actors.Bodies.TryAddCombatStatus(actor, status, amount, source);
             public bool TryDamage(string actor, string source, WeaponDamage damage) => world.actors.TryApplyWeaponDamage(actor, unchecked(++seed),
-                new BodyDamage(damage.Amount, damage.Penetration, (BodyDamageKind)damage.Kind, damage.Nonlethal, damage.ArmorWear), out _);
+                new BodyDamage(damage.Amount, damage.Penetration, (BodyDamageKind)damage.Kind, damage.Nonlethal, damage.ArmorWear), out _, source, world.runeHostPort?.BacklashActive == true);
             public bool TryDisplace(string actor, string source, double x, double y, double impulse) => world.TryImpulse(actor, source, x, y, impulse);
             public bool TryEmit(string actor, string channel, double amount)
             {
@@ -179,6 +179,7 @@ namespace DungeonStory.World.Runtime
                 {
                     if (actor.Id == origin || !IsAvailable(actor.Id) ||
                         !world.actors.TryReadParticipantHealth(actor.Id, out var health) || health.Down) continue;
+                    if (world.runeHostPort?.ExcludeFromReaction(actor.Id) == true) continue;
                     if (hostileOnly && (!world.Residents.TryReadAllegiance(actor.Id, out var other) ||
                         (sourceKnown ? (other == CharacterAllegiance.Hostile) == (side == CharacterAllegiance.Hostile) : other != side))) continue;
                     double dx = actor.Cell.X - center.X, dy = actor.Cell.Y - center.Y;

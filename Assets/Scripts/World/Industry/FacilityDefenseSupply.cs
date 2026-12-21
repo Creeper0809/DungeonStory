@@ -5,7 +5,7 @@ using DungeonStory.World.Spatial;
 
 namespace DungeonStory.World.Industry
 {
-    internal sealed class FacilityDefenseSupply : IDefenseSupply
+    internal sealed class FacilityDefenseSupply : IDefenseBufferedSupply
     {
         private readonly StockInventory stock;
         private readonly StockExchange exchange;
@@ -13,21 +13,77 @@ namespace DungeonStory.World.Industry
         private readonly FacilityNode node;
         private readonly Action<StockLoad> demand;
         private readonly Func<IRaidLootGround> ground;
+        private readonly Func<bool> raidInProgress;
         private readonly List<(string item, int units, StockReservation claim)> installed = new();
         private TrapLoadoutDefinition requested;
-        private StockLoad consumed, requiredConsumables;
+        private StockLoad consumed, requiredConsumables, singleShotTarget;
         private readonly List<(string item, int units)> recovery = new(), reusable = new();
         private string fluidItem;
         private int fluidUnits;
         internal FacilityDefenseSupply(FacilityNode node, StockInventory stock, StockExchange exchange, FluidStock fluid,
-            Action<StockLoad> demand, Func<IRaidLootGround> ground)
-        { this.node = node; this.stock = stock; this.exchange = exchange; this.fluid = fluid; this.demand = demand; this.ground = ground; }
+            Action<StockLoad> demand, Func<IRaidLootGround> ground, Func<bool> raidInProgress = null)
+        { this.node = node; this.stock = stock; this.exchange = exchange; this.fluid = fluid; this.demand = demand; this.ground = ground; this.raidInProgress = raidInProgress; }
 
         public bool TryRequestLoadout(TrapLoadoutDefinition loadout, out string reason)
         {
+            var frame = node.Definition.TrapFrame;
+            bool multiShot = frame != null && frame.MagazineShots > 1;
+            return TryRegisterLoadout(loadout, multiShot ? 0 : 1, out reason);
+        }
+
+        public bool TryRequestBufferedLoadout(TrapLoadoutDefinition loadout, int magazineShots, out string reason)
+        {
+            if (magazineShots <= 0) { reason = "유효하지 않은 탄창 수량입니다."; return false; }
+            if (raidInProgress != null && raidInProgress())
+            {
+                // Register configuration and pause replenishment demand during a raid so haulers do not enter killzones.
+                bool registered = TryRegisterLoadout(loadout, 0, out reason);
+                if (registered) demand(default);
+                return registered;
+            }
+            return TryRegisterLoadout(loadout, magazineShots, out reason);
+        }
+
+        public bool TryReadBufferedShots(TrapLoadoutDefinition loadout, out int shotsAvailable, out int magazineCapacity)
+        {
+            var frame = node.Definition.TrapFrame;
+            magazineCapacity = frame != null ? Math.Max(1, frame.MagazineShots) : 1;
+            shotsAvailable = 0;
+            if (!node.Operational || !ReferenceEquals(requested, loadout)) return false;
+            int maxShots = magazineCapacity;
+            if (requiredConsumables.StackCount > 0)
+            {
+                for (int i = 0; i < requiredConsumables.StackCount; i++)
+                {
+                    var row = requiredConsumables.StackAt(i);
+                    long usable = stock.Available(row.item) - MissingPartUnits(row.item);
+                    if (usable <= 0) { shotsAvailable = 0; return true; }
+                    int byItem = (int)Math.Min(int.MaxValue, usable / row.units);
+                    if (byItem < maxShots) maxShots = byItem;
+                }
+            }
+            if (fluidItem != null && fluidUnits > 0)
+            {
+                int fluidAvailable = fluid != null ? fluid.Available(fluidItem) : 0;
+                int byFluid = fluidAvailable / fluidUnits;
+                if (byFluid < maxShots) maxShots = byFluid;
+            }
+            if (requiredConsumables.StackCount == 0 && (fluidItem == null || fluidUnits <= 0))
+                shotsAvailable = TryReadReady(loadout, out _) ? magazineCapacity : 0;
+            else
+                shotsAvailable = Math.Max(0, maxShots);
+            return true;
+        }
+
+        private bool TryRegisterLoadout(TrapLoadoutDefinition loadout, int requestedDemandShots, out string reason)
+        {
             var preview = node.Definition.TrapFrame?.Preview(loadout);
             if (preview == null || !preview.Valid) { reason = preview?.Reason ?? "시설이 함정 설정을 지원하지 않습니다."; return false; }
-            if (ReferenceEquals(requested, loadout)) { reason = null; return true; }
+            if (ReferenceEquals(requested, loadout))
+            {
+                if (requestedDemandShots > 0) PushDemand(requestedDemandShots);
+                reason = null; return true;
+            }
             var all = new List<(string item, int units)>(); var uses = new List<(string item, int units)>();
             var returns = new List<(string item, int units)>(); var parts = new List<(string item, int units)>();
             string liquid = null; int liquidCount = 0;
@@ -61,11 +117,40 @@ namespace DungeonStory.World.Industry
             // The complete request is validated and compiled before replacing any protection.
             ReleaseInstalled();
             requested = loadout; consumed = nextConsumed; requiredConsumables = nextRequiredConsumables;
+            singleShotTarget = target;
             recovery.Clear(); reusable.Clear();
             for (int i = 0; i < returnedLoad.StackCount; i++) recovery.Add(returnedLoad.StackAt(i));
             for (int i = 0; i < partLoad.StackCount; i++) reusable.Add(partLoad.StackAt(i));
-            fluidItem = liquid; fluidUnits = liquidCount; demand(target);
+            fluidItem = liquid; fluidUnits = liquidCount;
+            if (requestedDemandShots > 0) PushDemand(requestedDemandShots);
             reason = null; return true;
+        }
+
+        private void PushDemand(int shots)
+        {
+            if (shots <= 1 || requiredConsumables.StackCount == 0)
+            {
+                demand(singleShotTarget);
+                return;
+            }
+            int partUnits = 0;
+            for (int i = 0; i < reusable.Count; i++) partUnits = checked(partUnits + reusable[i].units);
+            int consumablePerShot = requiredConsumables.TotalUnits;
+            int capacityShots = consumablePerShot > 0
+                ? Math.Max(1, (node.Definition.Capacity - partUnits) / consumablePerShot)
+                : 1;
+            int effectiveShots = Math.Max(1, Math.Min(shots, capacityShots));
+            var scaled = new List<(string item, int units)>(reusable.Count + requiredConsumables.StackCount);
+            for (int i = 0; i < reusable.Count; i++) scaled.Add(reusable[i]);
+            for (int i = 0; i < requiredConsumables.StackCount; i++)
+            {
+                var row = requiredConsumables.StackAt(i);
+                int desired = checked(row.units * effectiveShots);
+                while (desired > row.units && !node.Definition.AcceptsStockTarget(row.item, desired))
+                    desired -= row.units;
+                scaled.Add((row.item, desired));
+            }
+            demand(StockLoad.FromRequirements(scaled, row => row));
         }
         public bool TryReadReady(TrapLoadoutDefinition loadout, out string reason)
         {
@@ -197,11 +282,50 @@ namespace DungeonStory.World.Industry
         private FacilityDefenseSupply defenseSupply;
         TrapFrameDefinition ITunableDefenseEmplacement.Frame => Definition.TrapFrame;
         IDefenseSupply ITunableDefenseEmplacement.Supply => defenseSupply ??= new FacilityDefenseSupply(this, stock, exchange, fluids,
-            load => replenishment.RequireStock("defense", load), () => owner.DefenseGround);
+            load => replenishment.RequireStock("defense", load), () => owner.DefenseGround, () => owner.DefenseRaidInProgress != null && owner.DefenseRaidInProgress());
         internal void ReleaseDefenseComponents() => defenseSupply?.ReleaseInstalled();
+        internal int AvailableStockUnits(string item) => string.IsNullOrWhiteSpace(item) ? 0 : stock.Available(item);
+        internal bool TryWithdrawPair(string firstItem, string secondItem, int unitsPerItem)
+        {
+            if (unitsPerItem <= 0 || string.IsNullOrWhiteSpace(firstItem) || string.IsNullOrWhiteSpace(secondItem)) return false;
+            if (firstItem == secondItem) return stock.TryTake(firstItem, checked(unitsPerItem * 2));
+            if (stock.Available(firstItem) < unitsPerItem || stock.Available(secondItem) < unitsPerItem) return false;
+            if (!stock.TryTake(firstItem, unitsPerItem)) return false;
+            if (!stock.TryTake(secondItem, unitsPerItem))
+            {
+                stock.TryAdd(firstItem, unitsPerItem);
+                return false;
+            }
+            return true;
+        }
     }
     public sealed partial class FacilitySystem
-    { internal IRaidLootGround DefenseGround { get; set; } }
+    {
+        internal IRaidLootGround DefenseGround { get; set; }
+        internal Func<bool> DefenseRaidInProgress { get; set; }
+        public int ReadAvailableFacilityStock(string facilityId, string itemId) =>
+            TryGet(facilityId, out var node) ? node.AvailableStockUnits(itemId) : 0;
+        public bool TryDamageFacility(string id, double amount) =>
+            double.IsFinite(amount) && amount > 0 && TryGet(id, out var node) && node.ApplyDamage(amount);
+        public bool TryConsumeFacilityStock(string facilityId, string itemId, int units, out string reason)
+        {
+            if (units <= 0 || string.IsNullOrWhiteSpace(itemId)) { reason = "유효하지 않은 소비 요청입니다."; return false; }
+            if (!TryGet(facilityId, out var node)) { reason = "대상 시설이 없습니다."; return false; }
+            if (!node.TryWithdraw(itemId, units)) { reason = "시설 재고가 부족합니다."; return false; }
+            reason = null; return true;
+        }
+        public bool TryConsumeFacilityStockPair(string facilityId, string primaryItemId, string secondaryItemId, int unitsPerItem, out string reason)
+        {
+            if (unitsPerItem <= 0 || string.IsNullOrWhiteSpace(primaryItemId) || string.IsNullOrWhiteSpace(secondaryItemId))
+            { reason = "유효하지 않은 혼합 소비 요청입니다."; return false; }
+            if (!TryGet(facilityId, out var node)) { reason = "대상 시설이 없습니다."; return false; }
+            if (!node.TryWithdrawPair(primaryItemId, secondaryItemId, unitsPerItem)) { reason = "시설 혼합 재료가 부족합니다."; return false; }
+            reason = null; return true;
+        }
+    }
     public sealed partial class FacilitySimulation
-    { public void BindDefenseGround(IRaidLootGround ground) => Facilities.DefenseGround = ground ?? throw new ArgumentNullException(nameof(ground)); }
+    {
+        public void BindDefenseGround(IRaidLootGround ground) => Facilities.DefenseGround = ground ?? throw new ArgumentNullException(nameof(ground));
+        public void BindDefenseRaidActiveQuery(Func<bool> raidInProgress) => Facilities.DefenseRaidInProgress = raidInProgress;
+    }
 }

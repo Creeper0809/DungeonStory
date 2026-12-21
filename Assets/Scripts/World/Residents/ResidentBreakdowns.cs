@@ -7,6 +7,7 @@ namespace DungeonStory.World.Residents
 {
     public sealed partial class ResidentSystem
     {
+        public event Action<string> BreakdownStarted;
         private readonly List<ResidentBreakdownDefinition> eligibleBreakdowns = new();
 #if DUNGEONSTORY_GRID_RENDERED_QA
         private static readonly Unity.Profiling.ProfilerMarker BreakdownSelectionProfile = new("ResidentSystem.BreakdownSelection");
@@ -126,6 +127,7 @@ namespace DungeonStory.World.Residents
                 { episode=actor.Mood.Episode=new ResidentBreakdownEpisode(definition);break; }
             if(episode==null)return;
             RecordCharacterExperience(actor.Id,episode.Definition.Label+" 시작",actor.Worker.Cell);
+            BreakdownStarted?.Invoke(actor.Id);
         }
         private void AdvanceBreakdownEpisode(ResidentAgent actor,ResidentBreakdownEpisode episode,double seconds)
         {

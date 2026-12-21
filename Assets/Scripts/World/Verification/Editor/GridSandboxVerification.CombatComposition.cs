@@ -34,6 +34,40 @@ namespace DungeonStory.World.Editor
             VerifyOverfittingContracts(EvidencePath("combat-operating-hygiene-contracts.txt"),
                 new[] { typeof(HygieneRegressionContractTests) });
         }
+        public static void VerifyRuneCircuitContracts()
+        {
+            RequireBatch();
+            VerifyOverfittingContracts(EvidencePath("rune-circuit-contracts.txt"), new[]
+            {
+                typeof(RuneCircuitContractTests),
+                typeof(CombatReactionContractTests),
+                typeof(CombatGasConsumptionContractTests),
+                typeof(DungeonStory.World.ContractTests.CombatBodyStatusContractTests),
+                typeof(TrapCombatRotationContractTests),
+                typeof(TrapdoorRearmContractTests),
+                typeof(WeaponUseMigrationTests),
+                typeof(ProjectileShieldContractTests),
+                typeof(FortRecruitmentTests),
+                typeof(ObservedRaidRiskContractTests),
+                typeof(HostileCaptureContractTests),
+                typeof(TravelCaptivityContractTests),
+                typeof(BoundaryBreachRaidContractTests),
+                typeof(HorizontalOpeningContractTests),
+                typeof(ForcedMotionContractTests),
+                typeof(SiegeWorksContractTests),
+                typeof(SiegeRoutePlanningContractTests),
+                typeof(SiegeTerrainPassageContractTests),
+                typeof(SiegeStructureCombatContractTests),
+                typeof(SurfaceIceContractTests),
+                typeof(CombatSurfaceIceContractTests),
+                typeof(RaidRosterContractTests),
+                typeof(RaidProvisionContractTests),
+                typeof(CampaignAwarenessContractTests)
+            });
+            File.WriteAllText(EvidencePath("rune-circuit-contracts-result.txt"),
+                "PASS: public rune circuit contracts (34 cases) and combat/trap/weapon/raid/siege regression suite.\n");
+        }
+
         public static void VerifyCombatCompositionContracts()
         {
             RequireBatch();
@@ -49,7 +83,8 @@ namespace DungeonStory.World.Editor
                 typeof(RaidRosterContractTests), typeof(RaidProvisionContractTests), typeof(CampaignAwarenessContractTests), typeof(HorizontalOpeningContractTests),
                 typeof(ForcedMotionContractTests), typeof(SiegeWorksContractTests),typeof(SiegeRecoveryContractTests), typeof(TrapdoorRearmContractTests), typeof(WeaponUseMigrationTests),
                 typeof(SiegeRoutePlanningContractTests), typeof(SiegeTerrainPassageContractTests), typeof(SiegeStructureCombatContractTests),
-                typeof(BoundaryBreachRaidContractTests), typeof(HostileCaptureContractTests), typeof(TravelCaptivityContractTests)
+                typeof(BoundaryBreachRaidContractTests), typeof(HostileCaptureContractTests), typeof(TravelCaptivityContractTests),
+                typeof(RuneCircuitContractTests)
             });
             foreach(bool descending in new[]{false,true})
             {

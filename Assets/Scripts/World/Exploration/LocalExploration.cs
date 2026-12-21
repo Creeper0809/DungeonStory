@@ -42,6 +42,11 @@ namespace DungeonStory.World.Exploration
         public long DiscoveryRevision => knowledge.DiscoveryRevision;
         public event Action<DiscoverySnapshot> DiscoveryRecorded
         { add => knowledge.DiscoveryRecorded += value; remove => knowledge.DiscoveryRecorded -= value; }
+        public event Action<RuneDropAward> RuneDropAwarded
+        { add => knowledge.RuneDropAwarded += value; remove => knowledge.RuneDropAwarded -= value; }
+
+        public void BindRuin(CellCoord anchor, RuneDropTableDefinition drops, int seed) =>
+            knowledge.BindRuin(anchor, drops, seed);
 
         public LocalExploration(Grid grid, ExplorationDefinition definition = null)
         {

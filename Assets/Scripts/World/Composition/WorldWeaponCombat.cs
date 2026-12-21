@@ -4,6 +4,7 @@ using DungeonStory.World.Environment;
 using DungeonStory.World.Equipment;
 using DungeonStory.World.Inventory;
 using DungeonStory.World.Residents;
+using DungeonStory.World.Spatial;
 
 namespace DungeonStory.World.Runtime
 {
@@ -22,8 +23,9 @@ namespace DungeonStory.World.Runtime
     }
 
     // Connects character combat to existing owners; no magazine, body or inventory state lives here.
-    internal sealed class WorldWeaponCombat : IWeaponWorld, IWeaponProjectileDefense
+    internal sealed class WorldWeaponCombat : IWeaponWorld, IWeaponProjectileDefense, IWeaponTargetPolicy
     {
+        private readonly GridWorld world;
         private readonly ActorPopulation actors;
         private readonly ActorPerformance performance;
         private readonly ItemInstances items;
@@ -35,8 +37,8 @@ namespace DungeonStory.World.Runtime
         private readonly Func<string,CombatantStats?> readStructure;
         private readonly Func<string,uint,WeaponDamage,bool> damageStructure;
         internal WorldWeaponCombat(ActorPopulation actors, ActorPerformance performance, ItemInstances items, EquipmentRuntime equipment,
-            Action<string,string> record, Action<string,WeaponEngagement> pull, Func<CombatFormulaIds> formulas, Action<WeaponOutcome> observe=null, Func<string,CombatantStats?> readStructure=null, Func<string,uint,WeaponDamage,bool> damageStructure=null)
-        { this.actors = actors; this.performance = performance; this.items = items; this.equipment = equipment; this.record = record; this.pull = pull; this.formulas = formulas ?? throw new ArgumentNullException(nameof(formulas)); this.observe=observe;this.readStructure=readStructure;this.damageStructure=damageStructure; }
+            Action<string,string> record, Action<string,WeaponEngagement> pull, Func<CombatFormulaIds> formulas, Action<WeaponOutcome> observe=null, Func<string,CombatantStats?> readStructure=null, Func<string,uint,WeaponDamage,bool> damageStructure=null, GridWorld world=null)
+        { this.world = world; this.actors = actors; this.performance = performance; this.items = items; this.equipment = equipment; this.record = record; this.pull = pull; this.formulas = formulas ?? throw new ArgumentNullException(nameof(formulas)); this.observe=observe;this.readStructure=readStructure;this.damageStructure=damageStructure; }
         public bool TryReadCombatant(string id, out CombatantStats value)
         {
             value = default;
@@ -52,6 +54,18 @@ namespace DungeonStory.World.Runtime
             return true;
         }
         public bool TrySpendMana(string actor, double amount) => actors.TrySpendCombatMana(actor, amount);
+        public bool CanEngage(WeaponEngagement engagement, string instance, out bool support, out bool safeProjectile)
+        {
+            support = safeProjectile = false;
+            return world == null || engagement.Site != WorldSites.Local ||
+                world.CanEngageWithRunes(engagement.Attacker, engagement.Defender, instance, out support, out safeProjectile);
+        }
+        public bool TryStrike(WeaponEngagement engagement, uint seed, WeaponDamage damage) =>
+            actors.TryReadParticipantHealth(engagement.Defender, out _)
+                ? actors.TryApplyWeaponDamage(engagement.Defender, seed, new BodyDamage(damage.Amount, damage.Penetration,
+                    (BodyDamageKind)damage.Kind, damage.Nonlethal, damage.ArmorWear), out _, engagement.Attacker)
+                : damageStructure?.Invoke(engagement.Defender, seed, damage) == true;
+
         public bool TryApplyWeaponDamage(string target, uint seed, WeaponDamage damage) =>
             actors.TryReadParticipantHealth(target,out _) ? actors.TryApplyWeaponDamage(target, seed, new BodyDamage(damage.Amount, damage.Penetration, (BodyDamageKind)damage.Kind, damage.Nonlethal, damage.ArmorWear), out _) : damageStructure?.Invoke(target,seed,damage)==true;
         public void ApplyWeaponStatus(WeaponEngagement engagement, AmmunitionEffects effects, double potency, double duration, double suppression, WeaponGasExposure airborne)

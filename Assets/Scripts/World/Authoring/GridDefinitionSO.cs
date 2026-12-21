@@ -2,6 +2,7 @@ using DungeonStory.World.Spatial;
 using DungeonStory.World.Construction;
 using DungeonStory.World.Content;
 using DungeonStory.World.Environment;
+using DungeonStory.World.Runes;
 using DungeonStory.World.Runtime;
 using System.Collections.Generic;
 using System;
@@ -24,6 +25,7 @@ namespace DungeonStory.World.Authoring
         internal int Width => width;
         internal LocalMapSize DefaultMapSize => new LocalMapSize(width, terrainGeneration.Surface);
         [SerializeField] private WorldContentCatalogSO content;
+        [SerializeField] private RuneCatalogSO runeCatalog;
         [SerializeField] private WorldSiteArtSO appearance;
         [SerializeField] private StairwaySO[] stairways = Array.Empty<StairwaySO>();
         internal int StairwayCount => stairways?.Length ?? throw new ArgumentException("Missing stairway list on " + name);
@@ -59,25 +61,44 @@ namespace DungeonStory.World.Authoring
         }
         [SerializeField] private OutdoorGasSetting[] outdoorGases = Array.Empty<OutdoorGasSetting>();
 
+        private RuneCatalog CompileRuneCatalog()
+        {
+            if (!runeCatalog) return RuneDefaultCatalogFactory.CreateDefaultDemoCatalog();
+            if (!content) throw new ArgumentException("Rune catalog requires a world content catalog on " + name);
+            return runeCatalog.Compile(content.RequireRegisteredItem, content.RequireRegisteredTag, content.RequireChannel);
+        }
+
+        internal GridWorld EnsureRuneWorkshop(GridWorld world, bool isRestore = false, int? seed = null)
+        {
+            if (world.HasRuneWorkshop) return world;
+            uint workshopSeed = unchecked((uint)(seed ?? world.Campaign.Region?.Seed ?? 1));
+            world.ConfigureRunes(CompileRuneCatalog(), workshopSeed, grantStarterKit: !isRestore);
+            return world;
+        }
+
         public GridWorld CreateWorld(IReadOnlyList<EnvironmentModuleFactory> moduleFactories = null)
             => CreateWorld(moduleFactories, out _);
 
         internal GridWorld CreateWorld(IReadOnlyList<EnvironmentModuleFactory> moduleFactories, out EnvironmentStepInputs inputs)
-            => Factory().Create(width, Height, new CellData(terrain, area), moduleFactories, out inputs);
+            => CreateWorld(moduleFactories, out inputs, isRestore: false);
+
+        internal GridWorld CreateWorld(IReadOnlyList<EnvironmentModuleFactory> moduleFactories, out EnvironmentStepInputs inputs, bool isRestore)
+            => EnsureRuneWorkshop(Factory().Create(width, Height, new CellData(terrain, area), moduleFactories, out inputs), isRestore);
 
         internal GridWorld CreateForStart(int seed, DungeonStory.World.WorldMap.HexCoord home,
             IReadOnlyList<EnvironmentModuleFactory> factories, out EnvironmentStepInputs inputs)
-            => Factory().Create(width, Height, new CellData(terrain, area), factories, out inputs, seed, home);
+            => EnsureRuneWorkshop(Factory().Create(width, Height, new CellData(terrain, area), factories, out inputs, seed, home), seed: seed);
 
         internal void ValidateGeneration(int seed, DungeonStory.World.WorldMap.HexCoord home, TerrainStartFootprint start, LocalGenerationSettings settings)
             => Factory().ValidateGeneration(width, Height, seed, home, start, settings);
 
         internal GridWorld CreateForStart(int seed, DungeonStory.World.WorldMap.HexCoord home,
             TerrainStartFootprint start, out LocalTerrainResult generated, out EnvironmentStepInputs inputs, LocalGenerationSettings settings = null)
-            => Factory().CreateForStart(width, Height, new CellData(terrain, area), seed, home, start, out generated, out inputs, settings);
+            => EnsureRuneWorkshop(Factory().CreateForStart(width, Height, new CellData(terrain, area), seed, home,
+                start, out generated, out inputs, settings), seed: seed);
 
         internal GridWorld CreateWorld(int width, int height, CellData cell, IReadOnlyList<EnvironmentModuleFactory> moduleFactories = null, int? seed = null)
-            => Factory().Create(width, height, cell, moduleFactories, out _, seed);
+            => EnsureRuneWorkshop(Factory().Create(width, height, cell, moduleFactories, out _, seed), seed: seed);
 
         private LocalWorldFactory Factory() => new(content, terrainGeneration, builderProfiles,
             Array.ConvertAll(cellRegions, r => new LocalCellRegion(r.bounds, new CellData(r.terrain, r.area))),

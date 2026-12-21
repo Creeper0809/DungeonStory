@@ -89,6 +89,7 @@ namespace DungeonStory.World.Industry
         public double MaximumOutput { get; }
         public double RearmSeconds { get; }
         public bool RequiresPower { get; }
+        public int MagazineShots { get; }
         public TrapLoadoutDefinition DefaultLoadout { get; }
         public IReadOnlyList<TrapPayloadDefinition> AllowedPayloads { get; }
         public IReadOnlyList<DefenseArea> AllowedAreas { get; }
@@ -97,8 +98,11 @@ namespace DungeonStory.World.Industry
         public IReadOnlyList<DefenseEligibility> AllowedEligibility { get; }
         public TrapFrameDefinition(string id, TrapSlotDefinition[] slots, long maximumMassGrams, double maximumOutput,
             double rearmSeconds, bool requiresPower, TrapLoadoutDefinition defaultLoadout,
-            DefenseArea[] allowedAreas = null, DefenseTrigger[] allowedTriggers = null, DefenseTarget[] allowedTargets = null, DefenseEligibility[] allowedEligibility = null, TrapPayloadDefinition[] allowedPayloads = null, TrapEffectDefinition[] fixedEffects = null)
+            DefenseArea[] allowedAreas = null, DefenseTrigger[] allowedTriggers = null, DefenseTarget[] allowedTargets = null, DefenseEligibility[] allowedEligibility = null, TrapPayloadDefinition[] allowedPayloads = null, TrapEffectDefinition[] fixedEffects = null,
+            int magazineShots = 1)
         {
+            if (magazineShots < 1) throw new ArgumentOutOfRangeException(nameof(magazineShots));
+            MagazineShots = magazineShots;
             TrapDefinitionRules.RequireId(id); TrapDefinitionRules.RequirePositive(maximumOutput, nameof(maximumOutput));
             if (slots == null || slots.Length == 0 && (fixedEffects == null || fixedEffects.Length == 0) || maximumMassGrams < 0 || !double.IsFinite(rearmSeconds) || rearmSeconds <= 0 || defaultLoadout == null)
                 throw new ArgumentException("Invalid trap frame: " + id);

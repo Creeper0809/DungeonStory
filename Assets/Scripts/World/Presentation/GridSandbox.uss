@@ -876,3 +876,77 @@ Button:active, Button.chosen {
 .work-cell.slot-work { background-color: rgb(132, 95, 42); color: rgb(253, 243, 224); }
 .work-cell.slot-leisure { background-color: rgb(54, 102, 72); color: rgb(224, 248, 226); }
 .work-cell.slot-sleep { background-color: rgb(68, 66, 114); color: rgb(232, 228, 252); }
+
+/* 기질 공방 */
+.rune-workshop-panel {
+    display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    justify-content: center; align-items: center; background-color: rgba(9, 8, 13, .71);
+    -unity-font: url("/Assets/Font/Maplestory Light.ttf"); font-size: 14px; color: rgb(236, 232, 222);
+}
+.rune-workshop-panel.rune-open { display: flex; }
+.rune-window {
+    width: 97%; height: 93%; max-width: 1320px; max-height: 850px;
+    padding: 14px; background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_rivet.png"); -unity-slice-scale: 1px;
+}
+.rune-row { flex-direction: row; align-items: center; flex-wrap: wrap; flex-shrink: 0; }
+.rune-fill { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 0; }
+.rune-header { margin-bottom: 8px; border-bottom-width: 1px; border-bottom-color: rgb(108, 92, 66); padding-bottom: 7px; }
+.rune-header .rune-heading { font-size: 20px; margin: 0 18px 0 5px; }
+.rune-heading { -unity-font-style: bold; font-size: 16px; color: rgb(247, 215, 137); margin-bottom: 5px; }
+.rune-workshop-panel ScrollView { min-width: 0; min-height: 0; }
+.rune-workshop-panel .unity-scroll-view__content-viewport { overflow: hidden; min-width: 0; min-height: 0; }
+.rune-columns { flex-direction: row; flex-grow: 1; min-width: 700px; min-height: 390px; }
+.rune-card {
+    padding: 9px; background-color: rgb(42, 40, 44); border-width: 1px; border-color: rgb(91, 86, 86);
+}
+#rune-workshop-left { width: 19%; min-width: 168px; }
+#rune-workshop-center { margin: 0 8px; }
+#rune-workshop-right { width: 26%; min-width: 226px; }
+#rune-preview-card { height: 48%; flex-shrink: 1; margin-bottom: 7px; }
+#rune-inventory-section { min-height: 144px; }
+#rune-inventory-list .unity-scroll-view__content-container { flex-direction: row; flex-wrap: wrap; }
+.rune-workshop-panel Button {
+    margin: 2px; min-height: 32px; padding: 4px 7px; font-size: 13px; white-space: normal;
+    -unity-text-align: middle-center; align-items: center; justify-content: center;
+}
+.rune-tabs Button { flex-grow: 1; margin: 1px; padding: 3px 5px; }
+.rune-workshop-panel .rune-target { align-items: stretch; padding: 7px; flex-shrink: 0; }
+.rune-target Label { -unity-text-align: middle-left; }
+.rune-workshop-panel .rune-tile { flex-grow: 1; flex-basis: 110px; min-height: 48px; }
+.rune-workshop-panel Label { white-space: normal; }
+.rune-badge { padding: 3px 5px; margin: 2px; font-size: 12px; color: rgb(248, 217, 159); background-color: rgb(66, 54, 44); }
+.rune-reaction { color: rgb(172, 230, 220); background-color: rgb(33, 65, 66); }
+.rune-warning { color: rgb(255, 157, 132); background-color: rgb(79, 38, 38); }
+#rune-error { margin: 5px 0 0; padding: 6px; }
+.rune-workshop-panel .unity-base-field { min-width: 0; margin: 3px 1px; }
+.rune-workshop-panel .unity-base-field__input {
+    min-width: 0; min-height: 25px; background-color: rgb(28, 26, 31); color: rgb(248, 224, 182);
+    border-width: 1px; border-color: rgb(116, 97, 72); border-radius: 0;
+}
+.rune-tree-frame { background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_inset.png"); -unity-slice-scale: 1px; padding: 7px; }
+#rune-tree-scroll .unity-scroll-view__content-container { flex-grow: 1; justify-content: center; align-items: center; }
+#rune-tree-canvas { flex-shrink: 0; }
+.rune-wire { position: absolute; background-color: rgb(208, 161, 86); }
+.rune-wire-overload { background-color: rgb(251, 81, 61); }
+.rune-wire-overload.rune-spark { background-color: rgb(255, 203, 125); }
+.rune-slot {
+    position: absolute; padding: 3px; background-color: rgb(41, 39, 44);
+    border-width: 2px; border-color: rgb(152, 124, 82);
+}
+.rune-slot .rune-row { flex-wrap: nowrap; }
+.rune-slot Button { padding: 2px 4px; margin: 1px; min-height: 30px; }
+.rune-slot Label { font-size: 12px; -unity-text-align: middle-center; }
+.rune-slot-trigger { border-color: rgb(199, 145, 255); background-color: rgb(63, 40, 85); }
+.rune-slot-trigger Label { color: rgb(235, 206, 255); }
+.rune-slot-corrupted { border-color: rgb(232, 106, 177); background-color: rgb(77, 32, 64); }
+.rune-slot-cracked { border-color: rgb(253, 95, 73); background-color: rgb(76, 37, 36); }
+.rune-slot-locked { border-color: rgb(132, 126, 122); background-color: rgb(48, 47, 50); }
+.rune-slot.rune-lit { border-color: rgb(255, 225, 147); background-color: rgb(101, 73, 40); }
+.rune-slot.rune-drop { border-color: rgb(151, 240, 193); background-color: rgb(36, 83, 65); }
+.rune-ghost { position: absolute; padding: 6px 12px; color: rgb(247, 215, 137); background-color: rgb(40, 34, 45); }
+#rune-relay-row, #rune-test-fire-bar { margin-top: 6px; }
+#rune-test-fire-bar { padding: 5px; min-height: 58px; max-height: 36%; flex-direction: row; align-items: center; }
+#rune-test-trace { align-self: stretch; }
+#rune-test-trace .unity-scroll-view__content-container { flex-direction: row; flex-wrap: wrap; align-items: center; }
+#rune-engraving .rune-card { margin-bottom: 8px; flex-shrink: 0; }
+#rune-workshop-panel .rune-hidden { display: none; }

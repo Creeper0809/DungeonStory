@@ -40,6 +40,8 @@ OperationalCount와 HasOperationalPlan은 아직 입장할 인원과 실제 쓰�
 
 `TrapFrameDefinition`과 `TrapPayloadDefinition`은 불변 콘텐츠다. 틀의 허용 슬롯·정책·충전물 목록으로 미리보기와 설정 명령을 같은 계산에서 검증한다. 컨트롤러는 희망/적용 설정과 무장 상태만 보관한다. `IDefenseSupply`는 Facilities의 실제 재고·설치·예약 명령이며 Defense에 물량 사본을 만들지 않는다.
 
+`MagazineShots`의 기본값은 1이다. 다회분 `IDefenseBufferedSupply`는 `TryRequestLoadout`으로 1회분 구성을 등록하고 평시의 `TryRequestBufferedLoadout`에서만 보충을 요청한다. 잔량은 시설 Inventory에서 읽고 발동마다 기존 `TryPrepare`와 `Commit`으로 한 발분을 쓴다. `DefenseOccupant.IsDummy`인 허수아비는 침공 인원에서 제외하며 `AllowsDummy` 정책이나 실제 자원을 쓰는 `TryManualTrigger`로만 표적이 된다. `DefenseSystem.BindCircuitHook`으로 한 번 연결한 `IDefenseCircuitHook`은 감지·효과 정책을 제공하고 확정된 발동의 표적 목록을 호출 중에만 읽는다. 릴레이는 원인 사건 ID를 이어받고 수신 함정의 범위·무장·전력·재고를 다시 검사한다.
+
 `IDefenseOccupants`는 공통 인물 위치·활성·자격 사실을 제공한다. 실제 피해·상태·환경 출력은 주입한 `IDefenseEffects`에 사전 확인하고, 공급 예약의 확정 뒤 적용한다. 확정 후 효과 실패는 예외와 무장 해제로 드러내며 자동 재실행하지 않는다. 환경 효과는 발동당 한 번, 인물 효과는 선택된 실제 인물당 한 번 실행한다. 발동 관찰자 오류는 다른 관찰자를 중단하지 않고 시설 진단에 남긴다.
 
 v88의 `SavedTrapTuning`은 정의/슬롯 관계·정책 선택·희망/적용 설정·무장·쿨다운을 저장한다. 실물·재고·운반 예약은 원래 소유자에 저장하며 복원은 진입/발사 사건을 만들지 않는다. 기존 고정 손상 공격은 명시적 `DefenseWeapon` 경로를 유지한다.

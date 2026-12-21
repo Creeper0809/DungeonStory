@@ -36,6 +36,15 @@ namespace DungeonStory.World.Exploration
         internal long AllowedRevision { get; private set; }
         internal long DiscoveryRevision { get; private set; }
         internal event Action<DiscoverySnapshot> DiscoveryRecorded;
+        internal event Action<RuneDropAward> RuneDropAwarded;
+        private readonly Dictionary<int, (RuneDropTableDefinition drops, int seed)> ruins = new();
+
+        internal void BindRuin(CellCoord anchor, RuneDropTableDefinition drops, int seed)
+        {
+            if (drops == null || !grid.TryGetCell(anchor, out var cell) || cell.Area == CellArea.Exterior ||
+                !ruins.TryAdd(Index(anchor), (drops, seed)))
+                throw new ArgumentException("Missing drop table, invalid or duplicate underground ruin anchor.");
+        }
         private sealed class Discovery
         {
             internal long Id;
@@ -311,6 +320,8 @@ namespace DungeonStory.World.Exploration
             int index = Index(cell);
             grid.TryGetCell(cell, out var value);
             bool firstObservation = !known[index];
+            // Exposed rock is remembered before excavation. Only its first open observation earns loot.
+            bool opened = firstObservation || memories[index].Area == CellArea.Blocked;
             if (firstObservation && autoAllowSurface && (value.Area == CellArea.Exterior ||
                 value.Area == CellArea.Interior && !value.IsNaturalTerrain && !value.IsExcavated))
             { allowed[index] = true; AllowedRevision++; }
@@ -332,6 +343,9 @@ namespace DungeonStory.World.Exploration
             if (value.IsNaturalCavity && !value.IsExcavated) RecordDiscovery(DiscoveryKind.Cavity, cell, !suppressDiscoveries, observerId);
             if (value.Terrain != TerrainKind.Ground) RecordDiscovery(DiscoveryKind.Liquid, cell, !suppressDiscoveries, observerId,
                 firstObservation && value.Area == CellArea.Interior && !value.IsExcavated);
+            if (opened && value.Area == CellArea.Interior && visible[index] > 0 && !suppressDiscoveries &&
+                ruins.TryGetValue(index, out var ruin))
+                RuneDropAwarded?.Invoke(ruin.drops.Roll(ruin.seed, FormattableString.Invariant($"ruin/{cell.X}/{cell.Y}")));
         }
         internal void BindDetails(IObservedCellDetails source)
         {

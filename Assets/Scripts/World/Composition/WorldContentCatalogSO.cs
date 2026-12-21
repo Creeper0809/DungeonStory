@@ -117,8 +117,10 @@ namespace DungeonStory.World.Content
         private string RequireSpecies(CharacterSpeciesSO selected) => selected && Array.IndexOf(species, selected) >= 0
             ? selected.Id : throw new ArgumentException("Missing or unregistered character species in " + name + ": " + selected?.name);
         private string RequireFaction(CampaignFactionSO selected) => CampaignContentCompiler.ResolveFaction(selected, travelParties);
-        internal string RequireRegisteredItem(WorldItemSO selected) => selected && Array.IndexOf(items, selected) >= 0
+        public string RequireRegisteredItem(WorldItemSO selected) => selected && items != null && Array.IndexOf(items, selected) >= 0
             ? selected.Id : throw new ArgumentException("Missing or unregistered item in " + name + ": " + selected?.name);
+        public string RequireRegisteredTag(WorldTagSO selected) => selected && tags != null && Array.IndexOf(tags, selected) >= 0
+            ? selected.Key : throw new ArgumentException("Missing or unregistered tag in " + name + ": " + selected?.name);
 
         public DungeonStory.World.WorldMap.HexWorld CreateRegion(int seed)
         {
