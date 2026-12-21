@@ -164,6 +164,7 @@ namespace DungeonStory.World.Expeditions
             expeditionTravel = travelDefinition;
             if (ownsTravel) travel.Configure(region, ExpeditionParties);
             sites = locations;
+            farmingSites.Clear();
             Forts = Array.AsReadOnly(copy);
         }
 
@@ -666,16 +667,20 @@ namespace DungeonStory.World.Expeditions
             ObjectiveProgress = Math.Min(1, ObjectiveProgress + seconds * objective / active.CaptureWork);
             if (ObjectiveProgress >= 1 && !garrison.HasResistance)
             {
-                captured.Add(FortId);
+                bool firstCapture = captured.Add(FortId);
                 foreach (var member in troops) roster.Record(member.Id, active.Label + "을 제압하고 전이 지점을 해금했다.", (FortId, member.Cell));
                 RecoverDetainedParties();
                 StartReturn();
                 if (Region != null && !RouteToTransfer(FortId, out var portalError)) throw new InvalidOperationException(portalError);
+                if (firstCapture) AwardFarmingSite(FortId);
             }
         }
 
         private void FinishCapture(string siteLabel)
         {
+            if ((Mode == ExpeditionMode.Direct || Mode == ExpeditionMode.Automatic) &&
+                FortId != null && farmingSites.TryGetValue(FortId, out var site) && site.stageRewards)
+                pendingRuneDrops.Clear();
             capturedParties.Add(travelParty);
             capturedPartyForts.Add(travelParty, active?.Id);
             foreach (var member in troops)
@@ -745,6 +750,7 @@ namespace DungeonStory.World.Expeditions
             }
             s.otherGarrisons = others.ToArray();
             captured.CopyTo(s.captured);
+            s.pendingRuneDrops = CaptureRuneDrops();
             garrison?.Capture(s);
             for (int i = 0; i < troops.Count; i++)
             {
@@ -764,6 +770,7 @@ namespace DungeonStory.World.Expeditions
             Require(s != null && (s.mode != ExpeditionMode.Reconnaissance || s.hasRegion && s.phase != ExpeditionPhase.Siege) && s.members != null && s.guards != null && s.captured != null && Phase == ExpeditionPhase.Home &&
                 Enum.IsDefined(typeof(ExpeditionPhase), s.phase) && Enum.IsDefined(typeof(ExpeditionMode), s.mode) && s.travel == 0 &&
                 (s.phase == ExpeditionPhase.Home || s.hasRegion));
+            var runeDrops = ReadRuneDrops(s);
             if (s.hasRegion)
             {
                 var restoredRegion = HexWorld.Restore(s.region);
@@ -816,6 +823,7 @@ namespace DungeonStory.World.Expeditions
                 }
             }
             foreach (var id in s.captured) Require(HasCampaignSite(id) && captured.Add(id));
+            if (runeDrops != null) pendingRuneDrops.AddRange(runeDrops);
             if (legacy)
             {
                 if (s.gate == 1 && FindFort(s.fort) != null) sites[s.fort].OpenGate(FindFort(s.fort).Layout.Gates[0]);

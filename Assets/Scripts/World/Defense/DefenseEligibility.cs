@@ -3,6 +3,7 @@ namespace DungeonStory.World.Industry
     public abstract class DefenseEligibility
     {
         public abstract bool Allows(bool hostile, bool unauthorized);
+        public virtual bool AllowsDummy => false;
         public static DefenseEligibility Hostile { get; } = new HostilePolicy();
         public static DefenseEligibility Unauthorized { get; } = new UnauthorizedPolicy();
         public static DefenseEligibility Any { get; } = new AnyPolicy();

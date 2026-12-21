@@ -58,7 +58,7 @@ namespace DungeonStory.World.Runtime
             (long, long, long, long, long, long, long, long) ReadDependencies() =>
                 (Facilities.LayoutRevision, Facilities.StockAndSeatingRevision, Facilities.FurnishingRevision,
                     Facilities.OperationRevision, Rooms.Revision, Navigation.Revision, Research.Revision, Residents.WorkSettingsRevision);
-            quests = new QuestCampaign(RoomArrangements, new QuestRewards(Facilities, research, Residents),
+            quests = new QuestCampaign(RoomArrangements, new QuestRewards(this),
                 (facility, item) => Facilities.TryGetSnapshot(facility, out var view) ? view.Inventory.Available(item) : 0,
                 actor => Residents.TryRead(actor, out _),
                 id => Research.TryRead(id, out var view) && view.IsCompleted,
@@ -100,7 +100,29 @@ namespace DungeonStory.World.Runtime
             private readonly FacilitySystem facilities;
             private readonly Research.ResearchSimulation research;
             private readonly Residents.ResidentSystem residents;
-            internal QuestRewards(FacilitySystem facilities, Research.ResearchSimulation research, Residents.ResidentSystem residents) { this.facilities = facilities; this.research = research; this.residents = residents; }
+            private readonly GridWorld world;
+            internal QuestRewards(GridWorld world)
+            {
+                this.world = world;
+                facilities = world.Facilities;
+                research = world.research;
+                residents = world.Residents;
+            }
+            public bool TryGrantRune(string runeId, int count, out string reason)
+            {
+                reason = "기질 공방이 없습니다.";
+                return world.HasRuneWorkshop && world.RuneWorkshopCommands.TryGrantRune(runeId, count, out reason);
+            }
+            public bool TryGrantPattern(string patternId, string instanceId, out string reason)
+            {
+                reason = "기질 공방이 없습니다.";
+                return world.HasRuneWorkshop && world.RuneWorkshopCommands.TryGrantPattern(patternId, instanceId, out reason);
+            }
+            public bool TryGrantEngravingCharges(int reengrave, int corrupt, out string reason)
+            {
+                reason = "기질 공방이 없습니다.";
+                return world.HasRuneWorkshop && world.RuneWorkshopCommands.TryGrantCharges(reengrave, corrupt, out reason);
+            }
             public bool TryReceiveItems(string target, string item, int units, out string reason)
             {
                 bool accepted = facilities.TryDepositItem(target, item, units);

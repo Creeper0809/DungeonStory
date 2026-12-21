@@ -42,9 +42,15 @@ namespace DungeonStory.World.Quests.Integration
             var previous = context.RegisteredSlots; context.RegisteredSlots = slots;
             try
             {
+                var grants = new List<QuestRewardDefinition>();
+                foreach (var reward in rewards)
+                {
+                    if (!reward) throw new ArgumentException("Missing quest reward.");
+                    grants.AddRange(reward.Compile(context));
+                }
                 return new QuestDefinition(Id, title,
                     Array.ConvertAll(stages, stage => stage?.Compile(context) ?? throw new ArgumentException("Missing quest stage.")),
-                    Array.ConvertAll(rewards, reward => reward ? reward.Compile(context) : throw new ArgumentException("Missing quest reward.")),
+                    grants,
                     repeatable, duration, offerCondition ? offerCondition.Compile(context) : null,
                     acceptCondition ? acceptCondition.Compile(context) : null, failureCondition ? failureCondition.Compile(context) : null, keys);
             }

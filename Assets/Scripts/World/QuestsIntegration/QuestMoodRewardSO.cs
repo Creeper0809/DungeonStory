@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 namespace DungeonStory.World.Quests.Integration
 {
@@ -7,12 +8,12 @@ namespace DungeonStory.World.Quests.Integration
     {
         internal override QuestTargetKind? TargetKind => QuestTargetKind.Resident;
         [SerializeField] private ResidentMoodEffectSO effect;
-        internal override IQuestRewardDefinition Bind(QuestCompilation context)
+        internal override IEnumerable<(string suffix, IQuestRewardDefinition reward)> Bind(QuestCompilation context)
         {
             if (!effect) throw new ArgumentException("Missing mood effect.");
             var definition = effect.Compile();
             bool scoped = TargetSlot;
-            return new OwnerReward((QuestBinding binding, out string reason) => context.Rewards.TryApplyMood(scoped ? binding.TargetKey : binding.IssuerKey, "quest/" + binding.InstanceKey + "/" + definition.Id, definition, out reason), binding => scoped ? context.RequireResidentTarget(binding) : context.RequireIssuer(binding), usesTarget: scoped);
+            yield return ("", new OwnerReward((QuestBinding binding, out string reason) => context.Rewards.TryApplyMood(scoped ? binding.TargetKey : binding.IssuerKey, "quest/" + binding.InstanceKey + "/" + definition.Id, definition, out reason), binding => scoped ? context.RequireResidentTarget(binding) : context.RequireIssuer(binding), usesTarget: scoped));
         }
     }
 }

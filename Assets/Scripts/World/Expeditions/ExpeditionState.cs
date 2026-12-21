@@ -131,6 +131,7 @@ namespace DungeonStory.World.Expeditions
         public bool lastCaptured;
         public int lastParty, lastWounded;
         public string[] captured, openedGates;
+        public SavedRuneDrop[] pendingRuneDrops = Array.Empty<SavedRuneDrop>();
         public SavedGateWork[] gateWork;
         public SavedExpeditionMember[] members;
         public SavedFortGarrison[] otherGarrisons;

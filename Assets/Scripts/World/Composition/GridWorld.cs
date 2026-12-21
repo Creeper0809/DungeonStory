@@ -748,7 +748,7 @@ namespace DungeonStory.World.Runtime
                 calendar.Read().OutdoorTemperature + Weather.TemperatureOffset));
             var weaponCombat = new WorldWeaponCombat(actors, performance, individualItems, equipment, RecordEquipmentOutcome,
                 (id, context) => { if(PullHomeCombatant(id,context))return; if (!battlefields.TryPull(context.Site, id, new CellCoord(context.FromX, context.FromY))) expeditions.TryPull(context.Site, id, new CellCoord(context.FromX, context.FromY)); }, () => combatFormulas, ObserveHomeWeapon,
-                ReadSiegeCombatant, DamageSiegeCombatant);
+                ReadWorldCombatant, DamageWorldCombatant, this);
             equipment.BindWeapons(weaponCombat);
             Construction.Ground.BindHunting(Grid, new WildlifeCombat(this, weaponCombat));
             actors.BindProtection(equipment.Protection);
@@ -913,11 +913,12 @@ namespace DungeonStory.World.Runtime
             DefenseSimulation.ConnectPersonalCombat(tacticalSpace);
             DefenseSimulation.ConnectBoundaryCombat(new WorldBoundaryCombat(Construction,doorPassages,Grid));
             var trapControls = new WorldTrapControls(this);
-            DefenseSimulation.ConnectEffects(new WorldTrapEffects(actors, simulation.Environment, fire.Ignition, trapControls, trapControls));
+            DefenseSimulation.ConnectEffects(new WorldTrapEffects(actors, simulation.Environment, fire.Ignition, trapControls, trapControls, this));
             FacilitySimulation.BindDefenseGround(Construction.Ground);
             admissions.Connect(ShopSimulation, DefenseSimulation, residentSimulation);
             patronCharacters = new PatronJourneyCharacters(actors, residentSimulation, PatronVisits, admissions, Shops, journeyPopulation);
             patronTravel = new PatronJourneys.PatronTravel(travel.Parties, patronCharacters, () => Campaign.Region);
+            FacilitySimulation.BindDefenseRaidActiveQuery(() => Defense.RaidInProgress);
             FacilitySimulation.BindDefense(DefenseSimulation.Install, DefenseSimulation.Remove);
             InitializeDefenseOccupants();
             FacilitySimulation.BindFireSafety(fire.Query, fireResponse,
@@ -1095,16 +1096,20 @@ namespace DungeonStory.World.Runtime
             }, constructionSkills.Includes,
             individualItems, equipment, EnsurePersonalPossessions, directedOrders, cultivation, preservation.ReserveRestoredIds, fire, fireWork, strategicCampaign, quests, customs, calendar, weather, ConfigureWeather, liquids, resourceSites,
             surfacePrecipitation, BindSurfacePrecipitation, naturalDrinkingWater, ConfigureNaturalIntake, Exploration, naturalDrinkingFluid,
-            CaptureSiegeWorks, RestoreSiegeWorks, RestorePersonalPossessions);
+            CaptureSiegeWorks, RestoreSiegeWorks, RestorePersonalPossessions, runeWorkshop);
 
         public Persistence.GridWorldSaveData CaptureCheckpoint(bool forSceneReload)
         {
             if (DemoEnded) throw new InvalidOperationException("종료한 데모는 저장할 수 없습니다.");
             if (forSceneReload && hasInstanceOnlyModules) throw new InvalidOperationException(MissingModuleFactory);
             if (ticking) throw new InvalidOperationException("A checkpoint requires a completed world tick.");
+            FlushRuneEvents();
             transmission.Flush();
             RefreshExploration();
-            return Checkpoint().Capture();
+            var data = Checkpoint().Capture();
+            if (trainingDummies.Count != 0)
+                data.trainingDummyIds = trainingDummies.FindAll(id => Facilities.TryGetSnapshot(id, out _)).ToArray();
+            return data;
         }
 
         public static bool TryRecreate(Persistence.GridWorldSaveData data, GridWorld scene, EnvironmentModuleFactory[] factories,
@@ -1132,10 +1137,20 @@ namespace DungeonStory.World.Runtime
                 scene?.CopyDefinitionsTo(candidate, data.version >= 84 && data.hasStrategicCampaign,data.strategicCampaign?.hasRaidPacing==true);
                 if (data.version >= 102 && data.hasExploration && candidate.Exploration == null)
                     candidate.ConfigureExploration(DungeonStory.World.Exploration.LocalExploration.ReadDefinition(data.exploration));
+                if (scene?.runeWorkshop != null)
+                    candidate.ConfigureRunes(scene.runeWorkshop.Catalog, grantStarterKit: false);
                 candidate.preservation.BeginRestore(data.version);
                 return candidate.Checkpoint();
             }, out failure,boundaryProfiles);
             candidate?.preservation.EndRestore();
+            if (success && data.version >= 126 && data.trainingDummyIds != null)
+                foreach (string id in data.trainingDummyIds)
+                {
+                    if (candidate.RegisterTrainingDummy(id, true)) continue;
+                    restored = null;
+                    failure = "Invalid training dummy facility: " + id;
+                    return false;
+                }
             if (success && scene?.HasDemoGoal == true)
             {
                 try { candidate.ConfigureDemoGoal(scene.demoCore.Id, scene.demoCoreDefinition, scene.demoTarget.Id); }
@@ -1241,6 +1256,7 @@ namespace DungeonStory.World.Runtime
                     if (!expeditions.RequiresAdvance && !travel.HasParties && Facilities.Snapshots.Count == 0 && !Defense.RaidInProgress && !DefenseSimulation.HasPendingLoot && !ShopSimulation.HasPendingReturns && Shops.Customers.Count == 0)
                     {
                         if (gameDelta == 0) { completedTick = true; return; }
+                        AdvanceRunes(gameDelta);
                         SimulatedWorkSeconds += gameDelta;
                         double elapsed = WorkStepRemainder + gameDelta;
                         double completed = Math.Floor((elapsed + WorkStepTolerance) / WorkStepSeconds) * WorkStepSeconds;
@@ -1268,6 +1284,7 @@ namespace DungeonStory.World.Runtime
                 {
                     double slice = Math.Min(remaining, WorkStepSeconds - WorkStepRemainder);
                     if (remaining - slice < 1e-12) slice = remaining;
+                    if (slice > 0) AdvanceRunes(slice);
                     if (hasCalendar) inputs = ReadEnvironmentInputs(baseInputs);
                     bool operating = FacilitySimulation.HasContinuousOperations;
                     if (interleaveEnvironment)
@@ -1357,6 +1374,7 @@ namespace DungeonStory.World.Runtime
                     medical.Advance(WorkStepSeconds);
                     if (actors.Bodies.HasContactPathogens) transmission.Tick(WorkStepSeconds);
                     FinishPhaseTiming(WorkPhase.Medicine);
+                    FlushRuneEvents();
                     if (HasDemoGoal)
                     {
                         ResolveDemoGoal();

@@ -29,7 +29,8 @@ namespace DungeonStory.World.Persistence
 
         private static bool AllCapturedResidents(IReadOnlyList<string> members,Construction.ConstructionWorkforce workforce)
         {foreach(var id in members)if(!workforce.HasCapturedResident(id))return false;return members.Count>0;}
-        public const int CurrentVersion = 125;
+        public const int CurrentVersion = 126;
+        private readonly Runes.RuneWorkshopLedger runes;
         private readonly Exploration.LocalExploration exploration;
         private Liquids.SurfacePrecipitationSimulation surfacePrecipitation;
         private readonly Action<Liquids.SurfacePrecipitationSimulation> restorePrecipitation;
@@ -95,8 +96,10 @@ namespace DungeonStory.World.Persistence
             string naturalDrinkingFluid = null,
             Func<Construction.SavedSiegeWork[]> captureSiege = null,
             Action<Construction.SavedSiegeWork[]> restoreSiege = null,
-            Action<string,int,Inventory.InventoryStack[],Inventory.SavedStockLot[]> restorePersonalPossessions = null)
+            Action<string,int,Inventory.InventoryStack[],Inventory.SavedStockLot[]> restorePersonalPossessions = null,
+            Runes.RuneWorkshopLedger runes = null)
         {
+            this.runes = runes;
             this.captureSiege = captureSiege;
             this.restoreSiege = restoreSiege;
             this.exploration = exploration;
@@ -145,7 +148,7 @@ namespace DungeonStory.World.Persistence
             fireWork.Advance(0);
             var environment = space.CaptureEnvironment();
             var grid = space.Grid;
-            var data = new GridWorldSaveData { version = CurrentVersion, hasExploration = exploration != null, exploration = exploration?.Capture(), naturalEnvironment = SavedNaturalEnvironment.Capture(liquids, resourceSites, surfacePrecipitation, naturalDrinkingWater, naturalDrinkingFluid), quests = quests?.Capture(), customs = customs?.Capture(), width = grid.Width, height = grid.Height,
+            var data = new GridWorldSaveData { version = CurrentVersion, hasRunes = runes != null, runes = runes?.Capture(), hasExploration = exploration != null, exploration = exploration?.Capture(), naturalEnvironment = SavedNaturalEnvironment.Capture(liquids, resourceSites, surfacePrecipitation, naturalDrinkingWater, naturalDrinkingFluid), quests = quests?.Capture(), customs = customs?.Capture(), width = grid.Width, height = grid.Height,
                 calendar = calendar?.Capture() ?? new Calendar.CalendarCheckpoint(), weather = weather?.Capture() ?? new Environment.SavedWeatherProfile(),
                 cells = new int[grid.CellCount], vertical = new int[(grid.Width + 1) * grid.Height], horizontal = new int[grid.Width * (grid.Height + 1)],
                 environment = environment, cultivation = crops, fires = fire.Capture(), fireDuties = fireWork.Capture(), industry = facilities.Capture(),
@@ -297,7 +300,8 @@ namespace DungeonStory.World.Persistence
             failure = null;
             try
             {
-                Require(data != null && data.version == CurrentVersion, "Unsupported or missing grid save version. Expected version " + CurrentVersion + ".");
+                Require(data != null && (data.version == CurrentVersion || data.version == 125),
+                    "Unsupported or missing grid save version. Expected version " + CurrentVersion + " or 125.");
                 Require(data.width > 0 && data.height > 0 && data.cells != null && data.cells.LongLength == (long)data.width * data.height, "Invalid grid dimensions.");
                 Require(data.vertical != null && data.vertical.LongLength == ((long)data.width + 1) * data.height
                     && data.horizontal != null && data.horizontal.LongLength == (long)data.width * (data.height + 1L), "Boundary dimensions differ.");
@@ -407,6 +411,11 @@ namespace DungeonStory.World.Persistence
                     Require(core.TryAddTraversalLink(link, out var error), "Invalid traversal link: " + error);
                 }
                 var candidate = compose(core, restoredLiquid, restoredSites);
+                if (data.hasRunes)
+                {
+                    Require(data.version >= 126 && data.runes != null && candidate.runes != null,
+                        "Missing rune workshop configuration or invalid rune checkpoint.");
+                }
                 if (data.naturalEnvironment?.HasPayload == true)
                 {
                     Require(data.version >= 94 || !data.naturalEnvironment.hasPrecipitation, "Precipitation requires save version 94.");
@@ -736,6 +745,8 @@ namespace DungeonStory.World.Persistence
                             kind => candidate.liquids != null && candidate.liquids.TryReadMaterial(kind, out _)), explorationFailure);
                 }
                 else candidate.exploration?.RevealLegacyWorld();
+                // Attach circuits last. Restoring a downed body can raise a collapse notification.
+                if (data.hasRunes) candidate.runes.Restore(data.runes);
                 return true;
                 void DecodeEdges(int[] kinds, int stride, BoundaryAxis axis, int offset)
                 {

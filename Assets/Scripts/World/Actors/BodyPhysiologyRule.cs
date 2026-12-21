@@ -108,11 +108,13 @@ namespace DungeonStory.World.Residents
                 if (!double.IsFinite(fraction) || fraction < 0 || fraction > 1) throw new InvalidOperationException("Invalid protective response for " + Id);
             }
             double amount = fraction * Math.Sqrt(Plan.MeanMaximum) * Math.Sqrt(Plan.Maximum(slot));
-            if (amount > 0 && !TryChangeHealth(slot, amount, false)) return false;
+            if (amount > 0 && !BlockStrike() && !TryChangeHealth(slot, amount, false)) return false;
             hit = Read(slot); return true;
         }
-        internal bool TryWeaponHit(uint seed, BodyDamage damage, IBodyProtection protection, out BodyPartSnapshot hit)
+        internal bool TryWeaponHit(uint seed, BodyDamage damage, IBodyProtection protection,
+            out BodyPartSnapshot hit, out double inflicted)
         {
+            inflicted = 0;
             hit = default; if (Plan.Physiology == null) return false;
             int slot = CombatTarget(seed); if (slot < 0) return false;
             damage = new BodyDamage(damage.Amount, damage.Penetration, damage.Kind, damage.Nonlethal, damage.ArmorWear,
@@ -122,7 +124,12 @@ namespace DungeonStory.World.Residents
             if (!double.IsFinite(amount) || amount < 0) throw new InvalidOperationException("Invalid armor damage response.");
             if (damage.Nonlethal) amount = Math.Min(amount, Math.Max(0, Health(slot) - 1));
             // Compute the final bleeding before the single health/vitals commit.
-            if (amount > 0 && !TryChangeHealth(slot, amount, false, damage.Kind == BodyDamageKind.Blunt ? 1.0 / 6 : 1)) return false;
+            if (amount > 0 && !BlockStrike())
+            {
+                double before = Health(slot);
+                if (!TryChangeHealth(slot, amount, false, damage.Kind == BodyDamageKind.Blunt ? 1.0 / 6 : 1)) return false;
+                inflicted = before - Health(slot);
+            }
             hit = Read(slot); return true;
         }
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DungeonStory.World.Defense;
 using DungeonStory.World.Environment;
 using DungeonStory.World.Persistence;
 using DungeonStory.World.Spatial;
@@ -17,8 +18,12 @@ namespace DungeonStory.World.Industry
         public bool Active { get; }
         public bool Hostile { get; }
         public bool Unauthorized { get; }
-        public DefenseOccupant(string characterId, long sortKey, CellCoord cell, CellCoord goal, float x, float y, bool active, bool hostile, bool unauthorized)
-        { CharacterId = characterId; SortKey = sortKey; Cell = cell; Goal = goal; X = x; Y = y; Active = active; Hostile = hostile; Unauthorized = unauthorized; }
+        public bool IsDummy { get; }
+        public DefenseOccupant(string characterId, long sortKey, CellCoord cell, CellCoord goal, float x, float y, bool active, bool hostile, bool unauthorized, bool isDummy = false)
+        {
+            CharacterId = characterId; SortKey = sortKey; Cell = cell; Goal = goal; X = x; Y = y; Active = active;
+            IsDummy = isDummy; Hostile = !isDummy && hostile; Unauthorized = !isDummy && unauthorized;
+        }
     }
     public interface IDefenseOccupants
     {
@@ -38,6 +43,22 @@ namespace DungeonStory.World.Industry
         internal TrapTuningPreview Preview;
         internal bool Armed;
         internal string Reason;
+        internal bool NeedsRestock;
+        internal bool RaidPausedRestock;
+        internal bool NotifyingCircuit;
+        internal int Detections;
+        internal double DelayRemaining;
+        internal string DelayedTarget;
+        internal readonly List<string> CircuitTargets = new();
+        internal readonly IReadOnlyList<string> CircuitTargetView;
+        internal DefenseEmplacement() => CircuitTargetView = CircuitTargets.AsReadOnly();
+        internal void RequestRestock() => NeedsRestock = Frame.MagazineShots > 1 && Supply is IDefenseBufferedSupply;
+        internal void ResetTrigger()
+        {
+            Detections = 0;
+            DelayRemaining = 0;
+            DelayedTarget = null;
+        }
         internal readonly HashSet<string> PresentAtTickStart = new(StringComparer.Ordinal);
 #if DUNGEONSTORY_GRID_RENDERED_QA
         internal int Shots, Hits;
@@ -58,6 +79,10 @@ namespace DungeonStory.World.Industry
             ? indexed.IsDownedAt(index) : occupants.IsDowned(occupants.Read(index).CharacterId);
         private bool firedThisTick, activating;
         private IDefenseEffects effects;
+        private IDefenseCircuitHook circuit;
+        private long lastCause;
+        private int notifyingCircuits;
+        private bool Busy => activating || notifyingCircuits != 0;
         private readonly List<DefenseOccupant> activationTargets = new();
         private readonly HashSet<string> activationActors = new(StringComparer.Ordinal);
         private readonly HashSet<string> activationHitActors = new(StringComparer.Ordinal);
@@ -84,7 +109,15 @@ namespace DungeonStory.World.Industry
         }
         internal Func<IReadOnlyList<CellCoord>,IDefenseRiskObservation> CaptureRiskWitnesses;
         private readonly List<CellCoord> riskCells=new();
-        public event Action<DefenseActivationResult> Activated;
+        private Action<DefenseActivationResult> activationObservers;
+        private Action<DefenseActivationResult>[] activationHandlers = Array.Empty<Action<DefenseActivationResult>>();
+        public event Action<DefenseActivationResult> Activated
+        {
+            add { activationObservers += value; RefreshActivationObservers(); }
+            remove { activationObservers -= value; RefreshActivationObservers(); }
+        }
+        private void RefreshActivationObservers() => activationHandlers = activationObservers == null ? Array.Empty<Action<DefenseActivationResult>>()
+            : Array.ConvertAll(activationObservers.GetInvocationList(), value => (Action<DefenseActivationResult>)value);
         internal int Shots { get; private set; }
         internal int Hits { get; private set; }
         internal long VolleyRevision { get; private set; }
@@ -100,20 +133,37 @@ namespace DungeonStory.World.Industry
         internal int FindOccupant(string characterId)
         { for (int i = 0; i < occupants.Count; i++) if (occupants.Read(i).CharacterId == characterId) return i; return -1; }
         internal void BindEffects(IDefenseEffects value) => effects = value ?? throw new ArgumentNullException(nameof(value));
+        internal void BindCircuitHook(IDefenseCircuitHook hook)
+        {
+            if (circuit != null) throw new InvalidOperationException("Defense circuit hook is already bound.");
+            circuit = hook ?? throw new ArgumentNullException(nameof(hook));
+        }
+        private DefenseCircuitPolicyOverride Policy(DefenseEmplacement tower)
+        {
+            if (circuit == null || tower?.Frame == null) return default;
+            var policy = circuit.ReadPolicyOverride(tower.Node.Id);
+            return policy.Active ? policy : default;
+        }
+        internal bool IsTrapStealthed(string facility) => Policy(Find(facility)).StealthFromSappers;
         internal void BeginTick(double seconds)
         {
             firedThisTick = false;
             foreach (var tower in towers) if (tower.Frame != null)
             {
                 RefreshLoadout(tower); tower.PresentAtTickStart.Clear();
+                if (tower.DelayedTarget != null) tower.DelayRemaining -= seconds;
                 if (tower.Applied != null && !tower.Applied.Trigger.UsesCrossings)
                 {
                     if (tower.Cooldown > 0)
                     {
                         tower.Cooldown -= seconds;
                         if (tower.Cooldown < -1e-10)
+                        {
+                            var policy = Policy(tower);
                             for (int i = 0; i < occupants.Count; i++)
-                                if (IsInRange(tower.Node, i, -1, out _, out _, tower.Applied)) tower.PresentAtTickStart.Add(occupants.Read(i).CharacterId);
+                                if (IsOccupantInRange(tower.Node, i, occupants.Read(i), out _, out _, tower.Applied, policy))
+                                    tower.PresentAtTickStart.Add(occupants.Read(i).CharacterId);
+                        }
                     }
                 }
                 else tower.Cooldown = Math.Max(0, tower.Cooldown - seconds);
@@ -129,6 +179,7 @@ namespace DungeonStory.World.Industry
             {
                 tower.Frame = tuning.Frame; tower.Supply = tuning.Supply ?? throw new ArgumentException("Missing defense supply: " + node.Id);
                 tower.Desired = tower.Frame.DefaultLoadout;
+                tower.RequestRestock();
                 if (!tower.Supply.TryRequestLoadout(tower.Desired, out var reason)) throw new ArgumentException("Cannot request default trap loadout: " + reason);
                 tower.Reason = "Awaiting loadout installation.";
                 RefreshLoadout(tower);
@@ -150,37 +201,78 @@ namespace DungeonStory.World.Industry
             if (entrant < 0) return;
             foreach (var tower in entryTowers)
             {
-                if (IsDowned(entrant)) break;
+                var actor = occupants.Read(entrant);
+                if (!actor.IsDummy && IsDowned(entrant)) break;
                 var node = tower.Node;
                 if (tower.Frame != null)
                 {
                     RefreshLoadout(tower);
                     var loadout = tower.Applied;
-                    if (loadout != null && loadout.Trigger.UsesCrossings && tower.Cooldown <= 1e-10 &&
-                        loadout.Trigger.FiresOnEdge(loadout.Area, rooms, node, previous, next)) Fire(tower, entrant);
+                    if (loadout == null || !loadout.Trigger.UsesCrossings || !tower.Armed || tower.Cooldown > 1e-10) continue;
+                    var policy = Policy(tower);
+                    if (actor.Active && Eligible(actor, loadout, policy, false) &&
+                        loadout.Trigger.FiresOnEdge(policy.RoomWideSensor ? DefenseArea.Room : loadout.Area, rooms, node, previous, next))
+                        FireTuned(tower, entrant, policy);
                 }
-                else if (node.Powered && node.Weapon.Trigger.FiresOnEdge(node.Weapon.Area, rooms, node, previous, next)) Fire(tower, entrant);
+                else if (!actor.IsDummy && node.Powered && node.Weapon.Trigger.FiresOnEdge(node.Weapon.Area, rooms, node, previous, next)) Fire(tower, entrant);
             }
         }
-        internal void Advance(double seconds)
+        internal void Advance(double seconds) => Advance(seconds, false);
+        internal void Advance(double seconds, bool raidActive)
         {
             foreach (var tower in towers)
             {
                 if (tower.Frame != null)
                 {
+                    if (tower.Supply is IDefenseBufferedSupply buffered && tower.Desired != null)
+                    {
+                        if (raidActive)
+                        {
+                            if (!tower.RaidPausedRestock)
+                            {
+                                buffered.TryRequestBufferedLoadout(tower.Desired, tower.Frame.MagazineShots, out _);
+                                tower.RaidPausedRestock = true;
+                                tower.NeedsRestock = true;
+                            }
+                        }
+                        else if (tower.NeedsRestock || tower.RaidPausedRestock)
+                        {
+                            if (buffered.TryRequestBufferedLoadout(tower.Desired, tower.Frame.MagazineShots, out var failure))
+                            {
+                                tower.NeedsRestock = false;
+                                tower.RaidPausedRestock = false;
+                            }
+                            else tower.Reason = failure;
+                        }
+                    }
                     RefreshLoadout(tower);
+                    if (tower.DelayedTarget != null)
+                    {
+                        var delayedPolicy = Policy(tower);
+                        if (delayedPolicy.TriggerDelaySeconds <= 0) tower.ResetTrigger();
+                        else
+                        {
+                            if (tower.DelayRemaining > 1e-10) continue;
+                            int target = FindOccupant(tower.DelayedTarget);
+                            tower.ResetTrigger();
+                            if (!tower.Applied.Target.UsesEntrant || target >= 0)
+                                FireTuned(tower, target, delayedPolicy, mode: TriggerMode.Delayed);
+                            continue;
+                        }
+                    }
                     if (tower.Applied != null && !tower.Applied.Trigger.UsesCrossings)
                     {
+                        var policy = tower.Cooldown <= 1e-10 && tower.Armed ? Policy(tower) : default;
                         while (tower.Cooldown <= 1e-10)
                         {
                             double overdue = Math.Min(0, tower.Cooldown);
                             bool tickStartOnly = overdue < -1e-10;
-                            if (tickStartOnly && SelectTarget(tower.Node, -1, tower.Applied, tower.PresentAtTickStart) < 0)
+                            if (tickStartOnly && SelectTarget(tower.Node, -1, tower.Applied, tower.PresentAtTickStart, policy) < 0)
                             { tower.Cooldown = 0; overdue = 0; tickStartOnly = false; }
                             double nextCooldown = overdue + tower.Frame.RearmSeconds;
                             if (nextCooldown <= overdue)
                             { tower.Armed = false; tower.Reason = "Trap rearm interval cannot advance this elapsed time."; throw new InvalidOperationException(tower.Reason); }
-                            if (!FireTuned(tower, -1, tickStartOnly)) { tower.Cooldown = 0; break; }
+                            if (!FireTuned(tower, -1, policy, tickStartOnly)) { tower.Cooldown = 0; break; }
                             tower.Cooldown = nextCooldown;
                         }
                     }
@@ -222,22 +314,35 @@ namespace DungeonStory.World.Industry
         internal bool IsInRange(IDefenseEmplacement node, int index, int entrant, out float x, out float y, TrapLoadoutDefinition loadout = null)
             => IsOccupantInRange(node, index, occupants.Read(index), out x, out y, loadout);
 
-        private bool IsOccupantInRange(IDefenseEmplacement node, int index, in DefenseOccupant actor, out float x, out float y, TrapLoadoutDefinition loadout)
+        private static bool Eligible(in DefenseOccupant actor, TrapLoadoutDefinition loadout,
+            in DefenseCircuitPolicyOverride policy, bool manual)
+        {
+            if (loadout == null) return actor.Hostile;
+            if (manual) return true;
+            if (actor.IsDummy) return loadout.Eligibility.AllowsDummy;
+            if (policy.Indiscriminate) return true;
+            if (policy.InvertToAllies) return !actor.Hostile && !actor.Unauthorized;
+            return loadout.Eligibility.Allows(actor.Hostile, actor.Unauthorized);
+        }
+
+        private bool IsOccupantInRange(IDefenseEmplacement node, int index, in DefenseOccupant actor, out float x, out float y,
+            TrapLoadoutDefinition loadout, DefenseCircuitPolicyOverride policy = default, bool manual = false)
         {
             // The entrant has crossed the last edge but has not escaped until entry effects finish.
             if (!actor.Active) { x = y = 0; return false; }
             x = actor.X; y = actor.Y;
-            return (loadout?.Area ?? node.Weapon.Area).Contains(rooms, node, actor.Cell, x, y) &&
-                !(occupants is ILegacyDefenseOccupants indexed ? indexed.IsDownedAt(index) : occupants.IsDowned(actor.CharacterId)) &&
-                (loadout == null ? actor.Hostile : loadout.Eligibility.Allows(actor.Hostile, actor.Unauthorized));
+            var area = policy.RoomWideSensor ? DefenseArea.Room : loadout?.Area ?? node.Weapon.Area;
+            return area.Contains(rooms, node, actor.Cell, x, y) && Eligible(actor, loadout, policy, manual) &&
+                (actor.IsDummy || !(occupants is ILegacyDefenseOccupants indexed ? indexed.IsDownedAt(index) : occupants.IsDowned(actor.CharacterId)));
         }
 
-        private int SelectTarget(IDefenseEmplacement node, int entrant, TrapLoadoutDefinition loadout = null, HashSet<string> restrict = null)
+        private int SelectTarget(IDefenseEmplacement node, int entrant, TrapLoadoutDefinition loadout = null,
+            HashSet<string> restrict = null, DefenseCircuitPolicyOverride policy = default, bool manual = false)
         {
             var target = loadout?.Target ?? node.Weapon.Target;
-            if (target.UsesEntrant) return entrant >= 0 && (loadout == null
+            if (target.UsesEntrant && !manual) return entrant >= 0 && (loadout == null
                 ? occupants.Read(entrant).Hostile && !IsDowned(entrant)
-                : IsInRange(node, entrant, entrant, out _, out _, loadout)) ? entrant : -1;
+                : IsOccupantInRange(node, entrant, occupants.Read(entrant), out _, out _, loadout, policy)) ? entrant : -1;
             int best = -1;
             double bestScore = double.PositiveInfinity;
             long bestSortKey = long.MaxValue;
@@ -245,7 +350,7 @@ namespace DungeonStory.World.Industry
             {
                 var actor = occupants.Read(i);
                 if (restrict != null && !restrict.Contains(actor.CharacterId)) continue;
-                if (!IsOccupantInRange(node, i, actor, out var x, out var y, loadout)) continue;
+                if (!IsOccupantInRange(node, i, actor, out var x, out var y, loadout, policy, manual)) continue;
                 if (target.SelectsAll) return i;
                 double score = target.Score(node.Cell, x, y, actor.Goal);
                 if (score < bestScore || (score == bestScore && actor.SortKey < bestSortKey))
@@ -256,7 +361,7 @@ namespace DungeonStory.World.Industry
 
         private bool Fire(DefenseEmplacement tower, int entrant)
         {
-            if (tower.Frame != null) return FireTuned(tower, entrant);
+            if (tower.Frame != null) return FireTuned(tower, entrant, Policy(tower));
             var node = tower.Node;
             int index = SelectTarget(node, entrant);
             if (index < 0) return false;
@@ -302,7 +407,7 @@ namespace DungeonStory.World.Industry
         private void ApplyLegacyHit(DefenseEmplacement tower, int index)
         {
             var target = occupants.Read(index);
-            if (IsDowned(index)) return;
+            if (target.IsDummy || IsDowned(index)) return;
             double injuryFraction = tower.Node.Weapon.InjuryFraction;
             uint seed = unchecked((uint)(Hits + 1) * 0x9E3779B9u ^ (uint)target.SortKey * 0x85EBCA6Bu);
             riskCells.Clear();riskCells.Add(tower.Node.Cell);if(target.Cell!=tower.Node.Cell)riskCells.Add(target.Cell);
@@ -314,7 +419,7 @@ namespace DungeonStory.World.Industry
 
         internal SavedTrapTuning[] CaptureTuning()
         {
-            if (activating) throw new InvalidOperationException("Cannot save during a defense activation.");
+            if (Busy) throw new InvalidOperationException("Cannot save during a defense activation.");
             var rows = new List<SavedTrapTuning>();
             foreach (var tower in towers) if (tower.Frame != null)
                 rows.Add(new SavedTrapTuning { site = tower.Node.Id, frame = tower.Frame.Id, armed = tower.Armed,
@@ -401,6 +506,8 @@ namespace DungeonStory.World.Industry
             {
                 if (!state.tower.Supply.TryRequestLoadout(state.desired, out var reason)) throw new ArgumentException("Cannot restore trap supply request: " + reason);
                 state.tower.Supply.RestoreProtection(state.desired, ReferenceEquals(state.desired, state.applied));
+                state.tower.ResetTrigger();
+                state.tower.RequestRestock();
                 state.tower.Desired = state.desired; state.tower.Applied = state.applied; state.tower.Armed = state.armed;
                 state.tower.Cooldown = state.cooldown; state.tower.Preview = state.applied == null ? null : state.tower.Frame.Preview(state.applied);
                 state.tower.Reason = ReferenceEquals(state.desired, state.applied) ? null : "Awaiting restored loadout installation.";
@@ -423,23 +530,32 @@ namespace DungeonStory.World.Industry
         {
             var tower = Find(facility);
             if (tower?.Frame == null) throw new ArgumentException("Facility does not support tuning: " + facility);
-            return new DefenseTuningView(facility, tower.Frame, tower.Desired, tower.Applied, tower.Armed, tower.Cooldown, tower.Reason);
+            int shots = 0, capacity = tower.Frame.MagazineShots;
+            if (tower.Supply is IDefenseBufferedSupply buffered &&
+                buffered.TryReadBufferedShots(tower.Desired, out var available, out var limit))
+            {
+                shots = available;
+                capacity = limit;
+            }
+            return new DefenseTuningView(facility, tower.Frame, tower.Desired, tower.Applied, tower.Armed, tower.Cooldown, tower.Reason, shots, capacity);
         }
         public bool TryConfigure(string facility, TrapLoadoutDefinition loadout, out string reason)
         {
             var tower = Find(facility);
-            if (activating) { reason = "Defense activation is in progress."; return false; }
+            if (Busy) { reason = "Defense activation is in progress."; return false; }
             if (tower?.Frame == null) { reason = "Facility does not support tuning."; return false; }
             var preview = tower.Frame.Preview(loadout);
             if (!preview.Valid) { reason = preview.Reason; return false; }
             if (!tower.Supply.TryRequestLoadout(loadout, out reason)) return false;
+            tower.ResetTrigger();
+            tower.RequestRestock();
             tower.Armed = false; tower.Desired = loadout; tower.Reason = "Awaiting loadout installation.";
             RefreshLoadout(tower); reason = null; return true;
         }
         public bool TrySetArmed(string facility, bool armed, out string reason)
         {
             var tower = Find(facility);
-            if (activating) { reason = "Defense activation is in progress."; return false; }
+            if (Busy) { reason = "Defense activation is in progress."; return false; }
             if (tower?.Frame == null) { reason = "Facility does not support tuning."; return false; }
             if (armed)
             {
@@ -449,47 +565,121 @@ namespace DungeonStory.World.Industry
                 if (effects == null) { reason = "Defense effects are not connected."; return false; }
                 if (!tower.Supply.TryReadReady(tower.Applied, out reason)) return false;
             }
+            if (!armed) tower.ResetTrigger();
             tower.Armed = armed; if (armed) tower.Reason = null; reason = null; return true;
         }
         private bool TryRearmMechanism(DefenseEmplacement tower)
         {
             if(tower.Cooldown>1e-10)return false;
-            bool required=false;foreach(var effect in tower.Frame.FixedEffects)if(effect.RequiresRearm){required=true;break;}
+            var fixedEffects = tower.Frame.FixedEffects;
+            bool required = false;
+            for (int i = 0; i < fixedEffects.Count; i++)
+                if (fixedEffects[i].RequiresRearm) { required = true; break; }
             if(!required)return true;
             if(effects==null){tower.Reason="Defense effects are not connected.";return false;}
             if(tower.Frame.RequiresPower&&!tower.Node.Powered){tower.Reason="Mechanical rearming requires power.";return false;}
-            foreach(var effect in tower.Frame.FixedEffects)
+            for (int i = 0; i < fixedEffects.Count; i++)
+            {
+                var effect = fixedEffects[i];
                 if(effect.RequiresRearm&&!effect.CanRearm(effects,tower.Node.Cell,out tower.Reason))return false;
-            foreach(var effect in tower.Frame.FixedEffects)
+            }
+            for (int i = 0; i < fixedEffects.Count; i++)
+            {
+                var effect = fixedEffects[i];
                 if(effect.RequiresRearm&&!effect.Rearm(effects,tower.Node.Cell))
                 {tower.Reason="Mechanical rearming was refused.";return false;}
+            }
             tower.Reason=null;return true;
         }
-        private bool FireTuned(DefenseEmplacement tower, int entrant, bool tickStartOnly = false)
+        private enum TriggerMode { Sensor, Manual, Relay, Delayed }
+
+        public bool TryManualTrigger(string facility, out string reason)
+            => TryTrigger(facility, TriggerMode.Manual, null, 0, out reason);
+
+        internal bool TryActivateFromRelay(string facility, string primaryTargetId, long causeEventId, out string reason)
         {
-            if (!tower.Armed || tower.Applied == null || !ReferenceEquals(tower.Applied, tower.Desired) ||
-                tower.Cooldown > 1e-10 || tower.Frame.RequiresPower && !tower.Node.Powered) return false;
+            if (causeEventId <= 0) { reason = "A relay requires a positive cause event ID."; return false; }
+            return TryTrigger(facility, TriggerMode.Relay, primaryTargetId, causeEventId, out reason);
+        }
+
+        private bool TryTrigger(string facility, TriggerMode mode, string targetId, long cause, out string reason)
+        {
+            if (mode == TriggerMode.Manual && Busy) { reason = "Defense activation is in progress."; return false; }
+            var tower = Find(facility);
+            if (tower?.Frame == null) { reason = "Tunable trap not found."; return false; }
+            if (!CanTrigger(tower, out reason)) return false;
+            int target = mode == TriggerMode.Relay ? FindOccupant(targetId) : -1;
+            if (mode == TriggerMode.Relay && target < 0) { reason = "Relay target not found."; return false; }
+            bool fired = FireTuned(tower, target, Policy(tower), mode: mode, cause: cause);
+            reason = fired ? null : tower.Reason ?? "Trap activation was refused.";
+            return fired;
+        }
+
+        private bool CanTrigger(DefenseEmplacement tower, out string reason)
+        {
+            if (activating || tower.NotifyingCircuit) { reason = "Defense activation is in progress."; return false; }
+            if (!tower.Armed) { reason = "Trap is disarmed."; return false; }
+            if (tower.Applied == null || !ReferenceEquals(tower.Applied, tower.Desired))
+            { reason = "Loadout is not installed."; return false; }
+            if (tower.Cooldown > 1e-10) { reason = "Trap is on cooldown."; return false; }
+            if (tower.Frame.RequiresPower && !tower.Node.Powered) { reason = "Trap requires power."; return false; }
+            reason = null;
+            return true;
+        }
+
+        private bool FireTuned(DefenseEmplacement tower, int entrant, DefenseCircuitPolicyOverride policy,
+            bool tickStartOnly = false, TriggerMode mode = TriggerMode.Sensor, long cause = 0)
+        {
+            if (!CanTrigger(tower, out _)) return false;
+            if (mode == TriggerMode.Sensor && tower.DelayedTarget != null) return false;
             if (effects == null) { tower.Reason = "Defense effects are not connected."; return false; }
             if(!TryRearmMechanism(tower))return false;
             var loadout = tower.Applied;
-            int selected = SelectTarget(tower.Node, entrant, loadout, tickStartOnly ? tower.PresentAtTickStart : null);
-            if (selected < 0) return false;
+            bool manual = mode == TriggerMode.Manual;
+            int selected = mode == TriggerMode.Relay
+                ? (IsOccupantInRange(tower.Node, entrant, occupants.Read(entrant), out _, out _, loadout, policy) ? entrant : -1)
+                : SelectTarget(tower.Node, entrant, loadout, tickStartOnly ? tower.PresentAtTickStart : null, policy, manual);
+            if (selected < 0)
+            {
+                if (manual || mode == TriggerMode.Relay) tower.Reason = "No eligible trap target in range.";
+                return false;
+            }
+            if (mode == TriggerMode.Sensor && policy.Active)
+            {
+                if (tower.Detections < policy.RequiredAccumulations - 1) { tower.Detections++; return false; }
+                if (policy.TriggerDelaySeconds > 0)
+                {
+                    tower.DelayedTarget = occupants.Read(selected).CharacterId;
+                    tower.DelayRemaining = policy.TriggerDelaySeconds;
+                    return false;
+                }
+            }
             activationTargets.Clear();
+            activationTargets.Add(occupants.Read(selected));
             if (loadout.Target.SelectsAll)
             {
                 activationActors.Clear();
-                for (int i = selected; i < occupants.Count; i++)
-                    if ((!tickStartOnly || tower.PresentAtTickStart.Contains(occupants.Read(i).CharacterId)) && IsInRange(tower.Node, i, entrant, out _, out _, loadout))
-                    { var candidate = occupants.Read(i); if (activationActors.Add(candidate.CharacterId)) activationTargets.Add(candidate); }
+                activationActors.Add(activationTargets[0].CharacterId);
+                for (int i = mode == TriggerMode.Relay ? 0 : selected + 1; i < occupants.Count; i++)
+                {
+                    var candidate = occupants.Read(i);
+                    if ((!tickStartOnly || tower.PresentAtTickStart.Contains(candidate.CharacterId)) &&
+                        IsOccupantInRange(tower.Node, i, candidate, out _, out _, loadout, policy, manual) &&
+                        activationActors.Add(candidate.CharacterId)) activationTargets.Add(candidate);
+                }
             }
-            else activationTargets.Add(occupants.Read(selected));
             var impact = activationTargets[0].Cell;
-            foreach (var effect in tower.Preview.Effects)
+            var outputs = tower.Preview.Effects;
+            for (int i = 0; i < outputs.Count; i++)
             {
+                var effect = outputs[i];
                 if (effect.Definition.TargetsActor)
                 {
                     foreach (var target in activationTargets)
+                    {
+                        if (policy.ExcludeAlliesFromEffects && !target.Hostile) continue;
                         if (!effect.Definition.CanApply(effects, target.CharacterId, target.Cell, effect.Rotated(tower.Node.Rotation), out tower.Reason)) return false;
+                    }
                 }
                 else if (!effect.Definition.CanApply(effects, null, effect.Definition.ResolveCell(tower.Node.Cell,impact), effect, out tower.Reason)) return false;
             }
@@ -501,6 +691,8 @@ namespace DungeonStory.World.Industry
             {
                 if (!claim.Commit(out tower.Reason)) return false;
                 committed = true;
+                tower.ResetTrigger();
+                tower.RequestRestock();
                 tower.Cooldown = tower.Frame.RearmSeconds;
                 if (!firedThisTick) { firedThisTick = true; volley.Clear(); VolleyRevision++; }
                 Shots++;
@@ -508,30 +700,36 @@ namespace DungeonStory.World.Industry
                 tower.Shots++;
 #endif
                 riskCells.Clear();riskCells.Add(tower.Node.Cell);
-                foreach(var effect in tower.Preview.Effects)
+                for (int i = 0; i < outputs.Count; i++)
                 {
+                    var effect = outputs[i];
                     if(effect.Definition.TargetsActor)
                     {
                         foreach(var target in activationTargets)
-                        {var cell=effect.Definition.ObservedCell(tower.Node.Cell,target.Cell);if(!riskCells.Contains(cell))riskCells.Add(cell);}
+                        {
+                            if (policy.ExcludeAlliesFromEffects && !target.Hostile) continue;
+                            var cell = effect.Definition.ObservedCell(tower.Node.Cell, target.Cell);
+                            if (!riskCells.Contains(cell)) riskCells.Add(cell);
+                        }
                     }
                     else
                     {var cell=effect.Definition.ObservedCell(tower.Node.Cell,impact);if(!riskCells.Contains(cell))riskCells.Add(cell);}
                 }
-                var witnesses=CaptureRiskWitnesses?.Invoke(riskCells);
+                var witnesses = policy.StealthFromSappers ? null : CaptureRiskWitnesses?.Invoke(riskCells);
                 int appliedEffects = 0; activationHitActors.Clear(); tower.Reason = null;
-                foreach (var effect in tower.Preview.Effects)
+                for (int i = 0; i < outputs.Count; i++)
                 {
+                    var effect = outputs[i];
                     if (effect.Definition.TargetsActor)
                     {
-                        foreach (var target in activationTargets) Apply(effect, target.CharacterId, target.Cell);
+                        foreach (var target in activationTargets)
+                            if (!policy.ExcludeAlliesFromEffects || target.Hostile) Apply(effect, target.CharacterId, target.Cell);
                     }
                     else Apply(effect, null, impact);
                 }
                 foreach (var target in activationTargets) volley.Add(new DefenseShotView(tower.Node.Cell, target.X, target.Y));
                 witnesses?.Commit();
                 Publish(tower, new DefenseActivationResult(tower.Node.Id, activationTargets.Count, appliedEffects, loadout));
-                return true;
                 void Apply(TrapEffectPreview effect, string actor, CellCoord cell)
                 {
                     if (!effect.Definition.Apply(effects, actor, effect.Definition.ResolveCell(tower.Node.Cell,cell), effect.Rotated(tower.Node.Rotation)))
@@ -549,11 +747,29 @@ namespace DungeonStory.World.Industry
                 throw;
             }
             finally { if (!committed) claim.Release(); activating = false; }
+            // A synchronous relay may reuse controller scratch after the entire activation commits.
+            if (policy.Active)
+            {
+                tower.CircuitTargets.Clear();
+                foreach (var target in activationTargets) tower.CircuitTargets.Add(target.CharacterId);
+                if (cause == 0) cause = checked(++lastCause);
+                else lastCause = Math.Max(lastCause, cause);
+                notifyingCircuits++;
+                tower.NotifyingCircuit = true;
+                try { circuit.OnTrapActivated(tower.Node.Id, tower.CircuitTargetView, tower.Node.Cell, cause); }
+                catch (Exception error)
+                {
+                    tower.Armed = false;
+                    tower.Reason = "Committed circuit activation failed: " + error.Message;
+                    throw;
+                }
+                finally { tower.NotifyingCircuit = false; notifyingCircuits--; }
+            }
+            return true;
         }
         private void Publish(DefenseEmplacement tower, DefenseActivationResult result)
         {
-            if (Activated == null) return;
-            foreach (Action<DefenseActivationResult> observer in Activated.GetInvocationList())
+            foreach (var observer in activationHandlers)
             {
                 try { observer(result); }
                 catch (Exception exception) { tower.Reason = "Defense observer failed: " + exception.Message; }

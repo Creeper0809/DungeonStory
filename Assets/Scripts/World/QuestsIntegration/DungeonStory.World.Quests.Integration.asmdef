@@ -3,6 +3,8 @@
   "rootNamespace": "DungeonStory.World.Quests.Integration",
   "references": [
     "DungeonStory.World.Quests",
+    "DungeonStory.World.Runes",
+    "DungeonStory.World.Runes.Authoring",
     "DungeonStory.World.Facilities",
     "DungeonStory.World.ContentDefinitions",
     "DungeonStory.World.Research",

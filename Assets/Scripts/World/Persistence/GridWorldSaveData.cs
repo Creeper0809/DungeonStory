@@ -75,6 +75,9 @@ namespace DungeonStory.World.Persistence
     [Serializable] public sealed class GridWorldSaveData : WorldMembershipSave
     {
         public Construction.SavedSiegeWork[] siegeWorks;
+        public string[] trainingDummyIds;
+        public bool hasRunes;
+        public Runes.RuneWorkshopCheckpoint runes;
         public bool hasExploration;
         public Exploration.ExplorationCheckpoint exploration;
         public SavedNaturalEnvironment naturalEnvironment;

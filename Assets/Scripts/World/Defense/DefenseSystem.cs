@@ -354,6 +354,11 @@ namespace DungeonStory.World.Industry
         internal void Install(IDefenseEmplacement node) => emplacements.Install(node);
         internal void Remove(IDefenseEmplacement node) => emplacements.Remove(node);
         internal IDefenseTuning Tuning => emplacements;
+        public void BindCircuitHook(DungeonStory.World.Defense.IDefenseCircuitHook hook) => emplacements.BindCircuitHook(hook);
+        public bool IsTrapStealthed(string facility) => emplacements.IsTrapStealthed(facility);
+        public bool TryManualTrigger(string facility, out string reason) => emplacements.TryManualTrigger(facility, out reason);
+        public bool TryActivateFromRelay(string facility, string primaryTargetId, long causeEventId, out string reason)
+            => emplacements.TryActivateFromRelay(facility, primaryTargetId, causeEventId, out reason);
         internal void ConnectDefenseEffects(IDefenseEffects effects) => emplacements.BindEffects(effects);
         internal void NotifyDefenseMovement(string characterId, CellCoord previous, CellCoord next) => emplacements.Entered(characterId, previous, next);
         internal void BindDefenseOccupants(IDefenseOccupants occupants)
@@ -598,7 +603,7 @@ namespace DungeonStory.World.Industry
                 EndDefenseTimingPhase();
             }
             BeginDefenseTimingPhase(DefenseTimingPhase.Towers);
-            emplacements.Advance(seconds);
+            emplacements.Advance(seconds, RaidInProgress);
             EndDefenseTimingPhase();
             BeginDefenseTimingPhase(DefenseTimingPhase.MovementObjective);
             for (int i = incoming.Count - 1; i >= 0; i--)

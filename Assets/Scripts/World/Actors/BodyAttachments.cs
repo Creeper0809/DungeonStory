@@ -52,7 +52,7 @@ namespace DungeonStory.World.Residents
         public bool Nonlethal { get; }
         public BodyDamage(double amount, double penetration, BodyDamageKind kind, bool nonlethal = false, double armorWear = 1, double protectionScale = 1)
         {
-            if (!double.IsFinite(amount) || amount < 0 || !double.IsFinite(penetration) || penetration < 0 || !double.IsFinite(armorWear) || armorWear < 0 || !Enum.IsDefined(typeof(BodyDamageKind), kind)) throw new ArgumentException("Invalid body damage.");
+            if (!double.IsFinite(amount) || amount < 0 || !double.IsFinite(penetration) || penetration < 0 || !double.IsFinite(armorWear) || armorWear < 0 || (uint)kind > (uint)BodyDamageKind.Blunt) throw new ArgumentException("Invalid body damage.");
             Amount = amount; Penetration = penetration; Kind = kind; Nonlethal = nonlethal; ArmorWear = armorWear;
             if (!double.IsFinite(protectionScale) || protectionScale < 0) throw new ArgumentException("Invalid protection scale.");
             ProtectionScale = protectionScale;

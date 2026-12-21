@@ -13,6 +13,8 @@
     "DungeonStory.World.FacilityNetworks",
     "DungeonStory.World.Custody",
     "DungeonStory.World.Defense",
+    "DungeonStory.World.Runes",
+    "DungeonStory.World.Runes.Authoring",
     "DungeonStory.World.Inventory",
     "DungeonStory.World.Shops",
     "DungeonStory.World.SaveFiles",

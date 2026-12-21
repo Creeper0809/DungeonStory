@@ -19,6 +19,7 @@ namespace DungeonStory.World.Equipment
         // Composition invokes these in the resident decision phase, after UI validation.
         public bool TryBeginResidentWork(string actor,string instance,out string reason)=>wardrobe.RequestWork(actor,instance,out reason);
         public bool TryCancelResidentWork(string actor,out string reason)=>wardrobe.CancelWork(actor,out reason);
+        public bool TryReadWeaponWearer(string instance, out string actor) => wardrobe.TryReadWeaponWearer(instance, out actor);
         public void BindWeapons(IWeaponWorld world) => wardrobe.Arsenal.Bind(world);
         public void AdvanceWeapons(double seconds) => wardrobe.Arsenal.AdvanceTime(seconds);
         public long ReadLoadedAmmunitionMassGrams(string actor,Func<string,int> itemMassGrams) => wardrobe.ReadLoadedAmmunitionMassGrams(actor,itemMassGrams);
@@ -441,10 +442,16 @@ namespace DungeonStory.World.Equipment
             }
             return default;
         }
+        internal bool TryReadWeaponWearer(string instance, out string actor)
+        {
+            actor = null;
+            return instance != null && wornBy.TryGetValue(instance, out actor) && FindWeaponSpec(instance) != null;
+        }
         private WeaponSpec FindWeaponSpec(string instance)
         {
             if (items.TryRead(instance, out var item) && byItem.TryGetValue(item.Item, out var def))
-                foreach (var feature in def.Features) if (feature.Weapon != null) return feature.Weapon;
+                for (int i = 0; i < def.Features.Count; i++)
+                    if (def.Features[i].Weapon != null) return def.Features[i].Weapon;
             return null;
         }
         internal bool DropWeapon(string actor, string instance, string site, int x, int y)
