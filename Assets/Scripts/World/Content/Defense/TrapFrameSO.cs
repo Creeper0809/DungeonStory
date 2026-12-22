@@ -29,6 +29,7 @@ namespace DungeonStory.World.Content
         [Tooltip("Dimensionless mechanical output budget; effect definitions supply their per-unit costs.")]
         [SerializeField, Min(.01f)] private double maximumOutput = 100, rearmSeconds = 1;
         [SerializeField] private bool requiresPower;
+        [SerializeField, Min(1)] private int magazineShots = 1;
         [SerializeField] private DefenseAreaSO area;
         [SerializeField] private DefenseTriggerSO trigger;
         [SerializeField] private DefenseTargetSO target;
@@ -77,7 +78,8 @@ namespace DungeonStory.World.Content
             var eligibilities = Options(eligibility, allowedEligibility, value => value.Compile());
             return new TrapFrameDefinition(Id, definitions, maximumMassGrams, maximumOutput, rearmSeconds, requiresPower,
                 new TrapLoadoutDefinition(selections.ToArray(), areas[0], triggers[0], targets[0], eligibilities[0]), areas, triggers, targets, eligibilities, Array.ConvertAll(allowedPayloads ?? throw new ArgumentException("Missing allowed trap payloads."), asset => asset != null ? ResolvePayload(asset) : throw new ArgumentException("Missing allowed trap payload.")),
-                Array.ConvertAll(fixedEffects ?? throw new ArgumentException("Missing fixed trap effects."), effect => effect ? effect.Compile() : throw new ArgumentException("Missing fixed effect on " + name)));
+                Array.ConvertAll(fixedEffects ?? throw new ArgumentException("Missing fixed trap effects."), effect => effect ? effect.Compile() : throw new ArgumentException("Missing fixed effect on " + name)),
+                magazineShots);
         }
     }
 }

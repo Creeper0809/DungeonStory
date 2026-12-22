@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 namespace DungeonStory.World.Quests.Integration
 {
@@ -8,11 +9,14 @@ namespace DungeonStory.World.Quests.Integration
         [SerializeField] private QuestTargetSlotSO targetSlot;
         internal QuestTargetSlotSO TargetSlot => targetSlot;
         internal virtual QuestTargetKind? TargetKind => null;
-        internal QuestRewardDefinition Compile(QuestCompilation context)
+        internal IEnumerable<QuestRewardDefinition> Compile(QuestCompilation context)
         {
-            var inner = Bind(context);
-            return new(key, label, targetSlot ? QuestTargetScopes.Reward(inner, context.RequireSlot(targetSlot, TargetKind)) : inner);
+            // The quest ledger checkpoints each owner command separately, including partial claims.
+            foreach (var (suffix, inner) in Bind(context))
+                yield return new QuestRewardDefinition(key + suffix, label,
+                    targetSlot ? QuestTargetScopes.Reward(inner, context.RequireSlot(targetSlot, TargetKind)) : inner);
         }
-        internal abstract IQuestRewardDefinition Bind(QuestCompilation context);
+        internal string Key => key;
+        internal abstract IEnumerable<(string suffix, IQuestRewardDefinition reward)> Bind(QuestCompilation context);
     }
 }

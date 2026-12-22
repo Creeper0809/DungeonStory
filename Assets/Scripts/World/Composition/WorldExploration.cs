@@ -24,6 +24,7 @@ namespace DungeonStory.World.Runtime
                 throw new ArgumentException("Missing exploration lighting channel: " + definition.LightChannel);
             explorationDefinition = definition;
             Exploration = new LocalExploration(Grid, definition);
+            if (HasRuneWorkshop) Exploration.RuneDropAwarded += ReceiveRuneDrop;
             Exploration.UseLightingVisibility();
             Exploration.DiscoveryRecorded += discovery =>
             {

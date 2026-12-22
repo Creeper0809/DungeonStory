@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DungeonStory.World.Content;
 using UnityEngine;
 namespace DungeonStory.World.Quests.Integration
@@ -7,11 +8,11 @@ namespace DungeonStory.World.Quests.Integration
     public sealed class QuestKnowledgeRewardSO : QuestRewardSO
     {
         [SerializeField] private ResearchProjectSO research;
-        internal override IQuestRewardDefinition Bind(QuestCompilation context)
+        internal override IEnumerable<(string suffix, IQuestRewardDefinition reward)> Bind(QuestCompilation context)
         {
             if (!research) throw new ArgumentException("Missing knowledge reward.");
             string key = research.Id;
-            return new OwnerReward((QuestBinding binding, out string reason) => context.Rewards.TryGrantKnowledge("quest/" + binding.InstanceKey + "/" + key, key, out reason), usesTarget: false);
+            yield return ("", new OwnerReward((QuestBinding binding, out string reason) => context.Rewards.TryGrantKnowledge("quest/" + binding.InstanceKey + "/" + key, key, out reason), usesTarget: false));
         }
     }
 }

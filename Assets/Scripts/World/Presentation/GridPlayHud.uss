@@ -1989,3 +1989,20 @@ Label.character-name-hostile { color: rgb(255, 105, 105); }
 #stat-explanation .stat-columns .stat-middle, #stat-explanation .stat-columns .stat-number { color: rgb(188,181,170); font-size: 13px; }
 #stat-explanation .stat-talent .stat-name { color: rgb(158,214,185); }
 #stat-explanation .stat-drill.stat-line { min-height: 24px; }
+
+.play-hud .hud-primary .rune-dock { flex-wrap: wrap; flex-shrink: 1; }
+.play-hud .rune-dock > Button { padding: 0 10px; flex-shrink: 0; }
+.play-hud #rune-workshop-open.rune-selected,
+.rune-workshop-panel Button.rune-selected {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_active.png");
+    color: rgb(247, 215, 137);
+}
+.rune-workshop-panel Button.rune-selected Label { color: rgb(247, 215, 137); }
+.rune-workshop-panel #rune-test-fire-btn,
+.rune-workshop-panel #rune-transmute {
+    background-image: url("/Assets/Art/UI/SlateBrass/ui_button_primary.png");
+}
+.rune-workshop-panel #rune-corrupt { background-image: url("/Assets/Art/UI/SlateBrass/ui_button_danger.png"); }
+.rune-workshop-panel Button:active { -unity-background-image-tint-color: rgb(204, 190, 170); }
+.rune-workshop-panel Button:hover { -unity-background-image-tint-color: rgb(255, 240, 210); }
+.rune-workshop-panel Button:disabled { opacity: .6; }

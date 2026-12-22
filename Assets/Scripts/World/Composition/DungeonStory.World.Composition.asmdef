@@ -2,6 +2,7 @@
   "name": "DungeonStory.World.Composition",
   "rootNamespace": "DungeonStory.World",
   "references": [
+    "DungeonStory.World.Runes",
     "DungeonStory.World.Expeditions",
     "DungeonStory.World.Trade",
     "DungeonStory.World.Actors",

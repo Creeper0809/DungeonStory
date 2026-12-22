@@ -2,6 +2,7 @@
   "name": "DungeonStory.World.Persistence",
   "rootNamespace": "DungeonStory.World",
   "references": [
+    "DungeonStory.World.Runes",
     "DungeonStory.World.Expeditions",
     "DungeonStory.World.Trade",
     "DungeonStory.World.Grid",

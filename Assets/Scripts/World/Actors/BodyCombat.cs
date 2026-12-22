@@ -16,7 +16,9 @@ namespace DungeonStory.World.Residents
     [Serializable] public sealed class SavedCombatVitals
     {
         public double manaSpent, suppression, sedation, manaBlocked, burning, burnPotency;
-        public bool burnRecorded;
+        public bool burnRecorded, shield;
+        public double haste, frenzy, concealment, combatImmunitySeconds;
+        public string immuneStatus;
         public SavedCombatStatus[] statuses;
         public int control, threatX, threatY;
         public double controlRemaining;
@@ -24,7 +26,63 @@ namespace DungeonStory.World.Residents
     internal sealed partial class ResidentBody
     {
         private double combatManaSpent, combatSuppression, combatSedation, combatManaBlocked, combatBurning, combatBurnPotency;
-        private bool burnRecorded;
+        private bool burnRecorded, shield;
+        private double haste, frenzy, concealment, combatImmunitySeconds;
+        private string immuneStatus;
+        private bool HasProtection => shield || haste > 0 || frenzy > 0 || concealment > 0 || combatImmunitySeconds > 0;
+        internal bool TryShield()
+        {
+            if (shield) return false;
+            shield = true;
+            return true;
+        }
+        private bool BlockStrike()
+        {
+            if (!shield) return false;
+            shield = false;
+            return true;
+        }
+        internal bool ProtectFrom(string status, double seconds)
+        {
+            if (!(seconds > 0) || !double.IsFinite(seconds) || status == null ||
+                statusDefinitions == null || !statusDefinitions.ContainsKey(status)) return false;
+            immuneStatus = status;
+            combatImmunitySeconds = seconds;
+            RemoveStatus(status);
+            return true;
+        }
+        private void RemoveStatus(string status)
+        {
+            var entry = FindStatus(status);
+            if (entry != null) { combatStatuses.Remove(entry); CapacityRevision++; }
+        }
+        internal bool Boost(double speed, double rage, double cloak)
+        {
+            if (!Valid(speed) || !Valid(rage) || !Valid(cloak)) return false;
+            haste = Math.Max(speed, haste);
+            frenzy = Math.Max(rage, frenzy);
+            concealment = Math.Max(cloak, concealment);
+            CapacityRevision++;
+            return true;
+        }
+        internal bool TryPayVitality(double health, double fear)
+        {
+            if (!Valid(health) || !Valid(fear) || IsDowned || Plan.Physiology == null) return false;
+            if (health > 0)
+            {
+                int slot = CombatTarget(0);
+                if (slot < 0 || Health(slot) < health || !TryChangeHealth(slot, health, false)) return false;
+            }
+            if (fear > 0) ApplyCombatStatus(fear, 0, 0, 0, 0);
+            return true;
+        }
+        internal bool TryHealWound(double amount)
+        {
+            if (!Valid(amount) || amount == 0) return false;
+            for (int i = 0; i < Plan.PartCount; i++)
+                if (IsDamagedTissue(i) && TryChangeHealth(i, amount, true)) return true;
+            return false;
+        }
         private double MaximumMana
         {
             get
@@ -35,7 +93,7 @@ namespace DungeonStory.World.Residents
             }
         }
         internal BodyCombatVitals CombatVitals => new(Math.Max(0, MaximumMana - combatManaSpent), MaximumMana, combatSuppression, combatManaBlocked > 0, Vitals.Consciousness, combatBurning);
-        internal bool HasCombatRecovery => HasKeywordStatuses || HasCombatControl || combatManaSpent > 0 || combatSuppression > 0 || combatSedation > 0 || combatManaBlocked > 0 || combatBurning > 0;
+        internal bool HasCombatRecovery => HasProtection || HasKeywordStatuses || HasCombatControl || combatManaSpent > 0 || combatSuppression > 0 || combatSedation > 0 || combatManaBlocked > 0 || combatBurning > 0;
         internal bool SpendCombatMana(double amount)
         {
             if (!double.IsFinite(amount) || amount < 0 || amount > 0 && (combatManaBlocked > 0 || CombatVitals.Mana + 1e-9 < amount)) return false;
@@ -59,6 +117,13 @@ namespace DungeonStory.World.Residents
         }
         internal void AdvanceCombatRecovery(double seconds, IBodyProtection protection, Action<string, string> record)
         {
+            if (haste > 0 && haste <= seconds || frenzy > 0 && frenzy <= seconds || concealment > 0 && concealment <= seconds)
+                CapacityRevision++;
+            haste = Math.Max(0, haste - seconds);
+            frenzy = Math.Max(0, frenzy - seconds);
+            concealment = Math.Max(0, concealment - seconds);
+            combatImmunitySeconds = Math.Max(0, combatImmunitySeconds - seconds);
+            if (combatImmunitySeconds == 0) immuneStatus = null;
             combatControlRemaining = Math.Max(0, combatControlRemaining - seconds);
             combatSuppression = Math.Max(0, combatSuppression - seconds * 10);
             combatManaSpent = Math.Max(0, combatManaSpent - seconds * (Plan.Physiology?.ManaRecovery ?? 0));
@@ -78,12 +143,23 @@ namespace DungeonStory.World.Residents
             UpdateVitals();
         }
         private SavedCombatVitals CaptureCombat() => !HasCombatRecovery ? null : new SavedCombatVitals {
+            haste = haste, frenzy = frenzy, concealment = concealment, shield = shield, combatImmunitySeconds = combatImmunitySeconds, immuneStatus = immuneStatus,
             manaSpent = combatManaSpent, suppression = combatSuppression, sedation = combatSedation,
             manaBlocked = combatManaBlocked, burning = combatBurning, burnPotency = combatBurnPotency, burnRecorded = burnRecorded, statuses = CaptureCombatStatuses(),
             control = (int)combatControl, controlRemaining = combatControlRemaining, threatX = combatThreat.X, threatY = combatThreat.Y };
         private void RestoreCombat(SavedCombatVitals saved)
         {
             if (saved == null) return;
+            if (!Valid(saved.haste) || !Valid(saved.frenzy) || !Valid(saved.concealment) || !Valid(saved.combatImmunitySeconds) ||
+                saved.combatImmunitySeconds > 0 && (saved.immuneStatus == null || statusDefinitions == null ||
+                    !statusDefinitions.ContainsKey(saved.immuneStatus)))
+                throw new ArgumentException("Invalid saved protection.");
+            haste = saved.haste;
+            frenzy = saved.frenzy;
+            concealment = saved.concealment;
+            shield = saved.shield;
+            combatImmunitySeconds = saved.combatImmunitySeconds;
+            immuneStatus = combatImmunitySeconds > 0 ? saved.immuneStatus : null;
             RestoreCombatStatuses(saved.statuses);
             RestoreCombatControl(saved);
             foreach (double value in new[] { saved.manaSpent, saved.suppression, saved.sedation, saved.manaBlocked, saved.burning, saved.burnPotency })
@@ -98,16 +174,41 @@ namespace DungeonStory.World.Residents
     }
     public sealed partial class ResidentBodySystem
     {
+        public bool TryShield(string id) => AttachmentBody(id)?.TryShield() == true;
+        public bool TryProtectFrom(string id, string status, double seconds)
+        {
+            var body = AttachmentBody(id);
+            if (body == null || !body.ProtectFrom(status, seconds)) return false;
+            TrackRecovery(body);
+            return true;
+        }
+        public bool TryBoostCombat(string id, double haste = 0, double frenzy = 0, double concealment = 0)
+        {
+            var body = AttachmentBody(id);
+            if (body == null || !body.Boost(haste, frenzy, concealment)) return false;
+            TrackRecovery(body);
+            return true;
+        }
+        public bool TryPayVitality(string id, double health, double fear)
+        {
+            var body = AttachmentBody(id);
+            if (body == null || !body.TryPayVitality(health, fear)) return false;
+            TrackRecovery(body);
+            return true;
+        }
+        public bool TryHealWound(string id, double amount) => AttachmentBody(id)?.TryHealWound(amount) == true;
         public bool IsWeaponDamageExhausted(string id) => AttachmentBody(id)?.IsWeaponDamageExhausted == true;
         public bool CanReceiveWeaponDamage(string id) => AttachmentBody(id)?.CanReceiveWeaponDamage == true;
         public bool TryReadCombatVitals(string id, out BodyCombatVitals value)
         { var body = AttachmentBody(id); value = body?.CombatVitals ?? default; return body != null; }
         internal bool TrySpendCombatMana(string id, double amount)
         { var body = AttachmentBody(id); if (body == null || !body.SpendCombatMana(amount)) return false; TrackRecovery(body); return true; }
-        internal bool TryApplyWeaponDamage(string id, uint seed, BodyDamage damage, out BodyPartSnapshot hit)
+        internal bool TryApplyWeaponDamage(string id, uint seed, BodyDamage damage, out BodyPartSnapshot hit, out double inflicted)
         {
-            hit = default; var body = AttachmentBody(id);
-            if (body == null || !body.TryWeaponHit(seed, damage, protection, out hit)) return false;
+            hit = default;
+            inflicted = 0;
+            var body = AttachmentBody(id);
+            if (body == null || !body.TryWeaponHit(seed, damage, protection, out hit, out inflicted)) return false;
             TrackRecovery(body); return true;
         }
         internal bool TryApplyCombatStatus(string id, double suppression, double sedation, double manaBlocked, double burning, double potency, double relief = 0)
@@ -118,10 +219,21 @@ namespace DungeonStory.World.Residents
     {
         public bool TrySpendCombatMana(string id, double amount) =>
             TryFindParticipant(id,out _) && Bodies.TrySpendCombatMana(id,amount);
-        public bool TryApplyWeaponDamage(string id, uint seed, BodyDamage damage, out BodyPartSnapshot hit)
+        public bool TryApplyWeaponDamage(string id, uint seed, BodyDamage damage, out BodyPartSnapshot hit) =>
+            TryApplyWeaponDamage(id, seed, damage, out hit, null);
+
+        public bool TryApplyWeaponDamage(string id, uint seed, BodyDamage damage, out BodyPartSnapshot hit,
+            string source, bool backlash = false) =>
+            TryApplyWeaponDamage(id, seed, damage, out hit, source, out _, backlash);
+
+        public bool TryApplyWeaponDamage(string id, uint seed, BodyDamage damage, out BodyPartSnapshot hit,
+            string source, out double inflicted, bool backlash = false)
         {
-            hit=default;
-            bool applied = TryFindParticipant(id,out _) && Bodies.TryApplyWeaponDamage(id,seed,damage,out hit);
+            hit = default;
+            inflicted = 0;
+            if (!TryFindParticipant(id, out _)) return false;
+            bool applied = Bodies.TryApplyWeaponDamage(id, seed, damage, out hit, out inflicted);
+            if (inflicted > 0) Damaged?.Invoke(id, source, backlash);
             if (applied) CombatContact?.Invoke(id);
             return applied;
         }

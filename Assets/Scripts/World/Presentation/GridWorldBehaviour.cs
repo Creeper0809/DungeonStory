@@ -151,6 +151,7 @@ namespace DungeonStory.World.Presentation
             if (!ReferenceEquals(World, previous)) throw new InvalidOperationException("World changed during replacement validation.");
             if (worldCamera == null || selectionInput == null || view == null) throw new InvalidOperationException("Grid presentation is incomplete.");
             view.ValidateBinding(candidate, mapping);
+            definition.EnsureRuneWorkshop(candidate);
             bool sameWorld = ReferenceEquals(previous, candidate);
             var selection = sameWorld ? selectionInput.SelectedCell : null;
             if (!sameWorld) candidate.RefreshLighting(inputs);

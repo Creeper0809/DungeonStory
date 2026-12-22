@@ -21,8 +21,10 @@ namespace DungeonStory.World.Runtime
             TryImpulse(actor, context.Attacker, context.FromX-context.ToX, context.FromY-context.ToY, weapon.Definition.TraitTuning.PullImpulse);
         private void ObserveHomeWeapon(WeaponOutcome outcome)
         {
+            if(outcome.Engagement.Site!=WorldSites.Local) { PublishCombatImpact(outcome); return; }
+            if(outcome.Engagement.Defender==null)return;
+            if (ObserveRuneAttack(outcome) || TryReadTrainingDummy(outcome.Engagement.Defender, out _)) return;
             PublishCombatImpact(outcome);
-            if(outcome.Engagement.Site!=WorldSites.Local || outcome.Engagement.Defender==null)return;
             if(outcome.Kind==WeaponOutcomeKind.Hit || outcome.Kind==WeaponOutcomeKind.Miss || outcome.Kind==WeaponOutcomeKind.Evaded || outcome.Kind==WeaponOutcomeKind.Covered || outcome.Kind==WeaponOutcomeKind.Blocked)
                 DefenseSimulation.ReportAggression(outcome.Engagement.Defender,outcome.Actor);
         }
@@ -38,12 +40,14 @@ namespace DungeonStory.World.Runtime
         private TacticalPolicy policy;
         internal HomeTacticalSpace(GridWorld world,ActorPopulation actors,IResidentWork travel,ICharacterWeaponUse weapons,Action<string,string,bool> complete)
         {this.world=world;this.actors=actors;this.travel=travel;this.weapons=weapons;this.complete=complete;}
+        internal bool IsDummy(string id) => world.TryReadTrainingDummy(id, out _);
         internal void Configure(TacticalPolicy value)
         {policy=value??throw new ArgumentNullException(nameof(value));if(actions==null)actions=new TacticalActions(this,weapons,value,world.AttackPractice);else actions.Configure(value);}
         internal void CopyTo(HomeTacticalSpace other){if(policy!=null)other.Configure(policy);}
         private bool Resident(string actor)=>actor!=null && world.Residents.TryRead(actor,out _) && actors.TryFind(actor,out var person) && !person.OnExpedition && !person.IsDowned;
         public bool TryReadPosition(string actor,out CellCoord cell)
         {
+            if(world.TryReadTrainingDummy(actor,out cell))return true;
             if(world.TryReadSiegeStructure(actor,out var structure)){cell=structure.Cell;return true;}
             if(Resident(actor) && travel.TryObserveForRoutine(actor,out var view)){cell=view.Cell;return true;}
             return world.DefenseSimulation.TryReadCombatPosition(actor,out cell);
@@ -57,8 +61,12 @@ namespace DungeonStory.World.Runtime
         public bool TryReadEngagement(string actor,string target,out WeaponEngagement context)
         {
             context=default;
-            bool structure=world.TryReadSiegeStructure(target,out _);
-            if(structure? !Resident(actor)||!weapons.TryReadWeapon(actor,out _):Resident(actor)==Resident(target))return false;
+            bool structure=world.TryReadSiegeStructure(target,out _) || world.TryReadTrainingDummy(target, out _);
+            WeaponUseView weapon = default;
+            bool armed = (structure || world.HasRuneWorkshop) && weapons.TryReadWeapon(actor, out weapon);
+            bool support = false;
+            if (armed && !world.CanEngageWithRunes(actor, target, weapon.Instance, out support, out _)) return false;
+            if(structure ? !Resident(actor)||!armed : !support && Resident(actor)==Resident(target))return false;
             if(!TryReadPosition(actor,out var from)||!TryReadPosition(target,out var to))return false;
             context=new WeaponEngagement(actor,target,WorldSites.Local,from.X,from.Y,to.X,to.Y,world.Grid.HasLineOfSight(from,to));return true;
         }
@@ -82,9 +90,10 @@ namespace DungeonStory.World.Runtime
         public bool TryHitUnarmed(string actor,string target,uint seed,double injury)
         {
             if (actors.Bodies.AreCombatActionsBlocked(actor) || actors.Bodies.TryReadCombatControl(actor, out _) ||
+                Resident(actor) == Resident(target) || world.TryReadTrainingDummy(target, out _) ||
                 !TryReadEngagement(actor,target,out _)) return false;
             world.DefenseSimulation.ReportAggression(target,actor);
-            return actors.TryApplyCombatHit(target,seed,injury,out _);
+            return actors.TryApplyCombatHit(target,seed,injury,out _,actor);
         }
         public void Stop(string actor){if(Resident(actor))travel.StopActivityMovement(actor);else world.DefenseSimulation.StopCombatMovement(actor);}
         public void Finished(string actor,string reason)=>complete(actor,reason,false);
@@ -128,7 +137,7 @@ namespace DungeonStory.World.Runtime
             {
                 Add(new OrderTarget(Key,target.Id,"move"));Add(new OrderTarget(Key,target.Id,"retreat"));
             }
-            else if(target.Kind=="character"||target.Kind=="siege-structure")Add(new OrderTarget(Key,target.Id,"attack"));
+            else if(target.Kind=="character"||target.Kind=="siege-structure"||target.Kind=="facility" && space.IsDummy(target.Id))Add(new OrderTarget(Key,target.Id,"attack"));
             void Add(OrderTarget goal){Evaluate(actor,goal,out var reason);output.Add(new CharacterOrderOffer(goal,Describe(goal),reason));}
         }
         private bool Decode(OrderTarget target,out TacticalGoal goal)

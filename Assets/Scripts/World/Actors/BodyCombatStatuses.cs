@@ -67,7 +67,13 @@ namespace DungeonStory.World.Residents
         }
         internal double ReadCombatFactor(CombatFactor factor)
         {
-            double value = 1;
+            double value = factor switch
+            {
+                CombatFactor.Movement when haste > 0 => 1.5,
+                CombatFactor.AttackSpeed when haste > 0 || frenzy > 0 => 1.5,
+                CombatFactor.DamageTaken when frenzy > 0 || concealment > 0 => 0.5,
+                _ => 1
+            };
             if (combatStatuses != null) foreach (var entry in combatStatuses)
                 for (int i = 0; i < entry.Definition.Modifiers.Count; i++)
                 {
@@ -77,6 +83,7 @@ namespace DungeonStory.World.Residents
             if (!double.IsFinite(value)) throw new InvalidOperationException("Combat factor overflow on " + Id);
             return value;
         }
+        internal bool ImmuneTo(string id) => combatImmunitySeconds > 0 && immuneStatus == id;
         internal bool AddCombatStatus(string id, double amount, string source)
         {
             if (!double.IsFinite(amount) || amount <= 0 || statusDefinitions == null || !statusDefinitions.TryGetValue(id, out var definition)) return false;
@@ -241,7 +248,9 @@ namespace DungeonStory.World.Residents
         public bool TryAddCombatStatus(string actor, string status, double amount, string source = null)
         {
             var body = AttachmentBody(actor);
-            if (body == null || !body.AddCombatStatus(status, amount, source)) return false;
+            if (body == null) return false;
+            if (body.ImmuneTo(status)) return true;
+            if (!body.AddCombatStatus(status, amount, source)) return false;
             TrackRecovery(body);
             combatStatusEvents?.Invoke(new CombatEvent(CombatEventKind.StatusApplied, status, source, actor, amount));
             return true;

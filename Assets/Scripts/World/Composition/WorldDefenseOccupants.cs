@@ -1,12 +1,46 @@
 using System;
 using System.Collections.Generic;
 using DungeonStory.World.Industry;
+using DungeonStory.World.Combat;
 using DungeonStory.World.Spatial;
 
 namespace DungeonStory.World.Runtime
 {
     public sealed partial class GridWorld
     {
+        private readonly List<string> trainingDummies = new();
+        public bool TryRegisterTrainingDummy(string facilityId) =>
+            !ticking && RegisterTrainingDummy(facilityId, false);
+
+        private bool RegisterTrainingDummy(string facilityId, bool restoring)
+        {
+            if (string.IsNullOrWhiteSpace(facilityId) || actors.TryFind(facilityId, out _) ||
+                !Facilities.TryGetSnapshot(facilityId, out var view) || !restoring && !view.Operational ||
+                trainingDummies.Contains(facilityId)) return false;
+            trainingDummies.Add(facilityId);
+            return true;
+        }
+
+        internal bool TryReadTrainingDummy(string id, out CellCoord cell)
+        {
+            cell = default;
+            if (id == null || !trainingDummies.Contains(id) ||
+                !Facilities.TryGetSnapshot(id, out var facility) || !facility.Operational) return false;
+            cell = facility.Cell;
+            return true;
+        }
+
+        private CombatantStats? ReadWorldCombatant(string id) => TryReadTrainingDummy(id, out _)
+            ? new CombatantStats(false, health: 1, walking: 0, construct: true, canAct: false, hasBody: false)
+            : ReadSiegeCombatant(id);
+        private bool DamageWorldCombatant(string id, uint seed, WeaponDamage damage) =>
+            TryReadTrainingDummy(id, out _) ? StrikeTrainingDummy(id, damage.Amount) : DamageSiegeCombatant(id, seed, damage);
+        internal bool StrikeTrainingDummy(string id, double damage)
+        {
+            if (!TryReadTrainingDummy(id, out _) || !Facilities.TryGetSnapshot(id, out var view)) return false;
+            return damage == 0 || view.Definition.Durability == null || Facilities.TryDamageFacility(id, damage);
+        }
+
         private void InitializeDefenseOccupants()
         {
             DefenseSimulation.AddOccupants(new WorldDefenseOccupants(this));
@@ -33,7 +67,7 @@ namespace DungeonStory.World.Runtime
                     if (!actor.IsVisiting && !actor.OnExpedition) residents.Add(actor.Id);
             }
             public int Count
-            { get { RefreshRoster(); return residents.Count + world.Shops.Customers.Count + world.Captivity.Prisoners.Count; } }
+            { get { RefreshRoster(); return residents.Count + world.Shops.Customers.Count + world.Captivity.Prisoners.Count + world.trainingDummies.Count; } }
             public DefenseOccupant Read(int index)
             {
                 RefreshRoster();
@@ -55,13 +89,21 @@ namespace DungeonStory.World.Runtime
                     return new DefenseOccupant(customer.CharacterId, 2_000_000_000L + customer.Id, customer.Cell, customer.NextCell, x, y, true, false, false);
                 }
                 index -= world.Shops.Customers.Count;
+                if (index >= world.Captivity.Prisoners.Count)
+                {
+                    int slot = index - world.Captivity.Prisoners.Count;
+                    string id = world.trainingDummies[slot];
+                    bool active = world.TryReadTrainingDummy(id, out var cell);
+                    return new DefenseOccupant(id, 4_000_000_000L + slot, cell, cell, cell.X, cell.Y,
+                        active, false, false, isDummy: true);
+                }
                 var prisoner = world.Captivity.Prisoners[index];
                 return new DefenseOccupant(prisoner.CharacterId, 3_000_000_000L + index, prisoner.Cell, prisoner.Cell,
                     prisoner.X, prisoner.Y, true, false, false);
             }
             public bool IsDowned(string characterId) => !world.actors.TryFind(characterId, out var actor) || actor.IsDowned;
             public bool TryLegacyHit(string characterId, uint seed, double injuryFraction) =>
-                world.actors.TryApplyCombatHit(characterId, seed, injuryFraction, out _);
+                world.actors.TryApplyCombatHit(characterId, seed, injuryFraction, out _, characterId);
         }
     }
 }

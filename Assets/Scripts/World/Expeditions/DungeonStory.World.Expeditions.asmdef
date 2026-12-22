@@ -4,6 +4,7 @@
   "references": [
     "DungeonStory.World.Actors",
     "DungeonStory.World.Grid",
+    "DungeonStory.World.Exploration",
     "DungeonStory.World.Inventory",
     "DungeonStory.World.WorldMap",
     "DungeonStory.World.Travel",

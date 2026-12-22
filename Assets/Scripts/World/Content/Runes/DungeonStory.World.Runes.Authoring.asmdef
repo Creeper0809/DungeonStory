@@ -1,0 +1,12 @@
+{
+  "name": "DungeonStory.World.Runes.Authoring",
+  "rootNamespace": "DungeonStory.World.Content",
+  "references": [
+    "DungeonStory.World.Runes",
+    "DungeonStory.World.ContentDefinitions",
+    "DungeonStory.World.Defense",
+    "DungeonStory.World.Defense.Authoring",
+    "DungeonStory.World.Combat"
+  ],
+  "autoReferenced": false
+}

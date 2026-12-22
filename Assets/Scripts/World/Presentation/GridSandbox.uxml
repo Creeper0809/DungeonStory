@@ -75,11 +75,12 @@
       </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement class="hud-primary">
-      <ui:VisualElement class="hud-primary-group">
+      <ui:VisualElement class="hud-primary-group rune-dock">
         <ui:Button name="work-board-open" text="업무" />
         <ui:Button name="facility-panel" text="건설" />
         <ui:Button name="orders-open" text="명령" />
         <ui:Button name="research-open" text="연구" />
+        <ui:Button name="rune-workshop-open" text="기질 공방" />
         <ui:Button name="world-map-open" text="월드맵" />
       </ui:VisualElement>
       <ui:Foldout name="trade-panel" text="교역" value="false">
@@ -594,6 +595,98 @@
             <ui:Label name="campaign-alarm" />
           </ui:VisualElement>
         </ui:Foldout>
+      </ui:ScrollView>
+    </ui:VisualElement>
+  </ui:VisualElement>
+  <ui:VisualElement name="rune-workshop-panel" class="rune-workshop-panel" picking-mode="Position">
+    <ui:VisualElement class="rune-window">
+      <ui:VisualElement class="rune-row rune-header">
+        <ui:Label text="기질 공방" class="rune-heading" />
+        <ui:Button name="rune-assembly-tab" text="회로 조립" />
+        <ui:Button name="rune-engraving-tab" text="랜덤 각인 · 타락" />
+        <ui:Label name="rune-level-lock" text="Lv.3 해금" class="rune-badge" />
+        <ui:VisualElement class="rune-fill" />
+        <ui:Button name="rune-workshop-close" text="닫기" />
+      </ui:VisualElement>
+      <ui:ScrollView name="rune-body" mode="VerticalAndHorizontal" class="rune-fill">
+        <ui:VisualElement class="rune-columns">
+          <ui:VisualElement name="rune-workshop-left" class="rune-card">
+            <ui:VisualElement class="rune-row rune-tabs">
+              <ui:Button name="rune-traps" text="함정" />
+              <ui:Button name="rune-weapons" text="무기" />
+              <ui:Button name="rune-residents" text="주민" />
+            </ui:VisualElement>
+            <ui:ScrollView name="rune-target-list" class="rune-fill" mode="Vertical" />
+          </ui:VisualElement>
+          <ui:VisualElement name="rune-workshop-center" class="rune-fill">
+            <ui:VisualElement name="rune-assembly" class="rune-fill">
+              <ui:VisualElement class="rune-tree-frame rune-fill">
+                <ui:ScrollView name="rune-tree-scroll" class="rune-fill" mode="VerticalAndHorizontal">
+                  <ui:VisualElement name="rune-tree-canvas" />
+                </ui:ScrollView>
+              </ui:VisualElement>
+              <ui:VisualElement name="rune-relay-row" class="rune-row rune-hidden">
+                <ui:Label text="릴레이" />
+                <ui:DropdownField name="rune-relay-target" class="rune-fill" />
+                <ui:Label name="rune-relay-hops" class="rune-badge" />
+              </ui:VisualElement>
+              <ui:VisualElement name="rune-test-fire-bar" class="rune-card">
+                <ui:Button name="rune-test-fire-btn" text="▶ 시험 발동" tooltip="모의 발동 · 소모 없음" class="hud-hint" />
+                <ui:ScrollView name="rune-test-trace" class="rune-fill" mode="Vertical" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:ScrollView name="rune-engraving" class="rune-fill rune-hidden" mode="Vertical">
+              <ui:VisualElement class="rune-card">
+                <ui:Label class="rune-heading" text="촉매 연성" />
+                <ui:DropdownField name="rune-input-1" />
+                <ui:DropdownField name="rune-input-2" />
+                <ui:DropdownField name="rune-input-3" />
+                <ui:DropdownField name="rune-catalyst" />
+                <ui:Label name="rune-transmute-cost" />
+                <ui:Button name="rune-transmute" text="연성" />
+              </ui:VisualElement>
+              <ui:VisualElement class="rune-card">
+                <ui:Label class="rune-heading" text="문양 재각인" />
+                <ui:Label name="rune-pattern" />
+                <ui:VisualElement class="rune-row">
+                  <ui:Label name="rune-charges" class="rune-badge" />
+                  <ui:Label name="rune-odds" />
+                </ui:VisualElement>
+                <ui:Button name="rune-reengrave" text="재각인" />
+              </ui:VisualElement>
+              <ui:VisualElement class="rune-card">
+                <ui:VisualElement class="rune-row">
+                  <ui:Label class="rune-heading" text="금기 타락 각인" />
+                  <ui:Label class="rune-badge rune-warning" text="1회 한정 · 잠금 또는 파괴 위험" />
+                </ui:VisualElement>
+                <ui:Label name="rune-corruption-status" />
+                <ui:Button name="rune-corrupt" text="타락 각인" />
+              </ui:VisualElement>
+            </ui:ScrollView>
+          </ui:VisualElement>
+          <ui:VisualElement name="rune-workshop-right">
+            <ui:ScrollView name="rune-preview-card" class="rune-card" mode="Vertical">
+              <ui:Label class="rune-heading" text="미리보기" />
+              <ui:Label name="rune-order" />
+              <ui:VisualElement name="rune-reactions" class="rune-row" />
+              <ui:Label name="rune-cost" />
+              <ui:Label name="rune-buffer" />
+              <ui:Label name="rune-output" />
+              <ui:Label name="rune-overload" class="rune-badge" />
+              <ui:Label name="rune-error" class="rune-warning rune-hidden" />
+            </ui:ScrollView>
+            <ui:VisualElement name="rune-inventory-section" class="rune-card rune-fill">
+              <ui:Label class="rune-heading" text="보유 기질" />
+              <ui:VisualElement class="rune-row rune-tabs">
+                <ui:Button name="rune-all" text="전체" />
+                <ui:Button name="rune-actions" text="동작" />
+                <ui:Button name="rune-buffs" text="버프" />
+                <ui:Button name="rune-structures" text="구조" />
+              </ui:VisualElement>
+              <ui:ScrollView name="rune-inventory-list" class="rune-fill" mode="Vertical" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
       </ui:ScrollView>
     </ui:VisualElement>
   </ui:VisualElement>

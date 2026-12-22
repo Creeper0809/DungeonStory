@@ -41,7 +41,8 @@ namespace DungeonStory.World.Presentation
             if (DemoLaunch.Continue)
             {
                 loadPath = DemoLaunch.SelectedSave ?? files.Original;
-                world = scenario.Grid.CreateWorld(null, out inputs);
+                // This temporary scene supplies definitions to the checkpoint loader.
+                world = scenario.Grid.CreateWorld(null, out inputs, isRestore: true);
                 scenario.ConfigureAptitudes(world);
             }
             else if (!world.HasDemoGoal) scenario.ApplyDemoGoal(world);
