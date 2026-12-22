@@ -27,3 +27,6 @@ MonoBehaviour:
   radius: 2
   maximumTargets: 8
   hostileOnly: 0
+  stopsEvent: 0
+  skipUnavailableAreaTargets: 1
+  visualCue: 1

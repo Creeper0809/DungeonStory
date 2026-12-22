@@ -57,7 +57,7 @@ namespace DungeonStory.World.Editor
             Click(root.Q<Button>("work-mode-priority"));
             for (int i = 0; i < 8; i++) yield return null;
             Assert.That(root.Q("work-row-" + person).Q<Button>("work-hour-0"), Is.Null);
-            Click(root.Q<Button>("work-board-close"));
+            Click(root.Q<Button>("work-board-open"));
             var edited = GridWorldPersistence.Capture(host.World);
             foreach (var stage in new[] { ("rain", 100.0, WeatherKind.Rain), ("snow", 21100.0, WeatherKind.Snow) })
             {

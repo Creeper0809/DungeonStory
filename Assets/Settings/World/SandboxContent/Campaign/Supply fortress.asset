@@ -180,6 +180,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 62c5bf69f4feec9499cfdfec4813aa28, type: 2}
   containers: []
   patrolSight: 5
+  guardHearing: {fileID: 11400000, guid: b9fff5e58b8b3604db174813c81a100b, type: 2}
+  assaultNoiseRange: 3
   patrolStepSeconds: 0.8
   patrolDwellSeconds: 3.5
   soldierStepSeconds: 0.48

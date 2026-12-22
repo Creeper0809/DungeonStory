@@ -63,7 +63,7 @@ MonoBehaviour:
     data: {fileID: 2800000, guid: 89790014ceb47974cb7b0f1afabc90b4, type: 3}
     effects: {fileID: 2800000, guid: 93133918ec454c54baa6b63a207b9020, type: 3}
     occlusionGroup: {fileID: 11400000, guid: 0d7bd319420b7b8468e966bd0a74ed71, type: 2}
-    requiredSlot: {fileID: 11400000, guid: 12e675ecdd71adf4187d9b85979413a6, type: 2}
+    requiredSlot: {fileID: 11400000, guid: f3aa8d5f36d1ae14aa9f7a0e4b898bae, type: 2}
     pivotPixel: {x: 64, y: 68.5}
     behindBody: 1
   - kind: 2
@@ -71,7 +71,7 @@ MonoBehaviour:
     data: {fileID: 2800000, guid: 382086b8396f54843bc49d671b875aa2, type: 3}
     effects: {fileID: 2800000, guid: ae1035b53f24c644380f0b015beea908, type: 3}
     occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
-    requiredSlot: {fileID: 11400000, guid: 98df3d72696c35c4bb095ca71699da77, type: 2}
+    requiredSlot: {fileID: 11400000, guid: 0cb9f14a68763d64abe8358cc9741da0, type: 2}
     pivotPixel: {x: 42.5, y: 17.5}
     behindBody: 0
   - kind: 3
@@ -79,7 +79,7 @@ MonoBehaviour:
     data: {fileID: 2800000, guid: 0a409bae03d0e474f8ef2faa84d17986, type: 3}
     effects: {fileID: 2800000, guid: 925bb12b3e863d941a0ae4b65a01acb9, type: 3}
     occlusionGroup: {fileID: 11400000, guid: 458eed4d51913f940a2bb26190361e53, type: 2}
-    requiredSlot: {fileID: 11400000, guid: 98df3d72696c35c4bb095ca71699da77, type: 2}
+    requiredSlot: {fileID: 11400000, guid: 65532c5cfd9773f4a81195cad297473e, type: 2}
     pivotPixel: {x: 55, y: 13.5}
     behindBody: 0
   outfits:
@@ -1403,6 +1403,95 @@ MonoBehaviour:
       stage: 9
       requiredSlot: {fileID: 11400000, guid: 12e675ecdd71adf4187d9b85979413a6, type: 2}
       keepShapeWhenOtherPartsMissing: 0
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 3bddc2f52af288b4c8ab4466d1a6f1ba, type: 2}
+    rainBlocking: 1
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 2
+    layers:
+    - rgba: {fileID: 2800000, guid: fb423f6b055865244a5f54a0ab03dd86, type: 3}
+      data: {fileID: 2800000, guid: dab96b9c45554c94baaa59daf6c7857c, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface:
+      occlusionAlpha: 0
+      stage: 10
+      requiredSlot: {fileID: 11400000, guid: f3aa8d5f36d1ae14aa9f7a0e4b898bae, type: 2}
+      keepShapeWhenOtherPartsMissing: 1
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 436c4bff448e4bc4d8e598c31d7d3317, type: 2}
+    rainBlocking: 1
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 3
+    layers:
+    - rgba: {fileID: 2800000, guid: aca212f39e163b74e9b2ed2c769b7788, type: 3}
+      data: {fileID: 2800000, guid: f195bb0861ce6dd43b20093a257d8250, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface:
+      occlusionAlpha: 0
+      stage: 10
+      requiredSlot: {fileID: 11400000, guid: 0cb9f14a68763d64abe8358cc9741da0, type: 2}
+      keepShapeWhenOtherPartsMissing: 1
+    - rgba: {fileID: 2800000, guid: 682b43e42ec6c934f9cd5d106b57bcde, type: 3}
+      data: {fileID: 2800000, guid: f195bb0861ce6dd43b20093a257d8250, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface:
+      occlusionAlpha: 0
+      stage: 10
+      requiredSlot: {fileID: 11400000, guid: 65532c5cfd9773f4a81195cad297473e, type: 2}
+      keepShapeWhenOtherPartsMissing: 1
+    occlusionMasks: []
+    headMask: {fileID: 0}
+    backMask: {fileID: 0}
+    bodyMask: {fileID: 0}
+    headAlpha: 0
+    backAlpha: 0
+    bodyAlpha: 0
+  - equipment: {fileID: 11400000, guid: 84221e7097b61934fa8258eacd57ffa2, type: 2}
+    rainBlocking: 0
+    bodyContactWetness: 0
+    wetTransmission: 0
+    clipping: 3
+    layers:
+    - rgba: {fileID: 2800000, guid: 5204748d28af5164089c59e1a26df028, type: 3}
+      data: {fileID: 2800000, guid: f195bb0861ce6dd43b20093a257d8250, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface:
+      occlusionAlpha: 0
+      stage: 10
+      requiredSlot: {fileID: 11400000, guid: 0cb9f14a68763d64abe8358cc9741da0, type: 2}
+      keepShapeWhenOtherPartsMissing: 1
+    - rgba: {fileID: 2800000, guid: edc603b87893f854a9a2985b7a948d34, type: 3}
+      data: {fileID: 2800000, guid: f195bb0861ce6dd43b20093a257d8250, type: 3}
+      occlusion: {fileID: 0}
+      effects: {fileID: 0}
+      occlusionGroup: {fileID: 0}
+      wetSurface:
+      occlusionAlpha: 0
+      stage: 10
+      requiredSlot: {fileID: 11400000, guid: 65532c5cfd9773f4a81195cad297473e, type: 2}
+      keepShapeWhenOtherPartsMissing: 1
     occlusionMasks: []
     headMask: {fileID: 0}
     backMask: {fileID: 0}

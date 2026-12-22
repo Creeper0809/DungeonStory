@@ -112,6 +112,9 @@ namespace DungeonStory.World.Content
             return result;
         }
         [SerializeField, Min(1)] private int patrolSight = 5;
+        [SerializeField] private BodyCapacitySO guardHearing;
+        [SerializeField, Min(0), Tooltip("정상 청각으로 돌격 소리를 들을 수 있는 거리(칸). 잠입 보행에는 적용하지 않습니다.")]
+        private float assaultNoiseRange;
         [SerializeField, Min(.01f)] private float patrolStepSeconds = .8f, patrolDwellSeconds = 3.5f, soldierStepSeconds = .48f;
         [SerializeField] private Approach[] entrances = Array.Empty<Approach>();
 
@@ -186,7 +189,9 @@ namespace DungeonStory.World.Content
                 Array.ConvertAll(stairs, s => new TraversalLink(s.id, Cell(s.from), Cell(s.to), TraversalKind.Stairs, s.cost)),
                 Array.ConvertAll(cover, Cell), Cell(gateOutside), Cell(gateInside), Cell(lever), Cell(objective),
                 Cell(patrolStart), Cell(patrolEnd), patrolSight, patrolStepSeconds, patrolDwellSeconds, soldierStepSeconds, entries, CompileShell(), layoutRevision, CompilePreviousPositions(),
-                Array.ConvertAll(gates, gate => gate ? gate.Compile() : throw new ArgumentException("Missing fortress gate on " + name)), usesLegacyPatrol: guardPosts.Length == 0);
+                Array.ConvertAll(gates, gate => gate ? gate.Compile() : throw new ArgumentException("Missing fortress gate on " + name)), usesLegacyPatrol: guardPosts.Length == 0,
+                assaultSound: guardHearing || assaultNoiseRange != 0
+                    ? new AssaultNoise(guardHearing ? guardHearing.Id : null, assaultNoiseRange) : null);
             ValidateDecorations(layout);
             if (!rationItem || !registered(rationItem))
                 throw new ArgumentException("Missing or unregistered garrison ration on " + name);

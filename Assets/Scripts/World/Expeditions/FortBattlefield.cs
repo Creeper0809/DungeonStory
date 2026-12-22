@@ -6,6 +6,27 @@ using DungeonStory.World.Battlefields;
 
 namespace DungeonStory.World.Expeditions
 {
+    public sealed class AssaultNoise
+    {
+        public string Capacity { get; }
+        public double Range { get; }
+        public AssaultNoise(string capacity, double range)
+        {
+            if (string.IsNullOrWhiteSpace(capacity) || !double.IsFinite(range) || range <= 0)
+                throw new ArgumentException("An assault sound needs a sensory capacity and a positive range.");
+            Capacity = capacity;
+            Range = range;
+        }
+
+        public bool IsAudible(CellCoord observer, CellCoord source, double sensitivity)
+        {
+            if (!double.IsFinite(sensitivity) || sensitivity <= 0) return false;
+            double dx = (double)observer.X - source.X, dy = (double)observer.Y - source.Y;
+            double reach = sensitivity * Range;
+            return dx * dx + dy * dy <= reach * reach;
+        }
+    }
+
     public sealed class FortLayout
     {
         public int Width { get; }
@@ -36,6 +57,7 @@ namespace DungeonStory.World.Expeditions
         public CellCoord PatrolStart { get; }
         public CellCoord PatrolEnd { get; }
         public int PatrolSight { get; }
+        public AssaultNoise AssaultSound { get; }
         public double PatrolStepSeconds { get; }
         public double PatrolDwellSeconds { get; }
         public double SoldierStepSeconds { get; }
@@ -55,7 +77,7 @@ namespace DungeonStory.World.Expeditions
         public FortLayout(int width, int height, IReadOnlyList<CellCoord> floors, BoundaryCoord[] walls, TraversalLink[] stairs,
             CellCoord[] cover, CellCoord gateOutside, CellCoord gateInside, CellCoord lever, CellCoord objective,
             CellCoord patrolStart, CellCoord patrolEnd, int patrolSight, double patrolStepSeconds,
-            double patrolDwellSeconds, double soldierStepSeconds, FortEntrance[] entries, IReadOnlyList<CellArea> shell = null, int revision = 0, IReadOnlyDictionary<(int Revision, CellCoord Cell), CellCoord> previousPositions = null, FortGate[] gates = null, bool usesLegacyPatrol = true)
+            double patrolDwellSeconds, double soldierStepSeconds, FortEntrance[] entries, IReadOnlyList<CellArea> shell = null, int revision = 0, IReadOnlyDictionary<(int Revision, CellCoord Cell), CellCoord> previousPositions = null, FortGate[] gates = null, bool usesLegacyPatrol = true, AssaultNoise assaultSound = null)
         {
             if (width <= 0 || height <= 0 || floors == null || walls == null || stairs == null || cover == null ||
                 entries == null || patrolSight < 1 || !FortDefinition.Positive(patrolStepSeconds) ||
@@ -88,6 +110,7 @@ namespace DungeonStory.World.Expeditions
                     !gatesById.TryAdd(gate.Id, gate) || !levers.TryAdd(gate.Lever, gate) || !gateEdges.Add(gate.Edge))
                     throw new ArgumentException("Invalid, duplicate or overlapping fortress gate.");
             Objective = objective;
+            AssaultSound = assaultSound;
             PatrolStart = patrolStart; PatrolEnd = patrolEnd; PatrolSight = patrolSight;
             PatrolStepSeconds = patrolStepSeconds; PatrolDwellSeconds = patrolDwellSeconds; SoldierStepSeconds = soldierStepSeconds;
             if (!IsFloor(objective) ||

@@ -1,12 +1,33 @@
 using System;
+using System.Collections.Generic;
 using DungeonStory.World.Fire;
 using DungeonStory.World.Spatial;
 using DungeonStory.World.Construction;
 
 namespace DungeonStory.World.Industry
 {
+    public readonly struct FacilityDurabilityMaterial
+    {
+        public string ItemId { get; }
+        public int Units { get; }
+        public int PointsPerUnit { get; }
+        public int Contribution { get; }
+        internal FacilityDurabilityMaterial(string itemId, int units, int pointsPerUnit, int contribution)
+        { ItemId = itemId; Units = units; PointsPerUnit = pointsPerUnit; Contribution = contribution; }
+    }
+
+    public sealed class FacilityDurabilityCalculation
+    {
+        public int BaseCapacity { get; }
+        public IReadOnlyList<FacilityDurabilityMaterial> Materials { get; }
+        public int Capacity { get; }
+        internal FacilityDurabilityCalculation(int baseCapacity, List<FacilityDurabilityMaterial> materials, int capacity)
+        { BaseCapacity = baseCapacity; Materials = Array.AsReadOnly(materials.ToArray()); Capacity = capacity; }
+    }
+
     public sealed class FacilityDurabilityDefinition
     {
+        public FacilityDurabilityCalculation MaterialCalculation { get; }
         public double Capacity { get; }
         public double FireDamagePerFuel { get; }
         public BuildSpecification Repair { get; }
@@ -14,8 +35,9 @@ namespace DungeonStory.World.Industry
         internal bool FromMaterials { get; }
         public bool UsesMaterialFuel { get; }
 
-        internal FacilityDurabilityDefinition(int capacity, bool addedFuel) : this(capacity, 1d)
+        internal FacilityDurabilityDefinition(int capacity, bool addedFuel, FacilityDurabilityCalculation calculation = null) : this(capacity, 1d)
         {
+            MaterialCalculation = calculation;
             FromMaterials = true;
             UsesMaterialFuel = addedFuel;
         }

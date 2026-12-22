@@ -21,6 +21,7 @@ namespace DungeonStory.World.Construction
         private bool BorrowedBow => cargo.HauledProduct == Kit.Tool;
 
         internal bool HoldsBorrowedBow => hunted != null && BorrowedBow;
+        internal string HuntingTool => hunted != null && Quarry.Hunter == Id && Quarry.Mood != WildlifeMood.Dead ? Kit.Tool : null;
         internal bool BagAvailableForRecovery(string tool)
         {
             ReadExpeditionCondition(out bool down, out _);
@@ -39,8 +40,17 @@ namespace DungeonStory.World.Construction
             var wild = node.Wild;
             if (wild.Busy || wild.AwaitingChange || wild.Retry > 0 || !Navigation.CanWalk || Field.Combat == null ||
                 !Field.HuntArea(wild.LastSeen)) return false;
+            bool dress = wild.Mood == WildlifeMood.Dead;
+            PathResult route = null;
+            double rate = 0;
+            if (dress)
+            {
+                rate = Field.Combat.ButcheryRate(Id);
+                if (rate <= 0) { capacityBlockedSearch = true; return false; }
+                if (!Navigation.TryPlan(system.Travel, Cell, node.Area, out route, returnTo: Cell)) return false;
+            }
             hunted = node;
-            if (!FindGear() || !CanSupplyAmmunition() || !Field.TryClaimHarvest(node, Id))
+            if ((!dress && (!FindGear() || !CanSupplyAmmunition())) || !Field.TryClaimHarvest(node, Id))
             {
                 hunted = null; huntingSupply = null; wantedTool = null;
                 return false;
@@ -49,9 +59,20 @@ namespace DungeonStory.World.Construction
             targetArea = node.Area; Item = node.Item; Units = 0; SourceId = null;
             wild.Hunter = Id; wild.Reason = null;
             wild.Begin(HuntPhase.Approach, Field.HuntClock);
-            Navigation.SetPath(null);
+            if (dress)
+            {
+                int noFreight = 0;
+                double remaining = WildlifeState.ButcheryWork(node.Definition) - wild.DressWork;
+                PrepareFieldStop(node.Area, ref route, Math.Max(0, remaining) / rate, null, null, ref noFreight);
+            }
+            Navigation.SetPath(route);
             Field.ChangedHunt();
             return true;
+        }
+
+        internal void FinishHunt(IHarvestNode node)
+        {
+            if (hunted == node) ResetJob();
         }
 
         private void ReleaseHunt()
@@ -75,7 +96,6 @@ namespace DungeonStory.World.Construction
         private bool FindGear()
         {
             wantedTool = null; huntingSupply = null;
-            if (Quarry.Mood is WildlifeMood.Dead) return true;
             bool fish = hunted.Definition.Life.Swims;
             if (fish ? cargo.Available(Kit.Tool) == 0 : !BorrowedBow && !Field.Combat.Wearing(Id, Kit.Tool))
                 wantedTool = Kit.Tool;
@@ -102,7 +122,7 @@ namespace DungeonStory.World.Construction
 
         private bool CanSupplyAmmunition()
         {
-            if (Quarry.Mood == WildlifeMood.Dead || Kit.Ammunition == null ||
+            if (Kit.Ammunition == null ||
                 wantedTool != Kit.Tool || cargo.Available(Kit.Ammunition) > 0) return true;
             foreach (var supply in system.Supplies)
                 if (supply.Available(Kit.Ammunition) > 0 &&
@@ -166,16 +186,9 @@ namespace DungeonStory.World.Construction
             return true;
         }
 
-        private bool PlanStand(CellCoord goal, bool dress, bool evade, double range)
+        private bool PlanStand(CellCoord goal, bool evade, double range)
         {
             bool swimming = hunted.Definition.Life.Swims;
-            if (dress)
-            {
-                targetArea = hunted.Area;
-                if (!Navigation.TryPlan(system.Travel, Cell, targetArea, out var dressing)) return false;
-                Navigation.SetPath(dressing);
-                hasStand = true; stand = goal; return true;
-            }
             int radius = (int)Math.Ceiling(range);
             double best = double.PositiveInfinity;
             PathResult route = null;
@@ -203,42 +216,69 @@ namespace DungeonStory.World.Construction
             return true;
         }
 
+        private void AdvanceButchery(double seconds)
+        {
+            var wild = Quarry;
+            if (!Field.HuntArea(hunted.Cell)) { AbandonHunt("작업 금지 구역"); return; }
+            var move = Navigation.Approach(system.Travel, hunted.Area, ref seconds);
+            if (move == MovementResult.Unreachable) { AbandonHunt("사체에 접근할 수 없음"); return; }
+            if (move != MovementResult.Arrived || seconds <= 0) return;
+
+            CheckHomeRoute();
+            double rate = Field.Combat.ButcheryRate(Id);
+            if (rate <= 0) { AbandonHunt("도축할 수 없는 상태"); return; }
+            double total = WildlifeState.ButcheryWork(hunted.Definition);
+            if (wild.Phase != HuntPhase.Dress)
+            {
+                wild.Origin = Cell;
+                wild.Aim = hunted.Cell;
+                wild.Begin(HuntPhase.Dress, Field.HuntClock - wild.DressWork / rate, total);
+                Field.ChangedHunt();
+            }
+            // Work belongs to the carcass, even if its next worker has a different rate.
+            wild.DressWork = Math.Min(total, wild.DressWork + seconds * rate);
+            wild.Elapsed = wild.DressWork;
+            if (wild.DressWork < total) return;
+            if (!Field.TryLand(hunted, hunted.Cell, Id)) { AbandonHunt("손질 공간 부족"); return; }
+            Field.Combat.CreditButchery(Id, total);
+            ResetJob();
+        }
+
         private void AdvanceHunt(double seconds)
         {
             var wild = Quarry;
             if (wild.Busy) return;
+            if (wild.Mood == WildlifeMood.Dead) { AdvanceButchery(seconds); return; }
             if (CollectHuntingGear(seconds)) return;
             var profile = Kit;
             bool fish = hunted.Definition.Life.Swims;
-            bool dress = wild.Mood == WildlifeMood.Dead;
             bool visible = Field.CanSeeWild(hunted.Cell);
             if (visible) { wild.LastSeen = hunted.Cell; wild.Search = 0; }
             var goal = wild.LastSeen;
             if (!Field.HuntArea(goal)) { AbandonHunt("작업 금지 구역"); return; }
             if (!visible && (wild.Search += seconds) > 6) { AbandonHunt("흔적 놓침"); return; }
-            if (!dress && wild.Mood != WildlifeMood.Hooked && (wild.Outing += seconds) > 50) { AbandonHunt("추적 중단 · 귀환", 15); return; }
-            if (!dress && wild.Attempts >= 3 && wild.Mood != WildlifeMood.Hooked)
+            if (wild.Mood != WildlifeMood.Hooked && (wild.Outing += seconds) > 50) { AbandonHunt("추적 중단 · 귀환", 15); return; }
+            if (wild.Attempts >= 3 && wild.Mood != WildlifeMood.Hooked)
             { AbandonHunt("다음 기회 대기", 15); return; }
-            if (!dress && (fish ? cargo.Available(profile.Tool) == 0 :
-                !BorrowedBow && !Field.Combat.Wearing(Id, profile.Tool) || cargo.Available(profile.Ammunition) == 0))
+            if (fish ? cargo.Available(profile.Tool) == 0 :
+                !BorrowedBow && !Field.Combat.Wearing(Id, profile.Tool) || cargo.Available(profile.Ammunition) == 0)
             { if (!FindGear()) AbandonHunt(wild.Reason); return; }
 
             bool evade = visible && wild.Mood is WildlifeMood.Charge or WildlifeMood.Threat;
             double distance = Separation(Cell, goal);
             HuntingShot shot = default;
-            if (!dress && !Field.Combat.TryPrepare(Id, profile, goal, 1, BorrowedBow, out shot))
+            if (!Field.Combat.TryPrepare(Id, profile, goal, 1, BorrowedBow, out shot))
             { AbandonHunt("장비 또는 건강 확인"); return; }
             reconsiderStand -= seconds;
-            bool stale = !hasStand || (dress ? stand != goal :
-                reconsiderStand <= 0 && (!Field.DryStand(stand) || evade && stand == Cell ||
+            bool stale = !hasStand || reconsiderStand <= 0 && (!Field.DryStand(stand) || evade && stand == Cell ||
                     (!fish || wild.Mood == WildlifeMood.Hooked) &&
-                    (Separation(stand, goal) > shot.Range || !Field.ClearShot(stand, goal, Id))));
+                    (Separation(stand, goal) > shot.Range || !Field.ClearShot(stand, goal, Id)));
             if (stale)
             {
                 if (wild.Phase == HuntPhase.Aim) wild.Begin(HuntPhase.Approach, Field.HuntClock);
                 if (reconsiderStand > 0 && !hasStand) return;
                 reconsiderStand = .65;
-                if (!PlanStand(goal, dress, evade, shot.Range))
+                if (!PlanStand(goal, evade, shot.Range))
                 {
                     wild.Reason = evade ? "퇴로 없음" : fish ? "물가 접근 대기" : "사선 확보 대기";
                     hasStand = false;
@@ -251,20 +291,6 @@ namespace DungeonStory.World.Construction
             if (move != MovementResult.Arrived || seconds <= 0 || !visible || evade) return;
             distance = Separation(Cell, goal);
             CheckHomeRoute();
-            if (dress)
-            {
-                double total = hunted.Definition.WorkSeconds * .4;
-                if (wild.Phase != HuntPhase.Dress)
-                { wild.Origin = Cell; wild.Aim = goal; wild.Begin(HuntPhase.Dress, Field.HuntClock - wild.DressWork, total); }
-                wild.DressWork = Math.Min(total, wild.DressWork + seconds);
-                wild.Elapsed = wild.DressWork;
-                if (wild.Elapsed >= total)
-                {
-                    if (Field.TryLand(hunted, hunted.Cell, Id)) ResetJob();
-                    else AbandonHunt("손질 공간 부족");
-                }
-                return;
-            }
             if (!ShootingStand(Cell, goal, fish, profile.Retaliates) || fish && !Field.IsShallow(goal) ||
                 !Field.Combat.TryPrepare(Id, profile, goal, distance, BorrowedBow, out shot))
             {
@@ -281,6 +307,13 @@ namespace DungeonStory.World.Construction
             }
             if (wild.Phase != HuntPhase.Aim)
             { wild.Begin(HuntPhase.Aim, Field.HuntClock, shot.AimTime); Field.ChangedHunt(); }
+            // Preserve the drawn fraction if a status effect changes during aim.
+            if (wild.Duration != shot.AimTime)
+            {
+                wild.Elapsed = wild.Duration > 0 ? wild.Elapsed / wild.Duration * shot.AimTime : 0;
+                wild.Duration = shot.AimTime;
+                wild.Start = Field.HuntClock - wild.Elapsed;
+            }
             wild.Elapsed += seconds;
             if (wild.Elapsed + 1e-8 < wild.Duration) return;
             // Track a moving animal while drawing. Release only on a clear crossing.
@@ -303,6 +336,7 @@ namespace DungeonStory.World.Construction
             }
             else if (!cargo.TryReserve(Id, profile.Ammunition, 1, out var arrow) || !arrow.TryConsumeIf(Release))
             { arrow.Release(); AbandonHunt("화살 사용 불가"); return; }
+            Field.Combat.CreditShot(Id);
             wild.Attempts++; wild.Wait = 0; wild.Trace = Cell; wild.Damage = shot.Damage;
             wild.Blocked = wild.Hit = false;
             wild.Begin(HuntPhase.Flight, Field.HuntClock, flight);

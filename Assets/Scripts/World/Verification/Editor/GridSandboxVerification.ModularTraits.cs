@@ -138,6 +138,8 @@ namespace DungeonStory.World.Editor
 
                 using (var so = new SerializedObject(routine))
                 {
+                    // This fixture measures traits it grants explicitly against a neutral subject.
+                    so.FindProperty("startingTraitGroups").ClearArray();
                     var traits = so.FindProperty("traits");
                     var existing = new HashSet<Object>();
                     for (int i = 0; i < traits.arraySize; i++) existing.Add(traits.GetArrayElementAtIndex(i).objectReferenceValue);

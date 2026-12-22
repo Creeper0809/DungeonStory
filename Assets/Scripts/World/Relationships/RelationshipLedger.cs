@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace DungeonStory.World.Relationships
 {
+    public enum AffinityCause { None, SharedPlay, Hospitality, Comfort, Rejection, Witness }
     public enum PartnershipStage { None, Dating, Married }
     public enum RelationshipMilestone { None, Dating, Married, HouseholdFormed }
 
@@ -30,17 +31,47 @@ namespace DungeonStory.World.Relationships
 
     public sealed partial class RelationshipLedger
     {
-        private readonly Dictionary<(string first, string second), (int score, PartnershipStage stage, int nights, bool affair)> bonds = new();
+        private struct Bond
+        {
+            internal int forward, reverse, nights;
+            internal AffinityCause forwardCause, reverseCause;
+            internal PartnershipStage stage;
+            internal bool affair;
+
+            internal void Adjust(bool fromFirst, int delta, AffinityCause cause)
+            {
+                ref int score = ref (fromFirst ? ref forward : ref reverse);
+                int next = (int)Math.Clamp((long)score + delta, int.MinValue, int.MaxValue);
+                if (score == next) return;
+                score = next;
+                if (fromFirst) forwardCause = cause;
+                else reverseCause = cause;
+            }
+        }
+        private readonly Dictionary<(string first, string second), Bond> bonds = new();
+        public long Revision { get; private set; }
         private readonly Dictionary<(string first, string second), int> hospitalityMeetings = new();
         private readonly HashSet<(string first, string second)> personalContacts = new();
         private readonly Dictionary<string, string> partners = new(StringComparer.Ordinal);
         public HouseholdRegistry Households { get; } = new();
 
-        private static (string, string) Pair(string a, string b) =>
+        private static (string first, string second) Pair(string a, string b) =>
             string.CompareOrdinal(a, b) <= 0 ? (a, b) : (b, a);
 
-        public int AffinityBetween(string first, string second) =>
-            bonds.TryGetValue(Pair(first, second), out var bond) ? bond.score : 0;
+        // The dictionary key is canonical. The observer is always the first argument of a query.
+        public int AffinityBetween(string first, string second)
+        {
+            var pair = Pair(first, second);
+            if (!bonds.TryGetValue(pair, out var bond)) return 0;
+            return first == pair.first ? bond.forward : bond.reverse;
+        }
+
+        public AffinityCause LastChange(string observer, string other)
+        {
+            var pair = Pair(observer, other);
+            if (!bonds.TryGetValue(pair, out var bond)) return AffinityCause.None;
+            return observer == pair.first ? bond.forwardCause : bond.reverseCause;
+        }
 
         public bool TryReadPartnership(string resident, out string partner, out PartnershipStage stage)
         {
@@ -53,7 +84,7 @@ namespace DungeonStory.World.Relationships
 
         public void CreditHospitality(string visitor, string staff, int gain = 1)
         {
-            Credit(visitor, staff, gain, null, false);
+            Credit(visitor, staff, gain, null, false, AffinityCause.Hospitality);
             var key = Pair(visitor, staff);
             hospitalityMeetings.TryGetValue(key, out int count);
             hospitalityMeetings[key] = count < int.MaxValue ? count + 1 : count;
@@ -66,27 +97,26 @@ namespace DungeonStory.World.Relationships
             return (count, personalContacts.Contains(key));
         }
 
+        public void CreditComfort(string recipient, string helper, int gain) =>
+            Credit(recipient, helper, gain, null, false, AffinityCause.Comfort);
+
         // A single completed meeting can advance at most one milestone.
         public RelationshipMilestone CompleteSharedActivity(string first, string second, int gain, PartnershipRules rules, bool mutuallyInterested) =>
-            Credit(first, second, gain, rules ?? throw new ArgumentNullException(nameof(rules)), mutuallyInterested);
+            Credit(first, second, gain, rules ?? throw new ArgumentNullException(nameof(rules)), mutuallyInterested, AffinityCause.SharedPlay);
 
-        private RelationshipMilestone Credit(string first, string second, int gain, PartnershipRules rules, bool mutuallyInterested)
+        private RelationshipMilestone Credit(string first, string second, int gain, PartnershipRules rules, bool mutuallyInterested, AffinityCause cause)
         {
             if (string.IsNullOrEmpty(first) || string.IsNullOrEmpty(second) || first == second || gain < 0)
                 throw new ArgumentException("Expected two distinct characters and non-negative affinity.");
             var key = Pair(first, second);
-            if (rules != null) personalContacts.Add(key);
-            if (gain == 0)
-            {
-                bonds.TryAdd(key, default);
-                return RelationshipMilestone.None;
-            }
+            if (cause != AffinityCause.Hospitality) personalContacts.Add(key);
             bonds.TryGetValue(key, out var bond);
-            int score = (int)Math.Min(int.MaxValue, (long)bond.score + gain);
+            bond.Adjust(first == key.first, gain, cause);
+            if (cause == AffinityCause.SharedPlay) bond.Adjust(second == key.first, gain, cause);
             var milestone = RelationshipMilestone.None;
-            if (rules != null && (bond.stage == PartnershipStage.Married || mutuallyInterested) && (bond.stage != PartnershipStage.None ||
+            if (gain > 0 && rules != null && (bond.stage == PartnershipStage.Married || mutuallyInterested) && (bond.stage != PartnershipStage.None ||
                 (!partners.ContainsKey(first) && !partners.ContainsKey(second))))
-                milestone = rules.AfterMeeting(bond.stage, score);
+                milestone = rules.AfterMeeting(bond.stage, Math.Min(bond.forward, bond.reverse));
             if (milestone == RelationshipMilestone.Dating)
             {
                 partners.Add(first, second);
@@ -96,7 +126,8 @@ namespace DungeonStory.World.Relationships
             else if (milestone == RelationshipMilestone.Married) bond.stage = PartnershipStage.Married;
             else if (milestone == RelationshipMilestone.HouseholdFormed && !Households.TryForm(first, second))
                 milestone = RelationshipMilestone.None;
-            bonds[key] = (score, bond.stage, bond.nights, bond.affair);
+            bonds[key] = bond;
+            Revision++;
             return milestone;
         }
 
@@ -110,6 +141,7 @@ namespace DungeonStory.World.Relationships
             {
                 var key = Pair(visitor, contact);
                 bonds.Remove(key);
+                Revision++;
                 hospitalityMeetings.Remove(key);
                 personalContacts.Remove(key);
             }
@@ -149,34 +181,44 @@ namespace DungeonStory.World.Relationships
             if (bond.nights < int.MaxValue) bond.nights++;
             bond.affair |= beginAffair;
             bonds[pair] = bond;
+            Revision++;
         }
 
-        public void RecordRomanticSetback(string first, string second, int loss)
+        public void RecordRomanticSetback(string first, string second, int loss, AffinityCause cause = AffinityCause.Rejection)
         {
             if (loss < 0) throw new ArgumentOutOfRangeException(nameof(loss));
             var pair = Pair(first, second);
             if (!bonds.TryGetValue(pair, out var bond)) return;
-            bond.score = Math.Max(0, bond.score - loss);
+            if (cause is not (AffinityCause.Rejection or AffinityCause.Witness))
+                throw new ArgumentOutOfRangeException(nameof(cause));
+            bond.Adjust(first == pair.first, -loss, cause);
             bonds[pair] = bond;
+            Revision++;
         }
 
         public int Count => bonds.Count;
 
-        public void VisitBonds(Action<string, string, int, PartnershipStage, int, bool> visit)
+        public void VisitBonds(Action<string, string, int, int, PartnershipStage, int, bool> visit)
         {
             foreach (var entry in bonds)
-                visit(entry.Key.first, entry.Key.second, entry.Value.score, entry.Value.stage, entry.Value.nights, entry.Value.affair);
+                visit(entry.Key.first, entry.Key.second, entry.Value.forward, entry.Value.reverse, entry.Value.stage, entry.Value.nights, entry.Value.affair);
         }
 
-        public void RestoreBond(string first, string second, int score, PartnershipStage stage, int nights = 0, bool affair = false, int hospitalityCount = -1, bool personal = false)
+        public void RestoreBond(string first, string second, int score, PartnershipStage stage, int nights = 0, bool affair = false, int hospitalityCount = -1, bool personal = false,
+            int? reverseAffinity = null, AffinityCause forwardCause = AffinityCause.None, AffinityCause reverseCause = AffinityCause.None)
         {
             if (string.IsNullOrEmpty(first) || string.IsNullOrEmpty(second) || string.CompareOrdinal(first, second) >= 0 ||
-                score < 0 || hospitalityCount < -1 || stage < PartnershipStage.None || stage > PartnershipStage.Married ||
+                (!reverseAffinity.HasValue && (score < 0 || forwardCause != AffinityCause.None || reverseCause != AffinityCause.None)) ||
+                forwardCause < AffinityCause.None || forwardCause > AffinityCause.Witness ||
+                reverseCause < AffinityCause.None || reverseCause > AffinityCause.Witness ||
+                hospitalityCount < -1 || stage < PartnershipStage.None || stage > PartnershipStage.Married ||
                 (stage != PartnershipStage.None && (partners.ContainsKey(first) || partners.ContainsKey(second))) ||
                 nights < 0 || (affair && (nights == 0 || stage != PartnershipStage.None)) ||
-                !bonds.TryAdd((first, second), (score, stage, nights, affair)))
+                !bonds.TryAdd((first, second), new Bond { forward = score, reverse = reverseAffinity ?? score,
+                    forwardCause = forwardCause, reverseCause = reverseCause, stage = stage, nights = nights, affair = affair }))
                 throw new ArgumentException("Invalid or conflicting saved relationship.");
             var key = Pair(first, second);
+            Revision++;
             if (hospitalityCount >= 0) hospitalityMeetings.Add(key, hospitalityCount);
             // Older saves do not distinguish hospitality from personal history.
             if (personal || hospitalityCount < 0) personalContacts.Add(key);

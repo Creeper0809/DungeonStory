@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
   recipeKey: red-cloth
   seconds: 2
+  workSpeed: {fileID: 11400000, guid: 737629a3b1ea91046804f5164c5129dc, type: 2}
+  requiresWaterBank: 0
   inputs:
   - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
     units: 2
@@ -21,4 +23,11 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 8316f5c6a5a180540a753a9fc2620e52, type: 2}
     units: 1
   fluid: {fileID: 0}
+  capturedPollutionMass: 0
+  treatedQuality: {fileID: 0}
+  purificationUnitsPerSecond: 0
+  capturedPollutionCapacity: 0
   fluidUnits: 0
+  fluidInputs: []
+  fluidOutputs: []
+  representativeProduct: {fileID: 0}

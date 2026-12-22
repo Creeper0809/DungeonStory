@@ -8,7 +8,7 @@ namespace DungeonStory.World.Industry
 {
     // A worker keeps this handle for the commissioned instance that accepted its delivery.
     [DungeonStory.World.Loading.PrepareOnWorldLoad(nameof(Remaining))]
-    public sealed class RestockDemand : IWorkDeliveryDestination, IFilteredProductDestination
+    public sealed class RestockDemand : IWorkDeliveryDestination, IFilteredProductDestination, IPreferredPickup
     {
         private readonly FacilityNode node;
         private readonly FacilityRestocking owner;
@@ -27,6 +27,9 @@ namespace DungeonStory.World.Industry
             return !handles && item.Condition > 0;
         }
         public int KeepInStock => Use == StockUse.Disposal ? DefaultTarget : node.StockTarget(Item);
+        // Available stock already excludes the units physically held by installed attachments.
+        internal int RetainedAvailable => Math.Max(0, KeepInStock - node.InstalledUnits(Item));
+        string IPreferredPickup.SourceId => Use == StockUse.Usable ? node.PreferredPickup(Item) : null;
         internal int Reserved => replenishment.ReservedFor(this);
         internal bool Listed { get; set; }
         internal bool Live { get; private set; } = true;
@@ -146,7 +149,7 @@ namespace DungeonStory.World.Industry
         DeliveryWorkOffer? IReplenishmentWork.FindOffer(string id, string item, StockUse use) =>
             TryGet(id, item, out var demand, use) ? demand.WorkOffer : (DeliveryWorkOffer?)null;
         int IReplenishmentWork.RetainedStock(string id, string item) =>
-            TryGet(id, item, out var demand) ? demand.KeepInStock : 0;
+            TryGet(id, item, out var demand) ? demand.RetainedAvailable : 0;
 
         public bool TryGet(string facilityId, string item, out RestockDemand demand, StockUse use = StockUse.Usable)
         {

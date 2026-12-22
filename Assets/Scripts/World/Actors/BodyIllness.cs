@@ -14,6 +14,7 @@ namespace DungeonStory.World.Residents
         internal readonly bool Local;
         internal readonly bool Contact;
         internal readonly bool Condition;
+        internal readonly bool Chronic;
         internal readonly float? BreathingHeight;
         internal bool Environmental => Gas != null || BreathingHeight.HasValue;
         internal readonly int Column;
@@ -54,20 +55,22 @@ namespace DungeonStory.World.Residents
                 recoveryPerformance, false, -1, contact: true);
 
         public static WoundIllnessRule FromCondition(string id, string label, string affectedCapacity,
-            double recoveryWork, double capacityFactor, string recoveryPerformance = null) =>
+            double recoveryWork, double capacityFactor, string recoveryPerformance = null, bool chronic = false, bool local = false) =>
             new(id, label, affectedCapacity, null, 1, 0, recoveryWork, capacityFactor,
-                recoveryPerformance, false, -1, condition: true);
+                recoveryPerformance, local, -1, condition: true, chronic: chronic);
 
         private WoundIllnessRule(string id, string label, string capacity, string gas, double threshold, double incubation,
-            double recovery, double factor, string recoveryFormula, bool local, int column, float? breathingHeight = null, string ingestedItem = null, double ingestionProbability = 0, bool contact = false, bool condition = false)
+            double recovery, double factor, string recoveryFormula, bool local, int column, float? breathingHeight = null, string ingestedItem = null, double ingestionProbability = 0, bool contact = false, bool condition = false, bool chronic = false)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(label) || string.IsNullOrWhiteSpace(capacity) ||
                 !double.IsFinite(threshold) || threshold <= 0 || (gas == null && !breathingHeight.HasValue && threshold > 1) ||
                 !double.IsFinite(incubation) || incubation < 0 || !double.IsFinite(recovery) || recovery <= 0 ||
+                (chronic && (!condition || recoveryFormula != null)) || (condition && local && !chronic) ||
                 !(factor >= 0 && factor < 1)) throw new ArgumentException("Invalid illness definition: " + id);
             Id = id; Label = label; Capacity = capacity; Gas = gas; Threshold = threshold; Incubation = incubation;
             Contact = contact;
             Condition = condition;
+            Chronic = chronic;
             Recovery = recovery; Factor = factor; RecoveryFormula = recoveryFormula; Local = local; Column = column; BreathingHeight = breathingHeight; IngestedItem = ingestedItem; IngestionProbability = ingestionProbability;
         }
 
@@ -82,7 +85,7 @@ namespace DungeonStory.World.Residents
                 int column = plan.FindCapacity(r?.Capacity);
                 if (column < 0 || !seen.Add(r.Id)) throw new ArgumentException("Invalid or repeated illness on " + plan.Id);
                 result[i] = new WoundIllnessRule(r.Id, r.Label, r.Capacity, r.Gas, r.Threshold, r.Incubation,
-                    r.Recovery, r.Factor, r.RecoveryFormula, r.Local, column, r.BreathingHeight, r.IngestedItem, r.IngestionProbability, r.Contact, r.Condition);
+                    r.Recovery, r.Factor, r.RecoveryFormula, r.Local, column, r.BreathingHeight, r.IngestedItem, r.IngestionProbability, r.Contact, r.Condition, r.Chronic);
             }
             return result;
         }
@@ -93,10 +96,15 @@ namespace DungeonStory.World.Residents
         public string Id { get; }
         public string Label { get; }
         public string SourceSlot { get; }
+        private readonly ReadOnlyMemory<string> symptomSlots;
+        public ReadOnlySpan<string> SymptomSlots => symptomSlots.Span;
         public bool Active { get; }
         public double Progress { get; }
-        internal IllnessView(string id, string label, string sourceSlot, bool active, double progress)
-        { Id = id; Label = label; SourceSlot = sourceSlot; Active = active; Progress = progress; }
+        internal IllnessView(string id, string label, string sourceSlot, bool active, double progress, ReadOnlyMemory<string> symptomSlots)
+        {
+            Id = id; Label = label; SourceSlot = sourceSlot; Active = active; Progress = progress;
+            this.symptomSlots = symptomSlots;
+        }
     }
 
     [Serializable] public sealed class SavedIllness
@@ -118,11 +126,43 @@ namespace DungeonStory.World.Residents
         }
         private List<Illness> illnesses;
         internal int IllnessCount => illnesses?.Count ?? 0;
+        internal bool HasIllnessWork
+        {
+            get
+            {
+                if (illnesses != null)
+                    foreach (var state in illnesses)
+                        if (!state.Rule.Chronic) return true;
+                return false;
+            }
+        }
+
+        private bool ValidChronicTarget(WoundIllnessRule rule, int slot, string slotId)
+        {
+            if (!rule.Local) return string.IsNullOrEmpty(slotId);
+            if (slot < 0 || Health(slot) < 0 || MechanicalReplacement(slot) || Plan.Weight(slot, rule.Column) <= 0) return false;
+            if (illnesses != null)
+                foreach (var existing in illnesses)
+                    if (existing.Rule.Chronic && existing.Slot == slot) return false;
+            return true;
+        }
+
+        internal bool TryStartChronicIllness(string illnessId, string slotId)
+        {
+            var rule = Plan.Illness(illnessId);
+            int slot = Plan.FindSlot(slotId);
+            if (rule?.Chronic != true || HasActiveIllness(illnessId) || !ValidChronicTarget(rule, slot, slotId)) return false;
+            var state = new Illness { Rule = rule, Slot = slot };
+            (illnesses ??= new()).Add(state);
+            Activate(state, null);
+            return true;
+        }
 
         internal IllnessView ReadIllness(int i)
         {
             var state = illnesses[i];
-            return new IllnessView(state.Rule.Id, state.Rule.Label, state.Slot < 0 ? null : Plan.SlotId(state.Slot), state.Active, state.Progress);
+            return new IllnessView(state.Rule.Id, state.Rule.Label, state.Slot < 0 ? null : Plan.SlotId(state.Slot),
+                state.Active, state.Progress, Plan.SymptomSlots(state.Rule.Id, state.Slot));
         }
 
         private Illness Match(WoundIllnessRule rule, int slot)
@@ -218,6 +258,7 @@ namespace DungeonStory.World.Residents
             {
                 var state = illnesses[i];
                 var rule = state.Rule;
+                if (rule.Chronic) continue;
                 if (state.Maintained) { state.Maintained = false; continue; }
                 double elapsed = seconds;
                 if (!rule.Environmental && !state.Active)
@@ -278,7 +319,9 @@ namespace DungeonStory.World.Residents
                 int slot = Plan.FindSlot(row?.slot);
                 if (rule == null || !double.IsFinite(row.progress) || row.progress < 0 || Match(rule, slot) != null)
                     throw new ArgumentException("Invalid saved illness: " + row?.id);
-                bool valid = rule.IngestedItem != null || rule.Contact || rule.Condition
+                bool valid = rule.Chronic
+                    ? row.active && row.progress == 0 && !HasActiveIllness(rule.Id) && ValidChronicTarget(rule, slot, row.slot)
+                    : rule.IngestedItem != null || rule.Contact || rule.Condition
                     ? string.IsNullOrEmpty(row.slot) && (row.active ? row.progress < rule.Recovery : row.progress <= rule.Incubation)
                     : !rule.Environmental
                     ? slot >= 0 && (!rule.Local || Health(slot) >= 0 && Plan.Weight(slot, rule.Column) > 0) &&

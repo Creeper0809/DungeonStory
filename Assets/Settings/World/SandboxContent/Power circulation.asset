@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Power circulation
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:power-circulation
+  displayName: "\uD608\uC561 \uC21C\uD658"

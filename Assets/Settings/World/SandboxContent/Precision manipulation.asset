@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Precision manipulation
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:precision-manipulation
+  displayName: "\uC815\uBC00 \uC870\uC791"

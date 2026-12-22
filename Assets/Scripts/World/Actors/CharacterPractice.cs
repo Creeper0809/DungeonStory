@@ -15,6 +15,47 @@ namespace DungeonStory.World.Residents
         public SavedWorkProficiency[] proficiencies;
     }
 
+    public enum ProficiencyTier { Novice, Apprentice, Skilled, Expert, Master }
+
+    // Read-only scale over the existing practice curve. Rates and saves still use the original XP.
+    public readonly struct ProficiencyProgress
+    {
+        public const int MaximumLevel = 20;
+        public int Level { get; }
+        public ProficiencyTier Tier { get; }
+        public double? NextLevelExperience { get; }
+
+        private static readonly (double xp, int level, ProficiencyTier tier)[] Milestones =
+        {
+            (CharacterPractice.Novice, 0, ProficiencyTier.Novice),
+            (CharacterPractice.Apprentice, 5, ProficiencyTier.Apprentice),
+            (CharacterPractice.Skilled, 10, ProficiencyTier.Skilled),
+            (CharacterPractice.Expert, 15, ProficiencyTier.Expert),
+            (CharacterPractice.Master, 19, ProficiencyTier.Master),
+            (CharacterPractice.Maximum, MaximumLevel, ProficiencyTier.Master)
+        };
+
+        public ProficiencyProgress(double experience)
+        {
+            if (!double.IsFinite(experience) || experience < CharacterPractice.Novice || experience > CharacterPractice.Maximum)
+                throw new ArgumentOutOfRangeException(nameof(experience));
+            for (int i = 1; i < Milestones.Length; i++)
+            {
+                var end = Milestones[i];
+                if (experience >= end.xp) continue;
+                var start = Milestones[i - 1];
+                double cost = (end.xp - start.xp) / (end.level - start.level);
+                Level = start.level + (int)((experience - start.xp) / cost);
+                Tier = start.tier;
+                NextLevelExperience = start.xp + (Level + 1 - start.level) * cost;
+                return;
+            }
+            Level = MaximumLevel;
+            Tier = ProficiencyTier.Master;
+            NextLevelExperience = null;
+        }
+    }
+
     // Allocated only after this character earns experience, retained across jobs and visits.
     internal sealed class CharacterPractice
     {

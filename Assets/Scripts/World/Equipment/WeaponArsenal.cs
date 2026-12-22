@@ -54,6 +54,7 @@ namespace DungeonStory.World.Equipment
         private readonly Dictionary<string, Use> uses = new(StringComparer.Ordinal);
         private readonly Queue<WeaponOutcome> outcomes = new();
         private IWeaponWorld world;
+        private IAttackPractice practice;
         private long generation, sequence;
         internal WeaponArsenal(ItemInstances items, Func<string, WornWeapon> worn, Func<string, WeaponSpec> definition, Predicate<string> canCommand,
             Func<WeaponEngagement,double,bool> prepareWeapon, Action<string> cancelSwitch, Action<double> advanceHandling,
@@ -80,7 +81,14 @@ namespace DungeonStory.World.Equipment
             if(actor==null || !double.IsFinite(distance) || distance<0)return false;
             definition=engagementWeapon(actor,distance);return definition!=null;
         }
-        internal void Bind(IWeaponWorld value) { if (value == null || world != null) throw new InvalidOperationException("Weapon world already bound."); world = value; }
+        internal void Bind(IWeaponWorld value)
+        {
+            if (value == null || world != null) throw new InvalidOperationException("Weapon world already bound.");
+            world = value;
+            practice = value as IAttackPractice;
+        }
+        private double AttackInterval(string actor, in WeaponVerb verb) =>
+            practice?.AttackInterval(actor, verb.Kind, verb.Seconds) ?? verb.Seconds;
         public bool TryReadWeapon(string actor, out WeaponUseView view)
         {
             view = default; var weapon = worn(actor); if (weapon.Spec == null) return false;
@@ -195,7 +203,11 @@ namespace DungeonStory.World.Equipment
             if (!u.Engaged)
             {
                 u.Engaged = true;
-                if(!u.HasStarted){u.HasStarted=true;u.Cooldown=Math.Max(0,verb.Seconds-seconds*attacker.AttackSpeed);}
+                if (!u.HasStarted)
+                {
+                    u.HasStarted = true;
+                    u.Cooldown = Math.Max(0, AttackInterval(u.Actor, in verb) - seconds * attacker.AttackSpeed);
+                }
             }
             if (u.Reload != null || u.Cooldown > 0) return;
             if (verb.Kind == WeaponAttackKind.Projectile && u.Loaded == 0)
@@ -214,7 +226,8 @@ namespace DungeonStory.World.Equipment
             bool powered = (spec.Traits & WeaponTraits.Powered) != 0;
             double power = powered ? u.Power > 0 ? tuning.PoweredMultiplier : tuning.DepletedMultiplier : 1;
             if (powered && u.Power > 0) u.Power = Math.Max(0, u.Power - tuning.PowerCost);
-            u.Cooldown = verb.Seconds;
+            double interval = AttackInterval(u.Actor, in verb);
+            u.Cooldown = interval;
             var band = range.Band;
             double chance = verb.Kind == WeaponAttackKind.Melee
                 ? WeaponRules.MeleeHit(attacker.Melee, attacker.Dexterity, defender.Evasion, defender.Dexterity, range.Accuracy) * attacker.MeleeAccuracy
@@ -254,6 +267,8 @@ namespace DungeonStory.World.Equipment
             var discharge = new WeaponGasExposure(spec.DischargeGas, spec.SmokeExposure);
             var ammunitionDischarge = ammunition != null && (ammunition.Effects & AmmunitionEffects.SmokeScreen) != 0
                 ? new WeaponGasExposure(ammunition.AirborneGas, ammunition.AirborneExposure) : default;
+            if (kind != WeaponOutcomeKind.Misfire)
+                practice?.CreditAttack(context.Attacker, verb.Kind, interval / attacker.AttackSpeed);
             Publish(u, kind, context, harm, verb.ProjectileSpeed, discharge, kind.ToString(), ammunitionDischarge, support ? null : spec.ImpactTag, support ? null : ammunition?.ImpactTag);
         }
         private void Unavailable(Use u, string reason)

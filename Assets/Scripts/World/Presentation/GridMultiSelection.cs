@@ -143,7 +143,7 @@ namespace DungeonStory.World.Presentation
                 var (label, icon) = GridWorkOrderGroups.Command(key);
                 AddTile(key, label, icon);
             }
-            AddTile("dress", "손질", "meat");
+            AddTile("dress", "도축", "meat");
             AddTile("draft", "징집", "draft");
             AddTile("release", "징집 해제", "draft");
             Clear();
@@ -152,6 +152,7 @@ namespace DungeonStory.World.Presentation
         private void AddTile(string key, string label, string icon)
         {
             var tile = new ActionTile(key, label, icon, () => Issue(key));
+            if (key == "dress") tile.Button.tooltip = "요리와 의학 숙련도에 따라 사체를 손질합니다.";
             actions.Add(key, tile);
             tiles.Add(tile.Button);
         }

@@ -56,6 +56,7 @@ namespace DungeonStory.World.Residents
 
         private void RefreshSlot(int slot)
         {
+            if (slot == Plan.GestationSlot) CheckGestationSupport();
             if (!IsDamagedTissue(slot)) ClearDressing(slot);
             if (!SupportsSplint(slot)) ClearSplint(slot);
             CapacityRevision++;

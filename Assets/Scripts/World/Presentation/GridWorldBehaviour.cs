@@ -44,12 +44,13 @@ namespace DungeonStory.World.Presentation
 
         internal bool DemoModalOpen { get; set; }
         internal bool UpgradePromptOpen { get; set; }
-        internal bool GameplayBlocked => DemoModalOpen || UpgradePromptOpen || World?.DemoEnded == true;
+        internal bool InspectionDetailsOpen { get; set; }
+        internal bool GameplayBlocked => DemoModalOpen || UpgradePromptOpen || InspectionDetailsOpen || World?.DemoEnded == true;
 
         public void SetSimulationSpeed(float speed)
         {
             if (float.IsNaN(speed) || float.IsInfinity(speed) || speed < 0) throw new ArgumentOutOfRangeException(nameof(speed));
-            if (UpgradePromptOpen) return;
+            if (UpgradePromptOpen || InspectionDetailsOpen) return;
             SelectedSpeed = World?.DemoEnded == true ? 0 : speed;
         }
         public void SetEnvironmentInputs(EnvironmentStepInputs inputs)

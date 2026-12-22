@@ -176,6 +176,28 @@ namespace DungeonStory.World.Construction
             long costLimit = long.MaxValue)
         {
             var options = new SupplyRoutes(worker, endpoint, area, item, costLimit);
+            if (endpoint is IPreferredPickup preferred && preferred.SourceId is string origin)
+            {
+                var supplies = worker.Crew.System.Supplies;
+                for (int i = 0; i < supplies.Count; i++)
+                {
+                    if (supplies[i].Id != origin) continue;
+                    units = System.Math.Min(limit, options.Available(i));
+                    if (units > 0)
+                    {
+                        if (options.TryRoute(i, units, out route, out _))
+                        {
+                            source = supplies[i];
+                            return true;
+                        }
+                        // Defer until this source is reachable instead of spending a spare elsewhere.
+                        source = null;
+                        units = 0;
+                        return false;
+                    }
+                    break;
+                }
+            }
             var order = endpoint.IsResupply ? HaulRouteOrder.LowestCostPerUnit : HaulRouteOrder.FirstReachable;
             int index = HaulPlanner.SelectRoute(options, limit, order, out route, out units);
             source = index >= 0 ? options.Source(index) : null;

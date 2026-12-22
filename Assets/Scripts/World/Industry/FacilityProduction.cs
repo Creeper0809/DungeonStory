@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using DungeonStory.World.Inventory;
 using DungeonStory.World.Persistence;
@@ -199,6 +199,19 @@ namespace DungeonStory.World.Industry
         // An incoming replacement has not taken possession of the batch yet.
         internal string AssignedProduct(string resident) =>
             resident != null && Worker == resident && !Servicing ? (automatic?.Recipe ?? orders.CurrentRecipe)?.Product : null;
+        internal bool TryReadCurrentRecipe(string resident, out string formula, out string product)
+        {
+            formula = product = null;
+            if (resident == null || Worker != resident || !present || Servicing || PreparingIntake || !HasBatch)
+                return false;
+            var recipe = Recipe;
+            if (recipe == null || string.IsNullOrEmpty(recipe.WorkSpeedFormula) || string.IsNullOrEmpty(recipe.Product))
+                return false;
+            formula = recipe.WorkSpeedFormula;
+            product = recipe.Product;
+            return true;
+        }
+
         private bool HasInputs
         {
             get
@@ -479,13 +492,19 @@ namespace DungeonStory.World.Industry
             return false;
         }
 
+        private double WorkRate(FacilityRecipe recipe) => Worker != null && recipe.WorkSpeedFormula != null
+            ? node.ProductionRate(Worker, recipe.WorkSpeedFormula) : 1;
+
         internal double PrepareExtraction(double poweredSeconds)
         {
             Reconcile();
             if(poweredSeconds<=0 || node.Definition.RequiresProductionResident&&!present || !Select() || !HasBatch&&!StartBatch())return 0;
-            // The active batch already owns output space; later batches use the same existing queue.
-            double available=(1-Progress+Recipe.PossibleBatches(stock))*Recipe.Seconds;
-            return Math.Min(poweredSeconds,available)*Recipe.UnitsPerBatch/Recipe.Seconds;
+            var recipe = Recipe;
+            // A speed-adjusted staffed batch releases its worker before another cycle can start.
+            bool staffedRate = Worker != null && recipe.WorkSpeedFormula != null;
+            double batches = 1 - Progress + (staffedRate ? 0 : recipe.PossibleBatches(stock));
+            double work = Math.Min(poweredSeconds * WorkRate(recipe), batches * recipe.Seconds);
+            return work * recipe.UnitsPerBatch / recipe.Seconds;
         }
         internal double Advance(double poweredSeconds,double resourceUnits=double.PositiveInfinity)
         {
@@ -514,13 +533,19 @@ namespace DungeonStory.World.Industry
             {
                 if (!HasBatch && !StartBatch()) break;
                 var recipe = Recipe;
-                double used = Math.Min(Math.Min(remaining, (1 - Progress) * recipe.Seconds),resourceUnits*recipe.Seconds/recipe.UnitsPerBatch);
-                if(!double.IsPositiveInfinity(resourceUnits))resourceUnits=Math.Max(0,resourceUnits-used*recipe.UnitsPerBatch/recipe.Seconds);
-                remaining -= used;
-                double next = Progress + used / recipe.Seconds;
-                if (next < 1 - 1e-12)
+                double rate = WorkRate(recipe);
+                if (rate == 0) break;
+                // Progress and practice use recipe work. Power and emissions use elapsed operating time.
+                double work = Math.Min(Math.Min(remaining * rate, (1 - Progress) * recipe.Seconds),
+                    resourceUnits * recipe.Seconds / recipe.UnitsPerBatch);
+                if (!double.IsPositiveInfinity(resourceUnits))
+                    resourceUnits = Math.Max(0, resourceUnits - work * recipe.UnitsPerBatch / recipe.Seconds);
+                remaining = Math.Max(0, remaining - work / rate);
+                bool trained = Worker != null && recipe.WorkSpeedFormula != null && work > 0;
+                if (Progress + work / recipe.Seconds < 1 - 1e-12)
                 {
-                    AddWork(used / recipe.Seconds);
+                    AddWork(work / recipe.Seconds);
+                    if (trained) node.CreditProduction(Worker, recipe.WorkSpeedFormula, work);
                     break;
                 }
 
@@ -537,6 +562,7 @@ namespace DungeonStory.World.Industry
                 present = false;
                 if (producer != null)
                 {
+                    if (trained) node.CreditProduction(producer, recipe.WorkSpeedFormula, work);
                     node.HandledProcessingInputs(producer, recipe.Inputs);
                 }
                 node.FinishedProduction(producer, recipe.Product, recipe.UnitsPerBatch);

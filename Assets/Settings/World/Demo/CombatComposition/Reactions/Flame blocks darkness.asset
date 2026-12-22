@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1afc32dd55e884a41b406b1ad31fe642, type: 3}
+  m_Name: Flame blocks darkness
+  m_EditorClassIdentifier: DungeonStory.World.ContentDefinitions::DungeonStory.World.Content.CombatReactionSO
+  id: combat-reaction:flame-blocks-darkness
+  eventKind: 0
+  eventTag: {fileID: 11400000, guid: 3d06bfa27e9ac97409dd99c4f8749f95, type: 2}
+  priority: 105
+  conditions:
+  - {fileID: 11400000, guid: 1cee7934aa6dd80459dfe9e23ac5e115, type: 2}
+  costs:
+  - status: {fileID: 11400000, guid: dbb1df664507ae647a453f5c6c8baaaa, type: 2}
+    amount: 0.5
+    consumeAll: 0
+  environmentCosts: []
+  effects: []
+  radius: 0
+  maximumTargets: 1
+  hostileOnly: 1
+  stopsEvent: 1
+  skipUnavailableAreaTargets: 0
+  visualCue: 0

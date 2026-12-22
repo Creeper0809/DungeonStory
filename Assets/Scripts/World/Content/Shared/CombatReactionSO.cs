@@ -17,14 +17,18 @@ namespace DungeonStory.World.Content
         [SerializeField] private double radius;
         [SerializeField] private int maximumTargets=1;
         [SerializeField] private bool hostileOnly=true;
+        [SerializeField] private bool stopsEvent;
+        [SerializeField] private bool skipUnavailableAreaTargets;
+        [SerializeField] private CombatReactionVisualCue visualCue;
         [Serializable] private struct Cost
         {
             [SerializeField] private CombatStatusSO status;
             [SerializeField] private double amount;
+            [SerializeField] private bool consumeAll;
             internal CombatStatusCost Compile(Func<CombatStatusSO,string> resolve)
             {
                 if(status==null)throw new ArgumentException("Missing reaction cost status.");
-                return new CombatStatusCost(resolve(status),amount);
+                return new CombatStatusCost(resolve(status),amount,consumeAll);
             }
         }
         [Serializable] private struct EnvironmentCost
@@ -58,7 +62,8 @@ namespace DungeonStory.World.Content
                 compiledEffects[i]=effects[i].Compile(resolveStatus,resolveTag,resolveChannel);
             }
             return new CombatReactionDefinition(WorldContentKey.Require(id,name),eventKind,eventTag==null?null:resolveTag(eventTag),priority,
-                compiledConditions,compiledCosts,compiledEffects,radius,maximumTargets,hostileOnly,compiledEnvironment);
+                compiledConditions,compiledCosts,compiledEffects,radius,maximumTargets,hostileOnly,compiledEnvironment,
+                stopsEvent,skipUnavailableAreaTargets,visualCue);
         }
     }
 }

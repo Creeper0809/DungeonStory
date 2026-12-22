@@ -94,8 +94,8 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 #body-inspector, #selection-details { margin-top: 6px; }
 #body-health-view { margin-bottom: 5px; }
 #health-body-row { flex-direction: row; }
-#health-figure { width: 166px; height: 180px; flex-shrink: 0; background-color: rgb(27, 31, 31); }
-#health-selection { position: absolute; left: 0; top: 0; width: 166px; height: 180px; }
+#health-figure { flex-shrink: 0; background-color: rgb(27, 31, 31); }
+#health-selection { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 #health-parts { flex-grow: 1; flex-shrink: 1; min-width: 80px; height: 180px; margin-left: 6px; }
 #health-parts > .unity-scroll-view__content-and-vertical-scroll-container { flex-direction: row; flex-grow: 1; flex-shrink: 1; min-height: 0; }
 #health-parts .unity-scroll-view__content-viewport { flex-grow: 1; min-height: 0; min-width: 0; overflow: hidden; }
@@ -112,7 +112,6 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 #health-parts .health-part-procedure { white-space: normal; color: rgb(190, 195, 185); font-size: 11px; }
 .health-part-value { margin-left: 4px; color: rgb(190, 195, 185); }
 .health-swatch { width: 6px; height: 6px; flex-shrink: 0; margin-right: 5px; }
-#health-systemic { white-space: normal; color: rgb(246, 210, 109); font-size: 12px; }
 #selection-details .status { font-size: 12px; color: rgb(180, 197, 200); }
 .industry-active .facility-controls { display: flex; }
 .toolbar > .world-tools { display: none; }
@@ -327,10 +326,7 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 .work-board-layer {
     display: none;
     position: absolute;
-    top: 0; bottom: 0; left: 0; right: 0;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(8, 15, 21, 0.72);
+    bottom: 100%; left: 0; right: 0;
 }
 .work-board-layer.is-open { display: flex; }
 .campaign-layer {
@@ -393,11 +389,7 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 .campaign-layer.compact .campaign-header Label { margin-left: 5px; }
 .campaign-layer.compact .campaign-title { font-size: 15px; }
 .work-board {
-    width: 94%;
-    max-width: 810px;
-    height: 86%;
-    max-height: 590px;
-    padding: 18px 20px;
+    padding: 5px 7px 6px;
     border-width: 1px;
     border-color: rgb(70, 95, 106);
     border-top-width: 3px;
@@ -412,24 +404,16 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
     border-radius: 3px;
     -unity-text-align: middle-center;
 }
-.work-titlebar { margin-bottom: 14px; }
-.work-title { font-size: 24px; color: rgb(247, 249, 242); }
-.work-count { flex-grow: 1; margin-left: 12px; color: rgb(151, 214, 200); }
-.work-searchbar { margin-bottom: 12px; }
-#work-search {
-    width: 150px; margin-left: 8px; margin-right: 8px;
-    padding: 4px 7px; background-color: rgb(12, 23, 32);
-    border-width: 1px; border-color: rgb(91, 115, 127); color: rgb(238, 246, 245);
-}
-.work-guide { flex-grow: 1; -unity-text-align: middle-right; color: rgb(178, 196, 204); font-size: 12px; }
-.work-head {
-    background-color: rgb(47, 65, 77); height: 32px;
-    padding-right: 13px; color: rgb(226, 238, 235);
-}
-.work-check { width: 50px; flex-shrink: 0; align-items: center; -unity-text-align: middle-center; justify-content: center; }
-.work-person { width: 25%; padding-left: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.work-titlebar { height: 32px; margin-bottom: 4px; flex-shrink: 0; }
+.work-board .work-titlebar Button { flex-shrink: 0; height: 28px; margin-right: 4px; padding: 0 12px; }
+.work-count { flex-grow: 1; margin: 0 8px; -unity-text-align: middle-right; font-size: 12px; }
+#work-search { width: 148px; min-width: 82px; flex-shrink: 1; height: 28px; margin: 0; }
+.work-head { height: 28px; flex-shrink: 0; }
+.work-check { width: 36px; margin: 0; flex-shrink: 0; align-items: center; justify-content: center; }
+.work-board #work-select-all { height: 24px; padding: 0; background-image: none; }
+.work-person { width: 12%; padding-left: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .work-column { flex-basis: 0; flex-grow: 1; -unity-text-align: middle-center; }
-#work-board-list { flex-grow: 1; min-height: 0; background-color: rgb(17, 27, 37); }
+#work-board-list { flex-shrink: 0; min-height: 0; background-color: rgb(17, 27, 37); }
 #work-board-list .unity-scroller--vertical { width: 13px; background-color: rgb(26, 41, 51); }
 #work-board-list .unity-scroller--vertical .unity-base-slider__dragger { background-color: rgb(99, 135, 143); min-width: 8px; border-radius: 3px; }
 .work-row { height: 32px; border-bottom-width: 1px; border-bottom-color: rgb(42, 57, 68); }
@@ -446,10 +430,9 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 .work-cell.rank-three { background-color: rgb(45, 54, 67); color: rgb(214, 218, 228); }
 .work-cell.rank-four, .work-cell.rank-off { background-color: rgb(34, 45, 56); color: rgb(166, 180, 193); }
 .work-board .work-cell:hover { border-color: rgb(168, 218, 209); }
-.work-empty { position: absolute; top: 50%; left: 0; right: 0; -unity-text-align: middle-center; }
-.work-footer { margin-top: 12px; }
-.work-selected { flex-grow: 1; color: rgb(166, 226, 208); }
-#work-bulk-kind, #work-bulk-priority { width: 104px; padding: 5px 8px; margin-right: 8px; border-width: 1px; border-color: rgb(84, 106, 117); }
+.work-empty { height: 32px; -unity-text-align: middle-center; }
+.work-selected { margin: 0 10px; }
+#work-bulk-kind, #work-bulk-priority, .schedule-control { width: 100px; height: 28px; margin: 0 5px 0 0; }
 #work-apply { background-color: rgb(44, 96, 82); border-color: rgb(96, 161, 139); }
 #work-apply:disabled { opacity: 0.45; }
 
@@ -460,20 +443,9 @@ Button.chosen { background-color: rgb(42, 88, 84); border-color: rgb(125, 198, 1
 #work-board-list .unity-scroller--vertical .unity-base-slider { flex-grow: 1; }
 #work-board-list .unity-base-slider__input, #work-board-list .unity-base-slider__drag-container { flex-grow: 1; }
 
-.work-titlebar, .work-searchbar, .work-head, .work-footer { flex-shrink: 0; }
-.work-titlebar { height: 38px; }
-.work-searchbar, .work-footer { height: 32px; }
-#work-board-list { flex-basis: 0; }
-.work-board .work-titlebar Button, .work-board .work-searchbar Button, .work-board .work-footer Button,
-#work-search, #work-bulk-kind, #work-bulk-priority { height: 30px; }
-
-.work-board .work-mode { margin-left: 8px; }
-.work-board .mode-active { background-color: rgb(44, 96, 82); border-color: rgb(96, 161, 139); }
-.schedule-control { display: none; width: 104px; height: 30px; margin-right: 8px; }
+.schedule-control { display: none; }
 .schedule-mode .schedule-control { display: flex; }
 .schedule-mode #work-bulk-kind, .schedule-mode #work-bulk-priority { display: none; }
-.schedule-mode .work-board { max-width: 1120px; }
-.schedule-mode .work-person { width: 20%; }
 .schedule-mode .work-cell { margin: 0 1px; font-size: 11px; }
 .work-cell.slot-anything { background-color: rgb(48, 63, 75); color: rgb(230, 238, 242); }
 .work-cell.slot-work { background-color: rgb(126, 92, 34); color: rgb(255, 239, 188); }
@@ -639,10 +611,7 @@ Button:active, Button.chosen {
 #quest-panel .unity-base-field__input,
 #production-refill-controls .unity-base-field__input,
 #equipment-panel .unity-base-field__input,
-#equipment-policy-panel .unity-base-field__input,
-#work-search,
-#work-bulk-kind,
-#work-bulk-priority {
+#equipment-policy-panel .unity-base-field__input {
     background-image: url("/Assets/Art/UI/SlateBrass/ui_panel_inset.png");
     -unity-slice-scale: 1px;
     background-color: rgba(0, 0, 0, 0);
@@ -687,7 +656,6 @@ Button:active, Button.chosen {
 .campaign-title,
 .campaign-map-title,
 .campaign-subtitle,
-.work-title,
 #equipment-title {
     color: rgb(247, 215, 137);
 }
@@ -770,7 +738,6 @@ Button:active, Button.chosen {
     background-image: url("/Assets/Art/UI/SlateBrass/ui_button_hover.png");
     background-color: rgba(0, 0, 0, 0);
 }
-.work-board-layer { background-color: rgba(16, 15, 18, 0.74); }
 .work-head {
     background-color: rgb(58, 55, 59);
     border-bottom-width: 1px;
@@ -781,7 +748,6 @@ Button:active, Button.chosen {
 .work-row.striped { background-color: rgba(61, 58, 62, 0.38); }
 .work-row.marked { background-color: rgba(163, 128, 72, 0.24); }
 .work-count, .work-selected { color: rgb(227, 173, 96); }
-.work-guide { color: rgb(186, 186, 182); }
 .work-check .unity-toggle__checkmark,
 #cultivation-settings .unity-toggle__checkmark,
 #equipment-policy-panel .unity-toggle__checkmark,

@@ -10,6 +10,8 @@ namespace DungeonStory.World.Content
         [Tooltip("Stable production order key. An empty key uses the first output's item ID for compatibility with existing recipes.")]
         [SerializeField] private string recipeKey;
         [SerializeField, Min(.01f)] private float seconds = 1;
+        [Tooltip("주민이 직접 생산할 때만 작업 속도와 숙련도에 적용합니다. 비워 두면 기본 속도로 진행합니다.")]
+        [SerializeField] private CharacterPerformanceSO workSpeed;
         [Tooltip("물가에 설치하고 주민이 직접 작업합니다. 물이 마르면 생산을 멈춥니다. 같은 시설의 모든 생산법에 동일하게 설정하세요.")]
         [SerializeField] private bool requiresWaterBank;
         [SerializeField] private ItemAmount[] inputs = Array.Empty<ItemAmount>(), outputs = Array.Empty<ItemAmount>();
@@ -78,7 +80,8 @@ namespace DungeonStory.World.Content
                 OrderKey, allowNoInputs, capturedPollutionMass == 0 ? null : new DungeonStory.World.Inventory.FluidTreatment(capturedPollutionMass, treatedQuality ? relations.Quality(treatedQuality) : null, purificationUnitsPerSecond, capturedPollutionCapacity),
                 multiple ? new DungeonStory.World.Inventory.FluidExchange(Array.ConvertAll(fluidInputs, row => row != null ? row.Compile(relations) : throw new ArgumentException("Missing fluid input.")),
                     Array.ConvertAll(fluidOutputs, row => row != null ? row.Compile(relations) : throw new ArgumentException("Missing fluid output."))) : null,
-                representativeProduct ? relations.RegisteredItem(representativeProduct) : null, requiresWaterBank);
+                representativeProduct ? relations.RegisteredItem(representativeProduct) : null, requiresWaterBank,
+                workSpeed ? relations.WorkSpeed(workSpeed) : null);
         }
     }
 }

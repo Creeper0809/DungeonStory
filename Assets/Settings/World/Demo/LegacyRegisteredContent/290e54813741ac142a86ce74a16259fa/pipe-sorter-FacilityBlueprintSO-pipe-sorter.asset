@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: pipe-sorter-FacilityBlueprintSO-pipe-sorter
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: pipe-sorter
-  displayName: 
+  displayName: "\uBC30\uAD00 \uBD84\uB958\uAE30"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

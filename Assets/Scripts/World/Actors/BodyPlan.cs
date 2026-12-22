@@ -8,6 +8,18 @@ namespace DungeonStory.World.Residents
     public sealed class BodyPlan
     {
         internal readonly string Id;
+        private readonly Dictionary<string, BodyPlan> variants;
+        private readonly Dictionary<CharacterSex, BodyPlan> anatomyBySex;
+        private readonly int[][] conceptionGroups;
+        internal int GestationSlot { get; }
+        internal int ConceptionGroupCount => conceptionGroups.Length;
+        internal ReadOnlySpan<int> ConceptionGroup(int index) => conceptionGroups[index];
+
+        internal BodyPlan AnatomyFor(string species, CharacterSex sex)
+        {
+            var plan = species != null && variants != null && variants.TryGetValue(species, out var variant) ? variant : this;
+            return plan.anatomyBySex != null && plan.anatomyBySex.TryGetValue(sex, out var anatomy) ? anatomy : plan;
+        }
         internal double MassKilograms { get; }
         private readonly double femaleShare;
         private readonly BodySexGeneration sexGeneration;
@@ -23,7 +35,7 @@ namespace DungeonStory.World.Residents
         private readonly double[][] weights;
         private readonly double[] splintSupports;
         internal double SplintSupport(int slot) => splintSupports?[slot] ?? 0;
-        private readonly int[][] contributingSlots, affectedCapacities;
+        private readonly int[][] contributingSlots, factorSlots, affectedCapacities;
         private readonly int[] parentFirst;
         private readonly double[] healthyCapacities;
         internal ReadOnlySpan<int> ParentFirst => parentFirst;
@@ -52,6 +64,13 @@ namespace DungeonStory.World.Residents
         internal readonly WoundIllnessRule[] Illnesses;
         private readonly Dictionary<string, WoundIllnessRule> illnessIndex = new(StringComparer.Ordinal);
         internal WoundIllnessRule Illness(string id) => id != null && illnessIndex.TryGetValue(id, out var value) ? value : null;
+        private readonly Dictionary<string, string[]> illnessSites = new(StringComparer.Ordinal);
+
+        // A recorded injury identifies its own site. Other symptoms can span several parts of this anatomy.
+        internal ReadOnlyMemory<string> SymptomSlots(string illness, int source) =>
+            source >= 0 ? new ReadOnlyMemory<string>(slotIds, source, 1) :
+            illnessSites.TryGetValue(illness, out var sites) ? sites : ReadOnlyMemory<string>.Empty;
+
         internal readonly BodyImplantRule[] Implants;
         internal string Biology { get; }
         private readonly Dictionary<int, BodyImplantRule> nativeTissues = new();
@@ -61,6 +80,10 @@ namespace DungeonStory.World.Residents
         internal readonly double MeanMaximum;
         private readonly int[] hitOrder;
         internal ReadOnlySpan<int> HitOrder => hitOrder;
+        private readonly int[] hitRegions;
+        private readonly int[][] regionMembers;
+        internal ReadOnlySpan<int> HitRegions => hitRegions;
+        internal ReadOnlySpan<int> RegionMembers(int region) => regionMembers?[region];
         private readonly BodyAttachmentBinding[] attachments;
         internal ReadOnlySpan<BodyAttachmentBinding> Attachments => attachments;
 
@@ -73,6 +96,7 @@ namespace DungeonStory.World.Residents
         internal double Maximum(int i) => maxHealth[i];
         internal double Weight(int i, int capacity) => weights[i][capacity];
         internal ReadOnlySpan<int> ContributingSlots(int capacity) => contributingSlots[capacity];
+        internal ReadOnlySpan<int> FactorSlots(int capacity) => factorSlots[capacity];
         internal ReadOnlySpan<int> AffectedCapacities(int slot) => affectedCapacities[slot];
         internal int FindSlot(string id) => id != null && slots.TryGetValue(id, out var slot) ? slot : -1;
         internal int FindCapacity(string id) => id != null && capacities.TryGetValue(id, out var capacity) ? capacity : -1;
@@ -83,7 +107,11 @@ namespace DungeonStory.World.Residents
             BodyImplantRule[] implants = null, BodyWoundMendingRule mending = null, BodyPregnancyRule pregnancy = null, double femaleShare = .5,
             BodyAttachmentBinding[] attachments = null, BodyHealthProfile healthProfile = null,
             string biology = null, NativeTissueBinding[] nativeTissues = null, double[] splintSupports = null,
-            BodySexGeneration sexGeneration = BodySexGeneration.FemaleMale, double massKilograms = 60)
+            BodySexGeneration sexGeneration = BodySexGeneration.FemaleMale, double massKilograms = 60,
+            (string illness, string[] slots)[] illnessSites = null,
+            IReadOnlyDictionary<string, BodyPlan> speciesVariants = null,
+            IReadOnlyList<(int slot, int capacity)> outputFactors = null, bool[] sharesParentHitRegion = null,
+            IReadOnlyDictionary<CharacterSex, BodyPlan> sexVariants = null, int[][] conceptionGroups = null, int gestationSlot = -1)
         {
             if (string.IsNullOrWhiteSpace(id) || slotIds == null || slotIds.Length == 0 ||
                 labels?.Length != slotIds.Length || parents?.Length != slotIds.Length ||
@@ -97,6 +125,33 @@ namespace DungeonStory.World.Residents
             if (!double.IsFinite(massKilograms) || massKilograms <= 0) throw new ArgumentOutOfRangeException(nameof(massKilograms));
             MassKilograms = massKilograms;
             Id = id;
+            if (sexVariants?.Count > 0)
+            {
+                anatomyBySex = new Dictionary<CharacterSex, BodyPlan>();
+                foreach (var variant in sexVariants)
+                {
+                    if (!CharacterSexValues.IsKnown(variant.Key) || variant.Value?.Id != id ||
+                        variant.Value.variants != null || variant.Value.anatomyBySex != null)
+                        throw new ArgumentException("Invalid sex-specific anatomy for " + id);
+                    anatomyBySex.Add(variant.Key, variant.Value);
+                }
+            }
+            this.conceptionGroups = conceptionGroups == null ? Array.Empty<int[]>() : Array.ConvertAll(conceptionGroups, group =>
+            {
+                if (group == null || group.Length == 0 || Array.Exists(group, i => (uint)i >= slotIds.Length))
+                    throw new ArgumentException("Missing reproductive organ on " + id);
+                return (int[])group.Clone();
+            });
+            if (speciesVariants?.Count > 0)
+            {
+                variants = new Dictionary<string, BodyPlan>(StringComparer.Ordinal);
+                foreach (var variant in speciesVariants)
+                {
+                    if (string.IsNullOrWhiteSpace(variant.Key) || variant.Value?.Id != id || variant.Value.variants != null)
+                        throw new ArgumentException("Invalid species anatomy for " + id);
+                    variants.Add(variant.Key, variant.Value);
+                }
+            }
             this.burdens = burdens == null ? Array.Empty<BodyBurdenRule>() : (BodyBurdenRule[])burdens.Clone();
             var keys = new HashSet<(int, string)>();
             foreach (var rule in this.burdens)
@@ -153,6 +208,26 @@ namespace DungeonStory.World.Residents
             contributingSlots = new int[CapacityCount][];
             for (int c = 0; c < CapacityCount; c++)
                 contributingSlots[c] = slotsByCapacity[c]?.ToArray() ?? Array.Empty<int>();
+            // An input organ modulates the result of the processing organs. Both groups
+            // invalidate the same cached capacity, including on implant or tissue changes.
+            factorSlots = new int[CapacityCount][];
+            if (outputFactors?.Count > 0)
+            {
+                var byColumn = new List<int>[CapacityCount];
+                foreach (var (slot, column) in outputFactors)
+                {
+                    if ((uint)column >= CapacityCount || slotsByCapacity[column]?.Remove(slot) != true)
+                        throw new ArgumentException("Invalid or repeated output factor on " + id);
+                    (byColumn[column] ??= new List<int>()).Add(slot);
+                }
+                for (int c = 0; c < CapacityCount; c++)
+                {
+                    if (byColumn[c] == null) continue;
+                    if (slotsByCapacity[c].Count == 0) throw new ArgumentException("Missing base contribution for " + capacityIds[c]);
+                    contributingSlots[c] = slotsByCapacity[c].ToArray();
+                    factorSlots[c] = byColumn[c].ToArray();
+                }
+            }
             parentFirst = SortByAttachment();
             healthyCapacities = new double[CapacityCount];
             for (int c = 0; c < CapacityCount; c++)
@@ -163,11 +238,25 @@ namespace DungeonStory.World.Residents
             if (aging != null && aging.CapacityCount != CapacityCount)
                 throw new ArgumentException("Age rule has a different capacity layout on " + id);
             if (pregnancy != null && aging == null) throw new ArgumentException("Reproduction requires a biological age rule on " + id);
+            if (gestationSlot < -1 || gestationSlot >= slotIds.Length ||
+                gestationSlot >= 0 && !Array.Exists(this.conceptionGroups, group => group.Length == 1 && group[0] == gestationSlot))
+                throw new ArgumentException("Gestation requires a dedicated conception organ on " + id);
+            GestationSlot = gestationSlot;
             Pregnancy = pregnancy;
             Aging = aging;
             Mending = mending;
             Illnesses = WoundIllnessRule.Bind(this, illnesses);
             foreach (var illness in Illnesses) illnessIndex.Add(illness.Id, illness);
+            if (illnessSites != null)
+                foreach (var (illness, sites) in illnessSites)
+                {
+                    if (Illness(illness) is not { Local: false } || sites == null || sites.Length == 0 ||
+                        !this.illnessSites.TryAdd(illness, (string[])sites.Clone()))
+                        throw new ArgumentException($"Invalid or repeated symptom binding on {id}/{illness}.");
+                    for (int i = 0; i < sites.Length; i++)
+                        if (FindSlot(sites[i]) < 0 || Array.IndexOf(sites, sites[i], 0, i) >= 0)
+                            throw new ArgumentException($"Unknown or repeated symptom slot on {id}/{illness}: {sites[i]}.");
+                }
             Health = healthProfile;
             foreach (var illness in Illnesses)
                 if (illness.Contact && Health?.Pathogen(illness.Id) == null)
@@ -192,12 +281,37 @@ namespace DungeonStory.World.Residents
             {
                 VitalColumns = physiology.Bind(this);
                 hitOrder = new int[PartCount];
-                for (int i = 0; i < PartCount; i++)
-                {
-                    hitOrder[i] = i;
-                    MeanMaximum += maxHealth[i] / PartCount;
-                }
+                for (int i = 0; i < PartCount; i++) hitOrder[i] = i;
                 Array.Sort(hitOrder, (a, b) => string.CompareOrdinal(slotIds[a], slotIds[b]));
+                hitRegions = hitOrder;
+                if (sharesParentHitRegion != null)
+                {
+                    if (sharesParentHitRegion.Length != PartCount)
+                        throw new ArgumentException("Mismatched hit region flags on " + id);
+                    if (Array.IndexOf(sharesParentHitRegion, true) >= 0)
+                    {
+                        var root = new int[PartCount];
+                        foreach (int slot in parentFirst)
+                        {
+                            int parent = parents[slot];
+                            if (sharesParentHitRegion[slot] && parent < 0)
+                                throw new ArgumentException("Missing parent hit region on " + slotIds[slot]);
+                            root[slot] = sharesParentHitRegion[slot] ? root[parent] : slot;
+                        }
+                        hitRegions = Array.FindAll(hitOrder, slot => root[slot] == slot);
+                        regionMembers = new int[PartCount][];
+                        foreach (int slot in hitOrder)
+                        {
+                            int region = root[slot];
+                            if (region != slot && regionMembers[region] == null)
+                                regionMembers[region] = Array.FindAll(hitOrder, part => root[part] == region);
+                        }
+                    }
+                }
+                // Subdividing a region must not change the damage scale on other regions.
+                for (int i = 0; i < PartCount; i++)
+                    if (sharesParentHitRegion == null || !sharesParentHitRegion[i])
+                        MeanMaximum += maxHealth[i] / hitRegions.Length;
             }
         }
 
@@ -228,12 +342,25 @@ namespace DungeonStory.World.Residents
             return sorted;
         }
 
-        internal double ComputeCapacity(int c, double[] health)
+        internal double ComputeCapacity(int c, double[] health, BodyCapacityTrace trace = null)
         {
             double total = 0;
             foreach (int i in contributingSlots[c])
-                total += weights[i][c] * (health == null ? 1 : Math.Max(0, health[i]) / maxHealth[i]);
-            return Math.Min(1, total / baselines[c]);
+            {
+                double contribution = weights[i][c] * (health == null ? 1 : Math.Max(0, health[i]) / maxHealth[i]);
+                total += contribution;
+                trace?.Parts.Add(new BodyCapacityPart(Label(i), weights[i][c] / baselines[c], contribution / baselines[c], false, health != null && health[i] < maxHealth[i], null));
+            }
+            double result = Math.Min(1, total / baselines[c]);
+            if (factorSlots[c] == null) return result;
+            double factor = 0;
+            foreach (int i in factorSlots[c])
+            {
+                double contribution = weights[i][c] * (health == null ? 1 : Math.Max(0, health[i]) / maxHealth[i]);
+                factor += contribution;
+                trace?.Parts.Add(new BodyCapacityPart(Label(i), weights[i][c], contribution, true, health != null && health[i] < maxHealth[i], null));
+            }
+            return result * Math.Min(1, factor);
         }
     }
 }

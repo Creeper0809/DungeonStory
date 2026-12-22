@@ -1,0 +1,1 @@
+gear-tail item/equipment-item:armor:tail-guard

@@ -8,7 +8,7 @@ namespace DungeonStory.World.Presentation
 {
     internal sealed class GridBodyHealthView : VisualElement
     {
-        private const int FigureSize = 166;
+        private static readonly Vector2 FigureSize = new(166, 240);
         private static readonly Color Healthy = new(.055f, .065f, .07f);
         private static readonly Color Outline = new(.78f, .82f, .80f);
         private static readonly Color Eligible = new(.39f, .91f, .78f);
@@ -18,10 +18,14 @@ namespace DungeonStory.World.Presentation
         private static readonly Color Red = new(1f, .18f, .16f);
         private readonly CharacterAppearanceCatalogSO.CompiledCatalog catalog;
         private readonly Action<string> select;
+        private readonly Button showOrgans;
+        private bool organsVisible;
+        private string species;
         private readonly VisualElement figure = new() { name = "health-figure" };
         private readonly VisualElement selection = new() { name = "health-selection", pickingMode = PickingMode.Ignore };
         private readonly ScrollView list = new(ScrollViewMode.Vertical) { name = "health-parts",
             horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+        private readonly VisualElement systemicRow = new() { name = "health-systemic-row", pickingMode = PickingMode.Ignore };
         private readonly Label systemic = new() { name = "health-systemic" };
         private readonly Dictionary<string, PartRow> parts = new(StringComparer.Ordinal);
         private readonly List<Region> regions = new();
@@ -56,43 +60,66 @@ namespace DungeonStory.World.Presentation
             internal readonly Vector2 Origin;
             internal readonly bool InternalOverlay;
             internal float Loss, ShownLoss = -1;
-            internal bool Missing, ShownMissing, Chosen, Affected, Visible;
+            internal bool Missing, ShownMissing, Chosen, Affected, Visible, Symptomatic, ShownSymptomatic;
             internal string Worst, Target, Candidate;
             internal Region(string slot, Vector2[] contour, Vector2 origin, VisualElement visual, bool internalOverlay)
             { Slot = Worst = slot; Contour = contour; Origin = origin; Visual = visual; InternalOverlay = internalOverlay; }
         }
 
-        internal GridBodyHealthView(CharacterAppearanceCatalogSO source, Action<string> select, VisualElement summary)
+        internal GridBodyHealthView(CharacterAppearanceCatalogSO source, Action<string> select, VisualElement summary, Action refresh)
         {
             name = "body-health-view";
+            figure.style.width = FigureSize.x;
+            figure.style.height = FigureSize.y;
             catalog = source.Compile(); this.select = select;
+            showOrgans = new Button(() =>
+            {
+                organsVisible = !organsVisible;
+                showOrgans.EnableInClassList("selected", organsVisible);
+                refresh();
+            }) { name = "health-show-organs", text = "장기", tooltip = "내부 장기 표시 전환" };
             var row = new VisualElement { name = "health-body-row" };
             var details = new VisualElement { name = "health-details" };
             details.Add(summary);
             details.Add(list);
-            row.Add(figure); row.Add(details); Add(row); Add(systemic);
+            row.Add(figure); row.Add(details); Add(row);
+            var marker = new VisualElement { pickingMode = PickingMode.Ignore };
+            marker.AddToClassList("health-swatch");
+            marker.style.backgroundColor = Yellow;
+            var copy = new VisualElement { pickingMode = PickingMode.Ignore };
+            copy.AddToClassList("health-part-copy");
+            var title = new Label("전신") { pickingMode = PickingMode.Ignore };
+            title.AddToClassList("health-part-name");
+            systemic.AddToClassList("health-part-procedure");
+            systemicRow.AddToClassList("health-part-row");
+            copy.Add(title); copy.Add(systemic);
+            systemicRow.Add(marker); systemicRow.Add(copy);
             figure.RegisterCallback<PointerDownEvent>(PickRegion);
             selection.generateVisualContent += DrawSelection;
         }
 
         internal void Reset()
         {
-            actor = bodyId = selected = medicalStatusSlot = null; bodies = null;
+            actor = bodyId = selected = medicalStatusSlot = species = null; bodies = null;
+            organsVisible = false;
+            showOrgans.RemoveFromClassList("selected");
             parts.Clear(); regions.Clear(); grafts.Clear(); installedProfiles.Clear(); figure.Clear(); list.Clear(); bodyOutline = Array.Empty<Vector2>();
-            systemic.text = string.Empty; systemic.style.display = DisplayStyle.None;
+            systemic.text = string.Empty; systemicRow.style.display = DisplayStyle.None;
             selection.MarkDirtyRepaint();
         }
 
-        internal void Refresh(ResidentBodySystem current, string id, string selectedSlot, GridMedicalPanel medical)
+        internal void Refresh(ResidentBodySystem current, string id, string speciesId, string selectedSlot, GridMedicalPanel medical)
         {
             string planId = current.ReadBodyPlan(id);
             if (planId == null) { Reset(); return; }
-            if (bodies != current || actor != id || bodyId != planId)
+            if (bodies != current || actor != id || bodyId != planId || species != speciesId)
             {
                 Reset(); bodies = current; actor = id; bodyId = planId;
-                Build(catalog.RequireRig(planId));
+                species = speciesId;
+                if (!current.TryReadSex(id, out var sex)) throw new InvalidOperationException("Missing sex on " + id);
+                Build(catalog.RequireRig(planId), sex);
             }
-            foreach (var region in regions) { region.Loss = 0; region.Missing = region.Affected = false; region.Worst = region.Slot; region.Candidate = null; }
+            foreach (var region in regions) { region.Loss = 0; region.Missing = region.Affected = region.Symptomatic = false; region.Worst = region.Slot; region.Candidate = null; }
             foreach (var pair in parts) { current.TryReadPart(id, pair.Key, out pair.Value.State); pair.Value.Ill = pair.Value.ActiveIll = false; pair.Value.Symptoms = string.Empty; }
             string symptoms = string.Empty;
             installedProfiles.Clear();
@@ -111,12 +138,15 @@ namespace DungeonStory.World.Presentation
             for (int i = 0; i < current.GetIllnessCount(id); i++)
             {
                 if (!current.TryReadIllness(id, i, out var illness)) continue;
-                if (illness.SourceSlot != null && parts.TryGetValue(illness.SourceSlot, out var row))
+                string symptom = illness.Active ? illness.Label : illness.Label + " (관찰)";
+                if (illness.SymptomSlots.IsEmpty)
+                    symptoms += (symptoms.Length == 0 ? "" : " · ") + symptom;
+                foreach (string site in illness.SymptomSlots)
                 {
+                    var row = parts[site];
                     row.Ill = true; row.ActiveIll |= illness.Active;
-                    row.Symptoms += (row.Symptoms.Length == 0 ? "" : " · ") + illness.Label + (illness.Active ? "" : " (관찰)");
+                    row.Symptoms += (row.Symptoms.Length == 0 ? "" : " · ") + symptom;
                 }
-                else symptoms += (symptoms.Length == 0 ? "" : " · ") + illness.Label + (illness.Active ? "" : " (관찰)");
             }
             grafts.Clear();
             if (GetFirstAncestorOfType<Foldout>()?.value != false) current.CollectGrafts(id, grafts);
@@ -129,7 +159,7 @@ namespace DungeonStory.World.Presentation
             foreach (var state in combatStates)
                 symptoms += (symptoms.Length == 0 ? "" : " · ") + $"{state.Label} {Math.Ceiling(state.Remaining):0}초";
             if (systemic.text != symptoms)
-            { systemic.text = symptoms; systemic.style.display = symptoms.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None; }
+            { systemic.text = symptoms; systemicRow.style.display = symptoms.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None; }
             bool contracepted = current.IsContracepted(id);
             if (contracepted && (medicalStatusSlot == null || !parts.ContainsKey(medicalStatusSlot)))
                 throw new InvalidOperationException($"Missing medical status body region on render rig {bodyId}.");
@@ -142,7 +172,6 @@ namespace DungeonStory.World.Presentation
                 if (row.Visible != visible)
                 { row.Visible = visible; row.Button.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None; }
                 float loss = state.Missing ? 1 : Mathf.Clamp01(1 - (float)(state.Health / state.MaxHealth));
-                if (row.ActiveIll) loss = Mathf.Max(.01f, loss);
                 var before = row.ShownState;
                 if (row.Loss != loss || row.Missing != state.Missing || row.ShownSymptoms != row.Symptoms ||
                     before.Health != state.Health || before.MaxHealth != state.MaxHealth || before.ImplantId != state.ImplantId ||
@@ -152,7 +181,7 @@ namespace DungeonStory.World.Presentation
                 {
                     row.ShownState = state; row.HasProcedure = procedure.Length > 0;
                     row.Loss = loss; row.Missing = state.Missing; row.ShownSymptoms = row.Symptoms;
-                    row.Swatch.style.backgroundColor = loss > 0 ? DamageColor(loss) : Outline;
+                    row.Swatch.style.backgroundColor = loss > 0 ? DamageColor(loss) : row.ActiveIll ? Yellow : Outline;
                     row.Value.text = state.Missing ? "소실" : state.Health < state.MaxHealth ? $"{state.Health / state.MaxHealth:P0}" : "";
                     var details = new List<string>();
                     if (procedure.Length > 0) details.Add(procedure);
@@ -182,21 +211,27 @@ namespace DungeonStory.World.Presentation
                     pair.Key == region.Slot && region.Candidate != selectedSlot))
                     region.Candidate = pair.Key;
                 if (pair.Key == region.Slot) region.Missing = state.Missing;
-                if (loss > region.Loss) { region.Loss = loss; region.Worst = pair.Key; }
+                if (loss > region.Loss || row.ActiveIll && region.Loss == 0 && !region.Symptomatic)
+                { region.Loss = loss; region.Worst = pair.Key; }
+                region.Symptomatic |= row.ActiveIll;
             }
             foreach (var region in regions)
             {
-                bool show = !region.InternalOverlay || region.Affected || region.Candidate != null;
+                bool show = !region.InternalOverlay || region.Affected || region.Candidate != null || organsVisible && !medical.IsOpen;
                 if (region.Loss != region.ShownLoss || region.Missing != region.ShownMissing || region.Visible != show ||
-                    region.Target != region.Candidate)
+                    region.Symptomatic != region.ShownSymptomatic || region.Target != region.Candidate)
                 {
                     region.Target = region.Candidate;
                     region.Visual.EnableInClassList("medical-eligible", region.Target != null);
                     region.Visible = show;
                     region.Visual.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
                     region.ShownLoss = region.Loss; region.ShownMissing = region.Missing;
-                    region.Visual.style.unityBackgroundImageTintColor = region.Target != null && region.Loss == 0
-                        ? new Color(.13f, .54f, .47f) : DamageColor(region.Loss);
+                    region.ShownSymptomatic = region.Symptomatic;
+                    var tint = DamageColor(region.Loss);
+                    if (region.Loss == 0 && region.Symptomatic)
+                        tint = region.InternalOverlay ? Yellow : Color.Lerp(Healthy, Yellow, .35f);
+                    else if (region.Loss == 0 && region.Target != null) tint = new Color(.13f, .54f, .47f);
+                    region.Visual.style.unityBackgroundImageTintColor = tint;
                     region.Visual.style.opacity = region.Missing && region.Target == null ? .3f : 1;
                     region.Visual.MarkDirtyRepaint(); selection.MarkDirtyRepaint();
                 }
@@ -217,23 +252,32 @@ namespace DungeonStory.World.Presentation
             _ => string.Empty
         };
 
-        private void Build(CharacterRenderRigSO.CompiledRig rig)
+        internal string SelectedCapacity(string slot)
+        {
+            foreach (var shape in catalog.RequireRig(bodyId).HealthRegions)
+                if (shape.Slot == slot && shape.Capacity != null && bodies.TryReadCapacity(actor, shape.Capacity, out double value))
+                    return $"{shape.CapacityLabel} {value * 100:0.#}%";
+            return null;
+        }
+
+        private void Build(CharacterRenderRigSO.CompiledRig rig, CharacterSex sex)
         {
             medicalStatusSlot = rig.MedicalStatusSlot;
             if (rig.HealthRegions.Count == 0) throw new InvalidOperationException("Missing health silhouette on " + rig.Source.name);
-            float scale = Mathf.Min((FigureSize - 8) / rig.HealthCanvas.x, (180 - 8) / rig.HealthCanvas.y);
-            var offset = (new Vector2(FigureSize, 180) - rig.HealthCanvas * scale) * .5f;
+            float scale = Mathf.Min((FigureSize.x - 8) / rig.HealthCanvas.x, (FigureSize.y - 8) / rig.HealthCanvas.y);
+            var offset = (FigureSize - rig.HealthCanvas * scale) * .5f;
             Vector2[] Project(IReadOnlyList<Vector2> points)
             {
                 var projected = new Vector2[points.Count];
                 for (int i = 0; i < points.Count; i++) projected[i] = offset + points[i] * scale;
                 return projected;
             }
-            bodyOutline = Project(rig.HealthOutline);
+            bodyOutline = Project(rig.HealthPoints(species, sex, null, rig.HealthOutline));
             var bySlot = new Dictionary<string, Region>(StringComparer.Ordinal);
             foreach (var shape in rig.HealthRegions)
             {
-                var contour = Project(shape.Outline);
+                if (!bodies.TryReadPart(actor, shape.Slot, out _)) continue;
+                var contour = Project(rig.HealthPoints(species, sex, shape.Slot, shape.Outline));
                 var min = contour[0]; var max = min;
                 foreach (var point in contour) { min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
                 var visual = new VisualElement { name = "health-region-" + shape.Slot, pickingMode = PickingMode.Ignore };
@@ -244,14 +288,21 @@ namespace DungeonStory.World.Presentation
                 {
                     var pen = ctx.painter2D; Trace(pen, region.Contour, region.Origin);
                     pen.fillColor = region.Visual.resolvedStyle.unityBackgroundImageTintColor; pen.Fill();
-                    if (region.InternalOverlay)
-                    { pen.strokeColor = Outline; pen.lineWidth = .65f; pen.Stroke(); }
+                    // Some parts sit outside the shared silhouette.
+                    if (region.InternalOverlay || shape.SeparateOutline)
+                    {
+                        pen.strokeColor = region.Missing ? new Color(.35f, .38f, .38f) : Outline;
+                        pen.lineWidth = region.InternalOverlay ? .65f : 1f;
+                        pen.Stroke();
+                    }
                 };
                 bySlot.Add(shape.Slot, region); regions.Add(region); figure.Add(visual);
             }
             // Overlay order is independent of the order authored in the region list.
             foreach (var region in regions) if (region.InternalOverlay) region.Visual.BringToFront();
             figure.Add(selection);
+            if (regions.Exists(region => region.InternalOverlay)) figure.Add(showOrgans);
+            list.Add(systemicRow);
             for (int i = 0; i < bodies.GetPartCount(actor); i++)
             {
                 if (!bodies.TryReadPart(actor, i, out var state)) continue;
@@ -294,7 +345,7 @@ namespace DungeonStory.World.Presentation
 
         private void PickRegion(PointerDownEvent evt)
         {
-            if (evt.button != 0) return;
+            if (evt.button != 0 || evt.target == showOrgans) return;
             // Hit-test in the same order as the visual stack, including the selected organ.
             foreach (var region in regions)
                 if (region.Chosen && region.InternalOverlay && Hit(region, evt)) return;

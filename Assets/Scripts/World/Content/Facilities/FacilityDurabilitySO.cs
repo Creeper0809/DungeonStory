@@ -98,6 +98,8 @@ namespace DungeonStory.World.Content
             int points = features.Weapon != null || features.TrapFrame != null ? defense :
                 features.Recipes.Count > 0 || features.Role == TransportRole.Processor || features.Kitchen != null ? production :
                 features.Role == TransportRole.Storage ? storage : basic;
+            int baseCapacity = points;
+            var contributions = new List<FacilityDurabilityMaterial>();
             var seen = new HashSet<string>(StringComparer.Ordinal);
             CombustionProfileSO combustible = null;
             foreach (var entry in materials)
@@ -107,18 +109,26 @@ namespace DungeonStory.World.Content
                     throw new ArgumentException("Invalid or duplicate building material: " + key);
                 int units = build.Quantity(key);
                 if (units == 0) continue;
-                points = checked(points + units * entry.pointsPerUnit);
+                int contribution = checked(units * entry.pointsPerUnit);
+                points = checked(points + contribution);
+                contributions.Add(new FacilityDurabilityMaterial(key, units, entry.pointsPerUnit, contribution));
                 // The first configured combustible material supplies the fire profile for mixed structures.
                 if (!combustible && entry.combustion) combustible = entry.combustion;
             }
             foreach (string key in build.Items)
-                if (!seen.Contains(key)) points = checked(points + build.Quantity(key) * otherMaterial);
+                if (!seen.Contains(key))
+                {
+                    int units = build.Quantity(key);
+                    int contribution = checked(units * otherMaterial);
+                    points = checked(points + contribution);
+                    contributions.Add(new FacilityDurabilityMaterial(key, units, otherMaterial, contribution));
+                }
             bool addFuel = combustion == null && combustible != null;
             if (addFuel)
                 combustion = new FacilityCombustionDefinition(
                     combustible.Compile(channel => relations.Channel(channel, 0, 0)),
                     new DungeonStory.World.Spatial.CellCoord(origin.x, origin.y), 0);
-            return (new FacilityDurabilityDefinition(points, addFuel), combustion);
+            return (new FacilityDurabilityDefinition(points, addFuel, new FacilityDurabilityCalculation(baseCapacity, contributions, points)), combustion);
         }
     }
 

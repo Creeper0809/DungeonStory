@@ -15,13 +15,16 @@ namespace DungeonStory.World.Runtime
         private ForcedMotionProfile forcedMotionProfile;
         private WorldCombatReactions combatReactionWorld;
         private readonly Dictionary<string, (CellCoord cell, CellCoord threat, CombatControl kind, long revision, CellCoord goal)> combatSteering = new(StringComparer.Ordinal);
+        public event Action<CombatReactionNotice> CombatReactionCommitted;
         internal void ConfigureCombatReactions(CombatStatusDefinition[] statuses, CombatReactionDefinition[] reactions)
         {
             if (combatReactions != null) throw new InvalidOperationException("Combat reactions already configured.");
+            var mergedStatuses = EnsureElementalSurfaceStatuses(statuses);
             combatReactionWorld = new WorldCombatReactions(this);
             var resolver = new CombatReactionResolver(combatReactionWorld, reactions);
-            actors.Bodies.ConfigureCombatStatuses(statuses, resolver.Publish);
-            combatStatusDefinitions = (CombatStatusDefinition[])statuses.Clone();
+            resolver.Committed += OnCombatReactionCommitted;
+            actors.Bodies.ConfigureCombatStatuses(mergedStatuses, resolver.Publish);
+            combatStatusDefinitions = mergedStatuses;
             combatReactionDefinitions = (CombatReactionDefinition[])reactions.Clone();
             combatReactions = resolver;
             actors.Moved += PublishCombatMovement;
@@ -30,6 +33,38 @@ namespace DungeonStory.World.Runtime
             workforce.Construction.Workforce.BindCombatSteering(ReadCombatSteering);
             Shops.BindCombatSteering(ReadCombatSteering);
             Defense.BindCombatSteering(ReadCombatSteering);
+        }
+        private void OnCombatReactionCommitted(CombatReactionNotice notice)
+        {
+            if (liquids != null && actors.TryFind(notice.OriginTarget, out var person) && !person.OnExpedition)
+            {
+                if (notice.VisualCue == CombatReactionVisualCue.Explosion)
+                    TryIgniteLiquidPoolInternal(person.Cell);
+                else if (notice.VisualCue == CombatReactionVisualCue.ShockChain)
+                    TryElectrifyLiquidPool(person.Cell, null, Math.Max(1.0, notice.ConsumedAmount), out _);
+            }
+            CombatReactionCommitted?.Invoke(notice);
+        }
+
+        // Ensures baseline surface/elemental statuses (#wet, #oil, #combat-protected) exist unless authored SO overrides them.
+        private static CombatStatusDefinition[] EnsureElementalSurfaceStatuses(CombatStatusDefinition[] authored)
+        {
+            var list = new List<CombatStatusDefinition>(authored.Length + 3);
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < authored.Length; i++)
+            {
+                list.Add(authored[i]);
+                if (authored[i] != null) ids.Add(authored[i].Id);
+            }
+            void Ensure(string id, string label, double max, double seconds, StatusStacking stacking)
+            {
+                if (!ids.Contains(id))
+                    list.Add(new CombatStatusDefinition(id, label, max, seconds, 0, 0, stacking, StatusDuration.Refresh, false));
+            }
+            Ensure("#wet", "젖음", 3, 10, StatusStacking.Add);
+            Ensure("#oil", "기름", 3, 12, StatusStacking.Add);
+            Ensure("#combat-protected", "보호", 3, 6, StatusStacking.Maximum);
+            return list.ToArray();
         }
         private CellCoord? ReadCombatSteering(string actor, CellCoord cell)
         {
@@ -61,6 +96,7 @@ namespace DungeonStory.World.Runtime
         {
             if (injury > 0 && !actors.TryApplyCombatHit(actor, unchecked((uint)(SimulatedWorkSeconds / WorkStepSeconds) + 1), injury, out _))
                 throw new InvalidOperationException("Cannot apply landing injury to " + actor);
+            NotifyLandingInLiquid(actor);
             combatReactions?.Publish(new CombatEvent(CombatEventKind.Landed, null, null, actor, injury));
         }
         private void PublishCombatMovement(string actor, CellCoord previous, CellCoord next)
@@ -77,9 +113,15 @@ namespace DungeonStory.World.Runtime
             var fact = new CombatEvent(CombatEventKind.Impact, outcome.ImpactTag, attack.Attacker, attack.Defender,
                 outcome.Damage.Amount, attack.ToX - attack.FromX, attack.ToY - attack.FromY);
             combatReactions.Publish(fact);
+            if (actors.TryFind(attack.Defender, out var defenderBody) && !defenderBody.OnExpedition)
+                NotifyCombatElementAtCell(defenderBody.Cell, outcome.ImpactTag, attack.Attacker, outcome.Damage.Amount);
             if (outcome.AmmunitionImpactTag != null && outcome.AmmunitionImpactTag != outcome.ImpactTag)
+            {
                 combatReactions.Publish(new CombatEvent(CombatEventKind.Impact, outcome.AmmunitionImpactTag, attack.Attacker, attack.Defender,
                     outcome.Damage.Amount, attack.ToX - attack.FromX, attack.ToY - attack.FromY));
+                if (actors.TryFind(attack.Defender, out var ammoBody) && !ammoBody.OnExpedition)
+                    NotifyCombatElementAtCell(ammoBody.Cell, outcome.AmmunitionImpactTag, attack.Attacker, outcome.Damage.Amount);
+            }
         }
         private bool TryImpulse(string actor, string source, double x, double y, double magnitude)
         {
@@ -106,12 +148,22 @@ namespace DungeonStory.World.Runtime
             return workforce.Construction.Workforce.TryApplyImpulse(actor, x, y, impulse, mass, 0) ||
                 Shops.TryApplyImpulse(actor, x, y, impulse, mass, 0) || Defense.TryApplyImpulse(actor, x, y, impulse, mass, 0);
         }
-        private sealed class WorldCombatReactions : ICombatReactionWorld, ICombatReactionDamageState,ICombatSurfaceFreezingWorld
+        private sealed class WorldCombatReactions : ICombatReactionWorld, ICombatReactionDamageState, ICombatSurfaceFreezingWorld, ICombatRadialDisplacementWorld, ICombatExtinguishWorld
         {
             private readonly GridWorld world;
             private readonly EnvironmentEmission[] emission = new EnvironmentEmission[1];
             private uint seed = 1;
             internal WorldCombatReactions(GridWorld world) => this.world = world;
+            public bool TryExtinguishBurn(string actor, double fraction) =>
+                IsAvailable(actor) && world.actors.TrySuppressBurning(actor, Math.Clamp(fraction, 0, 1));
+            public bool TryReadRadialDirection(string originActor, string targetActor, out double x, out double y)
+            {
+                x = 0; y = 0;
+                if (!Position(originActor, out var origin) || !Position(targetActor, out var target)) return false;
+                x = target.X - origin.X;
+                y = target.Y - origin.Y;
+                return x != 0 || y != 0;
+            }
             public bool CanFreezeSurface(string actor,double maximumWaterUnits)=>world.actors.TryFind(actor,out var person) &&
                 world.surfacePrecipitation?.CanFreezeSurface(person.Cell,maximumWaterUnits)==true;
             public bool TryFreezeSurface(string actor,double maximumWaterUnits)=>world.actors.TryFind(actor,out var person) &&

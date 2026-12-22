@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Purification processing
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:purification-processing
+  displayName: "\uD574\uB3C5"

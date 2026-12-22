@@ -63,6 +63,9 @@ namespace DungeonStory.World.Editor
                 return row;
             }
             Assert.That(list.itemsSource.Cast<string>(), Is.EqualTo(ids));
+            Assert.That(list.worldBound.height, Is.GreaterThanOrEqualTo(list.fixedItemHeight));
+            Assert.That(board.worldBound.height, Is.LessThan(root.worldBound.height * .5f));
+            Assert.That(board.worldBound.yMax, Is.EqualTo(root.Q("toolbar").worldBound.yMin).Within(2));
             Assert.That(residents.TrySetWorkPriority(diner, ResidentWorkKinds.Production, 1), Is.True);
             Assert.That(residents.WorkPriority(diner, ResidentWorkKinds.Production), Is.EqualTo(1));
             Assert.That(residents.TrySetWorkPriority(diner, ResidentWorkKinds.Construction, 4), Is.True);
@@ -88,7 +91,7 @@ namespace DungeonStory.World.Editor
             var lastSelection = Row(last).Q<Toggle>("work-select");
             Assert.That(lastSelection.value, Is.False, "Recycled rows must reflect their current resident's selection.");
             lastSelection.value = true;
-            board.Q<DropdownField>("work-bulk-kind").value = "운반";
+            board.Q<DropdownField>("work-bulk-kind").value = ResidentWorkKinds.Hauling;
             board.Q<DropdownField>("work-bulk-priority").value = "1순위";
             SelectTool("work-apply", false);
             foreach (var id in ids)
@@ -111,7 +114,7 @@ namespace DungeonStory.World.Editor
             Assert.That(filtered.Length, Is.GreaterThan(1));
             var checkoutBefore = ids.ToDictionary(id => id, id => residents.WorkPriority(id, ResidentWorkKinds.Checkout));
             SelectTool("work-select-all", false);
-            board.Q<DropdownField>("work-bulk-kind").value = "계산";
+            board.Q<DropdownField>("work-bulk-kind").value = ResidentWorkKinds.Checkout;
             board.Q<DropdownField>("work-bulk-priority").value = "허용 안 함";
             SelectTool("work-apply", false);
             foreach (var id in ids)
@@ -119,7 +122,7 @@ namespace DungeonStory.World.Editor
                     Is.EqualTo(id.Contains("김") ? 0 : checkoutBefore[id]), id);
 
             search.value = "";
-            SelectTool("work-board-close", false);
+            SelectTool("work-board-open", false);
             yield return null;
             var layer = root.Q("work-board-layer");
             Assert.That(layer.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
@@ -136,7 +139,7 @@ namespace DungeonStory.World.Editor
                 worker => host.World.Residents.TryRead(worker.Id, out _));
             Assert.That(replacementCount, Is.LessThan(100));
             Assert.That(list.itemsSource.Count, Is.EqualTo(replacementCount));
-            SelectTool("work-board-close", false);
+            SelectTool("work-board-open", false);
         }
     }
 }

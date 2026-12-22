@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Immune defense
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:immune-defense
+  displayName: "\uBA74\uC5ED\uB825"

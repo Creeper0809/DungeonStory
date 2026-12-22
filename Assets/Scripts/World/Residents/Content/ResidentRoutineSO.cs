@@ -51,10 +51,16 @@ namespace DungeonStory.World.Content
         {
             public ResidentTraitSO trait;
             [Min(1)] public int weight;
+            [Tooltip("같은 그룹에서 이 값이 같은 후보는 하나만 뽑습니다. 성격은 자동으로 같은 축을 제외합니다.")]
+            public string exclusiveSet;
         }
         [Serializable] private struct StartingGroup
         {
             [Min(0)] public int noTraitWeight;
+            [Tooltip("최대치가 0이면 기존 단일 추첨입니다. 범위를 지정하면 앞에서 뽑은 같은 종류의 성격 또는 일반 특성까지 세어 채웁니다.")]
+            [Min(0)] public int minimumTotal, maximumTotal;
+            [Tooltip("최소부터 최대까지 각 개수의 추첨 가중치입니다. 비우면 균등하게 뽑습니다."), Min(1)]
+            public int[] countWeights;
             public TraitOption[] options;
         }
         [SerializeField] private StartingGroup[] startingTraitGroups = Array.Empty<StartingGroup>();
@@ -68,7 +74,30 @@ namespace DungeonStory.World.Content
                 throw new ArgumentException("Missing character role tree on " + name));
         }
 
+        [Serializable] private struct BedsidePreference
+        {
+            public WorldItemSO item;
+            public ResidentPersonalityAxisSO axis;
+            [Range(-1, 1)] public float influence;
+            [Range(0, 1)] public float minimumInterest;
+        }
         [Header("Household sleep")]
+        [Tooltip("주민별 고정 취향에 성격의 영향을 더합니다. 기준 이하인 소품은 요청하지 않습니다.")]
+        [SerializeField] private BedsidePreference[] bedsidePreferences = Array.Empty<BedsidePreference>();
+
+        private Dictionary<string, (string axis, double influence, double minimum)> CompileBedsidePreferences(Predicate<WorldItemSO> hasItem)
+        {
+            var rules = new Dictionary<string, (string, double, double)>(StringComparer.Ordinal);
+            foreach (var row in bedsidePreferences)
+            {
+                if (!row.item || (hasItem != null && !hasItem(row.item)) || !row.axis ||
+                    !(row.minimumInterest >= 0 && row.minimumInterest <= 1 && row.influence >= -1 && row.influence <= 1) ||
+                    !rules.TryAdd(row.item.Id, (row.axis.Id, row.influence, row.minimumInterest)))
+                    throw new ArgumentException($"Invalid or duplicate bedside preference on {name}: {row.item?.name}");
+            }
+            return rules;
+        }
+
         [SerializeField] private ResidentJournalEventSO sharedRestEvent, romanticIncidentEvent;
         [SerializeField, Range(0, 1)] private float affairChancePerNight = .05f, maxAffairChance = .4f, flirtChance = .35f, uncomfortableRestLoss = .08f;
         [SerializeField, Min(0)] private float uncomfortableRestDuration = 120, minimumRomanceAge = 18;
@@ -76,6 +105,13 @@ namespace DungeonStory.World.Content
         [SerializeField, Range(0, 1)] private float sharedRestMoodGain = .08f;
         [SerializeField, Min(.1f)] private float sharedRestDuration = 120;
         [SerializeField, Min(.1f)] private float minimumSharedRest = 1;
+        [Header("Pregnancy loss")]
+        [SerializeField, Range(.01f, 1)] private float pregnancyLossMoodCost = .12f;
+        [SerializeField, Min(.1f)] private float pregnancyLossMoodSeconds = 600;
+        [Tooltip("연인의 유산에 따른 기분 감소량입니다. X는 친밀도 0, Y는 가구 형성 기준 이상의 점수입니다.")]
+        [SerializeField] private Vector2Int datingGriefPoints = new(2, 6);
+        [Tooltip("배우자의 유산에 따른 기분 감소량입니다. X는 친밀도 0, Y는 가구 형성 기준 이상의 점수입니다.")]
+        [SerializeField] private Vector2Int marriedGriefPoints = new(4, 10);
         [Header("Partnerships")]
         [SerializeField, Min(1)] private int datingAt = 4;
         [SerializeField, Min(1)] private int marriageAt = 8, householdAt = 12;
@@ -185,9 +221,15 @@ namespace DungeonStory.World.Content
             var incident = Milestone(romanticIncidentEvent);
             var romance = new CourtshipRules(affairChancePerNight, maxAffairChance, flirtChance, uncomfortableRestLoss, uncomfortableRestDuration, minimumRomanceAge, rejectionLoss, witnessLoss, witnessRadius);
             var milestones = (Milestone(datingEvent), Milestone(marriageEvent), Milestone(householdEvent));
+            if (!(pregnancyLossMoodCost > 0)) throw new ArgumentException("Invalid pregnancy loss mood cost on " + name);
+            var pregnancyLoss = new PregnancyLossEffects(
+                new MoodEffectDefinition("pregnancy-loss", -pregnancyLossMoodCost, pregnancyLossMoodSeconds, "유산 후 슬픔"),
+                (datingGriefPoints.x, datingGriefPoints.y), (marriedGriefPoints.x, marriedGriefPoints.y), householdAt);
             return new ResidentRoutine(Id, workSeconds, freeSeconds, ranges, list, rules, causes, baseMood, riskMoodCeiling,
                 maxBreakdownChance, journal ? journal.Compile(events) : null, residentTraits, taskSlots,
-                BindPerformance(negativeMoodDuration, hasPerformance, name), partnerships, milestones, sharedRestMoodGain, sharedRestDuration, minimumSharedRest, sharedRest, incident, romance, CompileStartingGroups(residentTraits), CompileRoles(), mealSatisfactionNeed ? mealSatisfactionNeed.Id : null, dailySchedule, hygiene ? hygiene.Compile(hasItem, hasPathogen) : null, maximumStationTravelSeconds);
+                BindPerformance(negativeMoodDuration, hasPerformance, name), partnerships, milestones, sharedRestMoodGain, sharedRestDuration, minimumSharedRest, sharedRest, incident, romance, CompileStartingGroups(residentTraits), CompileRoles(), mealSatisfactionNeed ? mealSatisfactionNeed.Id : null,
+                pregnancyLoss, dailySchedule, hygiene ? hygiene.Compile(hasItem, hasPathogen) : null, maximumStationTravelSeconds,
+                CompileBedsidePreferences(hasItem));
         }
 
         private StartingTraitGroup[] CompileStartingGroups(ResidentTraitDefinition[] definitions)
@@ -204,9 +246,9 @@ namespace DungeonStory.World.Content
                     if (!option.trait || !registered.TryGetValue(option.trait, out var trait) ||
                         option.weight <= 0 || !assigned.Add(option.trait))
                         throw new ArgumentException("Missing, unregistered or repeated starting trait on " + name);
-                    return (trait, option.weight);
+                    return (trait, option.weight, option.exclusiveSet);
                 });
-                return new StartingTraitGroup(group.noTraitWeight, options);
+                return new StartingTraitGroup(group.noTraitWeight, options, group.minimumTotal, group.maximumTotal, group.countWeights, name);
             });
         }
 

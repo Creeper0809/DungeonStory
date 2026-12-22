@@ -32,7 +32,7 @@ namespace DungeonStory.World.Presentation
         }
         [Serializable] private sealed class Outfit
         {
-            public enum Clipping { ByMount = 0, FollowBody = 1, KeepShape = 2 }
+            public enum Clipping { ByMount = 0, FollowBody = 1, KeepShape = 2, SelectedMount = 3 }
             [SerializeField] internal EquipmentDefinitionSO equipment;
             [SerializeField, Range(0,1), Tooltip("Fraction of rain blocked where this garment covers an inner garment.")] internal float rainBlocking = .85f;
             [SerializeField, Range(0,1), Tooltip("Equilibrium water film supplied by this body's contact with the garment. Zero allows normal drying.")] internal float bodyContactWetness;
@@ -122,7 +122,7 @@ namespace DungeonStory.World.Presentation
                 internal readonly bool KeepShape;
                 internal readonly string WetSurface;
                 internal int WetSurfaceIndex { get; set; }
-                private readonly string requiredSlot;
+                internal readonly string requiredSlot;
                 internal uint RequiredRegion { get; private set; }
                 internal Pixels(Layer source, Dictionary<CharacterOcclusionGroupSO, int> groups, bool bodyLayer)
                 {
@@ -164,12 +164,21 @@ namespace DungeonStory.World.Presentation
                 internal readonly byte[] Coverage = new byte[128 * 128];
                 internal readonly string[] WetSurfaceKeys;
                 internal readonly byte[][] WetCoverage;
-                internal Wardrobe(Outfit source, Dictionary<CharacterOcclusionGroupSO, int> groups)
+                private readonly Dictionary<string, Wardrobe> byMount;
+
+                internal Wardrobe Fitted(EquippedItemView item)
+                {
+                    if (byMount == null) return this;
+                    if (item.Bindings.Count == 1 && byMount.TryGetValue(item.Bindings[0].Slot, out var fitted)) return fitted;
+                    throw new ArgumentException("No single mounted appearance for " + item.Definition.Id);
+                }
+
+                internal Wardrobe(Outfit source, Dictionary<CharacterOcclusionGroupSO, int> groups, Pixels[] subset = null)
                 {
                     if (source.layers == null || source.occlusionMasks == null) throw new ArgumentException("Missing outfit layers/masks.");
                     if (source.headMask || source.backMask || source.bodyMask || source.headAlpha || source.backAlpha || source.bodyAlpha)
                         throw new ArgumentException("Legacy outfit masks must be converted to occlusion group bindings.");
-                    Layers = Array.ConvertAll(source.layers, layer => new Pixels(layer, groups, false));
+                    Layers = subset ?? Array.ConvertAll(source.layers, layer => new Pixels(layer, groups, false));
                     if (Layers.Length == 0) throw new ArgumentException("An outfit requires at least one surface layer.");
                     var keys = new List<string>();
                     foreach (var layer in Layers)
@@ -183,6 +192,19 @@ namespace DungeonStory.World.Presentation
                     for (int i = 0; i < WetCoverage.Length; i++) WetCoverage[i] = new byte[Coverage.Length];
                     if (!Enum.IsDefined(typeof(Outfit.Clipping), source.clipping)) throw new ArgumentException("Invalid outfit clipping.");
                     Clipping = source.clipping;
+                    // Split once so rain, damage and appearance all cover the actual attachment.
+                    if (Clipping == Outfit.Clipping.SelectedMount && subset == null)
+                    {
+                        byMount = new Dictionary<string, Wardrobe>(StringComparer.Ordinal);
+                        foreach (var layer in Layers)
+                        {
+                            if (layer.requiredSlot == null || keys.Count != 1)
+                                throw new ArgumentException("Each alternative mount requires a slot and one shared wet surface.");
+                            if (byMount.ContainsKey(layer.requiredSlot)) continue;
+                            var matching = Array.FindAll(Layers, l => l.requiredSlot == layer.requiredSlot);
+                            byMount.Add(layer.requiredSlot, new Wardrobe(source, groups, matching));
+                        }
+                    }
                     Transmission=source.wetTransmission;
                     RainBlocking=source.rainBlocking;
                     BodyContactWetness=source.bodyContactWetness;
@@ -286,6 +308,7 @@ namespace DungeonStory.World.Presentation
             private static readonly Color32[] EmptyLiquid = new Color32[128 * 128];
             private readonly Pixels[] body;
             private readonly CompiledAppendage[] compiledAppendages;
+            private readonly uint appendageRegions;
             private readonly int[] stages;
             private readonly Dictionary<string, Wardrobe> outfits = new(StringComparer.Ordinal);
             private readonly string[] regions;
@@ -391,6 +414,34 @@ namespace DungeonStory.World.Presentation
                         }
                     }
                 }
+                // Independently moving parts need a presence bit, not a hole in the torso silhouette.
+                if (source.appendages != null)
+                {
+                    var names = new List<string>(regions);
+                    foreach (var app in source.appendages)
+                    {
+                        if (!app.requiredSlot) continue;
+                        if (!source.species.Body.ContainsSlot(app.requiredSlot))
+                            throw new ArgumentException("Foreign appendage slot on " + Key);
+                        if (names.Contains(app.requiredSlot.Id)) continue;
+                        if (names.Count >= 32) throw new ArgumentException("Too many body regions on " + Key);
+                        appendageRegions |= 1u << names.Count;
+                        names.Add(app.requiredSlot.Id);
+                    }
+                    regions = names.ToArray();
+                }
+                // Some species have a static head sprite and no separate moving appendages.
+                foreach (var outfit in source.outfits)
+                    if (outfit.clipping == Outfit.Clipping.SelectedMount)
+                        foreach (var layer in outfit.layers)
+                        {
+                            if (!source.species.Body.ContainsSlot(layer.requiredSlot))
+                                throw new ArgumentException("Foreign outfit mount on " + Key);
+                            if (Array.IndexOf(regions, layer.requiredSlot.Id) >= 0) continue;
+                            if (regions.Length >= 32) throw new ArgumentException("Too many body regions on " + Key);
+                            Array.Resize(ref regions, regions.Length + 1);
+                            regions[regions.Length - 1] = layer.requiredSlot.Id;
+                        }
                 foreach (var layer in body) layer.BindRegions(regions);
                 foreach (var app in compiledAppendages) app.Pixels.BindRegions(regions);
                 foreach (var outfit in outfits.Values) foreach (var layer in outfit.Layers) layer.BindRegions(regions);
@@ -441,7 +492,7 @@ namespace DungeonStory.World.Presentation
                 result.Clear();
                 for(int i=0;i<equipped.Count;i++)
                 {
-                    var garment = RequireOutfit(equipped[i].Definition.Id);
+                    var garment = RequireOutfit(equipped[i].Definition.Id).Fitted(equipped[i]);
                     foreach (var coverage in garment.WetCoverage)
                     {
                         double exposed=0,area=0;
@@ -454,7 +505,7 @@ namespace DungeonStory.World.Presentation
                                 if(j==i || equipped[j].Definition.Layer.Order<equipped[i].Definition.Layer.Order ||
                                     equipped[j].Definition.Layer.Order==equipped[i].Definition.Layer.Order && j<i) continue;
                                 if(outfits.TryGetValue(equipped[j].Definition.Id,out var outer))
-                                    through*=1-outer.RainBlocking*outer.Coverage[p]/255f;
+                                    through*=1-outer.RainBlocking*outer.Fitted(equipped[j]).Coverage[p]/255f;
                             }
                             area+=coverage[p]; exposed+=coverage[p]*through;
                         }
@@ -463,78 +514,21 @@ namespace DungeonStory.World.Presentation
                 }
             }
             internal Color32[] ComposeAppendages(IReadOnlyList<EquippedItemView> equipped, CharacterDyes dyes, uint missing, out Color32[] surface, out Color32[] liquid, bool wetVariant = false)
-            {
-                var result = new Color32[128 * 128];
-                var response = new Color32[result.Length];
-                liquid = EmptyLiquid;
-                var wear = new List<Wardrobe>(equipped.Count);
-                foreach (var item in equipped) wear.Add(RequireOutfit(item.Definition.Id));
-                foreach (var app in compiledAppendages)
-                {
-                    var layer = app.Pixels;
-                    if ((layer.RequiredRegion & missing) != 0) continue;
-                    for (int i = 0; i < result.Length; i++)
-                    {
-                        var pixel = layer.Color[i];
-                        if (pixel.a == 0) continue;
-                        int alpha = Mathf.RoundToInt(pixel.a * bodyOpacity);
-                        if (layer.OcclusionGroup >= 0)
-                            foreach (var worn in wear)
-                            {
-                                byte[] mask = worn.OcclusionMasks[layer.OcclusionGroup];
-                                int covered = mask?[i] ?? 0;
-                                if (wetVariant && worn.Transmission > 0) covered = Mathf.RoundToInt(covered * (1 - worn.Transmission));
-                                alpha = alpha * (255 - covered) / 255;
-                            }
-                        if (alpha == 0) continue;
-                        var data = layer.Data[i];
-                        pixel = palette.Resolve(pixel, data, dyes);
-                        pixel.a = (byte)alpha;
-                        byte effects = layer.Effects?[i] ?? 0;
-                        int kind = (effects & FurSurface) != 0 ? 3 : 1;
-                        if (!wetVariant) response[i].a = Wetness ? (byte)Mathf.RoundToInt(Wetness.Highlights[kind - 1] * 255) : (byte)0;
-                        if (wetVariant && Wetness)
-                        {
-                            var tint = Wetness.Tint(kind);
-                            if (data.g != 2) pixel = Shade(pixel, tint.r, tint.g, tint.b);
-                            response[i].a = (byte)(kind == 3 ? 2 : 1);
-                        }
-                        var below = result[i];
-                        int a = alpha * 255 + below.a * (255 - alpha);
-                        if (a == 0) continue;
-                        response[i].b = (byte)(((data.g == 2 ? 255 : 0) * alpha * 255 +
-                            response[i].b * below.a * (255 - alpha) + a / 2) / a);
-                        result[i] = new Color32((byte)((pixel.r * alpha * 255 + below.r * below.a * (255 - alpha) + a / 2) / a),
-                            (byte)((pixel.g * alpha * 255 + below.g * below.a * (255 - alpha) + a / 2) / a),
-                            (byte)((pixel.b * alpha * 255 + below.b * below.a * (255 - alpha) + a / 2) / a), (byte)((a + 127) / 255));
-                    }
-                }
-                for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++)
-                {
-                    int i = y * 128 + x;
-                    int left = x > 0 && result[i - 1].a >= 128 ? 1 : 0;
-                    int right = x < 127 && result[i + 1].a >= 128 ? 1 : 0;
-                    int down = y > 0 && result[i - 128].a >= 128 ? 1 : 0;
-                    int up = y < 127 && result[i + 128].a >= 128 ? 1 : 0;
-                    response[i].r = (byte)((left - right + 1) * 127 + 1);
-                    response[i].g = (byte)((down - up + 1) * 127 + 1);
-                }
-                surface = response;
-                return result;
-            }
-            internal Color32[] Compose(IReadOnlyList<EquippedItemView> equipped, CharacterDyes dyes, uint missing, out Color32[] surface, out Color32[] liquid, uint treated = 0, uint burden = 0, int residue = 0, uint bandaged = 0, uint splinted = 0, bool wetVariant = false)
+                => Compose(equipped, dyes, missing, out surface, out liquid, wetVariant: wetVariant, appendagesOnly: true);
+
+            internal Color32[] Compose(IReadOnlyList<EquippedItemView> equipped, CharacterDyes dyes, uint missing, out Color32[] surface, out Color32[] liquid, uint treated = 0, uint burden = 0, int residue = 0, uint bandaged = 0, uint splinted = 0, bool wetVariant = false, bool outfitOnly = false, bool appendagesOnly = false)
             {
                 var result = new Color32[128 * 128];
                 // Shares paint order, masks and amputated regions with the visible picture.
                 var response = new Color32[result.Length];
-                bool paintLiquid=liquidStrength>0 && !wetVariant;
+                bool paintLiquid=liquidStrength>0 && !wetVariant && !appendagesOnly;
                 var liquidPixels = paintLiquid ? new Color32[result.Length] : EmptyLiquid;
                 WetChannelCount(equipped);
                 var wear = new List<(Wardrobe pixels, int order, int sequence, int channel, bool clip, int damage, byte[] damageMask)>(equipped.Count);
                 int channel = 3;
                 foreach (var item in equipped)
                 {
-                    var layers = RequireOutfit(item.Definition.Id);
+                    var layers = RequireOutfit(item.Definition.Id).Fitted(item);
                     int damage = CharacterAppearanceComposer.WearTier(item.Condition);
                     byte[] damageMask = damage > 0
                         ? CharacterGarmentDamage.BuildMask(layers.Coverage, layers.Layers.Length > 0 ? layers.Layers[0].Data : null,
@@ -545,13 +539,24 @@ namespace DungeonStory.World.Presentation
                     channel += layers.WetSurfaceKeys.Length;
                 }
                 wear.Sort((a, b) => a.order == b.order ? a.sequence.CompareTo(b.sequence) : a.order.CompareTo(b.order));
+                if (appendagesOnly)
+                    foreach (var part in compiledAppendages)
+                        Paint(part.Pixels, true, false, 0, null, 0, 0);
                 foreach (int stage in stages)
                 {
-                    foreach (var layer in body)
-                        if (layer.Stage == stage) Paint(layer, true, true, 0, null, 0, 0);
+                    if (!outfitOnly && !appendagesOnly)
+                        foreach (var layer in body)
+                            if (layer.Stage == stage) Paint(layer, true, true, 0, null, 0, 0);
                     foreach (var outfit in wear) foreach (var layer in outfit.pixels.Layers)
-                        if (layer.Stage == stage) Paint(layer, false, outfit.clip, outfit.damage, outfit.damageMask, outfit.pixels.Transmission, outfit.channel + layer.WetSurfaceIndex);
+                    {
+                        if (layer.Stage != stage) continue;
+                        bool followsPart = (layer.RequiredRegion & appendageRegions) != 0;
+                        if (!outfitOnly && followsPart != appendagesOnly) continue;
+                        Paint(layer, false, !followsPart && outfit.clip, outfit.damage, outfit.damageMask,
+                            outfit.pixels.Transmission, outfit.channel + layer.WetSurfaceIndex);
+                    }
                 }
+                if (outfitOnly) { liquid = liquidPixels; surface = response; return result; }
                 // One source-pixel inner edge, computed only when appearance changes.
                 // Neighbours are bounded to this tile, never another actor's atlas slot.
                 for (int y = 0; y < 128; y++) for (int x = 0; x < 128; x++)

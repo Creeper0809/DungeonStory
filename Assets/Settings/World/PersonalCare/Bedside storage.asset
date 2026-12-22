@@ -18,6 +18,7 @@ MonoBehaviour:
   offersHauling: 1
   allowedItems:
   - {fileID: 11400000, guid: 23f5e4fa7f2e99346b6d4e1f4c521c88, type: 2}
+  - {fileID: 11400000, guid: 2e3a0d165f2806447b9b984c7d2110c2, type: 2}
   replenishmentTargets: []
   beltIn: 0
   beltOut: 0

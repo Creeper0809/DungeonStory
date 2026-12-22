@@ -51,7 +51,8 @@ namespace DungeonStory.World.Editor
                 Assert.That(root.Q<Button>("facility-upgrade").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
                 for (int i = 0; i < 8; i++) yield return null;
                 Assert.That(world.Research.CurrentStage.Id, Is.EqualTo("stage:iron"));
-                Assert.That(root.Q<Label>("selection-summary").text, Does.Contain("던전석 Lv.2"));
+                Assert.That(root.Q<Label>("selection-summary").text, Is.EqualTo("던전석"));
+                Assert.That(root.Q<Label>("selection-facts").text, Does.Contain("Lv.2"));
                 SaveDemoGame("core-iron-inspector.png");
                 string researcher = world.Research.CompletionLog.Last().ResearcherId;
                 Assert.That(world.Residents.GetRecentActivity(researcher).Where(e => e.Description.Contains("연구 완료 · 던전석 Lv.2 업그레이드 이용", StringComparison.Ordinal)).Sum(e => e.Count), Is.EqualTo(1));

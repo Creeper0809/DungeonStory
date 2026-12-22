@@ -113,12 +113,13 @@ namespace DungeonStory.World.Construction
             Workers.TryRegisterNewborn(child, parent, welcome);
 
         public void BindWorkRates(Func<string, double> resupplyRate, Func<string, double> carryingLimit,
-            Func<string, string, double> harvestSpeed, Action<string, string, double> awardHarvest)
+            Func<string, string, double> harvestSpeed, ActorPerformance performance)
         {
+            Workers.Performance = performance ?? throw new ArgumentNullException(nameof(performance));
             Workers.ResupplyRate = resupplyRate;
             Workers.CarryingLimit = carryingLimit;
             Workers.HarvestSpeed = harvestSpeed;
-            Workers.AwardHarvest = awardHarvest;
+            Workers.AwardHarvest = performance.Credit;
         }
 
         public void ConfigurePerformance(CharacterPerformance haul, CharacterPerformance build, CharacterPerformance restock)

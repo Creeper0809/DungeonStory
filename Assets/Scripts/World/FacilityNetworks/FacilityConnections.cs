@@ -172,7 +172,7 @@ namespace DungeonStory.World.Industry
                         requested += circuit[end++].RequestedDemand;
                     float fraction = supply <= 0 ? 0 : requested <= supply ? 1 : (float)(supply / requested);
                     for (int i = begin; i < end; i++)
-                        circuit[i].ApplyPowerFraction(fraction);
+                        circuit[i].ApplyPowerFraction(fraction, supply, requested);
                     supply = System.Math.Max(0, supply - requested);
                     begin = end;
                 }

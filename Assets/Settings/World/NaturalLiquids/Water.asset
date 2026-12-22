@@ -14,3 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.WorldLiquidSO
   fluid: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
   density: 1
+  contactStatusTag: {fileID: 11400000, guid: 00d18f7282050984886a24987b83977f, type: 2}
+  contactMinDepthPercent: 45
+  contactRatePerSecond: 1
+  contactMaxAmount: 3
+  landingSplashAmount: 2
+  isFlammable: 0
+  autoIgnitionTemperature: 220
+  burnUnitsPerSecond: 0
+  burnHeatPerUnit: 0
+  burnGasChannel: {fileID: 0}
+  burnGasPerUnit: 0
+  burnContactDamagePerSecond: 0
+  extinguishesFire: 1
+  extinguishPowerPerSecond: 4
+  boilingPoint: 65
+  boilUnitsPerSecond: 25
+  vaporChannel: {fileID: 11400000, guid: b7ba2d0a0749b5843907c9774d5350f9, type: 2}
+  vaporPerLiquidUnit: 0.6
+  electricalConductivity: 1
+  maxConductionRange: 10
+  conductionDamageMultiplier: 1.25
+  corrosionDamagePerSecond: 0
+  armorCorrosionPerSecond: 0

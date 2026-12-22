@@ -421,9 +421,24 @@ namespace DungeonStory.World.Expeditions
                 bool armedGuard = actors is ICharacterArmament arms && arms.TryReadAttack(guard.Id, out guardAttack);
                 double guardInterval = armedGuard ? guardAttack.Interval : guard.Entry.StrikeInterval;
                 targets.Clear();
+                // A sentry can raise the alarm on noise from behind. Firing still requires sight and reach.
+                bool listening = !Alarm && layout.AssaultSound != null && guard.Activity == ExpeditionGuardActivity.Duty &&
+                    (guard.IsPatrol || guard.Post != null);
+                double sensitivity = -1;
                 foreach (var m in members)
-                    if (m.Entry != null && !m.Down && Spots(guard, m.Cell) &&
-                        (!armedGuard || WeaponReaches(guard.Cell, m.Cell, guardAttack.Range))) targets.Add(m);
+                {
+                    if (m.Entry == null || m.Down) continue;
+                    if (listening && !Alarm && m.Order == ExpeditionOrder.Assault)
+                    {
+                        var sound = layout.AssaultSound;
+                        if (sensitivity < 0 && (actors is not IGuardPerception senses ||
+                            !senses.TryReadCapacity(guard.Id, sound.Capacity, out sensitivity)))
+                            throw new InvalidOperationException("Missing guard sense " + sound.Capacity + " on " + guard.Id);
+                        if (sound.IsAudible(guard.Cell, m.Cell, sensitivity) && board.Grid.HasLineOfSight(guard.Cell, m.Cell))
+                            Alarm = true;
+                    }
+                    if (Spots(guard, m.Cell) && (!armedGuard || WeaponReaches(guard.Cell, m.Cell, guardAttack.Range))) targets.Add(m);
+                }
                 if (targets.Count == 0) continue;
                 Alarm = true;
                 if (actors is ICharacterWeaponUse guardUse && guardUse.TryReadWeapon(guard.Id, out _))

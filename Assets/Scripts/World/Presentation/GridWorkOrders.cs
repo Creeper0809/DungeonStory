@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using DungeonStory.World.Runtime;
 using DungeonStory.World.Spatial;
@@ -96,7 +96,7 @@ namespace DungeonStory.World.Presentation
             Add("log","다 자란 나무를 베거나 쓰러진 나무를 수거합니다.");
             Add("clear","묘목, 그루터기, 덤불을 제거합니다.");
             Add("excavate","지형을 파냅니다. 보이지 않는 칸은 굴착 계획으로 남깁니다.");
-            Add("hunt","사냥할 동물이나 물고기를 지정합니다.",startsGroup:true);
+            Add("hunt","활·작살로 사냥할 동물이나 물고기, 도축할 사체를 지정합니다.",startsGroup:true);
             Add("survey","미탐험 지역과 지상에 남은 흔적을 조사합니다.");
             Add("work-area","탐험한 지역의 작업을 허용하거나 보류합니다.",startsGroup:true);
             Add("direct","선택한 주민에게 기존 작업을 지시합니다.");
@@ -156,7 +156,7 @@ namespace DungeonStory.World.Presentation
             Option("excavate","ore","광석","ore");
             if (world.Exploration!=null) Option("excavate","unseen","시야 밖 계획","survey");
             Option("cancel","harvest","자원 채취","harvest-cancel");
-            Option("cancel","hunt","사냥","hunt");
+            Option("cancel","hunt","사냥·도축","hunt");
             Option("cancel","excavation","굴착","excavate");
             Option("cancel","site","건설·정비","site-cancel");
             if (world.Exploration!=null) Option("cancel","survey","조사 요청 전체","survey-cancel");

@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UIElements;
+using DungeonStory.World.Presentation;
 
 namespace DungeonStory.World.Editor
 {
@@ -334,9 +335,12 @@ namespace DungeonStory.World.Editor
                 Assert.That(root.Q("build-placement").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
                 var site = world.Construction.SiteSnapshots.Single(s => s.Cell == cell);
                 var heading = root.Q<Label>("selection-summary");
+                var siteFacts = root.Q<Label>("selection-facts");
+                Assert.That(heading.text, Is.EqualTo("침대"));
+                Assert.That(siteFacts.text, Does.Contain("재질  돌"));
                 string required = site.WorkRequired.ToString("0.##");
                 Assert.That(expectedWork, Is.EqualTo(required));
-                Assert.That(heading.text, Does.Contain($"시공 0 / {required}"));
+                Assert.That(siteFacts.text, Does.Contain($"시공  0 / {required}"));
                 Assert.That(site.Rotation, Is.EqualTo(2));
                 log.WriteLine("PASS two R presses start a left-facing stone bed and remove the ghost");
                 string id = site.Id;
@@ -396,10 +400,10 @@ namespace DungeonStory.World.Editor
                         while (Time.unscaledTime < refresh) yield return null;
                         foreach (var f in DemoRunFrames(3)) yield return f;
                         SaveDemoGame("material-work-progress.png");
-                        Assert.That(heading.text, Does.Contain($"시공 {active.WorkDone:0.##} / {required}"));
-                        log.WriteLine($"PASS active site work in inspector: {heading.text}");
+                        Assert.That(siteFacts.text, Does.Contain($"시공  {active.WorkDone:0.##} / {required}"));
+                        log.WriteLine($"PASS active site work in inspector: {siteFacts.text}");
                         sawProgress = true;
-                        DemoRunClick(root, "facility-close");
+                        host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                     }
                     if (i % 24 == 0) yield return null;
                 }

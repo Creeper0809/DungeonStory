@@ -170,8 +170,10 @@ namespace DungeonStory.World.Equipment
         public IReadOnlyList<EquipmentFeature> Features { get; }
         public double WearSeconds { get; }
         public bool ExclusiveMounts { get; }
+        internal bool ProtectBoundSlotsOnly { get; }
         public EquipmentDefinition(string id, string item, string label, EquipmentLayer layer,
-            EquipmentMountRequirement[] mounts, string[] protectionKinds, EquipmentFeature[] features, double wearSeconds = .6, bool occupiesMounts = false)
+            EquipmentMountRequirement[] mounts, string[] protectionKinds, EquipmentFeature[] features, double wearSeconds = .6, bool occupiesMounts = false,
+            bool protectBoundSlotsOnly = false)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(item) || string.IsNullOrWhiteSpace(label) || layer == null ||
                 mounts == null || mounts.Length == 0 || protectionKinds == null || features == null || !double.IsFinite(wearSeconds) || wearSeconds < 0)
@@ -180,6 +182,7 @@ namespace DungeonStory.World.Equipment
             foreach (var mount in mounts) if (mount.Kind == null || !kinds.Add(mount.Kind)) throw new ArgumentException("Missing or duplicate equipment mount: " + id);
             kinds.Clear(); foreach (var kind in protectionKinds) if (string.IsNullOrWhiteSpace(kind) || !kinds.Add(kind)) throw new ArgumentException("Invalid protection coverage: " + id);
             ExclusiveMounts = occupiesMounts;
+            ProtectBoundSlotsOnly = protectBoundSlotsOnly;
             foreach (var feature in features)
             {
                 if (feature == null) throw new ArgumentException("Missing equipment feature: " + id);

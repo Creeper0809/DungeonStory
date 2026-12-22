@@ -9,6 +9,8 @@ namespace DungeonStory.World.Residents
         public const string Construction = "work:construction";
         public const string Hauling = "work:hauling";
         public const string Harvesting = "work:harvesting";
+        public const string Hunting = "work:hunt";
+        public const string Butchery = "work:butcher";
         public const string Cooking = "work:cooking";
         public const string Checkout = "work:checkout";
         public const string Production = "work:production";
@@ -19,7 +21,9 @@ namespace DungeonStory.World.Residents
         internal static IReadOnlyList<ResidentWorkDefinition> BuiltIn { get; } = Array.AsReadOnly(new[]
         {
             new ResidentWorkDefinition(Construction, "건설", 2), new ResidentWorkDefinition(Hauling, "운반", 2),
-            new ResidentWorkDefinition(Harvesting, "채취", 2), new ResidentWorkDefinition(Cooking, "조리", 3),
+            new ResidentWorkDefinition(Harvesting, "채취", 2),
+            new ResidentWorkDefinition(Hunting, "사냥", 2), new ResidentWorkDefinition(Butchery, "도축", 2),
+            new ResidentWorkDefinition(Cooking, "조리", 3),
             new ResidentWorkDefinition(Checkout, "계산", 3), new ResidentWorkDefinition(Production, "생산", 3),
             new ResidentWorkDefinition(Research, "연구", 3), new ResidentWorkDefinition(Intelligence, "탐문", 3),
             new ResidentWorkDefinition(Cultivation, "재배", 3), new ResidentWorkDefinition(Firefighting, "소방", 3)
@@ -35,12 +39,18 @@ namespace DungeonStory.World.Residents
         internal static FieldWork FieldFor(string kind) => kind switch
         {
             Construction => FieldWork.Construction, Hauling => FieldWork.Hauling,
-            Harvesting => FieldWork.Harvesting, _ => FieldWork.None
+            Harvesting => FieldWork.Harvesting, Hunting => FieldWork.Hunting,
+            Butchery => FieldWork.Butchery, _ => FieldWork.None
         };
     }
 
     [Flags]
-    public enum FieldWork { None = 0, Construction = 1, Hauling = 2, Harvesting = 4, All = Construction | Hauling | Harvesting }
+    public enum FieldWork
+    {
+        None = 0, Construction = 1, Hauling = 2, Harvesting = 4, Hunting = 8, Butchery = 16,
+        HarvestOrders = Harvesting | Hunting | Butchery,
+        All = Construction | Hauling | HarvestOrders
+    }
 
     [Serializable]
     public sealed class SavedWorkPriority

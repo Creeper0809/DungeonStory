@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fdcb8b0ec0a4c87a50b6d45e8da9e9b, type: 3}
+  m_Name: performance_work_handcraft_speed
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.CharacterPerformanceSO
+  id: performance:work:handcraft:speed
+  inputs:
+  - capacity: {fileID: 11400000, guid: 92a16e341f2ffcf4a8198ae87a210151, type: 2}
+    weight: 0.2
+    role: 5
+    requiredThreshold: 0.1
+  - capacity: {fileID: 11400000, guid: 1499809234474b34f857619e9c6b9ffe, type: 2}
+    weight: 0.2
+    role: 1
+    requiredThreshold: 0.1
+  - capacity: {fileID: 11400000, guid: 9f5b3d90f36c93c43ac95b059d0cbb03, type: 2}
+    weight: 0.4
+    role: 7
+    requiredThreshold: 0.1
+  - capacity: {fileID: 11400000, guid: b957e233b5b55ed429234179cc4af91d, type: 2}
+    weight: 0.1
+    role: 1
+    requiredThreshold: 0.1
+  - capacity: {fileID: 11400000, guid: 4def6a536873d6145a43ca2c9d1ecb2b, type: 2}
+    weight: 0.1
+    role: 1
+    requiredThreshold: 0.1
+  displayName: "\uC77C\uBC18 \uC81C\uC791 \uC18D\uB3C4"
+  effectTarget: character:work-speed
+  executionWorkType: work:craft
+  domain: 1
+  resultChannel: 1
+  baseValue: 1
+  primaryProficiency: {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+  secondaryProficiency: {fileID: 0}
+  primarySelector: 
+  secondarySelector: 
+  secondaryWeight: 0

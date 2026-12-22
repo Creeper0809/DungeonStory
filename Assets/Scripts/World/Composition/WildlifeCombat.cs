@@ -48,6 +48,10 @@ namespace DungeonStory.World.Runtime
             {
                 shot = default;
                 if (!combat.TryReadCombatant(actor, out var user) || user.Down || !user.CanAct || user.AttackSpeed <= 0) return false;
+                // Both current tools use a projectile. The work formula already applies aptitude.
+                string skill = world.CombatWorkSkill(actor, true, out _, out _, out _);
+                if (!world.TryReadPerformance(actor, world.actions.Hunting, skill, null, out double rate) || rate <= 0) return false;
+                rate *= user.AttackSpeed;
                 double light = 1;
                 if (world.explorationDefinition != null && world.Environment.Query.TryGetValue(world.explorationDefinition.LightChannel, target, out var level)
                     && level < world.explorationDefinition.LightThreshold) light = .74;
@@ -55,7 +59,7 @@ namespace DungeonStory.World.Runtime
                     user.Health, light, 1 - .15 * world.Weather.PrecipitationIntensity, user.Suppression) * user.RangedAccuracy;
                 if (profile.Ammunition == null)
                 {
-                    shot = new HuntingShot(4, .7 / user.AttackSpeed, 8, 6, Math.Clamp(chance * 1.45, .1, .95));
+                    shot = new HuntingShot(4, .7 / rate, 8, 6, Math.Clamp(chance * 1.45, .1, .95));
                     return distance <= shot.Range;
                 }
                 if (!GetWeapon(actor, profile.Tool, borrowed, out var bow)) return false;
@@ -75,7 +79,7 @@ namespace DungeonStory.World.Runtime
                                 double damage = WeaponRules.Damage(verb, user.Shooting, user.Dexterity, user.Melee, user.Strength,
                                     band.Damage, 1, spec.Material.Damage * spec.GrowthBaseMultiplier, user.Health, 1);
                                 double hit = chance * band.Accuracy * (1 - WeaponRules.Evasion(profile.Evasion, 0, verb.Tracking, 0, false));
-                                shot = new HuntingShot(spec.MaximumRange, (spec.ReloadSeconds + verb.Seconds) / user.AttackSpeed,
+                                shot = new HuntingShot(spec.MaximumRange, (spec.ReloadSeconds + verb.Seconds) / rate,
                                     verb.ProjectileSpeed, damage * ammo.DamageAt(band.Band, false), Math.Clamp(hit, .05, .95));
                                 return true;
                             }
@@ -84,6 +88,17 @@ namespace DungeonStory.World.Runtime
                 }
                 return false;
             }
+
+            public void CreditShot(string actor) =>
+                world.performance.Credit(actor, world.combatFormulas.HitFormula(WeaponAttackKind.Projectile), 1);
+
+            public double ButcheryRate(string actor) => world.performance.Rate(actor, world.actions.Butchery);
+
+            public void RecordKill(string actor, CellCoord cell) =>
+                world.residentSimulation.RecordCharacterExperience(actor, "사냥 성공", cell);
+
+            public void CreditButchery(string actor, double work) =>
+                world.performance.Credit(actor, world.actions.Butchery, work);
 
             public bool Release(string actor, WildlifeProfile profile, bool borrowed, double accuracy, ref uint random, out bool onTarget)
             {

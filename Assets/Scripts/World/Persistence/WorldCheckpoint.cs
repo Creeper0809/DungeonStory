@@ -259,8 +259,36 @@ namespace DungeonStory.World.Persistence
             data.links = links.ToArray();
             var gases = new List<SavedGasDefinition>();
             foreach (var item in space.Environment.GasDefinitions)
-                gases.Add(new SavedGasDefinition { channel = item.Channel, diffusion = item.Diffusion, decay = 0, halfLifeSeconds = item.HalfLifeSeconds, airQualityPenalty = item.AirQualityPenalty, displayName = item.Descriptor.Name,
-                    overlayRgb = new[] { (int)item.Descriptor.OverlayColor.Value.r, item.Descriptor.OverlayColor.Value.g, item.Descriptor.OverlayColor.Value.b } });
+            {
+                var c = item.Combustion;
+                var ct = item.Contact;
+                var cd = item.Condensation;
+                gases.Add(new SavedGasDefinition
+                {
+                    channel = item.Channel, diffusion = item.Diffusion, decay = 0, halfLifeSeconds = item.HalfLifeSeconds,
+                    airQualityPenalty = item.AirQualityPenalty, displayName = item.Descriptor.Name,
+                    overlayRgb = new[] { (int)item.Descriptor.OverlayColor.Value.r, item.Descriptor.OverlayColor.Value.g, item.Descriptor.OverlayColor.Value.b },
+                    lowerExplosiveLimit = c.LowerExplosiveLimit,
+                    blastDamagePerConcentration = c.BlastDamagePerConcentration,
+                    burnSeconds = c.BurnSeconds,
+                    burnPotency = c.BurnPotency,
+                    boundaryDamagePerConcentration = c.BoundaryDamagePerConcentration,
+                    impulseStrength = c.ImpulseStrength,
+                    heatPerConcentration = c.HeatPerConcentration,
+                    smokeChannel = c.SmokeChannel,
+                    smokePerConcentration = c.SmokePerConcentration,
+                    secondaryFireExposure = c.SecondaryFireExposure,
+                    contactStatusId = ct.ContactStatusId,
+                    contactThreshold = ct.ThresholdConcentration,
+                    contactRatePerSecond = ct.RatePerSecond,
+                    contactMaxAmount = ct.MaxAmount,
+                    condensationLiquidKind = cd.LiquidKind,
+                    condensationBelowTemperature = cd.BelowTemperature,
+                    condensationThreshold = cd.ThresholdConcentration,
+                    condensationGasPerSecond = cd.CondenseGasPerSecond,
+                    condensationLiquidUnitsPerGas = cd.LiquidUnitsPerGas,
+                });
+            }
             data.gases = gases.ToArray();
             return data;
         }
@@ -389,7 +417,19 @@ namespace DungeonStory.World.Persistence
                     }
                     // Version 1 predates half-life. Its retired decay field never overrides the current rule.
                     float halfLife = data.version == 1 ? GasDefinition.DefaultHalfLifeSeconds : gas.halfLifeSeconds;
-                    gases.Add(new GasDefinition(gas.channel, gas.diffusion, gas.airQualityPenalty, gas.displayName, color, halfLife));
+                    var combustion = gas.lowerExplosiveLimit > 0f
+                        ? new GasCombustionDefinition(gas.lowerExplosiveLimit, gas.blastDamagePerConcentration, gas.burnSeconds,
+                            gas.burnPotency, gas.boundaryDamagePerConcentration, gas.impulseStrength, gas.heatPerConcentration,
+                            gas.smokeChannel, gas.smokePerConcentration, gas.secondaryFireExposure)
+                        : GasCombustionDefinition.None;
+                    var contact = !string.IsNullOrWhiteSpace(gas.contactStatusId) && gas.contactThreshold > 0f && gas.contactRatePerSecond > 0f && gas.contactMaxAmount > 0f
+                        ? new GasContactDefinition(gas.contactStatusId, gas.contactThreshold, gas.contactRatePerSecond, gas.contactMaxAmount)
+                        : GasContactDefinition.None;
+                    var condensation = !string.IsNullOrWhiteSpace(gas.condensationLiquidKind) && gas.condensationThreshold > 0f && gas.condensationGasPerSecond > 0f && gas.condensationLiquidUnitsPerGas > 0f
+                        ? new GasCondensationDefinition(gas.condensationBelowTemperature, gas.condensationLiquidKind,
+                            gas.condensationThreshold, gas.condensationGasPerSecond, gas.condensationLiquidUnitsPerGas)
+                        : GasCondensationDefinition.None;
+                    gases.Add(new GasDefinition(gas.channel, gas.diffusion, gas.airQualityPenalty, gas.displayName, color, halfLife, combustion, contact, condensation));
                 }
                 Liquids.LiquidSimulation restoredLiquid = null;
                 ResourceSites.ResourceSiteSystem restoredSites = null;

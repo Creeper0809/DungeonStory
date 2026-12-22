@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Respiratory exchange
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:respiratory-exchange
+  displayName: "\uD638\uD761"

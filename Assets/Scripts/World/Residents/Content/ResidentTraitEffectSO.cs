@@ -51,7 +51,7 @@ namespace DungeonStory.World.Content
         [SerializeField, Min(0)] private double factor = 1;
 
         internal abstract string RateLabel { get; }
-        internal sealed override string Describe() => DescribeRate((need ? need.name : "미지정 욕구") + " " + RateLabel, factor);
+        internal sealed override string Describe() => DescribeRate((need ? need.DisplayName : "미지정 욕구") + " " + RateLabel, factor);
         internal sealed override ResidentTraitEffect Compile(in ResidentTraitCompileContext context)
         {
             if (!need || !context.NeedSlots.TryGetValue(need, out int slot))

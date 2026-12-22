@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: tank-FacilityBlueprintSO-tank
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: tank
-  displayName: 
+  displayName: "\uC800\uC7A5 \uD0F1\uD06C"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

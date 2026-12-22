@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Visual discernment
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:visual-discernment
+  displayName: "\uC2DC\uAC01"

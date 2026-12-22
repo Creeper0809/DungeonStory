@@ -16,6 +16,7 @@ namespace DungeonStory.World.Content
         [SerializeField] private BodyGraftPolicySO graftPolicy;
         [SerializeField] private ImplantActivationSO activation;
         public string ExposureProfileId => activation ? activation.ExposureProfileId : null;
+        public string Label => label;
         public string Id => WorldContentKey.Require(id, name);
 
         internal BodyImplantRule Compile(string[] compatibleSlots, Dictionary<BodyCapacitySO,int> columns)

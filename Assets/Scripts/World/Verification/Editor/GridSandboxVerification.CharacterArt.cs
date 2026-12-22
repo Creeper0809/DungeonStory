@@ -81,7 +81,7 @@ namespace DungeonStory.World.Editor
             Assert.That(host.World.Appearance.TryRead(demoActor, out var demoLook) && demoLook.Species == "beastfolk", Is.True, "New residents use the configured beastfolk species.");
             Click("colonist-" + demoActor); Click("inspect-tab-equipment");
             for (int i=0;i<8;i++) yield return null;
-            Click("equipment-dye-toggle");
+            var dyeUi = OpenDyeWorkbenchForUi(demoActor); while (dyeUi.MoveNext()) yield return dyeUi.Current;
             for (int i = 0; i < 4; i++) yield return null;
             Assert.That(root.Q("dye-color-10").worldBound.width, Is.Positive);
             Click("dye-color-10");
@@ -105,7 +105,7 @@ namespace DungeonStory.World.Editor
             CharacterAppearanceVisualVerification.CaptureRow(world, actors, Path.Combine(folder,"characters-original.png"));
             Click("colonist-" + actors[0]); Click("inspect-tab-equipment");
             for (int i = 0; i < 8; i++) yield return null;
-            Click("equipment-dye-toggle");
+            var customDyeUi = OpenDyeWorkbenchForUi(actors[0]); while (customDyeUi.MoveNext()) yield return customDyeUi.Current;
             for (int i = 0; i < 4; i++) yield return null;
             Assert.That(root.Q("dye-color-10").worldBound.width, Is.Positive);
             Click("dye-color-10");
@@ -160,6 +160,9 @@ namespace DungeonStory.World.Editor
             for (int i=0;i<12;i++) yield return null;
             Click("colonist-" + actor); Click("inspect-tab-equipment");
             for (int i=0;i<12;i++) yield return null;
+            Assert.That(root.Q("equipment-list-toggle"), Is.Null);
+            for (int i = 0; i < 6; i++) yield return null;
+            Assert.That(root.Q("equipment-slots").worldBound.width, Is.Positive);
             string folder = Path.Combine(Path.GetDirectoryName(EvidencePath("clothing-film.txt")), "clothing-frames"); Directory.CreateDirectory(folder);
             using var trace = new StreamWriter(Path.Combine(folder,"frames.tsv"));
             trace.WriteLine("frame\tgameSeconds\trealtime\tphase\tworn\tshirt\tunderwear");
@@ -203,13 +206,39 @@ namespace DungeonStory.World.Editor
             }
             bool Worn(string id) => System.Linq.Enumerable.Any(world.EquipmentQuery.ReadLoadout(actor), x=>x.Instance==id);
             void Click(string name) { var b=root.Q<Button>(name);Assert.That(b,Is.Not.Null,name);Assert.That(b.enabledInHierarchy,Is.True,name);using var e=NavigationSubmitEvent.GetPooled();e.target=b;b.SendEvent(e); }
-            void Remove(string id) { Click("equipment-item-"+id);Click("equipment-unequip");Assert.That(Worn(id),Is.False); }
+            void Remove(string id) { Click("gear-slot-"+id);Click("gear-remove");Assert.That(Worn(id),Is.False); }
             void Wear(string id)
             {
-                var fitting=root.Q("equipment-fitting");if(fitting.resolvedStyle.display==DisplayStyle.None)Click("equipment-fitting-toggle");
-                root.Q<DropdownField>("equipment-candidate").value=id;Click("equipment-equip");
+                Click("gear-bag-item-"+id);
+                Assert.That(root.Q<DropdownField>("equipment-candidate").value,Is.EqualTo(id));
+                Click("equipment-equip");
                 // The real order proceeds in resident ticks; do not directly equip or replace the item.
             }
+        }
+        private static System.Collections.IEnumerator OpenDyeWorkbenchForUi(string resident)
+        {
+            var world = host.World;
+            string id = "qa-dye-workbench";
+            CellCoord cell = default;
+            bool found = false;
+            foreach (var facility in world.Facilities.Snapshots)
+                if (facility.Definition.Id == "facility:dye-workbench") { id = facility.Id; cell = facility.Cell; found = true; break; }
+            for (int y = 0; !found && y < world.Grid.Height; y++)
+                for (int x = 0; !found && x < world.Grid.Width; x++)
+                {
+                    cell = new CellCoord(x, y);
+                    if (world.Exploration != null && world.Exploration.Read(cell) != DungeonStory.World.Exploration.CellKnowledge.Visible) continue;
+                    found = world.Facilities.TryPlaceForSetup(id, "facility:dye-workbench", cell, 0, out _);
+                }
+            Assert.That(found, Is.True, "A valid dye-workbench location is required.");
+            Assert.That(host.Selection.TrySelect(host.Coordinates.GetCellCenterWorld(cell)), Is.True);
+            var root = host.GetComponent<UIDocument>().rootVisualElement;
+            DemoRunClick(root, "facility-inspect");
+            for (int i = 0; i < 8; i++) yield return null;
+            DemoRunClick(root, "facility-tab-dyeing");
+            for (int i = 0; i < 4; i++) yield return null;
+            root.Q<DropdownField>("facility-dye-resident").value = resident;
+            for (int i = 0; i < 4; i++) yield return null;
         }
     }
 }

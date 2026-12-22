@@ -210,10 +210,10 @@ namespace DungeonStory.World.Residents
             // 15..19: social affinity & relationship summary
             float maxAff = 0f;
             bool dating = false, married = false, sameHouse = false;
-            relationships.VisitBonds((first, second, score, stage, _, _) =>
+            relationships.VisitBonds((first, second, score, reverse, stage, _, _) =>
             {
                 if (first != id && second != id) return;
-                float norm = Math.Clamp(score / 100f, -1f, 1f);
+                float norm = Math.Clamp((first == id ? score : reverse) / 100f, -1f, 1f);
                 if (Math.Abs(norm) > Math.Abs(maxAff)) maxAff = norm;
                 if (stage == Relationships.PartnershipStage.Dating) dating = true;
                 else if (stage == Relationships.PartnershipStage.Married) married = true;

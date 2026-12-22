@@ -76,10 +76,10 @@ namespace DungeonStory.World.Residents
 
         private int CombatTarget(uint seed)
         {
-            // Select among surviving tissue in stable slot-key order, even if the Inspector array was reordered.
+            // Roll a region first so subdividing one does not redirect unrelated hits.
             int count = 0;
-            foreach (int slot in Plan.HitOrder)
-                if (Health(slot) > 0) count++;
+            foreach (int region in Plan.HitRegions)
+                if (HasLivingTissue(region)) count++;
             if (count == 0) return -1;
             unchecked
             {
@@ -90,13 +90,27 @@ namespace DungeonStory.World.Residents
                 seed ^= seed >> 16;
             }
             int target = (int)(seed % (uint)count);
-            foreach (int slot in Plan.HitOrder)
+            foreach (int region in Plan.HitRegions)
             {
-                if (Health(slot) <= 0 || target-- != 0) continue;
-                return slot;
+                if (!HasLivingTissue(region) || target-- != 0) continue;
+                var members = Plan.RegionMembers(region);
+                if (members.IsEmpty) return region;
+                double total = 0;
+                foreach (int slot in members) if (Health(slot) > 0) total += Plan.Maximum(slot);
+                double draw = total * (seed / (1.0 + uint.MaxValue));
+                foreach (int slot in members)
+                    if (Health(slot) > 0 && (draw -= Plan.Maximum(slot)) < 0) return slot;
+                throw new InvalidOperationException("Invalid hit region on " + Plan.SlotId(region));
             }
             return -1;
         }
+        private bool HasLivingTissue(int region)
+        {
+            if (Health(region) > 0) return true;
+            foreach (int slot in Plan.RegionMembers(region)) if (Health(slot) > 0) return true;
+            return false;
+        }
+
         internal bool TryCombatHit(uint seed, double fraction, out BodyPartSnapshot hit, IBodyProtection protection = null)
         {
             hit = default;

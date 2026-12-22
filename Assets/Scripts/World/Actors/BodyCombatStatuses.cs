@@ -10,8 +10,10 @@ namespace DungeonStory.World.Residents
         public string Label { get; }
         public double Amount { get; }
         public double Remaining { get; }
-        internal CombatStatusSnapshot(string id, string label, double amount, double remaining)
-        { Id = id; Label = label; Amount = amount; Remaining = remaining; }
+        public double Maximum { get; }
+        public double Duration { get; }
+        internal CombatStatusSnapshot(string id, string label, double amount, double remaining, double maximum = 1, double duration = 1)
+        { Id = id; Label = label; Amount = amount; Remaining = remaining; Maximum = maximum; Duration = duration; }
     }
 
     [Serializable]
@@ -52,7 +54,8 @@ namespace DungeonStory.World.Residents
         {
             if (combatStatuses == null) return;
             foreach (var entry in combatStatuses)
-                output.Add(new CombatStatusSnapshot(entry.Definition.Id, entry.Definition.Label, entry.Amount, entry.Remaining));
+                output.Add(new CombatStatusSnapshot(entry.Definition.Id, entry.Definition.Label,
+                    entry.Amount, entry.Remaining, entry.Definition.Maximum, entry.Definition.Seconds));
         }
         internal double CombatStatusRemaining(string id) => FindStatus(id)?.Remaining ?? 0;
         internal bool CanBleed => Plan.Physiology != null;

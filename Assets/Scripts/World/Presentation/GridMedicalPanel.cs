@@ -183,7 +183,14 @@ namespace DungeonStory.World.Presentation
                 if (!body.TryReadIllness(patient, i, out var condition)) continue;
                 if (info.Length > 0) info.Append("   |   ");
                 info.Append(condition.Label).Append(condition.Active ? " · 발현" : " · 경과 관찰");
-                if (body.TryReadPart(patient, condition.SourceSlot, out var affected)) info.Append(" (").Append(affected.Label).Append(')');
+                var sites = condition.SymptomSlots;
+                for (int j = 0; j < sites.Length; j++)
+                {
+                    if (!body.TryReadPart(patient, sites[j], out var affected))
+                        throw new InvalidOperationException($"Unknown symptom site {sites[j]} for {condition.Id}.");
+                    info.Append(j == 0 ? " (" : ", ").Append(affected.Label);
+                }
+                if (!sites.IsEmpty) info.Append(')');
             }
             if (!string.IsNullOrEmpty(slot) && body.TryReadPart(patient, slot, out var part))
             {

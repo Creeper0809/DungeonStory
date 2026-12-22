@@ -15,6 +15,7 @@ MonoBehaviour:
   id: blacksmith-workbench
   displayName: "\uB300\uC7A5\uC7A5\uC774 \uC791\uC5C5\uB300"
   buildCategory: "\uC0DD\uC0B0"
+  showInBuildMenu: 1
   cells:
   - {x: 0, y: 0}
   - {x: 1, y: 0}
@@ -29,6 +30,7 @@ MonoBehaviour:
   blocksMovement: 0
   requiresEnclosedRoom: 0
   allowsWaterPlacement: 0
+  minimumSaleCondition: 0.8
   buildSeconds: 4
   materials:
   - item: {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
@@ -78,4 +80,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cf679a0d139592c46a91488df9945511, type: 2}
   - {fileID: 11400000, guid: ecaca032259145b44a0ff62be8ce0477, type: 2}
   - {fileID: 11400000, guid: 544a708ca55448c418c0725cd69ef4ed, type: 2}
+  - {fileID: 11400000, guid: 5691119c91204d84e8b53c1e0036cbc0, type: 2}
+  - {fileID: 11400000, guid: c446718825f30f046ae80d74c2fea028, type: 2}
+  - {fileID: 11400000, guid: c7fe7d0619d02af4eb2637330ae6dcae, type: 2}
+  - {fileID: 11400000, guid: ba08f2fdcf6ffc64f8535b89756d58ff, type: 2}
+  - {fileID: 11400000, guid: 2af33b18129d43243946194d722d5d13, type: 2}
+  - {fileID: 11400000, guid: 8566bde6dca0e7b4eb3791d4532d6965, type: 2}
+  - {fileID: 11400000, guid: b2b97b249dcb61047bfd44d7556b29f5, type: 2}
   productionStaffing: 1

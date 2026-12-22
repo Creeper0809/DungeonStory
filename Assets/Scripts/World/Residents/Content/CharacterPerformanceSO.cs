@@ -16,6 +16,8 @@ namespace DungeonStory.World.Content
         [SerializeField] private string primarySelector, secondarySelector;
         [SerializeField, Range(0, 1)] private double secondaryWeight;
 
+        internal string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
+
         public bool RequiresSkillContext => !string.IsNullOrEmpty(primarySelector) || !string.IsNullOrEmpty(secondarySelector);
 
         public bool IsWorkSpeed => domain == PerformanceDomain.Work && resultChannel == PerformanceChannel.Speed &&
@@ -48,7 +50,7 @@ namespace DungeonStory.World.Content
                 !double.IsFinite(secondaryWeight) || secondaryWeight < 0 || secondaryWeight > 1 ||
                 (secondaryWeight > 0) != (secondary != null) || (secondary != null && primary == null))
                 throw new ArgumentException("Invalid performance formula " + Id);
-            return new CharacterPerformance(CompileCapacity(capacities), baseValue, resultChannel, primary, secondary, secondaryWeight);
+            return new CharacterPerformance(CompileCapacity(capacities), baseValue, resultChannel, primary, secondary, secondaryWeight, DisplayName, domain);
         }
     }
 }

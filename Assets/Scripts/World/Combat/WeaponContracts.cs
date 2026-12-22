@@ -109,6 +109,13 @@ namespace DungeonStory.World.Combat
         bool Consume();
         bool Release();
     }
+    // Timing queries never grant practice. Report one completed attack, even for a burst.
+    public interface IAttackPractice
+    {
+        double AttackInterval(string actor, WeaponAttackKind kind, double seconds);
+        void CreditAttack(string actor, WeaponAttackKind kind, double interval);
+    }
+
     // Implemented at composition: each operation goes to the existing state owner.
     public interface IWeaponWorld
     {

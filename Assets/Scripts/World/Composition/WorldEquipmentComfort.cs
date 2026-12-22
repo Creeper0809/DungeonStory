@@ -6,7 +6,7 @@ namespace DungeonStory.World.Runtime
     public sealed partial class GridWorld
     {
         private double EquipmentReceptionFactor(string actor) => 1 - (equipment?.ReadReceptionPenalty(actor) ?? 0);
-        private double EquipmentWorkFactor(string actor) => (1 - (equipment?.ReadEncumbrance(actor) ?? 0)) *
+        public double EquipmentWorkFactor(string actor) => (1 - (equipment?.ReadEncumbrance(actor) ?? 0)) *
             (1 - EquipmentHeatPenalty(actor));
         private double EquipmentHeatPenalty(string actor) => equipment != null && equipment.HasHeatSensitivity(actor) &&
             TryReadLocalEquipmentTemperature(actor, out double temperature) ? equipment.ReadHeatPenalty(actor, temperature) : 0;

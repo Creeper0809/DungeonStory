@@ -36,6 +36,7 @@ Shader "DungeonStory/World/LayeredCharacter"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "LocalExploration.hlsl"
             #include "DungeonLighting.hlsl"
+            #include "DungeonGiAndStains.hlsl"
             float _HasWetMap, _CharacterGeometry, _ItemGeometry;
             float _CharacterWetTime;
             float _CharacterLiquidTime;
@@ -289,6 +290,8 @@ Shader "DungeonStory/World/LayeredCharacter"
                     half roomAo = DungeonRoomAO(lightCell, indoorMask, rawLevel);
                     color *= lerp(1.0h, roomAo, 0.65h);
                 }
+                if (_UnlitArtwork < .5)
+                    color = DungeonApplyGi(color, baseRgb, v.world, false, light.w, light.z);
                 if(_UnlitArtwork>.5)color=tex.rgb*v.color.rgb;
                 if (_SurfaceLighting > .5 && _DungeonLightEnabled > .5 && any(_DungeonSurfaceParams.xyz > 0))
                 {

@@ -45,6 +45,13 @@ namespace DungeonStory.World.Editor
             Assert.That(root.Q("door-settings").resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex),
                 "Actual click; selected="+host.Selection.SelectedCell+"; summary="+root.Q<Label>("selection-summary").text+"; pointer="+ScreenPoint());
             Assert.That(root.Q<Label>("door-health").text,Does.StartWith("내구 0/"));
+            if (root.Q<Button>("facility-tab-repair") is Button repairTab)
+            {
+                CheckFacilityOverview(root);
+                LocalMapGesture(repairTab, repairTab.worldBound.center, repairTab.worldBound.center);
+                for(int i=0;i<8;i++)yield return null;
+                Assert.That(root.Q("facility-page-repair").Contains(root.Q("door-auto-repair")),Is.True);
+            }
             var automatic=root.Q<Toggle>("door-auto-repair");
             bool before=integrity.AutomaticRepair;
             automatic.value=!before;
@@ -52,7 +59,7 @@ namespace DungeonStory.World.Editor
             Assert.That(integrity.AutomaticRepair,Is.EqualTo(!before));
             automatic.value=before;
             var repair=root.Q<Button>("door-repair");
-            Assert.That(repair.text,Is.EqualTo("재건"));Assert.That(repair.enabledInHierarchy,Is.True);
+            Assert.That(repair.Q<Label>(className:"command-caption")?.text ?? repair.text,Is.EqualTo("재건"));Assert.That(repair.enabledInHierarchy,Is.True);
             SaveDemoGame("broken-door-controls.png");
             using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=repair;repair.SendEvent(submit);}
             Assert.That(world.Construction.TryGetBoundarySite(edge,out string site),Is.True);

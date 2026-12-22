@@ -12,21 +12,21 @@ namespace DungeonStory.World.Presentation
         private readonly GridWorldBehaviour host;
         private readonly VisualElement anchor, panel, actions, commandBar;
         private readonly Label state, message;
-        private readonly Foldout options;
+        internal VisualElement Options { get; } = new() { name = "maintenance-options" };
         private readonly Toggle automatic;
         private readonly DropdownField priority;
         private readonly Button repair, rebuild, demolish, cancel, apply;
         private GridWorld world;
         private string facility;
         private long placement;
-        private (bool damaged, bool ruined, bool maintenance, bool automatic,
+        private (bool damaged, bool ruined, bool maintenance,
             ConstructionProjectKind? kind, bool cancelled, double done, double required)? shown;
 
         internal GridMaintenancePanel(GridWorldBehaviour host, VisualElement root)
         {
             this.host = host;
             commandBar = root.Q("facility-command-buttons");
-            anchor = root.Q("cooling-settings");
+            anchor = root.Q("selection-facts");
             panel = new VisualElement { name = "maintenance-settings" };
             state = new Label { name = "maintenance-status" };
             state.AddToClassList("status");
@@ -47,10 +47,8 @@ namespace DungeonStory.World.Presentation
             GridCommandTiles.Decorate(demolish, "잔해 철거", GridCommandTiles.Symbol.Demolish);
             GridCommandTiles.Decorate(cancel, "정비 취소", GridCommandTiles.Symbol.Cancel);
             foreach (var button in new[] { repair, rebuild, demolish, cancel }) button.AddToClassList("hud-owned");
-            options = new Foldout { name = "maintenance-options", text = "수리 설정", value = false };
-            var settings = new VisualElement();
-            settings.AddToClassList("tools");
-            automatic = new Toggle("자동 수리") { name = "maintenance-automatic" };
+            Options.AddToClassList("tools");
+            automatic = new Toggle { name = "maintenance-automatic", text = "자동 수리" };
             automatic.AddToClassList("facility-field");
             priority = new DropdownField("우선순위", new List<string>
             {
@@ -58,17 +56,18 @@ namespace DungeonStory.World.Presentation
             }, 0) { name = "maintenance-priority", tooltip = "건설 업무 내 수리 우선순위" };
             priority.AddToClassList("facility-type");
             apply = new Button(Apply) { name = "maintenance-apply", text = "적용" };
-            settings.Add(automatic);
-            settings.Add(priority);
-            settings.Add(apply);
-            options.Add(settings);
-            panel.Add(options);
+            Options.Add(automatic);
+            Options.Add(priority);
+            Options.Add(apply);
+            // The sandbox uses this panel directly. The play HUD moves the controls into its repair tab.
+            panel.Add(Options);
             message = new Label { name = "maintenance-message" };
             message.AddToClassList("status");
             panel.Add(message);
         }
 
-        private bool HasCurrentSelection() => world != null && ReferenceEquals(host.World, world);
+        private bool HasCurrentSelection() => world != null && ReferenceEquals(host.World, world) &&
+            world.Facilities.TryGetSnapshot(facility, out var current) && current.PlacementRevision == placement;
 
         private void Repair()
         {
@@ -120,7 +119,6 @@ namespace DungeonStory.World.Presentation
                 world = current;
                 facility = selected.Id;
                 placement = selected.PlacementRevision;
-                options.SetValueWithoutNotify(false);
                 automatic.SetValueWithoutNotify(selected.AutomaticRepair);
                 priority.SetValueWithoutNotify(priority.choices[selected.RepairPriority - 1]);
                 message.text = "";
@@ -143,7 +141,7 @@ namespace DungeonStory.World.Presentation
                     break;
                 }
             }
-            var display = (damaged, selected.Ruined, selected.UnderMaintenance, selected.AutomaticRepair, kind, cancelled, done, required);
+            var display = (damaged, selected.Ruined, selected.UnderMaintenance, kind, cancelled, done, required);
             if (shown == display) return;
             shown = display;
             bool busy = kind.HasValue || selected.UnderMaintenance;
@@ -154,7 +152,6 @@ namespace DungeonStory.World.Presentation
             if (actions.childCount == 0) actions.RemoveFromHierarchy();
             else if (actions.parent == null) commandBar.Add(actions);
 
-            options.text = selected.AutomaticRepair ? "수리 설정 · 자동" : "수리 설정";
             state.style.display = busy ? DisplayStyle.Flex : DisplayStyle.None;
             state.text = kind.HasValue ? $"{ProjectLabel(kind.Value)} {(cancelled ? "취소 · 정리 중" : $"{done:0.0}/{required:0.0}")}"
                 : selected.UnderMaintenance ? "정비 중" : "";

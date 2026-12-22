@@ -12,6 +12,7 @@ using DungeonStory.World.Spatial;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
+using DungeonStory.World.Presentation;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
@@ -404,8 +405,7 @@ namespace DungeonStory.World.Editor
                     }
                     else if(phase==4 && now-changed>1.5)
                     {
-                        var close=ui.Q<Button>("facility-close");
-                        using(var submit=NavigationSubmitEvent.GetPooled()){submit.target=close;close.SendEvent(submit);}
+                        host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                         host.SetSimulationSpeed(1);phase=5;changed=now;
                     }
                     else if(phase==5 && station.Inventory.Count("quest:red-cloth")==1)

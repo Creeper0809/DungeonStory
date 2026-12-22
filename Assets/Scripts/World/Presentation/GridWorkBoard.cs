@@ -22,17 +22,16 @@ namespace DungeonStory.World.Presentation
         private static readonly string[] ScheduleIcons = { "free", "work", "leisure", "sleep" };
         private static readonly string[] ScheduleClasses = { "slot-anything", "slot-work", "slot-leisure", "slot-sleep" };
         private readonly GridWorldBehaviour host;
-        private readonly VisualElement layer, header;
+        private readonly VisualElement root, layer, header, bulk, scheduleLegend;
+        private readonly Foldout menu, trade;
         private readonly ListView list;
         private readonly Label count, selectedCount, empty;
         private readonly DropdownField bulkKind, bulkPriority;
         private readonly TextField search;
         private readonly DropdownField scheduleSlot, scheduleStart, scheduleHours;
         private readonly Button workMode, scheduleMode;
-        private readonly Label guide;
-        private readonly VisualElement scheduleLegend = new() { pickingMode = PickingMode.Ignore };
         private bool showingSchedule;
-        private readonly Button open, close, selectAll, apply;
+        private readonly Button open, selectAll, apply;
         private readonly List<string> visible = new();
         private readonly List<string> roster = new();
         private readonly HashSet<string> selected = new(StringComparer.Ordinal);
@@ -43,6 +42,12 @@ namespace DungeonStory.World.Presentation
         internal GridWorkBoard(GridWorldBehaviour host, VisualElement root)
         {
             this.host = host;
+            this.root = root;
+            root.RegisterCallback<GeometryChangedEvent>(OnResize);
+            menu = root.Q<Foldout>("game-menu");
+            trade = root.Q<Foldout>("trade-panel");
+            menu.RegisterValueChangedCallback(OnFoldout);
+            trade.RegisterValueChangedCallback(OnFoldout);
             layer = root.Q("work-board-layer");
             header = layer.Q("work-head");
             list = layer.Q<ListView>("work-board-list");
@@ -53,22 +58,20 @@ namespace DungeonStory.World.Presentation
             bulkKind = layer.Q<DropdownField>("work-bulk-kind");
             bulkPriority = layer.Q<DropdownField>("work-bulk-priority");
             open = root.Q<Button>("work-board-open");
-            close = layer.Q<Button>("work-board-close");
+            search.textEdition.placeholder = "주민 검색";
+            bulk = layer.Q("work-bulk");
             selectAll = layer.Q<Button>("work-select-all");
             apply = layer.Q<Button>("work-apply");
-            HudIcons.Apply(close, "close", false, 16);
             HudIcons.Apply(apply, "check", true, 14);
 
             workMode = layer.Q<Button>("work-mode-priority");
             scheduleMode = layer.Q<Button>("work-mode-schedule");
-            guide = layer.Q<Label>("work-guide");
-            scheduleLegend.style.flexDirection = FlexDirection.Row;
-            scheduleLegend.style.alignItems = Align.Center;
-            guide.parent.Add(scheduleLegend);
+            scheduleLegend = layer.Q("work-legend");
             for (int i = 0; i < ScheduleNames.Count; i++)
             {
                 var icon = HudIcons.Image(ScheduleIcons[i], 14);
-                icon.style.marginLeft = 8;
+                icon.style.marginLeft = 10;
+                icon.style.marginRight = 3;
                 scheduleLegend.Add(icon);
                 scheduleLegend.Add(new Label(ScheduleNames[i]) { pickingMode = PickingMode.Ignore });
             }
@@ -93,10 +96,8 @@ namespace DungeonStory.World.Presentation
             list.bindItem = (element, index) => ((Row)element).Bind(visible[index], index);
             list.itemsSource = visible;
             search.RegisterValueChangedCallback(Filter);
-            close.clicked += Close;
             selectAll.clicked += ToggleAll;
             apply.clicked += Apply;
-            layer.RegisterCallback<KeyDownEvent>(KeyDown);
         }
 
         private void ShowWork() => SetMode(false);
@@ -142,8 +143,11 @@ namespace DungeonStory.World.Presentation
             }
             workMode.EnableInClassList("mode-active", !showingSchedule);
             scheduleMode.EnableInClassList("mode-active", showingSchedule);
-            guide.text = showingSchedule ? "" : "1순위가 가장 높음 · — 금지";
-            scheduleLegend.style.display = showingSchedule ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void OnFoldout(ChangeEvent<bool> ev)
+        {
+            if (ev.newValue && (ev.target == menu || ev.target == trade)) Close();
         }
 
         internal void Open()
@@ -152,22 +156,31 @@ namespace DungeonStory.World.Presentation
             layer.AddToClassList("is-open");
             revision = -1;
             Refresh();
-            search.Focus();
+            open.AddToClassList("work-active");
         }
 
-        private void Close()
+        internal void Close()
         {
+            if (!IsOpen) return;
             IsOpen = false;
             layer.RemoveFromClassList("is-open");
+            open.RemoveFromClassList("work-active");
             selected.Clear();
-            open.Focus();
         }
 
-        private void KeyDown(KeyDownEvent evt)
+        private void OnResize(GeometryChangedEvent evt)
         {
-            if (evt.keyCode != UnityEngine.KeyCode.Escape) return;
-            Close();
-            evt.StopPropagation();
+            if (IsOpen && evt.newRect.height != evt.oldRect.height) FitRows();
+        }
+
+        private void FitRows()
+        {
+            // Keep whole rows visible and leave the upper part of the map available.
+            float rowHeight = list.fixedItemHeight;
+            int capacity = Math.Max(1, (int)(root.contentRect.height * .34f / rowHeight));
+            list.style.height = Math.Min(visible.Count, capacity) * rowHeight;
+            list.style.display = visible.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            header.style.paddingRight = visible.Count > capacity ? 13 : 0;
         }
 
         internal void Refresh()
@@ -210,7 +223,8 @@ namespace DungeonStory.World.Presentation
                     visible.Add(id);
             visible.Sort(StringComparer.Ordinal);
             selected.IntersectWith(visible);
-            count.text = visible.Count == roster.Count ? $"주민 {roster.Count}명" : $"검색 {visible.Count}명 / 전체 {roster.Count}명";
+            count.text = visible.Count == roster.Count ? "" : $"{visible.Count} / {roster.Count}";
+            FitRows();
             empty.text = roster.Count == 0 ? "일과에 등록한 주민이 없습니다." : "검색 결과가 없습니다.";
             empty.style.display = visible.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             if (rebuildRows) list.Rebuild();
@@ -231,10 +245,13 @@ namespace DungeonStory.World.Presentation
 
         private void ShowSelection()
         {
-            selectedCount.text = $"선택 {selected.Count}명";
+            bool hasSelection = selected.Count > 0;
+            selectedCount.text = hasSelection ? $"{selected.Count}명 선택" : "";
+            bulk.style.display = hasSelection ? DisplayStyle.Flex : DisplayStyle.None;
+            scheduleLegend.style.display = showingSchedule && !hasSelection ? DisplayStyle.Flex : DisplayStyle.None;
             bool all = visible.Count > 0 && selected.Count == visible.Count;
             selectAll.tooltip = selectAll.text = all ? "선택 해제" : string.IsNullOrWhiteSpace(search.value) ? "전체 선택" : "검색 결과 선택";
-            HudIcons.Apply(selectAll, all ? "select-none" : "select-all", false, 16);
+            HudIcons.Apply(selectAll, all ? "select-all" : "select-none", false, 16);
             selectAll.SetEnabled(visible.Count > 0);
             apply.SetEnabled(selected.Count > 0 && (showingSchedule || columns.Count > 0));
         }
@@ -382,16 +399,17 @@ namespace DungeonStory.World.Presentation
         {
             if (IsOpen) Close();
             search.UnregisterValueChangedCallback(Filter);
-            close.clicked -= Close;
+            root.UnregisterCallback<GeometryChangedEvent>(OnResize);
+            menu.UnregisterValueChangedCallback(OnFoldout);
+            trade.UnregisterValueChangedCallback(OnFoldout);
             selectAll.clicked -= ToggleAll;
             apply.clicked -= Apply;
             workMode.clicked -= ShowWork;
             scheduleMode.clicked -= ShowSchedule;
-            layer.UnregisterCallback<KeyDownEvent>(KeyDown);
             list.itemsSource = null;
             list.bindItem = null;
             list.makeItem = null;
-            scheduleLegend.RemoveFromHierarchy();
+            scheduleLegend.Clear();
             bulkKind.formatListItemCallback = null;
             bulkKind.formatSelectedValueCallback = null;
             foreach (var label in header.Query<Label>(className: "work-column").ToList()) label.RemoveFromHierarchy();

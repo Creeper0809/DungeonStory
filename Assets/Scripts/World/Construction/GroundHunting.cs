@@ -30,7 +30,7 @@ namespace DungeonStory.World.Construction
         private string HuntOrderBlockReason(GroundResourceNode node)
         {
             if (!CanSeeWild(node.Cell)) return "현재 보이지 않음";
-            if (node.OrderedUnits > 0) return "이미 사냥 지정됨";
+            if (node.OrderedUnits > 0) return node.Wild.Mood == WildlifeMood.Dead ? "이미 도축 지정됨" : "이미 사냥 지정됨";
             if (node.Wild.Busy) return "공격 진행 중";
             if (!HuntArea(node.Cell)) return "작업 금지 구역";
             return HabitatWaitReason(node.Definition.Life, node.Cell);
@@ -162,15 +162,27 @@ namespace DungeonStory.World.Construction
                             wild.Mood = swims ? WildlifeMood.Hooked : WildlifeMood.Dead;
                             wild.CorpseAge = 0;
                             BindCarcass(node);
-                            if (!swims) Harvested?.Invoke(wild.Hunter, node.Item, node.Units, node.Cell);
+                            if (!swims)
+                            {
+                                // The order stays on the carcass. The shot can also land after cancellation.
+                                string hunter = wild.Hunter;
+                                wild.LastSeen = node.Cell;
+                                wild.End();
+                                node.Release(hunter);
+                                if (system.Workforce.TryGet(hunter, out var worker)) worker.FinishHunt(node);
+                                Combat.RecordKill(hunter, node.Cell);
+                            }
                         }
                         else { wild.Hit = false; Scare(node, wild.Origin, true); }
                     }
                     if (!struck && node.Cell == wild.Aim) Scare(node, wild.Origin, false);
                     AlarmWildlife(wild.Aim, swims ? 3 : 5, node.Cell == wild.Aim ? wild.Id : 0);
                     if (swims) wild.Begin(HuntPhase.Reel, now, .85);
-                    else if (node.WorkerId != null && node.OrderedUnits > 0) wild.Begin(HuntPhase.Approach, now);
-                    else wild.End();
+                    else if (wild.Mood != WildlifeMood.Dead)
+                    {
+                        if (node.WorkerId != null && node.OrderedUnits > 0) wild.Begin(HuntPhase.Approach, now);
+                        else wild.End();
+                    }
                 }
                 else
                 {
@@ -198,7 +210,7 @@ namespace DungeonStory.World.Construction
                 node.Wild.Mood is not (WildlifeMood.Dead or WildlifeMood.Hooked)) return false;
             int amount = node.Units;
             if (!HarvestToGround(node, amount, cell)) return false;
-            if (node.Definition.Life.Swims) Harvested?.Invoke(actor, node.Item, amount, cell);
+            Harvested?.Invoke(actor, node.Item, amount, cell);
             ChangedHunt();
             return true;
         }

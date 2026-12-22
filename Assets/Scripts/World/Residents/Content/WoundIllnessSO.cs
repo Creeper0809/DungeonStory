@@ -14,7 +14,8 @@ namespace DungeonStory.World.Content
         [SerializeField] private CharacterPerformanceSO recoveryPerformance;
         [SerializeField] private IllnessTriggerSO trigger;
         [SerializeField, Range(0, .99f)] private float capacityFactor = .85f;
-        internal string Id => WorldContentKey.Require(id, name);
+        public string Id => WorldContentKey.Require(id, name);
+        public string Label => label;
 
         internal WoundIllnessRule Compile(Dictionary<BodyCapacitySO,int> columns,
             Predicate<CharacterPerformanceSO> registeredPerformance, Predicate<EnvironmentChannelSO> registeredGas, Predicate<WorldItemSO> registeredItem = null)

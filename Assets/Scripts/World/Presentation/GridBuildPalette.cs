@@ -15,6 +15,8 @@ namespace DungeonStory.World.Presentation
         private readonly Dictionary<string, (Button button, string category, Button quick)> entries = new(StringComparer.Ordinal);
         private readonly Dictionary<string, Button> categoryButtons = new(StringComparer.Ordinal);
         private readonly GridBuildMaterials materials;
+        private readonly Dictionary<string, FacilityArtCatalogSO.Entry> pictures;
+        internal Sprite Illustration(string id) => pictures != null && pictures.TryGetValue(id, out var picture) ? picture.Body : null;
         private GridWorld unlockWorld;
         private int unlockRevision = -1;
         private string category = "전체";
@@ -33,7 +35,7 @@ namespace DungeonStory.World.Presentation
             scroll = root.Q<ScrollView>("build-scroll");
             categories.Clear(); tiles.Clear();
             var artwork = Resources.Load<FacilityArtCatalogSO>("FacilityArtCatalog");
-            var pictures = artwork ? artwork.Compile() : null;
+            pictures = artwork ? artwork.Compile() : null;
             AddCategory("전체");
             foreach (var definition in host.World.Facilities.Definitions)
             {
@@ -42,9 +44,9 @@ namespace DungeonStory.World.Presentation
                 if (!categoryButtons.ContainsKey(group)) AddCategory(group);
                 var button = new Button(() => { materials.CloseMenus(); select(id); }) { name = "build-" + id, tooltip = label };
                 button.AddToClassList("build-tile"); button.AddToClassList("hud-owned");
-                if (pictures != null && pictures.TryGetValue(id, out var picture) && picture.Body != null)
+                if (Illustration(id) is Sprite sprite)
                 {
-                    var image = new Image { sprite = picture.Body, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+                    var image = new Image { sprite = sprite, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
                     image.AddToClassList("build-preview");
                     button.Add(image);
                 }

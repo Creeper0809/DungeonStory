@@ -48,6 +48,32 @@
         </ui:VisualElement>
       </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement name="work-board-layer" class="work-board-layer" picking-mode="Ignore">
+      <ui:VisualElement name="work-board" class="work-board">
+        <ui:VisualElement class="work-line work-titlebar">
+          <ui:Button name="work-mode-priority" text="우선순위" class="work-mode hud-owned hud-hint" tooltip="1순위가 가장 높습니다. ‘—’는 업무 제외입니다." />
+          <ui:Button name="work-mode-schedule" text="시간표" class="work-mode hud-owned" />
+          <ui:DropdownField name="work-schedule-slot" class="schedule-control" tooltip="칸에 칠할 일과" />
+          <ui:VisualElement name="work-legend" class="work-line" picking-mode="Ignore" />
+          <ui:Label name="work-selected" class="work-selected" />
+          <ui:VisualElement name="work-bulk" class="work-line">
+            <ui:DropdownField name="work-bulk-kind" tooltip="일괄 변경할 업무" />
+            <ui:DropdownField name="work-bulk-priority" tooltip="적용할 우선순위" />
+            <ui:DropdownField name="work-schedule-start" class="schedule-control" tooltip="일괄 적용 시작 시각" />
+            <ui:DropdownField name="work-schedule-hours" class="schedule-control" tooltip="적용 시간" />
+            <ui:Button name="work-apply" text="적용" class="hud-owned" />
+          </ui:VisualElement>
+          <ui:Label name="work-count" class="work-count" />
+          <ui:TextField name="work-search" />
+        </ui:VisualElement>
+        <ui:VisualElement name="work-head" class="work-line work-head">
+          <ui:Button name="work-select-all" text="전체 선택" class="work-check hud-owned hud-hint" />
+          <ui:Label text="주민" class="work-person" />
+        </ui:VisualElement>
+        <ui:ListView name="work-board-list" fixed-item-height="32" selection-type="None" />
+        <ui:Label name="work-empty" class="work-empty" />
+      </ui:VisualElement>
+    </ui:VisualElement>
     <ui:VisualElement class="hud-primary">
       <ui:VisualElement class="hud-primary-group rune-dock">
         <ui:Button name="work-board-open" text="업무" />
@@ -244,10 +270,19 @@
         <ui:Label name="selection-summary" class="selection-summary" enable-rich-text="false" />
         </ui:VisualElement>
         <ui:Label name="multi-title" text="선택 목록" class="selection-summary" />
-        <ui:Button name="facility-close" text="×" />
       </ui:VisualElement>
       <ui:VisualElement name="single-inspector">
         <ui:Label name="selection-facts" enable-rich-text="false" class="inspection-facts" style="display: none;" />
+        <ui:Label name="facility-bed-summary" enable-rich-text="false" class="inspection-facts" style="display: none;" />
+      <ui:VisualElement name="facility-bed-assignments" style="display: none;">
+        <ui:Label name="facility-bed-count" />
+        <ui:VisualElement name="facility-bed-occupants" />
+        <ui:VisualElement name="facility-bed-picker" class="bed-assignment-row">
+          <ui:DropdownField name="facility-sleep-resident" />
+          <ui:Button name="facility-sleep-assign" text="배정" class="hud-owned" />
+        </ui:VisualElement>
+        <ui:Label name="facility-bed-error" enable-rich-text="false" style="display: none;" />
+      </ui:VisualElement>
       <ui:VisualElement class="inspector-actions">
       <ui:VisualElement name="character-orders" />
       <ui:VisualElement name="selection-actions" class="tools">
@@ -329,18 +364,17 @@
           <ui:Label name="production-queue" class="status" />
         </ui:ScrollView>
       </ui:VisualElement>
-      <ui:Foldout name="resident-sleep" text="잠자리 · 가족" value="false">
-        <ui:Label name="resident-sleep-status" class="status" enable-rich-text="false" />
-        <ui:VisualElement class="tools">
-          <ui:DropdownField name="resident-sleep-place" label="수면 시설" class="facility-type" />
-          <ui:Button name="facility-sleep-assign" text="배정" />
-          <ui:Button name="facility-sleep-clear" text="배정 해제" />
-        </ui:VisualElement>
+      <ui:Foldout name="resident-sleep" text="관계" value="false">
+        <ui:Label name="resident-rest-mood" class="status" enable-rich-text="false" style="display: none;" />
         <ui:Label name="resident-pregnancy" class="status" enable-rich-text="false" />
-        <ui:VisualElement class="tools">
-          <ui:DropdownField name="resident-romance-other" label="관계 조회" class="facility-type" tooltip="함께 지낸 기록을 볼 상대 주민" />
-          <ui:Label name="resident-romance-history" class="status" enable-rich-text="false" />
+        <ui:VisualElement class="social-header">
+          <ui:Label class="social-person" text="주민" />
+          <ui:Label class="social-kind" text="관계" />
+          <ui:Label class="social-score" text="나 → 상대" />
+          <ui:Label class="social-score" text="상대 → 나" />
         </ui:VisualElement>
+        <ui:VisualElement name="social-rows" class="hud-hint-right" />
+        <ui:Label name="social-empty" text="다른 주민이 없습니다." />
       </ui:Foldout>
       <ui:VisualElement name="facility-staff-settings" class="tools">
         <ui:Label name="facility-staff-mode" class="status" />
@@ -493,7 +527,7 @@
           <ui:Button name="facility-resource" text="Place resource" />
           <ui:Button name="facility-add" text="Add item" />
           <ui:Button name="facility-take" text="Take item" />
-          <ui:TextField name="facility-fluid" label="Fluid" value="water" class="facility-field" />
+          <ui:TextField name="facility-fluid" label="유체" value="water" class="facility-field" />
           <ui:DropdownField name="fluid-origin" label="Origin" class="facility-type" />
           <ui:DropdownField name="fluid-quality" label="Quality" class="facility-type" />
           <ui:Button name="facility-fill" text="Fill" />
@@ -515,38 +549,6 @@
       </ui:VisualElement>
     </ui:ScrollView>
     <ui:Label name="status" class="status" />
-  </ui:VisualElement>
-  <ui:VisualElement name="work-board-layer" class="work-board-layer">
-    <ui:VisualElement name="work-board" class="work-board">
-      <ui:VisualElement class="work-line work-titlebar">
-        <ui:Label text="주민" class="work-title" />
-        <ui:Button name="work-mode-priority" text="업무" class="work-mode" />
-        <ui:Button name="work-mode-schedule" text="시간표" class="work-mode" />
-        <ui:Label name="work-count" class="work-count" />
-        <ui:Button name="work-board-close" text="닫기" />
-      </ui:VisualElement>
-      <ui:VisualElement class="work-line work-searchbar">
-        <ui:Label text="주민 검색" />
-        <ui:TextField name="work-search" />
-        <ui:Button name="work-select-all" text="전체 선택" />
-        <ui:Label name="work-guide" class="work-guide" />
-      </ui:VisualElement>
-      <ui:VisualElement name="work-head" class="work-line work-head">
-        <ui:Label text="선택" class="work-check" />
-        <ui:Label text="주민" class="work-person" />
-      </ui:VisualElement>
-      <ui:ListView name="work-board-list" fixed-item-height="32" selection-type="None" />
-      <ui:Label name="work-empty" class="work-empty" />
-      <ui:VisualElement class="work-line work-footer">
-        <ui:Label name="work-selected" class="work-selected" />
-        <ui:DropdownField name="work-bulk-kind" tooltip="일괄 변경할 업무" />
-        <ui:DropdownField name="work-bulk-priority" tooltip="적용할 우선순위" />
-        <ui:DropdownField name="work-schedule-slot" class="schedule-control" tooltip="칸에 칠할 일과" />
-        <ui:DropdownField name="work-schedule-start" class="schedule-control" tooltip="일괄 적용 시작 시각" />
-        <ui:DropdownField name="work-schedule-hours" class="schedule-control" tooltip="적용 시간 · 자정을 넘어 이어짐" />
-        <ui:Button name="work-apply" text="선택한 주민에게 적용" />
-      </ui:VisualElement>
-    </ui:VisualElement>
   </ui:VisualElement>
   <ui:VisualElement name="campaign-layer" class="campaign-layer">
     <ui:VisualElement name="campaign-window" class="campaign-window">

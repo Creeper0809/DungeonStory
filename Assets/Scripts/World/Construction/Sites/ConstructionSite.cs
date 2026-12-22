@@ -8,6 +8,12 @@ using DungeonStory.World.Spatial;
 namespace DungeonStory.World.Construction
 {
     public enum ConstructionProjectKind { Build, Repair, Rebuild, Demolish }
+    // A move prefers the previous location, but still needs real unreserved cargo and a route.
+    public interface IPreferredPickup
+    {
+        string SourceId { get; }
+    }
+
     // Delivery endpoints own space, acceptable quantities and transfer. Workforce owns routing.
     public interface IWorkDeliveryDestination : IHaulDestination
     {

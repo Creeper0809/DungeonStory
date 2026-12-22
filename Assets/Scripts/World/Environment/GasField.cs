@@ -10,6 +10,159 @@ namespace DungeonStory.World.Environment
     //////////////////////////////
     // 타입 정의 영역
     //////////////////////////////
+    public readonly struct GasCombustionDefinition : IEquatable<GasCombustionDefinition>
+    {
+        public static readonly GasCombustionDefinition None = default;
+
+        public float LowerExplosiveLimit { get; }
+        public float BlastDamagePerConcentration { get; }
+        public float BurnSeconds { get; }
+        public float BurnPotency { get; }
+        public float BoundaryDamagePerConcentration { get; }
+        public float ImpulseStrength { get; }
+        public float HeatPerConcentration { get; }
+        public string SmokeChannel { get; }
+        public float SmokePerConcentration { get; }
+        public float SecondaryFireExposure { get; }
+        public bool IsCombustible => LowerExplosiveLimit > 0f;
+
+        public GasCombustionDefinition(
+            float lowerExplosiveLimit,
+            float blastDamagePerConcentration = 0.75f,
+            float burnSeconds = 6f,
+            float burnPotency = 1.2f,
+            float boundaryDamagePerConcentration = 1.8f,
+            float impulseStrength = 14f,
+            float heatPerConcentration = 2.4f,
+            string smokeChannel = null,
+            float smokePerConcentration = 0.85f,
+            float secondaryFireExposure = 1.5f)
+        {
+            if (!EnvironmentSource.Finite(lowerExplosiveLimit) || lowerExplosiveLimit < 0f || lowerExplosiveLimit > 100f
+                || !EnvironmentSource.Finite(blastDamagePerConcentration) || blastDamagePerConcentration < 0f
+                || !EnvironmentSource.Finite(burnSeconds) || burnSeconds < 0f
+                || !EnvironmentSource.Finite(burnPotency) || burnPotency < 0f
+                || !EnvironmentSource.Finite(boundaryDamagePerConcentration) || boundaryDamagePerConcentration < 0f
+                || !EnvironmentSource.Finite(impulseStrength) || impulseStrength < 0f
+                || !EnvironmentSource.Finite(heatPerConcentration) || heatPerConcentration < 0f
+                || !EnvironmentSource.Finite(smokePerConcentration) || smokePerConcentration < 0f
+                || !EnvironmentSource.Finite(secondaryFireExposure) || secondaryFireExposure < 0f)
+                throw new ArgumentException("Invalid gas combustion definition.");
+
+            LowerExplosiveLimit = lowerExplosiveLimit;
+            BlastDamagePerConcentration = blastDamagePerConcentration;
+            BurnSeconds = burnSeconds;
+            BurnPotency = burnPotency;
+            BoundaryDamagePerConcentration = boundaryDamagePerConcentration;
+            ImpulseStrength = impulseStrength;
+            HeatPerConcentration = heatPerConcentration;
+            SmokeChannel = string.IsNullOrWhiteSpace(smokeChannel) ? null : smokeChannel;
+            SmokePerConcentration = SmokeChannel == null ? 0f : smokePerConcentration;
+            SecondaryFireExposure = secondaryFireExposure;
+        }
+
+        public bool Equals(GasCombustionDefinition other) =>
+            LowerExplosiveLimit == other.LowerExplosiveLimit
+            && BlastDamagePerConcentration == other.BlastDamagePerConcentration
+            && BurnSeconds == other.BurnSeconds
+            && BurnPotency == other.BurnPotency
+            && BoundaryDamagePerConcentration == other.BoundaryDamagePerConcentration
+            && ImpulseStrength == other.ImpulseStrength
+            && HeatPerConcentration == other.HeatPerConcentration
+            && string.Equals(SmokeChannel, other.SmokeChannel, StringComparison.Ordinal)
+            && SmokePerConcentration == other.SmokePerConcentration
+            && SecondaryFireExposure == other.SecondaryFireExposure;
+
+        public override bool Equals(object obj) => obj is GasCombustionDefinition other && Equals(other);
+
+        public override int GetHashCode()
+        {
+            var hc = new HashCode();
+            hc.Add(LowerExplosiveLimit);
+            hc.Add(BlastDamagePerConcentration);
+            hc.Add(BurnSeconds);
+            hc.Add(BurnPotency);
+            hc.Add(BoundaryDamagePerConcentration);
+            hc.Add(ImpulseStrength);
+            hc.Add(HeatPerConcentration);
+            hc.Add(SmokeChannel, StringComparer.Ordinal);
+            hc.Add(SmokePerConcentration);
+            hc.Add(SecondaryFireExposure);
+            return hc.ToHashCode();
+        }
+    }
+
+    public readonly struct GasContactDefinition : IEquatable<GasContactDefinition>
+    {
+        public static readonly GasContactDefinition None = default;
+
+        public string ContactStatusId { get; }
+        public float ThresholdConcentration { get; }
+        public float RatePerSecond { get; }
+        public float MaxAmount { get; }
+        public bool HasContact => !string.IsNullOrWhiteSpace(ContactStatusId) && ThresholdConcentration > 0f && RatePerSecond > 0f && MaxAmount > 0f;
+
+        public GasContactDefinition(string contactStatusId, float thresholdConcentration, float ratePerSecond, float maxAmount = 3f)
+        {
+            if (string.IsNullOrWhiteSpace(contactStatusId)
+                || !EnvironmentSource.Finite(thresholdConcentration) || thresholdConcentration <= 0f || thresholdConcentration > 100f
+                || !EnvironmentSource.Finite(ratePerSecond) || ratePerSecond <= 0f
+                || !EnvironmentSource.Finite(maxAmount) || maxAmount <= 0f)
+                throw new ArgumentException("Invalid gas contact definition.");
+            ContactStatusId = contactStatusId;
+            ThresholdConcentration = thresholdConcentration;
+            RatePerSecond = ratePerSecond;
+            MaxAmount = maxAmount;
+        }
+
+        public bool Equals(GasContactDefinition other) =>
+            string.Equals(ContactStatusId, other.ContactStatusId, StringComparison.Ordinal)
+            && ThresholdConcentration == other.ThresholdConcentration
+            && RatePerSecond == other.RatePerSecond
+            && MaxAmount == other.MaxAmount;
+
+        public override bool Equals(object obj) => obj is GasContactDefinition other && Equals(other);
+        public override int GetHashCode() => HashCode.Combine(ContactStatusId, ThresholdConcentration, RatePerSecond, MaxAmount);
+    }
+
+    public readonly struct GasCondensationDefinition : IEquatable<GasCondensationDefinition>
+    {
+        public static readonly GasCondensationDefinition None = default;
+
+        public float BelowTemperature { get; }
+        public string LiquidKind { get; }
+        public float ThresholdConcentration { get; }
+        public float CondenseGasPerSecond { get; }
+        public float LiquidUnitsPerGas { get; }
+        public bool CanCondense => !string.IsNullOrWhiteSpace(LiquidKind) && ThresholdConcentration > 0f && CondenseGasPerSecond > 0f && LiquidUnitsPerGas > 0f;
+
+        public GasCondensationDefinition(float belowTemperature, string liquidKind, float thresholdConcentration,
+            float condenseGasPerSecond, float liquidUnitsPerGas)
+        {
+            if (string.IsNullOrWhiteSpace(liquidKind)
+                || !EnvironmentSource.Finite(belowTemperature)
+                || !EnvironmentSource.Finite(thresholdConcentration) || thresholdConcentration <= 0f || thresholdConcentration > 100f
+                || !EnvironmentSource.Finite(condenseGasPerSecond) || condenseGasPerSecond <= 0f
+                || !EnvironmentSource.Finite(liquidUnitsPerGas) || liquidUnitsPerGas <= 0f)
+                throw new ArgumentException("Invalid gas condensation definition.");
+            BelowTemperature = belowTemperature;
+            LiquidKind = liquidKind;
+            ThresholdConcentration = thresholdConcentration;
+            CondenseGasPerSecond = condenseGasPerSecond;
+            LiquidUnitsPerGas = liquidUnitsPerGas;
+        }
+
+        public bool Equals(GasCondensationDefinition other) =>
+            BelowTemperature == other.BelowTemperature
+            && string.Equals(LiquidKind, other.LiquidKind, StringComparison.Ordinal)
+            && ThresholdConcentration == other.ThresholdConcentration
+            && CondenseGasPerSecond == other.CondenseGasPerSecond
+            && LiquidUnitsPerGas == other.LiquidUnitsPerGas;
+
+        public override bool Equals(object obj) => obj is GasCondensationDefinition other && Equals(other);
+        public override int GetHashCode() => HashCode.Combine(BelowTemperature, LiquidKind, ThresholdConcentration, CondenseGasPerSecond, LiquidUnitsPerGas);
+    }
+
     public sealed class GasDefinition
     {
         public const float DefaultHalfLifeSeconds = 60;
@@ -18,8 +171,12 @@ namespace DungeonStory.World.Environment
         public float Diffusion { get; }
         public float AirQualityPenalty { get; }
         public float HalfLifeSeconds { get; }
+        public GasCombustionDefinition Combustion { get; }
+        public GasContactDefinition Contact { get; }
+        public GasCondensationDefinition Condensation { get; }
         public GasDefinition(string channel, float diffusion, float airQualityPenalty, string displayName = null, UnityEngine.Color32? overlayColor = null,
-            float halfLifeSeconds = DefaultHalfLifeSeconds)
+            float halfLifeSeconds = DefaultHalfLifeSeconds, GasCombustionDefinition combustion = default,
+            GasContactDefinition contact = default, GasCondensationDefinition condensation = default)
         {
             if (string.IsNullOrWhiteSpace(channel) || channel == EnvironmentChannels.AirQuality || channel == EnvironmentChannels.Ventilation
                 || !EnvironmentSource.Finite(diffusion) || diffusion < 0 || diffusion > 1
@@ -27,6 +184,9 @@ namespace DungeonStory.World.Environment
                 || !EnvironmentSource.Finite(halfLifeSeconds) || halfLifeSeconds < 0) throw new ArgumentException("Invalid gas definition.");
             Descriptor = EnvironmentChannelDefinition.Gas(channel, displayName, overlayColor); Diffusion = diffusion; AirQualityPenalty = airQualityPenalty;
             HalfLifeSeconds = halfLifeSeconds;
+            Combustion = combustion;
+            Contact = contact;
+            Condensation = condensation;
         }
     }
     [BurstCompile]

@@ -1,0 +1,2808 @@
+fileFormatVersion: 2
+guid: 9020cead2d41b2a44b4f8b31c424226c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8612387719741885399
+    second: RuneSkillVfxAtlas_0
+  - first:
+      213: -4508889710019237450
+    second: RuneSkillVfxAtlas_1
+  - first:
+      213: 649111803860609972
+    second: RuneSkillVfxAtlas_2
+  - first:
+      213: -2646309028208348200
+    second: RuneSkillVfxAtlas_3
+  - first:
+      213: 7306049575254790117
+    second: RuneSkillVfxAtlas_4
+  - first:
+      213: 8634998050196165103
+    second: RuneSkillVfxAtlas_5
+  - first:
+      213: -333506902721276701
+    second: RuneSkillVfxAtlas_6
+  - first:
+      213: -5148978913224612552
+    second: RuneSkillVfxAtlas_7
+  - first:
+      213: -5502008742755512284
+    second: RuneSkillVfxAtlas_8
+  - first:
+      213: -5575261359360662138
+    second: RuneSkillVfxAtlas_9
+  - first:
+      213: -3107540054593848544
+    second: RuneSkillVfxAtlas_10
+  - first:
+      213: 2533366474261905108
+    second: RuneSkillVfxAtlas_11
+  - first:
+      213: 7866317883230239332
+    second: RuneSkillVfxAtlas_12
+  - first:
+      213: 493399191638771830
+    second: RuneSkillVfxAtlas_13
+  - first:
+      213: 6478043391565190648
+    second: RuneSkillVfxAtlas_14
+  - first:
+      213: 4247588848160166160
+    second: RuneSkillVfxAtlas_15
+  - first:
+      213: 3388749226551695395
+    second: RuneSkillVfxAtlas_16
+  - first:
+      213: 5857941288943734389
+    second: RuneSkillVfxAtlas_17
+  - first:
+      213: -1242760098564338257
+    second: RuneSkillVfxAtlas_18
+  - first:
+      213: 958306239910974460
+    second: RuneSkillVfxAtlas_19
+  - first:
+      213: -7662643732710552275
+    second: RuneSkillVfxAtlas_20
+  - first:
+      213: 2414821396887614056
+    second: RuneSkillVfxAtlas_21
+  - first:
+      213: -4502918930529321230
+    second: RuneSkillVfxAtlas_22
+  - first:
+      213: 5272421519150661197
+    second: RuneSkillVfxAtlas_23
+  - first:
+      213: -9054929995963082772
+    second: RuneSkillVfxAtlas_24
+  - first:
+      213: 5638935421952087761
+    second: RuneSkillVfxAtlas_25
+  - first:
+      213: -3180410001304850221
+    second: RuneSkillVfxAtlas_26
+  - first:
+      213: -446368105340742796
+    second: RuneSkillVfxAtlas_27
+  - first:
+      213: 1418404714478995708
+    second: RuneSkillVfxAtlas_28
+  - first:
+      213: -8484358792561608126
+    second: RuneSkillVfxAtlas_29
+  - first:
+      213: 2938384700814893719
+    second: RuneSkillVfxAtlas_30
+  - first:
+      213: 4845872464062805857
+    second: RuneSkillVfxAtlas_31
+  - first:
+      213: 331289834827528219
+    second: RuneSkillVfxAtlas_32
+  - first:
+      213: -4213682247374649453
+    second: RuneSkillVfxAtlas_33
+  - first:
+      213: 987815456880989302
+    second: RuneSkillVfxAtlas_34
+  - first:
+      213: 5198746900950276858
+    second: RuneSkillVfxAtlas_35
+  - first:
+      213: -9036682981477543695
+    second: RuneSkillVfxAtlas_36
+  - first:
+      213: 2084574554430037877
+    second: RuneSkillVfxAtlas_37
+  - first:
+      213: 3674801003792508421
+    second: RuneSkillVfxAtlas_38
+  - first:
+      213: -1069269690328858598
+    second: RuneSkillVfxAtlas_39
+  - first:
+      213: -2848474632182013438
+    second: RuneSkillVfxAtlas_40
+  - first:
+      213: -5007967182531606880
+    second: RuneSkillVfxAtlas_41
+  - first:
+      213: 3153579968621411804
+    second: RuneSkillVfxAtlas_42
+  - first:
+      213: -8249643083685560509
+    second: RuneSkillVfxAtlas_43
+  - first:
+      213: 2882102408314810426
+    second: RuneSkillVfxAtlas_44
+  - first:
+      213: 8174553359450713151
+    second: RuneSkillVfxAtlas_45
+  - first:
+      213: -2811145861694341740
+    second: RuneSkillVfxAtlas_46
+  - first:
+      213: 2996931468512127998
+    second: RuneSkillVfxAtlas_47
+  - first:
+      213: -5221836205307713145
+    second: RuneSkillVfxAtlas_48
+  - first:
+      213: 4555687519534485393
+    second: RuneSkillVfxAtlas_49
+  - first:
+      213: 7224952878776444925
+    second: RuneSkillVfxAtlas_50
+  - first:
+      213: 5532797027872572622
+    second: RuneSkillVfxAtlas_51
+  - first:
+      213: -4001806081465549608
+    second: RuneSkillVfxAtlas_52
+  - first:
+      213: -3249786380977380069
+    second: RuneSkillVfxAtlas_53
+  - first:
+      213: -2109772940071224250
+    second: RuneSkillVfxAtlas_54
+  - first:
+      213: -4956764226911436189
+    second: RuneSkillVfxAtlas_55
+  - first:
+      213: 3541353561432101128
+    second: RuneSkillVfxAtlas_56
+  - first:
+      213: 2287353837727989420
+    second: RuneSkillVfxAtlas_57
+  - first:
+      213: 1613398574595838013
+    second: RuneSkillVfxAtlas_58
+  - first:
+      213: -6255364580122604314
+    second: RuneSkillVfxAtlas_59
+  - first:
+      213: 4991089300989189319
+    second: RuneSkillVfxAtlas_60
+  - first:
+      213: -721534759837738864
+    second: RuneSkillVfxAtlas_61
+  - first:
+      213: 7723611205089444257
+    second: RuneSkillVfxAtlas_62
+  - first:
+      213: 3110535400807003711
+    second: RuneSkillVfxAtlas_63
+  - first:
+      213: -2023763034457596316
+    second: RuneSkillVfxAtlas_64
+  - first:
+      213: -5627396432536999652
+    second: RuneSkillVfxAtlas_65
+  - first:
+      213: -6463504903079105485
+    second: RuneSkillVfxAtlas_66
+  - first:
+      213: -81148123150828583
+    second: RuneSkillVfxAtlas_67
+  - first:
+      213: 6619591329349937068
+    second: RuneSkillVfxAtlas_68
+  - first:
+      213: -123428082228608480
+    second: RuneSkillVfxAtlas_69
+  - first:
+      213: -9192727719545901006
+    second: RuneSkillVfxAtlas_70
+  - first:
+      213: -4287040004891872813
+    second: RuneSkillVfxAtlas_71
+  - first:
+      213: 383663288382282933
+    second: RuneSkillVfxAtlas_72
+  - first:
+      213: 1860778662759346993
+    second: RuneSkillVfxAtlas_73
+  - first:
+      213: -770278780647073746
+    second: RuneSkillVfxAtlas_74
+  - first:
+      213: 5240357388690096006
+    second: RuneSkillVfxAtlas_75
+  - first:
+      213: -1499687238020227018
+    second: RuneSkillVfxAtlas_76
+  - first:
+      213: 4245882086816182520
+    second: RuneSkillVfxAtlas_77
+  - first:
+      213: -2202914868610146978
+    second: RuneSkillVfxAtlas_78
+  - first:
+      213: -5342026675970519536
+    second: RuneSkillVfxAtlas_79
+  - first:
+      213: 8622001121857182168
+    second: RuneSkillVfxAtlas_80
+  - first:
+      213: -2764597067401899890
+    second: RuneSkillVfxAtlas_81
+  - first:
+      213: 2779264422619378539
+    second: RuneSkillVfxAtlas_82
+  - first:
+      213: -8304882374163595664
+    second: RuneSkillVfxAtlas_83
+  - first:
+      213: -4039765756484266417
+    second: RuneSkillVfxAtlas_84
+  - first:
+      213: 3225417314181936838
+    second: RuneSkillVfxAtlas_85
+  - first:
+      213: -3380764991099583882
+    second: RuneSkillVfxAtlas_86
+  - first:
+      213: 5602675590809547827
+    second: RuneSkillVfxAtlas_87
+  - first:
+      213: -6449194723731744744
+    second: RuneSkillVfxAtlas_88
+  - first:
+      213: 3980436921632733622
+    second: RuneSkillVfxAtlas_89
+  - first:
+      213: -8892434848663167270
+    second: RuneSkillVfxAtlas_90
+  - first:
+      213: -9059092904437736322
+    second: RuneSkillVfxAtlas_91
+  - first:
+      213: 6363907917904185478
+    second: RuneSkillVfxAtlas_92
+  - first:
+      213: 3894166370669056903
+    second: RuneSkillVfxAtlas_93
+  - first:
+      213: -997966844412937980
+    second: RuneSkillVfxAtlas_94
+  - first:
+      213: -8579687621118203618
+    second: RuneSkillVfxAtlas_95
+  - first:
+      213: -3675122034814031725
+    second: RuneSkillVfxAtlas_96
+  - first:
+      213: 8034714377335031788
+    second: RuneSkillVfxAtlas_97
+  - first:
+      213: 4596274708120429446
+    second: RuneSkillVfxAtlas_98
+  - first:
+      213: -5147730378095539368
+    second: RuneSkillVfxAtlas_99
+  - first:
+      213: 3891539580741245987
+    second: RuneSkillVfxAtlas_100
+  - first:
+      213: 27652926846278559
+    second: RuneSkillVfxAtlas_101
+  - first:
+      213: -6370446052964516599
+    second: RuneSkillVfxAtlas_102
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 205
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dbc62f2009558770800000000000000
+      internalID: 8612387719741885399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_1
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 198
+        width: 38
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9a3e6a2b43d61c0800000000000000
+      internalID: -4508889710019237450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_2
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 193
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bbef981fbb120900800000000000000
+      internalID: 649111803860609972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_3
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 195
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d37bb7a5fb664bd0800000000000000
+      internalID: -2646309028208348200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_4
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 208
+        width: 40
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef847c216d446560800000000000000
+      internalID: 7306049575254790117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_5
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 207
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe1122af9fca5d770800000000000000
+      internalID: 8634998050196165103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_6
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 217
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4582d2d352f5bf0800000000000000
+      internalID: -333506902721276701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_7
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 219
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 835254975f62b88b0800000000000000
+      internalID: -5148978913224612552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_8
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 220
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420d6f80330f4a3b0800000000000000
+      internalID: -5502008742755512284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_9
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 51
+        width: 68
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685a8592551b0a2b0800000000000000
+      internalID: -5575261359360662138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_10
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 223
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02bb2a8e8cccfd4d0800000000000000
+      internalID: -3107540054593848544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_11
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 196
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4deb340d263582320800000000000000
+      internalID: 2533366474261905108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_12
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 196
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46abd30ff66ca2d60800000000000000
+      internalID: 7866317883230239332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_13
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 208
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678081e53f7e8d600800000000000000
+      internalID: 493399191638771830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 205
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f55fc97422a6e950800000000000000
+      internalID: 6478043391565190648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_15
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 197
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0115f7e7d8772fa30800000000000000
+      internalID: 4247588848160166160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_16
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 209
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3285e799771470f20800000000000000
+      internalID: 3388749226551695395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_17
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 207
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ec59ac0969b4150800000000000000
+      internalID: 5857941288943734389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_18
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 209
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad0b085644d0cee0800000000000000
+      internalID: -1242760098564338257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_19
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 199
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf31fe7a2769c4d00800000000000000
+      internalID: 958306239910974460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_20
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 199
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d0a6f9f12d8a590800000000000000
+      internalID: -7662643732710552275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_21
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 199
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862bf75244b238120800000000000000
+      internalID: 2414821396887614056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_22
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 197
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fefa65171b6281c0800000000000000
+      internalID: -4502918930529321230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_23
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 146
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4eb91bef676b2940800000000000000
+      internalID: 5272421519150661197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_24
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 147
+        width: 42
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7579cc42d665280800000000000000
+      internalID: -9054929995963082772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_25
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 167
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d652d0d3e5814e40800000000000000
+      internalID: 5638935421952087761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_26
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 179
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0ff1054f9ecd3d0800000000000000
+      internalID: -3180410001304850221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_27
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 167
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473d91ab29e2ec9f0800000000000000
+      internalID: -446368105340742796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_28
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 181
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf88242a29f2fa310800000000000000
+      internalID: 1418404714478995708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_29
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 167
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a376651a0814a80800000000000000
+      internalID: -8484358792561608126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_30
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 170
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792a381315d37c820800000000000000
+      internalID: 2938384700814893719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_31
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 163
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1677f4fd45fff3340800000000000000
+      internalID: 4845872464062805857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_32
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 157
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18b79a795af89400800000000000000
+      internalID: 331289834827528219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_33
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 150
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3974dd0325ef585c0800000000000000
+      internalID: -4213682247374649453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_34
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 163
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6741803acec65bd00800000000000000
+      internalID: 987815456880989302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_35
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 167
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afadd4423c8a52840800000000000000
+      internalID: 5198746900950276858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_36
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 157
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0963de4b0479280800000000000000
+      internalID: -9036682981477543695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_37
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 149
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fde904385edec10800000000000000
+      internalID: 2084574554430037877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_38
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 150
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5062d430b048ff230800000000000000
+      internalID: 3674801003792508421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_39
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 152
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a104bd2c1e03921f0800000000000000
+      internalID: -1069269690328858598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_40
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 106
+        width: 24
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2026415f96f2878d0800000000000000
+      internalID: -2848474632182013438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_41
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 158
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a6c36e7160208ab0800000000000000
+      internalID: -5007967182531606880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_42
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 149
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd7778e544c3cb20800000000000000
+      internalID: 3153579968621411804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_43
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 150
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ff929e251638d80800000000000000
+      internalID: -8249643083685560509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_44
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 115
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30f6edced84ff720800000000000000
+      internalID: 2882102408314810426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_45
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 107
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c298348f8d17170800000000000000
+      internalID: 8174553359450713151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_46
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 98
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d36ed9bbdccf8d0800000000000000
+      internalID: -2811145861694341740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_47
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 99
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbeadcca4d379920800000000000000
+      internalID: 2996931468512127998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_48
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 101
+        width: 40
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7892c5343af4887b0800000000000000
+      internalID: -5221836205307713145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_49
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 127
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19f888579ad093f30800000000000000
+      internalID: 4555687519534485393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_50
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 103
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7e7622d50344460800000000000000
+      internalID: 7224952878776444925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_51
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 106
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec48ea4359178cc40800000000000000
+      internalID: 5532797027872572622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_52
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 123
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc7f36429ab678c0800000000000000
+      internalID: -4001806081465549608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_53
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 103
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15e0fd218076e2d0800000000000000
+      internalID: -3249786380977380069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_54
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 106
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64cb25660b498b2e0800000000000000
+      internalID: -2109772940071224250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_55
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 51
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362849b9239063bb0800000000000000
+      internalID: -4956764226911436189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_56
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 84
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801993d1d4a652130800000000000000
+      internalID: 3541353561432101128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_57
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 78
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae376d42305ebf10800000000000000
+      internalID: 2287353837727989420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_58
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 84
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3018e79471f36610800000000000000
+      internalID: 1613398574595838013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_59
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 79
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec4b358e0b7039a0800000000000000
+      internalID: -6255364580122604314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_60
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 77
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc96bb7649e34540800000000000000
+      internalID: 4991089300989189319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_61
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 81
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09856c275f79cf5f0800000000000000
+      internalID: -721534759837738864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_62
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 79
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a145963877cf2b60800000000000000
+      internalID: 7723611205089444257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_63
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 76
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36f06a7777da2b20800000000000000
+      internalID: 3110535400807003711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_64
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 74
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46e96951e362ae3e0800000000000000
+      internalID: -2023763034457596316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_65
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 60
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19e45482c877e1b0800000000000000
+      internalID: -5627396432536999652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_66
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 84
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c69f729840d46a0800000000000000
+      internalID: -6463504903079105485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_67
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 51
+        width: 38
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dbb7614634bfdef0800000000000000
+      internalID: -81148123150828583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_68
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 51
+        width: 44
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca7a820fd338ddb50800000000000000
+      internalID: 6619591329349937068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_69
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 71
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022c47b20de794ef0800000000000000
+      internalID: -123428082228608480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_70
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 72
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230749f18dedc6080800000000000000
+      internalID: -9192727719545901006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_71
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 51
+        width: 46
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d1f78a44df5184c0800000000000000
+      internalID: -4287040004891872813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_72
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 73
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc52616abb035500800000000000000
+      internalID: 383663288382282933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_73
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 74
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133b56fb550d2d910800000000000000
+      internalID: 1860778662759346993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_74
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 76
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e289285b78b6f45f0800000000000000
+      internalID: -770278780647073746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_75
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 70
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68f77f8c74d79b840800000000000000
+      internalID: 5240357388690096006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_76
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 64
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6302e97176a003be0800000000000000
+      internalID: -1499687238020227018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_77
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 67
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f07fd623476cea30800000000000000
+      internalID: 4245882086816182520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_78
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 69
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5dd01a399cad61e0800000000000000
+      internalID: -2202914868610146978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_79
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 52
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ecd1e9a0f4dd5b0800000000000000
+      internalID: -5342026675970519536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_80
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 64
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d91159c65087a770800000000000000
+      internalID: 8622001121857182168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_81
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e805c6a5d9d22a9d0800000000000000
+      internalID: -2764597067401899890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_82
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 56
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63fb17644ee19620800000000000000
+      internalID: 2779264422619378539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_83
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 62
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e739a5b712fbc80800000000000000
+      internalID: -8304882374163595664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_84
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 58
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f46d7f4b27edfe7c0800000000000000
+      internalID: -4039765756484266417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_85
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 52
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6753055fbf2cc20800000000000000
+      internalID: 3225417314181936838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_86
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 51
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672ce64172c1511d0800000000000000
+      internalID: -3380764991099583882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_87
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 53
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33474fdf3c3b0cd40800000000000000
+      internalID: 5602675590809547827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_88
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 53
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81855ac619bdf76a0800000000000000
+      internalID: -6449194723731744744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_89
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 11
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9b4cc7a4a5d3730800000000000000
+      internalID: 3980436921632733622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_90
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 6
+        width: 30
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade90298e99b79480800000000000000
+      internalID: -8892434848663167270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_91
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 2
+        width: 51
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c1ab32003a74280800000000000000
+      internalID: -9059092904437736322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_92
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 35
+        width: 25
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68889fda884215850800000000000000
+      internalID: 6363907917904185478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_93
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 28
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78350049eabda0630800000000000000
+      internalID: 3894166370669056903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_94
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 32
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409362541728622f0800000000000000
+      internalID: -997966844412937980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_95
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 12
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e19ee63d093dee880800000000000000
+      internalID: -8579687621118203618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_96
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 11
+        width: 50
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398e2b02bf75ffcc0800000000000000
+      internalID: -3675122034814031725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_97
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 12
+        width: 45
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce747cc082a018f60800000000000000
+      internalID: 8034714377335031788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_98
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 14
+        width: 44
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68361a3be7f39cf30800000000000000
+      internalID: 4596274708120429446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_99
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 13
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85bc026be769f88b0800000000000000
+      internalID: -5147730378095539368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_100
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 17
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c547361a6810630800000000000000
+      internalID: 3891539580741245987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_101
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 2
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b1ca1c03e326000800000000000000
+      internalID: 27652926846278559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RuneSkillVfxAtlas_102
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 9
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90db2402111a797a0800000000000000
+      internalID: -6370446052964516599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RuneSkillVfxAtlas_0: 8612387719741885399
+      RuneSkillVfxAtlas_1: -4508889710019237450
+      RuneSkillVfxAtlas_10: -3107540054593848544
+      RuneSkillVfxAtlas_100: 3891539580741245987
+      RuneSkillVfxAtlas_101: 27652926846278559
+      RuneSkillVfxAtlas_102: -6370446052964516599
+      RuneSkillVfxAtlas_11: 2533366474261905108
+      RuneSkillVfxAtlas_12: 7866317883230239332
+      RuneSkillVfxAtlas_13: 493399191638771830
+      RuneSkillVfxAtlas_14: 6478043391565190648
+      RuneSkillVfxAtlas_15: 4247588848160166160
+      RuneSkillVfxAtlas_16: 3388749226551695395
+      RuneSkillVfxAtlas_17: 5857941288943734389
+      RuneSkillVfxAtlas_18: -1242760098564338257
+      RuneSkillVfxAtlas_19: 958306239910974460
+      RuneSkillVfxAtlas_2: 649111803860609972
+      RuneSkillVfxAtlas_20: -7662643732710552275
+      RuneSkillVfxAtlas_21: 2414821396887614056
+      RuneSkillVfxAtlas_22: -4502918930529321230
+      RuneSkillVfxAtlas_23: 5272421519150661197
+      RuneSkillVfxAtlas_24: -9054929995963082772
+      RuneSkillVfxAtlas_25: 5638935421952087761
+      RuneSkillVfxAtlas_26: -3180410001304850221
+      RuneSkillVfxAtlas_27: -446368105340742796
+      RuneSkillVfxAtlas_28: 1418404714478995708
+      RuneSkillVfxAtlas_29: -8484358792561608126
+      RuneSkillVfxAtlas_3: -2646309028208348200
+      RuneSkillVfxAtlas_30: 2938384700814893719
+      RuneSkillVfxAtlas_31: 4845872464062805857
+      RuneSkillVfxAtlas_32: 331289834827528219
+      RuneSkillVfxAtlas_33: -4213682247374649453
+      RuneSkillVfxAtlas_34: 987815456880989302
+      RuneSkillVfxAtlas_35: 5198746900950276858
+      RuneSkillVfxAtlas_36: -9036682981477543695
+      RuneSkillVfxAtlas_37: 2084574554430037877
+      RuneSkillVfxAtlas_38: 3674801003792508421
+      RuneSkillVfxAtlas_39: -1069269690328858598
+      RuneSkillVfxAtlas_4: 7306049575254790117
+      RuneSkillVfxAtlas_40: -2848474632182013438
+      RuneSkillVfxAtlas_41: -5007967182531606880
+      RuneSkillVfxAtlas_42: 3153579968621411804
+      RuneSkillVfxAtlas_43: -8249643083685560509
+      RuneSkillVfxAtlas_44: 2882102408314810426
+      RuneSkillVfxAtlas_45: 8174553359450713151
+      RuneSkillVfxAtlas_46: -2811145861694341740
+      RuneSkillVfxAtlas_47: 2996931468512127998
+      RuneSkillVfxAtlas_48: -5221836205307713145
+      RuneSkillVfxAtlas_49: 4555687519534485393
+      RuneSkillVfxAtlas_5: 8634998050196165103
+      RuneSkillVfxAtlas_50: 7224952878776444925
+      RuneSkillVfxAtlas_51: 5532797027872572622
+      RuneSkillVfxAtlas_52: -4001806081465549608
+      RuneSkillVfxAtlas_53: -3249786380977380069
+      RuneSkillVfxAtlas_54: -2109772940071224250
+      RuneSkillVfxAtlas_55: -4956764226911436189
+      RuneSkillVfxAtlas_56: 3541353561432101128
+      RuneSkillVfxAtlas_57: 2287353837727989420
+      RuneSkillVfxAtlas_58: 1613398574595838013
+      RuneSkillVfxAtlas_59: -6255364580122604314
+      RuneSkillVfxAtlas_6: -333506902721276701
+      RuneSkillVfxAtlas_60: 4991089300989189319
+      RuneSkillVfxAtlas_61: -721534759837738864
+      RuneSkillVfxAtlas_62: 7723611205089444257
+      RuneSkillVfxAtlas_63: 3110535400807003711
+      RuneSkillVfxAtlas_64: -2023763034457596316
+      RuneSkillVfxAtlas_65: -5627396432536999652
+      RuneSkillVfxAtlas_66: -6463504903079105485
+      RuneSkillVfxAtlas_67: -81148123150828583
+      RuneSkillVfxAtlas_68: 6619591329349937068
+      RuneSkillVfxAtlas_69: -123428082228608480
+      RuneSkillVfxAtlas_7: -5148978913224612552
+      RuneSkillVfxAtlas_70: -9192727719545901006
+      RuneSkillVfxAtlas_71: -4287040004891872813
+      RuneSkillVfxAtlas_72: 383663288382282933
+      RuneSkillVfxAtlas_73: 1860778662759346993
+      RuneSkillVfxAtlas_74: -770278780647073746
+      RuneSkillVfxAtlas_75: 5240357388690096006
+      RuneSkillVfxAtlas_76: -1499687238020227018
+      RuneSkillVfxAtlas_77: 4245882086816182520
+      RuneSkillVfxAtlas_78: -2202914868610146978
+      RuneSkillVfxAtlas_79: -5342026675970519536
+      RuneSkillVfxAtlas_8: -5502008742755512284
+      RuneSkillVfxAtlas_80: 8622001121857182168
+      RuneSkillVfxAtlas_81: -2764597067401899890
+      RuneSkillVfxAtlas_82: 2779264422619378539
+      RuneSkillVfxAtlas_83: -8304882374163595664
+      RuneSkillVfxAtlas_84: -4039765756484266417
+      RuneSkillVfxAtlas_85: 3225417314181936838
+      RuneSkillVfxAtlas_86: -3380764991099583882
+      RuneSkillVfxAtlas_87: 5602675590809547827
+      RuneSkillVfxAtlas_88: -6449194723731744744
+      RuneSkillVfxAtlas_89: 3980436921632733622
+      RuneSkillVfxAtlas_9: -5575261359360662138
+      RuneSkillVfxAtlas_90: -8892434848663167270
+      RuneSkillVfxAtlas_91: -9059092904437736322
+      RuneSkillVfxAtlas_92: 6363907917904185478
+      RuneSkillVfxAtlas_93: 3894166370669056903
+      RuneSkillVfxAtlas_94: -997966844412937980
+      RuneSkillVfxAtlas_95: -8579687621118203618
+      RuneSkillVfxAtlas_96: -3675122034814031725
+      RuneSkillVfxAtlas_97: 8034714377335031788
+      RuneSkillVfxAtlas_98: 4596274708120429446
+      RuneSkillVfxAtlas_99: -5147730378095539368
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

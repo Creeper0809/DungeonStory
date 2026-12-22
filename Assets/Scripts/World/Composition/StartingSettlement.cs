@@ -48,7 +48,7 @@ namespace DungeonStory.World.Runtime
             {
                 var person = draft.Residents[i];
                 if (!candidate.Construction.Workforce.TryAdd(person.Name, spawnCells[i], bagCapacity, origin: person.Origin) ||
-                    !candidate.Residents.TryEnroll(person.Name, person.Origin.Seed))
+                    !candidate.Residents.TryEnroll(person.Name, person.Origin.Seed, person.Origin.StartingBackground))
                     throw new InvalidOperationException("Starting resident rejected: " + person.Name);
                 var equipment = personalEquipment;
                 if (person.Origin.Species != null && speciesEquipment != null &&

@@ -241,7 +241,7 @@ namespace DungeonStory.World.Presentation
             toolbarActions.Add((runeOpen, ToggleRuneWorkshop));
             equipment = new GridEquipmentPanel(host, document.rootVisualElement);
             var orderGroups = new GridWorkOrderGroups();
-            facilities = new GridFacilityPanel(host, toolbar, status, Choose, equipment, orderGroups);
+            facilities = new GridFacilityPanel(host, toolbar, status, Choose, equipment, orderGroups, SelectResident);
             characterOrders = new GridCharacterOrders(host,document.rootVisualElement,status);
             workOrders = new GridWorkOrders(host, document.rootVisualElement, status, Choose, facilities.RunMapCommand,
                 cell => characterOrders.OpenAt(cell, host.WorldCamera.WorldToScreenPoint(host.Coordinates.CellToWorld.MultiplyPoint3x4(new Vector3(cell.X+.5f, cell.Y+.5f, 0)))),
@@ -295,8 +295,12 @@ namespace DungeonStory.World.Presentation
             host.Selection.UsesSurface=() => mode is "select" or "facility-inspect" || mode=="orders-target" && workOrders.TargetsResources;
             host.Selection.AreaSelected+=ApplyOrderArea;
             host.Selection.CellClicked += Apply;
-            host.Selection.TryDismissOnRightClick = TryDismissOrders;
-            host.Selection.TryDismissBeforeWorldClick = facilities.CloseMaterialMenu;
+            host.Selection.TryDismissOnRightClick = () => TryDismissOrders(fromEscape: false);
+            host.Selection.TryDismissBeforeWorldClick = () =>
+            {
+                workBoard.Close();
+                return facilities.CloseMaterialMenu();
+            };
             host.Selection.TryConsumeWheel = TryCycleMaterial;
             host.Selection.CellRightClicked += OnObjectRightClicked;
             host.Selection.BlocksPointer = BlocksPointer;
@@ -319,6 +323,7 @@ namespace DungeonStory.World.Presentation
             runeWorkshop.Hide();
             colonyHud.Stock.Close();
             studies.Hide();
+            workBoard.Close();
             HideWorkOrders(); characterOrders.CloseMenu();
         }
 
@@ -327,6 +332,7 @@ namespace DungeonStory.World.Presentation
             ClearMulti();
             runeWorkshop.Hide();
             studies.Hide();
+            workBoard.Close();
             HideWorkOrders(); characterOrders.Clear();
             if (host.World.Construction.Workforce.TryReadWorker(id, out _)) characterOrders.SelectResident(id);
             facilities.InspectHealth(id, ref mode);
@@ -342,6 +348,7 @@ namespace DungeonStory.World.Presentation
             if (!host.World.Facilities.TryGetSnapshot(DemoSession.Scenario.DemoCoreId, out var core)) return;
             ClearMulti();
             studies.Hide();
+            workBoard.Close();
             HideWorkOrders();
             characterOrders.Clear();
             mode = "select";
@@ -361,6 +368,7 @@ namespace DungeonStory.World.Presentation
             ClearMulti();
             runeWorkshop.Hide();
             studies.Hide();
+            workBoard.Close();
             HideWorkOrders();
             if (characterOrders.SelectResident(id)) facilities.InspectCharacter(id, ref mode);
         }
@@ -434,21 +442,26 @@ namespace DungeonStory.World.Presentation
 
         private void Choose(string choice)
         {
-            if (choice is not ("pause" or "speed1" or "speed3" or "speed4"))
+            if (choice is "pause" or "speed1" or "speed3" or "speed4")
             {
-                ClearMulti();
-                runeWorkshop?.Hide();
+                host.SetSimulationSpeed(choice == "pause" ? 0 : choice == "speed1" ? 1 : choice == "speed3" ? 3 : 4);
+                status.text = string.Empty;
+                return;
             }
-            if (choice == "research-open")
+            ClearMulti();
+            runeWorkshop?.Hide();
+            if (choice == "work-board-open" && workBoard.IsOpen) { workBoard.Close(); return; }
+            if (choice != "select") workBoard.Close();
+            if (choice is "research-open" or "work-board-open")
             {
-                if (studies.IsOpen) { studies.Hide(); return; }
+                if (choice == "research-open" && studies.IsOpen) { studies.Hide(); return; }
                 CloseDockTools();
-                studies.Open();
+                if (choice == "research-open") studies.Open();
+                else workBoard.Open();
                 return;
             }
             if (choice.StartsWith("research-", StringComparison.Ordinal)) { studies.Submit(choice); return; }
-            if (studies.IsOpen && choice != "pause" && choice != "speed1" && choice != "speed3" && choice != "speed4")
-                studies.Hide();
+            if (studies.IsOpen) studies.Hide();
             if (choice == "orders-target") { mode = choice; linkStart = null; return; }
             if (choice == "orders-close" || choice == "orders-open" && workOrders.IsOpen)
             {
@@ -482,7 +495,6 @@ namespace DungeonStory.World.Presentation
                 if (toolbar.ClassListContains("industry-active")) facilities.Choose("facility-panel", ref mode);
                 quests.Show(); return;
             }
-            if (choice == "work-board-open") { workBoard.Open(); return; }
             if (choice == "world-map-open") { campaign.Open(); return; }
             if (choice.StartsWith("trade-", StringComparison.Ordinal))
             {
@@ -493,6 +505,8 @@ namespace DungeonStory.World.Presentation
             if (choice.StartsWith("facility-", StringComparison.Ordinal) || choice == "shelf-apply")
             {
                 facilities.Choose(choice, ref mode);
+                if (choice is "facility-inspect" or "facility-next" or "facility-inspect-external")
+                    SyncInspectedResident();
                 linkStart = null;
                 return;
             }
@@ -520,11 +534,6 @@ namespace DungeonStory.World.Presentation
                 bool ok = choice == "save" ? SaveCheckpoint() : LoadCheckpoint();
                 status.text = ok ? (choice == "save" ? "던전을 저장했습니다." : "저장한 던전을 불러왔습니다.") : "저장 또는 불러오기 실패 · " + LastPersistenceError;
                 return;
-            }
-            if (choice == "pause" || choice == "speed1" || choice == "speed3" || choice == "speed4")
-            {
-                host.SetSimulationSpeed(choice == "pause" ? 0 : choice == "speed1" ? 1 : choice == "speed3" ? 3 : 4);
-                status.text = string.Empty; return;
             }
             if (choice == "cold" || choice == "mild")
             {
@@ -569,7 +578,7 @@ namespace DungeonStory.World.Presentation
             Vector2 point = RuntimePanelUtils.ScreenToPanel(toolbar.panel, new Vector2(screen.x, host.Selection.PointerScreenHeight - screen.y));
             if (toolbar.worldBound.Contains(point)) return true;
             for (var hit = toolbar.panel.Pick(point); hit != null; hit = hit.parent)
-                if (hit.name == "build-dock" || hit.name == "research-settings" || hit.name == "local-map-mini" || hit.name == "local-map-layer" || hit.name == "colonist-strip" || hit.name == "demo-core-focus" || hit.name == "colony-overview" || hit.name == "resource-list" || hit.name == "hud-alerts" || hit.name == "time-controls" || hit.name == "quest-panel" || hit.name == "game-menu" || hit.name == "facility-controls" || hit.name == "selection-command-bar" || hit.name == "orders-panel" || hit.ClassListContains(GenericDropdownMenu.ussClassName)) return true;
+                if (hit.name == "work-board" || hit.name == "build-dock" || hit.name == "research-settings" || hit.name == "local-map-mini" || hit.name == "local-map-layer" || hit.name == "colonist-strip" || hit.name == "demo-core-focus" || hit.name == "colony-overview" || hit.name == "resource-list" || hit.name == "hud-alerts" || hit.name == "time-controls" || hit.name == "quest-panel" || hit.name == "game-menu" || hit.name == "facility-controls" || hit.name == "selection-command-bar" || hit.name == "orders-panel" || hit.ClassListContains(GenericDropdownMenu.ussClassName)) return true;
             return false;
         }
 
@@ -586,19 +595,28 @@ namespace DungeonStory.World.Presentation
             return facilities.CycleMaterial(delta, point);
         }
 
-        private bool TryDismissOrders()
+        private bool TryDismissOrders(bool fromEscape)
         {
+            if (host.InspectionDetailsOpen) { facilities.UpdateDetails(true); return true; }
             if (runeWorkshop?.IsOpen == true) { runeWorkshop.Hide(); return true; }
             if (colonyHud.Stock.IsOpen) { colonyHud.Stock.Close(); return true; }
             if (studies.IsOpen) { studies.Hide(); return true; }
+            if (workBoard.IsOpen) { workBoard.Close(); return true; }
             if (facilities.Building && !host.GameplayBlocked && host.HomePresentationVisible &&
-                !localMap.BlocksPointer && !colonyHud.IsEventOpen && !workBoard.IsOpen && !campaign.IsOpen &&
+                !localMap.BlocksPointer && !colonyHud.IsEventOpen && !campaign.IsOpen &&
                 !equipment.IsModalOpen && !caravan.IsOpen)
             {
-                if (!facilities.DismissBuildPanel()) Choose("facility-close");
+                if (!facilities.DismissBuildPanel()) DismissFacilityPanel();
                 return true;
             }
-            if (mode == "facility-inspect" && CanSelectMany() && facilities.CollapseInspectionTab()) return true;
+            if (mode == "facility-inspect" && facilities.Inspecting && CanSelectMany())
+            {
+                if (facilities.CollapseInspectionTab()) return true;
+                // A right click on the map issues orders to the selected resident.
+                if (!fromEscape && characterOrders.SelectedActor != null) return false;
+                DismissFacilityPanel();
+                return true;
+            }
             if (multi.Active || host.Selection.CancelBox())
             {
                 ClearMulti();
@@ -606,7 +624,7 @@ namespace DungeonStory.World.Presentation
                 return true;
             }
             if (!workOrders.IsOpen || host.GameplayBlocked || localMap.BlocksPointer || !host.HomePresentationVisible ||
-                colonyHud.IsEventOpen || workBoard.IsOpen || campaign.IsOpen || equipment.IsModalOpen || caravan.IsOpen) return false;
+                colonyHud.IsEventOpen || campaign.IsOpen || equipment.IsModalOpen || caravan.IsOpen) return false;
             if (workOrders.BlocksPointer) workOrders.ClosePopup();
             else if (characterOrders.IsMenuOpen) characterOrders.CloseMenu();
             else Choose("orders-close");
@@ -625,12 +643,18 @@ namespace DungeonStory.World.Presentation
             multi.Clear();
         }
 
-        private void FinishMulti()
+        internal void DismissFacilityPanel()
         {
             characterOrders.Clear();
             facilities.LeaveInspection(ref mode);
+            linkStart = null;
             host.GetComponent<GridView>().ShowSelection(null);
             status.text = string.Empty;
+        }
+
+        private void FinishMulti()
+        {
+            DismissFacilityPanel();
             multi.Commit();
         }
 
@@ -642,12 +666,24 @@ namespace DungeonStory.World.Presentation
             FinishMulti();
         }
 
+        private void SyncInspectedResident()
+        {
+            var actor = facilities.SelectedCharacterId;
+            if (actor == characterOrders.SelectedActor) return;
+            if (actor == null || !characterOrders.SelectResident(actor)) characterOrders.Clear();
+        }
+
         private void InspectOne(CellCoord cell)
         {
-            if (!caravan.IsOpen && facilities.InspectDoor(cell, ref mode)) return;
+            if (!caravan.IsOpen && facilities.InspectDoor(cell, ref mode))
+            {
+                characterOrders.Clear();
+                return;
+            }
             if (characterOrders.SelectAt(cell))
             { facilities.InspectCharacter(characterOrders.SelectedActor, ref mode); return; }
             bool inspected = !caravan.IsOpen && facilities.InspectCell(cell, ref mode);
+            if (inspected) SyncInspectedResident();
             if (!inspected || facilities.InspectingGround) status.text = ResourceSiteLabel(cell, inspected);
         }
 
@@ -1052,15 +1088,17 @@ namespace DungeonStory.World.Presentation
                 if (document.isActiveAndEnabled && document.rootVisualElement?.panel != null) BindToolbar();
             }
             bool escapePressed = escape?.WasPressedThisFrame() == true;
+            if (host.InspectionDetailsOpen)
+            {
+                facilities.UpdateDetails(escapePressed);
+                return;
+            }
             if (host.GameplayBlocked) { colonyHud?.Stock.Close(); studies?.Hide(); runeWorkshop?.Hide(); }
             runeWorkshop?.Refresh();
             localMap?.ReadInput(escapePressed);
+            if (host.GameplayBlocked || localMap?.IsOpen == true) workBoard?.Close();
             if (environment == null || host.World == null || host.GameplayBlocked) return;
-            if (escapePressed)
-            {
-                if (!TryDismissOrders() && facilities.ShowingResident && CanSelectMany())
-                    Choose("facility-close");
-            }
+            if (escapePressed) TryDismissOrders(fromEscape: true);
             else if (Keyboard.current is { } keyboard && keyboard.rKey.wasPressedThisFrame &&
                 !keyboard.ctrlKey.isPressed && !keyboard.altKey.isPressed && !keyboard.leftMetaKey.isPressed && !keyboard.rightMetaKey.isPressed &&
                 PlacingFacility && toolbar.panel.focusController.focusedElement is not TextField &&

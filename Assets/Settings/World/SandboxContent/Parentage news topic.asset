@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f09aefb8b3df459286a4e626777a1fab, type: 3}
+  m_Name: Parentage news topic
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.ResidentRumorTopicSO
+  id: rumor:parentage-news
+  source: {fileID: 11400000, guid: 21a272c7885a4594d8403a285204c6f5, type: 2}
+  witnesses: {fileID: 11400000, guid: 9d042977b9c647a47805711f80aded4d, type: 2}
+  relay: {fileID: 11400000, guid: a03fa2a7eb1b3a546bd8928f0cf4d7f4, type: 2}
+  claimText: {fileID: 11400000, guid: 4c8d344f75b576445bb59f644a090905, type: 2}
+  witnessIntensityScale: 0
+  emoticon: "\U0001F605"

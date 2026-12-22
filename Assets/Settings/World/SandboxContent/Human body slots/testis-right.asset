@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f1da2a82cae4c31ae6c0cc49935372e, type: 3}
+  m_Name: testis-right
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodySlotSO
+  id: testis:right
+  displayName: "\uC624\uB978\uCABD \uACE0\uD658"
+  part: {fileID: 11400000, guid: 9979ff2a59a93764a8f073d410e7c484, type: 2}
+  parent: {fileID: 11400000, guid: 12e675ecdd71adf4187d9b85979413a6, type: 2}
+  attachments: []
+  minimumAttachmentAge: 0
+  equipmentCell: {x: -1, y: -1}
+  equipmentExample: {fileID: 0}

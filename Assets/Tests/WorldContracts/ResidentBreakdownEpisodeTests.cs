@@ -7,6 +7,7 @@ using DungeonStory.World.Industry;
 using DungeonStory.World.Liquids;
 using DungeonStory.World.Navigation;
 using DungeonStory.World.Persistence;
+using DungeonStory.World.Relationships;
 using DungeonStory.World.Residents;
 using DungeonStory.World.ResourceSites;
 using DungeonStory.World.Runtime;
@@ -113,6 +114,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.Construction.Workforce.SetPaused(Person,true),Is.False);
             double pollution=Pollution(world); long water=world.Liquids.TotalUnits;
             int food=Food(world), affinity=world.Residents.AffinityBetween(Person,Helper);
+            int helperAffinity=world.Residents.AffinityBetween(Helper,Person);
             var start=Worker(world).Cell;
             bool executed=false, held=false, usedCleanBypass=false;
             void Step()
@@ -180,7 +182,10 @@ namespace DungeonStory.Tests.WorldContracts
                 case ResidentBreakdownKind.BedFixation:case ResidentBreakdownKind.ToiletFixation:
                     Assert.That(held,Is.True,"Venue fixation must actually occupy its reserved place."); break;
                 case ResidentBreakdownKind.SeekComfort:
-                    Assert.That(world.Residents.AffinityBetween(Person,Helper),Is.GreaterThan(affinity)); break;
+                    Assert.That(world.Residents.AffinityBetween(Person,Helper),Is.GreaterThan(affinity));
+                    Assert.That(world.Residents.AffinityBetween(Helper,Person),Is.EqualTo(helperAffinity));
+                    Assert.That(world.Residents.LastAffinityChange(Person,Helper),Is.EqualTo(AffinityCause.Comfort));
+                    break;
             }
             Assert.That(world.Facilities.Snapshots.All(f=>Enumerable.Range(0,f.Definition.Seats).All(slot=>f.SeatHolder(slot)!=Person)),Is.True,"Completed episodes release their seats.");
             Assert.That(world.Construction.Workforce.SetPaused(Person,true),Is.True);
@@ -378,6 +383,10 @@ namespace DungeonStory.Tests.WorldContracts
         {
             var world=Create(ResidentBreakdownKind.SeekComfort);
             var saved=GridWorldPersistence.CaptureForSceneReload(world);
+            var bond=saved.residents.relationships.Single(row=>row.first==Helper && row.second==Person);
+            bond.directional=true;
+            bond.affinity=0;
+            bond.reverseAffinity=10;
             saved.construction.workers.Single(w=>w.id==Helper).cell=new SavedCell(new CellCoord(12,1));
             saved.construction.workers.Single(w=>w.id==Neighbour).paused=true;
             Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved,world,out var loaded,out var error),Is.True,error);world=loaded;
@@ -401,6 +410,8 @@ namespace DungeonStory.Tests.WorldContracts
             double before=Need(world,"need:fun");
             for(int i=0;i<120;i++)world.Tick(.1,Ambient);
             Assert.That(Need(world,"need:fun"),Is.EqualTo(before).Within(1e-9),"A blocked meeting cannot grant comfort remotely.");
+            Assert.That(world.Residents.AffinityBetween(Person,Helper),Is.EqualTo(10));
+            Assert.That(world.Residents.AffinityBetween(Helper,Person),Is.Zero);
             Assert.That(Read(world).BreakdownKind,Is.EqualTo(ResidentBreakdownKind.SeekComfort));
             Assert.That(world.TryChangeBoundary(wall,new CellBoundary(BoundaryKind.Open),out _,out failure),Is.True,failure.ToString());
             for(int i=0;i<1800 && Read(world).FixationCause!=null;i++)world.Tick(.1,Ambient);

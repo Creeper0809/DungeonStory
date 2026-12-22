@@ -46,6 +46,16 @@ namespace DungeonStory.World.Residents
             }
         }
 
+        // Adult learning changes continuously even between body capacity stages.
+        public static double LearningMultiplier(double years)
+        {
+            if (!double.IsFinite(years) || years < 0) throw new ArgumentOutOfRangeException(nameof(years));
+            if (years < 18) return 1;
+            if (years < 25) return 1.30 - .15 * (years - 18) / 7;
+            if (years < 35) return 1.15 - .15 * (years - 25) / 10;
+            return years < 65 ? 1 - .01 * (years - 35) : .70;
+        }
+
         internal int StageAt(double years)
         {
             int index = Array.BinarySearch(starts, years);

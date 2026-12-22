@@ -82,6 +82,50 @@
               "effects": ""
             }
           ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-female/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-female/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
         }
       ]
     },
@@ -130,7 +174,7 @@
           "dataPath": "Runtime/beastfolk-female/Tail-data.png",
           "effects": "Runtime/beastfolk-female/Tail-effects.png",
           "group": "Back",
-          "slot": "torso",
+          "slot": "tail",
           "pivotX": 64.0,
           "pivotY": 68.5,
           "behindBody": true
@@ -141,7 +185,7 @@
           "dataPath": "Runtime/beastfolk-female/LeftEar-data.png",
           "effects": "Runtime/beastfolk-female/LeftEar-effects.png",
           "group": "Head",
-          "slot": "head",
+          "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
           "pivotX": 42.5,
           "pivotY": 17.5,
           "behindBody": false
@@ -152,7 +196,7 @@
           "dataPath": "Runtime/beastfolk-female/RightEar-data.png",
           "effects": "Runtime/beastfolk-female/RightEar-effects.png",
           "group": "Head",
-          "slot": "head",
+          "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
           "pivotX": 55.0,
           "pivotY": 13.5,
           "behindBody": false
@@ -221,6 +265,64 @@
               "stage": 4,
               "group": "",
               "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Tail guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-female/TailGuard.png",
+              "dataPath": "Runtime/beastfolk-female/TailGuard-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "tail",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-female/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/beastfolk-female/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-female/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/beastfolk-female/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
               "effects": ""
             }
           ]
@@ -315,6 +417,50 @@
               "effects": ""
             }
           ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-male/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-male/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
         }
       ]
     },
@@ -363,7 +509,7 @@
           "dataPath": "Runtime/beastfolk-male/Tail-data.png",
           "effects": "Runtime/beastfolk-male/Tail-effects.png",
           "group": "Back",
-          "slot": "torso",
+          "slot": "tail",
           "pivotX": 63.5,
           "pivotY": 74.0,
           "behindBody": true
@@ -374,7 +520,7 @@
           "dataPath": "Runtime/beastfolk-male/LeftEar-data.png",
           "effects": "Runtime/beastfolk-male/LeftEar-effects.png",
           "group": "Head",
-          "slot": "head",
+          "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
           "pivotX": 44.0,
           "pivotY": 15.5,
           "behindBody": false
@@ -385,7 +531,7 @@
           "dataPath": "Runtime/beastfolk-male/RightEar-data.png",
           "effects": "Runtime/beastfolk-male/RightEar-effects.png",
           "group": "Head",
-          "slot": "head",
+          "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
           "pivotX": 60.5,
           "pivotY": 19.0,
           "behindBody": false
@@ -430,6 +576,64 @@
               "stage": 4,
               "group": "",
               "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Tail guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-male/TailGuard.png",
+              "dataPath": "Runtime/beastfolk-male/TailGuard-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "tail",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-male/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/beastfolk-male/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/beastfolk-male/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/beastfolk-male/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
               "effects": ""
             }
           ]
@@ -548,6 +752,50 @@
               "effects": ""
             }
           ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-female/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-female/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
         }
       ]
     },
@@ -660,6 +908,50 @@
               "stage": 4,
               "group": "",
               "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-female/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-female/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-female/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
               "effects": ""
             }
           ]
@@ -778,6 +1070,50 @@
               "effects": ""
             }
           ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-male/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-male/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
         }
       ]
     },
@@ -882,6 +1218,50 @@
               "stage": 4,
               "group": "",
               "slot": "",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Ear guard.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/EarGuardLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-male/EarGuardRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
+              "effects": ""
+            }
+          ]
+        },
+        {
+          "equipmentPath": "Assets/Settings/World/SandboxContent/Outfitting/Equipment care/Earring.asset",
+          "equipmentOrder": 0,
+          "layers": [
+            {
+              "rgbaPath": "Runtime/human-male/EarringLeft.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-left.asset",
+              "effects": ""
+            },
+            {
+              "rgbaPath": "Runtime/human-male/EarringRight.png",
+              "dataPath": "Runtime/EarMetal-data.png",
+              "stage": 10,
+              "group": "",
+              "slot": "Assets/Settings/World/SandboxContent/Human body slots/ear-right.asset",
               "effects": ""
             }
           ]

@@ -1,4 +1,6 @@
-﻿using DungeonStory.World.Runtime;
+using DungeonStory.World.Runtime;
+using DungeonStory.World.Persistence;
+using DungeonStory.World.Residents;
 using System;
 using System.Collections;
 using System.IO;
@@ -27,6 +29,219 @@ namespace DungeonStory.World.Editor
         private static IEnumerator demoProof;
         private static string demoError;
 
+        public static void VerifyResidentAptitudes()
+        {
+            RequireBatch();
+            CharacterOriginContractTests.SameOriginPreservesCreationValuesAndCheckpoint();
+            var scenario = AssetDatabase.LoadAssetAtPath<DemoScenarioSO>("Assets/Settings/World/Demo/DemoScenario.asset");
+            var draft = scenario.CreateDraft(1241);
+            Assert.That(draft.TryChooseSettlement(draft.Region.Home, out var reason), Is.True, reason);
+            var world = scenario.CreateWorld(draft, out _);
+            CharacterOriginContractTests.AgeScalesNewPracticeAndPreservesInitialExperience();
+            CharacterOriginContractTests.StartingConditionsAndProsthesisSurviveReload();
+            NewGameDraftContractTests.StartingHealthUsesStoryRiskAndExcludesIncompatibleConditions();
+            CharacterOriginContractTests.CheckStartingTraitRolls(world);
+            var initial = draft.Residents.ToArray();
+            Assert.That(initial.Select(person => person.DisplayName), Is.Unique);
+            for (int i = 0; i < initial.Length; i++)
+                Assert.That(world.CharacterDisplayName(initial[i].Name), Is.EqualTo(initial[i].DisplayName));
+            Assert.That(draft.TryLock(0, true), Is.True);
+            Assert.That(draft.TryReroll(0), Is.False);
+            Assert.That(draft.RerollUnlocked(), Is.EqualTo(draft.Residents.Count - 1));
+            Assert.That(draft.Residents[0].Origin, Is.SameAs(initial[0].Origin));
+            Assert.That(draft.Residents.Select(person => person.DisplayName), Is.Unique);
+            for (int i = 1; i < initial.Length; i++)
+            {
+                Assert.That(draft.Residents[i].Name, Is.EqualTo(initial[i].Name));
+                Assert.That(draft.Residents[i].DisplayName, Is.Not.EqualTo(initial[i].DisplayName));
+                Assert.That(draft.Residents[i].Origin.StartingBackground, Is.Not.EqualTo(initial[i].Origin.StartingBackground));
+            }
+            var rerolled = scenario.CreateWorld(draft, out _);
+            var locked = draft.Residents[0].Name;
+            var save = GridWorldPersistence.CaptureForSceneReload(rerolled);
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, rerolled, out var loaded, out var error), Is.True, error);
+            foreach (string skill in new[] { "proficiency:ranged-combat", "proficiency:fieldwork" })
+            {
+                var range = draft.Skills.Single(entry => entry.Id == skill);
+                Assert.That(range.Maximum, Is.GreaterThan(range.Minimum), skill);
+                var levels = new System.Collections.Generic.HashSet<int>();
+                foreach (var resident in draft.Residents)
+                {
+                    var xp = resident.Origin.Proficiencies.Single(entry => entry.SkillId == skill).Experience;
+                    Assert.That(xp, Is.InRange((double)range.Minimum, (double)range.Maximum), skill);
+                    Assert.That(world.TryReadProficiency(resident.Name, skill, out var original), Is.True);
+                    Assert.That(rerolled.TryReadProficiency(resident.Name, skill, out var current), Is.True);
+                    Assert.That(loaded.TryReadProficiency(resident.Name, skill, out var restored), Is.True);
+                    if (resident.Name == locked) Assert.That(xp, Is.EqualTo(original), skill);
+                    Assert.That(current, Is.EqualTo(xp), skill);
+                    Assert.That(restored, Is.EqualTo(xp), skill);
+                    levels.Add(new ProficiencyProgress(original).Level);
+                    levels.Add(new ProficiencyProgress(current).Level);
+                    Debug.Log($"DEMO_SKILL {resident.Name} {skill} initial={original} reroll={current} restored={restored}");
+                }
+                Assert.That(levels.Count, Is.GreaterThan(1), skill);
+            }
+            Assert.That(rerolled.Residents.GetTraits(locked).Select(t => t.Id),
+                Is.EqualTo(world.Residents.GetTraits(locked).Select(t => t.Id)));
+            foreach (var candidate in draft.Residents.Skip(1))
+            {
+                var traits = rerolled.Residents.GetTraits(candidate.Name);
+                Assert.That(traits.Count(t => t.PersonalityAxes.Count > 0), Is.InRange(1, 2));
+                Assert.That(traits.Count(t => t.PersonalityAxes.Count == 0), Is.InRange(1, 3));
+            }
+            foreach (var resident in draft.Residents)
+            {
+                var origin = resident.Origin;
+                var cost = resident.Allocation;
+                Assert.That(cost.SkillCost, Is.EqualTo(origin.Proficiencies.Sum(p => draft.Budget.SkillCost((int)p.Experience))));
+                Assert.That(cost.SkillCost + cost.TraitCost + cost.AptitudeCost, Is.LessThanOrEqualTo(cost.Budget));
+                Assert.That(loaded.CharacterDisplayName(resident.Name), Is.EqualTo(resident.DisplayName));
+                Assert.That(loaded.Residents.ReadStartingBackground(resident.Name), Is.EqualTo(origin.StartingBackground));
+                Assert.That(loaded.Bodies.TryReadAge(resident.Name, out var age), Is.True);
+                Assert.That(age.Years, Is.EqualTo(origin.StartingAge.Value).Within(.00001));
+                int disease = 0;
+                foreach (var condition in origin.StartingHealth)
+                {
+                    if (condition.IsImplant)
+                    {
+                        Assert.That(loaded.Bodies.TryReadPart(resident.Name, condition.Slot, out var part), Is.True);
+                        Assert.That(part.ImplantId, Is.EqualTo(condition.Id));
+                        continue;
+                    }
+                    Assert.That(loaded.Bodies.TryReadIllness(resident.Name, disease++, out var illness) && illness.Active, Is.True);
+                    Assert.That(illness.Id, Is.EqualTo(condition.Id));
+                    Assert.That(illness.SourceSlot, Is.EqualTo(condition.Slot));
+                }
+                Assert.That(loaded.Bodies.GetIllnessCount(resident.Name), Is.EqualTo(disease));
+                Assert.That(cost.Features, Is.EquivalentTo(loaded.Residents.GetTraits(resident.Name).Select(t => t.Id)
+                    .Concat(loaded.Residents.ReadAptitudes(resident.Name).Select(a => a.SkillId))));
+                foreach (var aptitude in loaded.Residents.ReadAptitudes(resident.Name))
+                {
+                    Assert.That(loaded.TryReadProficiency(resident.Name, aptitude.SkillId, out var trainedXp), Is.True);
+                    Assert.That(trainedXp, Is.EqualTo(origin.Proficiencies.Single(p => p.SkillId == aptitude.SkillId).Experience));
+                    Assert.That(new ProficiencyProgress(trainedXp).Level, Is.AtLeast(5), aptitude.Label);
+                }
+                Assert.That(loaded.Bodies.TryReadSex(resident.Name, out var sex), Is.True);
+                Assert.That(sex, Is.EqualTo(world.Bodies.PreviewStartingSex(resident.Name, origin.Seed)));
+            }
+            var sample = draft.StageReroll();
+            Assert.That(sample.TryReroll(0), Is.False);
+            var originalCandidate = draft.Residents[1];
+            var seenNames = new System.Collections.Generic.HashSet<string>();
+            var seenStories = new System.Collections.Generic.HashSet<string>();
+            var eligible = scenario.BackgroundChoices.ToDictionary(story => story.id,
+                story => scenario.StartingStory(story.id).PreferredWork.ToArray().Select(skill => skill.Id).ToArray());
+            var startingRules = world.Residents.StartingRules();
+            foreach (var resident in draft.Residents)
+            {
+                var key = resident.Origin.StartingBackground;
+                Assert.That(eligible[key], Does.Contain(loaded.Residents.ReadAptitudes(resident.Name).First().SkillId), key);
+                Assert.That(scenario.StartingStory(resident.Name).title, Is.Not.Null.And.Not.Empty, "Legacy story key");
+            }
+            Assert.That(sample.TryReroll(1, _ => false), Is.False);
+            Assert.That(sample.Residents[1], Is.SameAs(originalCandidate));
+            int young = 0, older = 0, youngIll = 0, olderIll = 0, peak = 0;
+            int multipleHealth = 0, youngMulti = 0, olderMulti = 0, most = 0;
+            var conditions = new System.Collections.Generic.HashSet<string>();
+            int trained = 0, untrained = 0, trainedLevels = 0, untrainedLevels = 0, lowestTrained = int.MaxValue;
+            int multiple = 0;
+            for (int i = 0; i < 2000; i++)
+            {
+                var outgoing = sample.Residents[1];
+                Assert.That(sample.TryReroll(1), Is.True);
+                var pick = sample.Residents[1];
+                Assert.That(pick.DisplayName, Is.Not.EqualTo(outgoing.DisplayName));
+                Assert.That(pick.Origin.StartingBackground, Is.Not.EqualTo(outgoing.Origin.StartingBackground));
+                Assert.That(sample.Residents.Select(person => person.DisplayName), Is.Unique);
+                seenNames.Add(pick.DisplayName);
+                var story = pick.Origin.StartingBackground;
+                seenStories.Add(story);
+                var aptitudes = startingRules.Draw(pick.Name, pick.Origin.Seed, story).aptitudes;
+                Assert.That(eligible[story], Does.Contain(aptitudes.First().SkillId), story);
+                Assert.That(pick.Allocation.Features, Is.SupersetOf(aptitudes.Select(a => a.SkillId)), story);
+                int sampledAge = (int)pick.Origin.StartingAge.Value;
+                var health = pick.Origin.StartingHealth;
+                bool sick = health.Count > 0;
+                foreach (var state in health) conditions.Add(state.Id);
+                if (health.Count > 1)
+                {
+                    multipleHealth++;
+                    most = Math.Max(most, health.Count);
+                    if (sampledAge <= 25) youngMulti++;
+                    if (sampledAge >= 65) olderMulti++;
+                    Assert.That(health.Select(c => c.Id), Is.Unique);
+                    Assert.That(health.Where(c => c.Slot != null).Select(c => c.Slot), Is.Unique);
+                }
+                if (sampledAge <= 25) { young++; if (sick) youngIll++; }
+                if (sampledAge >= 65) { older++; if (sick) olderIll++; }
+                var points = pick.Allocation;
+                int aptitudeCount = 0;
+                foreach (var skill in pick.Origin.Proficiencies)
+                {
+                    int level = new ProficiencyProgress(skill.Experience).Level;
+                    if (points.Features.Contains(skill.SkillId))
+                    {
+                        aptitudeCount++;
+                        trained++;
+                        trainedLevels += level;
+                        lowestTrained = Math.Min(lowestTrained, level);
+                        Assert.That(level, Is.AtLeast(5), skill.SkillId);
+                    }
+                    else
+                    {
+                        untrained++;
+                        untrainedLevels += level;
+                    }
+                }
+                if (aptitudeCount > 1) multiple++;
+                var spent = pick.Origin.Proficiencies.Sum(p => sample.Budget.SkillCost((int)p.Experience)) +
+                    points.TraitCost + points.AptitudeCost;
+                Assert.That(points.Budget, Is.EqualTo(sample.Budget.AtAge(sampledAge, !sick).points));
+                Assert.That(spent, Is.LessThanOrEqualTo(points.Budget));
+                peak = Math.Max(peak, pick.Origin.Proficiencies.Count(p => new ProficiencyProgress(p.Experience).Level >= 9));
+            }
+            Assert.That(draft.Residents[1], Is.SameAs(originalCandidate));
+            Assert.That(seenStories, Is.EquivalentTo(scenario.BackgroundChoices.Select(story => story.id)));
+            Assert.That(seenNames.Count, Is.GreaterThan(1));
+            Assert.That(eligible.Values.SelectMany(ids => ids).Distinct(),
+                Is.EquivalentTo(startingRules.Aptitudes.Select(option => option.SkillId)));
+            Debug.Log($"ROSTER_NAMES rerolls=2000 names={seenNames.Count} stories={seenStories.Count} preserved={draft.Residents[0].DisplayName}");
+            Assert.That(multiple, Is.Positive);
+            Assert.That(untrained, Is.Positive);
+            Debug.Log($"APTITUDE_START trained={trained} min={lowestTrained} average={(double)trainedLevels / trained:F2} " +
+                $"others={(double)untrainedLevels / untrained:F2} multiple={multiple}");
+            Assert.That(conditions, Is.EquivalentTo(scenario.IllnessChoices.Select(choice => choice.id)));
+            Assert.That(multipleHealth, Is.Positive);
+            Assert.That(olderMulti * young, Is.GreaterThan(youngMulti * older));
+            Debug.Log($"ROSTER_HEALTH multiple={multipleHealth} max={most} youngMulti={youngMulti}/{young} elderMulti={olderMulti}/{older}");
+            Debug.Log($"RESIDENT_DRAFT sampled=2000 youngIll={youngIll}/{young} elderIll={olderIll}/{older} distinct={conditions.Count} peakLv9={peak}");
+            WorkPerformanceContractTests.Verify();
+            ConstructionAccessTests.AuthoredExtractionUsesTheWorkersSpeed("wood", "performance:work:logging:speed");
+            ConstructionAccessTests.AuthoredExtractionUsesTheWorkersSpeed("stone", "performance:work:quarry:speed");
+            ConstructionAccessTests.GathererPerformanceSurvivesHandoffAndReload();
+            CharacterOriginContractTests.CheckDemoAptitudes(world);
+            EquipmentWorldTests.CarriedGear_UsesCatalogMassOnceWhetherWornOrStored();
+            FamilyPlanningTests.SexSpecificReproductiveOrgansGateConceptionAcrossReload();
+            Debug.Log("PASS fertility, gestation injury and loss, grief and family reload");
+            EquipmentWorldTests.PairedEars_HearingAndMountsFollowEachSurvivingSide();
+            EquipmentWorldTests.EarGuard_OnlyShieldsWornEar();
+            EquipmentWorldTests.LosingEars_DoesNotRedirectHitsOutsideTheHead();
+            MedicalOperationTests.ArtificialEar_RestoresHearingOnTheOperatedSide();
+            Debug.Log("PASS independent ears, hearing, equipment, alert range, surgery and reload");
+            EquipmentWorldTests.SpeciesAnatomy_TailArmorOnlyProtectsAnExistingTail();
+            EquipmentWorldTests.TailGuard_CancelAndRetryRecordsOnlyTheCompletedEquip();
+            Debug.Log("PASS species anatomy, tail guard coverage, refusal, severance and recovery from save");
+            IndividualProductionContractTests.StaffedRecipeCreditsOnlyAcceptedWork();
+            IndividualProductionContractTests.UnstaffedAndUnlinkedRecipesKeepTheirRate();
+            var weapons = new WeaponUseMigrationTests();
+            weapons.MeleePracticeShortensFirstAndRepeatIntervalsAndCreditsOnlyReleasedAttacks();
+            weapons.Reload_RespectsOtherReservation_CancelDoesNotConsume();
+            weapons.NoAmmo_DoesNotFire_AndReportsOnlyOneUnavailability();
+            weapons.RepeatingBurst_UsesAuthoredRoundsAndDamage_AndCapsConsumptionAtRemainingMagazine(2, .25, 12.5);
+            File.WriteAllText(EvidencePath("resident-aptitudes.txt"),
+                "PASS origin, ranged combat and fieldwork levels, starting personalities and traits, locked reroll, weighted skills, gathering, experience, mood, fatigue, restore, invalid saves, production and attacks.\n");
+        }
+
         public static void VerifyDemoStartContracts()
         {
             RequireBatch();
@@ -34,6 +249,7 @@ namespace DungeonStory.World.Editor
             CharacterOriginContractTests.SameOriginPreservesCreationValuesAndCheckpoint();
             CharacterOriginContractTests.UnknownSkillRejectsBeforeCreatingActorOrWorker();
             CharacterOriginContractTests.OriginOwnsItsInputAndRejectsInvalidEntries();
+            CharacterOriginContractTests.ProficiencyLevelsFollowPracticeMilestones();
             NewGameDraftContractTests.Verify();
             EditorSceneManager.OpenScene("Assets/Scenes/GridSandbox.unity");
             DemoSceneAuthoring.CreateAssets();
@@ -621,6 +837,34 @@ namespace DungeonStory.World.Editor
             Finish(passed, detail);
         }
 
+        private static System.Collections.Generic.Dictionary<string, double> CheckStartingLevels(VisualElement root, DemoScenarioSO scenario)
+        {
+            var details = root.Q("resident-details");
+            var skills = details.Q("resident-skills");
+            var comparison = root.Q("team-comparison").Q(className: "selected");
+            string actor = details.Q<Label>("resident-name").text;
+            Assert.That(comparison.Q<Label>(className: "team-name").text, Is.EqualTo(actor));
+            Assert.That(scenario.BackgroundChoices.Select(story => story.label), Does.Contain(details.Q<Label>("resident-story").text));
+            Assert.That(details.Q("resident-aptitudes").Query<Label>(className: "bio-chip").ToList(), Is.Not.Empty);
+            Assert.That(root.Q("roster-screen").Query<Label>().ToList().Any(l => l.text.Contains("(XP)")), Is.False);
+
+            var displayed = new System.Collections.Generic.Dictionary<string, double>();
+            foreach (var (skill, _, _) in scenario.InspectorSkills())
+            {
+                var number = skills.Q<Label>(skill.Id);
+                Assert.That(number, Is.Not.Null, skill.Id);
+                Assert.That(comparison.Q<Label>(skill.Id).text, Is.EqualTo(number.text), skill.Id);
+                // Preserve the exact starting XP check across load and restart using the visible tooltip.
+                var xp = System.Text.RegularExpressions.Regex.Match(number.parent.tooltip, @"경험치\s+(\d+)");
+                Assert.That(xp.Success, Is.True, number.parent.tooltip);
+                int points = int.Parse(xp.Groups[1].Value);
+                Assert.That(number.text, Is.EqualTo(new ProficiencyProgress(points).Level.ToString()), skill.Id);
+                displayed.Add(skill.Id, points);
+            }
+            Assert.That(displayed, Is.Not.Empty);
+            return displayed;
+        }
+
         private static IEnumerator CaptureDemoStart()
         {
             using var isolatedSaves = new DemoVerificationSaveScope();
@@ -693,10 +937,9 @@ namespace DungeonStory.World.Editor
                 var before = root.Q<ScrollView>("resident-details").Query<Label>().ToList().Select(l => l.text).ToArray();
                 Click("reroll-all");
                 CollectionAssert.AreEqual(before, root.Q<ScrollView>("resident-details").Query<Label>().ToList().Select(l => l.text).ToArray());
-                string name = root.Q<Label>("resident-name").text;
-                var displayed = root.Q<ScrollView>("resident-details").Query<Label>().ToList()
-                    .Where(l => l.name != null && l.name.StartsWith("skill-", StringComparison.Ordinal))
-                    .ToDictionary(l => l.name.Substring(6), l => double.Parse(l.text.Replace(" XP", "")));
+                string name = (string)root.Q<Label>("resident-name").userData;
+                string visibleName = root.Q<Label>("resident-name").text;
+                var displayed = CheckStartingLevels(root, isolatedSaves.Scenario);
                 for (int i = 0; i < 15; i++) yield return null;
                 SaveDemoUi("demo-residents.png");
                 var details = root.Q<ScrollView>("resident-details");
@@ -713,6 +956,7 @@ namespace DungeonStory.World.Editor
                 host = Object.FindFirstObjectByType<GridWorldBehaviour>();
                 Assert.That(host.World, Is.Not.Null);
                 Assert.That(host.World.Campaign.Region.Home, Is.EqualTo(home));
+                Assert.That(host.World.CharacterDisplayName(name), Is.EqualTo(visibleName));
                 foreach (var pair in displayed)
                 { Assert.That(host.World.TryReadProficiency(name, pair.Key, out var value), Is.True); Assert.That(value, Is.EqualTo(pair.Value)); }
                 Assert.That(host.World.Residents.GetTraits(name), Is.Not.Null);
@@ -736,6 +980,7 @@ namespace DungeonStory.World.Editor
                 for (int i = 0; i < 25; i++) yield return null;
                 host = Object.FindFirstObjectByType<GridWorldBehaviour>();
                 Assert.That(host.World.Campaign.Region.Home, Is.EqualTo(home));
+                Assert.That(host.World.CharacterDisplayName(name), Is.EqualTo(visibleName));
                 foreach (var pair in displayed)
                 { Assert.That(host.World.TryReadProficiency(name, pair.Key, out var value), Is.True); Assert.That(value, Is.EqualTo(pair.Value)); }
                 File.WriteAllText(EvidencePath("demo-selected-start.txt"), "seed=61429\nhome=" + home + "\nresident=" + name + "\n" + string.Join("\n", displayed.Select(p => p.Key + "=" + p.Value)));
@@ -768,22 +1013,45 @@ namespace DungeonStory.World.Editor
             var world = host.World;
             Assert.That(root.Q<Label>("selection-name").text, Is.EqualTo(world.CharacterDisplayName(actor)));
             Assert.That(world.Bodies.TryReadAge(actor, out var age), Is.True);
-            Assert.That(world.Appearance.TryRead(actor, out var appearance), Is.True);
-            var overview = root.Q("character-overview");
-            Assert.That(overview.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-            float bottom = root.Q("selection-name").worldBound.yMax;
-            foreach (var field in new[] { "action", "age", "species", "affiliation" })
+            Assert.That(world.Bodies.TryReadSex(actor, out var sex), Is.True);
+            var label = sex switch
             {
-                var row = overview.Q<Label>("character-" + field);
+                CharacterSex.Female => "여성",
+                CharacterSex.Male => "남성",
+                CharacterSex.Asexual => "무성",
+                CharacterSex.Unknown => "미상",
+                _ => throw new ArgumentOutOfRangeException(nameof(sex))
+            };
+            var inspector = root.Q<ScrollView>("facility-controls");
+            var overview = inspector.Q("character-overview");
+            Assert.That(inspector.worldBound.height, Is.EqualTo(112f).Within(.5f));
+            Assert.That(overview.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(overview.childCount, Is.EqualTo(2));
+            Assert.That(overview.Q<Label>("character-identity").text,
+                Is.EqualTo($"던전 소속, {label}, {(int)age.Years}세"));
+            float bottom = root.Q("selection-name").worldBound.yMax;
+            foreach (var field in new[] { "character-identity", "character-action" })
+            {
+                var row = overview.Q<Label>(field);
                 Assert.That(row.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), field);
                 Assert.That(row.worldBound.yMin, Is.GreaterThanOrEqualTo(bottom - 1), field);
                 Assert.That(string.IsNullOrWhiteSpace(row.text), Is.False, field);
+                Assert.That(row.isElided, Is.False, field);
                 bottom = row.worldBound.yMax;
             }
-            Assert.That(overview.Q<Label>("character-age").text, Is.EqualTo($"{(int)age.Years}세"));
-            Assert.That(overview.Q<Label>("character-species").text, Is.EqualTo(appearance.SpeciesLabel));
-            Assert.That(overview.Q<Label>("character-affiliation").text, Is.EqualTo("던전"));
-            Assert.That(bottom, Is.LessThanOrEqualTo(root.Q<ScrollView>("facility-controls").contentViewport.worldBound.yMax + 1));
+            Assert.That(bottom, Is.LessThanOrEqualTo(inspector.contentViewport.worldBound.yMax + 1));
+            Assert.That(inspector.verticalScroller.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+        }
+
+        private static void CheckInspectorTabBacking(VisualElement strip, Rect frame)
+        {
+            // The tab strip overhangs the SlateBrass frame by one logical pixel on each side.
+            Assert.That(strip.resolvedStyle.backgroundColor.a, Is.EqualTo(1f));
+            Assert.That(strip.worldBound.yMax, Is.EqualTo(frame.yMin).Within(.5f));
+            Assert.That(strip.worldBound.xMin, Is.EqualTo(frame.xMin - 1).Within(.5f));
+            Assert.That(strip.worldBound.xMax, Is.EqualTo(frame.xMax + 1).Within(.5f));
+            var backing = new Vector2(strip.worldBound.xMax - 8f, strip.worldBound.center.y);
+            Assert.That(strip.panel.Pick(backing), Is.SameAs(strip));
         }
 
         private static ScrollView CheckResidentTabs(VisualElement root, Rect frame, string active = null)
@@ -798,26 +1066,21 @@ namespace DungeonStory.World.Editor
             Assert.That(expansion.parent, Is.SameAs(inspector));
             Assert.That(inspector.contentContainer.Contains(strip), Is.False);
             Assert.That(expansion.contentContainer.Contains(root.Q("inspect-pages")), Is.True);
-            // The tab strip overhangs the SlateBrass frame by one logical pixel on each side.
-            Assert.That(strip.worldBound.yMax, Is.EqualTo(frame.yMin - 1).Within(.5f));
-            Assert.That(strip.worldBound.xMin, Is.EqualTo(frame.xMin - 1).Within(.5f));
-            Assert.That(strip.worldBound.xMax, Is.EqualTo(frame.xMax + 1).Within(.5f));
+            CheckInspectorTabBacking(strip, frame);
             Assert.That(inspector.Q("character-overview").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             Assert.That(inspector.Q("selection-summary").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
             Assert.That(inspector.Q("selection-facts").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
-            Assert.That(inspector.Q("facility-close").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(inspector.Q("facility-close"), Is.Null);
             var profile = inspector.Q<Button>("inspect-profile");
             Assert.That(profile.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
             Assert.That(profile.Q<Label>().text, Is.EqualTo("i"));
-            Assert.That(profile.ClassListContains("tab-selected"), Is.EqualTo(active == "profile"));
-            Assert.That(expansion.Q("inspect-page-profile").resolvedStyle.display,
-                Is.EqualTo(active == "profile" ? DisplayStyle.Flex : DisplayStyle.None));
             Assert.That(strip.Query<Button>().ToList().Count, Is.EqualTo(6));
             foreach (var key in new[] { "info", "needs", "health", "equipment", "social", "journal" })
             {
                 var button = strip.Q<Button>("inspect-tab-" + key);
                 Assert.That(button.ClassListContains("tab-selected"), Is.EqualTo(key == active), key);
                 Assert.That(button.worldBound.height, Is.EqualTo(key == active ? 30f : 27f).Within(.5f), key);
+                Assert.That(button.worldBound.yMax, Is.EqualTo(frame.yMin - 1).Within(.5f), key);
                 Assert.That(expansion.Q("inspect-page-" + key).resolvedStyle.display,
                     Is.EqualTo(key == active ? DisplayStyle.Flex : DisplayStyle.None), key);
             }
@@ -850,8 +1113,8 @@ namespace DungeonStory.World.Editor
                 Mathf.RoundToInt(rect.yMax * scale) - Mathf.RoundToInt(rect.yMin * scale));
             Assert.That(PixelSize(figure.worldBound), Is.EqualTo(PixelSize(original)));
             Assert.That(PixelSize(figure.worldBound), Is.EqualTo(
-                new Vector2Int(Mathf.RoundToInt(166f * scale), Mathf.RoundToInt(180f * scale))));
-            Assert.That(Mathf.Approximately(figure.layout.width, 166f) && Mathf.Approximately(figure.layout.height, 180f),
+                new Vector2Int(Mathf.RoundToInt(166f * scale), Mathf.RoundToInt(240f * scale))));
+            Assert.That(Mathf.Approximately(figure.layout.width, 166f) && Mathf.Approximately(figure.layout.height, 240f),
                 Is.True, $"Unexpected medical figure layout {figure.layout.width:R} x {figure.layout.height:R}");
             Assert.That(figure.worldBound.xMax, Is.LessThanOrEqualTo(parts.worldBound.xMin));
             Assert.That(treatment.worldBound.yMin, Is.GreaterThanOrEqualTo(figure.worldBound.yMax));
@@ -865,6 +1128,108 @@ namespace DungeonStory.World.Editor
             Assert.That(panel.scrollOffset.y, Is.EqualTo(0).Within(.5f));
             Assert.That(panel.verticalScroller.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
             Assert.That(panel.contentContainer.worldBound.height, Is.LessThanOrEqualTo(panel.contentViewport.worldBound.height + .5f));
+        }
+
+        private static void CheckResidentInfo(ScrollView panel, string actor)
+        {
+            CheckResidentPageFits(panel);
+            var sheet = panel.Q("resident-info");
+            Assert.That(sheet.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            var bounds = panel.contentViewport.worldBound;
+            foreach (var label in sheet.Query<Label>().ToList())
+            {
+                Assert.That(label.text, Is.Not.Null.And.Not.Empty, label.name);
+                Assert.That(label.isElided, Is.False, label.text);
+                var rect = label.worldBound;
+                Assert.That(rect.height, Is.GreaterThan(0), label.text);
+                Assert.That(rect.xMin, Is.GreaterThanOrEqualTo(bounds.xMin - 1), label.text);
+                Assert.That(rect.xMax, Is.LessThanOrEqualTo(bounds.xMax + 1), label.text);
+                Assert.That(rect.yMin, Is.GreaterThanOrEqualTo(bounds.yMin - 1), label.text);
+                Assert.That(rect.yMax, Is.LessThanOrEqualTo(bounds.yMax + 1), label.text);
+            }
+            foreach (var row in sheet.Query(className: "bio-row").ToList())
+            {
+                Assert.That(row[0].worldBound.xMax, Is.LessThan(row[1].worldBound.xMin), row[2].name);
+                Assert.That(row[1].worldBound.xMax, Is.LessThan(row[2].worldBound.xMin), row[2].name);
+            }
+            Assert.That(sheet.Q("resident-background").worldBound.xMax,
+                Is.LessThanOrEqualTo(sheet.Q("resident-skills").worldBound.xMin + 1));
+            Assert.That(sheet.Q<Label>("resident-story").text, Does.Not.Contain("\n"));
+            Assert.That(sheet.Q("resident-story").parent.tooltip, Is.Not.Empty);
+            var world = host.World;
+            System.Collections.Generic.List<Label> Chips(string group)
+            {
+                var container = sheet.Q(group);
+                var chips = container.Query<Label>(className: "bio-chip").ToList();
+                Assert.That(container.tooltip, Is.Null.Or.Empty, group);
+                foreach (var chip in chips)
+                {
+                    Assert.That(chip.ClassListContains("hud-hint"), Is.True, chip.name);
+                    Assert.That(chip.tooltip, Does.Contain(chip.text), chip.name);
+                    Assert.That(chip.text, Does.Not.Contain("%"), chip.name);
+                }
+                return chips;
+            }
+
+            var personality = Chips("resident-personality");
+            foreach (var chip in personality) Assert.That(chip.tooltip, Does.Contain("%"));
+            var traits = world.Residents.GetTraits(actor);
+            var traitChips = Chips("resident-trait-names");
+            Assert.That(traitChips.Select(x => x.text),
+                Is.EqualTo(traits.Where(t => t.PersonalityAxes.Count == 0).Select(t => t.Label)));
+            foreach (var trait in traits)
+            {
+                var chip = sheet.Q<Label>("resident-trait-" + trait.Id);
+                if (trait.PersonalityAxes.Count > 0)
+                {
+                    Assert.That(chip, Is.Null, trait.Label);
+                    foreach (var axis in trait.PersonalityAxes)
+                    {
+                        var tag = sheet.Q<Label>("resident-personality-" + axis);
+                        if (world.Residents.ReadPersonalityAxis(actor, axis) != 0 || trait.PersonalityEffects.Length > 0)
+                            Assert.That(tag, Is.Not.Null, axis);
+                        if (trait.PersonalityEffects.Length > 0)
+                            Assert.That(tag.tooltip, Does.Contain(trait.PersonalityEffects), axis);
+                    }
+                    continue;
+                }
+                Assert.That(chip.tooltip, Is.EqualTo(string.IsNullOrWhiteSpace(trait.Description)
+                    ? trait.Label : trait.Label + "\n" + trait.Description), trait.Label);
+            }
+            foreach (var trait in world.Residents.ReadAcquiredTraits(actor))
+                Assert.That(traitChips.Select(x => x.text), Does.Contain(trait.Title));
+
+            var aptitudes = world.Residents.ReadAptitudes(actor);
+            var work = Chips("resident-aptitudes");
+            Assert.That(work.Select(x => x.text), Is.EqualTo(aptitudes.Select(a => a.Label)));
+            Assert.That(work.Select(x => x.name), Is.Unique);
+            foreach (var aptitude in aptitudes)
+            {
+                var chip = sheet.Q<Label>("resident-aptitude-" + aptitude.SkillId);
+                Assert.That(chip.tooltip, Does.Contain(aptitude.Combat ? "공격 속도" : "작업 속도").And.Contain("경험치").And.Contain("피로").And.Contain("기분"));
+            }
+            var skillList = sheet.Q("resident-skills");
+            Assert.That(skillList.Children().OfType<Label>().Select(label => label.text), Is.EqualTo(new[] { "기술" }));
+            var skills = skillList.Query<Label>(className: "bio-number").ToList();
+            Assert.That(skills, Is.Not.Empty);
+            Assert.That(skills.Select(x => x.name), Is.Unique);
+            foreach (var skill in skills)
+            {
+                Assert.That(world.TryReadProficiency(actor, skill.name, out var xp), Is.True, skill.name);
+                var progress = new ProficiencyProgress(xp);
+                Assert.That(skill.text, Is.EqualTo(progress.Level.ToString()), skill.name);
+                Assert.That(skill.parent.tooltip, Does.Contain($"Lv.{progress.Level} / {ProficiencyProgress.MaximumLevel}"), skill.name);
+                var hint = skill.parent.tooltip.Split('\n');
+                Assert.That(hint.Length, Is.GreaterThanOrEqualTo(3), skill.name);
+                Assert.That(string.IsNullOrWhiteSpace(hint[1]), Is.False, skill.name);
+                Assert.That(hint[hint.Length - 1], Does.StartWith("경험치"), skill.name);
+                if (progress.NextLevelExperience is double next)
+                    Assert.That(skill.parent.tooltip, Does.Contain($"/ {next:0}"), skill.name);
+                var bar = skill.parent.Q(className: "bio-track");
+                Assert.That(bar.worldBound.width, Is.GreaterThan(0));
+                Assert.That(bar[0].worldBound.width, Is.EqualTo(bar.worldBound.width * progress.Level /
+                    ProficiencyProgress.MaximumLevel).Within(1f), skill.name);
+            }
         }
 
         private static void CheckResidentNeeds(ScrollView expansion, string actor)
@@ -1025,32 +1390,23 @@ namespace DungeonStory.World.Editor
                 Assert.That(root.Q("equipment-weapon-controls").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
                 Assert.That(root.Q<DropdownField>("equipment-worn"), Is.Null);
                 Assert.That(root.Q("equipment-current").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
-                Assert.That(root.Query<Button>(className: "equipment-item-select").ToList().Count, Is.EqualTo(wardrobe.Count));
-                string torso = wardrobe.Single(w => w.Instance == shirt).Bindings[0].Slot;
-                Click("equipment-slot-" + torso);
-                Click("equipment-item-" + shirt);
-                Assert.That(root.Q("equipment-item-" + shirt).parent.ClassListContains("equipment-selected"), Is.True);
-                Assert.That(root.Q("equipment-slot-" + torso).ClassListContains("equipment-selected"), Is.True);
+                Assert.That(root.Q("gear-slot-" + shirt).worldBound.width, Is.Positive);
+                Assert.That(root.Query<Button>(className: "gear-slot").ToList().Count, Is.EqualTo(wardrobe.Count));
+                Click("gear-slot-" + shirt);
                 for (int i = 0; i < 6; i++) yield return null;
-                CheckResidentTabs(root, residentFrame, "equipment");
+                Assert.That(root.Q("gear-slot-" + shirt).ClassListContains("gear-selected"), Is.True);
+                Assert.That(root.Q("gear-bag").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q("gear-board").worldBound.yMax, Is.LessThanOrEqualTo(expansion.contentViewport.worldBound.yMax + 1));
+                CheckResidentPageFits(expansion);
                 SaveDemoGame("demo-resident-equipment.png");
-                Assert.That(root.Q("equipment-figure").worldBound.xMax, Is.LessThanOrEqualTo(root.Q("equipment-list").worldBound.xMin));
-                CheckResidentPageFits(expansion);
-                Assert.That(root.Q("equipment-figure").worldBound.xMax, Is.LessThanOrEqualTo(inspection.worldBound.xMax));
-                Assert.That(root.Q("equipment-list").worldBound.xMax, Is.LessThanOrEqualTo(inspection.worldBound.xMax));
-                Assert.That(root.Q("equipment-list").Q<Label>().resolvedStyle.fontSize, Is.EqualTo(13));
-                Assert.That(root.Q("equipment-fitting").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
-                Assert.That(root.Q("equipment-fitting-actions").worldBound.yMax, Is.LessThanOrEqualTo(expansion.contentViewport.worldBound.yMax));
-                Assert.That(root.Query<Label>(className: "equipment-item-detail").ToList().Count(label => label.resolvedStyle.display == DisplayStyle.Flex), Is.EqualTo(1));
-                File.WriteAllText(EvidencePath("inspector-width.txt"), $"QHD panel {inspection.worldBound.size}, root {root.worldBound.size}; equipment label 13 UI px.\n");
-                var baseScroll = inspection.scrollOffset;
-                Click("equipment-dye-toggle");
-                for (int i = 0; i < 6; i++) yield return null;
-                CheckResidentTabs(root, residentFrame, "equipment");
-                Assert.That(inspection.scrollOffset, Is.EqualTo(baseScroll));
-                CheckResidentPageFits(expansion);
-                Assert.That(root.Q("dye-material").worldBound.width, Is.Positive);
-                SaveDemoGame("demo-resident-equipment-dyes.png");
+                Assert.That(root.Q("equipment-list-toggle"), Is.Null);
+                Assert.That(root.Q("equipment-fitting-toggle"), Is.Null);
+                Assert.That(root.Q("equipment-dye-toggle"), Is.Null);
+                Assert.That(root.Q("equipment-policy-open"), Is.Null);
+                Assert.That(root.Q("equipment-panel").Q("dye-material"), Is.Null);
+                Assert.That(root.Q("equipment-fitting").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(root.Q("gear-remove").enabledSelf, Is.True);
+                File.WriteAllText(EvidencePath("inspector-width.txt"), $"QHD panel {inspection.worldBound.size}, root {root.worldBound.size}.\n");
                 Click("inspect-tab-needs");
                 for (int i = 0; i < 6; i++) yield return null;
                 CheckResidentTabs(root, residentFrame, "needs");
@@ -1058,21 +1414,20 @@ namespace DungeonStory.World.Editor
                 Click("inspect-tab-equipment");
                 for (int i = 0; i < 6; i++) yield return null;
                 CheckResidentTabs(root, residentFrame, "equipment");
-                Click("equipment-unequip");
+                Click("gear-remove");
                 CollectionAssert.AreEquivalent(wardrobe.Where(w => w.Instance != shirt).Select(w => w.Instance),
                     host.World.EquipmentQuery.ReadLoadout(other.Id).Select(w => w.Instance));
                 Assert.That(root.Q("equipment-item-" + shirt), Is.Null);
                 for (int i = 0; i < 6; i++) yield return null;
                 SaveDemoGame("demo-equipment-after-unequip.png");
-                Click("equipment-fitting-toggle");
+                Click("gear-bag-item-" + shirt);
                 for (int i = 0; i < 4; i++) yield return null;
-                root.Q<DropdownField>("equipment-candidate").value = shirt;
+                Assert.That(root.Q<DropdownField>("equipment-candidate").value, Is.EqualTo(shirt));
                 Click("equipment-equip");
                 Assert.That(host.World.EquipmentQuery.TryReadTask(other.Id, out _), Is.True);
                 Click("equipment-cancel");
                 Assert.That(host.World.EquipmentQuery.TryReadTask(other.Id, out _), Is.False);
                 Assert.That(host.World.IndividualItems.TryRead(shirt, out var returned) && !returned.Reserved, Is.True);
-                Click("equipment-fitting-toggle");
                 var armed = host.World.Construction.Workforce.WorkerSnapshots[2];
                 Assert.That(host.World.TryGrantStartingEquipmentForSetup(armed.Id, new[] { "equipment-item:weapon:greatsword" }), Is.True);
                 Click("colonist-" + armed.Id);
@@ -1081,25 +1436,22 @@ namespace DungeonStory.World.Editor
                 for (int i = 0; i < 6; i++) yield return null;
                 var sword = host.World.EquipmentQuery.ReadLoadout(armed.Id).Single(w => w.Definition.Item == "equipment-item:weapon:greatsword");
                 Assert.That(sword.Bindings.Count, Is.EqualTo(2));
-                Click("equipment-item-" + sword.Instance);
-                foreach (var binding in sword.Bindings)
-                {
-                    Assert.That(root.Q("equipment-slot-" + binding.Slot).ClassListContains("equipment-selected"), Is.True);
-                    Click("equipment-slot-" + binding.Slot);
-                    Assert.That(root.Q("equipment-item-" + sword.Instance).parent.ClassListContains("equipment-selected"), Is.True);
-                }
-                Assert.That(root.Query<Button>(className: "equipment-item-select").ToList().Count,
+                Click("gear-slot-" + sword.Instance);
+                Assert.That(root.Q("gear-slot-" + sword.Instance).ClassListContains("gear-selected"), Is.True);
+                Assert.That(root.Query<Button>(className: "gear-slot").ToList().Count,
                     Is.EqualTo(host.World.EquipmentQuery.ReadLoadout(armed.Id).Count));
                 for (int i = 0; i < 6; i++) yield return null;
                 SaveDemoGame("demo-equipment-two-handed.png");
-                Click("equipment-unequip");
+                Click("gear-remove");
                 Assert.That(host.World.EquipmentQuery.ReadLoadout(armed.Id), Is.Empty);
                 Assert.That(root.Q<Label>("equipment-empty"), Is.Not.Null);
-                Assert.That(root.Q("equipment-unequip"), Is.Null);
+                Assert.That(root.Q("gear-remove").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
                 Click("colonist-" + other.Id);
                 for (int i = 0; i < 6; i++) yield return null;
                 Click("inspect-tab-equipment");
                 for (int i = 0; i < 6; i++) yield return null;
+                Click("equipment-open");
+                for (int i = 0; i < 4; i++) yield return null;
                 Click("equipment-policy-open");
                 for (int i = 0; i < 6; i++) yield return null;
                 Assert.That(root.Q("equipment-policy-panel").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
@@ -1107,7 +1459,7 @@ namespace DungeonStory.World.Editor
                 Click("equipment-policy-close");
                 float equipmentRefreshAt = Time.realtimeSinceStartup + .3f;
                 while (Time.realtimeSinceStartup < equipmentRefreshAt) yield return null;
-                Assert.That(root.Q("equipment-panel").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(root.Q("inspect-page-equipment").Q("equipment-close"), Is.Null);
                 Click("equipment-open");
                 for (int i = 0; i < 4; i++) yield return null;
                 Assert.That(root.Q("inspect-page-equipment").Contains(root.Q("equipment-panel")), Is.False);
@@ -1121,7 +1473,7 @@ namespace DungeonStory.World.Editor
                 using (var submit = NavigationSubmitEvent.GetPooled()) { submit.target = workCell; workCell.SendEvent(submit); }
                 Assert.That(host.World.Residents.WorkPriority(other.Id, DungeonStory.World.Residents.ResidentWorkKinds.Construction),
                     Is.EqualTo((priority + 1) % (DungeonStory.World.Residents.ResidentWorkKinds.MaximumPriority + 1)));
-                Click("work-board-close");
+                Click("work-board-open");
                 Click("facility-panel");
                 for (int i = 0; i < 10; i++) yield return null;
                 Assert.That(root.Q<Foldout>("construction-options").value, Is.True);
@@ -1167,16 +1519,14 @@ namespace DungeonStory.World.Editor
                 Click("inspect-tab-equipment");
                 for (int i = 0; i < 6; i++) yield return null;
                 CheckResidentTabs(root, frame1080, "equipment");
-                Assert.That(root.Q("equipment-list").worldBound.xMax, Is.LessThanOrEqualTo(inspection1080.worldBound.xMax));
+                Assert.That(root.Q("equipment-slots").worldBound.width, Is.Positive);
+                Assert.That(root.Q("equipment-slots").worldBound.xMax, Is.LessThanOrEqualTo(inspection1080.worldBound.xMax));
                 SaveDemoGame("demo-resident-equipment-1080.png");
                 File.AppendAllText(EvidencePath("inspector-width.txt"), $"1080p panel/root {inspection1080.worldBound.width}/{root.worldBound.width} = {inspection1080.worldBound.width / root.worldBound.width:P2}.\n");
                 CheckResidentPageFits(expansion1080);
-                Click("equipment-dye-toggle");
-                for (int i = 0; i < 6; i++) yield return null;
-                CheckResidentTabs(root, frame1080, "equipment");
-                CheckResidentPageFits(expansion1080);
-                SaveDemoGame("demo-resident-equipment-dyes-1080.png");
-                Click("facility-close");
+                Assert.That(root.Q("equipment-dye-toggle"), Is.Null);
+                Assert.That(root.Q("equipment-panel").Q("dye-material"), Is.Null);
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                 root.Q<Foldout>("game-menu").value = true;
                 for (int i = 0; i < 4; i++) yield return null;
                 SaveDemoGame("demo-game-menu-1080.png");
@@ -1206,7 +1556,7 @@ namespace DungeonStory.World.Editor
                 Check(resident,Color.white); SaveDemoGame("name-resident.png");
                 var visitors=CharacterRecruitmentTests.ReturningPatronBeforeArrival();
                 host.ReplaceWorld(visitors,mapping);
-                click("facility-close");
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                 foreach(var step in Refresh()) yield return step;
                 Assert.That(visitors.Facilities.TryDepositItem("shelf","drinking-water",1),Is.True);
                 Assert.That(visitors.Shops.TryAdmit(new CellCoord(0,0),10,1),Is.True);
@@ -1281,7 +1631,7 @@ namespace DungeonStory.World.Editor
                 Check(guest,Color.white); SaveDemoGame("name-recruited.png");
                 var enemies=CharacterRecruitmentTests.WoundedRaiderOutsidePrison();
                 host.ReplaceWorld(enemies,mapping);
-                click("facility-close"); click("facility-panel");
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel(); click("facility-panel");
                 foreach(var step in Refresh()) yield return step;
                 string enemy=enemies.Defense.ReadInvader(0).CharacterId;
                 root.Q<DropdownField>("external-character-choice").value=enemy;

@@ -240,6 +240,7 @@ namespace DungeonStory.World.Residents
             }
             catch { if (applied) original.Apply(body); throw; }
             finally { exchanging = false; }
+            body.CheckGestationSupport();
             actors.Bodies.TrackRecovery(body);
             if (!wasDown && body.IsDowned)
                 try { body.OnCollapse?.Invoke(actor.Id); }

@@ -10,6 +10,7 @@ namespace DungeonStory.World.Residents
         public double clock;
         public uint breakdownRandom, familyRandom, affairRandom;
         public SavedResident[] actors;
+        public bool hasAptitudes;
         public SavedVisitingCharacter[] visitors;
         public SavedResidentAffinity[] relationships;
         public SavedParents[] parentage;
@@ -38,6 +39,8 @@ namespace DungeonStory.World.Residents
     }
     [Serializable] public sealed partial class SavedResident : SavedCharacterMemory
     {
+        public string startingBackground;
+        public string[] aptitudes;
         public static void ValidateStationAssignments(IEnumerable<string> claimedResidents, SavedResident[] residents,
             string workKind, Func<string, bool> assignedElsewhere)
         {
@@ -95,7 +98,9 @@ namespace DungeonStory.World.Residents
     [Serializable] public sealed class SavedResidentAffinity
     {
         public string first, second;
-        public int affinity;
+        public int affinity, reverseAffinity;
+        public bool directional;
+        public AffinityCause forwardCause, reverseCause;
         public PartnershipStage stage;
         public bool affair;
         public int sharedNights, hospitalityMeetings;
@@ -114,6 +119,7 @@ namespace DungeonStory.World.Residents
         {
             var saved = new ResidentCheckpoint
             {
+                hasAptitudes = aptitudePool != null,
                 routineId = routine?.Id, clock = clock, breakdownRandom = breakdownRandom, familyRandom = familyRandom, affairRandom = affairRandom,
                 lastEventId = lastEventId, journalTime = journalTime,
                 actors = new SavedResident[order.Count + dormant.Count + expedition.Count + capturedResidents.Count], relationships = new SavedResidentAffinity[relationships.Count]
@@ -139,11 +145,13 @@ namespace DungeonStory.World.Residents
             saved.facts = new SavedResidentFact[facts.Count];
             facts.Values.CopyTo(saved.facts, 0);
             index = 0;
-            relationships.VisitBonds((first, second, score, stage, nights, affair) =>
+            relationships.VisitBonds((first, second, score, reverse, stage, nights, affair) =>
             {
                 var contact = relationships.ReadContactHistory(first, second);
                 saved.relationships[index++] = new SavedResidentAffinity
                 { first = first, second = second, affinity = score, stage = stage, sharedNights = nights, affair = affair,
+                    directional = true, reverseAffinity = reverse,
+                    forwardCause = relationships.LastChange(first, second), reverseCause = relationships.LastChange(second, first),
                     contactHistoryRecorded = true, hospitalityMeetings = contact.HospitalityMeetings, personalContact = contact.Personal };
             });
             saved.households = new SavedHousehold[relationships.Households.Count];
@@ -155,24 +163,33 @@ namespace DungeonStory.World.Residents
                 saved.households[index++] = new SavedHousehold { id = id, members = copy };
             });
             saved.parentage = relationships.CaptureParentage();
+            CaptureFamilyNews(saved);
             CaptureSleepingPlaces(saved);
             return saved;
         }
 
         private SavedResident CaptureActor(ResidentAgent actor, bool disabled, Dictionary<long, SavedResidentFact> facts)
         {
+            var profile = profiles[actor.Id];
             var row = new SavedResident
             {
-                hygiene = profiles[actor.Id].Hygiene.Capture(journalTime, routine?.Hygiene),
+                startingBackground = profile.StartingBackground,
+                hygiene = profile.Hygiene.Capture(journalTime, routine?.Hygiene),
                 activitySerial = actor.ActivitySerial, schedule = actor.Schedule.Capture(), id = actor.Id, disabled = disabled, workPriorities = actor.WorkPolicy.Capture(), needs = actor.Needs.Capture(), meals = actor.Meals,
                 traits = actor.Traits.Capture(),
-                impressions = profiles[actor.Id].Impressions.Capture(),
+                impressions = profile.Impressions.Capture(),
                 playSessions = actor.PlaySessions, workOrders = actor.WorkOrders, evacuations = actor.Evacuations
             };
+            var aptitudes = profile.Aptitudes;
+            if (aptitudes.Count > 0)
+            {
+                row.aptitudes = new string[aptitudes.Count];
+                for (int i = 0; i < aptitudes.Count; i++) row.aptitudes[i] = aptitudes[i].SkillId;
+            }
             actor.Mood.Capture(row);
             row.resumedWork = actor.WorkResumption.Capture(StationWork, actor.Id);
             row.reconsiderWork = actor.ReconsiderWork;
-            profiles[actor.Id].AcquiredTraits.Capture(row);
+            profile.AcquiredTraits.Capture(row);
             actor.Journal?.Capture(row, facts, journalTime);
             // Cancelling the final order can release its operator between resident ticks.
             if (actor.Activity?.Executor.CanCapture(this, actor) == true)
@@ -182,6 +199,8 @@ namespace DungeonStory.World.Residents
 
         internal void Restore(ResidentCheckpoint saved, int version)
         {
+            if (saved.hasAptitudes && aptitudePool == null)
+                throw new ArgumentException("Missing work aptitude definitions for this save.");
             if (saved.actors == null || saved.relationships == null)
                 throw new ArgumentException("Missing resident or relationship list.");
             if (version >= 45 && saved.households == null) throw new ArgumentException("Missing household list.");
@@ -285,7 +304,12 @@ namespace DungeonStory.World.Residents
                 actor.PlaySessions = row.playSessions;
                 actor.WorkOrders = row.workOrders;
                 actor.Evacuations = row.evacuations;
-                actor.Mood.Restore(row);
+                var profile = profiles[row.id];
+                profile.StartingBackground = string.IsNullOrEmpty(row.startingBackground) ? null : row.startingBackground;
+                if (saved.hasAptitudes) profile.Aptitudes = aptitudePool.Restore(row.id, row.aptitudes);
+                else if (row.aptitudes?.Length > 0 || row.aptitudeMood != 0)
+                    throw new ArgumentException("Unexpected saved aptitude data for " + row.id);
+                actor.Mood.Restore(row, profile.Aptitudes.Count == 0 ? null : aptitudePool.Bonuses);
                 profiles[row.id].Impressions.Restore(row.impressions);
                 if (!row.disabled) RestoreActivity(actor, row, version);
                 if (actor.Mood.Episode is { } episode)
@@ -319,8 +343,11 @@ namespace DungeonStory.World.Residents
                 // Version 44 encoded a married couple's shared household as partnership stage 3.
                 bool legacyHousehold = version == 44 && (int)link.stage == 3;
                 var stage = legacyHousehold ? PartnershipStage.Married : version >= 44 ? link.stage : PartnershipStage.None;
+                if (!link.directional && link.reverseAffinity != 0)
+                    throw new ArgumentException("Reverse affinity requires a directional relationship.");
                 relationships.RestoreBond(link.first, link.second, link.affinity, stage, link.sharedNights, link.affair,
-                    link.contactHistoryRecorded ? link.hospitalityMeetings : -1, link.personalContact);
+                    link.contactHistoryRecorded ? link.hospitalityMeetings : -1, link.personalContact,
+                    link.directional ? link.reverseAffinity : (int?)null, link.forwardCause, link.reverseCause);
                 if (legacyHousehold && !relationships.Households.TryForm(link.first, link.second))
                     throw new ArgumentException("Conflicting legacy household members.");
             }
@@ -336,6 +363,11 @@ namespace DungeonStory.World.Residents
                     relationships.Households.Restore(home.id, home.members);
                 }
             relationships.RestoreParentage(saved.parentage, IsAlliedResident);
+            // Legacy profiles have no aptitude roll. Wait for their family and personality to be available.
+            if (!saved.hasAptitudes && aptitudePool != null)
+                foreach (var row in saved.actors)
+                    AssignAptitudes(row.id, profiles[row.id], null, relationships.TryReadParents(row.id, out _, out _)
+                        ? AptitudeOrigin.Birth : AptitudeOrigin.Settlement);
             foreach (var actor in order)
             {
                 var episode=actor.Mood.Episode;
@@ -347,6 +379,7 @@ namespace DungeonStory.World.Residents
             }
             RestoreSleepingPlaces(saved);
             if (version >= 17) RestoreJournals(saved, version);
+            RestoreFamilyNews(saved);
         }
 
         private List<ResidentAgent> legacyDependentActivities;

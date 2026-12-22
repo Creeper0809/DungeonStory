@@ -19,3 +19,22 @@ MonoBehaviour:
   airQualityPenalty: 2
   halfLifeSeconds: 60
   overlay: {r: 0.4, g: 1, b: 0.2, a: 1}
+  lowerExplosiveLimit: 0
+  blastDamagePerConcentration: 0.75
+  burnSeconds: 6
+  burnPotency: 1.2
+  boundaryDamagePerConcentration: 1.8
+  impulseStrength: 14
+  heatPerConcentration: 2.4
+  smokeByproduct: {fileID: 0}
+  smokePerConcentration: 0.85
+  secondaryFireExposure: 1.5
+  contactStatusTag: {fileID: 11400000, guid: f1bfd28bc2feca843bf7a426f47bd7e2, type: 2}
+  contactThreshold: 8
+  contactRatePerSecond: 0.35
+  contactMaxAmount: 3
+  condensationLiquid: {fileID: 0}
+  condensationBelowTemperature: 10
+  condensationThreshold: 0
+  condensationGasPerSecond: 0
+  condensationLiquidUnitsPerGas: 0

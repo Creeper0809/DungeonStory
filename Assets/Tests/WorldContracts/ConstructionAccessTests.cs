@@ -6,6 +6,7 @@ using DungeonStory.World.Environment;
 using DungeonStory.World.Inventory;
 using DungeonStory.World.Navigation;
 using DungeonStory.World.Persistence;
+using DungeonStory.World.Residents;
 using DungeonStory.World.Runtime;
 using DungeonStory.World.Spatial;
 using NUnit.Framework;
@@ -341,7 +342,9 @@ namespace DungeonStory.Tests.WorldContracts
             var field = world.Construction.Ground;
             Assert.That(field.TryAddNode(At(2), source, 2), Is.True);
             Assert.That(field.TryOrderHarvest(At(2), 1), Is.True);
-            Assert.That(world.Construction.Workforce.TryAdd("extractor", At(3), 4), Is.True);
+            // Age 65 keeps the rate constant across all partial work and the checkpoint.
+            var origin = new CharacterOriginProfile(1, Array.Empty<InitialProficiency>(), startingAge: 65);
+            Assert.That(world.Construction.Workforce.TryAdd("extractor", At(3), 4, origin: origin), Is.True);
             Assert.That(world.Bodies.TryInjure("extractor", "arm:left", 22), Is.True);
             Assert.That(world.TryReadPerformance("extractor", formula, out var rate), Is.True);
             Assert.That(rate, Is.GreaterThan(0).And.LessThan(1));
@@ -356,7 +359,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(field.PileSnapshots[0].Inventory.Count(source), Is.EqualTo(1));
             Assert.That(field.NodeSnapshots.Single().Units, Is.EqualTo(1));
             double xp = CharacterPerformanceTests.SavedExperience(world, "extractor", "proficiency:fieldwork");
-            Assert.That(xp, Is.EqualTo(.08).Within(1e-8));
+            Assert.That(xp, Is.EqualTo(.08 * .70).Within(1e-8));
         }
 
         [Test]
@@ -370,7 +373,8 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(field.TryOrderHarvest(At(2), 4), Is.True);
             foreach (string id in new[] { first, next })
             {
-                Assert.That(workforce.TryAdd(id, At(3), 4), Is.True);
+                var origin = id == first ? null : new CharacterOriginProfile(2, Array.Empty<InitialProficiency>(), startingAge: 65);
+                Assert.That(workforce.TryAdd(id, At(3), 4, origin: origin), Is.True);
                 Assert.That(world.Residents.TryEnroll(id), Is.True);
                 Assert.That(world.Residents.TryUnenroll(id), Is.True);
             }
@@ -381,11 +385,12 @@ namespace DungeonStory.Tests.WorldContracts
             world.Tick(.1, Ambient);
             double partial = GridWorldPersistence.CaptureForSceneReload(world).construction.harvestNodes.Single().partialYield;
             Assert.That(partial, Is.EqualTo(.1 * reduced).Within(1e-8));
+            Assert.That(world.Bodies.TryReadAge(first, out var age), Is.True);
             Assert.That(world.Bodies.TryInjure(first, "leg:right", 100), Is.True);
             world.Tick(.2, Ambient);
             Assert.That(field.PileSnapshots, Is.Empty);
             double earned = CharacterPerformanceTests.SavedExperience(world, first, "proficiency:fieldwork");
-            Assert.That(earned, Is.EqualTo(.08 * partial).Within(1e-8));
+            Assert.That(earned, Is.EqualTo(.08 * partial * BodyAgingRule.LearningMultiplier(age.Years)).Within(1e-8));
             Assert.That(world.Residents.GetRecentActivity(first).Any(e => e.KindId == "journal:harvest-completed"), Is.False);
             world = Reload(world);
             workforce = world.Construction.Workforce;
@@ -396,7 +401,8 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(field.NodeSnapshots.Single().Units, Is.EqualTo(3));
             Assert.That(field.NodeSnapshots.Single().OrderedUnits, Is.Zero);
             double reliefXp = CharacterPerformanceTests.SavedExperience(world, next, "proficiency:fieldwork");
-            Assert.That(earned + reliefXp, Is.EqualTo(4 * .08).Within(1e-8));
+            Assert.That(reliefXp, Is.EqualTo((4 - partial) * .08 * .70).Within(1e-8));
+            Assert.That(CharacterPerformanceTests.SavedExperience(world, first, "proficiency:fieldwork"), Is.EqualTo(earned));
             var record = world.Residents.GetRecentActivity(next).Single(e => e.KindId == "journal:harvest-completed");
             Assert.That(record.Description, Does.Contain("4개").And.Contain(item));
             world = Reload(world);

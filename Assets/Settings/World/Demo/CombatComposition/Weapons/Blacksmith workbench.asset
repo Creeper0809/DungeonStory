@@ -91,4 +91,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8cb83fcb65b824443a21a89b8f9abe42, type: 2}
   - {fileID: 11400000, guid: 832b802da3eab62429e953cd92c5b0bb, type: 2}
   - {fileID: 11400000, guid: 9ff88455ce48df14892ce6bc8f6e2119, type: 2}
+  - {fileID: 11400000, guid: 5691119c91204d84e8b53c1e0036cbc0, type: 2}
+  - {fileID: 11400000, guid: c446718825f30f046ae80d74c2fea028, type: 2}
   productionStaffing: 1

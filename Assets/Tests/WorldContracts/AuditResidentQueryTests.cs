@@ -183,7 +183,26 @@ namespace DungeonStory.Tests.WorldContracts
             internal DiningProbe Dining;
         }
 
-        private static Fixture Create(ResidentJournalCatalogSO journal = null)
+        [Test]
+        public static void LegacySharedHomeUpgradesBothDirectionsInResidentCheckpoint()
+        {
+            var data = Create().Simulation.Capture();
+            data.households = null;
+            data.relationships = new[] { new SavedResidentAffinity {
+                first = "cook", second = "hungry", affinity = 12, stage = (DungeonStory.World.Relationships.PartnershipStage)3 } };
+            var simulation = Create(enroll: false).Simulation;
+            simulation.Restore(data, 44);
+            var residents = simulation.Residents;
+            Assert.That(residents.TryReadPartnership("cook", out var partner, out var stage), Is.True);
+            Assert.That(partner, Is.EqualTo("hungry"));
+            Assert.That(stage, Is.EqualTo(DungeonStory.World.Relationships.PartnershipStage.Married));
+            Assert.That(residents.AffinityBetween("cook", "hungry"), Is.EqualTo(12));
+            Assert.That(residents.AffinityBetween("hungry", "cook"), Is.EqualTo(12));
+            Assert.That(residents.TryReadHousehold("cook", out var home), Is.True);
+            Assert.That(residents.GetHouseholdMembers(home), Is.EquivalentTo(new[] { "cook", "hungry" }));
+        }
+
+        private static Fixture Create(ResidentJournalCatalogSO journal = null, bool enroll = true)
         {
             var routine = Object.Instantiate(AssetDatabase.LoadAssetAtPath<ResidentRoutineSO>(Folder + "Daily resident routine.asset"));
             try
@@ -210,7 +229,8 @@ namespace DungeonStory.Tests.WorldContracts
                 var dining = new DiningProbe(work);
                 var simulation = new ResidentSimulation(work, new EmptyServices(), world.Grid, null, (_, _, _) => null, dining: dining);
                 simulation.Configure(definition);
-                foreach (var worker in work.Workers) Assert.That(simulation.Residents.TryEnroll(worker.Id), Is.True);
+                if (enroll)
+                    foreach (var worker in work.Workers) Assert.That(simulation.Residents.TryEnroll(worker.Id), Is.True);
                 return new Fixture { World = world, Simulation = simulation, Dining = dining };
             }
             finally { Object.DestroyImmediate(routine); }

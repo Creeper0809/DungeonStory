@@ -7,7 +7,7 @@ namespace DungeonStory.World.Presentation
     // Keep the tab strip and its own scroll view outside the base inspector's viewport.
     internal sealed class GridInspectorExpansion : IDisposable
     {
-        private readonly VisualElement hud, overview, strip;
+        private readonly VisualElement hud, overview, inspector, strip;
         private bool visible, expanded;
         internal ScrollView Panel { get; }
 
@@ -25,9 +25,10 @@ namespace DungeonStory.World.Presentation
             };
             Panel.verticalScroller.AddToClassList("inspector-scrollbar");
             Panel.style.display = strip.style.display = DisplayStyle.None;
-            var inspector = toolbar.Q<ScrollView>("facility-controls");
+            inspector = toolbar.Q<ScrollView>("facility-controls");
             inspector.hierarchy.Add(Panel);
             inspector.hierarchy.Add(strip);
+            inspector.RegisterCallback<GeometryChangedEvent>(FitOverview);
             Panel.RegisterCallback<GeometryChangedEvent>(FitOverview);
             strip.RegisterCallback<GeometryChangedEvent>(FitOverview);
             hud.RegisterCallback<GeometryChangedEvent>(FitOverview);
@@ -70,6 +71,7 @@ namespace DungeonStory.World.Presentation
         {
             SetVisible(false);
             hud.UnregisterCallback<GeometryChangedEvent>(FitOverview);
+            inspector.UnregisterCallback<GeometryChangedEvent>(FitOverview);
             Panel.UnregisterCallback<GeometryChangedEvent>(FitOverview);
             strip.UnregisterCallback<GeometryChangedEvent>(FitOverview);
             Panel.RemoveFromHierarchy();

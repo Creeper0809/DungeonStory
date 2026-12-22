@@ -79,13 +79,23 @@ namespace DungeonStory.World.Residents
                 return false;
             }
         }
-        internal double Capacity(int index)
+        internal double Capacity(int index, BodyCapacityTrace trace = null)
         {
-            double value = capacities == null ? Plan.HealthyCapacity(index) : capacities[index];
-            value *= substances?.Factor(index) ?? 1;
-            value *= augmentations?.Factor(index) ?? 1;
-            if (gestation != null && index == walking) value *= Plan.Pregnancy.Factor(gestation.Phase);
-            return Plan.Aging == null ? value : value * AgeMultiplier(index);
+            double value = trace == null
+                ? (capacities == null ? Plan.HealthyCapacity(index) : capacities[index])
+                : ComputePartCapacity(index, trace: trace);
+            double factor = substances?.Factor(index) ?? 1;
+            value *= trace == null ? factor : trace.Modify("약물", factor);
+            factor = augmentations?.Factor(index) ?? 1;
+            value *= trace == null ? factor : trace.Modify("증강", factor);
+            if (gestation != null && index == walking)
+            {
+                factor = Plan.Pregnancy.Factor(gestation.Phase);
+                value *= trace == null ? factor : trace.Modify("임신", factor);
+            }
+            if (Plan.Aging == null) return value;
+            factor = AgeMultiplier(index);
+            return value * (trace == null ? factor : trace.Modify("노화", factor));
         }
         private double Health(int slot) => health == null ? Plan.Maximum(slot) : health[slot];
         internal double PregnancyRiskCapacity(int index)
@@ -179,6 +189,7 @@ namespace DungeonStory.World.Residents
             RecheckIncubations();
             for (int i = IllnessCount - 1; i >= 0; i--)
                 if (illnesses[i].Rule.Local && Health(illnesses[i].Slot) < 0) ResolveIllness(i, record);
+            CheckGestationSupport();
             UpdateVitals();
             return true;
         }
@@ -200,6 +211,7 @@ namespace DungeonStory.World.Residents
 
         internal void Restore(SavedBody saved, CharacterSex sex)
         {
+            saved = saved.WithCurrentReproductiveSlots(Plan, sex);
             RestoreIngestionRandom(saved.ingestionRandomState);
             RestoreCombat(saved.combat);
             RestoreAge(saved.hasAge, saved.ageYears);
@@ -280,6 +292,90 @@ namespace DungeonStory.World.Residents
         public SavedBodyImmunity[] immunity;
         public SavedBodyGraft[] grafts;
         public SavedImplantExposure[] implantExposures;
+
+        // The first v125 anatomy stored each side separately. Convert only those sparse
+        // saves and never edit the caller's checkpoint, which may be re-used on a failed load.
+        internal SavedBody WithCurrentReproductiveSlots(BodyPlan plan, CharacterSex restoredSex)
+        {
+            if (plan.Id != "body:human" || parts == null) return this;
+            static bool Paired(string id) => id is "testis:left" or "testis:right";
+            static bool Retired(string id) => id is "ovary:left" or "ovary:right" or "prostate";
+            static bool Old(string id) => Paired(id) || Retired(id);
+            if (!Array.Exists(parts, row => Old(row?.slot)) &&
+                (illnesses == null || !Array.Exists(illnesses, row => Old(row?.slot)))) return this;
+
+            if (plan.FindSlot("ovary:left") >= 0 || plan.FindSlot("testis:left") >= 0) return this;
+            var result = (SavedBody)MemberwiseClone();
+            var kept = new List<SavedBodyPart>();
+            var previous = new Dictionary<string, SavedBodyPart>(StringComparer.Ordinal);
+            bool Allowed(string id) => restoredSex == CharacterSex.Female
+                ? id is "ovary:left" or "ovary:right"
+                : restoredSex == CharacterSex.Male && (Paired(id) || id == "prostate");
+            foreach (var part in parts)
+            {
+                if (!Old(part?.slot)) { kept.Add(part); continue; }
+                double max = part.slot == "prostate" ? 14 : 10;
+                if (!Allowed(part.slot) || !previous.TryAdd(part.slot, part) ||
+                    !(part.health >= 0 && part.health <= max) || part.missing && part.health != 0)
+                    throw new ArgumentException("Invalid former body part: " + part.slot);
+            }
+
+            bool hadLeft = previous.TryGetValue("testis:left", out var left);
+            bool hadRight = previous.TryGetValue("testis:right", out var right);
+            double merged = ((left?.health ?? 10) + (right?.health ?? 10)) * .5;
+            if (hadLeft || hadRight)
+                kept.Add(new SavedBodyPart { slot = "testis", health = merged, missing = left?.missing == true && right?.missing == true });
+            result.parts = kept.ToArray();
+            if (dressings != null)
+            {
+                var rows = new HashSet<string>(StringComparer.Ordinal);
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                foreach (string id in dressings)
+                {
+                    if (!seen.Add(id) || Old(id) && (!previous.TryGetValue(id, out var old) || old.missing))
+                        throw new ArgumentException("Invalid former dressing: " + id);
+                    if (!Retired(id)) rows.Add(Paired(id) ? "testis" : id);
+                }
+                result.dressings = new string[rows.Count];
+                rows.CopyTo(result.dressings);
+            }
+            if (mending != null)
+            {
+                var rows = new List<SavedWoundMending>();
+                var seen = new HashSet<string>();
+                double repair = 0;
+                foreach (var wound in mending)
+                {
+                    if (!Old(wound?.slot)) { rows.Add(wound); continue; }
+                    if (!seen.Add(wound.slot) || !previous.TryGetValue(wound.slot, out var old) || old.missing ||
+                        !(wound.targetHealth >= old.health && wound.targetHealth <= (wound.slot == "prostate" ? 14 : 10)))
+                        throw new ArgumentException("Invalid former wound: " + wound.slot);
+                    if (Paired(wound.slot)) repair += (wound.targetHealth - old.health) * .5;
+                }
+                if (repair > 0) rows.Add(new SavedWoundMending { slot = "testis", targetHealth = Math.Min(10, merged + repair) });
+                result.mending = rows.ToArray();
+            }
+            if (illnesses != null)
+            {
+                var rows = new List<SavedIllness>();
+                foreach (var illness in illnesses)
+                {
+                    if (!Old(illness?.slot)) { rows.Add(illness); continue; }
+                    var rule = Array.Find(plan.Illnesses, r => r.Id == illness.id);
+                    if (!Allowed(illness.slot) || rule == null || rule.Local || rule.Contact || rule.Environmental ||
+                        rule.Condition || rule.IngestedItem != null || rule.Chronic || !(illness.progress >= 0) ||
+                        (illness.active ? illness.progress >= rule.Recovery : illness.progress > rule.Incubation))
+                        throw new ArgumentException("Invalid former wound illness: " + illness.id);
+                    // Active systemic infections survive the loss of their original wound.
+                    bool pair = Paired(illness.slot);
+                    if (!illness.active && (!pair || merged > 10 * (1 - rule.Threshold))) continue;
+                    rows.Add(new SavedIllness { id = illness.id, slot = pair ? "testis" : "torso",
+                        active = illness.active, progress = illness.progress });
+                }
+                result.illnesses = rows.ToArray();
+            }
+            return result;
+        }
     }
 
     [Serializable] public sealed class SavedBodyPart

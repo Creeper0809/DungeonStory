@@ -6,6 +6,7 @@ using DungeonStory.World.Environment;
 using DungeonStory.World.Industry;
 using DungeonStory.World.Inventory;
 using DungeonStory.World.Persistence;
+using DungeonStory.World.Residents;
 using DungeonStory.World.Spatial;
 using NUnit.Framework;
 using UnityEditor;
@@ -28,6 +29,103 @@ namespace DungeonStory.Tests.WorldContracts
             foreach (string relation in new[] { "input", "fluid", "construction", "fuel" })
                 IndividualItemsRemainInvalidCountedInputs(relation);
             UnregisteredOutputAndStorageFilterAreRejected();
+            StaffedRecipeCreditsOnlyAcceptedWork();
+            UnstaffedAndUnlinkedRecipesKeepTheirRate();
+        }
+
+        private static CharacterPerformanceSO WorkSpeed => AssetDatabase.LoadAssetAtPath<CharacterPerformanceSO>(
+            "Assets/Settings/World/SandboxContent/Performance/performance_work_gather_speed.asset");
+
+        [Test]
+        public static void StaffedRecipeCreditsOnlyAcceptedWork()
+        {
+            using var content = new Content(false);
+            var speed = WorkSpeed;
+            Assert.That(speed, Is.Not.Null);
+            Edit(content.Blueprint, data => data.FindProperty("productionStaffing").enumValueIndex = 1);
+            Edit(content.Recipe, data =>
+            {
+                data.FindProperty("seconds").floatValue = 4;
+                data.FindProperty("workSpeed").objectReferenceValue = speed;
+            });
+            var space = new Space();
+            var simulation = Create(space, out var items, staffed: true);
+            content.RegisterItems(simulation);
+            Assert.That(() => content.Blueprint.Register(simulation, content.Relations(simulation)), Throws.ArgumentException);
+            content.Blueprint.Register(simulation, content.Relations(simulation, speed: speed));
+            Assert.That(simulation.Facilities.TryPlaceForSetup(Machine, content.Blueprint.Id, default, 0, out var reason), Is.True, reason);
+            Assert.That(simulation.Facilities.TryDepositItem(Machine, Raw, 4), Is.True);
+            Assert.That(simulation.Facilities.TryQueueProduction(Machine, 1), Is.True);
+
+            var credits = new Dictionary<string, double> { ["first"] = 0, ["second"] = 0 };
+            double Rate(string actor, string formula)
+            {
+                Assert.That(formula, Is.EqualTo(speed.Id));
+                return actor == "first" ? 2 : .5;
+            }
+            void Credit(string actor, string formula, double units)
+            {
+                Assert.That(formula, Is.EqualTo(speed.Id));
+                credits[actor] += units;
+            }
+            simulation.BindProductionPerformance(Rate, Credit);
+            IResidentStationWork work = simulation.ProductionStations;
+            Assert.That(work.TryClaimStation("first", ResidentWorkKinds.Production, _ => true), Is.True);
+            simulation.Step(1);
+            Assert.That(Snapshot(simulation).Progress, Is.Zero);
+            Assert.That(credits["first"], Is.Zero);
+            work.ReportPresence("first", Machine, default(CellCoord));
+            simulation.Step(1);
+            Assert.That(Snapshot(simulation).Progress, Is.EqualTo(.5));
+            Assert.That(Snapshot(simulation).OperatingFraction, Is.EqualTo(1));
+            Assert.That(credits["first"], Is.EqualTo(2));
+            work.ReleaseStationClaim("first");
+            simulation.Step(2);
+            Assert.That(Snapshot(simulation).Inventory.Available(Raw), Is.EqualTo(2));
+            Reload(ref simulation, ref items, space, staffed: true);
+            simulation.BindProductionPerformance(Rate, Credit);
+            work = simulation.ProductionStations;
+            Assert.That(work.TryClaimStation("second", ResidentWorkKinds.Production, _ => true), Is.True);
+            work.ReportPresence("second", Machine, default(CellCoord));
+            simulation.Step(2);
+            Assert.That(Snapshot(simulation).Progress, Is.EqualTo(.75));
+            Assert.That(credits["second"], Is.EqualTo(1));
+            simulation.Step(8);
+            Assert.That(Snapshot(simulation).OperatingFraction, Is.EqualTo(.25));
+            Assert.That(credits["first"], Is.EqualTo(2));
+            Assert.That(credits["second"], Is.EqualTo(2));
+            Assert.That(Snapshot(simulation).Inventory.Count(Raw), Is.EqualTo(2));
+            AssertOutput(simulation, items, false, 1);
+        }
+
+        [Test]
+        public static void UnstaffedAndUnlinkedRecipesKeepTheirRate()
+        {
+            foreach (bool staffed in new[] { false, true })
+            {
+                using var content = new Content(false);
+                var speed = staffed ? null : WorkSpeed;
+                Edit(content.Blueprint, data => data.FindProperty("productionStaffing").enumValueIndex = staffed ? 1 : 2);
+                Edit(content.Recipe, data => data.FindProperty("workSpeed").objectReferenceValue = speed);
+                var simulation = Create(new Space(), out var items, staffed);
+                simulation.BindProductionPerformance((_, _) => throw new InvalidOperationException("Unexpected production rate."),
+                    (_, _, _) => Assert.Fail("Unexpected production credit."));
+                content.RegisterItems(simulation);
+                content.Blueprint.Register(simulation, content.Relations(simulation, speed: speed));
+                Assert.That(simulation.Facilities.TryPlaceForSetup(Machine, content.Blueprint.Id, default, 0, out var reason), Is.True, reason);
+                Assert.That(simulation.Facilities.TryDepositItem(Machine, Raw, 2), Is.True);
+                Assert.That(simulation.Facilities.TryQueueProduction(Machine, 1), Is.True);
+                if (staffed)
+                {
+                    IResidentStationWork work = simulation.ProductionStations;
+                    Assert.That(work.TryClaimStation("worker", ResidentWorkKinds.Production, _ => true), Is.True);
+                    work.ReportPresence("worker", Machine, default(CellCoord));
+                }
+                simulation.Step(.5);
+                Assert.That(Snapshot(simulation).Progress, Is.EqualTo(.5));
+                simulation.Step(.5);
+                AssertOutput(simulation, items, false, 1);
+            }
         }
 
         [TestCase(false)]
@@ -133,18 +231,18 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(() => content.Blueprint.Register(simulation, content.Relations(simulation, false)), Throws.ArgumentException);
         }
 
-        private static FacilitySimulation Create(Space space, out ItemInstances items)
+        private static FacilitySimulation Create(Space space, out ItemInstances items, bool staffed = false)
         {
-            var simulation = new FacilitySimulation(space, _ => false, (_, _, _) => false);
+            var simulation = new FacilitySimulation(space, _ => false, (_, _, _) => staffed);
             items = new ItemInstances(simulation.Facilities.RequiresIdentity);
             simulation.BindIndividualItems(items);
             return simulation;
         }
-        private static void Reload(ref FacilitySimulation simulation, ref ItemInstances items, Space space)
+        private static void Reload(ref FacilitySimulation simulation, ref ItemInstances items, Space space, bool staffed = false)
         {
             var saved = JsonUtility.FromJson<FacilityCheckpoint>(JsonUtility.ToJson(simulation.Capture()));
             var savedItems = items.Capture();
-            var restored = Create(space, out var restoredItems);
+            var restored = Create(space, out var restoredItems, staffed);
             simulation.CopyDefinitionsTo(restored);
             restored.Restore(saved, space.Grid, WorldCheckpoint.CurrentVersion);
             restoredItems.Restore(savedItems);
@@ -233,9 +331,9 @@ namespace DungeonStory.Tests.WorldContracts
                     Assert.That(simulation.TryRegisterItem(item.Id, compiled.tags, compiled.unitMassGrams, compiled.requiresIdentity), Is.True);
                 }
             }
-            internal ContentRelations Relations(FacilitySimulation simulation, bool includeOutput = true) => new(
+            internal ContentRelations Relations(FacilitySimulation simulation, bool includeOutput = true, CharacterPerformanceSO speed = null) => new(
                 simulation.Facilities.AcceptsCountedItem, (_, _, _) => { }, includeOutput ? new() { Input, Output } : new() { Input },
-                new(), new(), new(), new(), new(), new(), new(), null);
+                new(), new(), new(), new(), new(), new(), speed == null ? new() : new() { speed }, null);
             public void Dispose() { foreach (var value in objects) Object.DestroyImmediate(value); }
         }
         private sealed class Space : IFacilityWorld

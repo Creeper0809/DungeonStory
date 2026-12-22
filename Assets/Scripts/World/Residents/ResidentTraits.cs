@@ -41,10 +41,14 @@ namespace DungeonStory.World.Residents
         public string Id { get; }
         public string Label { get; }
         public string Description { get; }
+        // Direct personality effects identify the axes this trait describes. Other effects
+        // (including conditionally active ones) keep their own descriptions.
+        public IReadOnlyList<string> PersonalityAxes { get; }
+        public string PersonalityEffects { get; }
         public double PowerValue { get; }
 
         internal ResidentTraitDefinition(string id, string label, string description, ResidentTraitEffect[] effects,
-            double powerValue = 0)
+            double powerValue = 0, List<string> personalityAxes = null, string personalityEffects = null)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(label) || effects == null ||
                 effects.Length == 0 || Array.Exists(effects, effect => effect == null))
@@ -52,6 +56,8 @@ namespace DungeonStory.World.Residents
             if (!double.IsFinite(powerValue))
                 throw new ArgumentOutOfRangeException(nameof(powerValue), "Trait power value must be finite: " + id);
             Id = id; Label = label; Description = description ?? string.Empty;
+            PersonalityAxes = personalityAxes == null ? Array.Empty<string>() : Array.AsReadOnly(personalityAxes.ToArray());
+            PersonalityEffects = personalityEffects ?? string.Empty;
             PowerValue = powerValue;
             this.effects = (ResidentTraitEffect[])effects.Clone();
         }
@@ -471,30 +477,121 @@ namespace DungeonStory.World.Residents
         }
     }
 
-    // A group grants at most one of its options on first enrollment; existing members keep their choice.
+    // Optional groups roll one outcome. Range groups fill the remaining slots in their category.
     internal sealed class StartingTraitGroup
     {
-        private readonly (ResidentTraitDefinition trait, int weight)[] options;
-        private readonly int total;
-        internal StartingTraitGroup(int noTraitWeight, (ResidentTraitDefinition trait, int weight)[] options)
+        private readonly (ResidentTraitDefinition trait, int weight, string exclusiveSet)[] options;
+        private readonly int total, minimum, maximum;
+        private readonly int[] countWeights;
+        private readonly int countWeightTotal;
+        private readonly bool personality;
+
+        internal StartingTraitGroup(int noTraitWeight, (ResidentTraitDefinition trait, int weight, string exclusiveSet)[] options,
+            int minimum, int maximum, int[] countWeights, string routine)
         {
             this.options = options;
+            this.minimum = minimum;
+            this.maximum = maximum;
             total = noTraitWeight;
             foreach (var option in options) total = checked(total + option.weight);
+            if (minimum < 0 || maximum < minimum || maximum > 0 && noTraitWeight != 0)
+                throw new ArgumentException("Invalid starting trait count or empty weight on " + routine);
+            if (countWeights != null && countWeights.Length > 0)
+            {
+                if (maximum == 0 || countWeights.Length != maximum - minimum + 1)
+                    throw new ArgumentException("Expected one weight per starting trait count on " + routine);
+                this.countWeights = (int[])countWeights.Clone();
+                foreach (int weight in countWeights)
+                {
+                    if (weight < 1) throw new ArgumentException("Invalid starting trait count weight on " + routine);
+                    countWeightTotal = checked(countWeightTotal + weight);
+                }
+            }
+            if (maximum == 0) return;
+
+            personality = options[0].trait.PersonalityAxes.Count > 0;
+            int available = 0;
+            var families = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < options.Length; i++)
+            {
+                var axes = options[i].trait.PersonalityAxes;
+                if (axes.Count != (personality ? 1 : 0))
+                    throw new ArgumentException("Group needs only single-axis personalities or only ordinary traits: " + options[i].trait.Id);
+                if (personality) options[i].exclusiveSet = axes[0];
+                string family = options[i].exclusiveSet;
+                if (string.IsNullOrEmpty(family) || families.Add(family)) available++;
+            }
+            if (maximum > available) throw new ArgumentException("Too few compatible starting traits on " + routine);
         }
 
-        internal ResidentTraitDefinition Choose(IReadOnlyList<ResidentTraitDefinition> owned, Random random)
+        internal int Minimum => minimum;
+        internal int Maximum => maximum;
+        internal IEnumerable<(ResidentTraitDefinition trait, string family)> Candidates
         {
-            foreach (var option in options)
-                for (int i = 0; i < owned.Count; i++)
-                    if (owned[i] == option.trait) return null;
-            int draw = random.Next(total);
-            foreach (var option in options)
+            get { foreach (var item in options) yield return (item.trait, item.exclusiveSet); }
+        }
+
+        internal bool FillsRange => maximum > 0;
+
+        private int TargetCount(Random random, int owned)
+        {
+            if (countWeights == null) return random.Next(Math.Max(owned, minimum), maximum + 1);
+            int roll = random.Next(countWeightTotal);
+            int index = 0;
+            while (roll >= countWeights[index]) roll -= countWeights[index++];
+            // An earlier grant can fill more slots than the roll. Never take it away.
+            return Math.Max(owned, minimum + index);
+        }
+
+        internal void Draw(List<ResidentTraitDefinition> chosen, Random random)
+        {
+            // Existing optional groups grant at most one trait and preserve their original odds.
+            if (maximum == 0)
             {
-                if (draw < option.weight) return option.trait;
-                draw -= option.weight;
+                foreach (var option in options)
+                    if (chosen.Contains(option.trait)) return;
+                int draw = random.Next(total);
+                foreach (var option in options)
+                {
+                    if (draw < option.weight) { chosen.Add(option.trait); return; }
+                    draw -= option.weight;
+                }
+                return;
             }
-            return null;
+
+            int count = 0;
+            foreach (var owned in chosen)
+                if ((owned.PersonalityAxes.Count > 0) == personality) count++;
+            if (count >= maximum) return;
+            int remaining = TargetCount(random, count) - count;
+            if (remaining == 0) return;
+
+            // Roll without replacement. Existing recruits retain their traits and use those slots.
+            var blocked = new HashSet<string>(StringComparer.Ordinal);
+            if (personality)
+                foreach (var owned in chosen)
+                    foreach (string axis in owned.PersonalityAxes) blocked.Add(axis);
+            foreach (var option in options)
+                if (!string.IsNullOrEmpty(option.exclusiveSet) && chosen.Contains(option.trait))
+                    blocked.Add(option.exclusiveSet);
+            bool Eligible(int index) => !chosen.Contains(options[index].trait) && !blocked.Contains(options[index].exclusiveSet);
+            while (remaining-- > 0)
+            {
+                int weight = 0;
+                for (int i = 0; i < options.Length; i++)
+                    if (Eligible(i)) weight += options[i].weight;
+                if (weight == 0) throw new InvalidOperationException("No eligible starting trait in group " + options[0].trait.Id);
+                int draw = random.Next(weight);
+                for (int i = 0; i < options.Length; i++)
+                {
+                    if (!Eligible(i)) continue;
+                    draw -= options[i].weight;
+                    if (draw >= 0) continue;
+                    chosen.Add(options[i].trait);
+                    if (!string.IsNullOrEmpty(options[i].exclusiveSet)) blocked.Add(options[i].exclusiveSet);
+                    break;
+                }
+            }
         }
     }
 
@@ -539,16 +636,16 @@ namespace DungeonStory.World.Residents
         internal bool TryPrepareSettlement(Random random, out Action apply)
         {
             apply = null;
-            List<ResidentTraitDefinition> next = null;
+            var next = new List<ResidentTraitDefinition>(Owned);
+            // The draft also rolls starting skill XP from the origin seed. Keep the new
+            // range draws on their own stream so e.g. high crafting XP cannot force three traits.
+            Random rangeRolls = null;
             foreach (var group in routine.StartingTraits)
-            {
-                var picked = group.Choose(Owned, random);
-                if (picked != null) (next ??= new List<ResidentTraitDefinition>(Owned)).Add(picked);
-            }
-            if (next == null && Owned.Count == 0) return true;
+                group.Draw(next, group.FillsRange ? (rangeRolls ??= new Random(random.Next())) : random);
+            if (next.Count == 0) return true;
             try
             {
-                var owned = next == null ? Owned : Freeze(next);
+                var owned = next.Count == Owned.Count ? Owned : Freeze(next);
                 var compiled = Compile(owned, CharacterAllegiance.Ally);
                 apply = () => { Owned = owned; modifiers = compiled; Revision++; };
                 return true;

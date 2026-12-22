@@ -96,6 +96,14 @@ namespace DungeonStory.World.Editor
             }
             for (int i = 0; i < 8; i++) yield return null;
             SaveDemoGame("drainage-selected.png");
+            if (root.Q<Button>("facility-tab-drainage") is Button drainageTab)
+            {
+                CheckFacilityOverview(root);
+                LocalMapGesture(drainageTab, drainageTab.worldBound.center, drainageTab.worldBound.center);
+                for(int i=0;i<8;i++) yield return null;
+                Assert.That(root.Q("facility-page-drainage").Contains(root.Q("drainage-settings")), Is.True);
+                Assert.That(root.Q("drainage-apply").worldBound.height, Is.GreaterThan(0));
+            }
             Assert.That(root.Q("drainage-settings").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex), "Selected cell: " + host.Selection.SelectedCell);
             root.Q<DoubleField>("drainage-start").value = 100;
             root.Q<DoubleField>("drainage-stop").value = 99.9;

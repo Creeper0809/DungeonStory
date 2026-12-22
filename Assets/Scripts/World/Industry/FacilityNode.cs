@@ -42,6 +42,10 @@ namespace DungeonStory.World.Industry
         public bool UnderMaintenance { get; }
         public CellCoord? SprinklerSprayTarget { get; }
         public float PowerFraction { get; }
+        public FacilityPowerAllocation? PowerAllocation { get; }
+        public double WorkPowerFraction { get; }
+        public int RequestedPowerDemand { get; }
+        public int WorkPowerDemand { get; }
         public float OperatingFraction { get; }
         public bool HasPreparedServings { get; }
         public double FuelRemaining { get; }
@@ -77,6 +81,10 @@ namespace DungeonStory.World.Industry
             Inventory = node.Inventory; OccupiedSeats = node.OccupiedSeats; this.seats = seats;
             ShelfItem = node.ShelfItem;
             ShelfOffers = node.ShelfOffers;
+            PowerAllocation = node.PowerAllocation;
+            WorkPowerFraction = node.WorkPowerFraction;
+            RequestedPowerDemand = node.CurrentPowerDemand;
+            WorkPowerDemand = node.Definition.WorkDemand;
             OperatingFraction = node.Operational ? node.OperatingFraction : 0;
             HasPreparedServings = false;
             if(node.Definition.BuffetTarget>0)
@@ -238,6 +246,7 @@ namespace DungeonStory.World.Industry
         internal void AdvanceSprinkler(double seconds, Fire.IFireQuery query, Fire.IFireResponse response, Func<CellCoord, CellCoord, bool> sameRoom, bool fresh) =>
             sprinkler?.Advance(seconds, query, response, sameRoom, fresh);
         DefenseWeapon IDefenseEmplacement.Weapon => Definition.Weapon;
+        internal int CurrentPowerDemand => RequestedDemand;
         internal double WorkPowerFraction => !Operational ? 0 : Definition.WorkDemand == 0 ? 1 : PowerFraction;
         private readonly CoolingController cooling;
         protected override int RequestedDemand => !Operational ? 0 : Definition.Demand - (cooling != null && !cooling.Calling ? Definition.ThermalControl.PowerDemand : 0);
@@ -762,6 +771,11 @@ namespace DungeonStory.World.Industry
         private bool CanUseProcessingPosition => production?.HoldsProcessingPosition == true || !HasKitchenPreparation;
         internal bool OffersProductionWork => Operational && CanUseProcessingPosition && production?.OffersWork == true;
         internal string ProductionWorker => production?.Worker;
+        internal bool TryReadCurrentProductionRecipe(string resident, out string formula, out string product)
+        {
+            formula = product = null;
+            return production != null && production.TryReadCurrentRecipe(resident, out formula, out product);
+        }
         internal string CaptureProductionWork(string resident) => production?.CaptureWork(resident);
         internal bool HasProductionWork(string resident, string work) => production?.HasWork(resident, work) == true;
         internal bool ResumeProductionWork(string resident, string work) => Operational && CanUseProcessingPosition && production?.TryResumeWork(resident, work) == true;
@@ -773,6 +787,8 @@ namespace DungeonStory.World.Industry
         internal bool TryAssignProductionWorker(string id) => Operational && CanUseProcessingPosition && production?.TryAssign(id) == true;
         internal void ReleaseProductionWorker(string id) => production?.Release(id);
         internal void SetProductionPresence(string id, CellCoord? stand) => production?.ReportPresence(id, CanUseProcessingPosition ? stand : null);
+        internal double ProductionRate(string worker, string formula) => owner.ProductionRate(worker, formula);
+        internal void CreditProduction(string worker, string formula, double units) => owner.CreditProduction(worker, formula, units);
         internal void FinishedProduction(string resident, string product, int units)
         { MarkProducedFood(resident, product, units); owner.ReportProduction(resident, Id, product, units); }
 

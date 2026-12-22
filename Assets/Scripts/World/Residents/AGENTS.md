@@ -2,7 +2,7 @@
 
 붕괴의 실패한 선택·시작은 기존 주민 Retry 시계로 재시도하며 실제 이동·활동·욕구·긴급 대응 틱은 유지한다. 이미 좌석을 예약한 오염 회피의 접근 확인은 IResidentWork.TryPlanActivityPositionAvoiding의 단일 목적지 조회를 사용하고, 거절된 예약은 기존 서비스 명령으로 해제한다. 위치를 아직 고르지 않은 탐색과 알려진 좌석의 경로 확인을 구분한다.
 
-개인 소품의 잠자리 기준은 ResidentHouseholdRest의 기존 배정 조회다. ReleasePlace는 조립부의 필수 연결로 해당 주민이 이전 잠자리에 요청한 부착 예약을 정리하며, 주민 모듈에 별도 침대 주인·물품 원장을 만들지 않는다.
+ResidentHouseholdRest가 잠자리 배정과 개인 소품에 대한 관심도를 계산한다. ResidentRoutineSO가 품목별 성격 축과 영향도, 최소 관심도를 정의한다. 주민 ID·시작 배경·품목으로 고정 취향을 구한다. 배정 변경 시 새 자리의 소유권이 확정된 다음 기존 자리와 새 자리를 함께 알린다. 물건의 수량과 부착 예약은 시설이 소유한다.
 
 Content의 BodyImplantSO는 선택적인 ImplantActivationSO를 참조하고, 활성 능력 목록과 BodyExposureProfileSO를 불변 Actors 정의로 컴파일한다. 해당 SO에는 인물별 부담·개방·잠금 상태를 저장하지 않는다. 같은 노출 ID를 참조하는 정의는 수치도 일치해야 하며 실제 진행은 Actors의 공통 생리 시계가 소유한다.
 

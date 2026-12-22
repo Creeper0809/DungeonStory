@@ -15,6 +15,12 @@ namespace DungeonStory.World.Industry
             token = work == null ? default : new ResidentStationWorkToken(ResidentWorkKinds.Production, node.Id, work);
             return work != null;
         }
+        public bool TryReadCurrentRecipe(string resident, out string formula, out string product)
+        {
+            formula = product = null;
+            var node = AssignedStation(resident);
+            return node != null && node.TryReadCurrentProductionRecipe(resident, out formula, out product);
+        }
         public bool HasWork(string resident, in ResidentStationWorkToken token) =>
             token.Kind == ResidentWorkKinds.Production && token.Station != null && facilities.TryGet(token.Station, out var node) && node.HasProductionWork(resident, token.Work);
         public bool TryResumeWork(string resident, in ResidentStationWorkToken token, Func<string, bool> canReach) =>

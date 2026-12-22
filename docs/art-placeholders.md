@@ -6,6 +6,7 @@
 
 | 대상 | 현재 연결 | 교체할 때 확인할 범위 |
 |---|---|---|
+| [염색대](../Assets/Settings/World/Demo/Dye%20workbench.asset) | 대용. 장식품 작업대의 본체 그림을 공유한다. | [시설 그림 목록](../Assets/Resources/FacilityArtCatalog.asset)에서 염색대 본체만 교체한다. 가로 3칸, 높이 2칸과 바닥 기준점을 유지한다. |
 | [야생 물고기](../Assets/Settings/World/Demo/SurfaceLife/Swimming%20fish.asset) | [river-trout.png](../Assets/Art/Environment/SurfaceLife/river-trout.png) · 42×20px | base32 임시 원화. 유영과 낚시터 회수 연출에 같은 그림을 쓴다. 오른쪽을 향한 원화의 입은 왼쪽 아래 기준 (41.5, 9.5)px이다. 교체 시 [시설 그림 목록](../Assets/Resources/FacilityArtCatalog.asset)의 입 좌표도 맞춘다. |
 | [낚시터](../Assets/Settings/World/Demo/SurfaceLife/Fishing%20stand.asset) | [fishing-stand.png](../Assets/Art/Environment/SurfaceLife/fishing-stand.png) · 64×64px | base32 임시 원화. 물가에 맞춰 좌우로 반전한다. 낚싯대 끝 좌표는 원본 왼쪽 아래 기준 (56.5, 58.5)px이다. [생성 도구](../tools/Art/draw_river_fishing.py) |
 | [낚시찌](../Assets/Resources/FacilityArtCatalog.asset) | [fishing-float.png](../Assets/Art/Environment/SurfaceLife/fishing-float.png) · 11×15px | base32 임시 원화. 낚시터와 분리해 투척과 착수, 수면 위 움직임, 회수에 사용한다. |

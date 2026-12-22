@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: belt-sorter-FacilityBlueprintSO-belt-sorter
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: belt-sorter
-  displayName: 
+  displayName: "\uBCA8\uD2B8 \uBD84\uB958\uAE30"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

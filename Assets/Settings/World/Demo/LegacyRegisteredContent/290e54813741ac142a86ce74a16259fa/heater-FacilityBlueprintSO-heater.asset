@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: heater-FacilityBlueprintSO-heater
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: heater
-  displayName: 
+  displayName: "\uB09C\uBC29\uAE30"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

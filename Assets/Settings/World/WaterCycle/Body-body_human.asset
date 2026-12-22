@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Body-body_human
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyPlanSO
   id: body:human
+  massKilograms: 60
   femaleShare: 0.5
   sexGeneration: 0
   pregnancy: {fileID: 11400000, guid: 6549c21b4a1ca1943a5132258001ee43, type: 2}
@@ -35,6 +36,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8db7e7e78895ec142a8aa1d7dabd4675, type: 2}
   - {fileID: 11400000, guid: 368dc14e2fb4bcb41a4fce8a881b06b5, type: 2}
   - {fileID: 11400000, guid: d6d8ca42c5d67b54fa9b66c6f861729c, type: 2}
+  - {fileID: 11400000, guid: 0cb9f14a68763d64abe8358cc9741da0, type: 2}
+  - {fileID: 11400000, guid: 65532c5cfd9773f4a81195cad297473e, type: 2}
+  speciesAnatomy:
+  - species: {fileID: 11400000, guid: b5beca95a9abc7f4f97a0b2270a846fc, type: 2}
+    extraSlots:
+    - {fileID: 11400000, guid: f3aa8d5f36d1ae14aa9f7a0e4b898bae, type: 2}
+  sexAnatomy:
+  - sex: 1
+    extraSlots:
+    - {fileID: 11400000, guid: e59340bf104cead469709f6f68546930, type: 2}
+    conceptionRequirements:
+    - anyOf:
+      - {fileID: 11400000, guid: e59340bf104cead469709f6f68546930, type: 2}
+    gestationOrgan: {fileID: 11400000, guid: e59340bf104cead469709f6f68546930, type: 2}
+  - sex: 2
+    extraSlots:
+    - {fileID: 11400000, guid: fca4e6302ab7a4048adffddfb706ca27, type: 2}
+    conceptionRequirements:
+    - anyOf:
+      - {fileID: 11400000, guid: fca4e6302ab7a4048adffddfb706ca27, type: 2}
+    gestationOrgan: {fileID: 0}
   capacities:
   - capacity: {fileID: 11400000, guid: c683975dc9380fe42bb3d97cd77c4320, type: 2}
     baseline: 2
@@ -89,6 +111,39 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e14c711861e481448951209aa8f05e13, type: 2}
   - {fileID: 11400000, guid: 77ac44056ea86c148b522a19c619a02f, type: 2}
   - {fileID: 11400000, guid: ef55b57c69c7d394ca0372b4fde05ec8, type: 2}
+  - {fileID: 11400000, guid: d7b70ed06d917954c996cad17ba99305, type: 2}
+  - {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+  - {fileID: 11400000, guid: e01641b6bf4f2d94eb98ca54b4b05b6b, type: 2}
+  - {fileID: 11400000, guid: da3311ed541ad68448f7b21430124106, type: 2}
+  - {fileID: 11400000, guid: 1fdfb27a1ffd5394db895a15c1b7b558, type: 2}
+  - {fileID: 11400000, guid: 268b1b33069db2f4099f4dd1331e23eb, type: 2}
+  - {fileID: 11400000, guid: 1900ea5d32a264342be383bd91e37c4a, type: 2}
+  - {fileID: 11400000, guid: 0db115780ff48ed43a5384454fe53fb9, type: 2}
+  - {fileID: 11400000, guid: 57bd33abf0b05d34b8b7a0de0825dd49, type: 2}
+  - {fileID: 11400000, guid: 8715d7b4d35a08447a5e3d09d915f892, type: 2}
+  illnessSites:
+  - illness: {fileID: 11400000, guid: d7b70ed06d917954c996cad17ba99305, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 076950e493eb0f84283a7411031b0b16, type: 2}
+    - {fileID: 11400000, guid: c2de18727fe0c634bb81044d033ee0c7, type: 2}
+  - illness: {fileID: 11400000, guid: e01641b6bf4f2d94eb98ca54b4b05b6b, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 12e675ecdd71adf4187d9b85979413a6, type: 2}
+  - illness: {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 368dc14e2fb4bcb41a4fce8a881b06b5, type: 2}
+    - {fileID: 11400000, guid: d6d8ca42c5d67b54fa9b66c6f861729c, type: 2}
+  - illness: {fileID: 11400000, guid: 1fdfb27a1ffd5394db895a15c1b7b558, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 0cb9f14a68763d64abe8358cc9741da0, type: 2}
+    - {fileID: 11400000, guid: 65532c5cfd9773f4a81195cad297473e, type: 2}
+  - illness: {fileID: 11400000, guid: 268b1b33069db2f4099f4dd1331e23eb, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 37cd5251610b3cb48b778db17d8a862d, type: 2}
+    - {fileID: 11400000, guid: 6785b9bf53b720f4cbbe3d61675c0298, type: 2}
+  - illness: {fileID: 11400000, guid: 1900ea5d32a264342be383bd91e37c4a, type: 2}
+    slots:
+    - {fileID: 11400000, guid: a128492efb7750d4aba6397f5a3dc0ee, type: 2}
   implants:
   - implant: {fileID: 11400000, guid: af0b9e44da808874cad966fda5acf6b1, type: 2}
     slots:
@@ -105,3 +160,11 @@ MonoBehaviour:
     slots:
     - {fileID: 11400000, guid: 08c4f505b1cade045a8d696f7aedc1c2, type: 2}
     - {fileID: 11400000, guid: e9f26e5a87bec634ca63ff07e54e5f9d, type: 2}
+  - implant: {fileID: 11400000, guid: 23d3c5949ca239d4eaa9d321e4fdda4c, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 368dc14e2fb4bcb41a4fce8a881b06b5, type: 2}
+    - {fileID: 11400000, guid: d6d8ca42c5d67b54fa9b66c6f861729c, type: 2}
+  - implant: {fileID: 11400000, guid: 921f0c0d0dd28134c9f8e8b674241297, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 0cb9f14a68763d64abe8358cc9741da0, type: 2}
+    - {fileID: 11400000, guid: 65532c5cfd9773f4a81195cad297473e, type: 2}

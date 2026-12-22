@@ -81,6 +81,26 @@ namespace DungeonStory.World.Construction
         internal IConstructionItemRules ItemRules => stock;
         public IReadOnlyList<ConstructionSiteSnapshot> SiteSnapshots { get; }
         public IReadOnlyList<ConstructionSupplySnapshot> SupplySnapshots { get; }
+
+        // Optional requests only compete for surplus after existing delivery orders and pickup claims.
+        public int UncommittedStock(string item)
+        {
+            if (string.IsNullOrEmpty(item)) return 0;
+            long total = 0;
+            foreach (var source in supplies)
+            {
+                int available = source.Available(item);
+                if (available > 0) total += Math.Max(0, available - Restocking.RetainedStock(source.Id, item));
+            }
+            for (int i = 0; i < Ground.Piles.Count; i++)
+                total += ((IWorkStockSource)Ground.Piles[i]).Available(item, StockUse.Usable);
+            for (int i = 0; total > 0 && i < Restocking.DemandCount; i++)
+            {
+                var offer = Restocking.ReadDemand(i);
+                if (offer.Item == item && offer.Destination.Use == StockUse.Usable) total -= offer.Available;
+            }
+            return (int)Math.Clamp(total, 0, int.MaxValue);
+        }
         internal IReadOnlyList<ConstructionSite> Sites { get; }
         internal IReadOnlyList<ConstructionSupply> Supplies { get; }
         public GroundResourceField Ground { get; }

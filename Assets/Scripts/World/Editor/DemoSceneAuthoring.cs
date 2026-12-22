@@ -159,9 +159,12 @@ namespace DungeonStory.World.Editor
             Field(edit, "bagCapacity").intValue = 12;
             Field(edit, "gameScene").stringValue = "Demo";
             var names = Field(edit, "names");
-            var candidateNames = new[] { "하린", "도윤", "서아", "이안", "나린", "태오", "유리", "시온", "라온", "소하", "해솔", "연우" };
-            names.arraySize = candidateNames.Length;
-            for (int i = 0; i < candidateNames.Length; i++) names.GetArrayElementAtIndex(i).stringValue = candidateNames[i];
+            if (Field(edit, "backgrounds").arraySize == 0)
+            {
+                var candidateNames = new[] { "하린", "도윤", "서아", "이안", "나린", "태오", "유리", "시온", "라온", "소하", "해솔", "연우" };
+                names.arraySize = candidateNames.Length;
+                for (int i = 0; i < candidateNames.Length; i++) names.GetArrayElementAtIndex(i).stringValue = candidateNames[i];
+            }
             var selected = new[] {
                 ("Performance/proficiency_food-production.asset", "요리"),
                 ("Construction engineering.asset", "건설"),
@@ -170,6 +173,8 @@ namespace DungeonStory.World.Editor
                 ("Performance/proficiency_scholarship.asset", "학문"),
                 ("Performance/proficiency_social.asset", "사교"),
                 ("Performance/proficiency_melee-combat.asset", "근접 전투"),
+                ("Performance/proficiency_ranged-combat.asset", "원거리 전투"),
+                ("Fieldwork.asset", "작업"),
                 };
             var skills = Field(edit, "skills");
             skills.arraySize = selected.Length;

@@ -1,3 +1,4 @@
+using DungeonStory.World.Combat;
 using DungeonStory.World.Content;
 using System;
 using System.Collections.Generic;
@@ -39,6 +40,16 @@ namespace DungeonStory.World.Presentation
             return false;
         }
         private DungeonLightingView lighting;
+        private FluidSmoke2DView fluidSmoke;
+        private RadianceCascades2DView radianceCascades;
+        private SurfaceStainBufferView surfaceStains;
+        private RuneSkillVfxView skillVfx;
+        private CombatStatusBadgeView statusBadges;
+        internal FluidSmoke2DView FluidSmoke => fluidSmoke;
+        internal RadianceCascades2DView RadianceCascades => radianceCascades;
+        internal SurfaceStainBufferView SurfaceStains => surfaceStains;
+        internal RuneSkillVfxView SkillVfx => skillVfx;
+        internal CombatStatusBadgeView StatusBadges => statusBadges;
         private FacilityAmbientHaloView ambientHalos;
         private FacilityAmbientMotionView ambientMotion;
         internal void HideFacilityAmbience(string id)
@@ -58,6 +69,10 @@ namespace DungeonStory.World.Presentation
         private Action<DungeonStory.World.Construction.ConstructionCompletion> constructionCompletedObserver;
         private Action<string, string, int> mealConsumedObserver;
         private Action<string> wetShakeObserver;
+        private Action<CombatReactionNotice> combatReactionObserver;
+        private Action<LiquidConductionEvent> liquidConductionObserver;
+        private Action<CellCoord> liquidPoolIgnitedObserver;
+        private Action<LiquidBoilNotice> liquidBoilObserver;
         public WorldAudioController Audio => worldAudio;
         internal ResidentEmotionBubbleView EmotionBubbles => emotionBubbles;
         private DungeonWaterView water;
@@ -142,7 +157,13 @@ namespace DungeonStory.World.Presentation
             terrain = new DungeonTerrainView(terrainRoot, grid, mapping, palette, world.Liquids, scenerySeed,world.Exploration!=null);
             scenery = new SurfaceSceneryView(terrainRoot.transform, grid, mapping, palette, world.Liquids, world.Construction.Ground, weatherHost?.Definition?.Content, world.NaturalResourceSites);
             undergroundScenery=new UndergroundSceneryView(terrainRoot.transform,world,mapping,palette);
-            if (weatherHost != null) lighting = new DungeonLightingView(weatherHost, grid, world.Environment, mapping, palette);
+            if (weatherHost != null)
+            {
+                lighting = new DungeonLightingView(weatherHost, grid, world.Environment, mapping, palette);
+                // Order matters: Lighting -> Navier-Stokes Fluid (reads _DungeonLightField) -> Radiance Cascades GI (reads both!)
+                fluidSmoke = new FluidSmoke2DView(world, weatherHost, terrainRoot.transform, mapping, palette);
+                radianceCascades = new RadianceCascades2DView(world, weatherHost, mapping);
+            }
             ambientHalos = new FacilityAmbientHaloView(terrainRoot.transform);
             ambientHalos.Sync(world.Facilities, grid, mapping);
             ambientMotion = new FacilityAmbientMotionView(terrainRoot.transform);
@@ -169,6 +190,10 @@ namespace DungeonStory.World.Presentation
                 if(weatherHost.Definition.LivingParticles)
                     Particles=new WorldParticleView(world,weatherHost,terrainRoot.transform,mapping,weatherHost.Definition.LivingParticles);
                 surfaceDetails = new SurfaceDetailView(world, weatherHost, terrainRoot.transform, mapping, palette, Particles);
+                surfaceStains = new SurfaceStainBufferView(world, weatherHost);
+                surfaceDetails.BloodSplatterObserved = surfaceStains.NotifyBloodSplatter;
+                skillVfx = new RuneSkillVfxView(terrainRoot.transform, mapping, fluidSmoke, radianceCascades, surfaceStains);
+                statusBadges = new CombatStatusBadgeView(world, terrainRoot.transform, mapping);
                 if (water != null) water.SurfaceDetails = surfaceDetails;
                 emotionBubbles = new ResidentEmotionBubbleView(world, terrainRoot.transform, mapping, palette);
             }
@@ -193,6 +218,26 @@ namespace DungeonStory.World.Presentation
             wetShakeObserver = actor =>
                 emotionBubbles?.NotifyIcon(actor, "complete", false, world.Facilities.SimulatedSeconds, priority: 3, duration: 2.0);
             CharacterSpriteBatch.WetShakeTriggered += wetShakeObserver;
+            combatReactionObserver = notice =>
+            {
+                if (ReferenceEquals(world, target)) skillVfx?.HandleCombatReaction(target, in notice);
+            };
+            world.CombatReactionCommitted += combatReactionObserver;
+            liquidConductionObserver = ev =>
+            {
+                if (ReferenceEquals(world, target)) skillVfx?.HandleLiquidConduction(target, ev);
+            };
+            world.LiquidConductionObserved += liquidConductionObserver;
+            liquidPoolIgnitedObserver = cell =>
+            {
+                if (ReferenceEquals(world, target)) skillVfx?.HandleLiquidPoolIgnited(cell);
+            };
+            world.LiquidPoolIgnited += liquidPoolIgnitedObserver;
+            liquidBoilObserver = notice =>
+            {
+                if (ReferenceEquals(world, target)) skillVfx?.HandleLiquidBoil(in notice);
+            };
+            world.LiquidBoilObserved += liquidBoilObserver;
             constructionCompletedObserver = completion =>
             {
                 if (worldAudio != null && weatherHost != null && weatherHost.HomePresentationVisible)
@@ -276,15 +321,28 @@ namespace DungeonStory.World.Presentation
                 if (acquiredTraitObserver != null) world.Residents.AcquiredTraitAwakened -= acquiredTraitObserver;
                 if (mealConsumedObserver != null) world.Residents.MealConsumed -= mealConsumedObserver;
                 if (constructionCompletedObserver != null) world.Construction.ProjectCompleted -= constructionCompletedObserver;
+                if (combatReactionObserver != null) world.CombatReactionCommitted -= combatReactionObserver;
+                if (liquidConductionObserver != null) world.LiquidConductionObserved -= liquidConductionObserver;
+                if (liquidPoolIgnitedObserver != null) world.LiquidPoolIgnited -= liquidPoolIgnitedObserver;
+                if (liquidBoilObserver != null) world.LiquidBoilObserved -= liquidBoilObserver;
             }
             if (wetShakeObserver != null) CharacterSpriteBatch.WetShakeTriggered -= wetShakeObserver;
             changeObserver = null;
             acquiredTraitObserver = null;
             mealConsumedObserver = null;
             wetShakeObserver = null;
+            combatReactionObserver = null;
+            liquidConductionObserver = null;
+            liquidPoolIgnitedObserver = null;
+            liquidBoilObserver = null;
             constructionCompletedObserver = null;
             emotionBubbles?.Dispose(); emotionBubbles = null;
             explorationView?.Dispose(); explorationView = null;
+            radianceCascades?.Dispose(); radianceCascades = null;
+            fluidSmoke?.Dispose(); fluidSmoke = null;
+            surfaceStains?.Dispose(); surfaceStains = null;
+            skillVfx?.Dispose(); skillVfx = null;
+            statusBadges?.Dispose(); statusBadges = null;
             lighting?.Dispose(); lighting = null;
             ambientHalos?.Dispose(); ambientHalos = null;
             ambientMotion?.Dispose(); ambientMotion = null;
@@ -407,6 +465,8 @@ namespace DungeonStory.World.Presentation
                 undergroundScenery?.Refresh();
             }
             Particles?.Tick(weatherHost!=null && weatherHost.HomePresentationVisible);
+            skillVfx?.Tick(world, weatherHost != null && weatherHost.HomePresentationVisible);
+            statusBadges?.Tick(weatherHost != null && weatherHost.HomePresentationVisible);
             if (world != null)
             {
                 Shader.SetGlobalFloat(AmbientTimeId, (float)world.Facilities.SimulatedSeconds);

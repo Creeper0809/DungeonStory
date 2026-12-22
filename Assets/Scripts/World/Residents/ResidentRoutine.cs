@@ -41,7 +41,9 @@ namespace DungeonStory.World.Residents
         internal JournalKind RomanticIncidentEvent { get; }
         internal JournalKind SharedRestEvent { get; }
         internal readonly double BaseMood;
+        internal readonly IReadOnlyDictionary<string, (string axis, double influence, double minimum)> BedsidePreferences;
         internal readonly double SharedRestMoodGain, SharedRestDuration, MinimumSharedRest;
+        internal readonly PregnancyLossEffects PregnancyLoss;
         internal readonly string NegativeMoodDuration;
         private readonly double riskMoodCeiling, maxBreakdownChance;
 
@@ -84,8 +86,11 @@ namespace DungeonStory.World.Residents
             DistressRule[] distress, double baseMood, double riskMoodCeiling, double maxBreakdownChance, ResidentJournalRules journal,
             ResidentTraitDefinition[] traits, Dictionary<string, int> taskSlots, string negativeMoodDuration,
             PartnershipRules partnershipRules, (JournalKind dating, JournalKind marriage, JournalKind household) milestones,
-            double sharedRestMoodGain, double sharedRestDuration, double minimumSharedRest, JournalKind sharedRestEvent, JournalKind romanticIncidentEvent, CourtshipRules romance, StartingTraitGroup[] startingTraits, CharacterRoleTree[] roleTrees, string mealSatisfactionNeed, ResidentScheduleSlot[] defaultSchedule = null, HygieneDefinition hygiene = null, double maximumStationTravelSeconds = 0)
+            double sharedRestMoodGain, double sharedRestDuration, double minimumSharedRest, JournalKind sharedRestEvent, JournalKind romanticIncidentEvent, CourtshipRules romance, StartingTraitGroup[] startingTraits, CharacterRoleTree[] roleTrees, string mealSatisfactionNeed,
+            PregnancyLossEffects pregnancyLoss, ResidentScheduleSlot[] defaultSchedule = null, HygieneDefinition hygiene = null, double maximumStationTravelSeconds = 0,
+            IReadOnlyDictionary<string, (string axis, double influence, double minimum)> bedsidePreferences = null)
         {
+            BedsidePreferences = bedsidePreferences;
             Hygiene = hygiene;
             if (!double.IsFinite(maximumStationTravelSeconds) || maximumStationTravelSeconds < 0)
                 throw new ArgumentException("Invalid station search range: " + id);
@@ -113,6 +118,7 @@ namespace DungeonStory.World.Residents
             SharedRestMoodGain = sharedRestMoodGain;
             SharedRestDuration = sharedRestDuration;
             MinimumSharedRest = minimumSharedRest;
+            PregnancyLoss = pregnancyLoss;
             PartnershipRules = partnershipRules;
             this.milestones = milestones;
             this.taskSlots = new Dictionary<string, int>(taskSlots, StringComparer.Ordinal);
@@ -302,7 +308,7 @@ namespace DungeonStory.World.Residents
         internal void AdvanceNeeds(double seconds, bool working)
         {
             Needs.Advance(seconds, working);
-            Mood.AdvanceImpressions(seconds);
+            Mood.AdvanceEffects(seconds);
             advanceExposure?.Invoke(seconds);
         }
         internal double Elapsed, Retry, CareRetry;

@@ -11,6 +11,9 @@ namespace DungeonStory.World.Runtime
         private Dictionary<CharacterPerformance, string> formulaIds;
         private CharacterPerformance nutritionEfficiency;
         private Func<string, string, double> traitMultiplier;
+        private Func<string, bool> practicesCombat;
+        private Func<string, WorkSkillMix, double> aptitudeSpeed;
+        private Func<string, WorkSkillMix, double, double> creditAptitude;
         private Func<string, long> traitRevision;
         private Func<string, bool> hasLiveTraits;
 
@@ -21,6 +24,14 @@ namespace DungeonStory.World.Runtime
             traitMultiplier = multiplier;
             traitRevision = revision;
             hasLiveTraits = hasLive;
+        }
+
+        public void BindAptitudes(Func<string, WorkSkillMix, double> speed, Func<string, WorkSkillMix, double, double> credit,
+            Func<string, bool> practicesCombat)
+        {
+            this.practicesCombat = practicesCombat;
+            aptitudeSpeed = speed;
+            creditAptitude = credit;
         }
 
         public void Configure(Dictionary<string, CharacterPerformance> definitions, IEnumerable<string> skills, CharacterPerformance nutrition)
@@ -50,13 +61,43 @@ namespace DungeonStory.World.Runtime
         public bool TryRead(string actorId, string formulaId, out double value) =>
             TryRead(actorId, formulaId, null, null, out value);
 
-        public bool TryRead(string actorId, string formulaId, string primarySkill, string secondarySkill, out double value)
+        public string PrimarySkill(string formulaId) =>
+            formulaId != null && performance != null && performance.TryGetValue(formulaId, out var rule) && !rule.SelectPrimary
+                ? rule.Primary : null;
+
+        public IEnumerable<KeyValuePair<string, CharacterPerformance>> Formulas()
+        {
+            if (performance == null) yield break;
+            foreach (var pair in performance) yield return pair;
+        }
+
+        public bool TryExplain(string actorId, string formulaId, string primarySkill, string secondarySkill, out PerformanceCalculation result)
+        {
+            var report = new PerformanceCalculation();
+            bool available = Evaluate(actorId, formulaId, primarySkill, secondarySkill, out double value, report);
+            report.Value = value;
+            result = available || report.Blocked ? report : null;
+            return result != null;
+        }
+
+        public bool TryRead(string actorId, string formulaId, string primarySkill, string secondarySkill, out double value) =>
+            Evaluate(actorId, formulaId, primarySkill, secondarySkill, out value, null);
+
+        private bool Evaluate(string actorId, string formulaId, string primarySkill, string secondarySkill, out double value, PerformanceCalculation report)
         {
             value = 0;
             if (formulaId == null || performance == null || !performance.TryGetValue(formulaId, out var formula) ||
                 !actors.TryFindParticipant(actorId, out var actor)) return false;
-            if (!formula.TryEvaluate(actor, primarySkill, secondarySkill, out value)) return false;
-            value = ScaleByTraits(actorId, formulaId, value);
+            if (!formula.TryEvaluate(actor, primarySkill, secondarySkill, out value, report)) return false;
+            double traits = value == 0 ? 1 : ScaleByTraits(actorId, formulaId, 1);
+            double aptitude = formula.IsSpeed && aptitudeSpeed != null
+                ? aptitudeSpeed(actorId, formula.Skills(primarySkill, secondarySkill)) : 1;
+            value = value * traits * aptitude;
+            if (report != null)
+            {
+                report.TraitFactor = traits;
+                report.AptitudeFactor = aptitude;
+            }
             return true;
         }
 
@@ -66,7 +107,7 @@ namespace DungeonStory.World.Runtime
                 !actors.TryFindParticipant(actorId, out var actor)) throw new InvalidOperationException("Missing resident or formula: " + actorId + " / " + formulaId);
 
             double? ReadCurrent() => formula.TryEvaluate(actor, null, null, out var value)
-                ? ScaleByTraits(actorId, formulaId, value) : (double?)null;
+                ? value * WorkMultiplier(actorId, formula) : (double?)null;
             if (formula.Primary != null) return ReadCurrent;
 
             // Body-only formulas share the same invalidation as the worker's walking capacity and trait membership.
@@ -92,8 +133,17 @@ namespace DungeonStory.World.Runtime
         {
             if (formula == null) return 1;
             if (!actors.TryFindParticipant(actorId, out var actor) || !formula.TryEvaluate(actor, null, null, out double value)) return 0;
-            return formulaIds != null && formulaIds.TryGetValue(formula, out var formulaId)
-                ? ScaleByTraits(actorId, formulaId, value) : value;
+            return value * WorkMultiplier(actorId, formula);
+        }
+
+        public double WorkMultiplier(string actorId, CharacterPerformance formula)
+        {
+            if (formula == null) return 1;
+            var multiplier = formulaIds != null && formulaIds.TryGetValue(formula, out var id)
+                ? ScaleByTraits(actorId, id, 1) : 1;
+            if (formula.IsSpeed && aptitudeSpeed != null)
+                multiplier *= aptitudeSpeed(actorId, formula.Skills());
+            return multiplier;
         }
 
         public double Rate(string actorId, string formulaId) =>
@@ -110,7 +160,7 @@ namespace DungeonStory.World.Runtime
             if (formula.Primary != null && !actor.TryReadProficiency(formula.Primary,out _) ||
                 formula.Secondary != null && !actor.TryReadProficiency(formula.Secondary,out _))
                 throw new InvalidOperationException("Missing action proficiency: " + actorId + " / " + formulaId);
-            return formula.TryEvaluate(actor,null,null,out double value) ? ScaleByTraits(actorId, formulaId, value) : 0;
+            return formula.TryEvaluate(actor,null,null,out double value) ? value * WorkMultiplier(actorId, formula) : 0;
         }
 
         public void Credit(string actorId, string formulaId, double units)
@@ -121,8 +171,30 @@ namespace DungeonStory.World.Runtime
 
         public void Credit(string actorId, CharacterPerformance rule, double units)
         {
-            // These jobs credit the fixed primary trade. Workshop recipes can select a secondary trade for the rate.
-            if (rule?.Primary != null) actors.CreditCompletedWork(actorId, rule.Primary, units);
+            if (rule != null) CreditWork(actorId, rule.Skills(), units, units);
+        }
+
+        // Attack formulas describe accuracy. Only the action interval uses the aptitude speed bonus.
+        public double AptitudeSpeed(string actorId, string formulaId)
+        {
+            if (aptitudeSpeed == null || formulaId == null || performance == null ||
+                !performance.TryGetValue(formulaId, out var formula)) return 1;
+            return aptitudeSpeed(actorId, formula.Skills());
+        }
+
+        public void CreditExertion(string actorId, string formulaId, double seconds)
+        {
+            if (formulaId == null || performance == null || !performance.TryGetValue(formulaId, out var formula) ||
+                practicesCombat?.Invoke(actorId) != true) return;
+            CreditWork(actorId, formula.Skills(), 1, seconds);
+        }
+
+        private void CreditWork(string actorId, WorkSkillMix skills, double units, double effort)
+        {
+            if (skills.Primary == null || actorId == null || !double.IsFinite(effort) || effort <= 0) return;
+            // A secondary skill affects rate and bonus weight. The primary trade still owns the XP.
+            double bonus = creditAptitude?.Invoke(actorId, skills, effort) ?? 1;
+            actors.CreditCompletedWork(actorId, skills.Primary, units * bonus);
         }
 
         public double NutritionRate(string id)

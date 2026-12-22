@@ -137,21 +137,135 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fc27d50c7aff8104e829a55712fbc97c, type: 2}
   - {fileID: 11400000, guid: a828df7ebe2507848af62f80f00add30, type: 2}
   - {fileID: 11400000, guid: c4b3ac77bf4046841bda44cff025785b, type: 2}
+  - {fileID: 11400000, guid: 70c7686d820e8724698fada06d183d00, type: 2}
+  - {fileID: 11400000, guid: 6c8675069d283e04b97a7fa57db9b337, type: 2}
+  - {fileID: 11400000, guid: f890d302ed7e72342b861370e4ba96cf, type: 2}
+  - {fileID: 11400000, guid: 27e5ef3fe70a22144b40d3d48b1b1d36, type: 2}
+  - {fileID: 11400000, guid: d809a609ed54d2640ae769238bed5507, type: 2}
   startingTraitGroups:
   - noTraitWeight: 90
+    minimumTotal: 0
+    maximumTotal: 0
+    countWeights:
     options:
     - trait: {fileID: 11400000, guid: ea5b7f3c4d084a2bbd2da746613c4967, type: 2}
       weight: 5
+      exclusiveSet:
     - trait: {fileID: 11400000, guid: 3a2c2031f0a345a6b73e498b0011dd66, type: 2}
       weight: 5
+      exclusiveSet:
   - noTraitWeight: 95
+    minimumTotal: 0
+    maximumTotal: 0
+    countWeights:
     options:
     - trait: {fileID: 11400000, guid: 2f73dc4616b347d5a6e8e0cd6f97c104, type: 2}
       weight: 5
+      exclusiveSet:
+  - noTraitWeight: 0
+    minimumTotal: 1
+    maximumTotal: 2
+    countWeights:
+    options:
+    - trait: {fileID: 11400000, guid: 1d51a706bf9c827469c2a044b76394ca, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 70c7686d820e8724698fada06d183d00, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: c4b3ac77bf4046841bda44cff025785b, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 6c8675069d283e04b97a7fa57db9b337, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: a6869e42c68243a4287d57d14a6962d9, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: f890d302ed7e72342b861370e4ba96cf, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: a828df7ebe2507848af62f80f00add30, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 27e5ef3fe70a22144b40d3d48b1b1d36, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 6153851a76f1e0a4abc131ddfd95dbd0, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: d809a609ed54d2640ae769238bed5507, type: 2}
+      weight: 1
+      exclusiveSet:
+  - noTraitWeight: 0
+    minimumTotal: 1
+    maximumTotal: 3
+    countWeights: 32000000230000000f000000
+    options:
+    - trait: {fileID: 11400000, guid: 250aab62929248f59abf42099028cff4, type: 2}
+      weight: 12
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: df51ea9423694849b723b9cdad217e88, type: 2}
+      weight: 12
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 21f0f0e8d2ea413dbd01cde0809db703, type: 2}
+      weight: 12
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: a714918bce19bce48a07cdc6c9c15c3c, type: 2}
+      weight: 12
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: e5df08f135ebfd74b8ec756ff8ba778c, type: 2}
+      weight: 12
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 01845849209743f43827b461c8140071, type: 2}
+      weight: 12
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 353dc778cced0fd49a56e08ef4d41ae0, type: 2}
+      weight: 12
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 03f7936ae2e37c4439e8455472986124, type: 2}
+      weight: 12
+      exclusiveSet: shift
+    - trait: {fileID: 11400000, guid: c7f614221c88f6e49858921c9cf4471b, type: 2}
+      weight: 12
+      exclusiveSet: shift
+    - trait: {fileID: 11400000, guid: 5c9908281589d714e8e8dde2b67662ec, type: 2}
+      weight: 12
+      exclusiveSet: nerves
+    - trait: {fileID: 11400000, guid: fc27d50c7aff8104e829a55712fbc97c, type: 2}
+      weight: 12
+      exclusiveSet: nerves
+    - trait: {fileID: 11400000, guid: de3853c41edced74da30413be93cfe70, type: 2}
+      weight: 1
+      exclusiveSet: nerves
+    - trait: {fileID: 11400000, guid: b57ff4a03c2ce514cb11b4f171b3ae57, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 00b451167a57e354f87dcbc386e37710, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: 32f642edda32f9c42a4ba751bd26369f, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: ddef08f0322df99468e6d9743fb90007, type: 2}
+      weight: 1
+      exclusiveSet:
+    - trait: {fileID: 11400000, guid: f5c5e29c4ccbc524b9894d5e839de47c, type: 2}
+      weight: 1
+      exclusiveSet:
   residentTree: {fileID: 11400000, guid: e1fdaf995fa164d41a3c9f30c2e46cc2, type: 2}
   customerTree: {fileID: 11400000, guid: 2d6843f05d73ee54a88e4bac707671c1, type: 2}
   guardTree: {fileID: 11400000, guid: 9fa666ec5527c8943bda7df571812b25, type: 2}
   invaderTree: {fileID: 11400000, guid: 9e5834b6e650f5b4db5c4f46ee14d783, type: 2}
+  bedsidePreferences:
+  - item: {fileID: 11400000, guid: 23f5e4fa7f2e99346b6d4e1f4c521c88, type: 2}
+    axis: {fileID: 11400000, guid: 6b518d67548990d4ebf9b0776b0fa8ea, type: 2}
+    influence: 0.6
+    minimumInterest: 0.4
+  - item: {fileID: 11400000, guid: 2e3a0d165f2806447b9b984c7d2110c2, type: 2}
+    axis: {fileID: 11400000, guid: 78c233e00d98e0d48a970ac6e0758ca0, type: 2}
+    influence: 0.6
+    minimumInterest: 0.4
   sharedRestEvent: {fileID: 11400000, guid: e4d8130d3e5a419db0b4a5bdbb6ecdfd, type: 2}
   romanticIncidentEvent: {fileID: 11400000, guid: 5026d54fa81047799d5da2e304c19c89, type: 2}
   affairChancePerNight: 0.05

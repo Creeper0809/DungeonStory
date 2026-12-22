@@ -35,6 +35,14 @@ namespace DungeonStory.World.Editor
             var ui = host.GetComponent<UIDocument>().rootVisualElement;
             var mode = ui.Q<DropdownField>("door-admission");
             for (int i=0;i<10;i++) yield return null;
+            if (ui.Q<Button>("facility-tab-access") is Button access)
+            {
+                CheckFacilityOverview(ui);
+                LocalMapGesture(access, access.worldBound.center, access.worldBound.center);
+                for (int i=0;i<8;i++) yield return null;
+                Assert.That(ui.Q("facility-page-access").Contains(mode), Is.True);
+                Assert.That(mode.worldBound.height, Is.GreaterThan(0));
+            }
             Assert.That(mode.resolvedStyle.display, Is.Not.EqualTo(DisplayStyle.None));
             var step = new TraversalStep(new CellCoord(35,9),new CellCoord(36,9));
             Assert.That(world.Construction.Workforce.TryReadTraversalPolicy(people[0],out var a),Is.True);

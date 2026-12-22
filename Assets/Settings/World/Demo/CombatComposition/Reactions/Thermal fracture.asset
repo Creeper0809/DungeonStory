@@ -21,8 +21,13 @@ MonoBehaviour:
   costs:
   - status: {fileID: 11400000, guid: 1e4f4f93517c9ee4c9630c20ac3f441f, type: 2}
     amount: 1
+    consumeAll: 0
+  environmentCosts: []
   effects:
   - {fileID: 11400000, guid: c609985be0cb2ab439d40bcc4d264566, type: 2}
   radius: 0
   maximumTargets: 1
   hostileOnly: 1
+  stopsEvent: 0
+  skipUnavailableAreaTargets: 0
+  visualCue: 3

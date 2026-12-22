@@ -44,6 +44,9 @@ namespace DungeonStory.World.Editor
             var root=host.GetComponent<UIDocument>().rootVisualElement;
             Click("colonist-"+actor);Click("inspect-tab-equipment");
             for(int i=0;i<8;i++)yield return null;
+            Assert.That(root.Q("equipment-list-toggle"), Is.Null);
+            for (int i = 0; i < 6; i++) yield return null;
+            Assert.That(root.Q("equipment-slots").worldBound.width, Is.Positive);
             capture(EvidencePath("dry.png"));
             host.SetSimulationSpeed(1);
             // The waistband covers the lower shirt too; allow the actually exposed area to soak.
@@ -117,7 +120,7 @@ namespace DungeonStory.World.Editor
             void Click(string name)
             {var button=root.Q<Button>(name);Assert.That(button,Is.Not.Null,name);Assert.That(button.enabledInHierarchy,Is.True,name);using var submit=NavigationSubmitEvent.GetPooled();submit.target=button;button.SendEvent(submit);}
             void Remove(string id)
-            {Click("equipment-item-"+items[id]);Click("equipment-unequip");Assert.That(Worn(id),Is.False);}
+            {Click("gear-slot-"+items[id]);Click("gear-remove");Assert.That(Worn(id),Is.False);}
             float Read(string id,string surface="")
             {
                 var loadout=world.EquipmentQuery.ReadLoadout(actor);int slot=-1,channel=3;
@@ -168,7 +171,7 @@ namespace DungeonStory.World.Editor
                     yield return null;
                 }
                 capture(EvidencePath(stage+".png"));trace.Flush();
-                foreach(var label in root.Q("equipment-list").Query<Label>().ToList())
+                foreach(var label in root.Q("equipment-slots").Query<Label>().ToList())
                     report.WriteLine($"UI {stage}: {label.text} bounds={label.worldBound} display={label.resolvedStyle.display} visible={label.resolvedStyle.visibility} opacity={label.resolvedStyle.opacity}");
                 report.Flush();
             }

@@ -190,7 +190,7 @@ namespace DungeonStory.World.Presentation
                 {
                     title.text = label;
                     title.tooltip = label;
-                    purpose.text = Purpose(blueprint);
+                    purpose.text = Purpose(host, blueprint);
                     description.style.display = purpose.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
                     description.scrollOffset = Vector2.zero;
                     if (blueprint.MaterialChoices.Count > 1)
@@ -313,13 +313,13 @@ namespace DungeonStory.World.Presentation
             bill.Add(line);
         }
 
-        private string Purpose(FacilityDefinition facility)
+        internal static string Purpose(GridWorldBehaviour host, FacilityDefinition facility, bool includeUtilities = true)
         {
             var facts = new List<string>();
             string Quantity(string key, int units) => $"{host.Definition.ItemDisplayName(key)} {units}";
             foreach (var recipe in facility.ProductionOptions)
             {
-                if (!world.Facilities.IsRecipeUnlocked(facility.Id, recipe.Key)) continue;
+                if (!host.World.Facilities.IsRecipeUnlocked(facility.Id, recipe.Key)) continue;
                 var inputs = new List<string>();
                 var outputs = new List<string>();
                 foreach (var item in recipe.Inputs) inputs.Add(Quantity(item.item, item.units));
@@ -347,9 +347,9 @@ namespace DungeonStory.World.Presentation
             if (facility.HasDefense) facts.Add("침입자를 공격합니다.");
             if (facility.ThermalControl != null) facts.Add("실내 온도를 조절합니다.");
             if (facility.Extraction != null) facts.Add("자원 채취");
-            if (facility.FluidCapacity > 0) facts.Add($"유체 용량  {facility.FluidCapacity}");
-            if (facility.Generation > 0) facts.Add($"발전량  {facility.Generation}");
-            if (facility.Demand > 0) facts.Add($"필요 전력  {facility.Demand}");
+            if (includeUtilities && facility.FluidCapacity > 0) facts.Add($"유체 용량  {facility.FluidCapacity}");
+            if (includeUtilities && facility.Generation > 0) facts.Add($"발전량  {facility.Generation}");
+            if (includeUtilities && facility.Demand > 0) facts.Add($"필요 전력  {facility.Demand}");
             return string.Join("\n", facts);
         }
     }

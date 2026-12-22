@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ededca7f97e24b47aafc477764bcf984, type: 3}
+  m_Name: Tail guard
+  m_EditorClassIdentifier: DungeonStory.World.Equipment.Authoring::DungeonStory.World.Content.EquipmentDefinitionSO
+  id: gear:tail-guard
+  label: "\uAF2C\uB9AC \uBCF4\uD638\uAD6C"
+  item: {fileID: 11400000, guid: 860a6f7c2ed6d4a46b15d8a8e57e0e98, type: 2}
+  layer: {fileID: 11400000, guid: 09211e19f334a1f4dab66b241e91f54b, type: 2}
+  mounts:
+  - kind: {fileID: 11400000, guid: e30f3252b6a949648acba327e416debf, type: 2}
+    count: 1
+    minimumFunction: 0
+  protectionKinds:
+  - {fileID: 11400000, guid: e30f3252b6a949648acba327e416debf, type: 2}
+  features:
+  - {fileID: 11400000, guid: f5ca7a801b3aafd4aa3306935f19d03a, type: 2}
+  - {fileID: 11400000, guid: f15859e799eb324458d2914e4699113a, type: 2}
+  wearSeconds: 2.5
+  occupiesMounts: 0

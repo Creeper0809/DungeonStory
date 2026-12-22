@@ -61,7 +61,6 @@
             <ui:VisualElement name="roster-screen" class="stage-screen initially-hidden">
                 <ui:VisualElement class="roster-intro">
                     <ui:Label text="시작 주민" class="selection-title" />
-                    <ui:Label name="roster-hint" class="section-note" />
                 </ui:VisualElement>
                 <ui:VisualElement class="roster-layout">
                     <ui:VisualElement class="roster-sidebar">
@@ -75,12 +74,15 @@
                             <ui:VisualElement class="resident-controls">
                                 <ui:Toggle name="lock-resident" text="고정" focusable="true" />
                                 <ui:VisualElement class="footer-spacer" />
+                                <ui:Label name="search-progress" class="initially-hidden section-note" />
+                                <ui:Button name="resident-filter" text="조건" focusable="true" />
+                                <ui:Button name="cancel-search" class="initially-hidden" text="검색 취소" focusable="true" />
                                 <ui:Button name="reroll-one" text="다시 뽑기" focusable="true" />
                             </ui:VisualElement>
                         </ui:VisualElement>
                         <ui:VisualElement class="comparison-panel">
                             <ui:VisualElement class="comparison-caption">
-                                <ui:Label text="숙련 비교 (XP)" class="section-heading" />
+                                <ui:Label text="기술 레벨 비교" class="section-heading" />
                             </ui:VisualElement>
                             <ui:ScrollView name="team-comparison-scroll" class="comparison-scroll" mode="VerticalAndHorizontal">
                                 <ui:VisualElement name="team-comparison" />

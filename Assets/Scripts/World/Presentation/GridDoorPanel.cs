@@ -16,6 +16,7 @@ namespace DungeonStory.World.Presentation
         private readonly Button repair;
         private readonly Dictionary<string, Toggle> rows = new(StringComparer.Ordinal);
         private BoundaryCoord? selected;
+        internal bool HasIntegrity { get; private set; }
         private DungeonStory.World.Runtime.GridWorld world;
         internal GridDoorPanel(GridWorldBehaviour host, VisualElement toolbar)
         {
@@ -24,8 +25,9 @@ namespace DungeonStory.World.Presentation
             mode.choices = new List<string> { "모두 허용", "주민만", "지정 주민", "출입 금지" };
             mode.RegisterValueChangedCallback(ModeChanged);
             maintenance=new VisualElement{name="door-maintenance"};
-            health=new Label{name="door-health"};automatic=new Toggle("자동 복구"){name="door-auto-repair"};
+            health=new Label{name="door-health"};automatic=new Toggle{name="door-auto-repair", text="자동 복구"};
             repair=new Button(RequestRepair){name="door-repair"};
+            repair.AddToClassList("hud-owned");
             automatic.RegisterValueChangedCallback(AutomaticChanged);
             maintenance.Add(health);maintenance.Add(automatic);maintenance.Add(repair);root.Add(maintenance);
         }
@@ -34,16 +36,21 @@ namespace DungeonStory.World.Presentation
             if (!ReferenceEquals(world, host.World)) { world = host.World; selected = null; roster.Clear(); rows.Clear(); }
             if (!Nullable.Equals(selected, edge)) { selected = edge; error.text = string.Empty; }
             root.style.display = edge.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            HasIntegrity = false;
+            repair.style.display = DisplayStyle.None;
             if (!edge.HasValue) return;
             var door = host.World.Grid.GetBoundary(edge.Value);
             bool hasHealth=host.World.Construction.TryReadBoundaryIntegrity(edge.Value,out var integrity);
+            HasIntegrity = hasHealth;
             bool broken=hasHealth && integrity.Broken;
             maintenance.style.display=hasHealth?DisplayStyle.Flex:DisplayStyle.None;
             if(hasHealth)
             {
                 health.text=$"내구 {integrity.Health:0}/{integrity.MaximumHealth:0}";
                 automatic.SetValueWithoutNotify(integrity.AutomaticRepair);
-                repair.text=broken?"재건":"수리";
+                var caption = broken ? "재건" : "수리";
+                if (repair.ClassListContains("command-tile")) GridCommandTiles.SetLabel(repair, caption);
+                else repair.text = caption;
                 repair.style.display=integrity.Health<integrity.MaximumHealth?DisplayStyle.Flex:DisplayStyle.None;
                 repair.SetEnabled(!host.World.Construction.TryGetBoundarySite(edge.Value,out _));
             }
@@ -114,6 +121,6 @@ namespace DungeonStory.World.Presentation
         private static bool Contains(IReadOnlyList<string> ids, string id)
         { for (int i=0;i<ids.Count;i++) if (ids[i]==id) return true; return false; }
         internal void Unbind()
-        {mode.UnregisterValueChangedCallback(ModeChanged);automatic.UnregisterValueChangedCallback(AutomaticChanged);}
+        {mode.UnregisterValueChangedCallback(ModeChanged);automatic.UnregisterValueChangedCallback(AutomaticChanged);repair.clicked-=RequestRepair;maintenance.RemoveFromHierarchy();}
     }
 }

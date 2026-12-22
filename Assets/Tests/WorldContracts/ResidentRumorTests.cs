@@ -4,6 +4,7 @@ using System.Linq;
 using DungeonStory.World.Content;
 using DungeonStory.World.Environment;
 using DungeonStory.World.Persistence;
+using DungeonStory.World.Residents;
 using DungeonStory.World.Runtime;
 using DungeonStory.World.Spatial;
 using NUnit.Framework;
@@ -175,12 +176,21 @@ namespace DungeonStory.Tests.WorldContracts
             save.residents.facts = null;
             owner.history = null;
             owner.memories = null;
-            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out var migrated, out error), Is.True, error);
-            Assert.That(migrated.Residents.GetRumors(C), Is.Empty);
-            Assert.That(migrated.Residents.GetRecentActivity(C), Is.Empty);
-            Assert.That(migrated.Residents.TryRead(C, out var diner), Is.True);
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out rejected, out error), Is.False);
+            Assert.That(rejected, Is.Null);
+            Assert.That(error, Does.Contain("version"));
+
+            // An empty journal in a supported save must not erase an actor's meal or raid counters.
+            save = ResidentNeedTests.Save(world);
+            owner = save.residents.actors.Single(actor => actor.id == C);
+            owner.history = Array.Empty<SavedActivityRecord>();
+            owner.memories = Array.Empty<SavedRumorMemory>();
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out var resumed, out error), Is.True, error);
+            Assert.That(resumed.Residents.GetRumors(C), Is.Empty);
+            Assert.That(resumed.Residents.GetRecentActivity(C), Is.Empty);
+            Assert.That(resumed.Residents.TryRead(C, out var diner), Is.True);
             Assert.That(diner.Meals, Is.EqualTo(21));
-            Assert.That(migrated.Defense.LootTaken, Is.EqualTo(4));
+            Assert.That(resumed.Defense.LootTaken, Is.EqualTo(4));
         }
 
         [Test]
@@ -260,9 +270,16 @@ namespace DungeonStory.Tests.WorldContracts
                         activityData.FindProperty("action").objectReferenceValue = action;
                         activityData.ApplyModifiedPropertiesWithoutUndo();
                         var activities = settings.FindProperty("activities");
-                        activities.arraySize = 1;
-                        activities.GetArrayElementAtIndex(0).objectReferenceValue = activity;
+                        // Only replace the meal. Other intake actions are required by journey supplies.
+                        var original = AssetDatabase.LoadAssetAtPath<ResidentActivitySO>("Assets/Settings/World/SandboxContent/Eat a meal.asset");
+                        int meal = Enumerable.Range(0, activities.arraySize)
+                            .Single(i => activities.GetArrayElementAtIndex(i).objectReferenceValue == original);
+                        activities.GetArrayElementAtIndex(meal).objectReferenceValue = activity;
                         settings.FindProperty("sustainedNeeds").arraySize = 0;
+                    }, catalog =>
+                    {
+                        // The sandbox dining custom requires the original meal object, which this fixture replaces.
+                        catalog.FindProperty("diningCulture").objectReferenceValue = null;
                     });
                 }
                 finally { foreach (var copy in copies) UnityEngine.Object.DestroyImmediate(copy); }

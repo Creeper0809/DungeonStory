@@ -114,6 +114,9 @@ namespace DungeonStory.World.Industry
         public IReadOnlyList<ConstructionMaterial> PrisonWorkInputs => Prison?.Work.Inputs ?? Array.Empty<ConstructionMaterial>();
         public IReadOnlyList<ConstructionMaterial> PrisonWorkOutputs => Prison?.Work.Outputs ?? Array.Empty<ConstructionMaterial>();
         public double PrisonWorkSeconds => Prison?.Work.Seconds ?? 0;
+        public string PrisonWorkFormula => Prison?.WorkPerformance;
+        public string PrisonSecondarySkill => Prison?.SecondaryWorkSkill;
+        public string PrisonWorkProduct => Prison?.Product;
         internal IReadOnlyList<ProductionRefillDefinition> ProductionPlans { get; }
         public int Generation => Network.Generation;
         public int Demand => Network.Demand;
@@ -192,6 +195,7 @@ namespace DungeonStory.World.Industry
         public int BuffetTarget => Kitchen?.BuffetTarget ?? 0;
         public bool HasDiningService => IsDiningTable;
         public bool SupportsStageUpgrade { get; }
+        public bool AllowsDyeing { get; }
         internal bool IsDiningTable { get; }
         public IReadOnlyList<ConstructionMaterial> RecipeInputs => Recipe?.Inputs ?? Array.Empty<ConstructionMaterial>();
         public IReadOnlyList<ConstructionMaterial> RecipeOutputs => Recipe?.Outputs ?? Array.Empty<ConstructionMaterial>();
@@ -288,7 +292,7 @@ namespace DungeonStory.World.Industry
             IReadOnlyList<FacilityRecipe> productionRecipes = null, double researchWorkRate = 0,
             IReadOnlyList<FacilityInteraction> interactions = null, IReadOnlyList<ProductionRefillDefinition> productionPlans = null,
             IReadOnlyList<ConstructionMaterial> disposalTargets = null, ThermalControlDefinition thermalControl = null, FacilityCombustionDefinition combustion = null,
-            FacilityDurabilityDefinition durability = null, FacilitySprinklerDefinition sprinkler = null, FacilityFurnishingDefinition furnishing = null, TrapFrameDefinition trapFrame = null, FacilityLiquidTransferDefinition liquidTransfer = null, FacilityExtractionDefinition extraction = null, FacilityImmersionDefinition immersion = null, DrainageControlDefinition drainageControl = null, FacilityServiceDischarge serviceDischarge = null, double maximumOutputPollutionConcentration = double.PositiveInfinity, bool allowsWaterPlacement = false, IReadOnlyList<string> mealTags = null, IReadOnlyList<CellCoord> seatCells = null, bool diningService = false, IReadOnlyList<FacilityReservoirDefinition> reservoirs = null, IReadOnlyList<string> researchTags = null, IReadOnlyList<ItemServiceRule> itemServices = null, double minimumSaleCondition = .8, int equipmentReturnPriority = 0, FacilityServiceResources serviceResources = null, FacilityStockExport stockExport = null, double stockExposureFactor = 1, bool supportsStageUpgrade = false)
+            FacilityDurabilityDefinition durability = null, FacilitySprinklerDefinition sprinkler = null, FacilityFurnishingDefinition furnishing = null, TrapFrameDefinition trapFrame = null, FacilityLiquidTransferDefinition liquidTransfer = null, FacilityExtractionDefinition extraction = null, FacilityImmersionDefinition immersion = null, DrainageControlDefinition drainageControl = null, FacilityServiceDischarge serviceDischarge = null, double maximumOutputPollutionConcentration = double.PositiveInfinity, bool allowsWaterPlacement = false, IReadOnlyList<string> mealTags = null, IReadOnlyList<CellCoord> seatCells = null, bool diningService = false, IReadOnlyList<FacilityReservoirDefinition> reservoirs = null, IReadOnlyList<string> researchTags = null, IReadOnlyList<ItemServiceRule> itemServices = null, double minimumSaleCondition = .8, int equipmentReturnPriority = 0, FacilityServiceResources serviceResources = null, FacilityStockExport stockExport = null, double stockExposureFactor = 1, bool supportsStageUpgrade = false, bool allowsDyeing = false)
         {
             if (string.IsNullOrWhiteSpace(id) || capacity < 0 || fluidCapacity < 0 || generation < 0 || demand < 0 || seats < 0 ||
                 powerPriority < 0 || !double.IsFinite(fuelSeconds) || (fuelItem == null ? fuelSeconds != 0 : string.IsNullOrWhiteSpace(fuelItem) || fuelSeconds <= 0 || generation == 0 || capacity == 0))
@@ -347,6 +351,7 @@ namespace DungeonStory.World.Industry
             if (supportsStageUpgrade && !(researchWorkRate > 0))
                 throw new ArgumentException("Stage upgrade requires a research work station: " + id);
             SupportsStageUpgrade = supportsStageUpgrade;
+            AllowsDyeing = allowsDyeing;
             ResearchTags = RoomArrangementValues.Copy(researchTags);
             if (fluidIntake != null && fluidCapacity == 0) throw new ArgumentException("A fluid intake requires fluid storage: " + id);
             FluidIntake = fluidIntake;

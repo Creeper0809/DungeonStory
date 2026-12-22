@@ -34,6 +34,9 @@ namespace DungeonStory.World.Industry
             ProductionStations = new ProductionStationWork(Facilities);
         }
 
+        public void BindProductionPerformance(Func<string, string, double> rate, Action<string, string, double> credit) =>
+            Facilities.BindProductionPerformance(rate, credit);
+
         public IShopFacilities CreateShopAccess() => new ShopFacilityAccess(Facilities);
         // An activity may collect actual stock without registering the facility as
         // a general haul source. Physical approach and collection stay with Workforce.
@@ -73,6 +76,7 @@ namespace DungeonStory.World.Industry
         public void BindFireSafety(Fire.IFireQuery query, Fire.IFireResponse response, Func<CellCoord, CellCoord, bool> sameRoom, Action<string> unavailable) =>
             Facilities.BindFireSafety(query, response, sameRoom, unavailable);
         public void ApplyBurnedFuel(string id, double fuel) => Facilities.ApplyBurnedFuel(id, fuel);
+        public bool TryApplyEnvironmentalDamage(string id, double damage) => Facilities.TryApplyEnvironmentalDamage(id, damage);
         public void AdvanceSprinklers(double seconds) => Facilities.AdvanceSprinklers(seconds);
         public Cultivation.ICultivationResources CreateCultivationAccess(Action<string, string> install, Action<string> remove, Func<IGroundProduction> ground = null)
         {

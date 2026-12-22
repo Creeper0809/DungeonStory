@@ -13,7 +13,6 @@ namespace DungeonStory.World.Presentation
         private readonly Action<string> pageChanged;
         private readonly VisualElement toolbar, strip, content;
         private readonly ScrollView scroll;
-        private readonly Button profileButton;
         private GridInspectorExpansion layout;
         private readonly Dictionary<string, VisualElement> pages = new(StringComparer.Ordinal);
         private readonly Dictionary<string, Button> buttons = new(StringComparer.Ordinal);
@@ -29,14 +28,15 @@ namespace DungeonStory.World.Presentation
         private bool character;
         internal string ActivePage => character ? page : null;
         internal bool ShowingResident => layout != null && character && shownKind == GridInspectionSubject.Worker;
-        internal GridInspectionTabs(GridWorldBehaviour host, VisualElement toolbar, GridEquipmentPanel equipment, VisualElement profile, Action<string> pageChanged)
+        internal GridInspectionTabs(GridWorldBehaviour host, VisualElement toolbar, GridEquipmentPanel equipment, Action<string> pageChanged)
         {
             this.pageChanged = pageChanged;
             this.host = host; this.toolbar = toolbar; this.equipment = equipment; strip = toolbar.Q("inspect-tabs"); strip.Clear();
             content = toolbar.Q("inspect-pages");
             scroll = toolbar.Q<ScrollView>("facility-controls");
             // Pin the common heading and tabs while only the selected content scrolls.
-            scroll.hierarchy.Insert(0, scroll.Q(className: "inspector-heading"));
+            var heading = scroll.Q(className: "inspector-heading");
+            scroll.hierarchy.Insert(0, heading);
             scroll.hierarchy.Add(strip);
             scroll.verticalScroller.AddToClassList("inspector-scrollbar");
             scroll.mouseWheelScrollSize = 22;
@@ -50,17 +50,6 @@ namespace DungeonStory.World.Presentation
             AddPage("equipment", "장비");
             AddPage("social", "관계", "resident-sleep");
             AddPage("journal", "기록", "resident-journal");
-            // The heading shortcut shares the expansion and its dismissal rules with the six tabs.
-            profileButton = PageButton("profile");
-            profileButton.name = "inspect-profile";
-            profileButton.tooltip = "캐릭터 상세 정보";
-            profileButton.AddToClassList("hud-hint");
-            profileButton.style.display = DisplayStyle.None;
-            profileButton.Add(new Label("i") { pickingMode = PickingMode.Ignore });
-            toolbar.Q("facility-close").parent.Add(profileButton);
-            profile.style.display = DisplayStyle.None;
-            pages.Add("profile", profile);
-            content.Add(profile);
             pages["needs"].Clear();
             pages["info"].Q<ProgressBar>()?.RemoveFromHierarchy();
             pages["info"].Q<Label>(className: "inspection-facts")?.RemoveFromHierarchy();
@@ -240,13 +229,14 @@ namespace DungeonStory.World.Presentation
         private void Apply()
         {
             scroll.EnableInClassList("resident-overview", ShowingResident);
-            profileButton.style.display = ShowingResident ? DisplayStyle.Flex : DisplayStyle.None;
             bool showEquipment = character && page == "equipment";
             if (showEquipment) equipment.ShowInInspector(shownActor, pages["equipment"]);
             else equipment.HideInInspector();
             if (layout != null) layout.SetVisible(character);
             else strip.style.display = character ? DisplayStyle.Flex : DisplayStyle.None;
             layout?.Panel.EnableInClassList("health-expanded", character && page == "health");
+            layout?.Panel.EnableInClassList("info-expanded", ShowingResident && page == "info");
+            layout?.Panel.EnableInClassList("equipment-expanded", showEquipment);
             content.style.display = character && page != null ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var entry in pages) entry.Value.style.display = character && entry.Key == page ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var entry in buttons) entry.Value.EnableInClassList("tab-selected", entry.Key == page);
@@ -262,7 +252,6 @@ namespace DungeonStory.World.Presentation
         public void Dispose()
         {
             Hide();
-            profileButton.RemoveFromHierarchy();
             hygiene.RemoveFromHierarchy();
             if (layout == null) return;
             layout.Dispose();

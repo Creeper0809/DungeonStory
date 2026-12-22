@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: generator-FacilityBlueprintSO-generator
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: generator
-  displayName: 
+  displayName: "\uBC1C\uC804\uAE30"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

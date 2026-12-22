@@ -9,9 +9,13 @@ namespace DungeonStory.World.Content
         [SerializeField] private Amount amount;
         [SerializeField] private double x=1, y;
         [SerializeField] private bool eventDirection=true;
+        [SerializeField] private bool radialFromOrigin;
         public override CombatEffectDefinition Compile(Func<CombatStatusSO,string> resolveStatus, Func<WorldTagSO,string> resolveTag, Func<EnvironmentChannelSO,string> resolveChannel)
         {
-            return CombatEffectDefinition.Displace(amount.Compile(),x,y,eventDirection);
+            var mode = radialFromOrigin
+                ? CombatDisplacementMode.RadialFromOrigin
+                : (eventDirection ? CombatDisplacementMode.EventDirection : CombatDisplacementMode.Fixed);
+            return CombatEffectDefinition.Displace(amount.Compile(),x,y,mode);
         }
     }
 }

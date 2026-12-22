@@ -124,6 +124,16 @@ namespace DungeonStory.World.Construction
         }
     }
 
+    public readonly struct BuildWorkCalculation
+    {
+        public string StageId { get; }
+        public double BaseSeconds { get; }
+        public double MaterialMultiplier { get; }
+        public double Seconds { get; }
+        internal BuildWorkCalculation(string stageId, double baseSeconds, double materialMultiplier, double seconds)
+        { StageId = stageId; BaseSeconds = baseSeconds; MaterialMultiplier = materialMultiplier; Seconds = seconds; }
+    }
+
     public sealed class BuildSpecification
     {
         private readonly Dictionary<string, int> amounts = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -132,6 +142,7 @@ namespace DungeonStory.World.Construction
         private readonly IBuildCondition[] conditions;
         public IReadOnlyList<string> Items { get; }
         public double Seconds => ends[ends.Length - 1];
+        public IReadOnlyList<BuildWorkCalculation> WorkCalculation { get; private set; }
         internal int Capacity { get; }
         public BuildSpecification(double seconds, IReadOnlyList<ConstructionMaterial> materials, params IBuildCondition[] conditions)
             : this(new[] { new ConstructionStage("build", seconds, materials) }, conditions)
@@ -146,12 +157,14 @@ namespace DungeonStory.World.Construction
             ends = new double[stages.Count];
             var stageIds = new HashSet<string>(StringComparer.Ordinal);
             var items = new List<string>();
+            var workCalculation = new BuildWorkCalculation[stages.Count];
             double duration = 0;
             for (int i = 0; i < stages.Count; i++)
             {
                 var stage = stages[i];
                 if (stage == null || !stageIds.Add(stage.Id)) throw new ArgumentException("Missing or duplicate construction stage.");
                 this.stages[i] = stage;
+                workCalculation[i] = new BuildWorkCalculation(stage.Id, stage.Seconds, 1, stage.Seconds);
                 ends[i] = duration + stage.Seconds;
                 if (!double.IsFinite(ends[i]) || ends[i] <= duration) throw new ArgumentException("Invalid total construction duration.");
                 duration = ends[i];
@@ -164,6 +177,7 @@ namespace DungeonStory.World.Construction
                 }
             }
             Items = items.AsReadOnly();
+            WorkCalculation = Array.AsReadOnly(workCalculation);
             this.conditions = conditions == null ? Array.Empty<IBuildCondition>() : (IBuildCondition[])conditions.Clone();
             if (Array.IndexOf(this.conditions, null) >= 0) throw new ArgumentException("Missing construction condition.");
         }
@@ -180,6 +194,8 @@ namespace DungeonStory.World.Construction
 
             // The frame uses the first requested units across stages. Later uses of the same item stay fixed.
             var changed = (ConstructionStage[])stages.Clone();
+            var calculations = new BuildWorkCalculation[stages.Length];
+            for (int i = 0; i < calculations.Length; i++) calculations[i] = WorkCalculation[i];
             for (int i = 0; i < stages.Length && units > 0; i++)
             {
                 var stage = stages[i];
@@ -195,10 +211,13 @@ namespace DungeonStory.World.Construction
                     if (item == source && stage.Quantity(replacement) == 0)
                         materials.Add(new ConstructionMaterial(replacement, take));
                 }
-                changed[i] = new ConstructionStage(stage.Id, stage.Seconds * timeMultiplier, materials, stage.RequiredSkills);
+                double seconds = stage.Seconds * timeMultiplier;
+                changed[i] = new ConstructionStage(stage.Id, seconds, materials, stage.RequiredSkills);
+                var previous = calculations[i];
+                calculations[i] = new BuildWorkCalculation(stage.Id, previous.BaseSeconds, previous.MaterialMultiplier * timeMultiplier, seconds);
                 units -= take;
             }
-            return new BuildSpecification(changed, conditions);
+            return new BuildSpecification(changed, conditions) { WorkCalculation = Array.AsReadOnly(calculations) };
         }
 
         // Repair keeps the same stage/material rules, scaled to the damage present when ordered.

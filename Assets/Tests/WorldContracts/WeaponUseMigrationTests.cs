@@ -21,7 +21,7 @@ namespace DungeonStory.Tests.WorldContracts
             public void CollectCompatibleAttachments(string actor, string kind, double minimum, List<BodyAttachmentPoint> output)
             { output.Clear(); if (kind == "hand" && Functional) output.Add(new BodyAttachmentPoint("hand", 1)); }
         }
-        private sealed class World : IWeaponWorld
+        private sealed class World : IWeaponWorld, IAttackPractice
         {
             private sealed class Claim : IWeaponAmmoClaim
             {
@@ -35,6 +35,11 @@ namespace DungeonStory.Tests.WorldContracts
             public EquipmentRuntime Equipment;
             public readonly StockInventory Bag = new(100, requiresIdentity: id => id == "weapon");
             public readonly List<WeaponOutcome> Outcomes = new();
+            public readonly List<(string Actor, WeaponAttackKind Kind, double Seconds)> Attacks = new();
+            public double MeleeSpeed = 1;
+            public double AttackInterval(string actor, WeaponAttackKind kind, double seconds) =>
+                kind == WeaponAttackKind.Melee ? seconds / MeleeSpeed : seconds;
+            public void CreditAttack(string actor, WeaponAttackKind kind, double interval) => Attacks.Add((actor, kind, interval));
             public readonly List<(string Target, WeaponGasExposure Airborne)> Statuses = new();
             public readonly List<double> Suppressions = new();
             public bool DefenderConstruct, EraseTargetOnHit, TargetErased;
@@ -88,6 +93,30 @@ namespace DungeonStory.Tests.WorldContracts
             { Equipment.AdvanceWeapons(.1); if (attack) Equipment.WeaponUse.AdvanceWeapon(new WeaponEngagement("a", "b", "home", 0, 0, distance, 0, true), .1); }
             public WeaponUseView Read() { Assert.That(Equipment.Query.TryReadWeapon("a", out var v), Is.True); return v; }
         }
+        [Test] public void MeleePracticeShortensFirstAndRepeatIntervalsAndCreditsOnlyReleasedAttacks()
+        {
+            var f = new Fixture(WeaponAttackKind.Melee);
+            f.World.MeleeSpeed = 1.1;
+            var engagement = new WeaponEngagement("a", "b", "home", 0, 0, 1, 0, true);
+            void Step(double seconds)
+            {
+                f.Equipment.AdvanceWeapons(seconds);
+                f.Equipment.WeaponUse.AdvanceWeapon(engagement, seconds);
+            }
+
+            for (int completed = 0; completed < 2; completed++)
+            {
+                Step(.17);
+                Assert.That(f.World.Attacks.Count, Is.EqualTo(completed));
+                Step(.02);
+                Assert.That(f.World.Attacks.Count, Is.EqualTo(completed + 1));
+                var attack = f.World.Attacks[completed];
+                Assert.That(attack.Actor, Is.EqualTo("a"));
+                Assert.That(attack.Kind, Is.EqualTo(WeaponAttackKind.Melee));
+                Assert.That(attack.Seconds, Is.EqualTo(.2 / 1.1).Within(1e-9));
+            }
+        }
+
         [TestCase(false)] [TestCase(true)]
         public void AStrikeUsesThePreDamageBodyContractEvenWhenTheTargetDisappears(bool hasBody)
         {
@@ -124,6 +153,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(f.Equipment.Commands.TryReloadWeapon("a", out _), Is.True);
             Assert.That(f.Read().Reserved, Is.EqualTo(4)); Assert.That(f.World.Bag.Available("ammo"), Is.Zero);
             Assert.That(f.Equipment.Commands.TryCancelWeaponReload("a", out _), Is.True);
+            Assert.That(f.World.Attacks, Is.Empty);
             Assert.That(f.World.Bag.Count("ammo"), Is.EqualTo(10)); Assert.That(f.World.Bag.Available("ammo"), Is.EqualTo(4));
             Assert.That(other.Consume(), Is.True); Assert.That(f.World.Bag.Count("ammo"), Is.EqualTo(4));
         }
@@ -150,6 +180,7 @@ namespace DungeonStory.Tests.WorldContracts
         {
             var f = new Fixture(); for (int i = 0; i < 60; i++) f.Tick();
             Assert.That(f.World.Injury, Is.Zero); Assert.That(f.World.Outcomes.FindAll(o => o.Kind == WeaponOutcomeKind.Unavailable).Count, Is.EqualTo(1));
+            Assert.That(f.World.Attacks, Is.Empty);
         }
         [Test] public void RangedFire_ConsumesOnlyMagazineRounds_AndAppliesRawDamage()
         {
@@ -208,6 +239,8 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(f.Equipment.Commands.TrySelectWeaponMode("a", WeaponFireMode.Rapid, 0, out var why), Is.True, why);
 
             var first = FireOne(f);
+            Assert.That(f.World.Attacks.Count, Is.EqualTo(1));
+            Assert.That(f.World.Attacks[0].Kind, Is.EqualTo(WeaponAttackKind.Projectile));
             Assert.That(first.Kind, Is.EqualTo(WeaponOutcomeKind.Hit));
             Assert.That(first.Damage.Amount, Is.EqualTo(expectedDamage).Within(1e-9));
             Assert.That(f.Read().Loaded, Is.EqualTo(6 - rounds));
