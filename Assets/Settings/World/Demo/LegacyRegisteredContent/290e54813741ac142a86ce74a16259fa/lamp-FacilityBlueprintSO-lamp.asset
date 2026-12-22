@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: lamp-FacilityBlueprintSO-lamp
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: lamp
-  displayName: 
+  displayName: "\uC870\uBA85\uB4F1"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

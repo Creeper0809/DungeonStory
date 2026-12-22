@@ -11,7 +11,7 @@ namespace DungeonStory.World.Presentation
         private enum Channel { Hair, Cloth, Trousers, Accent, Metal, Leather }
         private readonly DropdownField material = new() { name = "dye-material" };
         private readonly List<Channel> channels = new(6);
-        private readonly Label species = new(), error = new();
+        private readonly Label error = new();
         private readonly Button[] swatches;
         private readonly Button original;
         private readonly Action changed;
@@ -22,7 +22,9 @@ namespace DungeonStory.World.Presentation
         internal GridCharacterDyePanel(CharacterPaletteSO palette, Action changed)
         {
             name = "character-dyes"; this.changed = changed;
-            Add(species); Add(material);
+            material.label = "부위";
+            Add(material);
+            var paletteRow = new VisualElement { name = "dye-palette" };
             var colors = new VisualElement(); colors.AddToClassList("campaign-command-row");
             colors.style.flexWrap = Wrap.Wrap;
             swatches = new Button[palette == null ? 0 : palette.RowCount];
@@ -30,12 +32,14 @@ namespace DungeonStory.World.Presentation
             {
                 int row = i;
                 var button = new Button(() => Apply(row)) { name = "dye-color-" + i, tooltip = palette.DyeName(i) };
-                button.style.width = 24; button.style.height = 24;
+                button.AddToClassList("dye-swatch");
+                button.style.width = 28; button.style.height = 28;
                 button.style.backgroundColor = palette.DyeColor(i);
                 colors.Add(button); swatches[i] = button;
             }
-            original = new Button(() => Apply(-1)) { name = "dye-original", text = "원색" }; colors.Add(original);
-            Add(colors); Add(error);
+            original = new Button(() => Apply(-1)) { name = "dye-original", text = "원색" };
+            paletteRow.Add(colors); paletteRow.Add(original);
+            Add(paletteRow); Add(error);
             material.RegisterValueChangedCallback(_ => UpdateSelection());
             style.display = DisplayStyle.None;
         }
@@ -53,7 +57,7 @@ namespace DungeonStory.World.Presentation
                 shown.Species == current.Species && shown.Form == current.Form) return;
             actor = id; source = owner; shown = current;
             if (channelsChanged) SetChannels();
-            species.text = current.SpeciesLabel; error.text = ""; UpdateSelection();
+            error.text = ""; UpdateSelection();
         }
 
         private void SetChannels()

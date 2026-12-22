@@ -2081,6 +2081,48 @@ MonoBehaviour:
     occupantSurfaceHeight: 0
     occupantVisibleMaxX: 0
     occupantCoveredUpperRight: {x: 0, y: 0}
+  - definition: {fileID: 11400000, guid: cfe0856cb049986478b436d4f41d52ab, type: 2}
+    body: {fileID: 5622413050490445745, guid: 1b651ec130a618c4e941e775631d2b5c, type: 3}
+    contents: {fileID: 0}
+    activity: {fileID: 0}
+    foreground: {fileID: 0}
+    seating: {fileID: 0}
+    occupiedForeground: {fileID: 0}
+    pixelsPerCell: 64
+    floorPixel: {x: 96, y: 0}
+    mountOffset: {x: 0, y: 0}
+    depthOffset: 0
+    wallCutoutPixels:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    wallCutoutArch: 0
+    alignToWalkSurface: 1
+    cropRootOffset: {x: 0, y: 0.08}
+    contactShadowSize: {x: 1.640625, y: 0.125}
+    contactShadowOpacity: 0.65
+    activitySource: 1
+    flame: {fileID: 0}
+    fishingFloat: {fileID: 0}
+    rodTipPixel: {x: 0, y: 0}
+    hookedFish: {fileID: 0}
+    mouthPixel: {x: 0, y: 0}
+    activityLiftPixels: 1
+    showSurfaceDetails: 1
+    showStoredItems: 0
+    workpieces: []
+    constructionMaterials: {fileID: 0}
+    constructionHeight: 1.78125
+    constructionWidth: 1.9375
+    detailOrigin: {x: 0, y: 1.25}
+    detailWidth: 0.55
+    anchors: []
+    clipOccupantBelowSurface: 0
+    occupantSurfaceHeight: 0
+    occupantVisibleMaxX: 0
+    occupantCoveredUpperRight: {x: 0, y: 0}
   - definition: {fileID: 11400000, guid: ec7ec00254c55a040bf6eb55be404f38, type: 2}
     body: {fileID: 5622413050490445745, guid: 1b651ec130a618c4e941e775631d2b5c, type: 3}
     contents: {fileID: 79314305651759068, guid: 1b651ec130a618c4e941e775631d2b5c, type: 3}

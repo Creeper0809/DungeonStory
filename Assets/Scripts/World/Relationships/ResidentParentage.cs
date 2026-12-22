@@ -43,6 +43,7 @@ namespace DungeonStory.World.Relationships
             bool housed = home != null ? Households.TryAddMember(home, child) : Households.TryForm(parent, child);
             if (!housed) throw new InvalidOperationException("Cannot register newborn household.");
             parents.Add(child, (parent, other));
+            Revision++;
         }
 
         public SavedParents[] CaptureParentage()

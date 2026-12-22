@@ -105,12 +105,13 @@ namespace DungeonStory.World.Presentation
                 string animal = host.Definition.Content.HarvestDisplayName(prey.DefinitionId);
                 return prey.Wildlife.Phase switch
                 {
-                    HuntPhase.Approach when prey.Wildlife.Mood == WildlifeMood.Dead => $"{animal} 사체로 이동 중",
+                    HuntPhase.Approach when prey.Wildlife.Mood == WildlifeMood.Dead => $"{animal} 도축하러 이동 중",
                     HuntPhase.Approach => $"{animal} 추적 중",
                     HuntPhase.Aim => $"{animal} 조준 중",
                     HuntPhase.Flight => prey.Swims ? $"{animal}에 작살 던지는 중" : $"{animal}에 활 쏘는 중",
                     HuntPhase.Reel => $"{animal} 작살 회수 중",
-                    HuntPhase.Dress => $"{animal} 사체 손질 중",
+                    HuntPhase.Dress => $"{animal} 도축 중",
+                    _ when prey.Wildlife.Mood == WildlifeMood.Dead => $"{animal} 도축 대기",
                     _ => $"{animal} 사냥 중"
                 };
             }

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f045339c51154cb28ba58296d0de9099, type: 3}
+  m_Name: asthma
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.WoundIllnessSO
+  id: illness:asthma
+  label: "\uCC9C\uC2DD"
+  affectedCapacity: {fileID: 11400000, guid: c3c873b2d975ef74c968418314a54257, type: 2}
+  recoveryPerformance: {fileID: 0}
+  trigger: {fileID: 11400000, guid: 8167c0ecc0d3375419495dbe627cb25d, type: 2}
+  capacityFactor: 0.8

@@ -16,6 +16,7 @@ MonoBehaviour:
   capacity: 32
   fluidCapacity: 0
   offersHauling: 1
+  equipmentReturnPriority: 0
   initialDispatchItem: {fileID: 0}
   allowedItems:
   - {fileID: 11400000, guid: 26f5f4e9283f9bb4884a708686faa4de, type: 2}
@@ -57,6 +58,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 05e65086231b52f418db01579d54adb5, type: 2}
   - {fileID: 11400000, guid: 7de228ea32f6ec54499e8e1f3400b0d9, type: 2}
   - {fileID: 11400000, guid: f3e5ac649cfb3ac428cbd6ac1e0ff3fd, type: 2}
+  - {fileID: 11400000, guid: 860a6f7c2ed6d4a46b15d8a8e57e0e98, type: 2}
+  - {fileID: 11400000, guid: 465d3c324afa8df499b885c7a8096db0, type: 2}
+  - {fileID: 11400000, guid: 7da4df38f22279844943d2c053fec756, type: 2}
+  - {fileID: 11400000, guid: 803d5041ad5a88946bb666f72478026c, type: 2}
   replenishmentTargets:
   - item: {fileID: 11400000, guid: d7a8baa6d1175fd49b9a1c95a271ee34, type: 2}
     units: 8

@@ -96,9 +96,16 @@ namespace DungeonStory.World.Residents
             if (proficiencies?.Contains(skill) != true || !double.IsFinite(xp) || xp <= 0 ||
                 !double.IsFinite(ceiling) || ceiling <= 0)
                 throw new ArgumentException("Invalid proficiency or learning reward: " + skill);
-            CreditPractice(skill, xp, Math.Min(ceiling, CharacterPractice.Maximum));
+            EarnPractice(skill, xp, Math.Min(ceiling, CharacterPractice.Maximum));
         }
 
+        internal void EarnPractice(string skill, double xp, double ceiling)
+        {
+            if (Body?.Plan.Aging != null) xp *= BodyAgingRule.LearningMultiplier(Body.CurrentYears);
+            CreditPractice(skill, xp, ceiling);
+        }
+
+        // Starting proficiencies are already earned and bypass the current learning rate.
         internal void CreditPractice(string skill, double xp, double ceiling)
         {
             var practice = Practice ?? new CharacterPractice();
@@ -314,7 +321,7 @@ namespace DungeonStory.World.Residents
         public bool CreditCompletedWork(string actorId, string skill, double units)
         {
             if (!double.IsFinite(units) || units <= 0 || !KnowsProficiency(skill) || !TryFind(actorId, out var actor)) return false;
-            actor.CreditPractice(skill, units * .08, CharacterPractice.Maximum);
+            actor.EarnPractice(skill, units * .08, CharacterPractice.Maximum);
             return true;
         }
 
@@ -552,11 +559,26 @@ namespace DungeonStory.World.Residents
                 if (species == null || !species.TryGetValue(origin.Species, out var selectedSpecies)) return false;
                 planId = selectedSpecies.BodyPlan;
             }
-            if (string.IsNullOrWhiteSpace(id) || HasIdentity(id) || !Bodies.TryCreate(id, planId, out var body)) return false;
+            // Resolve the same species for anatomy and appearance, including older saves without appearance data.
+            string speciesId = saved?.appearance?.species ?? origin?.Species;
+            if (string.IsNullOrEmpty(speciesId)) speciesId = defaultSpecies;
+            if (string.IsNullOrWhiteSpace(id) || HasIdentity(id)) return false;
             var random = origin == null ? generation : new Random(origin.Seed);
-            var sex = restoredSex ?? (body == null
-                ? random.NextDouble() < .5 ? CharacterSex.Female : CharacterSex.Male
-                : body.Plan.GenerateSex(random.NextDouble()));
+            if (!Bodies.TryCreate(id, planId, speciesId, restoredSex, random, out var body, out var sex)) return false;
+            // Validate the detached body before consuming appearance rolls or registering the actor.
+            if (saved == null && !newborn && origin != null)
+            {
+                if (origin.StartingAge is double years && body?.TrySetInitialAge(years) != true) return false;
+                foreach (var condition in origin.StartingHealth)
+                {
+                    if (body == null) return false;
+                    if (condition.IsImplant)
+                    {
+                        if (!body.TryInstall(body.Plan.FindSlot(condition.Slot), condition.Id, initialReplacement: true)) return false;
+                    }
+                    else if (!body.TryStartChronicIllness(condition.Id, condition.Slot)) return false;
+                }
+            }
             if (!TryPrepareAppearance(body?.Plan.Id, sex, saved, origin, out var speciesDefinition, out var formId, out var selectedDyes)) return false;
             // Even pre-body saves supply a restored sex. Never roll their appearance on load.
             bool generatedDyes = saved?.appearance?.generatedDyes == true;

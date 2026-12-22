@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
   recipeKey: combat-forge:composed-shock
   seconds: 6
+  workSpeed: {fileID: 11400000, guid: 737629a3b1ea91046804f5164c5129dc, type: 2}
+  requiresWaterBank: 0
   inputs:
   - item: {fileID: 11400000, guid: d7a8baa6d1175fd49b9a1c95a271ee34, type: 2}
     units: 2

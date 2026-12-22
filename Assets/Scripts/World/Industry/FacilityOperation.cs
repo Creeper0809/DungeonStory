@@ -52,6 +52,7 @@ namespace DungeonStory.World.Industry
         public string Product { get; }
         internal double Seconds { get; }
         internal bool RequiresWaterBank { get; }
+        internal string WorkSpeedFormula { get; }
         internal int UnitsPerBatch { get; }
         internal IReadOnlyList<ConstructionMaterial> Inputs { get; }
         internal IReadOnlyList<ConstructionMaterial> Outputs { get; }
@@ -115,7 +116,7 @@ namespace DungeonStory.World.Industry
 
         internal FacilityRecipe(double seconds, IReadOnlyList<ConstructionMaterial> inputs,
             IReadOnlyList<ConstructionMaterial> outputs, string fluid = null, int fluidUnits = 0, string key = null, bool allowNoInputs = false, FluidTreatment treatment = null,
-            FluidExchange fluids = null, string product = null, bool requiresWaterBank = false)
+            FluidExchange fluids = null, string product = null, bool requiresWaterBank = false, string workSpeedFormula = null)
         {
             if (!double.IsFinite(seconds) || seconds <= 0 || fluidUnits < 0 ||
                 (fluid == null ? fluidUnits != 0 : string.IsNullOrWhiteSpace(fluid) || fluidUnits == 0 && treatment?.Buffered != true))
@@ -125,6 +126,7 @@ namespace DungeonStory.World.Industry
             Treatment = treatment;
             Fluids = fluids;
             RequiresWaterBank = requiresWaterBank;
+            WorkSpeedFormula = workSpeedFormula;
             Inputs = Copy(inputs, out int incoming);
             Outputs = Copy(outputs, out int outgoing);
             if (outgoing == 0 && (fluids == null || fluids.Outputs.Count == 0) || incoming == 0 && fluid == null && (fluids == null || fluids.Inputs.Count == 0) && !allowNoInputs && !requiresWaterBank)

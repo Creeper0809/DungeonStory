@@ -502,7 +502,7 @@ namespace DungeonStory.World.Residents
             }
             actor.Phase=helper.Phase="위로의 대화";
             if(!e.Wait(seconds,e.Definition.Settle))return;
-            relationships.CompleteSharedActivity(actor.Id,helper.Id,e.Definition.AffinityGain,routine.PartnershipRules,false);
+            relationships.CreditComfort(actor.Id, helper.Id, e.Definition.AffinityGain);
             actor.Needs.Relieve(e.Definition.Need,e.Definition.Target);
             RecordCharacterExperience(helper.Id,"동료를 위로함",helper.Worker.Cell);
             CompleteBreakdown(actor,e);

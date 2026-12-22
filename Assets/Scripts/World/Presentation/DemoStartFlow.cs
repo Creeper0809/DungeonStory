@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Collections;
 using DungeonStory.World.Persistence;
 using DungeonStory.World.Environment;
@@ -71,8 +72,13 @@ namespace DungeonStory.World.Presentation
             Bind("back-map", () => Show("map"));
             Bind("back-seed", () => Show("seed"));
             Bind("back-title", () => { Show("title"); preview = null; });
-            Bind("reroll-one", () => { if (draft.TryReroll(selectedResident)) RebuildPreview(); });
-            Bind("reroll-all", () => { if (draft.RerollUnlocked() > 0) RebuildPreview(); });
+            var funnel = HudIcons.Image("filter-idle", 20);
+            funnel.name = "resident-funnel";
+            root.Q<Button>("resident-filter").Add(funnel);
+            Bind("resident-filter", () => ToggleFilter(!editingFilter));
+            Bind("cancel-search", () => abortSearch = true);
+            Bind("reroll-one", () => Reroll(false));
+            Bind("reroll-all", () => Reroll(true));
             Bind("begin-game", () => StartCoroutine(Launch(false)));
             Bind("continue-game", ChooseSave);
             Bind("quit-game", Application.Quit);
@@ -115,6 +121,7 @@ namespace DungeonStory.World.Presentation
                 draft = scenario.CreateDraft(seed, ReadSettings());
                 root.Q<TextField>("seed-field").SetValueWithoutNotify(seed.ToString());
                 selectedResident = 0; preview = null;
+                filter?.RemoveFromHierarchy(); filter = null; options = null;
                 root.Q<Label>("map-selection").text = "";
                 root.Q<Label>("map-detail").text = "";
                 root.Q<Label>("map-error").text = "";
@@ -238,26 +245,141 @@ namespace DungeonStory.World.Presentation
             }
             else root.Q<Label>("map-selection").text = "지역 밖";
         }
+        private ResidentFilterPanel filter;
+        private ResidentFilterOptions options;
+        private bool searching, abortSearch, editingFilter;
+        private const int SearchLimit = 1000;
+
+        private void SetupFilter()
+        {
+            if (filter != null || draft.Budget == null) return;
+            options = new ResidentFilterOptions(scenario, preview, draft);
+            filter = new ResidentFilterPanel(options, OnFilterChanged);
+            var details = root.Q("resident-details");
+            details.parent.Insert(details.parent.IndexOf(details), filter);
+            ToggleFilter(false);
+        }
+
+        private void ToggleFilter(bool open)
+        {
+            editingFilter = open && filter != null;
+            Display("resident-details", !editingFilter);
+            if (filter != null) filter.style.display = editingFilter ? DisplayStyle.Flex : DisplayStyle.None;
+            root.Q("resident-filter").EnableInClassList("selected", editingFilter);
+            OnFilterChanged();
+        }
+
+        private void OnFilterChanged()
+        {
+            bool active = filter != null && filter.Settings.Active(draft.Budget);
+            HudIcons.SetImage(root.Q<Image>("resident-funnel"), active ? "filter" : "filter-idle");
+            root.Q<Button>("resident-filter").text = editingFilter ? "주민 보기" : active ? "조건 편집" : "조건";
+            root.Q<Button>("reroll-one").text = active ? "조건으로 뽑기" : "다시 뽑기";
+            root.Q<Button>("reroll-all").text = active ? "고정 제외 조건으로 뽑기" : "고정 제외 다시 뽑기";
+            root.Q<Label>("start-error").text = "";
+        }
+
+        private void SetSearch(bool active)
+        {
+            searching = active;
+            filter?.SetEnabled(!active);
+            foreach (var key in new[] { "resident-list", "lock-resident", "back-map", "begin-game", "reroll-all", "resident-filter" })
+                root.Q(key).SetEnabled(!active);
+            Display("reroll-one", !active);
+            Display("cancel-search", active);
+            Display("search-progress", active);
+        }
+
+        private void Reroll(bool all)
+        {
+            if (searching || preview == null) return;
+            var slots = Enumerable.Range(0, draft.Residents.Count)
+                .Where(i => (all || i == selectedResident) && !draft.Residents[i].Locked).ToArray();
+            var error = root.Q<Label>("start-error");
+            if (slots.Length == 0) { error.text = "다시 뽑을 주민이 모두 고정돼 있어요."; return; }
+            var staged = draft.StageReroll();
+            if (filter == null || !filter.Settings.Active(draft.Budget))
+            {
+                foreach (int index in slots) staged.TryReroll(index);
+                RebuildPreview(staged);
+                return;
+            }
+            var settings = filter.Settings;
+            string reason = settings.Validate(draft, options, out bool singleStory);
+            if (reason != null) { error.text = reason; return; }
+            foreach (int index in slots)
+            {
+                var actor = draft.Residents[index].Name;
+                if (settings.species.Length > 0 && (!preview.Appearance.TryRead(actor, out var look) ||
+                    Array.IndexOf(settings.species, look.Species) < 0))
+                { error.text = draft.Residents[index].DisplayName + "의 수인 종류는 고정돼 있어요."; return; }
+            }
+            error.text = "";
+            StartCoroutine(FindMatches(staged, slots, settings, singleStory));
+        }
+
+        private IEnumerator FindMatches(NewGameDraft staged, int[] slots, ResidentFilterSettings settings, bool singleStory)
+        {
+            abortSearch = false;
+            SetSearch(true);
+            var progress = root.Q<Label>("search-progress");
+            progress.text = $"검색 중   0 / {SearchLimit}";
+            try
+            {
+                yield return null;
+                Predicate<StartingResident> matches = candidate => settings.Matches(candidate, preview);
+                int count = 0;
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                foreach (int index in slots)
+                {
+                    bool found = false;
+                    while (count < SearchLimit && !abortSearch)
+                    {
+                        count++;
+                        if (staged.TryReroll(index, matches, singleStory)) { found = true; break; }
+                        if (count % 32 == 0 || timer.ElapsedMilliseconds >= 4)
+                        {
+                            progress.text = $"검색 중   {count} / {SearchLimit}";
+                            yield return null;
+                            timer.Restart();
+                        }
+                    }
+                    if (abortSearch || !found)
+                    {
+                        root.Q<Label>("start-error").text = abortSearch ? "검색을 취소했어요." :
+                            $"{SearchLimit:N0}회 안에 조건에 맞는 주민을 찾지 못했어요. 기존 주민을 유지합니다.";
+                        yield break;
+                    }
+                }
+            }
+            finally { SetSearch(false); }
+            RebuildPreview(staged);
+        }
+
         private void OpenRoster()
         {
             if (draft?.HasSettlement != true) return;
             Show("roster"); RebuildPreview();
         }
-        private void RebuildPreview()
+        private void RebuildPreview(NewGameDraft staged = null)
         {
             try
             {
-                var candidate = scenario.CreateWorld(draft, out var inputs);
+                var candidate = scenario.CreateWorld(staged ?? draft, out var inputs);
+                if (staged != null) draft = staged;
                 appearance.Reset(); preview = candidate; previewInputs = inputs;
                 root.Q<Label>("start-error").text = "";
+                SetupFilter();
+                Display("resident-filter", filter != null);
+                ToggleFilter(false);
                 root.Q<Button>("begin-game").SetEnabled(true);
                 RenderRoster();
             }
             catch (Exception e)
             {
-                preview = null;
+                if (staged == null) preview = null;
                 root.Q<Label>("start-error").text = "시작 준비 실패: " + e.Message;
-                root.Q<Button>("begin-game").SetEnabled(false);
+                root.Q<Button>("begin-game").SetEnabled(preview != null);
                 Debug.LogException(e);
             }
         }
@@ -268,32 +390,33 @@ namespace DungeonStory.World.Presentation
         {
             var list = root.Q("resident-list"); list.Clear();
             cards = new Button[draft.Residents.Count];
-            int locked = 0;
             for (int i = 0; i < cards.Length; i++)
             {
                 int index = i; var person = draft.Residents[i];
-                if (person.Locked) locked++;
                 preview.Bodies.TryReadSex(person.Name, out var sex);
-                var card = new Button(() => { selectedResident = index; RenderDetails(); }) { name = "resident-card-" + i };
+                var card = new Button(() => { selectedResident = index; ToggleFilter(false); RenderDetails(); }) { name = "resident-card-" + i };
                 card.AddToClassList("resident-card");
                 card.Add(Portrait(person.Name, 42));
                 var copy = Element("candidate-copy");
-                copy.Add(Text(person.Name, "candidate-name", "candidate-name-" + i));
-                copy.Add(Text(SexLabel(sex) + " · " + BestSkill(person.Name), "candidate-note"));
+                copy.Add(Text(person.DisplayName, "candidate-name", "candidate-name-" + i));
+                var age = person.Origin.StartingAge is double years ? $" {years:0}세" : "";
+                copy.Add(Text(SexLabel(sex) + age + "   " + BestSkill(person.Name), "candidate-note"));
                 card.Add(copy);
                 if (person.Locked) card.Add(Text("고정", "lock-mark"));
                 list.Add(card); cards[i] = card;
             }
-            root.Q<Label>("roster-hint").text = $"{cards.Length}명 · 고정 {locked}";
             RenderComparison(); RenderDetails();
         }
         private string BestSkill(string actor)
         {
-            string label = "시작 숙련 없음"; double best = -1;
-            foreach (var skill in draft.Skills)
+            string label = "시작 숙련 없음";
+            double best = -1;
+            foreach (var (skill, title, _) in scenario.InspectorSkills())
             {
                 double value = ReadSkill(actor, skill.Id);
-                if (value > best) { best = value; label = skill.Label; }
+                if (value <= best) continue;
+                best = value;
+                label = $"{title} Lv.{new ProficiencyProgress(value).Level}";
             }
             return label;
         }
@@ -312,36 +435,39 @@ namespace DungeonStory.World.Presentation
                 root.Q("team-row-" + i).EnableInClassList("selected", i == selectedResident);
             }
             var details = root.Q<ScrollView>("resident-details"); details.Clear(); details.scrollOffset = Vector2.zero;
-            var layout = Element("profile-layout"); details.Add(layout);
-            var profile = Element("profile-column"); layout.Add(profile);
-            var header = Element("profile-header"); profile.Add(header);
-            header.Add(Portrait(person.Name, 84));
+            var sheet = new GridResidentInfo(scenario);
+            sheet.RefreshStarter(preview, person.Name);
+            details.Add(sheet);
+            var profile = sheet.Q("resident-background");
+            var header = Element("profile-header");
+            profile.Insert(0, header);
+            header.Add(Portrait(person.Name, 80));
             var identity = Element("identity-copy"); header.Add(identity);
-            identity.Add(Text(person.Name, "detail-title", "resident-name"));
+            var title = Text(person.DisplayName, "detail-title", "resident-name");
+            title.userData = person.Name;
+            identity.Add(title);
             preview.Bodies.TryReadSex(person.Name, out var sex);
-            identity.Add(Text(SexLabel(sex), "section-note"));
-            var heading = Text("특성", "section-heading"); heading.AddToClassList("traits-heading"); profile.Add(heading);
-            var traits = preview.Residents.GetTraits(person.Name);
-            if (traits.Count == 0) profile.Add(Text("없음", "section-note"));
-            foreach (var trait in traits)
+            if (person.Origin.StartingAge is double years)
             {
-                var label = Text(trait.Label, "trait-label"); label.tooltip = trait.Description; profile.Add(label);
+                var rate = BodyAgingRule.LearningMultiplier(years);
+                var age = Text($"{SexLabel(sex)}   {years:0}세   경험치 획득률 {rate * 100:0}%", "section-note", "resident-age");
+                age.AddToClassList("hud-hint");
+                age.tooltip = $"나이에 따라 기술 경험치가 달라집니다.\n기본 경험치가 100인 작업에서 약 {rate * 100:0} 획득\n적성 보너스는 별도로 적용됩니다.";
+                identity.Add(age);
             }
-            var skills = Element("skills-column"); layout.Add(skills);
-            var caption = Element("skill-caption"); skills.Add(caption);
-            caption.Add(Text("숙련 (XP)", "section-heading"));
-            foreach (var skill in draft.Skills)
+            else identity.Add(Text(SexLabel(sex), "section-note"));
+            var residentTip = new Label { name = "resident-preview-tip", pickingMode = PickingMode.Ignore, enableRichText = false };
+            profile.Add(residentTip);
+            sheet.Query(className: "hud-hint").ForEach(hint =>
             {
-                double value = ReadSkill(person.Name, skill.Id);
-                var row = Element("stat-row"); skills.Add(row);
-                row.Add(Text(skill.Label, "stat-name"));
-                var track = Element("stat-track"); row.Add(track);
-                var fill = Element("stat-fill"); track.Add(fill);
-                // Scale against this scenario's authored starting range, not a gameplay level cap.
-                fill.style.width = Length.Percent((float)(100 * value / Math.Max(1, skill.Maximum)));
-                track.tooltip = "시작 추첨 범위: " + skill.Minimum + "–" + skill.Maximum + " XP";
-                row.Add(Text(value.ToString("0"), "stat-value", "skill-" + skill.Id));
-            }
+                hint.RegisterCallback<PointerEnterEvent>(_ =>
+                {
+                    if (string.IsNullOrEmpty(hint.tooltip)) return;
+                    residentTip.text = hint.tooltip;
+                    residentTip.style.display = DisplayStyle.Flex;
+                });
+                hint.RegisterCallback<PointerLeaveEvent>(_ => residentTip.style.display = DisplayStyle.None);
+            });
             root.Q<Toggle>("lock-resident").SetValueWithoutNotify(person.Locked);
             root.Q<Button>("reroll-one").SetEnabled(!person.Locked);
         }
@@ -350,22 +476,31 @@ namespace DungeonStory.World.Presentation
             var table = root.Q("team-comparison"); table.Clear();
             var header = Element("team-row"); header.AddToClassList("team-heading"); table.Add(header);
             header.Add(Text("주민", "team-name"));
-            var best = new double[draft.Skills.Count];
-            for (int s = 0; s < draft.Skills.Count; s++)
+            var skills = scenario.InspectorSkills().ToArray();
+            var levels = new int[draft.Residents.Count, skills.Length];
+            var best = new int[skills.Length];
+            for (int s = 0; s < skills.Length; s++)
             {
-                header.Add(Text(draft.Skills[s].Label, "team-cell"));
-                foreach (var person in draft.Residents) best[s] = Math.Max(best[s], ReadSkill(person.Name, draft.Skills[s].Id));
+                var (skill, title, _) = skills[s];
+                header.Add(Text(title, "team-cell"));
+                for (int i = 0; i < draft.Residents.Count; i++)
+                {
+                    var xp = ReadSkill(draft.Residents[i].Name, skill.Id);
+                    levels[i, s] = new ProficiencyProgress(xp).Level;
+                    best[s] = Math.Max(best[s], levels[i, s]);
+                }
             }
             for (int i = 0; i < draft.Residents.Count; i++)
             {
                 var person = draft.Residents[i];
                 var row = Element("team-row"); row.name = "team-row-" + i; table.Add(row);
-                row.Add(Text(person.Name, "team-name"));
-                for (int s = 0; s < draft.Skills.Count; s++)
+                row.Add(Text(person.DisplayName, "team-name"));
+                for (int s = 0; s < skills.Length; s++)
                 {
-                    double value = ReadSkill(person.Name, draft.Skills[s].Id);
-                    var cell = Text(value.ToString("0"), "team-cell"); row.Add(cell);
-                    cell.EnableInClassList("best", value == best[s]);
+                    int level = levels[i, s];
+                    var cell = Text(level.ToString(), "team-cell", skills[s].skill.Id);
+                    row.Add(cell);
+                    cell.EnableInClassList("best", level > 0 && level == best[s]);
                 }
             }
         }

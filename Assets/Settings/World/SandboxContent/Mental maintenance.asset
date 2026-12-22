@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Mental maintenance
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:mental-maintenance
+  displayName: "\uC815\uC2E0 \uC9D1\uC911"

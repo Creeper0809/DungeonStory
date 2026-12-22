@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: pipe-FacilityBlueprintSO-pipe
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: pipe
-  displayName: 
+  displayName: "\uBC30\uAD00"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

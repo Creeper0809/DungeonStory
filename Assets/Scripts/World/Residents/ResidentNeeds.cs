@@ -48,6 +48,9 @@ namespace DungeonStory.World.Residents
         private readonly BindResidentPerformance performance;
         private readonly Func<string, ResidentTraitLiveContext> readLiveContext;
         private readonly double[] values;
+        private AptitudeBonuses fatigueRule;
+        private int fatigueSlot = -1;
+        private double aptitudeWork, fatigueSavings;
         private readonly Func<HygieneReading> readHygiene;
         internal HygieneReading Hygiene => readHygiene?.Invoke() ?? default;
         private readonly Func<double?>[] progression;
@@ -126,8 +129,25 @@ namespace DungeonStory.World.Residents
         internal ResidentTraitLiveContext ReadLiveContext() =>
             Traits.HasLiveEffects && readLiveContext != null ? readLiveContext(actorId) : default;
 
+        internal void CreditAptitudeWork(double units, AptitudeBonuses aptitude, double weight)
+        {
+            if (fatigueRule != aptitude)
+            {
+                if (!routine.TryFindNeed(aptitude.FatigueNeedId, out int slot))
+                    throw new InvalidOperationException("Unknown aptitude fatigue need: " + aptitude.FatigueNeedId);
+                fatigueSlot = slot;
+                fatigueRule = aptitude;
+            }
+            aptitudeWork += units;
+            fatigueSavings += units * weight * (1 - aptitude.FatigueMultiplier);
+        }
+
         internal void Advance(double seconds, bool working)
         {
+            // Cap the interval, retaining the weighted share of every contribution.
+            // Deliveries cannot bank a discount for later travel or rest.
+            double discount = aptitudeWork > seconds ? seconds * (fatigueSavings / aptitudeWork) : fatigueSavings;
+            aptitudeWork = fatigueSavings = 0;
             var ranges = Traits.Ranges;
             bool liveProgress = Traits.HasLiveNeedProgress;
             ResidentTraitLiveContext liveContext = liveProgress ? ReadLiveContext() : default;
@@ -136,7 +156,8 @@ namespace DungeonStory.World.Residents
             {
                 ref readonly var range = ref ranges[i];
                 double rate = DrainRate(i, working, liveProgress, in liveContext);
-                values[i] = Math.Clamp(values[i] - seconds * rate, range.Minimum, range.Maximum);
+                double elapsed = i == fatigueSlot && rate > 0 ? seconds - discount : seconds;
+                values[i] = Math.Clamp(values[i] - elapsed * rate, range.Minimum, range.Maximum);
                 comfort += range.ComfortAt(values[i]);
             }
             Comfort = comfort;

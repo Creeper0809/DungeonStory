@@ -17,7 +17,7 @@ namespace DungeonStory.World.Presentation
             internal Button Apply, Remove, Cancel;
         }
         private readonly GridWorldBehaviour host;
-        private readonly VisualElement anchor, panel, body;
+        private readonly VisualElement panel, body;
         private readonly Label message;
         private readonly List<SlotRow> rows = new();
         private GridWorld world;
@@ -27,9 +27,9 @@ namespace DungeonStory.World.Presentation
         internal GridFurnishingPanel(GridWorldBehaviour host, VisualElement root)
         {
             this.host = host;
-            anchor = root.Q("cooling-settings");
             panel = new VisualElement { name = "furnishing-settings" };
-            panel.Add(new Label("가구 장식") { name = "furnishing-title" });
+            panel.style.display = DisplayStyle.None;
+            root.Q("single-inspector").Add(panel);
             body = new VisualElement(); panel.Add(body);
             message = new Label { name = "furnishing-message" }; message.AddToClassList("status"); panel.Add(message);
         }
@@ -84,8 +84,8 @@ namespace DungeonStory.World.Presentation
                 Hide(); world = current; facility = selected.Id; placement = selected.PlacementRevision;
                 BuildRows(selected.Definition); message.text = "";
             }
-            if (rows.Count == 0) { panel.RemoveFromHierarchy(); return; }
-            if (panel.parent == null) anchor.parent.Insert(anchor.parent.IndexOf(anchor) + 1, panel);
+            if (rows.Count == 0) return;
+            panel.style.display = DisplayStyle.Flex;
             if (shownRevision == current.Facilities.FurnishingRevision && shownRuined == selected.Ruined) return;
             shownRevision = current.Facilities.FurnishingRevision; shownRuined = selected.Ruined;
             var attachments = current.Facilities.ReadAttachments(facility);
@@ -104,7 +104,7 @@ namespace DungeonStory.World.Presentation
             }
         }
         internal void Hide()
-        { panel.RemoveFromHierarchy(); body.Clear(); rows.Clear(); world = null; facility = null; shownRevision = -1; }
-        internal void Unbind() => Hide();
+        { panel.style.display = DisplayStyle.None; body.Clear(); rows.Clear(); world = null; facility = null; shownRevision = -1; }
+        internal void Unbind() { Hide(); panel.RemoveFromHierarchy(); }
     }
 }

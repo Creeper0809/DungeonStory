@@ -195,6 +195,9 @@ namespace DungeonStory.World.Presentation
             return grid.TryGetCell(new CellCoord(x, y), out var data) && data.Area != CellArea.Blocked;
         }
 
+        internal static bool TryGetEmitterStyle(string id, out Vector2 cellOffset, out Vector2 radius, out Color32 color, out float animStyle)
+            => TryGetHaloStyle(id, out cellOffset, out radius, out color, out animStyle);
+
         private static bool TryGetHaloStyle(string id, out Vector2 cellOffset, out Vector2 radius, out Color32 color, out float animStyle)
         {
             switch (id)

@@ -8,9 +8,12 @@ namespace DungeonStory.World.Residents
     {
         internal readonly ResidentAgent Speaker, Listener;
         internal readonly RumorMemory Topic;
+        internal readonly ResidentSystem.FamilyExchange PrivateTopic;
         internal double Elapsed;
         private string description;
-        internal string Description => description ??= Topic.Describe();
+        internal string Description => description ??= PrivateTopic?.Description ?? Topic.Describe();
+        internal ResidentConversation(ResidentAgent speaker, ResidentAgent listener, ResidentSystem.FamilyExchange topic)
+        { Speaker = speaker; Listener = listener; PrivateTopic = topic; }
         internal ResidentConversation(ResidentAgent speaker, ResidentAgent listener, RumorMemory topic)
         { Speaker = speaker; Listener = listener; Topic = topic; }
     }
@@ -43,7 +46,7 @@ namespace DungeonStory.World.Residents
             if (talk == null) return false;
             partnerId = (actor == talk.Speaker ? talk.Listener : talk.Speaker).Id;
             description = talk.Description;
-            emoticon = talk.Topic.Rule.Emoticon;
+            emoticon = talk.PrivateTopic?.Emoticon ?? talk.Topic.Rule.Emoticon;
             return true;
         }
         internal void RecordConsumption(ResidentAgent actor, JournalKind kind, string detail) =>
@@ -149,12 +152,14 @@ namespace DungeonStory.World.Residents
             var first = pair.Leader;
             var second = first.Partner;
             if (first.Journal == null || second == null || first.Worker.Cell != second.Worker.Cell) return false;
+            if (pregnancies.Count > 0) ObserveVisiblePregnancy(first, second);
             RumorMemory best = default;
             first.Journal.ConsiderTopics(second.Journal, journalTime, ref best, ref duplicateSkips);
             var fromFirst = best;
             second.Journal.ConsiderTopics(first.Journal, journalTime, ref best, ref duplicateSkips);
-            if (best.Rule == null) return false;
-            var talk = best.Fact == fromFirst.Fact && best.Rule == fromFirst.Rule ?
+            ResidentConversation talk = PickFamilyConversation(first, second, best.Rule);
+            if (talk == null && best.Rule == null) return false;
+            talk ??= best.Fact == fromFirst.Fact && best.Rule == fromFirst.Rule ?
                 new ResidentConversation(first, second, best) : new ResidentConversation(second, first, best);
             pair.Conversation = talk;
             speakers.Add(talk.Speaker.Id);
@@ -164,14 +169,32 @@ namespace DungeonStory.World.Residents
         internal bool AdvanceConversation(ResidentPlaySession pair, double seconds)
         {
             var talk = pair.Conversation;
-            if (talk == null || talk.Speaker.Worker.Cell != talk.Listener.Worker.Cell || !talk.Topic.Alive(journalTime) ||
+            if (talk == null || talk.Speaker.Worker.Cell != talk.Listener.Worker.Cell ||
                 talk.Speaker.Worker.Paused || talk.Listener.Worker.Paused ||
                 talk.Speaker.Mood.Fixation != null || talk.Listener.Mood.Fixation != null) return false;
+            if (talk.PrivateTopic != null)
+            {
+                if (!CanFinishExchange(talk)) return false;
+            }
+            else if (!talk.Topic.Alive(journalTime) || !CurrentFamilyTopic(talk.Topic)) return false;
             talk.Elapsed += seconds;
             if (talk.Elapsed + 1e-9 < 1) return true;
             completedConversations++;
-            if (talk.Listener.Journal.Learn(talk.Topic.Retell(talk.Speaker.Id, journalTime)))
+            if (talk.PrivateTopic != null)
             {
+                if (FinishExchange(talk)) transfers++;
+                return false;
+            }
+            var received = talk.Topic.Retell(talk.Speaker.Id, journalTime);
+            if (talk.Listener.Journal.Learn(received))
+            {
+                if (received.Rule == routine.Journal.PregnancyNews)
+                {
+                    var story = pregnancies[received.Fact.Subject];
+                    LearnPregnancy(story, talk.Listener.Id, story.Listener(talk.Speaker.Id));
+                    if (talk.Speaker.Id == story.Carrier && TryReadPartnership(story.Carrier, out var mate, out _) &&
+                        talk.Listener.Id == mate) story.SpokeToPartner = true;
+                }
                 transfers++;
                 if (talk.Topic.Fact.Kind == routine.Journal.Plunder) plunderTransfers++;
             }

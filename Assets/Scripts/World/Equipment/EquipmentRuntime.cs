@@ -396,7 +396,7 @@ namespace DungeonStory.World.Equipment
             // Actual outer-to-inner order follows authored wear layers, independently of drawing bands.
             for (int layer = worn.Count - 1; layer >= 0; layer--)
             {
-                var item = worn[layer]; if (!item.Usable || !Covers(actor, item.Definition, slot)) continue;
+                var item = worn[layer]; if (!item.Usable || !Covers(actor, item, slot)) continue;
                 if (remaining <= 0) break;
                 double wear = 0, layerIncoming = remaining;
                 for (int f = 0; f < item.Definition.Features.Count; f++)
@@ -414,7 +414,7 @@ namespace DungeonStory.World.Equipment
             for (int layer = worn.Count - 1; layer >= 0 && remaining > 0; layer--)
             {
                 var item = worn[layer];
-                if (!item.Usable || !Covers(actor, item.Definition, slot)) continue;
+                if (!item.Usable || !Covers(actor, item, slot)) continue;
                 for (int f = 0; f < item.Definition.Features.Count; f++)
                 {
                     double resistance = item.Definition.Features[f].FireResistance(item.Condition);
@@ -466,7 +466,7 @@ namespace DungeonStory.World.Equipment
             double remaining = damage.Amount, penetration = damage.Penetration;
             var worn = ReadLoadout(actor);
             for (int i = worn.Count - 1; i >= 0 && remaining > 0; i--) {
-                var item = worn[i]; if (!item.Usable || !Covers(actor, item.Definition, slot)) continue;
+                var item = worn[i]; if (!item.Usable || !Covers(actor, item, slot)) continue;
                 double wear = 0;
                 foreach (var f in item.Definition.Features) {
                     double incoming = remaining, defense = f.Defense(damage.Kind) * item.Condition * damage.ProtectionScale;
@@ -481,8 +481,16 @@ namespace DungeonStory.World.Equipment
             }
             return damage.Amount == 0 ? 0 : Math.Max(.5, remaining);
         }
-        private bool Covers(string actor, EquipmentDefinition definition, string slot)
+        private bool Covers(string actor, EquippedItemView item, string slot)
         {
+            var definition = item.Definition;
+            if (definition.ProtectBoundSlotsOnly)
+            {
+                bool attached = false;
+                for (int i = 0; i < item.Bindings.Count; i++)
+                    if (item.Bindings[i].Slot == slot) { attached = true; break; }
+                if (!attached) return false;
+            }
             for (int k = 0; k < definition.ProtectionKinds.Count; k++)
             {
                 bodies.CollectCompatibleAttachments(actor, definition.ProtectionKinds[k], 0, points);

@@ -34,7 +34,7 @@ namespace DungeonStory.World.Content
                     !double.IsFinite(input.requiredThreshold) || input.requiredThreshold < 0 || input.requiredThreshold > 1)
                     throw new ArgumentException($"Invalid capacity input {i} on {key}.");
                 terms[i] = new CapacityInput(input.capacity.Id, input.role, input.weight,
-                    input.requiredThreshold);
+                    input.requiredThreshold, input.capacity.DisplayName);
                 weighted |= contributes;
             }
             if (!weighted) throw new ArgumentException("No weighted input on " + key);

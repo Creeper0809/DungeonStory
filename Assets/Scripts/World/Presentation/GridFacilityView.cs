@@ -1015,15 +1015,56 @@ namespace DungeonStory.World.Presentation
             using var fireTiming = new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.FireDrawing);
 #endif
             ClearBatch();
+            // Pixel-snapped flickering pixel-art flame cluster (replaces the old 3-rectangle placeholder!)
+            const float px = 1f / 20f;
+            float anim = Time.unscaledTime * 8.5f;
+            var colRim = new Color32(142, 26, 18, 240);
+            var colOuter = new Color32(224, 74, 24, 250);
+            var colMid = new Color32(252, 152, 34, 255);
+            var colCore = new Color32(255, 236, 134, 255);
             for (int i = 0; i < host.World.Fire.BurningCount; i++)
             {
                 var flame = host.World.Fire.ReadBurningAt(i);
-                var c = new Vector2(flame.Cell.X + .5f, flame.Cell.Y + .45f);
-                float size = .7f + .3f * (float)flame.Intensity;
-                Box(c, Vector2.right * (.23f * size), Vector2.up * (.30f * size), new Color32(236, 71, 25, 255), .19f);
-                Box(c + Vector2.up * .18f, new Vector2(.16f, -.04f) * size, new Vector2(.03f, .28f) * size,
-                    new Color32(255, 155, 30, 255), .191f);
-                Box(c - Vector2.up * .03f, Vector2.right * (.105f * size), Vector2.up * (.19f * size), new Color32(255, 231, 107, 255), .192f);
+                float intensity = Mathf.Clamp((float)flame.Intensity, 0.35f, 1.5f);
+                float seed = flame.Cell.X * 13.7f + flame.Cell.Y * 29.3f;
+                float phase = anim + seed;
+                float bx = flame.Cell.X + 0.5f;
+                float by = flame.Cell.Y + 0.06f;
+
+                // 3 tapered licking pixel tongues (left, center-tall, right)
+                for (int t = -1; t <= 1; t++)
+                {
+                    float sway = Mathf.Round(Mathf.Sin(phase * (t == 0 ? 1.15f : 1.45f) + t * 2.1f) * 1.1f) * px;
+                    float hScale = (t == 0 ? 1.0f : 0.72f) * (0.78f + 0.28f * intensity) * (0.88f + 0.16f * Mathf.Cos(phase * 1.7f + t));
+                    float tx = bx + t * (2.6f * px);
+                    int rows = Mathf.Clamp(Mathf.RoundToInt(9f * hScale), 4, 11);
+                    for (int r = 0; r < rows; r++)
+                    {
+                        float frac = r / (float)rows;
+                        float drift = sway * frac * frac;
+                        int halfW = r == 0 ? 2 : (frac < 0.45f ? 2 : (frac < 0.78f ? 1 : 0));
+                        float wy = by + (r + 0.5f) * px;
+                        float cx = tx + drift;
+                        // Outer silhouette pixel row
+                        Box(new Vector2(cx, wy), Vector2.right * ((halfW + 0.5f) * px), Vector2.up * (0.5f * px),
+                            r == 0 || frac > 0.80f ? colRim : colOuter, 0.190f);
+                        // Bright inner orange/gold flame tongue
+                        if (halfW >= 1 && frac < 0.76f)
+                            Box(new Vector2(cx, wy), Vector2.right * (halfW * px * 0.75f), Vector2.up * (0.5f * px),
+                                frac < 0.38f ? colCore : colMid, 0.192f);
+                    }
+                }
+
+                // 2 tiny rising pixel ember sparks drifting upward above the flames
+                for (int e = 0; e < 2; e++)
+                {
+                    float ef = Mathf.Repeat(phase * 0.22f + e * 0.53f, 1f);
+                    float ex = bx + Mathf.Round((Mathf.Sin(phase * 0.9f + e * 3.1f) * 3.2f + (e == 0 ? -1.5f : 1.5f))) * px;
+                    float ey = by + (4f + Mathf.Floor(ef * 11f)) * px;
+                    byte ea = (byte)(255 * (1f - ef));
+                    Box(new Vector2(ex, ey), Vector2.right * (0.5f * px), Vector2.up * (0.5f * px),
+                        new Color32(255, (byte)(190 - 70 * ef), 64, ea), 0.193f);
+                }
             }
             if (host.World.Fire.BurningCount > 0) foreach (int index in sprinklerIndices)
             {
@@ -1319,22 +1360,19 @@ namespace DungeonStory.World.Presentation
                 drawnCrewCargo.Add((worker.Bag.Revision, cookDuty, carryingMeal));
                 BeginCharacter(worker.Id, i);
                 ObserveStairPassage(worker.Cell, worker.NextCell, worker.TravelFraction);
-                characterScale = (worker.Autonomy & ResidentAutonomy.Move) == 0 ? .55f :
-                    (worker.Autonomy & ResidentAutonomy.Sleep) == 0 ? .70f :
-                    (worker.Autonomy & ResidentAutonomy.Work) == 0 ? .84f : 1;
+                var ageAutonomy = ReadAgeAutonomy(worker);
+                characterScale = AgeScale(ageAutonomy);
                 var position = WorkerPosePosition(worker, i, out bool held, out var playRole, out int facing, out float walkingOffset);
-                var logicalPosition=WorkerPosition(worker,1,held);
+                var logicalPosition=WorkerPosition(worker,1,held,ageAutonomy);
                 logicalPosition.y+=walkingOffset;
                 characterMotionAnchor=worker.WalkingCellsPerSecond>0 && !worker.IsCarried ? logicalPosition : null;
                 ObserveLedgeLanding(worker.Cell,worker.NextCell,worker.TravelFraction,worker.TravelLift);
                 characterPoseSpeed=(float)worker.WalkingCellsPerSecond;
                 int firstQuad = quadCount;
-                var pivot = DrawConstructionWorker(worker, position, held, playRole, facing);
-                if (worker.Autonomy != ResidentAutonomy.All)
+                var pivot = DrawConstructionWorker(worker, position, held, playRole, facing, ageAutonomy);
+                if (ageAutonomy != ResidentAutonomy.All)
                 {
-                    float size = (worker.Autonomy & ResidentAutonomy.Move) == 0 ? .55f :
-                        (worker.Autonomy & ResidentAutonomy.Sleep) == 0 ? .70f :
-                        (worker.Autonomy & ResidentAutonomy.Work) == 0 ? .84f : 1f;
+                    float size = AgeScale(ageAutonomy);
                     if (size < 1)
                         for (int q = firstQuad; q < quadCount; q++)
                             quads[q] = quads[q].ScaledAbout(pivot, size);
@@ -1375,8 +1413,18 @@ namespace DungeonStory.World.Presentation
                 ReferenceEquals(drawn, host.World.Facilities) && conversationHeads.TryGetValue(worker, out worldPoint);
         }
 
+        private ResidentAutonomy ReadAgeAutonomy(in ConstructionWorkerSnapshot worker) =>
+            host != null && host.World != null && host.World.Bodies.TryReadAge(worker.Id, out var age)
+                ? age.Autonomy
+                : ResidentAutonomy.All;
+
+        private static float AgeScale(ResidentAutonomy ageAutonomy) =>
+            (ageAutonomy & ResidentAutonomy.Move) == 0 ? .55f :
+            (ageAutonomy & ResidentAutonomy.Sleep) == 0 ? .70f :
+            (ageAutonomy & ResidentAutonomy.Work) == 0 ? .84f : 1f;
+
         private Vector2 DrawConstructionWorker(in ConstructionWorkerSnapshot worker, Vector2 c, bool held,
-            ResidentPlayRole playRole, int facing)
+            ResidentPlayRole playRole, int facing, ResidentAutonomy ageAutonomy)
         {
 #if DUNGEONSTORY_GRID_RENDERED_QA
             using var allocationScope = new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.CrewWorkerVisual);
@@ -1447,7 +1495,7 @@ namespace DungeonStory.World.Presentation
                 return interactionArt.DrawCook(c, worker, carryingMeal, form);
             }
             if (form.HasValue) interactionArt.DrawTransformedWorker(c, worker, form.Value);
-            else if ((worker.Autonomy & ResidentAutonomy.Move) == 0)
+            else if ((ageAutonomy & ResidentAutonomy.Move) == 0)
             {
                 Vector2 right = held ? new Vector2(.80f, -.60f) : Vector2.right;
                 Vector2 up = new(-right.y, right.x);
@@ -1574,18 +1622,18 @@ namespace DungeonStory.World.Presentation
         internal Vector2 GetDisplayedPrisonerPosition(CaptiveView prisoner, int index) =>
             PrisonerPosition(prisoner, index) + Vector2.up * WalkingOffset(prisoner.X, prisoner.Y);
 
-        internal static Vector2 WorkerPosition(ConstructionWorkerSnapshot worker, int index, bool held = false)
+        internal static Vector2 WorkerPosition(ConstructionWorkerSnapshot worker, int index, bool held = false,
+            ResidentAutonomy? ageAutonomyOverride = null)
         {
-            float scale = (worker.Autonomy & ResidentAutonomy.Move) == 0 ? .55f :
-                (worker.Autonomy & ResidentAutonomy.Sleep) == 0 ? .70f :
-                (worker.Autonomy & ResidentAutonomy.Work) == 0 ? .84f : 1;
+            var ageAutonomy = ageAutonomyOverride ?? worker.Autonomy;
+            float scale = AgeScale(ageAutonomy);
             var position = new Vector2(worker.Cell.X + .5f, worker.Cell.Y + GridActorSymbols.StandingHeight * (held ? 1 : scale));
             // A carried worker already follows the guardian's exact cell and stride.
             if (held) position += new Vector2(.13f, .09f);
             else
             {
                 if (!worker.Escorting) position.x += (index % 3 - 1) * .11f;
-                if ((worker.Autonomy & ResidentAutonomy.Move) == 0) position.x += .15f;
+                if ((ageAutonomy & ResidentAutonomy.Move) == 0) position.x += .15f;
             }
             if (worker.NextCell is CellCoord next)
                 position += new Vector2(next.X - worker.Cell.X, next.Y - worker.Cell.Y) * worker.TravelFraction;
@@ -1599,10 +1647,11 @@ namespace DungeonStory.World.Presentation
 #if DUNGEONSTORY_GRID_RENDERED_QA
             using var allocationScope = new GridFrameTelemetry.CpuScope(GridFrameTelemetry.CpuPart.CrewPose);
 #endif
-            held = (worker.Autonomy & ResidentAutonomy.Move) == 0 && worker.IsCarried;
+            var ageAutonomy = ReadAgeAutonomy(worker);
+            held = (ageAutonomy & ResidentAutonomy.Move) == 0 && worker.IsCarried;
             facing = worker.NextCell.HasValue && worker.NextCell.Value.X < worker.Cell.X ? -1 : 1;
             playRole = IsForcedMoving(worker.Id) ? ResidentPlayRole.None : host.World.Residents.ReadPlayRole(worker.Id);
-            var position = WorkerPosition(worker, index, held);
+            var position = WorkerPosition(worker, index, held, ageAutonomy);
             var nextCell = worker.NextCell ?? worker.Cell;
             if (!held && bankOperators.Count != 0 && playRole == ResidentPlayRole.None && !IsForcedMoving(worker.Id))
             {

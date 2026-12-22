@@ -67,6 +67,8 @@ namespace DungeonStory.World.Construction
                 x.Hunter=string.IsNullOrEmpty(r.hunter)?null:r.hunter;
                 if ((x.Phase == HuntPhase.None) != (x.Hunter == null) ||
                     (r.health == 0) != (x.Mood is WildlifeMood.Dead or WildlifeMood.Hooked) ||
+                    x.Mood == WildlifeMood.Dead && (n.Definition.Life.Swims || r.dressing > WildlifeState.ButcheryWork(n.Definition) + 1e-6) ||
+                    x.Mood != WildlifeMood.Dead && (r.dressing > 0 || x.Phase == HuntPhase.Dress) ||
                     x.Mood == WildlifeMood.Hooked && !n.Definition.Life.Swims ||
                     x.Phase == HuntPhase.Reel && !n.Definition.Life.Swims ||
                     x.Busy && (r.duration <= 0 || r.elapsed > r.duration || !system.Travel.Contains(r.origin.Coordinate) ||

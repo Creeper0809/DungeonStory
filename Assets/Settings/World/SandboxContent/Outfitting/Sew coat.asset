@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
   recipeKey: outfitting:coat
   seconds: 7
+  workSpeed: {fileID: 11400000, guid: 737629a3b1ea91046804f5164c5129dc, type: 2}
+  requiresWaterBank: 0
   inputs:
   - item: {fileID: 11400000, guid: 9619c429c912c2c42966864f5fa3dcd8, type: 2}
     units: 6
@@ -21,4 +23,11 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 9b8d076edf9870948861c12ac95c58ba, type: 2}
     units: 1
   fluid: {fileID: 0}
+  capturedPollutionMass: 0
+  treatedQuality: {fileID: 0}
+  purificationUnitsPerSecond: 0
+  capturedPollutionCapacity: 0
   fluidUnits: 0
+  fluidInputs: []
+  fluidOutputs: []
+  representativeProduct: {fileID: 0}

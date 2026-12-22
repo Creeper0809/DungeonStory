@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using DungeonStory.World.Equipment;
@@ -21,15 +21,16 @@ namespace DungeonStory.World.Presentation
         private readonly DropdownField ammunition = new("탄약") { name = "equipment-ammunition" };
         private readonly DropdownField fireMode = new("공격 방식") { name = "equipment-fire-mode", choices = new List<string> { "정밀", "속사", "제압" }, index = 0 };
         private readonly GridEquipmentLoadoutView loadoutView;
-        private readonly GridCharacterDyePanel dyes;
+        private readonly GridEquipmentBag bag;
         private readonly DropdownField candidate = new("새 장비") { name = "equipment-candidate" };
         private readonly Button select, close, equip, replace, cancel;
-        private readonly Button policyOpen, fittingToggle, dyeToggle, weaponToggle;
+        private readonly Button policyOpen, fittingToggle, weaponToggle;
         private readonly VisualElement fitting = new() { name = "equipment-fitting" };
         private readonly VisualElement wardrobe = new() { name = "equipment-wardrobe" };
-        private readonly VisualElement dyeOptions = new() { name = "equipment-dye-options" };
         private readonly VisualElement weaponOptions = new() { name = "equipment-weapon-options" };
         private Button activeTool;
+        private string fittingSlot, fittingLayer;
+        private bool choosingSlot;
         private readonly VisualElement weaponControls = new() { name = "equipment-weapon-controls" };
         private readonly GridEquipmentPolicyPanel policies;
         private readonly Dictionary<string, EquipmentDefinition> definitions = new(StringComparer.Ordinal);
@@ -53,8 +54,8 @@ namespace DungeonStory.World.Presentation
             if (root == null) throw new ArgumentNullException(nameof(root));
             this.root = root;
             policies = new GridEquipmentPolicyPanel(host, root);
-            loadoutView = new GridEquipmentLoadoutView(host.Definition.CharacterAppearance, RefreshAvailability, Unequip);
-            dyes = new GridCharacterDyePanel(host.Definition.CharacterAppearance.Compile().Palette, Refresh);
+            loadoutView = new GridEquipmentLoadoutView(host.Definition.CharacterAppearance, SelectEquipped, Unequip);
+            loadoutView.Diagram.ChooseVacant = SelectVacant;
             panel.AddToClassList("information-panel");
             var sheet = Resources.Load<StyleSheet>("GridInformationPanel");
             if (sheet != null) panel.styleSheets.Add(sheet);
@@ -74,8 +75,7 @@ namespace DungeonStory.World.Presentation
             current.name = "equipment-current"; task.name = "equipment-task"; effects.name = "equipment-effects";
             outcome.name = "equipment-outcome"; availability.name = "equipment-availability";
             controls.Add(current);
-            dyeOptions.Add(dyes);
-            wardrobe.Add(loadoutView); wardrobe.Add(dyeOptions);
+            wardrobe.Add(loadoutView);
             controls.Add(wardrobe);
             weaponOptions.Add(effects);
             var mode = Row(); mode.Add(fireMode); mode.Add(Button("weapon-mode", "공격 방식 적용", () => WeaponCommand(0)));
@@ -89,16 +89,22 @@ namespace DungeonStory.World.Presentation
             fitting.style.display = DisplayStyle.None;
             var fittingActions = Row(); fittingActions.name = "equipment-fitting-actions";
             fittingToggle = Button("equipment-fitting-toggle", "새 장비", () => ToggleTool(fittingToggle));
-            dyeToggle = Button("equipment-dye-toggle", "염색", () => ToggleTool(dyeToggle));
             weaponToggle = Button("equipment-weapon-toggle", "무기", () => ToggleTool(weaponToggle));
-            dyeToggle.style.display = weaponToggle.style.display = DisplayStyle.None;
-            fittingActions.Add(fittingToggle); fittingActions.Add(dyeToggle); fittingActions.Add(weaponToggle);
+            weaponToggle.style.display = DisplayStyle.None;
+            fittingActions.Add(fittingToggle); fittingActions.Add(weaponToggle);
             fittingActions.Add(policyOpen); controls.Add(fittingActions);
-            fitting.Add(candidate); fitting.Add(availability);
-            var actions = Row();
+            var choicesRow = Row(); choicesRow.name = "equipment-fitting-row";
+            choicesRow.Add(candidate);
+            choicesRow.Add(Button("equipment-fitting-close", "접기", () => SetTool(null)));
+            fitting.Add(choicesRow);
+            var actions = Row(); actions.name = "equipment-action-row";
+            actions.Add(availability);
             equip = Button("equipment-equip", "착용", Equip, "equipment");
             replace = Button("equipment-replace", "교체", Replace, "swap");
             equip.AddToClassList("campaign-primary"); actions.Add(equip); actions.Add(replace); fitting.Add(actions); controls.Add(fitting);
+            bag = new GridEquipmentBag(host, ShowCarriedItem);
+            bag.style.display = DisplayStyle.None;
+            controls.Add(bag);
             var progress = new VisualElement { name = "equipment-progress" };
             progress.Add(task);
             cancel = Button("equipment-cancel", "착용 취소", Cancel, "cancel"); progress.Add(cancel);
@@ -157,22 +163,46 @@ namespace DungeonStory.World.Presentation
             SetTool(activeTool == tool ? null : tool);
         }
 
+        private void ShowCarriedItem(string instance)
+        {
+            if (!CurrentWorld()) return;
+            Refresh();
+            if (!world.IndividualItems.TryRead(instance, out var item) || !definitions.ContainsKey(item.Item) ||
+                item.Container != IndividualContainerKey.Character(actor) || !bag.IsCarried(instance))
+            {
+                outcome.text = "소지품이 바뀌었습니다.";
+                return;
+            }
+            choosingSlot = false; fittingSlot = fittingLayer = null;
+            SetTool(fittingToggle);
+            RefreshCandidates();
+            candidate.value = instance;
+            RefreshAvailability();
+        }
+
         private void SetTool(Button tool)
         {
             activeTool?.RemoveFromClassList("tab-selected");
             activeTool = tool;
+            if (tool == null)
+            {
+                choosingSlot = false;
+                fittingSlot = fittingLayer = null;
+            }
             activeTool?.AddToClassList("tab-selected");
             fitting.style.display = tool == fittingToggle ? DisplayStyle.Flex : DisplayStyle.None;
-            wardrobe.style.display = tool == null || tool == dyeToggle ? DisplayStyle.Flex : DisplayStyle.None;
-            wardrobe.EnableInClassList("choosing-dye", tool == dyeToggle);
-            dyeOptions.style.display = !embedded || tool == dyeToggle ? DisplayStyle.Flex : DisplayStyle.None;
+            wardrobe.style.display = embedded || tool == null ? DisplayStyle.Flex : DisplayStyle.None;
+            fittingToggle.style.display = policyOpen.style.display = embedded ? DisplayStyle.None : DisplayStyle.Flex;
+            loadoutView.ShowDiagram(embedded);
+            bag.style.display = embedded && tool == null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (tool == null) loadoutView.Diagram.ClearVacant();
             RefreshWeaponVisibility();
         }
 
         private void RefreshWeaponVisibility()
         {
             bool armed = weaponToggle.style.display.value == DisplayStyle.Flex;
-            weaponOptions.style.display = !embedded || (armed ? activeTool == weaponToggle : activeTool == null)
+            weaponOptions.style.display = !embedded || (armed ? activeTool == weaponToggle : false)
                 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
@@ -181,18 +211,29 @@ namespace DungeonStory.World.Presentation
             // Keep fitting controls reachable at the top of the fixed inspector.
             if (embedded != inInspector)
             {
+                if (inInspector) close.RemoveFromHierarchy();
+                else panel.Q("equipment-header").Add(close);
                 var actions = panel.Q("equipment-fitting-actions");
                 if (inInspector) actions.PlaceBehind(wardrobe);
                 else actions.PlaceInFront(weaponOptions);
                 panel.Q("equipment-fitting").PlaceInFront(actions);
             }
+            var commandRow = panel.Q("equipment-fitting-actions");
+            if (inInspector) { fittingToggle.RemoveFromHierarchy(); policyOpen.RemoveFromHierarchy(); }
+            else
+            {
+                if (fittingToggle.parent == null) commandRow.Insert(0, fittingToggle);
+                if (policyOpen.parent == null) commandRow.Add(policyOpen);
+            }
             embedded = inInspector;
+            candidate.label = embedded ? "" : "새 장비";
+            choosingSlot = false; fittingSlot = fittingLayer = null;
             loadoutView.SetCompact(embedded);
             SetTool(null);
-            dyeToggle.style.display = weaponToggle.style.display = DisplayStyle.None;
+            weaponToggle.style.display = DisplayStyle.None;
             panel.EnableInClassList("embedded-equipment", embedded);
             if (panel.parent != container) container.Add(panel);
-            actorInput.style.display = select.style.display = close.style.display = embedded ? DisplayStyle.None : DisplayStyle.Flex;
+            actorInput.style.display = select.style.display = embedded ? DisplayStyle.None : DisplayStyle.Flex;
             panel.Q("equipment-title").style.display = embedded ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
@@ -215,18 +256,18 @@ namespace DungeonStory.World.Presentation
             }
             if (world == null)
             {
-                dyes.Refresh(null, null);
                 current.style.display = DisplayStyle.Flex; loadoutView.style.display = DisplayStyle.None;
                 weaponControls.style.display = DisplayStyle.None;
+                bag.style.display = DisplayStyle.None;
                 current.text = "월드를 준비하고 있습니다."; effects.text = "";
                 equip.SetEnabled(false); replace.SetEnabled(false); cancel.SetEnabled(false);
                 return;
             }
             if (actor == null || world.Bodies.ReadBodyPlan(actor) == null)
             {
-                dyes.Refresh(null, world.Appearance);
                 current.style.display = DisplayStyle.Flex; loadoutView.style.display = DisplayStyle.None;
                 weaponControls.style.display = DisplayStyle.None;
+                bag.style.display = DisplayStyle.None;
                 current.text = actor == null ? "주민 ID를 입력하고 주민 선택을 누르세요." : "주민을 찾을 수 없습니다."; effects.text = "";
                 equip.SetEnabled(false); replace.SetEnabled(false); cancel.SetEnabled(false);
                 candidate.SetEnabled(false); return;
@@ -235,14 +276,18 @@ namespace DungeonStory.World.Presentation
             bool loadoutChanged = !ReferenceEquals(shownLoadout, loadout);
             current.style.display = DisplayStyle.None; loadoutView.style.display = DisplayStyle.Flex;
             shownLoadout = loadout;
-            loadoutView.Refresh(actor, world.Bodies, loadout, world.Appearance);
-            dyes.Refresh(actor, world.Appearance);
-            bool canDye = dyes.style.display.value == DisplayStyle.Flex;
-            dyeToggle.style.display = embedded && canDye ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!canDye && activeTool == dyeToggle) SetTool(null);
+            loadoutView.Refresh(actor, world.Bodies, loadout, world.Appearance, definitions);
+            if (choosingSlot && loadoutView.SelectedInstance != null) loadoutView.ClearSelection();
+
             if (loadoutChanged || shownItems != world.IndividualItems.Revision || shownEquipment != world.EquipmentQuery.Revision ||
                 shownLayout != world.Facilities.LayoutRevision)
                 RefreshCandidates();
+            if (embedded)
+            {
+                loadoutView.Diagram.UpdateStats(world, actor);
+                bag.style.display = activeTool == null ? DisplayStyle.Flex : DisplayStyle.None;
+                bag.Refresh(world, actor, loadout, instances, definitions);
+            }
             bool busy = world.EquipmentQuery.TryReadTask(actor, out var active);
             task.text = busy ? $"{(active.Kind == EquipmentTaskKind.Unequip ? "벗는 중" : active.Kind == EquipmentTaskKind.Return ? "창고로 반환" : active.Kind == EquipmentTaskKind.WeaponSwitch ? "무기 교체" : "착용 준비")} · {LabelForInstance(active.Instance)} · {active.Progress:P0}" : "";
             cancel.SetEnabled(busy);
@@ -286,49 +331,102 @@ namespace DungeonStory.World.Presentation
             }
             outcome.text = success ? "무기 지시 반영" : reason; Invalidate(); Refresh();
         }
+        private void SelectEquipped()
+        {
+            if (!embedded || world == null) { RefreshAvailability(); return; }
+            choosingSlot = false; fittingSlot = fittingLayer = null;
+            foreach (var item in world.EquipmentQuery.ReadLoadout(actor))
+                if (item.Instance == loadoutView.SelectedInstance && item.Bindings.Count > 0)
+                { fittingSlot = item.Bindings[0].Slot; break; }
+            SetTool(fittingToggle); RefreshCandidates(); RefreshAvailability();
+        }
+        private void SelectVacant(string slot, string layer)
+        {
+            if (!CurrentWorld()) return;
+            choosingSlot = true; fittingSlot = slot; fittingLayer = layer;
+            loadoutView.ClearSelection();
+            SetTool(fittingToggle); RefreshCandidates(); RefreshAvailability();
+        }
+        private bool MatchesSlot(EquipmentDefinition definition)
+        {
+            if (fittingLayer != null && definition.Layer.Id != fittingLayer) return false;
+            if (fittingSlot == null) return true;
+            foreach (var mount in definition.Mounts)
+                if (world.Bodies.HasAttachment(actor, fittingSlot, mount.Kind)) return true;
+            return false;
+        }
+
         private void RefreshCandidates()
         {
             shownItems = world.IndividualItems.Revision; shownEquipment = world.EquipmentQuery.Revision;
             shownLayout = world.Facilities.LayoutRevision;
-            locations.Clear(); locations.Add(IndividualContainerKey.Character(actor), "자기 소지품");
+            string carried = IndividualContainerKey.Character(actor);
+            locations.Clear(); locations.Add(carried, "소지품");
             foreach (var facility in world.Facilities.Snapshots)
                 locations.Add(IndividualContainerKey.Facility(facility.Id), $"시설 ({facility.Cell.X}, {facility.Cell.Y})");
             world.IndividualItems.Collect(null, instances);
             var choices = new List<string>(); candidateLabels.Clear();
             foreach (var instance in instances)
             {
+                if (embedded && instance.Container == carried && IsWorn(instance.Id)) continue;
                 if (!locations.TryGetValue(instance.Container, out var location) && ItemInstances.TryReadLooseLocation(instance.Container, out var site, out int x, out int y) && site == WorldSites.Local) location = $"바닥 ({x}, {y})";
-                if (location == null || !definitions.TryGetValue(instance.Item, out var definition)) continue;
+                if (location == null || !definitions.TryGetValue(instance.Item, out var definition) || !MatchesSlot(definition)) continue;
                 choices.Add(instance.Id);
-                candidateLabels.Add(instance.Id, $"{definition.Label} · {location} · 상태 {instance.Condition:P0}" +
-                    (instance.Reserved ? " · 예약 중" : "") + " · #" + ShortId(instance.Id));
+                string label = embedded ? $"{definition.Label}   {instance.Condition:P0}   {location}" :
+                    $"{definition.Label} · {location} · 상태 {instance.Condition:P0} · #{ShortId(instance.Id)}";
+                candidateLabels.Add(instance.Id, label + (instance.Reserved ? "  예약 중" : ""));
             }
             choices.Sort((a, b) => StringComparer.Ordinal.Compare(candidateLabels[a], candidateLabels[b]));
             Choices(candidate, choices);
+            if (embedded && choices.Count > 0 && string.IsNullOrEmpty(candidate.value))
+                candidate.SetValueWithoutNotify(choices[0]);
             candidate.SetEnabled(choices.Count > 0);
+            fitting.EnableInClassList("no-gear", embedded && choices.Count == 0);
+            candidate.style.display = embedded && choices.Count == 0 ? DisplayStyle.None : DisplayStyle.Flex;
+
+            bool IsWorn(string id)
+            {
+                if (shownLoadout != null)
+                    foreach (var gear in shownLoadout) if (gear.Instance == id) return true;
+                return false;
+            }
         }
 
         private void RefreshAvailability()
         {
             string selected = candidate.value;
+            if (embedded && activeTool != fittingToggle) return;
+            if (embedded)
+            {
+                bool available = candidateLabels.Count > 0;
+                equip.style.display = available ? DisplayStyle.Flex : DisplayStyle.None;
+                replace.style.display = available && !choosingSlot && loadoutView.SelectedInstance != null ? DisplayStyle.Flex : DisplayStyle.None;
+                availability.style.display = DisplayStyle.Flex;
+            }
+            else equip.style.display = replace.style.display = availability.style.display = DisplayStyle.Flex;
             if (string.IsNullOrEmpty(selected) || !candidateLabels.ContainsKey(selected))
             {
-                availability.text = candidateLabels.Count == 0 ? "자기 소지품이나 시설에 개별 장비가 없습니다." : "착용할 실물을 선택하세요.";
+                availability.text = candidateLabels.Count == 0 ? "착용할 수 있는 장비가 없습니다." : "장비를 선택하세요.";
                 equip.SetEnabled(false); replace.SetEnabled(false); return;
             }
             var decision = world.EquipmentQuery.EvaluateEquip(actor, selected);
             equip.SetEnabled(decision.Allowed);
             text.Clear();
             if (!embedded) text.Append(candidateLabels[selected]).Append('\n');
-            text.Append("착용 · ").Append(decision.Allowed ? "가능" : decision.Reason);
-            if (loadoutView.SelectedInstance != null)
+            if (!embedded) text.Append("착용 · ").Append(decision.Allowed ? "가능" : decision.Reason);
+            if (!choosingSlot && loadoutView.SelectedInstance != null)
             {
                 var swap = world.EquipmentQuery.EvaluateEquip(actor, selected, loadoutView.SelectedInstance);
                 replace.SetEnabled(swap.Allowed);
-                text.Append("\n교체 · ").Append(swap.Allowed ? "가능" : swap.Reason);
+                if (!embedded) text.Append("\n교체 · ").Append(swap.Allowed ? "가능" : swap.Reason);
             }
             else replace.SetEnabled(false);
-            availability.text = text.ToString();
+            if (embedded)
+            {
+                availability.text = decision.Allowed || replace.enabledSelf ? "" : decision.Reason;
+                if (availability.text.Length == 0) availability.style.display = DisplayStyle.None;
+            }
+            else availability.text = text.ToString();
         }
 
         private void SelectActor()
@@ -338,12 +436,13 @@ namespace DungeonStory.World.Presentation
             Show(selected);
         }
         private void Equip() => Request(null);
-        private void Replace() => Request(loadoutView.SelectedInstance);
+        private void Replace() => Request(choosingSlot ? null : loadoutView.SelectedInstance);
         private void Request(string replacing)
         {
             if (!CurrentWorld()) return;
             bool accepted = world.Equipment.TryRequestEquip(actor, candidate.value, out string reason, replacing);
             outcome.text = accepted ? "" : reason;
+            if (accepted && embedded) SetTool(null);
             Invalidate(); Refresh();
         }
         private void Cancel()
@@ -355,7 +454,13 @@ namespace DungeonStory.World.Presentation
         private void Unequip(string instance)
         {
             if (!CurrentWorld()) return;
-            outcome.text = world.Equipment.TryUnequip(actor, instance, out string reason) ? "" : reason;
+            bool removed = world.Equipment.TryUnequip(actor, instance, out string reason);
+            outcome.text = removed ? "" : reason;
+            if (removed && embedded)
+            {
+                fittingSlot = fittingLayer = null;
+                SetTool(null);
+            }
             Invalidate(); Refresh();
         }
         private bool CurrentWorld()

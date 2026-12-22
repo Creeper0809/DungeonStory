@@ -11,6 +11,8 @@ namespace DungeonStory.World.Content
         [SerializeField] private ResidentPersonalityAxisSO axis;
         [SerializeField, Range(-1f, 1f)] private double delta = .25;
 
+        internal string AxisId => axis.Id;
+
         internal override string Describe()
         {
             string axisLabel = axis ? axis.DisplayName : "미지정 성향";

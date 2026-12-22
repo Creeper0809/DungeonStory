@@ -53,6 +53,21 @@ namespace DungeonStory.World.Residents
     {
         internal readonly CharacterHygiene Hygiene = new();
         internal readonly ResidentTraits Traits;
+        internal string StartingBackground { get; set; }
+        internal IReadOnlyList<ResidentAptitude> Aptitudes = Array.Empty<ResidentAptitude>();
+
+        internal double AptitudeWeight(Runtime.WorkSkillMix skills)
+        {
+            double weight = 0;
+            for (int i = 0; i < Aptitudes.Count; i++)
+            {
+                var id = Aptitudes[i].SkillId;
+                if (id == skills.Primary) weight += 1 - skills.SecondaryWeight;
+                if (id == skills.Secondary) weight += skills.SecondaryWeight;
+            }
+            return weight;
+        }
+
         internal readonly ResidentAcquiredTraits AcquiredTraits = new();
         internal readonly ResidentJournal Journal;
         internal readonly MoodImpressions Impressions = new();
@@ -76,6 +91,10 @@ namespace DungeonStory.World.Residents
     public sealed partial class ResidentSystem
     {
         private readonly HashSet<string> awaitingRole = new(StringComparer.Ordinal);
+
+        public string ReadStartingBackground(string id) =>
+            id != null && profiles.TryGetValue(id, out var profile) ? profile.StartingBackground : null;
+
         internal void RegisterVisitor(string id, CharacterAllegiance side)
         {
             var profile = new CharacterProfile(routine, side);
@@ -127,6 +146,8 @@ namespace DungeonStory.World.Residents
             {
                 if (!Enroll(id, false)) throw new InvalidOperationException("New worker cannot start its prepared routine: " + id);
                 profile.JoinSettlement(applyTraits);
+                AssignAptitudes(id, profile, null, previous == CharacterAllegiance.Hostile
+                    ? AptitudeOrigin.Captivity : AptitudeOrigin.Recruitment);
                 Publish(routine.Journal?.Recruited, id, previous == CharacterAllegiance.Hostile ? "던전 권속으로 합류" : "단골 손님에서 권속으로 합류", cell, agents[id]);
             };
             reason = null;
@@ -144,8 +165,12 @@ namespace DungeonStory.World.Residents
             RecordPersonalOutcome(id, detail, cell, routine?.Journal?.AdmissionHistory);
         }
 
-        internal void RecordHealthOutcome(string id, string detail, CellCoord cell) =>
+        internal void RecordHealthOutcome(string id, string detail, CellCoord cell)
+        {
             RecordPersonalOutcome(id, detail, cell, routine?.Journal?.HealthHistory);
+            ObserveVisiblePregnancy(id);
+        }
+
         internal void RecordEquipmentOutcome(string id, string detail, CellCoord cell) =>
             RecordPersonalOutcome(id, detail, cell, routine?.Journal?.EquipmentChanged);
 

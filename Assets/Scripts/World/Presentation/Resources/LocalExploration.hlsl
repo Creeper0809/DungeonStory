@@ -112,9 +112,8 @@ float DungeonSurfaceVisibility(float2 p,out half3 incident)
         // legible right up to a survey boundary without extending sight through that boundary.
         float daylight = smoothstep(0,_DungeonVisibilityStyle.w,response.z);
         float border = smoothstep(0,max(.001,_DungeonVisibilityStyle.z),distanceToDark);
-        // Feather the visible side only. The first few pixels meet the unknown region
-        // at black while the centre of even a one-cell tunnel stays readable.
-        float feather = smoothstep(0,max(.001,_DungeonVisibilityStyle.z*.42),distanceToDark);
+        // Feather the visible side smoothly so dark-threshold edges inside caves never look like hard square cutouts.
+        float feather = smoothstep(0,max(.001,_DungeonVisibilityStyle.z*.78),distanceToDark);
         float visibility = lerp(.58,1,daylight) * lerp(.85,1,border);
         return feather * lerp(visibility,1,smoothstep(.45,.95,1-center.warm));
     }

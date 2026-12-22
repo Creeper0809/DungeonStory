@@ -30,10 +30,14 @@ MonoBehaviour:
   registeredEvents:
   - {fileID: 11400000, guid: 65ce86acdc925564282de4cd473fc8ff, type: 2}
   - {fileID: 11400000, guid: 95849199455ac2a4abb901c5b5dc2ea2, type: 2}
+  - {fileID: 11400000, guid: 5f495641ecc13284bb710250a4ff5374, type: 2}
+  - {fileID: 11400000, guid: 21a272c7885a4594d8403a285204c6f5, type: 2}
   meal: {fileID: 0}
   drink: {fileID: 0}
   topics:
   - {fileID: 11400000, guid: 18d10c4ab4512dc459461cd446d7a9e6, type: 2}
   - {fileID: 11400000, guid: b35bb26ecdcee7e41a5abcc82fb441ad, type: 2}
+  pregnancyNews: {fileID: 11400000, guid: a3d78b631267741458856a56f8979c55, type: 2}
+  parentageNews: {fileID: 11400000, guid: 09c2982098551a042943fdde1a1ecd40, type: 2}
   memoryLimit: 24
   importantLimit: 12

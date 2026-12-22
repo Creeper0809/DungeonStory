@@ -412,7 +412,8 @@ namespace DungeonStory.World.Construction
             capacityBlockedSearch = false;
             bool carrying = HasCargo;
             bool haul = (allowed & FieldWork.Hauling) != 0;
-            if (carrying && PackedForWork && (allowed & FieldWork.Harvesting) != 0 && ChooseHarvest()) return true;
+            var field = allowed & FieldWork.HarvestOrders;
+            if (carrying && PackedForWork && field != 0 && ChooseHarvest(field)) return true;
             if (carrying && system.Shipments.LoadedBy(Id) is ShipmentTrip loaded)
                 return haul && TryResumeShipment(loaded);
             if (haul && carrying && TryChooseCarriedDelivery(StockUse.Usable)) return true;
@@ -426,7 +427,7 @@ namespace DungeonStory.World.Construction
             if (carrying) return haul && TryChooseCarriedDelivery(StockUse.Disposal) || ChooseReturn();
             bool gather = (allowed & FieldWork.Harvesting) != 0;
             if (haul && gather && NeedsCollection() && GroundHauling.ChoosePickup(this, haulCostLimit)) return true;
-            return gather && ChooseHarvest() || haul && GroundHauling.ChoosePickup(this, haulCostLimit);
+            return field != 0 && ChooseHarvest(field) || haul && GroundHauling.ChoosePickup(this, haulCostLimit);
         }
 
         internal bool TryStartShipment(OutboundShipment order)
@@ -639,11 +640,17 @@ namespace DungeonStory.World.Construction
         internal bool AcceptSite(ConstructionSite site) => CanWork && !RoutineControlled && AwaitsDispatch && system.Shipments.LoadedBy(Id) == null && TryWorkAt(site, cargo.CountedTotal > 0);
         internal bool ReturnCargoOnRequest() => CanWork && !RoutineControlled && AwaitsDispatch && HasCargo && system.Shipments.LoadedBy(Id) == null && ChooseReturn();
 
-        private bool ChooseHarvest()
+        private bool ChooseHarvest(FieldWork allowed)
         {
             var nodes = system.Ground.Nodes;
             for (int i = 0; i < nodes.Count; i++)
-                if (TryChooseHarvest(nodes[i])) return true;
+            {
+                var node = nodes[i];
+                if (node.OrderedUnits <= 0 || node.WorkerId != null) continue;
+                var kind = node.Wild == null ? FieldWork.Harvesting :
+                    node.Wild.Mood == WildlifeMood.Dead ? FieldWork.Butchery : FieldWork.Hunting;
+                if ((allowed & kind) != 0 && TryChooseHarvest(node)) return true;
+            }
             return false;
         }
 
@@ -932,6 +939,8 @@ namespace DungeonStory.World.Construction
                 return;
             }
             double proficiency = formula?.WorkRateBeforeCapacity(actor) ?? 1;
+            if (formula != null && workforce.Performance != null)
+                proficiency *= workforce.Performance.WorkMultiplier(Id, formula);
             if (hauling) walkingRate *= proficiency;
             var result = Navigation.Approach(system.Travel, target, ref seconds, walkingRate,
                 hauling ? capacity : double.PositiveInfinity);
@@ -1369,6 +1378,7 @@ namespace DungeonStory.World.Construction
     {
         internal readonly ConstructionSystem System;
         private readonly ActorPopulation actors;
+        internal ActorPerformance Performance { get; set; }
         internal Func<string, string, double> HarvestSpeed { get; set; }
         internal Action<string, string, double> AwardHarvest { get; set; }
         internal Func<string, double> CarryingLimit { get; set; }
@@ -1387,7 +1397,8 @@ namespace DungeonStory.World.Construction
 
         internal void CreditCompletedWork(string actorId, CharacterPerformance rule, double units)
         {
-            if (rule?.Primary != null) actors.CreditCompletedWork(actorId, rule.Primary, units);
+            if (Performance != null) Performance.Credit(actorId, rule, units);
+            else if (rule?.Primary != null) actors.CreditCompletedWork(actorId, rule.Primary, units);
         }
 
         internal void CopyPerformanceTo(ConstructionWorkforce target)
@@ -1551,6 +1562,16 @@ namespace DungeonStory.World.Construction
             if (!allowance.LimitGrams.HasValue) return false;
             carriedGrams = allowance.CommittedGrams.Value;
             limitGrams = allowance.LimitGrams.Value;
+            return true;
+        }
+
+        public bool TryReadHuntingTool(string id, out string item, out bool borrowed)
+        {
+            item = null;
+            borrowed = false;
+            if (!TryGet(id, out var worker) || worker.HuntingTool == null) return false;
+            item = worker.HuntingTool;
+            borrowed = worker.HoldsBorrowedBow;
             return true;
         }
 

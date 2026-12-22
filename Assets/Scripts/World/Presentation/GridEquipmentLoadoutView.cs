@@ -22,6 +22,7 @@ namespace DungeonStory.World.Presentation
         private readonly Label pageLabel = new();
         private readonly Button previous, next;
         private bool compact;
+        internal readonly GridEquipmentSlots Diagram;
         private int page;
         private const int InspectorPageSize = 5;
         private readonly List<(string slot, Button button, List<string> items)> slots = new();
@@ -49,13 +50,25 @@ namespace DungeonStory.World.Presentation
             pager.Add(previous); pager.Add(pageLabel); pager.Add(next);
             pager.style.display = DisplayStyle.None;
             column.Add(items); column.Add(pager);
-            Add(figure); Add(column);
+            Diagram = new GridEquipmentSlots(catalog, Select, unequip);
+            Add(figure); Add(column); Add(Diagram);
+            ShowDiagram(false);
+        }
+
+        internal void ShowDiagram(bool value)
+        {
+            bool showDiagram = compact && value;
+            Diagram.style.display = showDiagram ? DisplayStyle.Flex : DisplayStyle.None;
+            figure.style.display = showDiagram ? DisplayStyle.None : DisplayStyle.Flex;
+            this.Q("equipment-column").style.display = showDiagram ? DisplayStyle.None : StyleKeyword.Null;
+            if (SelectedInstance != null) ApplySelection();
         }
 
         internal void SetCompact(bool value)
         {
             if (compact == value) return;
             compact = value;
+            Diagram.Reset();
             shown = null;
             page = 0;
             items.scrollOffset = Vector2.zero;
@@ -73,7 +86,8 @@ namespace DungeonStory.World.Presentation
                 items[i].style.display = !compact || i / InspectorPageSize == page ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        internal void Refresh(string id, ResidentBodySystem body, IReadOnlyList<EquippedItemView> loadout, ICharacterAppearance source)
+        internal void Refresh(string id, ResidentBodySystem body, IReadOnlyList<EquippedItemView> loadout, ICharacterAppearance source,
+            IReadOnlyDictionary<string, EquipmentDefinition> definitions)
         {
             source.TryRead(id, out var visual);
             long revision = body.AttachmentRevision(id);
@@ -89,23 +103,24 @@ namespace DungeonStory.World.Presentation
             appearanceSource = source; shownAppearance = visual;
             var rig = catalog.RequireRig(body.ReadBodyPlan(id));
             var plan = appearance.GetPlan(id, rig.BodyId, loadout, HasPart, revision, visual);
+            if (compact) Diagram.Show(rig, plan, visual, body, actor, loadout, definitions);
             BuildFigure(rig, plan, loadout);
             BuildList(rig.BodyId, loadout);
             if (SelectedInstance == null || !rows.ContainsKey(SelectedInstance))
-                SelectedInstance = loadout.Count > 0 ? loadout[0].Instance : null;
+                SelectedInstance = Diagram.FirstSlot ?? (loadout.Count > 0 ? loadout[0].Instance : null);
             ApplySelection();
         }
 
         private bool HasPart(string id, string slot) => bodies.TryReadPart(id, slot, out var part) && !part.Missing;
-        internal void Reset() { appearance.Reset(); actor = null; bodies = null; shown = null; appearanceSource = null; }
-        public void Dispose() => appearance.Dispose();
+        internal void Reset() { Diagram.Reset(); appearance.Reset(); actor = null; bodies = null; shown = null; appearanceSource = null; }
+        public void Dispose() { Diagram.Reset(); appearance.Dispose(); }
 
         private void BuildFigure(CharacterRenderRigSO.CompiledRig rig, CharacterDrawPlan plan, IReadOnlyList<EquippedItemView> loadout)
         {
             figure.Clear(); slots.Clear(); links.Clear();
-            int width = compact ? 184 : 280, slotWidth = compact ? 54 : 76;
-            int portraitSize = compact ? 92 : 110;
-            int pitch = compact ? 26 : 28;
+            int width = compact ? 184 : 280, slotWidth = compact ? 62 : 76;
+            const int portraitSize = 110;
+            int pitch = compact ? 32 : 28;
             var origin = new Vector2((width - portraitSize) / 2f, 10);
             figure.style.width = width;
             var portrait = CharacterPortraitView.Create(plan, portraitSize);
@@ -222,6 +237,12 @@ namespace DungeonStory.World.Presentation
             }
         }
 
+        internal void ClearSelection()
+        {
+            SelectedInstance = null;
+            ApplySelection();
+        }
+
         private void Select(string instance)
         {
             if (!rows.ContainsKey(instance)) return;
@@ -242,6 +263,7 @@ namespace DungeonStory.World.Presentation
             }
             Page(SelectedInstance != null && rows.TryGetValue(SelectedInstance, out var selectedRow)
                 ? items.contentContainer.IndexOf(selectedRow.row) / InspectorPageSize : 0);
+            if (compact) Diagram.Select(SelectedInstance);
             foreach (var slot in slots) slot.button.EnableInClassList("equipment-selected", SelectedInstance != null && slot.items.Contains(SelectedInstance));
         }
 

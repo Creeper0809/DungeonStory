@@ -4,6 +4,11 @@ using UnityEngine.UIElements;
 
 namespace DungeonStory.World.Presentation
 {
+    internal interface IHudHint
+    {
+        string ReadHint();
+    }
+
     internal sealed class HudIconBar : IDisposable
     {
         private readonly VisualElement root;
@@ -18,9 +23,6 @@ namespace DungeonStory.World.Presentation
                 HudIcons.Apply(toolbar.Q<Button>(id),"time-"+id,false,23);
             HudIcons.Apply(toolbar.Q<Button>("save"),"save",true,16);
             HudIcons.Apply(toolbar.Q<Button>("load"),"load",true,16);
-            var close=toolbar.Q<Button>("facility-close");
-            close.tooltip="닫기";
-            HudIcons.Apply(close,"close",false,14);
             hint.style.display=DisplayStyle.None;
             root.Add(hint);
             root.RegisterCallback<PointerOverEvent>(OnOver,TrickleDown.TrickleDown);
@@ -39,14 +41,28 @@ namespace DungeonStory.World.Presentation
             for (; target!=null && target!=root; target=target.parent)
             {
                 if (!target.ClassListContains("hud-icon-only") && !target.ClassListContains("hud-hint")) continue;
-                if (string.IsNullOrEmpty(target.tooltip)) break;
+                var message = target is IHudHint dynamicHint ? dynamicHint.ReadHint() : target.tooltip;
+                if (string.IsNullOrEmpty(message)) break;
                 current=target;
                 var rect=root.WorldToLocal(target.worldBound);
-                hint.text=target.tooltip;
+                hint.text=message;
                 hint.style.display=DisplayStyle.Flex;
                 hint.BringToFront();
                 for (var group=target.parent; group!=null && group!=root; group=group.parent)
                 {
+                    if (group.ClassListContains("hud-hint-right"))
+                    {
+                        var edge = root.WorldToLocal(group.worldBound).xMax + 18f;
+                        if (edge + hint.resolvedStyle.maxWidth.value <= root.layout.width)
+                        {
+                            hint.style.right = StyleKeyword.Auto;
+                            hint.style.left = edge;
+                            bool below = rect.center.y < root.layout.height * .5f;
+                            hint.style.top = below ? new StyleLength(rect.yMin) : StyleKeyword.Auto;
+                            hint.style.bottom = below ? StyleKeyword.Auto : new StyleLength(root.layout.height - rect.yMax);
+                            return;
+                        }
+                    }
                     if (!group.ClassListContains("hud-hint-above")) continue;
                     var bounds=root.WorldToLocal(group.worldBound);
                     if (bounds.yMin>=45f)

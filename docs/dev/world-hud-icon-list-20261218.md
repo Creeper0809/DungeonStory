@@ -1,6 +1,6 @@
 # 데모 UI 화면 모음
 
-2026-12-19 갱신 · [화면 스타일](#화면-스타일) · [배치 확인](#배치-확인)
+2026-12-21 갱신 · [화면 스타일](#화면-스타일) · [배치 확인](#배치-확인)
 
 [플레이 화면](#플레이-화면) · [명령](#명령) · [시간 조작](#시간-조작) · [재고](#재고와-즐겨찾기) · [필터](#대상-필터) · [다중 선택](#다중-선택) · [미리보기](#드래그-미리보기) · [업무·건설](#업무와-건설) · [장비·교역](#장비와-교역-게임-메뉴)
 
@@ -114,7 +114,7 @@
 
 ![건물과 주민을 함께 선택한 모습](demo-ui-20261218/multi-building.png)
 
-여덟 줄이 넘으면 인스펙터 안에서 스크롤한다. 새로 선택하면 맨 위부터 보인다.
+다중 선택 인스펙터는 목록에 맞춰 최대 여덟 줄까지 늘어난다. 아홉 줄부터는 목록 안에서 스크롤한다. 새로 선택하면 맨 위부터 보인다.
 
 ![넓은 범위를 선택한 인스펙터](demo-ui-20261218/multi-list.png)
 
@@ -152,11 +152,58 @@
 
 ### 시설 인스펙터
 
-시설에 따라 재고·생산·판매 탭이 인스펙터 왼쪽 위에 나란히 놓인다. 탭을 누르면 상세 정보가 위로 펼쳐진다. 같은 탭을 다시 누르거나 Esc로 접는다. 탭을 바꿔도 기본 정보와 오른쪽 행동 버튼은 같은 자리에 남는다.
+맨 위에는 시설 이름만 표시한다. 시설 상태와 수치는 이름 아래에 한 줄씩 놓는다. 하단 메뉴 바로 위에서 내용에 맞춰 높이가 달라지고, 긴 내용은 본문에서 스크롤한다. 건설 현장과 문도 같은 형식을 쓴다. 한 칸에 선택할 대상이 여럿이면 오른쪽 행동 패널에 **대상 전환**이 나타난다.
+
+시설 이름 오른쪽의 **i**를 누르면 화면 중앙에 상세 정보가 열린다. 왼쪽에서 수치를 고르면 오른쪽에서 계산 근거를 볼 수 있다. 석재절단기의 최대 내구도 210에는 생산시설 기본값 70, 목재 6개의 기여분 60, 돌 4개의 기여분 80이 들어간다. [건설 작업량](demo-ui-20261218/inspector-site-work.png)에는 단계별 재질 배율이, [생산](demo-ui-20261218/inspector-stone-recipe.png)에는 한 번에 필요한 작업량과 재료가 표시된다. **개요**를 누르면 시설 그림과 현재 상태가 나온다. [더블 침대](demo-ui-20261218/inspector-bed-detail.png)에서는 누가 쓰는지, [던전석](demo-ui-20261218/inspector-core-detail.png)에서는 단계와 체력, 재고를 확인할 수 있다. [건설 현장](demo-ui-20261218/inspector-site-detail.png)에서도 필요한 자재와 남은 운반 내역을 볼 수 있다.
+
+![석재절단기 내구도 계산](demo-ui-20261218/inspector-facility-stats.png)
+
+[석재절단기 개요](demo-ui-20261218/inspector-facility-detail.png) · [가공기 전력 배분](demo-ui-20261218/inspector-power-stats.png)
+
+주민과 시설 모두 상세 정보를 보는 동안 시간이 멈춘다. **닫기**를 누르거나 Esc, 우클릭, 창 바깥 클릭으로 닫으면 열어 둔 탭과 이전 배속이 유지된다.
+
+**잠자리 배정**
+
+침대 이름과 재질, 내구도 아래에 배정된 주민 이름이 **산들, 지후 사용 중**처럼 표시된다. 주민이 깨어 있거나 외출해도 이름은 유지된다. [빈 침대](demo-ui-20261218/inspector-bed-empty.png)에는 **주인 없음**이 표시된다.
+
+![두 명이 사용하는 더블 침대](demo-ui-20261218/inspector-bed-overview.png)
+
+인스펙터 위의 **배정** 탭에서 자리 수를 확인하고, 주민을 고른 뒤 **배정**을 누른다. 다른 침대를 쓰고 있는 주민은 이름 옆에 현재 침대와 위치가 뜬다. 더블 침대에 자리가 남으면 다른 침대를 배정받지 않은 연인이나 배우자도 함께 배정된다. 이름 옆 **해제**는 해당 주민의 자리만 비운다. 자리가 가득 차면 배정된 주민 명단만 보인다.
+
+![더블 침대에 한 명을 배정한 화면](demo-ui-20261218/inspector-bed-assignment.png)
+
+**주민이 꾸미는 침대**
+
+침대에는 **배정**과 **수리** 탭만 있다. 작은 목각 인형이나 탁상 꽃병을 마련해 두면 주민이 마음에 드는 물건 하나를 골라 자기 자리에 둔다. 마음에 드는 소품이 없으면 비워 둔다.
+
+[두 주민이 함께 꾸민 침대](demo-ui-20261218/inspector-bed-decorated.png)에서 소담을 [옆 침대로 옮긴 모습](demo-ui-20261218/inspector-bed-moved.png)이다. 지후의 인형은 그대로 있고 소담의 꽃병만 옮겨졌다. [소담의 기록](demo-ui-20261218/inspector-bed-journal.png)에서 설치 내역을 확인할 수 있다.
+
+**시설별 설정**
+
+선택한 시설에 맞는 탭이 인스펙터 위에 나타난다. 탭을 누르면 설정이 위로 펼쳐진다. 같은 탭을 다시 누르거나 Esc 또는 우클릭으로 접는다. 한 번 더 Esc를 누르거나 우클릭하면 기본창도 닫힌다. 탭을 바꿔도 기본 정보와 오른쪽 행동 버튼은 같은 자리에 남는다.
+
+| 시설 | 탭 | 설정 |
+|---|---|---|
+| 창고와 던전석 등 | 재고 | 보관 품목과 수량 확인 |
+| 침대 | 배정, 수리 | 잠자리 배정과 해제, 자동 수리와 우선순위 설정 |
+| 작업대와 가공기 등 | 생산 | 생산 주문과 취소 |
+| 진열대와 계산대 등 | 판매 | 판매와 영업 설정 |
+| [재배대](demo-ui-20261218/inspector-cultivation.png) | 재배 | 재배 칸과 작물, 반복 파종 |
+| [냉방기](demo-ui-20261218/inspector-cooling.png) | 냉방 | 목표 온도 |
+| [배수 펌프](demo-ui-20261218/inspector-drainage.png) | 배수 | 가동·정지 수위 |
+| [장식을 달 수 있는 가구](demo-ui-20261218/inspector-furnishing.png) | 장식 | 공용 장식 설치와 해제 |
+| [함정](demo-ui-20261218/inspector-trap.png) | 함정 | 장착물과 발동 조건, 무장 |
+| 분류기와 배출기 | 물류 | [품목](demo-ui-20261218/inspector-logistics-belt.png)·[유체](demo-ui-20261218/inspector-logistics-pipe.png) 분류, [배출량과 목적지](demo-ui-20261218/inspector-logistics-dispatch.png) |
+| [문](demo-ui-20261218/inspector-door-access.png) | 출입 | 통행 권한과 허용 주민 |
+| 내구도가 있는 시설 | 수리 | 자동 수리와 작업 우선순위 |
 
 **내구도와 수리**
 
-일반 시설은 이름 아래에 현재 내구도와 최대치를 표시한다. 손상된 가공기를 선택하고 철거 옆 수리 버튼을 누르면 주민에게 수리 작업을 맡길 수 있다. 수리 설정을 펼치면 자동 수리와 건설 업무 내 우선순위를 정할 수 있다. [수리 요청 화면](demo-ui-20261218/inspector-processor-repair.png)에서 작업을 취소해도 손상은 남는다.
+**내구도**에는 현재 값과 최대치가 보인다. **수리** 탭에서 자동 수리 여부와 건설 업무 내 우선순위를 정하고 **적용**을 누른다. 자동 수리를 켜면 체크칸과 글자가 금색으로 바뀐다.
+
+![더블 침대의 자동 수리와 우선순위](demo-ui-20261218/inspector-repair-tab.png)
+
+손상된 시설은 오른쪽 행동 패널의 **수리** 버튼으로 바로 작업을 요청할 수 있다. [수리 요청 화면](demo-ui-20261218/inspector-processor-repair.png)에서 작업을 취소해도 손상은 남는다.
 
 ![가공기 내구도와 수리 버튼](demo-ui-20261218/inspector-processor-damaged.png)
 
@@ -174,7 +221,7 @@
 
 **전력과 유체**
 
-[가공기](demo-ui-20261218/inspector-processor-fluid.png)는 필요 전력과 공급률, 저장량을 기본 정보에 표시한다. [생산 탭을 펼쳐도](demo-ui-20261218/inspector-processor-production.png) 이 수치를 계속 볼 수 있다. 구역등과 식수통은 탭 없이 상태를 바로 보여준다.
+[가공기](demo-ui-20261218/inspector-processor-fluid.png)는 필요 전력과 공급률, 저장량을 기본 정보에 표시한다. [생산 탭을 펼쳐도](demo-ui-20261218/inspector-processor-production.png) 이 수치를 계속 볼 수 있다. [그림이 없는 가공기의 상세 정보](demo-ui-20261218/inspector-processor-detail.png)에는 전력 공급 여부와 저장량 등이 두 열로 표시된다. 구역등의 전력 공급률과 식수통의 저장량도 기본 정보에서 확인할 수 있다.
 
 ![구역등 전력](demo-ui-20261218/inspector-power.png)
 
@@ -188,17 +235,61 @@
 
 ### 주민 인스펙터
 
-주민을 선택하면 이름 아래에 현재 행동, 나이, 종족, 소속이 한 줄씩 표시된다. 이름 오른쪽의 **i**를 누르면 성별과 성장 단계, 휴대 무게, 소지품을 확인할 수 있다. **정보** 탭에서는 특성과 해당 주민의 출신 정보를 볼 수 있다.
+주민을 선택하면 이름 아래 첫 줄에 소속, 성별, 나이가 나오고 둘째 줄에는 현재 행동이 표시된다. 이름 오른쪽의 **i**를 누르면 **신체 능력**이 먼저 열린다. 배경 이야기는 정보 탭, 휴대품은 장비 탭에서 볼 수 있다.
 
 ![주민 정보와 징집 명령](demo-ui-20261218/inspector-resident.png)
 
 현재 행동은 작업 대상과 진행 단계에 따라 바뀐다. 나무를 지정하면 한 주민이 [벌목하러 이동하는 모습](demo-ui-20261218/inspector-resident-moving.png)과 [나무 앞에서 벌목하는 모습](demo-ui-20261218/inspector-resident-logging.png)을 같은 창에서 확인할 수 있다.
 
-![주민 상세 정보](demo-ui-20261218/inspector-profile.png)
+**주민 능력치**
 
-상세창과 여섯 탭은 기본창 위에 한 번에 하나씩 열린다. 내용에 맞춰 위로 펼쳐지며 탭을 바꿔도 기본 정보와 징집 버튼은 제자리에 남는다. 열린 탭이나 **i**를 다시 누르거나 우클릭하면 상세창이 접힌다. Esc를 누르면 상세창부터 접히고 한 번 더 누르면 기본창이 닫힌다.
+신체 능력에서 기동 수행, 정밀 수행, 회복 기반, 상황 파악, 지속 수행을 확인할 수 있다. 각 항목을 누르면 신체 기능별 반영 비율과 현재값이 나온다.
+
+![주민 상세정보의 첫 탭](demo-ui-20261218/inspector-profile.png)
+
+작업 속도 탭에서 건설 속도를 선택하면 오른쪽에 기본값과 신체 능력, 숙련도, 적용 중인 특성과 적성 배율이 나온다. 건설에는 건설 숙련도 80%와 작업 숙련도 20%가 반영된다. 숙련도에 마우스를 올리면 배율을 정한 경험치를 볼 수 있다.
+
+![주민의 건설 속도와 반영 비율](demo-ui-20261218/inspector-resident-stats.png)
+
+신체 능력 옆 삼각형을 누르면 부위별 기여도와 필요한 최소치가 펼쳐진다. 왼손이 정밀 조작에서 차지하는 비중이 50%이고 부상으로 기능이 40%만 남았다면, 왼손의 기여도는 20%다. [왼손 손상](demo-ui-20261218/inspector-stats-injury.png)과 [양손을 쓸 수 없는 경우](demo-ui-20261218/inspector-stats-blocked.png)는 검증용 월드에서 같은 주민을 대상으로 촬영했다.
+
+[일반 제작 속도](demo-ui-20261218/inspector-stat-craft.png)에는 제작 숙련도와 [장비의 부담 및 열 영향](demo-ui-20261218/inspector-stat-equipped-craft.png)을 반영한다. 현장에서 생산을 시작하면 제작 중인 품목과 해당 제작법의 속도가 먼저 나온다. [복합 제작 속도](demo-ui-20261218/inspector-stat-compound.png)는 작업에 지정된 보조 기술을 함께 쓰며, 대기 중에는 학문을 보조로 계산한다.
+
+[경비 속도](demo-ui-20261218/inspector-stat-guard.png)는 현재 사용 중인 무기의 공격 방식으로 근접·원거리 기술을 고른다. 사냥 중에는 실제 도구를 기준으로 삼는다. [빌린 단궁](demo-ui-20261218/inspector-stat-borrowed-bow.png)과 [줄작살](demo-ui-20261218/inspector-stat-harpoon.png)은 둘 다 원거리 전투 숙련도 100%를 쓴다. 대기 중에는 착용 무기를 참고한다. 무기가 없으면 경비는 맨손, 사냥은 원거리 기준으로 표시한다.
+
+[도축 속도](demo-ui-20261218/inspector-stat-butcher.png)는 요리 80%와 의학 20%를 반영한다. [사체를 손질하는 주민](demo-ui-20261218/hunt-butcher.png)에게는 대상 이름과 도축 중이라는 행동이 표시된다.
+
+가동은 주 기술과 보조 기술을 선택해 비교할 수 있다. 전투의 명중 및 회피, 사고 위험 등에서 ×로 표시한 값은 확률에 영향을 주는 배율이다.
+
+[전투 능력](demo-ui-20261218/inspector-combat-stats.png) · [맨손 경비](demo-ui-20261218/inspector-stat-unarmed.png)
+
+여섯 탭은 기본창 위에 하나씩 펼쳐진다. 탭을 바꿔도 기본 정보와 징집 버튼은 제자리에 남는다. 열린 탭을 다시 누르거나 우클릭하면 탭이 접힌다. [욕구 탭](demo-ui-20261218/inspector-needs.png)에서 **i**를 누른 뒤 Esc를 누르면 욕구 탭으로 돌아온다.
 
 [정보](demo-ui-20261218/inspector-info.png) · [욕구](demo-ui-20261218/inspector-needs.png) · [건강](demo-ui-20261218/inspector-health.png) · [장비](demo-ui-20261218/inspector-equipment.png) · [관계](demo-ui-20261218/inspector-social.png) · [기록](demo-ui-20261218/inspector-journal.png)
+
+**정보** 탭 왼쪽에는 배경 이야기와 성격, 특성, 작업 적성이 나온다. 성격과 특성, 적성은 각각 작은 패널로 구분했다. 마우스를 올린 항목의 설명만 뜬다.
+
+![주민 정보 탭](demo-ui-20261218/inspector-info.png)
+
+[시작 명단](demo-ui-20261218/04-crew-match.png)에서 고른 노을, [태오](demo-ui-20261218/inspector-info-second.png), [다온](demo-ui-20261218/inspector-info-third.png)은 게임에 입장해도 이름과 배경, 성격, 특성, 작업 적성, 기술 레벨이 그대로다.
+
+**작업 적성**은 기존 기술 9개 중에서 배경과 성격에 따라 1~3개가 정해진다. 첫 적성은 배경과 관련된 기술 중에서, 나머지는 전체 기술 중에서 뽑는다. 성격은 각 기술이 뽑힐 확률에 영향을 준다. 한 번 얻은 적성은 저장 후에도 유지된다.
+
+적성에 맞는 일을 하면 작업 속도 또는 공격 속도가 최대 10% 오르고, 경험치는 최대 25% 더 얻는다. 일하는 동안 피로가 쌓이는 속도는 최대 10% 줄고 기분은 최대 5점 오른다. 두 기술이 함께 쓰이면 각각의 기여도에 따라 보너스를 계산한다. 수확은 요리 80%, 작업 20%라서 요리 적성만 있으면 속도가 8%, 작업 적성만 있으면 2%, 둘 다 있으면 10% 오른다. 경험치는 기존처럼 주 기술에 쌓인다.
+
+[작업 적성 툴팁](demo-ui-20261218/inspector-info-work.png) · [수다스러움의 강도](demo-ui-20261218/inspector-info-temperament.png) · [여러 적성 중 하나에 마우스를 올린 화면](demo-ui-20261218/inspector-info-aptitudes.png)
+
+오른쪽에는 기술별 레벨과 막대가 보인다. 기술에 마우스를 올리면 영향을 받는 일과 적성 여부, 현재 레벨과 최고 레벨, 누적 경험치, 다음 레벨까지 남은 경험치가 나온다.
+
+[요리와 다음 레벨](demo-ui-20261218/inspector-info-skill.png) · [작업 기술의 효과](demo-ui-20261218/inspector-info-fieldwork.png)
+
+**성격**에는 성향의 강도와 함께 적용되는 효과가 나온다. 예를 들어 하린의 ‘낙관적’에 마우스를 올리면 성향 강도 50%와 기본 기분 +8점을 볼 수 있다. ‘낙천가’는 특성 목록에 다시 표시하지 않는다.
+
+![성격 툴팁과 별도 특성 목록](demo-ui-20261218/inspector-info-personality.png)
+
+테스트에서는 하린에게 특성 8개를 부여했다. 성격에 해당하는 5개를 위에 표시하고 **특성**에는 추위에 익숙한 운반꾼, 밤의 장인, 건축 명인만 남겼다. 도윤의 후천 특성에는 각성 당시의 대사와 효과가 함께 나온다.
+
+[하린의 특성 목록](demo-ui-20261218/inspector-info-traits.png) · [특성별 효과](demo-ui-20261218/inspector-info-trait-effects.png) · [특성 추가 후 적성](demo-ui-20261218/inspector-info-trait-work.png) · [성격 5개와 특성 3개](demo-ui-20261218/inspector-info-dense.png) · [도윤의 후천 특성](demo-ui-20261218/inspector-info-acquired.png)
 
 **욕구** 탭 왼쪽에는 각 욕구의 충족률이, 오른쪽에는 현재 기분과 사유별 점수가 표시된다. 초록색은 기분을 올리는 점수, 붉은색은 기분을 낮추는 점수다. 새 게임에서는 욕구와 기분 내역이 스크롤 없이 한눈에 보인다.
 
@@ -210,11 +301,83 @@
 
 ![주민 건강 탭](demo-ui-20261218/inspector-health.png)
 
-**장비** 탭에는 착용 부위와 장비 목록이 나란히 나온다. 한 페이지에 장비 다섯 개가 표시된다. 부위를 누르면 그 장비가 있는 페이지가 열린다. [염색](demo-ui-20261218/inspector-equipment-end.png)을 누르면 목록 자리에 색상표가 나온다.
+수인의 귀는 머리 위에, [인간의 귀](demo-ui-20261218/inspector-human-health.png)는 머리 양옆에 표시된다. **장기**를 누르면 건강한 내부 장기도 선택할 수 있다. 닫으면 다친 부위와 질환이 있는 부위가 남는다.
+
+[여성 수인의 자궁](demo-ui-20261218/inspector-female-organs.png) · [남성 수인의 고환](demo-ui-20261218/inspector-male-organs.png)
+
+자궁과 고환은 각각 한 부위로 표시한다. 게임에서 나이와 피임 등 기존 조건을 만족하면 기본 임신 확률에 두 부위의 기능 비율을 곱한다. 예를 들어 기본 확률이 30%이고 한 부위의 기능이 절반이면 15%, 두 부위가 모두 절반이면 7.5%다.
+
+임신 중에는 자궁의 손상 정도와 지속 시간에 따라 태아 건강이 감소한다. 자궁을 치료하면 해당 손상에 따른 감소가 멈춘다. 배우자의 부상은 진행 중인 임신에 영향을 주지 않는다. 자궁이 소실되거나 자궁 체력 또는 태아 건강이 0이 되면 유산한다. 유산한 주민의 기분에는 **유산 후 슬픔**이 표시된다.
+
+유산 당시 공식 연인이나 배우자도 슬픔을 느낀다. 친밀도가 높을수록 기분이 더 많이 내려가며, 기본 설정에서는 친밀도 12부터 감소량이 최대가 된다. 세 효과 모두 게임 내 하루 동안 지속된다. 관계가 바뀌거나 저장을 불러와도 이미 받은 효과의 강도는 유지된다.
+
+| 기분 항목 | 친밀도 0 | 친밀도 6 | 친밀도 12 이상 |
+|---|---:|---:|---:|
+| 유산 후 슬픔 | −12 | −12 | −12 |
+| 연인의 유산 | −2 | −4 | −6 |
+| 배우자의 유산 | −4 | −7 | −10 |
+
+**관계 탭에서 보는 임신 소식**
+
+임신한 주민의 관계 탭에서 각 행에 마우스를 올리면 상대가 임신과 친부에 대해 어디까지 아는지 볼 수 있다. 플레이어는 임신 단계에 마우스를 올려 실제 친부를 확인할 수 있다. 이때 주민이 아는 내용은 바뀌지 않는다.
+
+주민은 대화로 임신 소식을 듣거나 임신 후기에 직접 보고 알아챈다. 같은 침대에서 함께 잔 시점이 임신 시기와 겹치면 상대를 의심한다. 추측한 이름이 실제 친부와 다를 수도 있다. 해당 주민의 행에서 목격 여부와 소식의 출처, 당사자의 인정 여부를 확인할 수 있다.
+
+[친부에 관한 대화](../game-design/world-resident-rumors.md#가족의-비밀과-친부-소문)는 주변에 들을 사람이 없을 때 성격과 관계에 따라 시작한다. 당사자에게 친부 이름을 직접 들은 주민만 확신한다. 이야기의 출처가 같으면 반복해 들어도 근거가 늘지 않는다. 출산하거나 유산하면 해당 소문은 더 퍼지지 않는다.
+
+아래 세 장은 관계 탭 개편 전에 촬영한 예시다. 하린과 태훈이 첫 대화를 마친 직후다. 남편 태훈은 임신 소식을 듣고 자기 아이라고 믿는다. 실제 친부 지후는 아직 소식을 듣지 못했다.
+
+![임신 소식을 들은 배우자 태훈](demo-ui-20261218/inspector-kin-spouse.png)
+![아직 임신 사실을 모르는 친부 지후](demo-ui-20261218/inspector-kin-father.png)
+
+같은 상황에서 태훈이 하린과 지후가 함께 잔 모습을 본 기록을 추가했다. 임신 소식을 듣자 태훈은 두 시점이 겹친다고 판단해 지후를 의심했다.
+
+![목격 시점과 임신 시기를 비교해 지후를 의심하는 태훈](demo-ui-20261218/inspector-kin-witness.png)
+
+배우자와 친부가 다를 때의 유산 반응은 다음과 같다. 수치는 플레이 테스트용이다.
+
+| 주민 | 알고 있던 내용 | 반응 |
+|---|---|---|
+| 배우자 | 친부를 의심할 단서가 없음 | 기존 슬픔 |
+| 배우자 | 외도를 목격했거나 다른 사람에게 친부 소문을 들음 | 기존 슬픔과 의심 |
+| 배우자 | 당사자에게 다른 사람이 친부라고 들음 | 기존 슬픔의 절반과 분노 |
+| 친부 | 임신 소식만 들었거나 아무것도 모름 | 별도 효과 없음 |
+| 자신이 친부일 수 있다고 생각하는 주민 | 추측이나 전언이 있음 | 친밀도에 따른 슬픔의 절반 |
+| 친부 | 당사자에게 자신이 친부라고 들음 | 친밀도에 따라 −4~−10 |
+
+배우자와 친부가 같으면 배우자의 슬픔만 한 번 적용된다. 출산 후 혈연 판정에는 실제 부모를 사용한다. 가족으로서 아이를 보호할 때는 친부가 알고 있는 내용과 같은 가구에 사는지도 반영한다.
+
+**장비** 탭 왼쪽에는 주민의 신체에 맞는 장비 칸이 생긴다. 수인은 꼬리에 보호구를 착용할 수 있다. 인간이나 꼬리를 잃은 수인에게는 빈 꼬리 칸이 생기지 않는다. 빈칸에는 장착할 수 있는 물건의 그림이 흐리게 표시된다. 오른쪽에는 주민의 착용 모습과 총무게, 보온 수치가 나온다. 장비를 누르면 이름과 내구도를 볼 수 있다. 방호 수치는 선택한 장비가 덮는 부위에 적용된다.
+
+**소지품**에는 착용 중인 장비를 제외하고 한 쪽에 세 줄씩 표시한다. 장비를 벗어도 들고 있는 동안은 무게가 그대로다. 소지품에 있는 장비를 누르면 해당 장비를 선택한 상태로 착용·교체 화면이 열린다.
+
+빈 장비 칸을 누르면 해당 부위나 의복 층에 맞는 후보가 뜬다. 이미 착용한 장비를 누르면 교체하거나 벗을 수 있다. 장비 정책은 하단 **장비** 메뉴에서 연다. 염색은 **건설 → 생산 → 염색대**를 설치한 뒤 시설의 **염색** 탭에서 주민과 부위, 색상을 고른다.
+
+[슬롯에서 착용하기](demo-ui-20261218/inspector-equipment-fit.png) · [염색대](demo-ui-20261218/inspector-dye.png)
 
 ![주민 장비 탭](demo-ui-20261218/inspector-equipment.png)
 
-**관계** 탭에서 잠자리를 배정하고 다른 주민과의 관계를 조회할 수 있다. 침대에 소품을 둘 자리가 여러 곳이면 화살표로 자리를 바꾼다.
+**왼쪽 귀와 오른쪽 귀**에는 귀 보호구나 귀걸이를 하나씩 착용한다. 귀 보호구는 착용한 쪽만 보호한다. 대장장이 작업대에서 보호구와 귀걸이는 개당 철괴 1개, 인공 귀는 철괴 2개로 만든다. 아래는 확인용 장비를 지급한 뒤 게임에서 촬영한 화면이다.
+
+![왼쪽 귀에는 보호구, 오른쪽 귀에는 귀걸이를 착용한 수인](demo-ui-20261218/inspector-ears.png)
+
+건강 탭에서 귀를 누르면 해당 부위의 체력과 전체 청각을 볼 수 있다. 머리와 뇌가 건강하고 다른 질환이 없을 때 양쪽 귀는 청각의 절반씩을 담당한다. 한쪽 귀를 잃으면 청각이 50%로 떨어진다. 그 자리에 인공 귀를 이식하면 92.5%까지 회복된다.
+
+[왼쪽 귀 체력 4/8, 청각 75%](demo-ui-20261218/inspector-ear-health.png) · [오른쪽 귀를 잃은 주민의 장비 칸](demo-ui-20261218/inspector-ear-missing.png)
+
+**꼬리 보호구**는 대장장이 작업대에서 철괴 2개로 만든다. 흉갑과 함께 착용할 수 있고 꼬리에 받는 피해를 줄인다. 아래 화면은 데모에서 검증용 주민에게 두 장비를 지급한 뒤 촬영했다.
+
+[건강 탭에서 꼬리 선택](demo-ui-20261218/inspector-tail-health.png)
+
+![흉갑과 꼬리 보호구를 함께 착용한 수인](demo-ui-20261218/inspector-tail-guard.png)
+
+**관계** 탭은 배우자나 연인, 가족을 먼저 보여준다. **나 → 상대**는 선택한 주민이 상대에게 느끼는 친밀도이고, **상대 → 나**는 상대가 느끼는 친밀도다. 행에 마우스를 올리면 양쪽의 최근 변화 이유와 관련된 동침 기록, 임신 소식, 소문을 볼 수 있다. 행을 누르면 그 주민의 관계 탭으로 넘어간다.
+
+함께 놀면 둘 다 친밀도가 오른다. 위로받은 주민과 접대받은 손님은 상대를 더 좋아하게 된다. 추파를 거절당한 사람이나 배우자의 외도를 목격한 사람은 상대를 덜 좋아하게 된다. 교제와 결혼은 양쪽이 모두 친밀도 기준에 도달해야 진행된다. 예전 저장에 점수가 하나만 있으면 그 값을 두 사람에게 각각 적용한다.
+
+![친밀도 차이를 확인하기 위해 두 방향의 점수를 다르게 설정한 게임 화면](demo-ui-20261218/inspector-social.png)
+
+[관계 행에 마우스를 올린 화면](demo-ui-20261218/inspector-social-hover.png)
 
 **기록** 탭은 최근 기록과 소문을 나란히 보여준다. 내용이 길어지면 각 열에서 따로 페이지를 넘길 수 있다.
 
@@ -222,7 +385,7 @@
 
 ### 자원 인스펙터
 
-자원, 주민, 시설을 하나씩 고르거나 여러 대상을 드래그해도 기본 인스펙터 크기와 위치는 같다. 오른쪽 위에는 주민을 선택하면 **i**, 자원이나 시설을 선택하면 닫기 버튼이 뜬다. 물고기를 선택하고 오른쪽의 활 모양 **사냥**을 누르면 같은 자리에 **사냥 취소**가 뜬다.
+기본 인스펙터는 대상이 바뀌어도 너비와 하단 위치가 같다. 자원, 시설, 다중 선택은 내용에 맞춰 위로 늘어난다. 주민은 두 줄 요약을 유지한다. 주민이나 시설 하나를 선택하면 제목 오른쪽에 상세 정보를 여는 **i**가 나타난다. 자원과 다중 선택에는 표시하지 않는다. 시설과 자원, 다중 선택은 Esc나 우클릭으로 닫는다. 상세 탭이 열려 있으면 먼저 탭을 접는다. 주민을 선택한 상태에서 월드를 우클릭하면 명령 메뉴가 열린다. 물고기를 선택하고 오른쪽의 활 모양 **사냥**을 누르면 같은 자리에 **사냥 취소**가 뜬다.
 
 **채집**
 
@@ -252,9 +415,19 @@
 
 ### 업무와 건설
 
-하단의 **업무**에서 시간표를, **건설**에서 시설 목록을 연다.
+하단 **업무**를 누르면 탭 바로 위에 주민 수에 맞춰 표가 펼쳐진다. 표를 열어 둔 채로 카메라를 움직이고 배속을 바꿀 수 있다. 주민이 많으면 표 안에서 스크롤한다. **업무**를 다시 누르거나 Esc, 우클릭으로 닫는다.
+
+**우선순위**에서 칸을 누르면 순위가 바뀐다. 1순위가 가장 높고 ‘—’는 그 업무를 맡지 않는다는 뜻이다. 사냥과 도축을 나눠 맡기려면 사냥꾼의 도축과 도축 담당자의 사냥을 각각 ‘—’로 바꾼다.
+
+![업무표에서 사냥과 도축을 나눠 배정한 화면](demo-ui-20261218/hunt-work-board.png)
+
+주민 왼쪽의 체크 칸을 누르면 표 위에 일괄 변경 도구가 나타난다. 주민을 검색한 뒤 맨 위 체크 칸을 누르면 검색 결과만 선택한다.
+
+![운반 우선순위를 한꺼번에 변경하는 화면](demo-ui-20261218/hud-work-bulk.png)
 
 **시간표**
+
+드롭다운에서 일과를 고른 뒤 시간 칸을 누른다. 여러 주민을 선택하면 시작 시각과 적용 시간을 함께 지정할 수 있다.
 
 ![업무·건설 화면 – 시간표](demo-ui-20261218/hud-schedule.png)
 
@@ -418,7 +591,29 @@ M으로 연다. 지도를 끌어 살펴보고 목적지를 클릭해 카메라�
 
 **주민 구성 · 수인 3명**
 
-![새 게임 화면 – 주민 구성](demo-ui-20261218/04-crew.png)
+이름 아래의 [경험치 획득률](demo-ui-20261218/04-crew-learning.png)은 현재 나이에 따라 새로 얻는 기술 경험치의 비율이다. 기본 경험치가 100이면 18세는 130, 35세는 100, 65세 이상은 70을 받는다. 적성 보너스는 별도로 적용한다. **건강** 행에는 질환과 보철이 함께 나온다. 부위가 있으면 왼팔이나 오른쪽 눈처럼 위치도 표시한다. 상태가 하나도 없으면 [양호](demo-ui-20261218/04-crew-healthy.png)로 나온다. 아래 표에서 세 명의 기술 레벨을 비교할 수 있다.
+
+![시작 주민의 정보와 기술 레벨 비교](demo-ui-20261218/04-crew.png)
+
+시작 주민의 이름은 72개 중 중복 없이 뽑는다. 배경은 18가지다. [첫 자리만 다시 뽑으면](demo-ui-20261218/04-crew-rerolled.png) 그 자리의 이름과 배경이 바뀐다. [한 명을 고정하고 다시 뽑으면](demo-ui-20261218/04-crew-locked.png) 나머지 두 자리만 바뀐다.
+
+다시 뽑기 옆의 **조건**에서 나이, 성별, 배경과 제외할 건강 상태를 고른다. [기술별 레벨 범위](demo-ui-20261218/04-crew-skill-conditions.png)를 지정하고 작업 적성, 성격, [특성](demo-ui-20261218/04-crew-trait-conditions.png)을 필수 또는 제외로 표시할 수 있다. 자주 쓰는 조합은 프리셋으로 저장한다.
+
+![조건 편집](demo-ui-20261218/04-crew-conditions.png)
+
+[질환·보철 허용을 끄면](demo-ui-20261218/04-crew-no-conditions.png) 건강이 양호한 주민만 뽑는다. 켜 둔 상태에서 허리 통증만 제외하면 [만성 피로와 왼팔 골절 후유증이 있는 주민](demo-ui-20261218/04-crew-excluded-back.png)도 뽑을 수 있다.
+
+![시력 저하, 허리 통증, 왼손 의수가 함께 나온 세나](demo-ui-20261218/04-crew-multiple.png)
+
+[세나의 건강 탭](demo-ui-20261218/04-crew-multiple-ingame.png)은 시력 저하를 양쪽 눈에, 허리 통증을 몸통에 표시한다. 왼손에는 작업용 의수가 보인다. [한쪽 눈이 실명한 주민](demo-ui-20261218/04-crew-blind.png)은 [해당 눈만 강조된다](demo-ui-20261218/04-crew-blind-ingame.png).
+
+[나래의 건강 탭](demo-ui-20261218/04-crew-health.png)에서 만성 피로는 전신, 심장 질환은 심장에 표시된다. 신체 모형에서 눈이나 장기를 누르면 오른쪽 목록에서 해당 부위를 선택할 수 있다.
+
+[전장 의무병을 지정한 예](demo-ui-20261218/04-crew-match.png)처럼 조건을 만족하는 배경이 하나뿐이면 같은 배경을 다시 뽑을 수 있다. 조건을 초기화하면 일반 추첨으로 돌아간다.
+
+배경에 마우스를 올리면 [이야기와 첫 적성 후보](demo-ui-20261218/04-crew-personality.png)가 나온다. 예를 들어 전장 의무병은 의학과 근접 전투 중 하나를 먼저 받는다. 적성이 있는 기술은 최소 5레벨로 시작한다. [작업 적성의 효과](demo-ui-20261218/04-crew-aptitude.png)와 [기술별 경험치](demo-ui-20261218/04-crew-skill.png)도 해당 항목에서 확인할 수 있다.
+
+처음 뽑을 때 성격은 서로 다른 축에서 1~2개를 받는다. 일반 특성의 목표 개수는 1개 50%, 2개 35%, 3개 15%로 정한다.
 
 **정착 직후**
 
@@ -530,7 +725,7 @@ M으로 연다. 지도를 끌어 살펴보고 목적지를 클릭해 카메라�
 |---|---|
 | [명령창](demo-ui-20261218/hud-orders.png) | 표시된 버튼과 그룹 간격에 맞춰 창 너비가 바뀐다. 배속 패널 앞에 남은 공간이 부족할 때만 다음 줄로 넘어간다. HD·FHD·QHD에서 기본 명령 10개는 한 줄에 표시된다. |
 | [시간 조작](#시간-조작) | 패널 안쪽 여백은 8픽셀, 줄과 버튼 사이는 4픽셀이다. HD·FHD·QHD에서 하단 메뉴와 오른쪽 끝이 맞고 연구창과 겹치지 않는다. |
-| [주민](demo-ui-20261218/inspector-equipment.png) · [시설](demo-ui-20261218/inspector-production.png) | 기본창 너비는 360픽셀, 탭 영역과 상세창 너비는 362픽셀이다. |
+| [주민](demo-ui-20261218/inspector-equipment.png) · [시설](demo-ui-20261218/inspector-production.png) | 기본창 너비는 360픽셀, 탭 너비는 362픽셀이다. 기본창 높이는 주민 112픽셀이고 시설은 최대 232픽셀이다. [상세 정보](demo-ui-20261218/inspector-resident-stats.png)는 화면 중앙에 900×560으로 열리고 화면이 작으면 크기가 줄어든다. |
 
 ## 세부 패널
 
@@ -540,9 +735,9 @@ M으로 연다. 지도를 끌어 살펴보고 목적지를 클릭해 카메라�
 
 | 분류 | 화면별 구현 |
 | --- | --- |
-| 게임 진행 | [시작·저장·게임 메뉴](../../Assets/Scripts/World/Presentation/DemoGameEntry.cs) · [하단 도구·구획](../../Assets/Scripts/World/Presentation/GridSandboxTools.cs) · [주민 탭](../../Assets/Scripts/World/Presentation/GridInspectionTabs.cs) · [시설·주민 상세창 배치](../../Assets/Scripts/World/Presentation/GridInspectorExpansion.cs) |
+| 게임 진행 | [시작·저장·게임 메뉴](../../Assets/Scripts/World/Presentation/DemoGameEntry.cs) · [하단 도구·구획](../../Assets/Scripts/World/Presentation/GridSandboxTools.cs) · [주민 탭](../../Assets/Scripts/World/Presentation/GridInspectionTabs.cs) · [시설·주민 탭 배치](../../Assets/Scripts/World/Presentation/GridInspectorExpansion.cs) · [상세 정보](../../Assets/Scripts/World/Presentation/GridInspectionDetails.cs) |
 | HUD·조작 | [상시 정보](../../Assets/Scripts/World/Presentation/GridColonyHud.cs) · [던전석](../../Assets/Scripts/World/Presentation/DemoObjectiveHud.cs) · [명령창](../../Assets/Scripts/World/Presentation/GridWorkOrders.cs) · [거점 지도](../../Assets/Scripts/World/Presentation/LocalMapHud.cs) · [사건 알림](../../Assets/Scripts/World/Presentation/GridEventNotifications.cs) · [침공](../../Assets/Scripts/World/Presentation/GridFirstRaidNotification.cs) |
-| 주민 | [건강·특성·기록·소문](../../Assets/Scripts/World/Presentation/GridCharacterInspector.cs) · [업무·시간표](../../Assets/Scripts/World/Presentation/GridWorkBoard.cs) · [우클릭 지시](../../Assets/Scripts/World/Presentation/GridCharacterOrderMenu.cs) · [잠자리·가족](../../Assets/Scripts/World/Presentation/GridResidentSleepPanel.cs) · [의료](../../Assets/Scripts/World/Presentation/GridMedicalPanel.cs) · [포획·수감·회유](../../Assets/Scripts/World/Presentation/GridMembershipPanel.cs) |
+| 주민 | [정보 탭](../../Assets/Scripts/World/Presentation/GridResidentInfo.cs) · [건강·특성·기록·소문](../../Assets/Scripts/World/Presentation/GridCharacterInspector.cs) · [업무·시간표](../../Assets/Scripts/World/Presentation/GridWorkBoard.cs) · [우클릭 지시](../../Assets/Scripts/World/Presentation/GridCharacterOrderMenu.cs) · [잠자리·가족](../../Assets/Scripts/World/Presentation/GridResidentSleepPanel.cs) · [의료](../../Assets/Scripts/World/Presentation/GridMedicalPanel.cs) · [포획·수감·회유](../../Assets/Scripts/World/Presentation/GridMembershipPanel.cs) |
 | 장비 | [착용·재장전](../../Assets/Scripts/World/Presentation/GridEquipmentPanel.cs) · [장비 정책](../../Assets/Scripts/World/Presentation/GridEquipmentPolicyPanel.cs) · [염색](../../Assets/Scripts/World/Presentation/GridCharacterDyePanel.cs) |
 | 건설·생산 | [건설 목록](../../Assets/Scripts/World/Presentation/GridBuildPalette.cs) · [시설 선택·영업·물류·채취](../../Assets/Scripts/World/Presentation/GridFacilityPanel.cs) · [업그레이드](../../Assets/Scripts/World/Presentation/GridFacilityUpgrade.cs) · [연구](../../Assets/Scripts/World/Presentation/GridResearchPanel.cs) · [연구 트리](../../Assets/Scripts/World/Presentation/GridResearchTree.cs) · [생산 주문](../../Assets/Scripts/World/Presentation/GridProductionPanel.cs) · [재배](../../Assets/Scripts/World/Presentation/GridCultivationPanel.cs) · [식탁](../../Assets/Scripts/World/Presentation/GridDiningPanel.cs) |
 | 시설 관리 | [문](../../Assets/Scripts/World/Presentation/GridDoorPanel.cs) · [냉방](../../Assets/Scripts/World/Presentation/GridCoolingPanel.cs) · [배수](../../Assets/Scripts/World/Presentation/GridDrainagePanel.cs) · [장식](../../Assets/Scripts/World/Presentation/GridFurnishingPanel.cs) · [함정 조절](../../Assets/Scripts/World/Presentation/GridTrapTuningPanel.cs) · [정비](../../Assets/Scripts/World/Presentation/GridMaintenancePanel.cs) |
@@ -651,7 +846,7 @@ M으로 연다. 지도를 끌어 살펴보고 목적지를 클릭해 카메라�
 
 | 화면 | 그림만 쓸 후보 | 그림과 글자를 함께 쓸 후보 |
 |---|---|---|
-| 공통 패널 | 닫기 X, 펼치기·접기 꺾쇠, 대상 전환은 겹친 카드와 화살표 | 같은 대상의 이름과 현재 선택 상태 |
+| 공통 패널 | 독립 창의 닫기 X, 펼치기·접기 꺾쇠, 대상 전환은 겹친 카드와 화살표 | 같은 대상의 이름과 현재 선택 상태 |
 | [건설 목록](../../Assets/Scripts/World/Presentation/GridBuildPalette.cs) | 시설 그림, 재료 아이콘, 상세정보 버튼, [배치 가능 색상과 방향 화살표](../../Assets/Scripts/World/Presentation/GridPlacementPreview.cs) | 시설명, 분류, 재료 수량, 제작법과 재질별 수치 |
 | [시설 선택](../../Assets/Scripts/World/Presentation/GridFacilityPanel.cs) | 대상 전환, 개별 슬롯 전체 선택·해제 | 설치 요청·장식 해제·설치 취소, 배정과 해제. 기존 철거·업그레이드·수리·재건 타일은 유지 |
 | [연구](../../Assets/Scripts/World/Presentation/GridResearchPanel.cs) | 앞당기기·뒤로 보내기는 대기열 순서 화살표 | 연구 예약·예약 취소, 과제명, 선행 조건과 소요량 |

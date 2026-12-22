@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ef21339c77241f18cf59206a3550c1d, type: 3}
+  m_Name: Oil
+  m_EditorClassIdentifier: DungeonStory.World.Composition::DungeonStory.World.Content.WorldLiquidSO
+  fluid: {fileID: 11400000, guid: 093d4644c374f224bb1475395a227167, type: 2}
+  density: 0.85
+  contactStatusTag: {fileID: 11400000, guid: 64d44bdd0c104ab4186fd330528019ee, type: 2}
+  contactMinDepthPercent: 40
+  contactRatePerSecond: 0.9
+  contactMaxAmount: 3
+  landingSplashAmount: 2
+  isFlammable: 1
+  autoIgnitionTemperature: 220
+  burnUnitsPerSecond: 35
+  burnHeatPerUnit: 0.9
+  burnGasChannel: {fileID: 11400000, guid: 849e663f90c82c446a0492050fa7eb59, type: 2}
+  burnGasPerUnit: 0.35
+  burnContactDamagePerSecond: 0.45
+  extinguishesFire: 0
+  extinguishPowerPerSecond: 0
+  boilingPoint: 72
+  boilUnitsPerSecond: 12
+  vaporChannel: {fileID: 11400000, guid: 078c06d869573c643acdb6e033e4b1b2, type: 2}
+  vaporPerLiquidUnit: 0.55
+  electricalConductivity: 0
+  maxConductionRange: 0
+  conductionDamageMultiplier: 1
+  corrosionDamagePerSecond: 0
+  armorCorrosionPerSecond: 0

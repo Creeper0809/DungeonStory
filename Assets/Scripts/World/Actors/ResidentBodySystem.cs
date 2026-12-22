@@ -6,6 +6,7 @@ namespace DungeonStory.World.Residents
     public sealed partial class ResidentBodySystem
     {
         private readonly ActorPopulation population;
+        private readonly Action<string, string, string> recordPregnancyLoss;
         private readonly BodyAgeClock ages;
         private Dictionary<string, BodyPlan> definitions;
         internal bool TryReadDefinition(string id, out BodyPlan plan)
@@ -29,6 +30,7 @@ namespace DungeonStory.World.Residents
         internal ResidentBodySystem(ActorPopulation population)
         {
             this.population = population;
+            recordPregnancyLoss = RecordPregnancyLoss;
             ages = new BodyAgeClock(population.ParticipatingActors());
         }
 
@@ -69,12 +71,21 @@ namespace DungeonStory.World.Residents
             target.combatStatusDefinitions = combatStatusDefinitions;
         }
 
-        internal bool TryCreate(string id, string planId, out ResidentBody body)
+        internal bool TryCreate(string id, string planId, string species, CharacterSex? restoredSex, Random random,
+            out ResidentBody body, out CharacterSex sex)
         {
             body = null;
-            if (!Configured) return planId == null;
+            sex = CharacterSex.Unknown;
+            if (!Configured)
+            {
+                if (planId != null) return false;
+                sex = restoredSex ?? (random.NextDouble() < .5 ? CharacterSex.Female : CharacterSex.Male);
+                return true;
+            }
             if (!definitions.TryGetValue(planId ?? defaultPlan, out var plan)) return false;
-            body = new ResidentBody(plan, walking, id);
+            sex = restoredSex ?? plan.GenerateSex(random.NextDouble());
+            body = new ResidentBody(plan.AnatomyFor(species, sex), walking, id);
+            body.OnPregnancyLost = recordPregnancyLoss;
             body.BindCombatStatuses(combatStatusDefinitions);
             body.InitializeAge(ages);
             return true;
@@ -110,6 +121,18 @@ namespace DungeonStory.World.Residents
             int index = body?.Plan.FindSlot(slot) ?? -1;
             if (index < 0) return false;
             part = body.Read(index);
+            return true;
+        }
+
+        public bool TryExplainCapacity(string resident, string capacity, out BodyCapacityCalculation calculation)
+        {
+            calculation = null;
+            var body = Find(resident);
+            int index = body?.Plan.FindCapacity(capacity) ?? -1;
+            if (index < 0) return false;
+            var trace = new BodyCapacityTrace();
+            double value = body.Capacity(index, trace);
+            calculation = new BodyCapacityCalculation(value, trace);
             return true;
         }
 
@@ -151,12 +174,16 @@ namespace DungeonStory.World.Residents
             return true;
         }
 
+        private static bool HasRecoveryWork(ResidentBody body) =>
+            body.RecoversBlood || body.HasIllnessWork || body.HasMendingWork || body.PregnancyAdvancing ||
+            body.HasCombatRecovery || body.HasHealthRecovery || body.HasGraftWork || body.HasAugmentationWork;
+
         internal void TrackRecovery(ResidentBody body)
         {
             if (body == null) return;
             // Returning visitors catch up without recording birthdays spent away.
             ages.Schedule(body, null);
-            if (body.RecoveryIndex >= 0 || (!body.RecoversBlood && body.IllnessCount == 0 && !body.HasMendingWork && !body.PregnancyAdvancing && !body.HasCombatRecovery && !body.HasHealthRecovery && !body.HasGraftWork && !body.HasAugmentationWork)) return;
+            if (body.RecoveryIndex >= 0 || !HasRecoveryWork(body)) return;
             body.RecoveryIndex = recovering.Count;
             recovering.Add(body);
         }
@@ -191,7 +218,7 @@ namespace DungeonStory.World.Residents
                 if (body.RecoversBlood) body.RecoverBlood(seconds);
                 if (body.HasMendingWork) body.AdvanceMending(seconds, readHealthRate, RecordHealthEvent);
                 if (body.IllnessCount != 0) body.AdvanceIllnesses(seconds, readHealthRate, RecordHealthEvent);
-                if (!body.RecoversBlood && body.IllnessCount == 0 && !body.HasMendingWork && !body.PregnancyAdvancing && !body.HasCombatRecovery && !body.HasHealthRecovery && !body.HasGraftWork && !body.HasAugmentationWork) UntrackRecovery(body);
+                if (!HasRecoveryWork(body)) UntrackRecovery(body);
             }
             FlushCombatStatusEvents();
         }

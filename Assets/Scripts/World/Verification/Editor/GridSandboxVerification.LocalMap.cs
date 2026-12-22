@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using DungeonStory.World.Construction;
@@ -371,6 +371,12 @@ namespace DungeonStory.World.Editor
             foreach(var frame in DemoRunFrames(5)) yield return frame;
             DemoRunClick(root,"work-mode-schedule");
             foreach(var frame in DemoRunFrames(8)) yield return frame;
+            var workList=root.Q<ListView>("work-board-list");
+            Assert.That(workList.worldBound.height, Is.EqualTo(workList.itemsSource.Count * workList.fixedItemHeight).Within(1));
+            var workDock=root.Q("work-board").worldBound;
+            Assert.That(workDock.yMax, Is.EqualTo(root.Q("toolbar").worldBound.yMin).Within(2));
+            Assert.That(workDock.xMax, Is.LessThanOrEqualTo(root.Q("time-controls").worldBound.xMin));
+            Assert.That(root.Q("work-bulk").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
             SaveDemoGame("hud-schedule.png");
             var firstHour=root.Q<Button>("work-hour-0");
             using (var over=PointerOverEvent.GetPooled()) { over.target=firstHour; firstHour.SendEvent(over); }
@@ -378,8 +384,12 @@ namespace DungeonStory.World.Editor
             Assert.That(root.Q<Label>("hud-icon-tip").text,Does.Contain("0:00"));
             SaveDemoGame("hud-hour.png");
             using (var leave=PointerOutEvent.GetPooled()) { leave.target=firstHour; firstHour.SendEvent(leave); }
+            DemoRunClick(root,"work-select-all");
+            foreach(var frame in DemoRunFrames(3)) yield return frame;
+            Assert.That(root.Q("work-bulk").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(root.Q("work-board").worldBound.yMin, Is.EqualTo(workDock.yMin).Within(1));
             CheckCaption("work-apply");
-            DemoRunClick(root,"work-board-close");
+            DemoRunClick(root,"work-board-open");
             DemoRunClick(root,"equipment-open");
             foreach(var frame in DemoRunFrames(8)) yield return frame;
             root.Q<TextField>("equipment-actor").value=resident;
@@ -461,25 +471,35 @@ namespace DungeonStory.World.Editor
             var panel = root.Q("multi-actions");
             var list = root.Q<ScrollView>("facility-controls");
             var rowsView = list.Q("multi-inspector");
-            var close = list.Q<Button>("facility-close");
+            var heading = list.Q(className: "inspector-heading");
             var bar = root.Q("selection-command-bar");
-            Rect? frameBounds = null, closeBounds = null;
+            Rect? frameBounds = null, profileBounds = null;
             float? commandLeft = null;
-            void CheckFrame(bool multiple, bool resident = false)
+            void CheckFrame(bool multiple, bool resident = false, bool? infoAvailable = null)
             {
                 var profile = list.Q<Button>("inspect-profile");
-                var control = resident ? profile : close;
-                log.WriteLine($"Inspector {list.worldBound}, {control.name} {control.worldBound}, actions {bar.worldBound.xMin}, multi={multiple}");
+                log.WriteLine($"Inspector {list.worldBound}, heading {heading.worldBound}, actions {bar.worldBound.xMin}, multi={multiple}");
                 log.Flush();
                 frameBounds ??= list.worldBound;
-                closeBounds ??= close.worldBound;
                 commandLeft ??= bar.worldBound.xMin;
                 Assert.That(list.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
-                Assert.That(list.worldBound, Is.EqualTo(frameBounds.Value));
-                Assert.That(close.resolvedStyle.display, Is.EqualTo(resident ? DisplayStyle.None : DisplayStyle.Flex));
-                Assert.That(profile.resolvedStyle.display, Is.EqualTo(resident ? DisplayStyle.Flex : DisplayStyle.None));
-                Assert.That(control.worldBound, Is.EqualTo(closeBounds.Value));
-                Assert.That(root.panel.Pick(control.worldBound.center), Is.SameAs(control));
+                var frame = list.worldBound;
+                Assert.That(frame.xMin, Is.EqualTo(frameBounds.Value.xMin));
+                Assert.That(frame.width, Is.EqualTo(frameBounds.Value.width));
+                Assert.That(frame.yMax, Is.EqualTo(frameBounds.Value.yMax).Within(.5f));
+                if (resident) Assert.That(frame.height, Is.EqualTo(112f).Within(.5f));
+                else Assert.That(frame.height, Is.InRange(1f, 232.5f));
+                Assert.That(list.Q("facility-close"), Is.Null);
+                Assert.That(heading.Query<Button>().ToList(), Is.EquivalentTo(new[] { profile }));
+                if (multiple || resident || infoAvailable.HasValue)
+                    Assert.That(profile.resolvedStyle.display, Is.EqualTo((resident || infoAvailable == true) && !multiple ? DisplayStyle.Flex : DisplayStyle.None));
+                if (resident)
+                {
+                    profileBounds ??= profile.worldBound;
+                    Assert.That(profile.worldBound, Is.EqualTo(profileBounds.Value));
+                    Assert.That(heading.worldBound.Contains(profile.worldBound.center), Is.True);
+                    Assert.That(root.panel.Pick(profile.worldBound.center), Is.SameAs(profile));
+                }
                 Assert.That(bar.worldBound.xMin, Is.EqualTo(commandLeft.Value));
                 Assert.That(bar.worldBound.xMin, Is.GreaterThan(list.worldBound.xMax));
                 Assert.That(list.worldBound.yMax, Is.EqualTo(root.Q("toolbar").worldBound.yMin).Within(2));
@@ -497,6 +517,11 @@ namespace DungeonStory.World.Editor
                 CheckFrame(true);
                 var rows = Rows();
                 Assert.That(rows.Sum(r => r.Amount), Is.EqualTo(total));
+                if (rows.Length <= 8)
+                {
+                    var lastRow = rowsView.Children().Last(r => r.resolvedStyle.display == DisplayStyle.Flex);
+                    Assert.That(list.contentViewport.worldBound.yMax - lastRow.worldBound.yMax, Is.InRange(-1f, 2f));
+                }
                 Assert.That(rows.Select(r => r.Name), Is.Unique);
                 Assert.That(rows.All(r => !string.IsNullOrWhiteSpace(r.Name) && r.Amount > 0), Is.True);
                 Assert.That(rows, Is.EqualTo(rows.OrderByDescending(r => r.Amount)
@@ -618,8 +643,18 @@ namespace DungeonStory.World.Editor
                 log.WriteLine("PASS mixed drag, action isolation, repeated Shift drag, Shift click, cancel and right click");
                 foreach(var f in Select(Point(44,24),Point(44,24))) yield return f;
                 Assert.That(root.Q("selected-ground-harvest").resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));
-                CheckFrame(false);
+                CheckFrame(false, infoAvailable: false);
                 SaveDemoGame("inspector-single.png");
+                foreach (var f in Escape()) yield return f;
+                Assert.That(list.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(host.Selection.SelectedCell, Is.Null);
+                foreach (var f in Select(Point(44,24),Point(44,24))) yield return f;
+                Pointer(a, right:true);
+                foreach (var f in DemoRunFrames(4)) yield return f;
+                Pointer(a);
+                foreach (var f in DemoRunFrames(4)) yield return f;
+                Assert.That(list.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                foreach (var f in Select(Point(44,24),Point(44,24))) yield return f;
                 foreach(var f in Select(Point(45,24),Point(47,24),true)) yield return f;
                 Count("log",2); Count("hunt",1); Count("gather",0);
                 foreach(var f in Escape()) yield return f;
@@ -658,7 +693,7 @@ namespace DungeonStory.World.Editor
                 var baseOffset = list.scrollOffset;
                 IEnumerable ResidentTab(string key, bool open = true, bool capture = true)
                 {
-                    var button = list.Q<Button>(key == "profile" ? "inspect-profile" : "inspect-tab-" + key);
+                    var button = list.Q<Button>("inspect-tab-" + key);
                     var at = button.worldBound.center;
                     Assert.That(root.panel.Pick(at), Is.SameAs(button), key);
                     LocalMapGesture(button, at, at);
@@ -676,21 +711,66 @@ namespace DungeonStory.World.Editor
                     CheckResidentPageFits(residentPanel);
                     if (capture) SaveDemoGame("inspector-" + key + ".png");
                 }
-                foreach (var f in ResidentTab("profile")) yield return f;
-                Assert.That(world.Construction.Workforce.TryReadCarryLoad(worker.Id, out long carried, out long limit), Is.True);
-                var profilePage = residentPanel.Q("inspect-page-profile");
-                Assert.That(profilePage.Q<Label>("profile-load").text, Is.EqualTo($"{carried / 1000d:0.##} / {limit / 1000d:0.##} kg"));
-                var inventory = profilePage.Q<Label>("profile-inventory");
-                Assert.That(inventory.parent.Q<Label>(className: "character-caption").text, Is.EqualTo("소지품"));
-                Assert.That(inventory.text, Does.StartWith($"{worker.Bag.Total}/{worker.Bag.Capacity}"));
-                for (int i = 0; i < worker.Bag.StackCount; i++)
+                VisualElement CheckDetail()
                 {
-                    var stack = worker.Bag.GetStack(i);
-                    Assert.That(inventory.text, Does.Contain($"{host.Definition.ItemDisplayName(stack.Item)} {stack.Count}"));
+                    var overlay = root.Q("inspection-detail-overlay");
+                    Assert.That(overlay, Is.Not.Null);
+                    var card = overlay.Q("inspection-detail-card");
+                    Assert.That(card, Is.Not.Null);
+                    Assert.That(card.worldBound.width, Is.EqualTo(900f).Within(2f));
+                    Assert.That(card.worldBound.height, Is.EqualTo(560f).Within(2f));
+                    Assert.That(card.Q<Label>("inspection-detail-name").text, Is.Not.Empty);
+                    Assert.That(card.Q<Button>("inspection-detail-close").text, Is.EqualTo("닫기"));
+                    Assert.That(host.GameplayBlocked, Is.True);
+                    return card;
                 }
-                foreach (var f in ResidentTab("profile", false)) yield return f;
-                foreach (var f in ResidentTab("profile", capture: false)) yield return f;
+                foreach (var f in ResidentTab("needs", capture: false)) yield return f;
+                DemoRunClick(root, "inspect-profile");
+                foreach (var f in DemoRunFrames(8)) yield return f;
+                var profilePage = CheckDetail();
+                Assert.That(profilePage.Q("stat-overview"), Is.Null);
+                Assert.That(profilePage.Q("inspection-detail-columns"), Is.Null);
+                Assert.That(profilePage.Q<Button>("stat-general").text, Is.EqualTo("신체 능력"));
+                Assert.That(profilePage.Q("stat-general").ClassListContains("chosen-stat"), Is.True);
+                SaveDemoGame("inspector-resident-body.png");
+                DemoRunClick(root, "stat-work");
+                foreach (var f in DemoRunFrames(6)) yield return f;
+                Assert.That(profilePage.Q("stat-result"), Is.Not.Null);
+                string constructionFormula = host.Definition.Content.ConstructionSpeedId;
+                Assert.That(world.TryReadPerformance(worker.Id, constructionFormula, out double rate), Is.True);
+                Assert.That(world.TryExplainPerformance(worker.Id, constructionFormula, out var calculation), Is.True);
+                Assert.That(calculation.Value, Is.EqualTo(rate).Within(1e-9));
+                Assert.That(profilePage.Q<Label>("stat-total").text, Is.EqualTo($"{rate * 100:0.#}%"));
+                Assert.That(world.TryExplainPerformance(worker.Id, "not-a-formula", out _), Is.False);
+                foreach (var input in calculation.Inputs)
+                {
+                    Assert.That(world.Bodies.TryExplainCapacity(worker.Id, input.Id, out var origin), Is.True);
+                    Assert.That(origin.Value, Is.EqualTo(input.Value).Within(1e-9));
+                }
+                SaveDemoGame("inspector-resident-stats.png");
+                foreach (var formula in new[] { "handcraft", "craft", "guard", "hunt" })
+                {
+                    var row = profilePage.Q<Button>($"stat-row-performance:work:{formula}:speed");
+                    var number = row.Q<Label>(className: "stat-number").text;
+                    Assert.That(number, Does.EndWith("%"));
+                    DemoRunClick(root, row.name);
+                    foreach (var f in DemoRunFrames(5)) yield return f;
+                    Assert.That(profilePage.Q<Label>("stat-total").text, Is.EqualTo(number));
+                    Assert.That(profilePage.Q<DropdownField>(), Is.Null);
+                }
+                foreach (var f in Escape()) yield return f;
+                Assert.That(root.Q("inspection-detail-overlay"), Is.Null);
+                CheckResidentTabs(root, residentFrame, "needs");
+                Assert.That(host.GameplayBlocked, Is.False);
+                DemoRunClick(root, "inspect-profile");
+                foreach (var f in DemoRunFrames(8)) yield return f;
+                CheckDetail();
+                DemoRunClick(root, "inspection-detail-close");
+                foreach (var f in DemoRunFrames(8)) yield return f;
+                Assert.That(root.Q("inspection-detail-overlay"), Is.Null);
+                CheckResidentTabs(root, residentFrame, "needs");
                 foreach (var f in ResidentTab("info")) yield return f;
+                CheckResidentInfo(residentPanel, worker.Id);
                 foreach (var f in ResidentTab("info", false)) yield return f;
                 foreach (var f in ResidentTab("needs")) yield return f;
                 CheckResidentNeeds(residentPanel, worker.Id);
@@ -749,22 +829,15 @@ namespace DungeonStory.World.Editor
                 foreach (var f in DemoRunFrames(4)) yield return f;
                 CheckResidentTabs(root, residentFrame);
                 foreach (var f in ResidentTab("equipment")) yield return f;
-                Assert.That(root.Q("equipment-fitting-actions").worldBound.yMax, Is.LessThanOrEqualTo(residentPanel.contentViewport.worldBound.yMax));
-                Assert.That(residentPanel.contentContainer.Contains(root.Q("equipment-panel")), Is.True);
-                Assert.That(residentPanel.Q("equipment-figure").worldBound.xMax, Is.LessThanOrEqualTo(residentPanel.Q("equipment-list").worldBound.xMin));
-                Assert.That(residentPanel.Q<ScrollView>("equipment-list").verticalScroller.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
-                Assert.That(residentPanel.Q<ScrollView>("equipment-scroll").verticalScroller.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
-                Assert.That(residentPanel.Q("equipment-unequip").resolvedStyle.whiteSpace, Is.EqualTo(WhiteSpace.NoWrap));
+                Assert.That(residentPanel.Q("equipment-slots").worldBound.width, Is.Positive);
+                Assert.That(residentPanel.Q("gear-bag").worldBound.width, Is.Positive);
                 CheckResidentPageFits(residentPanel);
-                Assert.That(residentPanel.Q("equipment-list").worldBound.yMax, Is.LessThanOrEqualTo(residentPanel.contentViewport.worldBound.yMax + 1));
+                Assert.That(root.Q("equipment-list-toggle"), Is.Null);
+                Assert.That(root.Q("equipment-dye-toggle"), Is.Null);
+                Assert.That(residentPanel.Q("equipment-panel").Q("dye-material"), Is.Null);
+                CheckResidentPageFits(residentPanel);
                 Assert.That(list.scrollOffset, Is.EqualTo(baseOffset));
-                DemoRunClick(root, "equipment-dye-toggle");
-                foreach (var f in DemoRunFrames(6)) yield return f;
-                CheckResidentPageFits(residentPanel);
-                Assert.That(residentPanel.Q("dye-material").worldBound.width, Is.Positive);
                 SaveDemoGame("inspector-equipment-end.png");
-                DemoRunClick(root, "equipment-dye-toggle");
-                foreach (var f in DemoRunFrames(6)) yield return f;
                 var otherResident = world.Construction.Workforce.WorkerSnapshots[1];
                 DemoRunClick(root,"colonist-" + otherResident.Id);
                 foreach (var f in DemoRunFrames(8)) yield return f;
@@ -778,7 +851,15 @@ namespace DungeonStory.World.Editor
                 Assert.That(list.Q("inspect-tabs").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
                 Assert.That(residentPanel.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
                 Assert.That(root.Q<Label>("selection-summary").text, Does.Contain("던전석"));
-                log.WriteLine("PASS resident overview, profile, six tabs, independent scroll, repeat click, two-stage Esc, right click, resident change and facility close restoration");
+                CheckFrame(false, infoAvailable: true);
+                DemoRunClick(root, "inspect-profile");
+                foreach (var f in DemoRunFrames(8)) yield return f;
+                Assert.That(CheckDetail().Q<Label>("inspection-detail-name").text, Does.Contain("던전석"));
+                DemoRunClick(root, "inspection-detail-close");
+                foreach (var f in DemoRunFrames(8)) yield return f;
+                Assert.That(root.Q("inspection-detail-overlay"), Is.Null);
+                Assert.That(host.GameplayBlocked, Is.False);
+                log.WriteLine("PASS resident overview, profile, six tabs, independent scroll, repeat click, two-stage Esc, right click, resident change and facility heading");
                 var strip = list.Q("facility-tabs");
                 var expansion = list.Q<ScrollView>("facility-expansion");
                 var overview = root.Q("colony-overview");
@@ -791,13 +872,12 @@ namespace DungeonStory.World.Editor
                     var actual = buttons.Select(x => x.text).ToArray();
                     log.WriteLine($"Facility {tools.SelectedFacilityId} tabs {string.Join("/",actual)} strip={strip.worldBound}");
                     log.Flush();
+                    CheckFacilityOverview(root);
                     Assert.That(actual, Is.EqualTo(expected), tools.SelectedFacilityId);
                     Assert.That(strip.resolvedStyle.display, Is.EqualTo(expected.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None));
                     if (buttons.Length > 0)
                     {
-                        Assert.That(strip.worldBound.xMin, Is.EqualTo(list.worldBound.xMin).Within(.5f));
-                        Assert.That(strip.worldBound.xMax, Is.EqualTo(list.worldBound.xMax).Within(.5f));
-                        Assert.That(strip.resolvedStyle.backgroundColor.a, Is.GreaterThan(.95f));
+                        CheckInspectorTabBacking(strip, list.worldBound);
                         float left = strip.contentRect.xMin + strip.worldBound.xMin;
                         foreach (var button in buttons)
                         {
@@ -806,8 +886,6 @@ namespace DungeonStory.World.Editor
                             Assert.That(button.worldBound.height, Is.EqualTo(27f).Within(.5f));
                             left = button.worldBound.xMax + 2f;
                         }
-                        var backing = new Vector2(strip.worldBound.xMax - 8f, strip.worldBound.center.y);
-                        Assert.That(root.panel.Pick(backing), Is.SameAs(strip));
                     }
                     Assert.That(strip.Q("facility-tab-info"), Is.Null);
                     Assert.That(expansion.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
@@ -855,10 +933,25 @@ namespace DungeonStory.World.Editor
                     foreach (string reading in readings) Assert.That(facts.text, Does.Contain(reading));
                 }
                 Assert.That(facts.text, Does.Not.Contain("재고"));
-                Assert.That(list.contentViewport.Contains(close), Is.False);
-                Assert.That(root.Q<Label>("selection-summary").text, Does.Contain("체력").And.Not.Contain("내구도"));
+                Assert.That(list.contentViewport.Contains(heading), Is.False);
+                Assert.That(root.Q<Label>("selection-summary").text, Is.EqualTo("던전석"));
+                Assert.That(facts.text, Does.Contain("체력").And.Not.Contain("내구도"));
                 var buildings = world.Facilities.Definitions.Where(d => d.CoreCapacity == 0).ToArray();
                 Assert.That(buildings.All(d => d.Durability != null), Is.True);
+                foreach (var building in buildings)
+                {
+                    if (building.Durability.MaterialCalculation is { } materials)
+                    {
+                        Assert.That(materials.BaseCapacity + materials.Materials.Sum(x => x.Contribution),
+                            Is.EqualTo(building.Durability.Capacity), building.Id);
+                        foreach (var term in materials.Materials)
+                            Assert.That(term.Contribution, Is.EqualTo(term.PointsPerUnit * term.Units), building.Id);
+                    }
+                    if (building.Construction is not { } plan) continue;
+                    Assert.That(plan.WorkCalculation.Sum(x => x.Seconds), Is.EqualTo(plan.Seconds).Within(1e-6), building.Id);
+                    foreach (var step in plan.WorkCalculation)
+                        Assert.That(step.BaseSeconds * step.MaterialMultiplier, Is.EqualTo(step.Seconds).Within(1e-6), building.Id);
+                }
                 foreach (string previous in new[] { "wooden-fire-cabinet", "restaurant-kitchen", "buffet-counter", "water-sprinkler" })
                 {
                     var durability = buildings.Single(d => d.Id == previous).Durability;
@@ -930,17 +1023,28 @@ namespace DungeonStory.World.Editor
                         foreach(var f in DemoRunFrames(5)) yield return f;
                     }
                     Assert.That(tools.SelectedFacilityId, Is.EqualTo(instance));
-                    Assert.That(root.Q<Label>("selection-summary").text, Does.Not.Contain("FacilityBlueprintSO"));
+                    Assert.That(host.Definition.Content.TryReadFacilityLabel(kind, out var facilityName, out _), Is.True);
+                    Assert.That(root.Q<Label>("selection-summary").text, Is.EqualTo(facilityName));
+                    Assert.That(facilityName, Does.Not.Contain("FacilityBlueprintSO"));
                     Assert.That(world.Facilities.TryGetSnapshot(instance, out var installed), Is.True);
                     double maximum = installed.Definition.Durability.Capacity;
-                    Assert.That(root.Q<Label>("selection-summary").text, Does.Contain($"내구도  {maximum} / {maximum}"));
+                    Assert.That(facts.text, Does.Contain($"내구도  {maximum} / {maximum}"));
                     Assert.That(root.Q("maintenance-repair"), Is.Null);
                     log.WriteLine($"Durability {kind} {maximum}, combustible={installed.Definition.Combustion != null}");
                     switch (kind)
                     {
                         case "stonecutter":
+                            DemoRunClick(root, "inspect-profile");
+                            foreach (var f in DemoRunFrames(8)) yield return f;
+                            var stats = CheckDetail();
+                            Assert.That(stats.Q<Label>("stat-total").text, Is.EqualTo("210"));
+                            Assert.That(stats.Query<Label>().ToList().Any(x => x.text == "+60"), Is.True);
+                            Assert.That(stats.Query<Label>().ToList().Any(x => x.text == "+80"), Is.True);
+                            SaveDemoGame("inspector-facility-stats.png");
+                            DemoRunClick(root, "inspection-detail-close");
+                            foreach (var f in DemoRunFrames(6)) yield return f;
                             CheckMaterialSave(instance, log);
-                            CheckTabs("재고","생산");
+                            CheckTabs("재고","생산","수리");
                             foreach(var f in SwitchTab("stock")) yield return f;
                             Assert.That(stock.Children().Any(r => r.resolvedStyle.display == DisplayStyle.Flex), Is.False);
                             foreach(var f in SwitchTab("production")) yield return f;
@@ -959,16 +1063,18 @@ namespace DungeonStory.World.Editor
                             }
                             break;
                         case "processor":
-                            CheckTabs("생산");
+                            CheckTabs("생산","수리");
                             CheckFacts("필요 전력", "공급률", "저장량", "0 / 8");
                             SaveDemoGame("inspector-processor-fluid.png");
+                            foreach(var f in SwitchTab("repair")) yield return f;
+                            Assert.That(expansion.Q("facility-page-repair").Contains(root.Q("maintenance-options")), Is.True);
                             foreach(var f in SwitchTab("production")) yield return f;
                             CheckFacts("필요 전력", "공급률", "저장량");
                             SaveDemoGame("inspector-processor-production.png");
                             foreach(var f in SwitchTab("production", false)) yield return f;
                             world.Facilities.ApplyBurnedFuel(instance, 15);
                             for (double until = Time.realtimeSinceStartupAsDouble + .35; Time.realtimeSinceStartupAsDouble < until;) yield return null;
-                            Assert.That(root.Q<Label>("selection-summary").text, Does.Contain($"내구도  {maximum - 15} / {maximum}"));
+                            Assert.That(facts.text, Does.Contain($"내구도  {maximum - 15} / {maximum}"));
                             var repair = root.Q<Button>("maintenance-repair");
                             Assert.That(repair, Is.Not.Null);
                             Assert.That(root.panel.Pick(repair.worldBound.center), Is.SameAs(repair));
@@ -991,13 +1097,13 @@ namespace DungeonStory.World.Editor
                         case "area-lamp":
                             Assert.That(installed.Definition.Combustion, Is.Null);
                             Assert.That(maximum, Is.EqualTo(60));
-                            CheckTabs();
+                            CheckTabs("수리");
                             CheckFacts("필요 전력", "공급률");
                             Assert.That(facts.text, Does.Not.Contain("저장량"));
                             SaveDemoGame("inspector-power.png");
                             break;
                         case "drinking-tank":
-                            CheckTabs();
+                            CheckTabs("수리");
                             CheckFacts("저장량", "비어 있음");
                             Assert.That(facts.text, Does.Not.Contain("공급률"));
                             Assert.That(world.Facilities.TryFillFluid(instance,"water",12,"spring","clean"), Is.True);
@@ -1009,13 +1115,13 @@ namespace DungeonStory.World.Editor
                             CheckFacts("0 / 32", "비어 있음");
                             break;
                         case "shop-shelf":
-                            CheckTabs("재고","판매");
+                            CheckTabs("재고","판매","수리");
                             foreach(var f in SwitchTab("sales")) yield return f;
                             SaveDemoGame("inspector-sales.png");
                             Assert.That(root.Q("shelf-settings").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
                             break;
                         case "belt":
-                            CheckTabs();
+                            CheckTabs("수리");
                             break;
                     }
                     Assert.That(world.TryRemove(instance,out _,out var failure), Is.True, failure.ToString());
@@ -1052,6 +1158,7 @@ namespace DungeonStory.World.Editor
                 foreach(var f in Select(Point(32,28), Point(74,23))) yield return f;
                 SaveDemoGame("multi-list.png");
                 Assert.That(Rows().Length, Is.GreaterThan(8));
+                Assert.That(list.worldBound.height, Is.EqualTo(232f).Within(.5f));
                 Assert.That(list.verticalScroller.highValue, Is.GreaterThan(0));
                 Assert.That(list.verticalScroller.worldBound.width, Is.GreaterThan(0));
                 CheckFrame(true);
@@ -1073,11 +1180,11 @@ namespace DungeonStory.World.Editor
                 Assert.That(list.Contains(root.panel.Pick(last.worldBound.center)), Is.True);
                 Assert.That(rowsView.Contains(root.panel.Pick(rowsView.Children().First().worldBound.center)), Is.False);
                 SaveDemoGame("multi-scrolled.png");
-                LocalMapGesture(close,close.worldBound.center,close.worldBound.center);
+                foreach (var f in Escape()) yield return f;
                 foreach(var f in DemoRunFrames(6)) yield return f;
                 Assert.That(list.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
                 Assert.That(panel.resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
-                log.WriteLine("PASS shared inspector bounds and close across resources, residents, equipment, core and multiple selection");
+                log.WriteLine("PASS shared inspector bounds and dismissal across resources, residents, equipment, core and multiple selection");
                 foreach(var f in Select(Point(43,27), Point(48,24))) yield return f;
                 Assert.That(list.scrollOffset.y, Is.EqualTo(0));
                 Assert.That(Rows(), Is.EqualTo(mixed));

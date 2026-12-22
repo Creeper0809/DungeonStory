@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Intake processing
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:intake-processing
+  displayName: "\uC18C\uD654"

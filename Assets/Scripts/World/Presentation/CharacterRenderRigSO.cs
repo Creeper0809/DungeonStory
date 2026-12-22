@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DungeonStory.World.Content;
+using DungeonStory.World.Residents;
 using UnityEngine;
 
 namespace DungeonStory.World.Presentation
@@ -45,14 +46,32 @@ namespace DungeonStory.World.Presentation
             [SerializeField] private BodySlotSO slot;
             [SerializeField, Tooltip("Overlay inside the body. Visible only while this region has a condition.")]
             private bool internalOverlay;
+            [SerializeField] private bool separateOutline;
+            [SerializeField] private BodyCapacitySO shownCapacity;
+            [SerializeField] private string capacityLabel;
             [SerializeField] private Vector2[] outline = Array.Empty<Vector2>();
             internal HealthContour Compile(BodyPlanSO body, Vector2 canvas, string owner)
             {
                 RequireSlot(body, slot, owner);
-                return new HealthContour(slot.Id, CopyContour(outline, canvas, owner), internalOverlay);
+                if (shownCapacity && string.IsNullOrWhiteSpace(capacityLabel))
+                    throw new ArgumentException("Missing health capacity label on " + slot.Id);
+                return new HealthContour(slot.Id, CopyContour(outline, canvas, owner), internalOverlay,
+                    separateOutline || body.IsSupplementarySlot(slot), shownCapacity ? shownCapacity.Id : null, capacityLabel);
             }
         }
 
+        [Serializable]
+        private struct EquipmentCell
+        {
+            public EquipmentWearLayerSO layer;
+            public BodySlotSO slot;
+            public Vector2Int cell;
+            [Tooltip("비어 있을 때 흐리게 보일 물품입니다. 비워 두면 장착했을 때만 칸을 그립니다.")]
+            public WorldItemSO emptyIcon;
+        }
+
+        [SerializeField, Tooltip("주민 장비 탭에서 착용 층이나 부위가 표시될 칸입니다. 왼쪽 위부터 열과 행을 셉니다.")]
+        private EquipmentCell[] equipmentCells = Array.Empty<EquipmentCell>();
         [SerializeField] private BodyPlanSO bodyPlan;
         [SerializeField, Tooltip("Body region used to show whole-body medical procedures in the health panel.")]
         private BodySlotSO medicalStatusSlot;
@@ -63,6 +82,25 @@ namespace DungeonStory.World.Presentation
         [SerializeField, Tooltip("Health panel outline in canvas coordinates; Y grows downward. Independent from world/equipment sprites.")]
         private Vector2[] healthOutline = Array.Empty<Vector2>();
         [SerializeField] private HealthRegion[] healthRegions = Array.Empty<HealthRegion>();
+
+        [Serializable]
+        private struct ContourOverride
+        {
+            public BodySlotSO slot;
+            public Vector2[] points;
+        }
+
+        [Serializable]
+        private struct HealthShape
+        {
+            public CharacterSpeciesSO species;
+            public CharacterSex sex;
+            public Vector2[] outline;
+            public ContourOverride[] contours;
+        }
+
+        [SerializeField, Tooltip("종족 또는 성별로 달라지는 윤곽만 지정합니다. 종족별 부위 형태가 우선합니다.")]
+        private HealthShape[] healthShapes = Array.Empty<HealthShape>();
 
         internal CompiledRig Compile()
         {
@@ -118,8 +156,15 @@ namespace DungeonStory.World.Presentation
             internal string Slot { get; }
             internal IReadOnlyList<Vector2> Outline { get; }
             internal bool InternalOverlay { get; }
-            internal HealthContour(string slot, IReadOnlyList<Vector2> outline, bool internalOverlay)
-            { Slot = slot; Outline = outline; InternalOverlay = internalOverlay; }
+            internal bool SeparateOutline { get; }
+            internal string Capacity { get; }
+            internal string CapacityLabel { get; }
+            internal HealthContour(string slot, IReadOnlyList<Vector2> outline, bool internalOverlay, bool separateOutline,
+                string capacity, string capacityLabel)
+            {
+                Slot = slot; Outline = outline; InternalOverlay = internalOverlay; SeparateOutline = separateOutline;
+                Capacity = capacity; CapacityLabel = capacityLabel;
+            }
         }
 
         internal readonly struct RigPiece
@@ -136,11 +181,20 @@ namespace DungeonStory.World.Presentation
         internal sealed class CompiledRig
         {
             private readonly Dictionary<string, Vector2> anchors;
+            private readonly Dictionary<(string species, CharacterSex sex, string slot), IReadOnlyList<Vector2>> healthShapes = new();
+
+            internal IReadOnlyList<Vector2> HealthPoints(string species, CharacterSex sex, string slot, IReadOnlyList<Vector2> common)
+            {
+                if (species != null && healthShapes.TryGetValue((species, CharacterSex.Unknown, slot), out var specific)) return specific;
+                return healthShapes.TryGetValue((null, sex, slot), out var points) ? points : common;
+            }
             internal CharacterRenderRigSO Source { get; }
             internal BodyPlanSO Body { get; }
             internal string BodyId => Body.Id;
             internal string MedicalStatusSlot { get; }
             internal IReadOnlyList<RigPiece> Pieces { get; }
+            internal IReadOnlyList<(string layer, string slot, string label, Vector2Int cell, string emptyIcon)> EquipmentCells { get; }
+            internal IReadOnlyList<(string slot, Vector2Int cell, string example)> PartPositions { get; }
             internal Vector2 HealthCanvas { get; }
             internal IReadOnlyList<Vector2> HealthOutline { get; }
             internal IReadOnlyList<HealthContour> HealthRegions { get; }
@@ -148,6 +202,24 @@ namespace DungeonStory.World.Presentation
             {
                 Source = source; Body = body; Pieces = Array.AsReadOnly(pieces); this.anchors = anchors;
                 MedicalStatusSlot = source.medicalStatusSlot != null ? source.medicalStatusSlot.Id : null;
+                var partPositions = new List<(string slot, Vector2Int cell, string example)>();
+                foreach (var hint in body.EquipmentPositions())
+                {
+                    if (hint.cell.x >= GridEquipmentSlots.Columns)
+                        throw new ArgumentException("Invalid equipment anchor for " + hint.slot + " in " + source.name);
+                    if (!partPositions.Contains(hint)) partPositions.Add(hint);
+                }
+                PartPositions = partPositions.AsReadOnly();
+                var occupied = new HashSet<Vector2Int>();
+                EquipmentCells = Array.AsReadOnly(Array.ConvertAll(source.equipmentCells, entry =>
+                {
+                    if ((entry.layer != null) == (entry.slot != null) || !occupied.Add(entry.cell) ||
+                        !GridEquipmentSlots.IsCell(entry.cell))
+                        throw new ArgumentException($"Invalid or repeated equipment cell {entry.cell} in {source.name}.");
+                    if (entry.slot) RequireSlot(body, entry.slot, source.name);
+                    return (entry.layer ? entry.layer.Id : null, entry.slot ? entry.slot.Id : null,
+                        entry.layer ? entry.layer.Label : null, entry.cell, entry.emptyIcon ? entry.emptyIcon.Id : null);
+                }));
                 HealthCanvas = source.healthCanvas;
                 var definitions = source.healthRegions ?? throw new ArgumentException("Missing health regions on " + source.name);
                 var shapes = new HealthContour[definitions.Length]; var slots = new HashSet<string>(StringComparer.Ordinal);
@@ -159,6 +231,23 @@ namespace DungeonStory.World.Presentation
                 }
                 HealthRegions = Array.AsReadOnly(shapes);
                 HealthOutline = shapes.Length > 0 ? CopyContour(source.healthOutline, HealthCanvas, source.name) : Array.Empty<Vector2>();
+                foreach (var shape in source.healthShapes)
+                {
+                    if ((shape.species != null) == (shape.sex != CharacterSex.Unknown) ||
+                        shape.species && (!shape.species.Body || shape.species.Body.Id != body.Id))
+                        throw new ArgumentException("Choose a matching species or a sex for the health shape on " + source.name);
+                    string species = shape.species ? shape.species.Id : null;
+                    if (shape.outline?.Length > 0 && !healthShapes.TryAdd((species, shape.sex, null),
+                        CopyContour(shape.outline, HealthCanvas, source.name)))
+                        throw new ArgumentException("Repeated health outline on " + source.name);
+                    foreach (var replacement in shape.contours)
+                    {
+                        if (!replacement.slot || !slots.Contains(replacement.slot.Id) ||
+                            !healthShapes.TryAdd((species, shape.sex, replacement.slot.Id),
+                                CopyContour(replacement.points, HealthCanvas, source.name)))
+                            throw new ArgumentException("Invalid or repeated health contour on " + source.name);
+                    }
+                }
             }
             internal Vector2 RequireAnchor(BodySlotSO slot, string owner)
             {

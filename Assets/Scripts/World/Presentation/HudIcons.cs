@@ -15,20 +15,31 @@ namespace DungeonStory.World.Presentation
         private static readonly Dictionary<string, (Texture2D Sheet, Rect Uv)> tiles = new(StringComparer.Ordinal);
         private static readonly Dictionary<string, string> items = new(StringComparer.Ordinal);
         private static readonly Dictionary<string, string> harvests = new(StringComparer.Ordinal);
-        private static Texture2D sheet, stockSheet;
+        private static readonly HashSet<string> wornIcons = new(StringComparer.Ordinal);
+        private static Texture2D sheet, stockSheet, gearSheet;
 
         private static void Load()
         {
-            if (sheet && stockSheet) return;
+            if (sheet && stockSheet && gearSheet) return;
             tiles.Clear();
             items.Clear();
+            wornIcons.Clear();
             harvests.Clear();
             var hud = LoadSheet("HudIcons", "HudIconKeys");
             stockSheet = LoadSheet("StockIcons", "StockIconKeys");
+            gearSheet = LoadSheet("GearIcons", "GearIconKeys");
+            foreach (var keys in Resources.LoadAll<TextAsset>("EquipmentHUD"))
+                LoadSheet("EquipmentHUD/" + keys.name + "-icons", "EquipmentHUD/" + keys.name, worn: true);
             sheet = hud;
         }
 
-        private static Texture2D LoadSheet(string sheetName, string keysName)
+        internal static bool TryWornIcon(string item, out string icon)
+        {
+            Load();
+            return items.TryGetValue(item, out icon) && wornIcons.Contains(icon);
+        }
+
+        private static Texture2D LoadSheet(string sheetName, string keysName, bool worn = false)
         {
             var texture = Resources.Load<Texture2D>(sheetName);
             var catalog = Resources.Load<TextAsset>(keysName);
@@ -41,6 +52,7 @@ namespace DungeonStory.World.Presentation
                 int x = index % cols * Cell;
                 int y = texture.height - (index / cols + 1) * Cell;
                 if (y < 0) throw new InvalidOperationException("HUD icon sheet is missing " + fields[0]);
+                if (worn) wornIcons.Add(fields[0]);
                 tiles.Add(fields[0], (texture, new Rect(Origin(x, texture.width), Origin(y, texture.height),
                     Cell / (float)texture.width, Cell / (float)texture.height)));
                 for (int i=1;i<fields.Length;i++)

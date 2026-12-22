@@ -6,6 +6,7 @@ using DungeonStory.World.Environment;
 using DungeonStory.World.Industry;
 using DungeonStory.World.Persistence;
 using DungeonStory.World.Runtime;
+using DungeonStory.World.Residents;
 using DungeonStory.World.Spatial;
 using NUnit.Framework;
 using UnityEditor;
@@ -32,7 +33,9 @@ namespace DungeonStory.Tests.WorldContracts
         {
             PendingRequestsRespectResidentsAndCancelWithoutCreatingStock();
             InstalledItemsReservePhysicalStockAndRestoreWithoutRepeatingRecords();
-            ChangingBedsReleasesOldItemsWithoutCopyingThem();
+            ChangingBedsMovesTheOriginalItem();
+            DecorationUsesOnlyAvailableStock();
+            PersonalityChangesTheChoice();
             InvalidSavedRequesterIsRejectedWithoutChangingTheLiveWorld();
             OwnershipWorksWithDifferentTagsAndSlotIds();
         }
@@ -254,18 +257,75 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(Stock(world, Bed), Is.Zero);
         }
 
-        private static void ChangingBedsReleasesOldItemsWithoutCopyingThem()
+        private static void EnableHauling(GridWorld world)
+        {
+            foreach (string work in ResidentWorkKinds.Supported)
+                Assert.That(world.Residents.TrySetWorkPriority(A, work, work == ResidentWorkKinds.Hauling ? 1 : 0), Is.True);
+        }
+
+        private static void PersonalityChangesTheChoice()
+        {
+            var world = Create();
+            const string warmth = "trait:modular:warm", vase = "quest:table-vase";
+            var residents = world.Residents;
+            if (residents.GetTraits(B).Any(row => row.Id == warmth))
+                Assert.That(residents.TryLoseTrait(B, warmth), Is.True);
+            double dollScore = residents.BedsideInterest(B, Item, null);
+            double vaseScore = residents.BedsideInterest(B, vase, null);
+            Assert.That(residents.TryGainTrait(B, warmth), Is.True);
+            Assert.That(residents.BedsideInterest(B, Item, null), Is.GreaterThan(dollScore));
+            Assert.That(residents.BedsideInterest(B, vase, null), Is.EqualTo(vaseScore));
+            Assert.That(residents.BedsideInterest(B, Item, null), Is.Not.EqualTo(residents.BedsideInterest(A, Item, null)));
+        }
+
+        private static void DecorationUsesOnlyAvailableStock()
+        {
+            var world = Create();
+            const string vase = "quest:table-vase";
+            Assert.That(world.Residents.BedsideInterest("unregistered", Item, null), Is.Zero);
+            double interest = world.Residents.BedsideInterest(B, Item, null);
+            Assert.That(interest, Is.GreaterThan(0));
+            Assert.That(world.Residents.BedsideInterest(B, vase, vase), Is.GreaterThan(world.Residents.BedsideInterest(B, vase, null)));
+            Assert.That(world.Residents.TryAssignSleepingPlace(A, null, out var reason), Is.True, reason);
+            Settle(world);
+            Assert.That(world.Facilities.ReadAttachments(Bed).All(row => row.DesiredItem == null), Is.True);
+            Assert.That(world.Construction.TryAddSupply("decor-stock", new CellCoord(19, 0), 8, out reason), Is.True, reason);
+            Assert.That(world.Construction.TryDepositSupply("decor-stock", Item, 1), Is.True);
+            Assert.That(world.Construction.UncommittedStock(Item), Is.EqualTo(1));
+            EnableHauling(world);
+            for (int tick = 0; tick < 900 && !world.Facilities.ReadAttachments(Bed).Any(row => row.AppliedItem == Item); tick++)
+                world.Tick(.1, Air);
+            Assert.That(world.Facilities.ReadAttachments(Bed).Count(row => row.AppliedItem == Item && row.Requester == B), Is.EqualTo(1));
+            Assert.That(world.Construction.UncommittedStock(Item), Is.Zero);
+            Assert.That(Records(world, B), Is.EqualTo(1));
+            world = Reload(world);
+            Assert.That(world.Residents.BedsideInterest(B, Item, null), Is.EqualTo(interest));
+            Assert.That(world.Residents.TryAssignSleepingPlace(A, Bed, out reason), Is.True, reason);
+            Settle(world);
+            Assert.That(world.Facilities.ReadAttachments(Bed).Count(row => row.DesiredItem != null), Is.EqualTo(1));
+            Assert.That(Records(world, B), Is.EqualTo(1));
+        }
+
+        private static void ChangingBedsMovesTheOriginalItem()
         {
             var world = Create(); Request(world, A, First); Request(world, B, Second);
             Assert.That(world.Facilities.TryDepositItem(Bed, Item, 2), Is.True); Settle(world);
             Assert.That(world.Residents.TryAssignSleepingPlace(A, OtherBed, out var reason), Is.True, reason);
             CheckItem(world, Bed, First, null, false); CheckItem(world, Bed, Second, B, true);
-            CheckItem(world, OtherBed, First, null, false);
-            Assert.That(Stock(world, Bed), Is.EqualTo(2)); Assert.That(Stock(world, OtherBed), Is.Zero);
-            Request(world, A, First); Settle(world);
             CheckItem(world, OtherBed, First, A, false);
-            Assert.That(world.Facilities.TryWithdrawItem(Bed, Item, 1), Is.True);
-            Assert.That(world.Facilities.TryDepositItem(OtherBed, Item, 1), Is.True); Settle(world);
+            Assert.That(Stock(world, Bed), Is.EqualTo(2));
+            Assert.That(Stock(world, OtherBed), Is.Zero);
+            Assert.That(world.Residents.TryAssignSleepingPlace(B, OtherBed, out reason), Is.False);
+            CheckItem(world, Bed, Second, B, true);
+            Assert.That(world.Construction.UncommittedStock(Item), Is.Zero, "One held item, one requested move.");
+            world = Reload(world);
+            CheckItem(world, OtherBed, First, A, false);
+            EnableHauling(world);
+            for (int tick = 0; tick < 900 && Read(world, OtherBed, First).Pending; tick++)
+                world.Tick(.1, Air);
+            Assert.That(Stock(world, Bed), Is.EqualTo(1));
+            Assert.That(Records(world, A), Is.EqualTo(2));
+            Assert.That(Records(world, B), Is.EqualTo(1));
             CheckItem(world, OtherBed, First, A, true);
             Assert.That(Stock(world, Bed) + Stock(world, OtherBed), Is.EqualTo(2));
             world = Reload(world);

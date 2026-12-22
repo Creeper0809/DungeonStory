@@ -42,6 +42,192 @@ namespace DungeonStory.Tests.WorldContracts
             return id;
         }
         [Test]
+        public static void LosingEars_DoesNotRedirectHitsOutsideTheHead()
+        {
+            var world = Create();
+            // Compare the same actor: independently generated residents may have different torso organs.
+            var saved = GridWorldPersistence.CaptureForSceneReload(world);
+            Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, world, out var copy, out var reason), Is.True, reason);
+            Assert.That(copy.Bodies.TrySever(Actor, "ear:left"), Is.True);
+            Assert.That(copy.Bodies.TrySever(Actor, "ear:right"), Is.True);
+            bool earHit = false, otherHit = false;
+            for (uint seed = 0; seed < 256 && !(earHit && otherHit); seed++)
+            {
+                Assert.That(world.TryApplyCombatHitForSetup(Actor, seed, .005, out var intact), Is.True);
+                Assert.That(copy.TryApplyCombatHitForSetup(Actor, seed, .005, out var missing), Is.True);
+                bool ear = intact.Id == "ear:left" || intact.Id == "ear:right";
+                Assert.That(missing.Id, Is.EqualTo(ear ? "head" : intact.Id));
+                earHit |= ear;
+                otherHit |= missing.Id != "head";
+            }
+            Assert.That(earHit && otherHit, Is.True);
+        }
+
+        [Test]
+        public static void EarGuard_OnlyShieldsWornEar()
+        {
+            var world = Create();
+            Assert.That(world.TryGrantStartingEquipmentForSetup(Actor, new[] { "equipment-item:armor:ear-guard" }), Is.True);
+            var slot = world.EquipmentQuery.ReadLoadout(Actor).Single().Bindings.Single().Slot;
+            Assert.That(slot, Is.EqualTo("ear:left"));
+            bool covered = false, bare = false;
+            for (uint seed = 0; seed < 256 && !(covered && bare); seed++)
+            {
+                Assert.That(world.TryApplyCombatHitForSetup(Other, seed, .005, out var exposed), Is.True);
+                if (exposed.Id != "ear:left" && exposed.Id != "ear:right") continue;
+                Assert.That(world.TryApplyCombatHitForSetup(Actor, seed, .005, out var hit), Is.True);
+                Assert.That(hit.Id, Is.EqualTo(exposed.Id));
+                if (hit.Id == slot)
+                {
+                    Assert.That(hit.Health, Is.GreaterThan(exposed.Health));
+                    covered = true;
+                }
+                else
+                {
+                    Assert.That(hit.Health, Is.EqualTo(exposed.Health).Within(1e-6));
+                    bare = true;
+                }
+            }
+            Assert.That(covered && bare, Is.True, "Expected a hit on each ear.");
+        }
+
+        [Test]
+        public static void PairedEars_HearingAndMountsFollowEachSurvivingSide()
+        {
+            const string left = "ear:left", right = "ear:right", hearing = "capacity:auditory-sensing";
+            const string guard = "equipment-item:armor:ear-guard", ring = "equipment-item:accessory:earring";
+            var world = Create();
+            double Hearing()
+            {
+                Assert.That(world.Bodies.TryReadCapacity(Actor, hearing, out var value), Is.True);
+                return value;
+            }
+            Assert.That(Hearing(), Is.EqualTo(1).Within(1e-6));
+            Assert.That(world.Bodies.TryReadPart(Actor, left, out var ear), Is.True);
+            Assert.That(ear.ParentId, Is.EqualTo("head"));
+            Assert.That(world.Bodies.TryInjure(Actor, left, ear.MaxHealth / 2), Is.True);
+            Assert.That(Hearing(), Is.EqualTo(.75).Within(1e-6));
+            Assert.That(world.Bodies.TryTreat(Actor, left, ear.MaxHealth / 2), Is.True);
+            Assert.That(Hearing(), Is.EqualTo(1).Within(1e-6));
+            var sound = new DungeonStory.World.Expeditions.AssaultNoise(hearing, 3);
+            var sentry = new CellCoord(4, 0);
+            var approach = new CellCoord(2, 0);
+            Assert.That(sound.IsAudible(sentry, approach, Hearing()), Is.True);
+            Assert.That(world.Bodies.TrySever(Actor, left), Is.True);
+            Assert.That(Hearing(), Is.EqualTo(.5).Within(1e-6));
+            Assert.That(sound.IsAudible(sentry, approach, Hearing()), Is.False);
+            Assert.That(sound.IsAudible(sentry, new CellCoord(3, 0), Hearing()), Is.True);
+            Assert.That(world.TryGrantStartingEquipmentForSetup(Actor, new[] { guard }), Is.True);
+            Assert.That(world.TryGrantStartingEquipmentForSetup(Other, new[] { guard, ring }), Is.True);
+            Assert.That(world.TryCreateIndividualItemForSetup(Storage, ring, out var extra), Is.True);
+            Assert.That(world.Equipment.TryRequestEquip(Actor, extra, out _), Is.False);
+            Assert.That(Read(world, extra).Reserved, Is.False);
+            world = Reload(world);
+            Assert.That(world.Bodies.TryReadPart(Actor, left, out var gone) && gone.Missing, Is.True);
+            Assert.That(world.EquipmentQuery.ReadLoadout(Actor).Single().Bindings.Single().Slot, Is.EqualTo(right));
+            Assert.That(world.EquipmentQuery.ReadLoadout(Other).Select(i => i.Bindings.Single().Slot), Is.EquivalentTo(new[] { left, right }));
+            Assert.That(Hearing(), Is.EqualTo(.5).Within(1e-6));
+            Assert.That(world.Bodies.TrySever(Actor, right), Is.True);
+            Assert.That(Hearing(), Is.Zero);
+            Assert.That(world.EquipmentQuery.ReadLoadout(Actor).Single().Usable, Is.False);
+            Assert.That(world.Equipment.TryUnequip(Actor, world.EquipmentQuery.ReadLoadout(Actor).Single().Instance, out _), Is.True);
+            Assert.That(world.EquipmentQuery.EvaluateEquip(Actor, extra).Allowed, Is.False);
+        }
+
+        [Test]
+        public static void SpeciesAnatomy_TailArmorOnlyProtectsAnExistingTail()
+        {
+            const string guard = "equipment-item:armor:tail-guard", tail = "tail", human = "visitor-without-tail";
+            var world = Create();
+            var origin = new DungeonStory.World.Residents.CharacterOriginProfile(17,
+                Array.Empty<DungeonStory.World.Residents.InitialProficiency>(), human, "human");
+            Assert.That(world.Construction.Workforce.TryAdd(human, new CellCoord(2, 0), 32, origin: origin), Is.True);
+            Assert.That(world.Residents.TryEnroll(human), Is.True);
+            Assert.That(world.Bodies.TryReadPart(human, tail, out _), Is.False);
+            Assert.That(world.Bodies.TryReadPart(Actor, tail, out var start), Is.True);
+            Assert.That(start.Missing, Is.False);
+            Assert.That(world.Bodies.TryInjure(Actor, "hand:left", 4), Is.True);
+            Assert.That(world.Bodies.TryReadPart(Actor, "hand:left", out var hand), Is.True);
+            // Unmodified tissue is absent from the sparse save, including pre-extension bodies.
+            world = Reload(world);
+            Assert.That(world.Bodies.TryReadPart(Actor, tail, out var healthy), Is.True);
+            Assert.That(healthy.Health, Is.EqualTo(start.MaxHealth));
+            Assert.That(world.Bodies.TryReadPart(Actor, hand.Id, out var restoredHand), Is.True);
+            Assert.That(restoredHand.Health, Is.EqualTo(hand.Health));
+            Assert.That(world.Bodies.TryReadPart(human, tail, out _), Is.False);
+            Assert.That(world.TryCreateIndividualItemForSetup(Storage, guard, out var candidate), Is.True);
+            Assert.That(world.EquipmentQuery.EvaluateEquip(human, candidate).Allowed, Is.False);
+            Assert.That(world.Equipment.TryRequestEquip(human, candidate, out _), Is.False);
+            Assert.That(Read(world, candidate).Reserved, Is.False);
+            Assert.That(world.EquipmentQuery.EvaluateEquip(Actor, candidate).Allowed, Is.True);
+            Assert.That(world.TryGrantStartingEquipmentForSetup(Actor, new[] { "equipment-item:armor:cuirass", guard }), Is.True);
+            var item = world.EquipmentQuery.ReadLoadout(Actor).Single(i => i.Definition.Item == guard);
+            Assert.That(item.Bindings.Single().Slot, Is.EqualTo(tail));
+            bool testedTail = false;
+            for (uint seed = 0; seed < 256 && !testedTail; seed++)
+            {
+                Assert.That(world.TryApplyCombatHitForSetup(Other, seed, .005, out var exposed), Is.True);
+                if (exposed.Id != tail) continue;
+                Assert.That(world.TryApplyCombatHitForSetup(Actor, seed, .005, out var protectedPart), Is.True);
+                Assert.That(protectedPart.Id, Is.EqualTo(tail));
+                Assert.That(protectedPart.Health, Is.GreaterThan(exposed.Health));
+                Assert.That(protectedPart.Health, Is.LessThan(start.MaxHealth));
+                testedTail = true;
+            }
+            Assert.That(testedTail, Is.True, "No tail hit among surviving tissue");
+            Assert.That(world.Bodies.TryReadPart(Actor, tail, out var injured), Is.True);
+            world = Reload(world);
+            Assert.That(world.Bodies.TryReadPart(Actor, tail, out var restored), Is.True);
+            Assert.That(restored.Health, Is.EqualTo(injured.Health).Within(.00001));
+            Assert.That(world.EquipmentQuery.ReadLoadout(Actor).Single(i => i.Instance == item.Instance)
+                .Bindings.Single().Slot, Is.EqualTo(tail));
+            Assert.That(world.Bodies.TrySever(Other, tail), Is.True);
+            Assert.That(world.EquipmentQuery.EvaluateEquip(Other, candidate).Allowed, Is.False);
+            world = Reload(world);
+            Assert.That(world.Bodies.TryReadPart(Other, tail, out var gone) && gone.Missing, Is.True);
+            Assert.That(world.EquipmentQuery.EvaluateEquip(Other, candidate).Allowed, Is.False);
+        }
+
+        [Test]
+        public static void TailGuard_CancelAndRetryRecordsOnlyTheCompletedEquip()
+        {
+            var world = Create();
+            Assert.That(world.TryCreateIndividualItemForSetup(Storage, "equipment-item:armor:tail-guard", out var guard), Is.True);
+            Assert.That(world.Equipment.TryRequestEquip(Actor, guard, out var reason), Is.True, reason);
+            Assert.That(world.Equipment.TryCancelEquipOrder(Actor, out reason), Is.True, reason);
+            Assert.That(EquipmentLogs(world), Is.Zero);
+            Assert.That(world.Equipment.TryRequestEquip(Actor, guard, out reason), Is.True, reason);
+            Advance(world, () => !world.EquipmentQuery.TryReadTask(Actor, out _));
+            Assert.That(world.EquipmentQuery.ReadLoadout(Actor).Single().Instance, Is.EqualTo(guard));
+            Assert.That(EquipmentLogs(world), Is.EqualTo(1));
+            world = Reload(world);
+            Assert.That(world.EquipmentQuery.ReadLoadout(Actor).Single().Bindings.Single().Slot, Is.EqualTo("tail"));
+            Assert.That(EquipmentLogs(world), Is.EqualTo(1));
+        }
+
+        [Test]
+        public static void CarriedGear_UsesCatalogMassOnceWhetherWornOrStored()
+        {
+            var world = Create();
+            long Carried()
+            {
+                Assert.That(world.Construction.Workforce.TryReadCarryLoad(Actor, out var grams, out _), Is.True);
+                return grams;
+            }
+
+            long original = Carried();
+            int unit = world.Facilities.GetItemMassGrams(Shirt);
+            Assert.That(unit, Is.Positive);
+            Assert.Throws<ArgumentException>(() => world.Facilities.GetItemMassGrams("invalid:missing-item"));
+            Assert.That(world.TryGrantStartingEquipmentForSetup(Actor, new[] { Shirt }), Is.True);
+            var shirt = world.EquipmentQuery.ReadLoadout(Actor).Single();
+            Assert.That(Carried(), Is.EqualTo(original + unit));
+            Assert.That(world.Equipment.TryUnequip(Actor, shirt.Instance, out var reason), Is.True, reason);
+            Assert.That(Carried(), Is.EqualTo(original + unit));
+            Assert.That(Read(world, shirt.Instance).Container, Is.EqualTo(IndividualContainerKey.Character(Actor)));
+        }
+
+        [Test]
         public static void WornResident_DepartsReloadsAndReturns_WithTheSamePhysicalOutfit()
         {
             var world = ExpeditionContractTests.CreateWorld(); var actor = ExpeditionContractTests.ScoutCompany[0];

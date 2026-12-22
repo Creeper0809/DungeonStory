@@ -9,13 +9,13 @@ namespace DungeonStory.World.Runtime
 
     public readonly struct CapacityInput
     {
-        internal readonly string Id;
+        internal readonly string Id, Label;
         internal readonly CapacityRole Role;
         internal readonly double Weight, Threshold;
 
-        public CapacityInput(string id, CapacityRole role, double weight, double threshold)
+        public CapacityInput(string id, CapacityRole role, double weight, double threshold, string label = null)
         {
-            Id = id; Role = role; Weight = weight; Threshold = threshold;
+            Id = id; Label = label; Role = role; Weight = weight; Threshold = threshold;
         }
     }
 
@@ -29,7 +29,7 @@ namespace DungeonStory.World.Runtime
 
         internal bool TryEvaluate(WorldActor actor, out double factor) => actor.TryEvaluateCapacity(this, out factor);
 
-        internal bool TryCompute(ResidentBody body, out double factor)
+        internal bool TryCompute(ResidentBody body, out double factor, PerformanceCalculation report = null)
         {
             factor = 0;
             if (body == null) return false;
@@ -46,16 +46,26 @@ namespace DungeonStory.World.Runtime
                 if (columns[i] < 0) continue;
                 ref readonly var input = ref inputs[i];
                 double value = body.Capacity(columns[i]);
-                if ((input.Role & CapacityRole.Required) != 0 && value < input.Threshold) return false;
+                bool blocked = (input.Role & CapacityRole.Required) != 0 && value < input.Threshold;
+                if (blocked && report == null) return false;
+                double ceiling = (input.Role & CapacityRole.Bottleneck) != 0 ? .25 + .75 * value : double.PositiveInfinity;
+                report?.AddCapacity(input, value, ceiling, blocked);
                 if ((input.Role & CapacityRole.Contribution) != 0)
                 {
                     sum += value * input.Weight;
                     weights += input.Weight;
                 }
-                if ((input.Role & CapacityRole.Bottleneck) != 0) limit = Math.Min(limit, .25 + .75 * value);
+                limit = Math.Min(limit, ceiling);
             }
             if (weights <= 0) return false;
-            factor = Math.Min(sum / weights, limit);
+            double average = sum / weights;
+            if (report != null)
+            {
+                report.BodyAverage = average;
+                report.Ceiling = limit;
+                if (report.Blocked) return false;
+            }
+            factor = Math.Min(average, limit);
             return true;
         }
 

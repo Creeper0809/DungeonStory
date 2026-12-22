@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
   recipeKey: outfitting:cuirass
   seconds: 10
+  workSpeed: {fileID: 11400000, guid: 737629a3b1ea91046804f5164c5129dc, type: 2}
+  requiresWaterBank: 0
   inputs:
   - item: {fileID: 11400000, guid: d7a8baa6d1175fd49b9a1c95a271ee34, type: 2}
     units: 5
@@ -23,4 +25,11 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: f56ad5a9a089f7443bcf066a14438c1f, type: 2}
     units: 1
   fluid: {fileID: 0}
+  capturedPollutionMass: 0
+  treatedQuality: {fileID: 0}
+  purificationUnitsPerSecond: 0
+  capturedPollutionCapacity: 0
   fluidUnits: 0
+  fluidInputs: []
+  fluidOutputs: []
+  representativeProduct: {fileID: 0}

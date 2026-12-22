@@ -20,6 +20,7 @@ namespace DungeonStory.Tests.WorldContracts
         {
             SameNeighboursChooseByDistanceOrSavedAffinity(0, B);
             SameNeighboursChooseByDistanceOrSavedAffinity(3, C);
+            PlayInvitationsUseTheAskersAffinity();
             APreferredBuilderFinishesWorkWhileTheOtherTwoPlay();
             ARestrictedPassageExcludesThePreferredNeighbour();
         }
@@ -33,6 +34,21 @@ namespace DungeonStory.Tests.WorldContracts
             world = Restore(world, ResidentNeedTests.Save(world));
             Assert.That(world.Residents.AffinityBetween(A, C), Is.EqualTo(affinity));
             CheckFirstGame(world, partner);
+        }
+
+        [Test]
+        public static void PlayInvitationsUseTheAskersAffinity()
+        {
+            var world = StartFreeTime(Neighbours(), 3);
+            var saved = ResidentNeedTests.Save(world);
+            var pair = saved.residents.relationships.Single(row => row.first == A && row.second == C);
+            pair.directional = true;
+            pair.affinity = 0;
+            pair.reverseAffinity = 3;
+            CheckFirstGame(Restore(world, saved), B);
+            pair.affinity = 3;
+            pair.reverseAffinity = 0;
+            CheckFirstGame(Restore(world, saved), C);
         }
 
         [Test]
@@ -102,6 +118,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(Worker(world, B).Cell, Is.EqualTo(At(3)));
             Assert.That(Worker(world, C).Cell, Is.EqualTo(At(4)));
             int startingAffinity = world.Residents.AffinityBetween(A, expected);
+            int reverse = world.Residents.AffinityBetween(expected, A);
             Until(world, () => Read(world, A).ActivityId == "activity:paired-play", "A asks to play");
             Assert.That(Read(world, A).PartnerId, Is.Null);
             Until(world, () => Read(world, A).PartnerId != null || Read(world, B).PartnerId != null, "first pair forms");
@@ -111,6 +128,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(Read(world, A).PlaySessions, Is.Zero);
             Until(world, () => Read(world, A).PlaySessions > 0, "the selected pair completes its game");
             Assert.That(world.Residents.AffinityBetween(A, expected), Is.EqualTo(startingAffinity + 1));
+            Assert.That(world.Residents.AffinityBetween(expected, A), Is.EqualTo(reverse + 1));
             var record = world.Residents.GetRecentActivity(A).Single(row => row.KindId == PlayRecord);
             foreach (string id in new[] { A, expected })
             {

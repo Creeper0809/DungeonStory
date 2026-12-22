@@ -4,6 +4,11 @@ using System.Collections.Generic;
 
 namespace DungeonStory.World.Residents
 {
+    public sealed partial class SavedResident
+    {
+        public double aptitudeMood;
+    }
+
     public readonly struct MoodContribution
     {
         public string Label { get; }
@@ -52,7 +57,27 @@ namespace DungeonStory.World.Residents
         private readonly ResidentNeeds needs;
         private double eventLoss;
         private readonly MoodImpressions impressions;
-        internal void AdvanceImpressions(double seconds) => impressions.Advance(seconds);
+        // Keep points in the same units as the aptitude definition and the save.
+        private double aptitudeMood, aptitudeDecayPerSecond;
+        private double AptitudeBonus => aptitudeMood / 100;
+
+        internal void CreditAptitude(double units, AptitudeBonuses aptitude, double weight)
+        {
+            if (aptitude == null) throw new ArgumentNullException(nameof(aptitude));
+            if (!double.IsFinite(units) || units < 0) throw new ArgumentOutOfRangeException(nameof(units));
+            if (!(weight >= 0 && weight <= 1)) throw new ArgumentOutOfRangeException(nameof(weight));
+            if (units == 0 || weight == 0) return;
+            needs.CreditAptitudeWork(units, aptitude, weight);
+            aptitudeMood = Math.Min(aptitude.MaxMood, aptitudeMood + units * weight * aptitude.MoodPerUnit);
+            aptitudeDecayPerSecond = aptitude.MoodDecayPerSecond;
+        }
+
+        internal void AdvanceEffects(double seconds)
+        {
+            impressions.Advance(seconds);
+            if (aptitudeMood > 0) aptitudeMood = Math.Max(0, aptitudeMood - seconds * aptitudeDecayPerSecond);
+        }
+
         private double sharedRestRemaining;
         private double uncomfortableRestRemaining;
         internal double UncomfortableRestPenalty => uncomfortableRestRemaining > 0 ? routine.Romance.Discomfort : 0;
@@ -84,7 +109,8 @@ namespace DungeonStory.World.Residents
             get
             {
                 ReadTraitMood(out double baseOffset, out double distressScale);
-                return Math.Clamp(routine.BaseMood + baseOffset + needs.Comfort + HygieneMood + SharedRestBonus + impressions.Value - UncomfortableRestPenalty - eventLoss * distressScale, 0, 1);
+                return Math.Clamp(routine.BaseMood + baseOffset + needs.Comfort + HygieneMood + SharedRestBonus + AptitudeBonus +
+                    impressions.Value - UncomfortableRestPenalty - eventLoss * distressScale, 0, 1);
             }
         }
         internal int EffectCount { get; private set; }
@@ -102,6 +128,7 @@ namespace DungeonStory.World.Residents
             double hygiene = HygieneMood;
             if(hygiene!=0) target.Add(new MoodContribution(needs.Hygiene.BodyLabel,hygiene));
             if (SharedRestBonus != 0) target.Add(new MoodContribution("연인과 함께 잠", SharedRestBonus));
+            if (aptitudeMood > 0) target.Add(new MoodContribution("적성에 맞는 일", AptitudeBonus));
             if (UncomfortableRestPenalty != 0) target.Add(new MoodContribution("불편한 동침", -UncomfortableRestPenalty));
             for (int i = 0; i < exposure.Length; i++)
             {
@@ -193,6 +220,7 @@ namespace DungeonStory.World.Residents
 
         internal void Capture(SavedResident row)
         {
+            row.aptitudeMood = aptitudeMood;
             row.sharedRestRemaining = sharedRestRemaining;
             row.uncomfortableRestRemaining = uncomfortableRestRemaining;
             row.fixationCause = Fixation?.Id;
@@ -208,10 +236,14 @@ namespace DungeonStory.World.Residents
             if (saved.Count > 0) row.distress = saved.ToArray();
         }
 
-        internal void Restore(SavedResident row)
+        internal void Restore(SavedResident row, AptitudeBonuses aptitude)
         {
+            if (!double.IsFinite(row.aptitudeMood) || row.aptitudeMood < 0 || row.aptitudeMood > (aptitude?.MaxMood ?? 0))
+                throw new ArgumentException("Invalid saved aptitude mood for " + row.id);
             if (!double.IsFinite(row.sharedRestRemaining) || row.sharedRestRemaining < 0) throw new ArgumentException("Invalid saved shared rest duration.");
             if (!double.IsFinite(row.uncomfortableRestRemaining) || row.uncomfortableRestRemaining < 0) throw new ArgumentException("Invalid saved discomfort.");
+            aptitudeMood = row.aptitudeMood;
+            aptitudeDecayPerSecond = aptitude?.MoodDecayPerSecond ?? 0;
             uncomfortableRestRemaining = Math.Min(routine.Romance.DiscomfortDuration, row.uncomfortableRestRemaining);
             sharedRestRemaining = Math.Min(routine.SharedRestDuration, row.sharedRestRemaining);
             var seen = new HashSet<string>(StringComparer.Ordinal);

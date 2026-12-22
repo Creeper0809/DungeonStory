@@ -68,6 +68,88 @@ namespace DungeonStory.World.Residents
         }
     }
 
+    internal sealed class FamilyDiscretionRules
+    {
+        private readonly int weakTrustAt, strongTrustAt, friendTrust;
+        private readonly float personalityThreshold;
+        private readonly int privacyCost, relationshipCost, relayCost, namingCost;
+
+        internal FamilyDiscretionRules(int weakTrustAt, int strongTrustAt, int friendTrust, float personalityThreshold,
+            int privacyCost, int relationshipCost, int relayCost, int namingCost)
+        {
+            if (weakTrustAt < 1 || strongTrustAt <= weakTrustAt || friendTrust < 1 || friendTrust > 2 ||
+                !(personalityThreshold > 0 && personalityThreshold <= 1))
+                throw new ArgumentException("Invalid family discretion trust or personality thresholds.");
+            if (Points(privacyCost) != privacyCost || Points(relationshipCost) != relationshipCost ||
+                Points(relayCost) != relayCost || Points(namingCost) != namingCost)
+                throw new ArgumentException("Family disclosure costs must be between 0 and 2.");
+            this.weakTrustAt = weakTrustAt;
+            this.strongTrustAt = strongTrustAt;
+            this.friendTrust = friendTrust;
+            this.personalityThreshold = personalityThreshold;
+            this.privacyCost = privacyCost;
+            this.relationshipCost = relationshipCost;
+            this.relayCost = relayCost;
+            this.namingCost = namingCost;
+        }
+
+        private static int Points(int value) => Math.Clamp(value, 0, 2);
+
+        internal int Trust(int affinity, int trustDelta = 0)
+        {
+            int initial = affinity >= strongTrustAt ? 2 : affinity >= weakTrustAt ? 1 : 0;
+            return Points(initial + Math.Clamp(trustDelta, -2, 2));
+        }
+
+        internal Voice Speaker(CharacterProfile profile, in ResidentTraitLiveContext live) =>
+            new Voice(this, Bias(profile.Traits.ReadPersonalityAxis("axis:bold", in live)),
+                Bias(profile.Traits.ReadPersonalityAxis("axis:warm", in live)),
+                Bias(profile.Traits.ReadPersonalityAxis("axis:talkative", in live)));
+
+        private int Bias(double value) => value >= personalityThreshold ? 1 : value <= -personalityThreshold ? -1 : 0;
+
+        // Each motive is absent, weak or strong. Only a strictly positive margin justifies disclosure.
+        internal readonly struct Voice
+        {
+            private readonly FamilyDiscretionRules rules;
+            private readonly int confrontation, concern, warm, talkative;
+
+            internal Voice(FamilyDiscretionRules rules, int bold, int warm, int talkative)
+            {
+                this.rules = rules;
+                this.warm = warm;
+                this.talkative = talkative;
+                confrontation = 1 - bold;
+                concern = Points(rules.privacyCost + warm);
+            }
+
+            internal int Warn(int spouseTrust, int carrierTrust, int evidence) =>
+                evidence <= 0 ? 0 : spouseTrust + evidence - carrierTrust - Points(concern + 2 - evidence);
+
+            internal int Relay(int friendTrust, int evidence, int risk) =>
+                friendTrust < rules.friendTrust || evidence <= 0 ? 0 :
+                friendTrust + Points(evidence + talkative) - risk - concern - rules.relayCost;
+
+            internal int Ask(int carrierTrust, int evidence) =>
+                evidence <= 0 ? 0 : carrierTrust + evidence - confrontation - concern;
+
+            internal int Confide(int friendTrust, int need, int risk) =>
+                friendTrust < rules.friendTrust || need <= 0 ? 0 :
+                friendTrust + Points(need + talkative) - risk - concern - 1;
+
+            internal int Responsibility(int fatherTrust, int need, int risk) =>
+                need <= 0 ? 0 : fatherTrust + need - risk - Points(confrontation + 1 - fatherTrust);
+
+            internal int Admit(int spouseTrust, int guilt, int evidence) =>
+                guilt <= 0 && evidence <= 0 ? 0 :
+                guilt + Points(evidence + warm) - Points(rules.relationshipCost + 2 - spouseTrust) - confrontation;
+
+            // An admission has already addressed guilt. Naming the other parent is a separate decision.
+            internal int NameFather(int spouseTrust, int evidence, int risk) =>
+                spouseTrust + evidence - risk - concern - rules.namingCost;
+        }
+    }
+
     internal sealed class ResidentJournalRules
     {
         internal JournalKind PairedPlay { get; }
@@ -85,6 +167,9 @@ namespace DungeonStory.World.Residents
         internal JournalKind Recruited { get; }
         internal JournalKind AdmissionHistory { get; }
         internal JournalKind HealthHistory { get; }
+        internal RumorRule PregnancyNews { get; }
+        internal RumorRule ParentageNews { get; }
+        internal FamilyDiscretionRules Discretion { get; }
         internal IReadOnlyList<RumorRule> Topics { get; }
         internal int MemoryLimit { get; }
         internal int ImportantLimit { get; }
@@ -100,11 +185,12 @@ namespace DungeonStory.World.Residents
         internal ResidentJournalRules(IEnumerable<JournalKind> events, JournalKind pairedPlay, JournalKind facilityUse,
             JournalKind distressStarted, JournalKind distressRecovered, JournalKind plunder,
             IEnumerable<RumorRule> topics, int memoryLimit, int importantLimit, JournalKind checkoutCompleted,
-            JournalKind replenishmentCompleted, JournalKind traitChanged = null, JournalKind recruited = null,
+            JournalKind replenishmentCompleted, FamilyDiscretionRules discretion, JournalKind traitChanged = null, JournalKind recruited = null,
             JournalKind admissionHistory = null, JournalKind harvestCompleted = null, JournalKind healthHistory = null, JournalKind shipmentDelivered = null, JournalKind expedition = null,
-            JournalKind equipmentChanged = null)
+            JournalKind equipmentChanged = null, RumorRule pregnancyNews = null, RumorRule parentageNews = null)
         {
             if (memoryLimit < 1 || importantLimit < 1) throw new ArgumentException("Journal retention limits must be positive.");
+            Discretion = discretion ?? throw new ArgumentNullException(nameof(discretion));
             PairedPlay = pairedPlay ?? throw new ArgumentNullException(nameof(pairedPlay));
             FacilityUse = facilityUse ?? throw new ArgumentNullException(nameof(facilityUse));
             DistressStarted = distressStarted ?? throw new ArgumentNullException(nameof(distressStarted));
@@ -120,6 +206,8 @@ namespace DungeonStory.World.Residents
             Recruited = recruited;
             AdmissionHistory = admissionHistory;
             HealthHistory = healthHistory;
+            PregnancyNews = pregnancyNews;
+            ParentageNews = parentageNews;
             MemoryLimit = memoryLimit;
             ImportantLimit = importantLimit;
             foreach (var kind in events)
@@ -131,18 +219,24 @@ namespace DungeonStory.World.Residents
             if (topics == null) throw new ArgumentNullException(nameof(topics));
             var groups = new Dictionary<JournalKind, List<RumorRule>>();
             var list = new List<RumorRule>();
-            foreach (var topic in topics)
+            foreach (var topic in topics) Register(topic);
+            if (PregnancyNews != null) Register(PregnancyNews, dedicated: true);
+            if (ParentageNews != null) Register(ParentageNews, dedicated: true);
+            foreach (var group in groups) topicsByEvent.Add(group.Key, group.Value.AsReadOnly());
+            Topics = list.AsReadOnly();
+
+            void Register(RumorRule topic, bool dedicated = false)
             {
                 if (topic == null) throw new ArgumentException("Missing rumor topic.");
                 if (!kinds.TryGetValue(topic.Source.Id, out var source) || source != topic.Source)
                     throw new ArgumentException($"Topic {topic.TopicId} uses an unbound journal event {topic.Source.Id}.");
+                if (dedicated && groups.ContainsKey(source))
+                    throw new ArgumentException($"Family topic {topic.TopicId} shares journal event {source.Id} with another topic.");
                 if (!topicsById.TryAdd(topic.TopicId, topic)) throw new ArgumentException($"Duplicate rumor topic ID: {topic.TopicId}.");
                 list.Add(topic);
                 if (!groups.TryGetValue(source, out var group)) groups.Add(source, group = new List<RumorRule>());
                 group.Add(topic);
             }
-            foreach (var group in groups) topicsByEvent.Add(group.Key, group.Value.AsReadOnly());
-            Topics = list.AsReadOnly();
         }
     }
 }

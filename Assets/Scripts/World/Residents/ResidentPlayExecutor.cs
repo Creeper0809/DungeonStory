@@ -205,7 +205,7 @@ namespace DungeonStory.World.Residents
         internal ResidentPlaySession CreateSession(ResidentAgent visitor, ResidentAgent host, ResidentPlayGame game, double multiplier = 1) =>
             new ResidentPlaySession(visitor, host, game, seconds * multiplier);
 
-        internal long DistanceBonus(int affinity) => Math.Min(maximumDistanceBonus, (long)affinity * cellsPerAffinity);
+        internal long DistanceBonus(int affinity) => Math.Clamp((long)affinity * cellsPerAffinity, -maximumDistanceBonus, maximumDistanceBonus);
 
         internal override ResidentScheduleSlot ScheduleCategory => ResidentScheduleSlot.Leisure;
         internal override bool Start(ResidentSystem system, ResidentAgent actor)

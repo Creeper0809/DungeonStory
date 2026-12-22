@@ -50,13 +50,19 @@ namespace DungeonStory.Tests.WorldContracts
             var ledger = new RelationshipLedger();
             ledger.CreditHospitality("guest", "staff", reward);
             Assert.That(ledger.AffinityBetween("guest", "staff"), Is.EqualTo(reward));
+            Assert.That(ledger.AffinityBetween("staff", "guest"), Is.Zero);
+            Assert.That(ledger.LastChange("guest", "staff"), Is.EqualTo(AffinityCause.Hospitality));
+            Assert.That(ledger.LastChange("staff", "guest"), Is.EqualTo(AffinityCause.None));
             Assert.That(ledger.HasLastingContact("guest"), Is.False);
             var contact = ledger.ReadContactHistory("guest", "staff");
             var loaded = new RelationshipLedger();
-            loaded.RestoreBond("guest", "staff", reward, PartnershipStage.None, hospitalityCount: contact.HospitalityMeetings, personal: contact.Personal);
+            loaded.RestoreBond("guest", "staff", reward, PartnershipStage.None, hospitalityCount: contact.HospitalityMeetings,
+                personal: contact.Personal, reverseAffinity: ledger.AffinityBetween("staff", "guest"));
             Assert.That(loaded.HasLastingContact("guest"), Is.False);
             loaded.CreditHospitality("guest", "staff", reward);
             Assert.That(loaded.HasLastingContact("guest"), Is.True);
+            Assert.That(loaded.AffinityBetween("guest", "staff"), Is.EqualTo(2 * reward));
+            Assert.That(loaded.AffinityBetween("staff", "guest"), Is.Zero);
             Assert.Throws<InvalidOperationException>(() => loaded.ForgetCasualContact("guest"));
             ledger.ForgetCasualContact("guest");
             Assert.That(ledger.Count, Is.Zero);
@@ -66,6 +72,8 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(personal.HasLastingContact("guest"), Is.True);
             var legacy = new RelationshipLedger();
             legacy.RestoreBond("guest", "staff", 1, PartnershipStage.None);
+            Assert.That(legacy.AffinityBetween("guest", "staff"), Is.EqualTo(1));
+            Assert.That(legacy.AffinityBetween("staff", "guest"), Is.EqualTo(1));
             Assert.That(legacy.HasLastingContact("guest"), Is.True, "An old save cannot identify the source of a legitimate personal bond.");
         }
 

@@ -101,8 +101,10 @@ namespace DungeonStory.World.Content
         [SerializeField] private BodyCapacityFactorSO nutritionEfficiency;
         [SerializeField] private WorkPerformanceFormulaSO haulingSpeed;
         [SerializeField] private WorkPerformanceFormulaSO constructionSpeed;
+        public string ConstructionSpeedId => constructionSpeed ? constructionSpeed.Id : null;
         [SerializeField] private CharacterPerformanceSO[] characterPerformance = Array.Empty<CharacterPerformanceSO>();
         [SerializeField] private CharacterPerformanceSO movementSpeed, combatMovement, carryingLimit, restockingSpeed, cookingSpeed, receptionSpeed, spending;
+        [SerializeField] private CharacterPerformanceSO huntingSpeed, butcherySpeed;
         [SerializeField] private CharacterPerformanceSO combatMeleePower, combatMeleeHit, combatRangedHit, combatArcanePower;
         [SerializeField] private SurgerySO[] surgeries = Array.Empty<SurgerySO>();
         [SerializeField] private CharacterSpeciesSO[] species = Array.Empty<CharacterSpeciesSO>();
@@ -312,7 +314,13 @@ namespace DungeonStory.World.Content
             candidate.DefenseSimulation.ConfigureObjectives(Array.ConvertAll(raidObjectives, objective => objective.Compile(relations.Item, relations.Performance)));
             candidate.ConfigureIncomingRoutes(raidRoute ? CampaignContentCompiler.CompileRaidOrigin(raidRoute) : null,
                 CampaignContentCompiler.CompileCaravanRoutes(caravanRoutes, EquipmentItem));
-            foreach (var source in harvestSources) candidate.WorkforceSimulation.RegisterHarvestSource(source.Create(relations.Item, relations.WorkSpeed, EquipmentItem));
+            foreach (var source in harvestSources)
+            {
+                var definition = source.Create(relations.Item, relations.WorkSpeed, EquipmentItem);
+                if (definition.Life?.Wildlife != null && (!huntingSpeed || !butcherySpeed || !combatRangedHit))
+                    throw new ArgumentException($"Wildlife {source.name} needs hunting, butchery and ranged combat formulas on {name}.");
+                candidate.WorkforceSimulation.RegisterHarvestSource(definition);
+            }
             foreach (var boundary in boundaryConstruction)
             {
                 if (!boundary) throw new ArgumentException("Missing boundary construction definition in " + name);
@@ -358,7 +366,7 @@ namespace DungeonStory.World.Content
             if (plans.Count == 0 && !defaultBody && !walkingCapacity)
             {
                 if (haulingSpeed || constructionSpeed || nutritionEfficiency || characterPerformance.Length != 0 ||
-                    movementSpeed || combatMovement || carryingLimit || restockingSpeed || cookingSpeed || receptionSpeed || spending || surgeries?.Length > 0 ||
+                    movementSpeed || combatMovement || carryingLimit || restockingSpeed || cookingSpeed || huntingSpeed || butcherySpeed || receptionSpeed || spending || surgeries?.Length > 0 ||
                     combatMeleePower || combatMeleeHit || combatRangedHit || combatArcanePower)
                     throw new ArgumentException("Health and capacity formulas require a body catalog.");
                 return new BodyContentCompiler();
@@ -397,6 +405,13 @@ namespace DungeonStory.World.Content
             }
             if (restockingSpeed && !restockingSpeed.IsWorkSpeed)
                 throw new ArgumentException("Restocking requires a work speed formula with fixed proficiency inputs.");
+            var hunt = Resolve(huntingSpeed);
+            if (huntingSpeed || butcherySpeed)
+            {
+                if (hunt == null || hunt.Domain != PerformanceDomain.Work || hunt.Channel != PerformanceChannel.Speed ||
+                    !hunt.SelectPrimary || hunt.Secondary != null || !butcherySpeed || !butcherySpeed.IsWorkSpeed)
+                    throw new ArgumentException($"Hunting requires a combat skill selector and butchery requires a fixed work speed on {name}.");
+            }
             var restock = BindAction(restockingSpeed);
             var haul = haulingSpeed ? haulingSpeed.WorkRule(Resolve(haulingSpeed), registered.Count == 0) : null;
             var build = constructionSpeed ? constructionSpeed.WorkRule(Resolve(constructionSpeed), registered.Count == 0) : null;
@@ -411,6 +426,7 @@ namespace DungeonStory.World.Content
             {
                 Walking = BindAction(movementSpeed), CombatWalking = BindAction(combatMovement),
                 Carrying = BindAction(carryingLimit), Cooking = BindAction(cookingSpeed),
+                Hunting = huntingSpeed ? huntingSpeed.Id : null, Butchery = BindAction(butcherySpeed),
                 Checkout = BindAction(receptionSpeed), Spending = BindAction(spending)
             }, nutrition);
             var combatRules = new[] { combatMovement, combatMeleePower, combatMeleeHit, combatRangedHit, combatArcanePower };

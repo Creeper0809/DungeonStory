@@ -101,9 +101,10 @@ namespace DungeonStory.World.Tactics
         private readonly Dictionary<string,ActionState> actions=new(StringComparer.Ordinal);
         private readonly ITacticalWorld world;
         private readonly ICharacterWeaponUse weapons;
+        private readonly IAttackPractice practice;
         private TacticalPolicy policy;
-        public TacticalActions(ITacticalWorld world,ICharacterWeaponUse weapons,TacticalPolicy policy)
-        {this.world=world??throw new ArgumentNullException(nameof(world));this.weapons=weapons??throw new ArgumentNullException(nameof(weapons));this.policy=policy??throw new ArgumentNullException(nameof(policy));}
+        public TacticalActions(ITacticalWorld world,ICharacterWeaponUse weapons,TacticalPolicy policy,IAttackPractice practice = null)
+        {this.world=world??throw new ArgumentNullException(nameof(world));this.weapons=weapons??throw new ArgumentNullException(nameof(weapons));this.policy=policy??throw new ArgumentNullException(nameof(policy));this.practice=practice;}
         public void Configure(TacticalPolicy value){if(actions.Count!=0)throw new InvalidOperationException("Cannot change active tactical policy.");policy=value??throw new ArgumentNullException(nameof(value));}
         public bool Validate(string actor,TacticalGoal goal,out string reason)
         {
@@ -149,9 +150,11 @@ namespace DungeonStory.World.Tactics
             world.Stop(actor);
             if(!unarmed)return;
             state.Strikes.Advance(seconds);
-            while(state.Strikes.TryTake(policy.UnarmedInterval,out uint seed))
+            double interval = practice?.AttackInterval(actor, WeaponAttackKind.Melee, policy.UnarmedInterval) ?? policy.UnarmedInterval;
+            while(state.Strikes.TryTake(interval,out uint seed))
             {
                 if(!world.TryHitUnarmed(actor,goal.Target,seed,policy.UnarmedInjury)){End(actor,"비무장 공격을 적용할 수 없습니다.",true);return;}
+                practice?.CreditAttack(actor, WeaponAttackKind.Melee, interval);
                 if(!world.TryReadEngagement(actor,goal.Target,out _)){End(actor,"공격 대상 전투 불능");return;}
             }
         }

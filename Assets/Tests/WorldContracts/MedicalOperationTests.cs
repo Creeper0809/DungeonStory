@@ -871,6 +871,29 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public static void ArtificialEar_RestoresHearingOnTheOperatedSide()
+        {
+            const string surgery = "surgery:fit-artificial-ear", item = "item:artificial-ear", ear = "ear:right";
+            var world = World();
+            Assert.That(world.Construction.TryDepositSupply(Store, item, 1), Is.True);
+            Assert.That(world.Medicine.CanStart(surgery, Doctor, Patient, ear, Store, out _), Is.False);
+            Assert.That(world.Bodies.TrySever(Patient, ear), Is.True);
+            Assert.That(world.Medicine.CanStart(surgery, Doctor, Patient, "ear:left", Store, out _), Is.False);
+            Assert.That(world.Medicine.TryStart(surgery, Doctor, Patient, ear, Store, out string error), Is.True, error);
+            world.Tick(2, Ambient);
+            world = Reload(world);
+            Assert.That(world.Construction.TryWithdrawSupply(Store, item, 1), Is.False);
+            for (int i = 0; i < 40 && world.Medicine.TryRead(Patient, out _); i++) world.Tick(1, Ambient);
+            Assert.That(world.Medicine.TryRead(Patient, out _), Is.False);
+            Assert.That(Stock(world, item), Is.Zero);
+            world = Reload(world);
+            Assert.That(world.Bodies.TryReadPart(Patient, ear, out var fitted), Is.True);
+            Assert.That(fitted.ImplantId, Is.EqualTo("implant:artificial-ear"));
+            Assert.That(world.Bodies.TryReadCapacity(Patient, "capacity:auditory-sensing", out var hearing), Is.True);
+            Assert.That(hearing, Is.EqualTo(.925).Within(1e-5));
+        }
+
+        [Test]
         public static void BedsideImplantReservesOnePhysicalComponentAcrossReload()
         {
             var world = World();

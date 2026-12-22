@@ -116,6 +116,8 @@ namespace DungeonStory.Tests.WorldContracts
                 if (catalog is System.Collections.ICollection collection)
                     Assert.That(collection.SyncRoot, Is.Not.InstanceOf<System.Collections.IList>());
                 Assert.That(catalog.Single().Description, Does.Contain("×0.625"));
+                Assert.That(catalog.Single().PersonalityAxes, Is.Empty);
+                Assert.That(catalog.Single().PersonalityEffects, Is.Empty);
                 Assert.That(world.Residents.TryGainTrait(Subject, Appetite), Is.True);
                 AssertRates(world, .625, 1);
                 Assert.That(world.Residents.TryUnenroll(Subject), Is.True);
@@ -386,6 +388,7 @@ namespace DungeonStory.Tests.WorldContracts
             var warmAxis = ScriptableObject.CreateInstance<ResidentPersonalityAxisSO>();
             var bold1 = ScriptableObject.CreateInstance<ResidentPersonalityBiasTraitSO>();
             var bold2 = ScriptableObject.CreateInstance<ResidentPersonalityBiasTraitSO>();
+            var moodBonus = ScriptableObject.CreateInstance<ResidentMoodScaleSO>();
             var cold = ScriptableObject.CreateInstance<ResidentPersonalityBiasTraitSO>();
             var traitA = ScriptableObject.CreateInstance<ResidentTraitSO>();
             var traitB = ScriptableObject.CreateInstance<ResidentTraitSO>();
@@ -397,7 +400,8 @@ namespace DungeonStory.Tests.WorldContracts
                 Edit(bold2, so => { so.FindProperty("axis").objectReferenceValue = boldAxis; so.FindProperty("delta").doubleValue = .6; });
                 Edit(cold, so => { so.FindProperty("axis").objectReferenceValue = warmAxis; so.FindProperty("delta").doubleValue = -.4; });
                 Edit(traitA, so => { so.FindProperty("id").stringValue = "trait:brave-a"; so.FindProperty("label").stringValue = "용감"; SetObjectArray(so, "effects", bold1, cold); });
-                Edit(traitB, so => { so.FindProperty("id").stringValue = "trait:reckless-b"; so.FindProperty("label").stringValue = "무모"; SetObjectArray(so, "effects", bold2); });
+                Edit(moodBonus, so => so.FindProperty("baseMoodOffset").doubleValue = .08);
+                Edit(traitB, so => { so.FindProperty("id").stringValue = "trait:reckless-b"; so.FindProperty("label").stringValue = "무모"; SetObjectArray(so, "effects", bold2, moodBonus); });
 
                 var world = Pair(settings => AppendTraits(settings, traitA, traitB));
                 Assert.That(world.Residents.ReadPersonalityAxis(Subject, "axis:bold"), Is.EqualTo(0));
@@ -405,7 +409,13 @@ namespace DungeonStory.Tests.WorldContracts
                 Assert.That(world.Residents.ReadPersonalityAxis(Subject, "axis:bold"), Is.EqualTo(.7).Within(Epsilon));
                 Assert.That(world.Residents.ReadPersonalityAxis(Subject, "axis:warm"), Is.EqualTo(-.4).Within(Epsilon));
 
+                var pure = world.Residents.GetTraits(Subject).Single(t => t.Id == "trait:brave-a");
+                Assert.That(pure.PersonalityAxes, Is.EquivalentTo(new[] { "axis:bold", "axis:warm" }));
+                Assert.That(pure.PersonalityEffects, Is.Empty);
                 Assert.That(world.Residents.TryGainTrait(Subject, "trait:reckless-b"), Is.True);
+                var combined = world.Residents.GetTraits(Subject).Single(t => t.Id == "trait:reckless-b");
+                Assert.That(combined.PersonalityAxes, Is.EqualTo(new[] { "axis:bold" }));
+                Assert.That(combined.PersonalityEffects, Is.EqualTo("기본 기분 +8점"));
                 Assert.That(world.Residents.ReadPersonalityAxis(Subject, "axis:bold"), Is.EqualTo(1.0).Within(Epsilon), "Stacked axis bias must clamp to +1.");
 
                 var copied = new Dictionary<string, double>(StringComparer.Ordinal);
@@ -425,6 +435,7 @@ namespace DungeonStory.Tests.WorldContracts
                 Object.DestroyImmediate(traitB);
                 Object.DestroyImmediate(bold1);
                 Object.DestroyImmediate(bold2);
+                Object.DestroyImmediate(moodBonus);
                 Object.DestroyImmediate(cold);
                 Object.DestroyImmediate(boldAxis);
                 Object.DestroyImmediate(warmAxis);

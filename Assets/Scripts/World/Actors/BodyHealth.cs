@@ -31,7 +31,7 @@ namespace DungeonStory.World.Residents
         internal void MaintainClinicalIllness(string id, Action<string,string> record)
         {
             var rule = Plan.Illness(id);
-            if (rule?.Condition != true) throw new InvalidOperationException("Missing clinical condition: " + id);
+            if (rule?.Condition != true || rule.Local) throw new InvalidOperationException("Missing clinical condition: " + id);
             var state = Match(rule, -1);
             if (state == null)
             {

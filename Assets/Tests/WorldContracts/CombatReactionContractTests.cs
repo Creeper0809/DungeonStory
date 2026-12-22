@@ -2,8 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using DungeonStory.World.Combat;
+using DungeonStory.World.Content;
+using DungeonStory.World.Environment;
+using DungeonStory.World.Liquids;
 using DungeonStory.World.Residents;
+using DungeonStory.World.Runtime;
+using DungeonStory.World.Spatial;
 using NUnit.Framework;
+using UnityEditor;
 
 namespace DungeonStory.Tests.WorldContracts
 {
@@ -11,9 +17,11 @@ namespace DungeonStory.Tests.WorldContracts
     {
         // Fixture state is the only owner of these test actors. Every accepted output
         // mutates it and records the command; status events re-enter the real resolver.
-        private sealed class World : ICombatReactionWorld, ICombatReactionDamageState
+        private sealed class World : ICombatReactionWorld, ICombatReactionDamageState, ICombatRadialDisplacementWorld, ICombatExtinguishWorld
         {
             internal readonly HashSet<string> Actors = new(StringComparer.Ordinal) { "target", "source", "near-a", "near-b", "near-c" };
+            internal readonly Dictionary<string, (double x, double y)> Positions = new(StringComparer.Ordinal);
+            internal readonly List<(string actor, double fraction)> Extinguished = new();
             internal readonly Dictionary<(string actor,string status),double> Statuses = new();
             internal readonly Dictionary<(string actor,string channel),double> Environment = new();
             internal readonly List<(string actor,string source,WeaponDamage damage)> Damage = new();
@@ -84,6 +92,15 @@ namespace DungeonStory.Tests.WorldContracts
             { if(!CanBleed(actor))return false;Bleeding.Add((actor,fraction));return true; }
             public bool TryBurn(string actor,double potency,double seconds)
             { if(!IsAvailable(actor))return false;Burning.Add((actor,potency,seconds));return true; }
+            public bool TryReadRadialDirection(string originActor, string targetActor, out double x, out double y)
+            {
+                x = 0; y = 0;
+                if (!Positions.TryGetValue(originActor, out var o) || !Positions.TryGetValue(targetActor, out var t)) return false;
+                x = t.x - o.x; y = t.y - o.y;
+                return x != 0 || y != 0;
+            }
+            public bool TryExtinguishBurn(string actor, double fraction)
+            { if (!IsAvailable(actor)) return false; Extinguished.Add((actor, fraction)); return true; }
             public void CollectNearby(string origin,string source,double radius,bool hostileOnly,List<string> output)
             { RequestedRadius=radius;RequestedHostileOnly=hostileOnly;output.AddRange(Nearby); }
         }
@@ -315,6 +332,302 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.DamageCommands,Is.EqualTo(1));Assert.That(world.Damage,Is.Empty);
             world.FailDamage=false;world.Statuses[("target","input")]=2;resolver.Publish(Impact());
             Assert.That(world.Damage.Single().damage.Amount,Is.EqualTo(5));Assert.That(world.DamageCommands,Is.EqualTo(2));
+        }
+
+        [Test]
+        public void StopsEventCancelsLowerPriorityDefaultReactionsOnSameHit()
+        {
+            var world = new World();
+            world.Statuses[("target", "#wet")] = 1;
+            var quench = new CombatReactionDefinition("quench", CombatEventKind.Impact, "#combat-flame", 108,
+                new[] { CombatCondition.Status("#wet", 1) },
+                new[] { new CombatStatusCost("#wet", 1) },
+                new[] { CombatEffectDefinition.Emit("gas.steam", new CombatEffectAmount(10)) },
+                stopsEvent: true, visualCue: CombatReactionVisualCue.SteamQuench);
+            var defaultFlame = new CombatReactionDefinition("default-flame", CombatEventKind.Impact, "#combat-flame", 0,
+                Array.Empty<CombatCondition>(), Array.Empty<CombatStatusCost>(),
+                new[] { CombatEffectDefinition.AddStatus("#combat-flame", new CombatEffectAmount(1)),
+                    CombatEffectDefinition.Burn(new CombatEffectAmount(0.5), 4) });
+            var notices = new List<(string id, CombatReactionVisualCue cue, double consumed, int targets)>();
+            var resolver = Resolver(world, defaultFlame, quench);
+            resolver.Committed += n => notices.Add((n.ReactionId, n.VisualCue, n.ConsumedAmount, n.AffectedTargets.Count));
+
+            // First hit while wet: quenched, steam emitted, zero flame/burn!
+            resolver.Publish(Impact("#combat-flame", 1));
+            Assert.That(world.ReadStatus("target", "#wet"), Is.Zero);
+            Assert.That(world.ReadStatus("target", "#combat-flame"), Is.Zero);
+            Assert.That(world.Burning, Is.Empty);
+            Assert.That(world.Emissions.Single().channel, Is.EqualTo("gas.steam"));
+            Assert.That(notices.Single(), Is.EqualTo(("quench", CombatReactionVisualCue.SteamQuench, 1d, 1)));
+
+            // Second hit after drying out: default flame/burn runs normally!
+            resolver.Publish(Impact("#combat-flame", 1));
+            Assert.That(world.ReadStatus("target", "#combat-flame"), Is.EqualTo(1));
+            Assert.That(world.Burning.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ConsumeAllSpendsEntireStackAndScalesOutputsWithActualAmount()
+        {
+            var world = new World();
+            var oilBlast = new CombatReactionDefinition("oil-blast", CombatEventKind.Impact, "#combat-flame", 105,
+                new[] { CombatCondition.Status("#oil", 1) },
+                new[] { new CombatStatusCost("#oil", 1, consumeAll: true) },
+                new[] { CombatEffectDefinition.Damage(new CombatEffectAmount(1, 0, 2), 0.1, WeaponDamageKind.Blunt, false) },
+                stopsEvent: true, visualCue: CombatReactionVisualCue.Explosion);
+            var resolver = Resolver(world, oilBlast);
+
+            // Below minimum threshold (0.5 < 1): rejected, stack untouched.
+            world.Statuses[("target", "#oil")] = 0.5;
+            resolver.Publish(Impact("#combat-flame", 1));
+            Assert.That(world.ReadStatus("target", "#oil"), Is.EqualTo(0.5));
+            Assert.That(world.Damage, Is.Empty);
+
+            // Full 3 stacks: consumes all 3 and deals 1 + 2*3 = 7 damage!
+            world.Statuses[("target", "#oil")] = 3;
+            resolver.Publish(Impact("#combat-flame", 1));
+            Assert.That(world.ReadStatus("target", "#oil"), Is.Zero);
+            Assert.That(world.Damage.Single().damage.Amount, Is.EqualTo(7));
+        }
+
+        [Test]
+        public void RadialDisplacementPushesNearbyOutwardAndFallsBackSafelyOnZeroDirectionPrimary()
+        {
+            var world = new World();
+            world.Positions["target"] = (5, 2);
+            world.Positions["near-a"] = (3, 2);
+            world.Positions["near-b"] = (8, 4);
+            world.Nearby.AddRange(new[] { "near-a", "near-b" });
+            var blast = new CombatReactionDefinition("radial-blast", CombatEventKind.Impact, "#combat-flame", 100,
+                Array.Empty<CombatCondition>(), Array.Empty<CombatStatusCost>(),
+                new[] { CombatEffectDefinition.Displace(new CombatEffectAmount(100), 0, 1, CombatDisplacementMode.RadialFromOrigin) },
+                radius: 4, maximumTargets: 4, hostileOnly: false);
+            Resolver(world, blast).Publish(new CombatEvent(CombatEventKind.Impact, "#combat-flame", "source", "target", 1, 0, 0));
+
+            Assert.That(world.Motion.Count, Is.EqualTo(3));
+            // Primary target with (0,0) event direction falls back cleanly to (0, 1).
+            Assert.That((world.Motion[0].actor, world.Motion[0].x, world.Motion[0].y), Is.EqualTo(("target", 0d, 1d)));
+            // Nearby targets pushed radially outward from origin (5, 2).
+            Assert.That((world.Motion[1].actor, world.Motion[1].x, world.Motion[1].y), Is.EqualTo(("near-a", -2d, 0d)));
+            Assert.That((world.Motion[2].actor, world.Motion[2].x, world.Motion[2].y), Is.EqualTo(("near-b", 3d, 2d)));
+        }
+
+        [Test]
+        public void SkipUnavailableAreaTargetsSkipsRejectedBystanderButStillRejectsPrimaryFailure()
+        {
+            var world = new World();
+            world.Statuses[("target", "input")] = 2;
+            world.Nearby.AddRange(new[] { "near-a", "near-b" });
+            var rejectBystander = new RejectActorEffect("near-a");
+            var rule = new CombatReactionDefinition("safe-area", CombatEventKind.Impact, null, 0,
+                Array.Empty<CombatCondition>(), new[] { new CombatStatusCost("input", 2) },
+                new CombatEffectDefinition[] { rejectBystander },
+                radius: 3, maximumTargets: 3, hostileOnly: false, skipUnavailableAreaTargets: true);
+            Resolver(world, rule).Publish(Impact());
+
+            Assert.That(world.ReadStatus("target", "input"), Is.Zero);
+            Assert.That(rejectBystander.Applied, Is.EqualTo(new[] { "target", "near-b" }));
+
+            // If primary itself fails CanApply, input is NOT spent even with skipUnavailableAreaTargets=true.
+            world.Statuses[("target", "input")] = 2;
+            var rejectPrimary = new RejectActorEffect("target");
+            var primaryFailRule = new CombatReactionDefinition("safe-area-primary-fail", CombatEventKind.Impact, null, 0,
+                Array.Empty<CombatCondition>(), new[] { new CombatStatusCost("input", 2) },
+                new CombatEffectDefinition[] { rejectPrimary },
+                radius: 3, maximumTargets: 3, hostileOnly: false, skipUnavailableAreaTargets: true);
+            Resolver(world, primaryFailRule).Publish(Impact());
+            Assert.That(world.ReadStatus("target", "input"), Is.EqualTo(2));
+            Assert.That(rejectPrimary.Applied, Is.Empty);
+        }
+
+        [Test]
+        public void AuthoredDemoElementalSurfaceStatusAndReactionAssetsExecuteEndToEnd()
+        {
+            var demoCatalog = AssetDatabase.LoadAssetAtPath<WorldContentCatalogSO>("Assets/Settings/World/Demo/DemoCatalog.asset");
+            var reactionCatalog = AssetDatabase.LoadAssetAtPath<CombatReactionCatalogSO>("Assets/Settings/World/Demo/CombatComposition/Combat reactions.asset");
+            Assert.That(demoCatalog, Is.Not.Null);
+            Assert.That(reactionCatalog, Is.Not.Null);
+
+            // Compile the actual authored SO catalog via public API and verify status & reaction behavior.
+            reactionCatalog.Compile(t => t.Key, c => c.Id, out var statuses, out var reactions);
+            Assert.That(statuses.Select(s => s.Id), Does.Contain("#wet").And.Contain("#oil").And.Contain("#combat-protected"));
+            Assert.That(reactions.Select(r => r.Id), Does.Contain("combat-reaction:oil-ignition")
+                .And.Contain("combat-reaction:wet-steam-quench").And.Contain("combat-reaction:wet-conductor"));
+
+            var world = new World();
+            world.Positions["target"] = (5, 0);
+            world.Positions["near-a"] = (7, 0);
+            world.Nearby.Add("near-a");
+            var notices = new List<(string id, CombatReactionVisualCue cue, double consumed, string[] targets)>();
+            var resolver = new CombatReactionResolver(world, reactions);
+            world.Resolver = resolver;
+            resolver.Committed += n => notices.Add((n.ReactionId, n.VisualCue, n.ConsumedAmount, n.AffectedTargets.ToArray()));
+
+            // 1. Oil 3 stacks + flame on stone floor (RejectIgnition=true) -> oil-ignition STILL detonates, consumes all 3 oil, amplifies flame/burn, radial knockback, Explosion cue!
+            world.RejectIgnition = true;
+            world.Statuses[("target", "#oil")] = 3;
+            resolver.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-flame", "source", "target", 1, 0, 0));
+            Assert.That(world.ReadStatus("target", "#oil"), Is.Zero);
+            Assert.That(world.ReadStatus("target", "#combat-flame"), Is.EqualTo(3));
+            Assert.That(world.Motion.Any(m => m.actor == "near-a" && m.x > 0), Is.True);
+            Assert.That(notices.Any(n => n.id == "combat-reaction:oil-ignition" && n.cue == CombatReactionVisualCue.Explosion && n.consumed == 3), Is.True);
+
+            // 2. Wet 2 stacks + flame -> wet-steam-quench consumes 1 wet, emits gas.steam, stops flame/burn, SteamQuench cue!
+            world.Statuses[("target", "#combat-flame")] = 0;
+            world.Statuses[("target", "#wet")] = 2;
+            int burnsBefore = world.Burning.Count;
+            resolver.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-flame", "source", "target", 1, 1, 0));
+            Assert.That(world.ReadStatus("target", "#wet"), Is.EqualTo(1));
+            Assert.That(world.ReadStatus("target", "#combat-flame"), Is.Zero);
+            Assert.That(world.Burning.Count, Is.EqualTo(burnsBefore));
+            Assert.That(world.Emissions.Any(e => e.channel == "gas.steam"), Is.True);
+            Assert.That(notices.Any(n => n.id == "combat-reaction:wet-steam-quench" && n.cue == CombatReactionVisualCue.SteamQuench), Is.True);
+
+            // 3. Wet 2 stacks + shock -> wet-conductor consumes all wet, chains stun & shock to near-a, ShockChain cue!
+            world.Statuses[("target", "#wet")] = 2;
+            resolver.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-shock", "source", "target", 1, 1, 0));
+            Assert.That(world.ReadStatus("target", "#wet"), Is.Zero);
+            Assert.That(world.ReadStatus("near-a", "#combat-shock"), Is.GreaterThanOrEqualTo(2));
+            Assert.That(world.ReadStatus("near-a", "#combat-stun"), Is.GreaterThanOrEqualTo(1));
+            Assert.That(notices.Any(n => n.id == "combat-reaction:wet-conductor" && n.cue == CombatReactionVisualCue.ShockChain && n.targets.Contains("near-a")), Is.True);
+
+            // 4. Verify DemoCatalog itself instantiates cleanly into a live GridWorld with the new SOs!
+            var clone = UnityEngine.Object.Instantiate(demoCatalog);
+            try
+            {
+                using (var edit = new SerializedObject(clone))
+                {
+                    edit.FindProperty("campaignScenario").objectReferenceValue = null;
+                    edit.ApplyModifiedPropertiesWithoutUndo();
+                }
+                var live = clone.CreateNewGame(8, 4, new CellData(TerrainKind.Ground, CellArea.Interior), seed: 411,
+                    naturalEnvironment: new NaturalEnvironmentSetup(new LiquidDefinition("water"), Array.Empty<LiquidCellVolume>(), null, null));
+                Assert.That(live, Is.Not.Null);
+                Assert.That(live.Environment.Query.TryGetValue("gas.steam", new CellCoord(2, 0), out _), Is.True);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(clone); }
+        }
+
+        [Test]
+        public void AuthoredSymmetricAndAsymmetricReactionsFollowPhysicalCausality()
+        {
+            var reactionCatalog = AssetDatabase.LoadAssetAtPath<CombatReactionCatalogSO>("Assets/Settings/World/Demo/CombatComposition/Combat reactions.asset");
+            Assert.That(reactionCatalog, Is.Not.Null);
+            reactionCatalog.Compile(t => t.Key, c => c.Id, out _, out var reactions);
+
+            World Fresh(out CombatReactionResolver resolver, out List<(string id, CombatReactionVisualCue cue)> notices)
+            {
+                var w = new World();
+                w.Positions["target"] = (5, 0);
+                w.Positions["near-a"] = (7, 0);
+                w.Nearby.Add("near-a");
+                var list = new List<(string id, CombatReactionVisualCue cue)>();
+                resolver = new CombatReactionResolver(w, reactions);
+                w.Resolver = resolver;
+                resolver.Committed += n => list.Add((n.ReactionId, n.VisualCue));
+                notices = list;
+                return w;
+            }
+
+            // 1. Symmetric Flame -> Oil: pouring oil onto an already-burning target detonates!
+            {
+                var w = Fresh(out var r, out var n);
+                w.Statuses[("target", "#combat-flame")] = 2;
+                w.TryAddStatus("target", "#oil", 2, "source");
+                Assert.That(w.ReadStatus("target", "#oil"), Is.Zero);
+                Assert.That(w.Damage.Any(d => d.actor == "near-a"), Is.True);
+                Assert.That(n.Any(x => x.id == "combat-reaction:oil-splash-ignition" && x.cue == CombatReactionVisualCue.Explosion), Is.True);
+            }
+
+            // 2. Symmetric Flame -> Wet: pouring water onto a burning target extinguishes flame + burn and emits steam!
+            {
+                var w = Fresh(out var r, out var n);
+                w.Statuses[("target", "#combat-flame")] = 2;
+                w.TryAddStatus("target", "#wet", 2, "source");
+                Assert.That(w.ReadStatus("target", "#combat-flame"), Is.Zero);
+                Assert.That(w.ReadStatus("target", "#wet"), Is.EqualTo(1));
+                Assert.That(w.Extinguished.Any(e => e.actor == "target" && e.fraction >= 1), Is.True);
+                Assert.That(w.Emissions.Any(e => e.channel == "gas.steam"), Is.True);
+                Assert.That(n.Any(x => x.id == "combat-reaction:water-extinguish-flame" && x.cue == CombatReactionVisualCue.SteamQuench), Is.True);
+            }
+
+            // 3. Symmetric Wet <-> Freeze: BOTH Wet->Freeze AND Freeze->Wet flash-freeze!
+            {
+                var w1 = Fresh(out var r1, out var n1);
+                w1.Statuses[("target", "#wet")] = 2;
+                r1.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-freeze", "source", "target", 1, 1, 0));
+                Assert.That(w1.ReadStatus("target", "#wet"), Is.Zero);
+                Assert.That(w1.ReadStatus("target", "#combat-freeze"), Is.GreaterThanOrEqualTo(3));
+                Assert.That(n1.Any(x => x.id == "combat-reaction:wet-flash-freeze"), Is.True);
+
+                var w2 = Fresh(out var r2, out var n2);
+                w2.Statuses[("target", "#combat-freeze")] = 1;
+                w2.TryAddStatus("target", "#wet", 1, "source");
+                Assert.That(w2.ReadStatus("target", "#wet"), Is.Zero);
+                Assert.That(w2.ReadStatus("target", "#combat-freeze"), Is.GreaterThanOrEqualTo(3));
+                Assert.That(n2.Any(x => x.id == "combat-reaction:freeze-wet-flash-freeze"), Is.True);
+            }
+
+            // 4. Symmetric Darkness <-> Flame: flame dispels darkness, and burning target blocks incoming darkness!
+            {
+                var w1 = Fresh(out var r1, out _);
+                w1.Statuses[("target", "#combat-darkness")] = 2;
+                r1.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-flame", "source", "target", 1, 1, 0));
+                Assert.That(w1.ReadStatus("target", "#combat-darkness"), Is.Zero);
+                Assert.That(w1.ReadStatus("target", "#combat-flame"), Is.GreaterThanOrEqualTo(1));
+
+                var w2 = Fresh(out var r2, out _);
+                w2.Statuses[("target", "#combat-flame")] = 2;
+                w2.Environment[("target", "light")] = 0; // dark cell
+                r2.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-darkness", "source", "target", 1, 1, 0));
+                Assert.That(w2.ReadStatus("target", "#combat-darkness"), Is.Zero, "Burning target must block darkness.");
+                Assert.That(w2.ReadStatus("target", "#combat-flame"), Is.EqualTo(1.5).Within(1e-6));
+            }
+
+            // 5. Asymmetric Flame -> Freeze (quenches fire with steam, zero shatter damage) vs Freeze -> Flame (thermal shatter!)
+            {
+                var w = Fresh(out var r, out var n);
+                w.Statuses[("target", "#combat-flame")] = 2;
+                r.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-freeze", "source", "target", 1, 1, 0));
+                Assert.That(w.ReadStatus("target", "#combat-flame"), Is.Zero);
+                Assert.That(w.ReadStatus("target", "#combat-freeze"), Is.Zero);
+                Assert.That(w.Damage, Is.Empty);
+                Assert.That(w.Extinguished.Count, Is.EqualTo(1));
+                Assert.That(w.Emissions.Any(e => e.channel == "gas.steam"), Is.True);
+                Assert.That(n.Any(x => x.id == "combat-reaction:frost-quench-flame"), Is.True);
+            }
+
+            // 6. Asymmetric Bleeding -> Knockback (hemorrhage rupture: burst damage + blood loss + knockback)
+            {
+                var w = Fresh(out var r, out var n);
+                w.Statuses[("target", "#combat-bleeding")] = 2;
+                r.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-knockback", "source", "target", 1, 1, 0));
+                Assert.That(w.ReadStatus("target", "#combat-bleeding"), Is.Zero);
+                Assert.That(w.Damage.Single().damage.Amount, Is.GreaterThan(4));
+                Assert.That(w.Bleeding.Single().fraction, Is.GreaterThan(0.15));
+                Assert.That(w.Motion.Count, Is.EqualTo(1));
+                Assert.That(n.Any(x => x.id == "combat-reaction:hemorrhage-rupture"), Is.True);
+            }
+
+            // 7. Asymmetric Darkness -> Fear (night terror amplifies fear straight past Flee threshold!)
+            {
+                var w = Fresh(out var r, out var n);
+                w.Statuses[("target", "#combat-darkness")] = 1;
+                r.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-fear", "source", "target", 1, 1, 0));
+                Assert.That(w.ReadStatus("target", "#combat-darkness"), Is.Zero);
+                Assert.That(w.Controls.Any(c => c.control == CombatControl.Flee), Is.True);
+                Assert.That(n.Any(x => x.id == "combat-reaction:night-terror"), Is.True);
+            }
+
+            // 8. Asymmetric Freeze -> Knockback (shatter knockback deals heavy brittle damage + FrostShatter cue!)
+            {
+                var w = Fresh(out var r, out var n);
+                w.Statuses[("target", "#combat-freeze")] = 2;
+                r.Publish(new CombatEvent(CombatEventKind.Impact, "#combat-knockback", "source", "target", 1, 1, 0));
+                Assert.That(w.ReadStatus("target", "#combat-freeze"), Is.Zero);
+                Assert.That(w.Damage.Single().damage.Amount, Is.GreaterThan(5));
+                Assert.That(n.Any(x => x.id == "combat-reaction:shatter-knockback" && x.cue == CombatReactionVisualCue.FrostShatter), Is.True);
+            }
         }
     }
 }

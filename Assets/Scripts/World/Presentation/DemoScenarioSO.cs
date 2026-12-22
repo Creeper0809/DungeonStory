@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DungeonStory.World.Authoring;
 using DungeonStory.World.Content;
 using DungeonStory.World.Construction;
@@ -17,7 +18,13 @@ namespace DungeonStory.World.Presentation
     [CreateAssetMenu(menuName = "DungeonStory/World/Starting Scenario")]
     public sealed class DemoScenarioSO : ScriptableObject
     {
-        [Serializable] private struct Skill { public WorkProficiencySO proficiency; public string label; public int minimum, maximum; }
+        [Serializable] private struct Skill
+        {
+            public WorkProficiencySO proficiency;
+            public string label;
+            [TextArea(1, 3)] public string effect;
+            public int minimum, maximum;
+        }
         [Serializable] private struct Stock { public WorldItemSO item; public int count; }
         [Serializable] private struct Facility { public string id; public FacilityBlueprintSO definition; public Vector2Int cell; public Stock[] stock; }
         [Serializable] private struct NaturalResource { public WorldHarvestSourceSO source; public Vector2Int cell; [Min(1)] public int units; }
@@ -33,8 +40,172 @@ namespace DungeonStory.World.Presentation
         private int initialLandMargin = 2;
         [SerializeField] private int[] mapWidths = { 128, 192, 256 };
         [SerializeField] private int[] undergroundDepths = { 24, 48, 72 };
-        [SerializeField] private string[] names = { "모르", "루미", "도란", "니아", "코르", "세라" };
-        [SerializeField] private Skill[] skills = Array.Empty<Skill>();
+        [SerializeField, Tooltip("시작 주민의 표시 이름 후보입니다. 앞의 시작 인원수만큼은 기존 주민 ID로도 쓰므로 순서를 유지합니다.")]
+        private string[] names = { "모르", "루미", "도란", "니아", "코르", "세라" };
+        [SerializeField, Tooltip("주민 정보에 표시하는 기술과 시작 경험치 범위입니다. 고정값은 최소와 최대를 같게 설정합니다.")]
+        private Skill[] skills = Array.Empty<Skill>();
+        internal enum WorkBasis { Standard, Craft, CompoundCraft, Weapon, Hunt }
+        [Serializable] private struct WorkStat
+        {
+            public CharacterPerformanceSO formula;
+            public WorkBasis basis;
+        }
+        [SerializeField, Tooltip("현재 레시피나 무기로 계산할 능력치입니다.")]
+        private WorkStat[] workStats = Array.Empty<WorkStat>();
+
+        internal IEnumerable<(string id, WorkBasis basis)> WorkStats()
+        {
+            foreach (var stat in workStats)
+                if (stat.formula) yield return (stat.formula.Id, stat.basis);
+        }
+
+        [Serializable] private struct SkillPreview
+        {
+            public string selector;
+            public bool highest;
+            public WorkProficiencySO[] choices;
+        }
+        [SerializeField] private SkillPreview[] skillPreviews = Array.Empty<SkillPreview>();
+
+        internal IEnumerable<string> PreviewSkills(string selector, GridWorld world, string actor)
+        {
+            foreach (var preview in skillPreviews)
+            {
+                if (preview.selector != selector) continue;
+                string best = null;
+                double xp = -1;
+                foreach (var skill in preview.choices)
+                {
+                    if (!skill || !world.TryReadProficiency(actor, skill.Id, out double experience)) continue;
+                    if (!preview.highest) yield return skill.Id;
+                    else if (experience > xp) { best = skill.Id; xp = experience; }
+                }
+                if (best != null) yield return best;
+                yield break;
+            }
+        }
+        [Serializable] internal struct Background
+        {
+            [Tooltip("저장과 조건 프리셋에서 참조하는 고유 ID입니다. 발행 후에는 변경하지 마세요.")]
+            public string id;
+            public string title;
+            [TextArea(1, 3)] public string description;
+            [SerializeField, Tooltip("첫 작업 적성을 이 기술 중에서 뽑습니다.")]
+            private WorkProficiencySO[] preferredWork;
+            internal ReadOnlySpan<WorkProficiencySO> PreferredWork => preferredWork;
+            [Min(0), Tooltip("나이별 첫 건강 이상 확률에 곱하는 배율입니다. 1은 기본값입니다.")]
+            public float healthRisk;
+            [Tooltip("이 배경에서 더 자주 뽑는 질환입니다.")]
+            public WoundIllnessSO[] commonIllnesses;
+            [Tooltip("이 배경에서 더 자주 뽑는 보철입니다.")]
+            public BodyImplantSO[] commonImplants;
+        }
+        [Header("주민 정보 탭")]
+        [SerializeField, Tooltip("시작 주민의 이름과 독립적으로 뽑는 배경 이야기입니다.")]
+        private Background[] backgrounds = Array.Empty<Background>();
+        [SerializeField] private ResidentPersonalityAxisSO[] personalityAxes = Array.Empty<ResidentPersonalityAxisSO>();
+        [SerializeField] private DungeonStory.World.Residents.ResidentAptitudeSettings aptitudes = new();
+
+        [Serializable] private struct StartingAge
+        {
+            public int age, points;
+            [Range(0,100)] public int illnessChance;
+        }
+        [Serializable] private struct TraitPrice { public ResidentTraitSO trait; public int points; }
+        [Header("시작 주민 생성")]
+        [SerializeField] private StartingAge[] ageBudget = Array.Empty<StartingAge>();
+        [SerializeField] private TraitPrice[] traitPrices = Array.Empty<TraitPrice>();
+        [Serializable] private struct HealthChoice
+        {
+            [Tooltip("질환 또는 대체 보철 중 하나만 지정합니다.")]
+            public WoundIllnessSO illness;
+            public BodyImplantSO implant;
+            [Tooltip("전신 질환은 비워 둡니다. 부위별 상태는 이 중 한 부위만 선택합니다.")]
+            public BodySlotSO[] slots;
+            [Tooltip("같은 그룹의 상태는 함께 뽑지 않습니다. 제한이 없으면 비워 둡니다.")]
+            public string exclusiveGroup;
+            [Min(.01f), Tooltip("시작 최소 연령에서의 추첨 가중치입니다.")]
+            public float youngWeight;
+            [Min(.01f), Tooltip("시작 최대 연령에서의 추첨 가중치입니다.")]
+            public float oldWeight;
+            internal string Id => illness ? illness.Id : implant.Id;
+            internal string Label => illness ? illness.Label : implant.Label;
+        }
+        [SerializeField] private HealthChoice[] startingHealth = Array.Empty<HealthChoice>();
+        [SerializeField, Range(0, 1), Tooltip("상태를 하나 뽑을 때마다 다음 추첨 확률에 곱합니다.")]
+        private float additionalConditionRate = .5f;
+        [SerializeField, Min(.01f), Tooltip("배경과 관련된 건강 상태의 가중치 배율입니다.")]
+        private float backgroundHealthWeight = 2.5f;
+        [SerializeField, Min(0)] private int aptitudePrice = 60;
+        [SerializeField, Range(0, DungeonStory.World.Residents.ProficiencyProgress.MaximumLevel)]
+        [Tooltip("적성이 있는 기술에 먼저 배정하는 시작 레벨입니다. 기술별 최대치와 주민의 생성 점수가 적용됩니다.")]
+        private int minimumAptitudeLevel = 5;
+        [SerializeField, Min(0)] private int premiumAfterXp = 220;
+        [SerializeField, Min(1)] private int healthySoftCap = 2200;
+        internal (string id, string label)[] BackgroundChoices =>
+            backgrounds.Select(value => (value.id, value.title)).ToArray();
+        internal (string id, string label)[] IllnessChoices =>
+            startingHealth.Select(value => (value.Id, value.Label)).ToArray();
+
+        private StartingBudget CreateBudget(GridWorld world)
+        {
+            var rules = world.Residents.StartingRules();
+            var prices = traitPrices.ToDictionary(entry => entry.trait.Id, entry => entry.points);
+            var options = startingHealth.Select((entry, index) =>
+            {
+                if ((entry.illness != null) == (entry.implant != null))
+                    throw new InvalidOperationException($"Choose one starting illness or prosthesis at index {index}.");
+                var slots = Array.ConvertAll(entry.slots, slot => slot ? slot.Id :
+                    throw new InvalidOperationException("Missing body slot in " + entry.Id));
+                return (entry.Id, entry.implant != null, slots, entry.exclusiveGroup, (double)entry.youngWeight, (double)entry.oldWeight);
+            }).ToArray();
+            var risks = backgrounds.Select(b => (b.id, (double)b.healthRisk,
+                b.commonIllnesses.Select(c => c ? c.Id : throw new InvalidOperationException("Missing illness in " + b.title))
+                .Concat(b.commonImplants.Select(c => c ? c.Id : throw new InvalidOperationException("Missing prosthesis in " + b.title))).ToArray())).ToArray();
+            var health = new StartingHealthRoll(options, risks, additionalConditionRate, backgroundHealthWeight);
+            return new StartingBudget(ageBudget.Select(entry => (entry.age, entry.points, entry.illnessChance)).ToArray(),
+                health, prices, aptitudePrice, premiumAfterXp, healthySoftCap,
+                (actor, seed, background) =>
+                {
+                    var (traits, assigned) = rules.Draw(actor, seed, background);
+                    return (traits.Select(t => t.Id).ToArray(), assigned.Select(a => a.SkillId).ToArray());
+                }, minimumAptitudeLevel);
+        }
+
+        // Older saves use the original character ID as the background key.
+        internal Background StartingStory(string key)
+        {
+            foreach (var story in backgrounds)
+                if (story.id == key) return story;
+            return default;
+        }
+        internal ReadOnlySpan<ResidentPersonalityAxisSO> PersonalityAxes => personalityAxes;
+        internal void ConfigureAptitudes(GridWorld world)
+        {
+            var preferred = new Dictionary<string, string[]>(StringComparer.Ordinal);
+            foreach (var story in backgrounds)
+            {
+                if (string.IsNullOrWhiteSpace(story.id) || preferred.ContainsKey(story.id))
+                    throw new InvalidOperationException("Missing or duplicate starting story ID in " + story.title);
+                var choices = story.PreferredWork;
+                if (choices.IsEmpty || string.IsNullOrWhiteSpace(story.title) || string.IsNullOrWhiteSpace(story.description))
+                    throw new InvalidOperationException("Incomplete starting story or aptitudes: " + story.id);
+                var ids = new string[choices.Length];
+                for (int i = 0; i < ids.Length; i++)
+                    ids[i] = choices[i] ? choices[i].Id :
+                        throw new InvalidOperationException("Missing work reference in " + story.title);
+                preferred.Add(story.id, ids);
+            }
+            var labels = new Dictionary<WorkProficiencySO, string>();
+            foreach (var (skill, label, _) in InspectorSkills()) labels.Add(skill, label);
+            world.Residents.ConfigureAptitudes(aptitudes, preferred, labels);
+        }
+        internal IEnumerable<(WorkProficiencySO skill, string label, string effect)> InspectorSkills()
+        {
+            foreach (var entry in skills) yield return (entry.proficiency, entry.label, entry.effect);
+        }
+
+        [Header("시작 배치")]
         [SerializeField] private RectInt[] rooms = Array.Empty<RectInt>();
         [SerializeField] private Vector2Int[] doors = Array.Empty<Vector2Int>();
         [SerializeField] private Facility[] facilities = Array.Empty<Facility>();
@@ -107,7 +278,8 @@ namespace DungeonStory.World.Presentation
             var region = grid.Content.CreateRegion(seed);
             // Validate the selected dimensions before moving past the generation screen.
             grid.ValidateGeneration(seed, region.Home, StartingFootprint(), settings);
-            return new NewGameDraft(region, chosen, ranges, unchecked(seed ^ 0x576137), species, settings);
+            return new NewGameDraft(region, chosen, ranges, unchecked(seed ^ 0x576137), species, settings,
+                displayNames: names.Length > partyCount ? names : null);
         }
 
         internal GridWorld CreateWorld(NewGameDraft draft, out EnvironmentStepInputs inputs)
@@ -115,6 +287,8 @@ namespace DungeonStory.World.Presentation
             if (draft == null || !draft.HasSettlement) throw new InvalidOperationException("Select a settlement first.");
             var footprint = StartingFootprint();
             var world = grid.CreateForStart(draft.Region.Seed, draft.Region.Home, footprint, out var generated, out inputs, draft.Generation);
+            ConfigureAptitudes(world);
+            if (draft.Budget == null && ageBudget.Length > 0) draft.PrepareRoster(CreateBudget(world));
             var offset = generated?.StartOffset ?? new CellCoord(0, 0);
             CellCoord Shift(Vector2Int c) => new CellCoord(c.x + offset.X, c.y + offset.Y);
             var edges = new Dictionary<BoundaryCoord, CellBoundary>();

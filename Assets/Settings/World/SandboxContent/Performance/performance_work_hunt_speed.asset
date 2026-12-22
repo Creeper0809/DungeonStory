@@ -48,8 +48,8 @@ MonoBehaviour:
   domain: 1
   resultChannel: 1
   baseValue: 1
-  primaryProficiency: {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+  primaryProficiency: {fileID: 0}
   secondaryProficiency: {fileID: 0}
-  primarySelector: 
-  secondarySelector: selector:active-combat
-  secondaryWeight: 0.2
+  primarySelector: selector:active-combat
+  secondarySelector:
+  secondaryWeight: 0

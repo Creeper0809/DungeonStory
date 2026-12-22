@@ -225,7 +225,7 @@ namespace DungeonStory.World.Editor
                 Assert.That(loaded.Residents.TrySetWorkPriority(actor, DungeonStory.World.Residents.ResidentWorkKinds.Production, before), Is.True);
                 File.AppendAllText(EvidencePath(report), "PASS actual work board headers/dropdown read runtime definitions, UI command changes priority, JSON world replacement rebuilds rows and preserves the changed value.\n");
             }
-            finally { Click("work-board-close"); }
+            finally { Click("work-board-open"); }
         }
 
         private static void VerifyBreakdownFollowupContracts(string path)

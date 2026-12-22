@@ -41,7 +41,27 @@ namespace DungeonStory.World.Residents
         private bool ShareHousehold(string first, string second) =>
             TryReadHousehold(first, out var home) && TryReadHousehold(second, out var other) && home == other;
         internal Func<CellCoord, CellCoord, bool> ShareBedroom { private get; set; }
-        internal Action<string, string> SleepingPlaceReleased { private get; set; }
+        internal Action<string, string, string> SleepingPlaceReleased { private get; set; }
+
+        // The same resident keeps their taste across moves and reloads. No world RNG or per-tick rerolls.
+        public double BedsideInterest(string resident, string item, string favoriteItem)
+        {
+            if (resident == null || item == null || !agents.ContainsKey(resident) ||
+                !profiles.TryGetValue(resident, out var profile) || profile.Allegiance != CharacterAllegiance.Ally ||
+                routine?.BedsidePreferences == null || !routine.BedsidePreferences.TryGetValue(item, out var rule)) return 0;
+            uint taste = 2166136261u;
+            void Mix(string value)
+            {
+                foreach (char ch in value) taste = unchecked((taste ^ ch) * 16777619u);
+                taste = unchecked(taste * 16777619u);
+            }
+            Mix(resident);
+            Mix(profile.StartingBackground ?? string.Empty);
+            Mix(item);
+            double interest = taste / 4294967296d + rule.influence * ReadPersonalityAxis(resident, rule.axis);
+            if (item == favoriteItem) interest += 1;
+            return Math.Max(0, interest - rule.minimum);
+        }
 
         public void ReadSleepingPlaces(List<string> destination)
         {
@@ -49,6 +69,25 @@ namespace DungeonStory.World.Residents
             destination.Clear();
             destination.AddRange(sleepLocations.Keys);
             destination.Sort(StringComparer.Ordinal);
+        }
+
+        public long SleepingAssignmentRevision { get; private set; }
+
+        // A bed can stay assigned to a resident who is currently away or asleep elsewhere.
+        public bool TryReadSleepingPlace(string facilityId, List<string> residents, out int capacity)
+        {
+            if (residents == null) throw new ArgumentNullException(nameof(residents));
+            residents.Clear();
+            capacity = 0;
+            if (string.IsNullOrEmpty(facilityId)) return false;
+            RefreshSleepingPlaces();
+            if (!sleepLocations.TryGetValue(facilityId, out var place)) return false;
+            capacity = place.Capacity;
+            if (assignedPlaces.ContainsKey(facilityId))
+                foreach (var pair in assignedBeds)
+                    if (pair.Value == facilityId) residents.Add(pair.Key);
+            residents.Sort(StringComparer.Ordinal);
+            return true;
         }
 
         public string ReadAssignedSleepingPlace(string residentId)
@@ -83,21 +122,25 @@ namespace DungeonStory.World.Residents
                 if (assignedPlaces.TryGetValue(facilityId, out int used) && used >= location.Capacity)
                 { reason = "이 잠자리의 정원이 찼습니다."; return false; }
             }
-            if (previous != null) ReleasePlace(residentId, previous);
+            if (previous != null) ReleasePlace(residentId, previous, moving: facilityId != null);
             if (facilityId != null)
             {
                 assignedPlaces.TryGetValue(facilityId, out int count);
                 assignedPlaces[facilityId] = count + 1;
                 assignedBeds.Add(residentId, facilityId);
+                SleepingAssignmentRevision++;
+                // A transfer must see the new owner, and a rejected assignment must leave the old claim intact.
+                if (previous != null) SleepingPlaceReleased?.Invoke(residentId, previous, facilityId);
             }
             return true;
         }
 
-        private void ReleasePlace(string resident, string bed)
+        private void ReleasePlace(string resident, string bed, bool moving = false)
         {
-            SleepingPlaceReleased?.Invoke(resident, bed);
+            if (!moving) SleepingPlaceReleased?.Invoke(resident, bed, null);
             EndRest(resident, false);
             assignedBeds.Remove(resident);
+            SleepingAssignmentRevision++;
             if (--assignedPlaces[bed] == 0) assignedPlaces.Remove(bed);
         }
 
@@ -244,7 +287,8 @@ namespace DungeonStory.World.Residents
                         // Becoming lovers on this night first qualifies the pair on a later night.
                         bool lovers = partner == mate.Id || relationships.ReadIntimacy(actor.Id, mate.Id).HasAffair;
                         if (partner != mate.Id) CompleteNonpartnerRest(actor, mate, here.Cell);
-                        if (lovers) Conceive?.Invoke(actor.Id, mate.Id, ref familyRandom);
+                        if (lovers && Conceive?.Invoke(actor.Id, mate.Id, ref familyRandom) == true)
+                            StartFamilyNews(actor.Id, mate.Id);
                     }
                 }
                 RemoveRest(night);

@@ -4,6 +4,7 @@ using System.Linq;
 using DungeonStory.World.Environment;
 using DungeonStory.World.Persistence;
 using DungeonStory.World.Relationships;
+using DungeonStory.World.Residents;
 using DungeonStory.World.Runtime;
 using DungeonStory.World.Spatial;
 using NUnit.Framework;
@@ -120,15 +121,17 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.Medicine.TryStart(Deliver, Doctor, A, RootPart(world, A), null, out _), Is.False);
         }
 
-        private static void AdvanceToTerm(GridWorld world)
+        private static void AdvanceToTerm(GridWorld world) => AdvanceToPhase(world, 3);
+
+        private static void AdvanceToPhase(GridWorld world, int phase)
         {
             for (int i = 0; i < 100; i++)
             {
                 Assert.That(world.Bodies.TryReadPregnancy(A, out var pregnancy), Is.True);
-                if (pregnancy.Stage == "만삭") return;
+                if (pregnancy.Phase == phase) return;
                 world.Tick(10, Air);
             }
-            Assert.Fail("Pregnancy did not reach term.");
+            Assert.Fail("Pregnancy did not reach phase " + phase);
         }
 
         internal static GridWorld ProtectedBedtime(GridWorld source, string patient)
@@ -243,19 +246,29 @@ namespace DungeonStory.Tests.WorldContracts
                 save.fortBodies = null;
                 save.campaign = null;
                 save.version = 48;
-                var json = JsonUtility.ToJson(save).Replace("\"affinity\":", "\"tryingForChild\":" +
-                    (plan ? "true" : "false") + ",\"affinity\":");
-                Assert.That(json, Does.Contain("\"tryingForChild\":"));
-                return Restore(source, JsonUtility.FromJson<GridWorldSaveData>(json));
+                var old = AddPlan(save);
+                Assert.That(GridWorldPersistence.TryRestoreForSceneReload(old, source, out var rejected, out var reason), Is.False);
+                Assert.That(rejected, Is.Null);
+                Assert.That(reason, Does.Contain("version"));
+                // The current format must still ignore the retired field with either value.
+                return Restore(source, AddPlan(ResidentNeedTests.Save(source)));
+
+                GridWorldSaveData AddPlan(GridWorldSaveData data)
+                {
+                    var json = JsonUtility.ToJson(data).Replace("\"affinity\":", "\"tryingForChild\":" +
+                        (plan ? "true" : "false") + ",\"affinity\":");
+                    Assert.That(json, Does.Contain("\"tryingForChild\":"));
+                    return JsonUtility.FromJson<GridWorldSaveData>(json);
+                }
             }
         }
 
         private static void CheckDatingAndAffair()
         {
-            var pair = ResidentPartnershipTests.CreatePairWorld();
+            var pair = ResidentPartnershipTests.CreatePairWorld(3);
             Until(pair, () => pair.Residents.TryReadPartnership(A, out _, out var stage) && stage == PartnershipStage.Dating,
                 "first couple starts dating", 3600);
-            var stable = ResidentNeedTests.World(settings => ResidentNeedTests.HoldNeedsAtFraction(settings));
+            var stable = ResidentNeedTests.World(settings => ResidentNeedTests.HoldNeedsAtFraction(settings), height: 3);
             var dating = Restore(stable, ResidentNeedTests.Save(pair));
             Assert.That(dating.Facilities.TryPlaceForSetup(Bed, "double-bed", new CellCoord(8, 0), 0, out var reason), Is.True, reason);
             dating = Bedtime(dating, A, B);
@@ -266,23 +279,88 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(dating.Residents.TryReadHousehold(A, out _), Is.False);
             DeliverChild(dating, B);
 
-            const string other = "resident-c";
+            const string other = "resident-c", neighbour = "resident-d", behindWall = "resident-e";
             var affair = ResidentAffairTests.Frames().First(frame => frame.scenario == 2 && frame.moment == "wake").world;
             Assert.That(affair.Bodies.TryReadPregnancy(A, out _), Is.False, "the visit that starts an affair is not a prior affair");
             Assert.That(affair.Residents.ReadIntimacy(A, other).HasAffair, Is.True);
+            // Neither neighbour was present on earlier nights. Only one can see this shared rest.
+            foreach (var (id, x) in new[] { (neighbour, 4), (behindWall, 8) })
+            {
+                Assert.That(affair.Construction.Workforce.TryAdd(id, new CellCoord(x, 0), 4), Is.True);
+                Assert.That(affair.Residents.TryEnroll(id), Is.True);
+            }
+            ResidentAffairTests.Partition(affair, 8);
+            int marriage = affair.Residents.AffinityBetween(A, B);
+            int witness = affair.Residents.AffinityBetween(B, A);
             affair = Bedtime(affair, A, other);
             StartSleeping(affair, A, other, "affair-bed");
+            foreach (var observer in new[] { neighbour, behindWall })
+            {
+                Assert.That(affair.TryReadActorCell(observer, out var position), Is.True);
+                Assert.That(affair.Grid.HasLineOfSight(position, new CellCoord(5, 0)), Is.EqualTo(observer == neighbour));
+                Assert.That(affair.Rooms.AreInSameRoom(position, new CellCoord(5, 0)), Is.EqualTo(observer == neighbour));
+            }
             Wake(affair, A, other);
-            Assert.That(affair.Bodies.TryReadPregnancy(A, out _), Is.True);
+            Assert.That(affair.Bodies.TryReadPregnancy(A, out var actual), Is.True);
+            Assert.That(actual.OtherParent, Is.EqualTo(other));
+            Assert.That(affair.Residents.AffinityBetween(A, B), Is.EqualTo(marriage));
+            Assert.That(affair.Residents.AffinityBetween(B, A), Is.EqualTo(witness), "no second onset penalty");
             Assert.That(affair.Residents.TryReadPartnership(A, out var spouse, out _), Is.True);
             Assert.That(spouse, Is.EqualTo(B));
+            Assert.That(Knowledge(affair, spouse).WitnessedAffair, Is.True);
+            CheckUnaware(affair);
+            ResidentAffairTests.Partition(affair, 8, BoundaryKind.Open);
             DeliverChild(affair, other);
+
+            static PregnancyKnowledgeSnapshot Knowledge(GridWorld world, string observer)
+            {
+                Assert.That(world.Residents.TryReadPregnancyKnowledge(A, observer, out var view), Is.True, observer);
+                return view;
+            }
+
+            static void CheckUnaware(GridWorld world)
+            {
+                foreach (string observer in new[] { B, other, neighbour, behindWall })
+                {
+                    var view = Knowledge(world, observer);
+                    Assert.That(view.Belief, Is.EqualTo(PregnancyBelief.Unknown), observer);
+                    Assert.That(view.ReportedParent, Is.Null.Or.Empty, observer);
+                }
+                Assert.That(world.Residents.GetRumors(A).Any(r => r.TopicId == "rumor:parentage-news"), Is.False);
+            }
+
+            static void CheckWitnesses(GridWorld world)
+            {
+                foreach (string observer in new[] { B, other, neighbour })
+                {
+                    var view = Knowledge(world, observer);
+                    Assert.That(view.Belief, Is.EqualTo(PregnancyBelief.ParentageRumor), observer);
+                    Assert.That(view.ReportedParent, Is.EqualTo(other), observer);
+                    Assert.That(view.FirstWitness, Is.EqualTo(observer), observer);
+                    Assert.That(view.LastSpeaker, Is.Null.Or.Empty, observer);
+                    Assert.That(view.IsSelfClaim, Is.EqualTo(observer == other), observer);
+                    Assert.That(view.WitnessedAffair, Is.EqualTo(observer != other), observer);
+                }
+                var blocked = Knowledge(world, behindWall);
+                Assert.That(blocked.Belief, Is.EqualTo(PregnancyBelief.PregnancyKnown));
+                Assert.That(blocked.ReportedParent, Is.Null.Or.Empty);
+            }
 
             static void DeliverChild(GridWorld pregnant, string coParent)
             {
                 var checkpoint = ResidentNeedTests.Save(pregnant);
                 checkpoint.medical.randomState = 1;
                 var world = Restore(pregnant, checkpoint);
+                if (coParent == other)
+                {
+                    CheckUnaware(world);
+                    AdvanceToPhase(world, 1);
+                    CheckUnaware(world);
+                    AdvanceToPhase(world, 2);
+                    CheckWitnesses(world);
+                    world = Reload(world);
+                    CheckWitnesses(world);
+                }
                 AdvanceToTerm(world);
                 Assert.That(world.TryReadActorCell(A, out var cell), Is.True);
                 Assert.That(world.Construction.Workforce.TryAdd(Doctor, cell, 4), Is.True);
@@ -290,7 +368,19 @@ namespace DungeonStory.Tests.WorldContracts
                 Start(world, Deliver, A);
                 FinishOperation(world, A);
                 string child = world.Residents.EnrolledResidents.Except(initial).Single();
-                CheckBirth(Reload(world), child, coParent, initial);
+                var resumed = Reload(world);
+                CheckBirth(resumed, child, coParent, initial);
+                Assert.That(resumed.Residents.TryReadParentageBelief(child, coParent, out var belief), Is.True);
+                Assert.That(belief, Is.EqualTo(coParent == B ? PregnancyBelief.ParentageKnown : PregnancyBelief.ParentageRumor));
+                Assert.That(resumed.Residents.GetRumors(A).Any(r => r.TopicId is "rumor:pregnancy-news" or "rumor:parentage-news"), Is.False);
+                if (coParent == B) return;
+                foreach (string observer in new[] { B, neighbour, behindWall })
+                {
+                    Assert.That(resumed.Residents.TryReadParentageBelief(child, observer, out belief), Is.True);
+                    Assert.That(belief, Is.EqualTo(observer == behindWall ? PregnancyBelief.PregnancyKnown :
+                        PregnancyBelief.ParentageRumor), observer);
+                }
+                Assert.That(resumed.Residents.GetRecentActivity(coParent).Any(e => e.Description.Contains(child)), Is.False);
             }
         }
 

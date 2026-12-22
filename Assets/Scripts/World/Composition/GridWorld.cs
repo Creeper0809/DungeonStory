@@ -499,7 +499,8 @@ namespace DungeonStory.World.Runtime
         private readonly ActorPerformance performance;
         internal struct ActionFormulas
         {
-            internal CharacterPerformance Walking, CombatWalking, Carrying, Cooking, Checkout, Spending;
+            internal CharacterPerformance Walking, CombatWalking, Carrying, Cooking, Checkout, Spending, Butchery;
+            internal string Hunting;
         }
         private ActionFormulas actions;
         private CombatFormulaIds combatFormulas;
@@ -515,6 +516,42 @@ namespace DungeonStory.World.Runtime
             xp = 0;
             return actors.TryFind(actorId, out var actor) && actor.TryReadProficiency(proficiencyId, out xp);
         }
+
+        // The active verb can differ from the first weapon or the first attack in a loadout.
+        public string CombatWorkSkill(string actor, bool hunting, out string tool, out bool onHunt, out bool borrowed)
+        {
+            tool = null;
+            borrowed = false;
+            onHunt = hunting && Construction.Workforce.TryReadHuntingTool(actor, out tool, out borrowed);
+            var kind = hunting ? DungeonStory.World.Combat.WeaponAttackKind.Projectile : DungeonStory.World.Combat.WeaponAttackKind.Melee;
+            if (!onHunt && EquipmentQuery.TryReadWeapon(actor, out var active))
+            {
+                kind = active.Definition.Verbs[active.Verb].Kind;
+                if (IndividualItems.TryRead(active.Instance, out var item)) tool = item.Item;
+            }
+            return performance.PrimarySkill(combatFormulas.HitFormula(kind));
+        }
+
+        public double HuntingAttackFactor(string actor) =>
+            actors.Bodies.ReadCombatFactor(actor, DungeonStory.World.Combat.CombatFactor.AttackSpeed);
+
+        public bool TryReadCurrentProduction(string actor, out string formula, out string product, out string secondary)
+        {
+            secondary = null;
+            if (productionStations.TryReadCurrentRecipe(actor, out formula, out product)) return true;
+            if (!Captivity.TryRead(actor, out var inmate) || inmate.InTransit || inmate.IsEating ||
+                inmate.IsDowned || !inmate.IsConscious || !Facilities.TryGetSnapshot(inmate.PrisonId, out var facility) ||
+                facility.Definition.PrisonWorkFormula == null) return false;
+            formula = facility.Definition.PrisonWorkFormula;
+            product = facility.Definition.PrisonWorkProduct;
+            secondary = facility.Definition.PrisonSecondarySkill;
+            return true;
+        }
+
+        public IEnumerable<KeyValuePair<string, CharacterPerformance>> PerformanceFormulas() => performance.Formulas();
+        public bool TryExplainPerformance(string actorId, string formulaId, out PerformanceCalculation result,
+            string primarySkill = null, string secondarySkill = null) =>
+            performance.TryExplain(actorId, formulaId, primarySkill, secondarySkill, out result);
 
         public bool TryReadPerformance(string actorId, string formulaId, out double value) =>
             performance.TryRead(actorId, formulaId, out value);
@@ -692,6 +729,8 @@ namespace DungeonStory.World.Runtime
         private GridWorld(WorldGridSimulation simulation, EnvironmentModuleFactory[] restoredFactories = null)
         {
             this.simulation = simulation;
+            RefreshCombustibleGasPresence();
+            RefreshContactGasPresence();
             fire = new DungeonStory.World.Fire.FireSimulation(CanSpreadFire, EmitFire, (id, fuel) => FacilitySimulation.ApplyBurnedFuel(id, fuel));
             simulation.RegisterEnvironmentModule(new FireExposureField(fire.Query));
             preservation = new WorldStockStorage(this);
@@ -749,6 +788,7 @@ namespace DungeonStory.World.Runtime
             var weaponCombat = new WorldWeaponCombat(actors, performance, individualItems, equipment, RecordEquipmentOutcome,
                 (id, context) => { if(PullHomeCombatant(id,context))return; if (!battlefields.TryPull(context.Site, id, new CellCoord(context.FromX, context.FromY))) expeditions.TryPull(context.Site, id, new CellCoord(context.FromX, context.FromY)); }, () => combatFormulas, ObserveHomeWeapon,
                 ReadSiegeCombatant, DamageSiegeCombatant);
+            AttackPractice = weaponCombat;
             equipment.BindWeapons(weaponCombat);
             Construction.Ground.BindHunting(Grid, new WildlifeCombat(this, weaponCombat));
             actors.BindProtection(equipment.Protection);
@@ -809,8 +849,13 @@ namespace DungeonStory.World.Runtime
                 {
                     if (actors.Bodies.PlanIds.Count != 0 && !actors.TryExposeToIngestion(id, item, units))
                         throw new InvalidOperationException("Consumed item has no character health owner: " + id);
-                }, naturalIntakeAccess, actors.CanAutomaticallyTakeMedication, new ResidentSwimmingAccess(this), new PrimitiveCareAccess(this), new FoodPickupAccess(this), new BreakdownWorldAccess(this));
+                }, naturalIntakeAccess, actors.CanAutomaticallyTakeMedication, new ResidentSwimmingAccess(this), new PrimitiveCareAccess(this), new FoodPickupAccess(this), new BreakdownWorldAccess(this),
+                id => actors.Bodies.TryReadPregnancy(id, out var pregnancy) ? pregnancy : (Residents.PregnancySnapshot?)null,
+                actors.Bodies.IsCompatibleOtherParent);
             performance.BindTraitMultiplier(residentSimulation.PerformanceMultiplier, residentSimulation.TraitRevision, residentSimulation.HasLivePerformanceTraits);
+            performance.BindAptitudes(residentSimulation.AptitudeSpeed, residentSimulation.CreditAptitude,
+                id => Residents.ReadAptitudes(id).Count > 0);
+            FacilitySimulation.BindProductionPerformance(WorkPerformanceRate, performance.Credit);
             FacilitySimulation.BindFoodSafety(ReadCookingExposure, ApplyFoodExposures, ReportHandledProcessingInput);
             ShopSimulation.BindFoodSafety(ApplyFoodExposures);
             residentSimulation.Residents.UnwashedContact += (source, kind, recipient, pathogen, dose) =>
@@ -827,6 +872,7 @@ namespace DungeonStory.World.Runtime
             };
             BindPersonalFurnishings();
             actors.Bodies.AutonomyChanged += residentSimulation.OnAutonomyChanged;
+            actors.Bodies.PregnancyLost += residentSimulation.OnPregnancyLost;
             actors.BindHealthProgress(performance.Rate, (id, detail) =>
             {
                 if (actors.TryFind(id, out var actor)) residentSimulation.RecordHealthOutcome(id, detail, actor.Cell);
@@ -836,7 +882,7 @@ namespace DungeonStory.World.Runtime
                 id => Captivity.TryRead(id, out var captive) && !captive.InTransit, residentSimulation.CanTakeEscort,
                 CanIssueOrders, individualItems, CarryingCapacityFactor);
             workforce.BindWorkRates(id => residentSimulation.WorkRate(id, ResidentsTask.Resupply),
-                CarryingCapacityFactor, WorkPerformanceRate, performance.Credit);
+                CarryingCapacityFactor, WorkPerformanceRate, performance);
             medical.BindHygiene(residentSimulation.TryPrepareTreatmentHands, residentSimulation.RecordTreatmentHygiene);
             medical.BindFoodSafety(ApplyFoodExposures);
             workforce.BindSurfaceWater(cell => liquids?.Query.DepthAt(cell) ?? 0,
@@ -1304,6 +1350,7 @@ namespace DungeonStory.World.Runtime
                     }
                     preservation.Advance(WorkStepSeconds, inputs);
                     FacilitySimulation.Step(WorkStepSeconds, operating);
+                    AdvancePersonalFurnishings(WorkStepSeconds);
                     FinishPhaseTiming(WorkPhase.Facilities);
                     actors.AdvancePhysiology(WorkStepSeconds);
                     FinishPhaseTiming(WorkPhase.Physiology);
@@ -1328,6 +1375,8 @@ namespace DungeonStory.World.Runtime
                     cultivation.Advance(WorkStepSeconds);
                     fireWork.Advance(WorkStepSeconds);
                     fire.Advance(WorkStepSeconds);
+                    AdvanceCombustibleGasIgnition();
+                    AdvanceEnvironmentalReactions(WorkStepSeconds);
                     FacilitySimulation.AdvanceSprinklers(WorkStepSeconds);
                     FinishPhaseTiming(WorkPhase.Residents);
                     if (!patronTravel.Enabled) admissions.AdvanceReception(WorkStepSeconds);

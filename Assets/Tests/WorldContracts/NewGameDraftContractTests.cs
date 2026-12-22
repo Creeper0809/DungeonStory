@@ -27,6 +27,38 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public static void StartingHealthUsesStoryRiskAndExcludesIncompatibleConditions()
+        {
+            var options = new[] {
+                ("near", false, System.Array.Empty<string>(), "sight", 1d, 1d),
+                ("far", false, System.Array.Empty<string>(), "sight", 1d, 1d),
+                ("injury", false, new[] { "hand" }, "", 1d, 1d),
+                ("prosthesis", true, new[] { "hand" }, "", 1d, 1d) };
+            var backgrounds = new[] { ("safe", 0d, System.Array.Empty<string>()), ("exposed", 1d, new[] { "far" }) };
+            var draft = Draft();
+            var roll = new StartingHealthRoll(options, backgrounds, 1, 2.5);
+            var budget = new StartingBudget(new[] { (18, 100, 100), (65, 200, 100) }, roll,
+                new System.Collections.Generic.Dictionary<string, int>(), 0, 220, 150,
+                (_, _, _) => (System.Array.Empty<string>(), System.Array.Empty<string>()));
+            draft.PrepareRoster(budget);
+            for (int turn = 0; turn < 2; turn++)
+            {
+                var pick = draft.Residents[0].Origin;
+                var conditions = pick.StartingHealth;
+                if (pick.StartingBackground == "safe") Assert.That(conditions, Is.Empty);
+                else
+                {
+                    Assert.That(conditions.Count, Is.EqualTo(2));
+                    Assert.That(conditions[0].Slot, Is.Not.EqualTo(conditions[1].Slot));
+                }
+                Assert.That(draft.TryReroll(0), Is.True);
+                Assert.That(draft.Residents[0].Origin.StartingBackground, Is.Not.EqualTo(pick.StartingBackground));
+            }
+            Assert.Throws<System.ArgumentException>(() => new StartingHealthRoll(options,
+                new[] { ("bad", 1d, new[] { "unknown" }) }, .5, 2.5));
+        }
+
+        [Test]
         public static void MapSizeSurvivesSelectionAndRerollWithoutChangingDefaults()
         {
             var defaults = TerrainGenerationTestProfiles.Settings(3, 3, 2, 1, 3, 2, 2, 100, 100);

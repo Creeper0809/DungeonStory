@@ -10,27 +10,37 @@ namespace DungeonStory.World.Combat
         public string Tag { get; }
         public string Source { get; }
         public string Target { get; }
+        public string Origin { get; }
         public double Value { get; }
         public double DirectionX { get; }
         public double DirectionY { get; }
         public CombatEvent(CombatEventKind kind, string tag, string source, string target, double value = 0,
             double directionX = 0, double directionY = 0)
+            : this(kind, tag, source, target, target, value, directionX, directionY) { }
+        private CombatEvent(CombatEventKind kind, string tag, string source, string target, string origin,
+            double value, double directionX, double directionY)
         {
             if (!Enum.IsDefined(typeof(CombatEventKind), kind) || !CombatDefinitionRules.Nonnegative(value) ||
                 !double.IsFinite(directionX) || !double.IsFinite(directionY)) throw new ArgumentException("Invalid combat event.");
             CombatDefinitionRules.Key(target);
-            Kind = kind; Tag = tag; Source = source; Target = target; Value = value;
+            CombatDefinitionRules.Key(origin);
+            Kind = kind; Tag = tag; Source = source; Target = target; Origin = origin; Value = value;
             DirectionX = directionX; DirectionY = directionY;
         }
-        public CombatEvent ForTarget(string target) => new(Kind, Tag, Source, target, Value, DirectionX, DirectionY);
+        public CombatEvent ForTarget(string target) => new(Kind, Tag, Source, target, Origin, Value, DirectionX, DirectionY);
     }
 
     public readonly struct CombatStatusCost
     {
         public string Status { get; }
         public double Amount { get; }
-        public CombatStatusCost(string status, double amount)
-        { CombatDefinitionRules.Key(status); if (!CombatDefinitionRules.Positive(amount)) throw new ArgumentException("Invalid status consumption."); Status = status; Amount = amount; }
+        public bool ConsumeAll { get; }
+        public CombatStatusCost(string status, double amount, bool consumeAll = false)
+        {
+            CombatDefinitionRules.Key(status);
+            if (!CombatDefinitionRules.Positive(amount)) throw new ArgumentException("Invalid status consumption.");
+            Status = status; Amount = amount; ConsumeAll = consumeAll;
+        }
     }
 
     public readonly struct CombatEnvironmentCost
@@ -55,6 +65,47 @@ namespace DungeonStory.World.Combat
     {
         bool CanFreezeSurface(string actor,double maximumWaterUnits);
         bool TryFreezeSurface(string actor,double maximumWaterUnits);
+    }
+
+    public interface ICombatRadialDisplacementWorld
+    {
+        bool TryReadRadialDirection(string originActor, string targetActor, out double x, out double y);
+    }
+
+    public interface ICombatExtinguishWorld
+    {
+        bool TryExtinguishBurn(string actor, double fraction);
+    }
+
+    public enum CombatDisplacementMode : byte { Fixed = 0, EventDirection = 1, RadialFromOrigin = 2 }
+
+    public enum CombatReactionVisualCue : byte
+    {
+        None = 0,
+        Explosion = 1,
+        ShockChain = 2,
+        FrostShatter = 3,
+        SteamQuench = 4,
+        AcidSplash = 5,
+        Shockwave = 6,
+    }
+
+    public readonly struct CombatReactionNotice
+    {
+        public string ReactionId { get; }
+        public CombatReactionVisualCue VisualCue { get; }
+        public string OriginTarget { get; }
+        public double ConsumedAmount { get; }
+        public IReadOnlyList<string> AffectedTargets { get; }
+        internal CombatReactionNotice(string reactionId, CombatReactionVisualCue visualCue, string originTarget,
+            double consumedAmount, IReadOnlyList<string> affectedTargets)
+        {
+            ReactionId = reactionId;
+            VisualCue = visualCue;
+            OriginTarget = originTarget;
+            ConsumedAmount = consumedAmount;
+            AffectedTargets = affectedTargets;
+        }
     }
     public interface ICombatReactionWorld
     {
@@ -148,7 +199,10 @@ namespace DungeonStory.World.Combat
         public abstract bool Apply(ICombatReactionWorld world, CombatEvent fact, double consumed);
         public static CombatEffectDefinition AddStatus(string id, CombatEffectAmount amount) => new StatusEffect(id, amount);
         public static CombatEffectDefinition Damage(CombatEffectAmount amount, double penetration, WeaponDamageKind kind, bool nonlethal) => new DamageEffect(amount, penetration, kind, nonlethal);
-        public static CombatEffectDefinition Displace(CombatEffectAmount amount, double x, double y, bool eventDirection) => new DisplaceEffect(amount, x, y, eventDirection);
+        public static CombatEffectDefinition Displace(CombatEffectAmount amount, double x, double y, bool eventDirection) =>
+            new DisplaceEffect(amount, x, y, eventDirection ? CombatDisplacementMode.EventDirection : CombatDisplacementMode.Fixed);
+        public static CombatEffectDefinition Displace(CombatEffectAmount amount, double x, double y, CombatDisplacementMode mode) =>
+            new DisplaceEffect(amount, x, y, mode);
         public static CombatEffectDefinition Emit(string channel, CombatEffectAmount amount) => new EmissionEffect(channel, amount);
         public static CombatEffectDefinition Control(CombatControl control, CombatEffectAmount seconds) => new ControlEffect(control, seconds);
         public static CombatEffectDefinition Ignite(CombatEffectAmount dose) => new IgnitionEffect(dose);
@@ -189,6 +243,20 @@ namespace DungeonStory.World.Combat
         }
         public static CombatEffectDefinition Bleed(CombatEffectAmount amount) => new BloodEffect(amount);
         public static CombatEffectDefinition Burn(CombatEffectAmount potency, double seconds) => new BurnEffect(potency, seconds);
+        public static CombatEffectDefinition Extinguish(CombatEffectAmount fraction) => new ExtinguishEffect(fraction);
+        private sealed class ExtinguishEffect : CombatEffectDefinition
+        {
+            private readonly CombatEffectAmount fraction;
+            internal ExtinguishEffect(CombatEffectAmount fraction) : base(fraction) => this.fraction = fraction;
+            public override bool CanApply(ICombatReactionWorld world, CombatEvent fact, double consumed) => world.IsAvailable(fact.Target);
+            public override bool Apply(ICombatReactionWorld world, CombatEvent fact, double consumed)
+            {
+                double amount = Math.Clamp(fraction.Resolve(fact, consumed), 0, 1);
+                if (amount > 0 && world is ICombatExtinguishWorld extinguishable)
+                    extinguishable.TryExtinguishBurn(fact.Target, amount);
+                return world.IsAvailable(fact.Target);
+            }
+        }
         private sealed class BloodEffect : CombatEffectDefinition
         {
             private readonly CombatEffectAmount amount;
@@ -225,13 +293,41 @@ namespace DungeonStory.World.Combat
         }
         private sealed class DisplaceEffect : CombatEffectDefinition
         {
-            private readonly CombatEffectAmount amount; private readonly double x, y; private readonly bool eventDirection;
-            internal DisplaceEffect(CombatEffectAmount amount, double x, double y, bool eventDirection) : base(amount)
-            { if (!double.IsFinite(x) || !double.IsFinite(y) || !eventDirection && x == 0 && y == 0) throw new ArgumentException("Missing displacement direction."); this.amount = amount; this.x = x; this.y = y; this.eventDirection = eventDirection; }
-            public override bool Apply(ICombatReactionWorld world, CombatEvent fact, double consumed) => world.TryDisplace(fact.Target, fact.Source, eventDirection ? fact.DirectionX : x, eventDirection ? fact.DirectionY : y, amount.Resolve(fact, consumed));
+            private readonly CombatEffectAmount amount; private readonly double x, y; private readonly CombatDisplacementMode mode;
+            internal DisplaceEffect(CombatEffectAmount amount, double x, double y, CombatDisplacementMode mode) : base(amount)
+            {
+                if (!Enum.IsDefined(typeof(CombatDisplacementMode), mode) || !double.IsFinite(x) || !double.IsFinite(y) ||
+                    mode == CombatDisplacementMode.Fixed && x == 0 && y == 0)
+                    throw new ArgumentException("Missing displacement direction.");
+                this.amount = amount; this.x = x; this.y = y; this.mode = mode;
+            }
+            private bool TryResolveDirection(ICombatReactionWorld world, CombatEvent fact, out double dx, out double dy)
+            {
+                if (mode == CombatDisplacementMode.Fixed) { dx = x; dy = y; return dx != 0 || dy != 0; }
+                if (mode == CombatDisplacementMode.RadialFromOrigin)
+                {
+                    if (!StringComparer.Ordinal.Equals(fact.Origin, fact.Target) &&
+                        world is ICombatRadialDisplacementWorld radial &&
+                        radial.TryReadRadialDirection(fact.Origin, fact.Target, out dx, out dy) &&
+                        (dx != 0 || dy != 0))
+                        return true;
+                    if (fact.DirectionX != 0 || fact.DirectionY != 0) { dx = fact.DirectionX; dy = fact.DirectionY; return true; }
+                    if (x != 0 || y != 0) { dx = x; dy = y; return true; }
+                    dx = 0; dy = 0; return false;
+                }
+                dx = fact.DirectionX; dy = fact.DirectionY;
+                return dx != 0 || dy != 0;
+            }
+            public override bool Apply(ICombatReactionWorld world, CombatEvent fact, double consumed)
+            {
+                double impulse = amount.Resolve(fact, consumed);
+                if (impulse == 0) return true;
+                return TryResolveDirection(world, fact, out double dx, out double dy) &&
+                    world.TryDisplace(fact.Target, fact.Source, dx, dy, impulse);
+            }
             public override bool CanApply(ICombatReactionWorld world, CombatEvent fact, double consumed) =>
                 amount.Resolve(fact, consumed) == 0 ||
-                (!eventDirection || fact.DirectionX != 0 || fact.DirectionY != 0) && world.CanDisplace(fact.Target);
+                TryResolveDirection(world, fact, out _, out _) && world.CanDisplace(fact.Target);
         }
         private sealed class EmissionEffect : CombatEffectDefinition
         {
@@ -259,6 +355,9 @@ namespace DungeonStory.World.Combat
         public double Radius { get; }
         public int MaximumTargets { get; }
         public bool HostileOnly { get; }
+        public bool StopsEvent { get; }
+        public bool SkipUnavailableAreaTargets { get; }
+        public CombatReactionVisualCue VisualCue { get; }
         public IReadOnlyList<CombatCondition> Conditions { get; }
         public IReadOnlyList<CombatStatusCost> Costs { get; }
         public IReadOnlyList<CombatEnvironmentCost> EnvironmentCosts { get; }
@@ -266,10 +365,13 @@ namespace DungeonStory.World.Combat
         public CombatReactionDefinition(string id, CombatEventKind kind, string eventTag, int priority,
             CombatCondition[] conditions, CombatStatusCost[] costs, CombatEffectDefinition[] effects,
             double radius = 0, int maximumTargets = 1, bool hostileOnly = true,
-            CombatEnvironmentCost[] environmentCosts = null)
+            CombatEnvironmentCost[] environmentCosts = null,
+            bool stopsEvent = false, bool skipUnavailableAreaTargets = false,
+            CombatReactionVisualCue visualCue = CombatReactionVisualCue.None)
         {
             CombatDefinitionRules.Key(id);
-            if (!Enum.IsDefined(typeof(CombatEventKind), kind) || !CombatDefinitionRules.Nonnegative(radius) || maximumTargets <= 0 ||
+            if (!Enum.IsDefined(typeof(CombatEventKind), kind) || !Enum.IsDefined(typeof(CombatReactionVisualCue), visualCue) ||
+                !CombatDefinitionRules.Nonnegative(radius) || maximumTargets <= 0 ||
                 conditions == null || costs == null || effects == null || effects.Length == 0 && costs.Length == 0) throw new ArgumentException("Invalid combat reaction: " + id);
             foreach (var condition in conditions) if (condition == null) throw new ArgumentException("Missing reaction condition: " + id);
             foreach (var effect in effects) if (effect == null) throw new ArgumentException("Missing reaction effect: " + id);
@@ -282,6 +384,7 @@ namespace DungeonStory.World.Combat
                     throw new ArgumentException("Invalid or repeated environment cost: " + id);
             Id = id; Event = kind; EventTag = eventTag; Priority = priority; Radius = radius;
             MaximumTargets = maximumTargets; HostileOnly = hostileOnly;
+            StopsEvent = stopsEvent; SkipUnavailableAreaTargets = skipUnavailableAreaTargets; VisualCue = visualCue;
             Conditions = Array.AsReadOnly((CombatCondition[])conditions.Clone());
             Costs = Array.AsReadOnly((CombatStatusCost[])costs.Clone());
             EnvironmentCosts = Array.AsReadOnly((CombatEnvironmentCost[])resources.Clone());
@@ -297,7 +400,11 @@ namespace DungeonStory.World.Combat
         private readonly Queue<CombatEvent> pending = new();
         private readonly HashSet<(string rule, string target)> applied = new();
         private readonly List<string> targets = new();
+        private readonly List<string> selectedTargets = new();
+        private readonly List<string> committedTargets = new();
+        private readonly List<CombatStatusCost> effectiveCosts = new();
         private bool resolving;
+        public event Action<CombatReactionNotice> Committed;
         public CombatReactionResolver(ICombatReactionWorld world, CombatReactionDefinition[] reactions)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
@@ -320,7 +427,7 @@ namespace DungeonStory.World.Combat
             {
                 while (pending.Count > 0) Resolve(pending.Dequeue());
             }
-            finally { resolving = false; pending.Clear(); applied.Clear(); targets.Clear(); }
+            finally { resolving = false; pending.Clear(); applied.Clear(); targets.Clear(); selectedTargets.Clear(); committedTargets.Clear(); effectiveCosts.Clear(); }
         }
         private void Resolve(CombatEvent fact)
         {
@@ -332,43 +439,66 @@ namespace DungeonStory.World.Combat
                 for (int condition = 0; condition < rule.Conditions.Count; condition++)
                     if (!rule.Conditions[condition].Matches(world, fact)) { matches = false; break; }
                 if (!matches || !world.IsAvailable(fact.Target)) continue;
-                targets.Clear(); targets.Add(fact.Target);
-                if (rule.Radius > 0) world.CollectNearby(fact.Target, fact.Source, rule.Radius, rule.HostileOnly, targets);
+                effectiveCosts.Clear();
                 double consumed = 0;
-                for (int cost = 0; cost < rule.Costs.Count; cost++) consumed += rule.Costs[cost].Amount;
+                bool enoughStatus = true;
+                for (int costIndex = 0; costIndex < rule.Costs.Count; costIndex++)
+                {
+                    var cost = rule.Costs[costIndex];
+                    double spend = cost.Amount;
+                    if (cost.ConsumeAll)
+                    {
+                        double current = world.ReadStatus(fact.Target, cost.Status);
+                        if (!double.IsFinite(current) || current < cost.Amount) { enoughStatus = false; break; }
+                        spend = current;
+                    }
+                    effectiveCosts.Add(new CombatStatusCost(cost.Status, spend, cost.ConsumeAll));
+                    consumed += spend;
+                }
+                if (!enoughStatus) continue;
                 for (int cost = 0; cost < rule.EnvironmentCosts.Count; cost++) consumed += rule.EnvironmentCosts[cost].Amount;
                 if (!double.IsFinite(consumed)) throw new OverflowException("Combat reaction input sum overflow: " + rule.Id);
+                targets.Clear(); targets.Add(fact.Target);
+                if (rule.Radius > 0) world.CollectNearby(fact.Target, fact.Source, rule.Radius, rule.HostileOnly, targets);
                 // Reject a reaction before spending its statuses when an output has no valid owner.
                 // Outputs execute synchronously; callbacks only append to the causal queue.
+                selectedTargets.Clear();
                 bool ready = true;
-                int prepared = 0;
-                for (int i = 0; i < targets.Count && prepared < rule.MaximumTargets; i++)
+                for (int i = 0; i < targets.Count && selectedTargets.Count < rule.MaximumTargets; i++)
                 {
                     string target = targets[i];
                     bool duplicate = false;
                     for (int j = 0; j < i; j++) if (targets[j] == target) { duplicate = true; break; }
                     if (duplicate || !world.IsAvailable(target) || applied.Contains((rule.Id, target))) continue;
-                    prepared++;
+                    var hit = fact.ForTarget(target);
+                    bool targetReady = true;
                     for (int effectIndex = 0; effectIndex < rule.Effects.Count; effectIndex++)
                     {
                         var effect = rule.Effects[effectIndex];
-                        effect.ValidateMagnitude(fact.ForTarget(target), consumed);
-                        if (!effect.CanApply(world, fact.ForTarget(target), consumed)) { ready = false; break; }
+                        effect.ValidateMagnitude(hit, consumed);
+                        if (!effect.CanApply(world, hit, consumed)) { targetReady = false; break; }
                     }
-                    if (!ready) break;
+                    if (!targetReady)
+                    {
+                        if (!rule.SkipUnavailableAreaTargets || StringComparer.Ordinal.Equals(target, fact.Target))
+                        {
+                            ready = false;
+                            break;
+                        }
+                        continue;
+                    }
+                    selectedTargets.Add(target);
                 }
-                if (!ready || prepared == 0 || !world.TryConsumeInputs(fact.Target, rule.Costs, rule.EnvironmentCosts)) continue;
+                if (!ready || selectedTargets.Count == 0 || !world.TryConsumeInputs(fact.Target, effectiveCosts, rule.EnvironmentCosts)) continue;
                 // Claim before outputs: emitted status events belong to the same causal chain.
                 applied.Add((rule.Id, fact.Target));
-                int count = 0;
-                for (int i = 0; i < targets.Count && count < rule.MaximumTargets; i++)
+                committedTargets.Clear();
+                for (int i = 0; i < selectedTargets.Count; i++)
                 {
-                    string target = targets[i];
-                    bool duplicate = false;
-                    for (int j = 0; j < i; j++) if (targets[j] == target) { duplicate = true; break; }
-                    if (duplicate || !world.IsAvailable(target)) continue;
+                    string target = selectedTargets[i];
+                    if (!world.IsAvailable(target)) continue;
                     if (target != fact.Target && !applied.Add((rule.Id, target))) continue;
-                    count++;
+                    committedTargets.Add(target);
                     var hit = fact.ForTarget(target);
                     for (int effectIndex = 0; effectIndex < rule.Effects.Count; effectIndex++)
                     {
@@ -380,6 +510,9 @@ namespace DungeonStory.World.Combat
                         if (!effect.Apply(world, hit, consumed)) throw new InvalidOperationException("Committed combat reaction failed: " + rule.Id + " / " + target);
                     }
                 }
+                if (Committed != null && committedTargets.Count > 0)
+                    Committed.Invoke(new CombatReactionNotice(rule.Id, rule.VisualCue, fact.Target, consumed, committedTargets));
+                if (rule.StopsEvent) break;
             }
         }
     }

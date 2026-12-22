@@ -30,6 +30,7 @@ namespace DungeonStory.World.Construction
 
     internal sealed class WildlifeState
     {
+        internal static double ButcheryWork(HarvestDefinition definition) => definition.WorkSeconds * .4;
         internal long Id;
         internal Inventory.StockInventory Carcass;
         internal bool AwaitingChange;
@@ -69,6 +70,10 @@ namespace DungeonStory.World.Construction
         bool Wearing(string actor, string tool);
         bool TryPrepare(string actor, WildlifeProfile profile, CellCoord target, double distance, bool borrowed, out HuntingShot shot);
         bool Release(string actor, WildlifeProfile profile, bool borrowed, double accuracy, ref uint random, out bool onTarget);
+        void CreditShot(string actor);
+        double ButcheryRate(string actor);
+        void RecordKill(string actor, CellCoord cell);
+        void CreditButchery(string actor, double work);
         bool Charge(string actor, double damage, CellCoord source);
         bool Visible(CellCoord cell);
     }

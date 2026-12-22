@@ -48,6 +48,14 @@ namespace DungeonStory.World.Persistence
         public float diffusion, decay, airQualityPenalty, halfLifeSeconds;
         public string displayName;
         public int[] overlayRgb;
+        public float lowerExplosiveLimit, blastDamagePerConcentration, burnSeconds, burnPotency;
+        public float boundaryDamagePerConcentration, impulseStrength, heatPerConcentration;
+        public string smokeChannel;
+        public float smokePerConcentration, secondaryFireExposure;
+        public string contactStatusId;
+        public float contactThreshold, contactRatePerSecond, contactMaxAmount;
+        public string condensationLiquidKind;
+        public float condensationBelowTemperature, condensationThreshold, condensationGasPerSecond, condensationLiquidUnitsPerGas;
     }
     [Serializable] public sealed class SavedWorldActor
     {

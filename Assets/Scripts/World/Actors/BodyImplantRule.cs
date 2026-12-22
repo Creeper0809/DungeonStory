@@ -78,10 +78,10 @@ namespace DungeonStory.World.Residents
             double effective = effectiveHealth == null ? Health(slot) : effectiveHealth[slot];
             if (effective > 0 && splintedParts?.Contains(slot) == true)
                 effective += Math.Max(0, TissueMaximum(slot) - Health(slot)) * Plan.SplintSupport(slot);
-            return Plan.Weight(slot, column) / Plan.CapacityBaseline(column) * Math.Max(0, effective) / Plan.Maximum(slot);
+            return Plan.Weight(slot, column) * Math.Max(0, effective) / Plan.Maximum(slot);
         }
 
-        private double ComputePartCapacity(int column, bool pregnancyRisk = false)
+        private double ComputePartCapacity(int column, bool pregnancyRisk = false, BodyCapacityTrace trace = null)
         {
             double systemic = 1;
             bool local = false;
@@ -91,31 +91,52 @@ namespace DungeonStory.World.Residents
                     if (!state.Active || state.Rule.Column != column) continue;
                     if (pregnancyRisk && Plan.Health?.IsPregnancyCondition(state.Rule.Id) == true) continue;
                     if (state.Rule.Local) local = true;
-                    else systemic *= state.Rule.Factor;
+                    else systemic *= trace == null ? state.Rule.Factor : trace.Modify(state.Rule.Label, state.Rule.Factor);
                 }
-            if (implants == null && !local && splintedParts == null) return systemic * Plan.ComputeCapacity(column, effectiveHealth ?? health);
+            if (implants == null && !local && splintedParts == null) return systemic * Plan.ComputeCapacity(column, effectiveHealth ?? health, trace);
             // Recompute only on an implant-bearing body. Each device scales its own slot's residual output.
             // A species may have redundant organs; apply the normal capacity ceiling before the augmentation bonus.
+            double output = SumOutputs(Plan.ContributingSlots(column), Plan.CapacityBaseline(column), column, local, trace, false);
+            var factors = Plan.FactorSlots(column);
+            if (!factors.IsEmpty) output *= SumOutputs(factors, 1, column, local, trace, true);
+            return output * systemic;
+        }
+
+        private double SumOutputs(ReadOnlySpan<int> slots, double baseline, int column, bool local, BodyCapacityTrace trace = null, bool isFactor = false)
+        {
             double unboosted = 0, bonus = 0;
-            foreach (int slot in Plan.ContributingSlots(column))
+            foreach (int slot in slots)
             {
-                double contribution = SlotContribution(slot, column);
+                double contribution = SlotContribution(slot, column) / baseline;
+                bool hasLocalIllness = false;
                 if (local && contribution > 0)
                     foreach (var state in illnesses)
                         if (state.Active && state.Slot == slot && state.Rule.Local && state.Rule.Column == column)
+                        {
+                            hasLocalIllness = true;
                             contribution *= state.Rule.Factor;
+                        }
+                double effectiveContribution = contribution;
                 var device = implants?[slot];
                 if (device != null && device.Capacity == Plan.CapacityId(column))
                 {
                     if (device.Factor <= 1) contribution *= device.Factor;
                     else bonus += contribution * (device.Factor - 1);
                 }
+                if (trace != null)
+                {
+                    bool applied = device != null && device.Capacity == Plan.CapacityId(column);
+                    if (applied) effectiveContribution *= device.Factor;
+                    trace.Parts.Add(new BodyCapacityPart(Plan.Label(slot), Plan.Weight(slot, column) / baseline,
+                        effectiveContribution, isFactor, Health(slot) < Plan.Maximum(slot), applied ? device.Label : null, hasLocalIllness));
+                }
                 unboosted += contribution;
             }
-            return (Math.Min(1, unboosted) + bonus) * systemic;
+            return Math.Min(1, unboosted) + bonus;
         }
 
-        internal bool CanInstall(int slot, string implant, out BodyImplantRule rule, bool biological = false)
+        internal bool CanInstall(int slot, string implant, out BodyImplantRule rule, bool biological = false,
+            bool initialReplacement = false)
         {
             rule = null;
             if (slot < 0 || implants?[slot] != null) return false;
@@ -123,7 +144,12 @@ namespace DungeonStory.World.Residents
             {
                 if (candidate.Id != implant || !candidate.Fits(Plan.SlotId(slot))) continue;
                 if ((candidate.Graft != null) != biological) return false;
-                if (candidate.Replacement ? Health(slot) >= 0 : Health(slot) <= 0) return false;
+                // A pre-fitted replacement starts intact, without an amputation, bleeding or surgery event.
+                if (initialReplacement)
+                {
+                    if (!candidate.Replacement || Health(slot) != Plan.Maximum(slot)) return false;
+                }
+                else if (candidate.Replacement ? Health(slot) >= 0 : Health(slot) <= 0) return false;
                 int parent = Plan.Parent(slot);
                 if (parent >= 0 && Health(parent) <= 0) return false;
                 rule = candidate;
@@ -132,9 +158,9 @@ namespace DungeonStory.World.Residents
             return false;
         }
 
-        internal bool TryInstall(int slot, string implant)
+        internal bool TryInstall(int slot, string implant, bool initialReplacement = false)
         {
-            if (!CanInstall(slot, implant, out var rule)) return false;
+            if (!CanInstall(slot, implant, out var rule, initialReplacement: initialReplacement)) return false;
             BeginChange();
             ClearDressing(slot);
             ClearSplint(slot);

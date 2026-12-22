@@ -30,6 +30,8 @@ namespace DungeonStory.World.Content
         [SerializeField, Min(0)] private float wearSeconds = .6f;
         [Tooltip("Reserve these attachment points exclusively, for held objects such as shields or torches. Weapons also require exclusive use.")]
         [SerializeField] private bool occupiesMounts;
+        [SerializeField, Tooltip("실제로 장착한 신체 부위에만 방호 효과를 적용합니다.")]
+        private bool protectBoundSlotsOnly;
         public string Id => WorldContentKey.Require(id, name);
         public string Label => string.IsNullOrWhiteSpace(label) ? name : label;
         public WorldItemSO Item => item;
@@ -61,7 +63,7 @@ namespace DungeonStory.World.Content
                 features[i].ValidateGasReferences(registeredGas);
                 compiledFeatures[i] = features[i].Compile();
             }
-            return new EquipmentDefinition(Id, itemId, Label, layer.Compile(), compiledMounts, coverage, compiledFeatures, wearSeconds, occupiesMounts);
+            return new EquipmentDefinition(Id, itemId, Label, layer.Compile(), compiledMounts, coverage, compiledFeatures, wearSeconds, occupiesMounts, protectBoundSlotsOnly);
         }
     }
 }

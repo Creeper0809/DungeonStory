@@ -37,6 +37,7 @@ namespace DungeonStory.World.Content
         internal bool OffersHauling;
         internal bool IsMedicalBed;
         internal bool DiningService;
+        internal bool AllowsDyeing;
         internal double ResearchWorkRate;
         internal bool SupportsStageUpgrade;
         internal string[] ResearchTags = Array.Empty<string>();

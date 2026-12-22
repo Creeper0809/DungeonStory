@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: wire-FacilityBlueprintSO-wire
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: wire
-  displayName: 
+  displayName: "\uC804\uC120"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

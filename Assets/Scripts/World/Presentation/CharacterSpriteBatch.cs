@@ -1337,7 +1337,7 @@ namespace DungeonStory.World.Presentation
             CharacterVisualStyleSO.CompiledStyle style)
         {
             double now=world.Facilities.SimulatedSeconds;
-            figure.Conditions.ObserveWeather(world,figure.WeatherCell,water,figure.WetProfile);
+            figure.Conditions.ObserveWeather(world,figure.WeatherCell,water,figure.WetProfile,figure.Actor);
             var body=figure.Conditions.Wetness;
             float cloth=clothingWetness.Observe(figure.WetRow,equipment,style,now,
                 figure.Conditions.Elapsed,figure.Conditions.Rain,body);

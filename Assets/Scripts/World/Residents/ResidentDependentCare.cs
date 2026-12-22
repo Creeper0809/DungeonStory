@@ -36,7 +36,8 @@ namespace DungeonStory.World.Residents
         {
             if (string.IsNullOrEmpty(candidate) || candidate == child || !agents.TryGetValue(candidate, out var guardian) ||
                 (guardian.Worker.Autonomy & (ResidentAutonomy.Move | ResidentAutonomy.Work)) != (ResidentAutonomy.Move | ResidentAutonomy.Work)) return false;
-            return TryReadParents(child, out var parent, out var other) && (candidate == parent || candidate == other) ||
+            return TryReadParents(child, out var parent, out var other) && (candidate == parent ||
+                candidate == other && TryReadParentageBelief(child, candidate, out var belief) && belief == PregnancyBelief.ParentageKnown) ||
                 ShareHousehold(child, candidate);
         }
 

@@ -59,6 +59,7 @@
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
           
             #include "DungeonLighting.hlsl"
+            #include "DungeonGiAndStains.hlsl"
 
             // GPU Instancing
             #pragma multi_compile_instancing
@@ -99,17 +100,21 @@
                     float2 cellP = mul(_DungeonWorldToCell, float4(input.lightPosition, 1)).xy;
                     color.rgb = DungeonSeasonalFoliage(color.rgb, cellP, false);
                 }
+                // Apply persistent GPU world-space surface stains (blood/soot/acid/frost) BEFORE lighting
+                // so battle scars & scorch marks receive real Radiance Cascades shadows & colored GI!
+                color.rgb = DungeonApplySurfaceStains(color.rgb, input.lightPosition);
                 half3 albedo=color.rgb;
                 float2 floorOwner=0;
                 bool frontFace=_HorizontalSurface>.5 && DungeonSurfaceOwner(
                     mul(_DungeonLocalWorldToCell,float4(input.lightPosition,1)).xy,floorOwner);
-                float4 floorResponse;
+                float4 floorResponse = 0;
                 bool isWallpaper = _EarthSurface < .5 && _HorizontalSurface < .5 && _WallSurface < .5;
                 color.rgb = (_EarthSurface > .5 ? DungeonEarthLight(color.rgb, input.lightPosition)
                     : frontFace ? DungeonLightAtCell(color.rgb,floorOwner,floorResponse)
                     : _HorizontalSurface > .5 ? DungeonBoundaryLight(color.rgb, input.lightPosition, true)
                     : _WallSurface > .5 ? DungeonWallLight(color.rgb, input.lightPosition)
                     : DungeonLight(color.rgb, input.lightPosition, floorResponse)) * _SurfaceShade;
+                color.rgb = DungeonApplyGi(color.rgb, albedo * _SurfaceShade, input.lightPosition, _EarthSurface > .5, floorResponse.w, floorResponse.z);
                 color.rgb=max(color.rgb,albedo*incident*_SurfaceShade);
                 if (isWallpaper)
                 {

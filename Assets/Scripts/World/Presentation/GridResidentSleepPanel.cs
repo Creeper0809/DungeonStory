@@ -1,6 +1,8 @@
+using System;
+using System.Text;
+using DungeonStory.World.Relationships;
 using System.Collections.Generic;
 using DungeonStory.World.Residents;
-using DungeonStory.World.Industry;
 using DungeonStory.World.Runtime;
 using UnityEngine.UIElements;
 
@@ -9,229 +11,191 @@ namespace DungeonStory.World.Presentation
     internal sealed class GridResidentSleepPanel
     {
         private readonly Foldout panel;
-        private readonly Label status;
-        private readonly DropdownField choice;
-        private readonly Button assign, clear;
+        private readonly Label restMood;
         private readonly Label pregnancy;
-        private readonly DropdownField otherResident;
-        private readonly Label relationshipHistory;
-        private readonly List<string> others = new();
-        private long rosterRevision = -1;
-        private (string other, long nights, bool affair, double chance, bool fertile)? displayedRelationship;
-        private (string stage, int percent)? displayedHealth;
-        private readonly List<string> places = new();
+        private readonly Action<string> selectResident;
+        private readonly VisualElement roster;
+        private readonly Label empty;
+        private long rosterRevision = -1, relationshipRevision = -1;
+        private readonly List<(string id, string name, string label, int rank, int outgoing, int incoming)> rows = new();
+        private (string stage, int percent, string otherParent)? displayedHealth;
         private GridWorld world;
-        private readonly GridWorldBehaviour host;
-        private string selected, shownAssignment;
-        private long layout = -1;
+        private string selected;
         private double? shownBonus, shownPenalty;
-        private readonly VisualElement keepsakes = new() { name = "resident-bedside-keepsakes" };
-        private readonly VisualElement keepsakeHeader = new() { name = "resident-keepsake-header" };
-        private readonly VisualElement keepsakePager = new() { name = "resident-keepsake-pager" };
-        private readonly Label keepsakeTitle = new() { name = "resident-keepsake-title", enableRichText = false };
-        private readonly Label keepsakePage = new() { name = "resident-keepsake-page" };
-        private readonly Label keepsakeMessage = new() { name = "resident-keepsake-message", enableRichText = false };
-        private readonly Button previousSlot, nextSlot;
-        private int slotIndex;
-        private string keepsakeBed, keepsakeResident;
-        private long keepsakeRevision = -1;
-
-        internal GridResidentSleepPanel(VisualElement toolbar, GridWorldBehaviour host)
+        internal GridResidentSleepPanel(VisualElement toolbar, Action<string> selectResident)
         {
-            this.host = host;
             panel = toolbar.Q<Foldout>("resident-sleep");
-            status = panel.Q<Label>("resident-sleep-status");
-            choice = panel.Q<DropdownField>("resident-sleep-place");
-            choice.formatListItemCallback = PlaceLabel;
-            choice.formatSelectedValueCallback = PlaceLabel;
-            assign = panel.Q<Button>("facility-sleep-assign");
-            clear = panel.Q<Button>("facility-sleep-clear");
+            restMood = panel.Q<Label>("resident-rest-mood");
             pregnancy = panel.Q<Label>("resident-pregnancy");
-            otherResident = panel.Q<DropdownField>("resident-romance-other");
-            otherResident.formatListItemCallback = otherResident.formatSelectedValueCallback = id => GridDisplayNames.Character(world, id);
-            relationshipHistory = panel.Q<Label>("resident-romance-history");
-            otherResident.parent.AddToClassList("social-relationship");
-            previousSlot = new Button(() => ShowSlot(slotIndex - 1)) { name = "resident-keepsake-previous", text = "‹", tooltip = "이전 소품 자리" };
-            nextSlot = new Button(() => ShowSlot(slotIndex + 1)) { name = "resident-keepsake-next", text = "›", tooltip = "다음 소품 자리" };
-            previousSlot.AddToClassList("hud-owned");
-            nextSlot.AddToClassList("hud-owned");
-            keepsakePager.Add(previousSlot);
-            keepsakePager.Add(keepsakePage);
-            keepsakePager.Add(nextSlot);
-            keepsakeHeader.Add(keepsakeTitle);
-            keepsakeHeader.Add(keepsakePager);
-            panel.Add(keepsakeHeader);
-            panel.Add(keepsakes);
-            keepsakeMessage.AddToClassList("status");
-            panel.Add(keepsakeMessage);
+            pregnancy.AddToClassList("hud-hint");
+            this.selectResident = selectResident;
+            roster = panel.Q("social-rows");
+            empty = panel.Q<Label>("social-empty");
             panel.style.display = DisplayStyle.None;
         }
 
         internal void Refresh(GridWorld current, string resident)
         {
-            if (world != current) { world = current; layout = rosterRevision = keepsakeRevision = -1; selected = null; panel.style.display = DisplayStyle.None; }
+            if (world != current) { world = current; rosterRevision = -1; selected = null; panel.style.display = DisplayStyle.None; }
             if (resident == null || !world.Residents.TryReadAllegiance(resident, out var allegiance) ||
                 allegiance != CharacterAllegiance.Ally)
             {
                 if (selected != null) panel.style.display = DisplayStyle.None;
                 selected = null;
-                layout = -1;
                 return;
             }
             bool changed = selected != resident;
             if (changed)
             {
                 selected = resident;
-                keepsakeResident = null;
                 displayedHealth = null;
-                displayedRelationship = null;
-                otherResident.SetValueWithoutNotify(null);
                 rosterRevision = -1;
-                panel.text = "잠자리 · 가족";
                 panel.style.display = DisplayStyle.Flex;
             }
-            if (!panel.value) { layout = -1; return; }
+            if (!panel.value) return;
 
-            string assigned = world.Residents.ReadAssignedSleepingPlace(resident);
-            bool rebuild = layout != world.Facilities.LayoutRevision;
-            if (rebuild)
-            {
-                layout = world.Facilities.LayoutRevision;
-                world.Residents.ReadSleepingPlaces(places);
-                GridSandboxTools.SetChoices(choice, places);
-                choice.SetEnabled(places.Count != 0);
-                assign.SetEnabled(places.Count != 0);
-            }
-            if (assigned != shownAssignment || changed || rebuild)
-            {
-                if (assigned != null) choice.SetValueWithoutNotify(assigned);
-                clear.SetEnabled(assigned != null);
-            }
             bool active = world.Residents.TryRead(resident, out var state);
             double? currentBonus = active ? state.SharedRestMoodBonus : null;
             double? currentPenalty = active ? state.UncomfortableRestPenalty : null;
-            if (changed || rebuild || assigned != shownAssignment || shownBonus != currentBonus || shownPenalty != currentPenalty)
+            if (changed || shownBonus != currentBonus || shownPenalty != currentPenalty)
             {
-                shownAssignment = assigned;
                 shownBonus = currentBonus;
                 shownPenalty = currentPenalty;
-                string bed = assigned == null ? "미배정" : PlaceLabel(assigned);
-                string bonus = currentBonus > 0 ? $"  ·  함께 잔 기분 +{currentBonus.Value * 100:0.#}" : "";
-                string discomfort = currentPenalty > 0 ? $"  ·  불편한 동침 −{currentPenalty.Value * 100:0.#}" : "";
-                status.text = $"잠자리 · {bed}{bonus}{discomfort}";
+                string bonus = currentBonus > 0 ? $"함께 잔 기분 +{currentBonus.Value * 100:0.#}" : "";
+                string discomfort = currentPenalty > 0 ? $"불편한 동침 −{currentPenalty.Value * 100:0.#}" : "";
+                restMood.text = bonus.Length > 0 && discomfort.Length > 0 ? $"{bonus}  ·  {discomfort}" : bonus + discomfort;
+                restMood.style.display = restMood.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             }
             RefreshReproductiveHealth(resident);
-            RefreshRelationship(resident, changed);
-            RefreshKeepsakes(resident, assigned);
+            RefreshRelationships(resident);
         }
 
-        private void RefreshKeepsakes(string resident, string bed)
-        {
-            if (keepsakeResident == resident && keepsakeBed == bed && keepsakeRevision == world.Facilities.FurnishingRevision) return;
-            if (keepsakeBed != bed || keepsakeResident != resident) slotIndex = 0;
-            keepsakeResident = resident; keepsakeBed = bed; keepsakeRevision = world.Facilities.FurnishingRevision;
-            keepsakes.Clear();
-            keepsakeHeader.style.display = DisplayStyle.None;
-            SetKeepsakeMessage("");
-            if (bed == null || !world.Facilities.TryGetSnapshot(bed, out var facility) || facility.Definition.Furnishing == null) return;
-            var applied = world.Facilities.ReadAttachments(bed);
-            foreach (var slot in facility.Definition.Furnishing.Slots)
-            {
-                if (slot.Ownership != AttachmentOwnershipScope.AssignedResident) continue;
-                FacilityAttachmentView state = default;
-                foreach (var value in applied) if (value.SlotId == slot.Id) { state = value; break; }
-                string owner = state.Requester == null ? "빈 자리" : GridDisplayNames.Character(world, state.Requester);
-                string item = state.AppliedItem ?? state.DesiredItem;
-                var row = new VisualElement();
-                row.AddToClassList("keepsake-row");
-                row.userData = $"개인 소품 · {owner}" + (item == null ? "" : " · " + host.Definition.ItemDisplayName(item) + (state.Pending ? " 도착 대기" : ""));
-                keepsakes.Add(row);
-                var ids = new List<string>(); var labels = new List<string>();
-                foreach (string allowed in slot.AllowedItems)
-                    if (world.Facilities.AcceptsCountedItem(allowed)) { ids.Add(allowed); labels.Add(host.Definition.ItemDisplayName(allowed)); }
-                var selection = new DropdownField("개인 소품", labels, labels.Count == 0 ? -1 : 0) { name = "resident-keepsake-item-" + slot.Id };
-                bool mine = state.Requester == null || state.Requester == resident;
-                selection.SetEnabled(mine && !facility.Ruined && ids.Count > 0); row.Add(selection);
-                string slotId = slot.Id;
-                var request = new Button(() =>
-                {
-                    if (world != host.World || selected != resident || selection.index < 0 || selection.index >= ids.Count) return;
-                    SetKeepsakeMessage(world.TryRequestPersonalBedsideItem(resident, slotId, ids[selection.index], out var reason) ? "" : reason);
-                }) { text = "소품 요청", name = "resident-keepsake-apply-" + slotId };
-                request.SetEnabled(mine && !facility.Ruined && ids.Count > 0); row.Add(request);
-                var cancel = new Button(() => ClearKeepsake(resident, slotId, true)) { text = "요청 취소", name = "resident-keepsake-cancel-" + slotId };
-                cancel.SetEnabled(state.Requester == resident && state.Pending); row.Add(cancel);
-                var remove = new Button(() => ClearKeepsake(resident, slotId, false)) { text = "소품 제거", name = "resident-keepsake-remove-" + slotId };
-                remove.SetEnabled(state.Requester == resident && state.AppliedItem != null); row.Add(remove);
-            }
-            if (keepsakes.childCount == 0) return;
-            keepsakeHeader.style.display = DisplayStyle.Flex;
-            keepsakePager.style.display = keepsakes.childCount > 1 ? DisplayStyle.Flex : DisplayStyle.None;
-            ShowSlot(System.Math.Min(slotIndex, keepsakes.childCount - 1));
-        }
-
-        private void ShowSlot(int index)
-        {
-            if (index < 0 || index >= keepsakes.childCount) return;
-            slotIndex = index;
-            for (int i = 0; i < keepsakes.childCount; i++)
-                keepsakes[i].style.display = i == index ? DisplayStyle.Flex : DisplayStyle.None;
-            keepsakeTitle.text = (string)keepsakes[index].userData;
-            keepsakePage.text = $"{index + 1}/{keepsakes.childCount}";
-            previousSlot.SetEnabled(index > 0);
-            nextSlot.SetEnabled(index + 1 < keepsakes.childCount);
-            SetKeepsakeMessage("");
-        }
-
-        private void SetKeepsakeMessage(string message)
-        {
-            keepsakeMessage.text = message;
-            keepsakeMessage.style.display = string.IsNullOrEmpty(message) ? DisplayStyle.None : DisplayStyle.Flex;
-        }
-
-        private void ClearKeepsake(string resident, string slot, bool pendingOnly)
-        {
-            if (world != host.World || selected != resident) return;
-            SetKeepsakeMessage(world.TryClearPersonalBedsideItem(resident, slot, pendingOnly, out var reason) ? "" : reason);
-        }
-
-        private void RefreshRelationship(string resident, bool changed)
+        private void RefreshRelationships(string resident)
         {
             var residents = world.Residents;
-            if (rosterRevision != residents.WorkSettingsRevision)
+            if (rosterRevision == residents.WorkSettingsRevision && relationshipRevision == residents.RelationshipRevision) return;
+            rosterRevision = residents.WorkSettingsRevision;
+            relationshipRevision = residents.RelationshipRevision;
+            residents.TryReadPartnership(resident, out var partner, out var stage);
+            residents.TryReadParents(resident, out var parent, out var otherParent);
+            rows.Clear();
+            foreach (string id in residents.EnrolledResidents)
             {
-                rosterRevision = residents.WorkSettingsRevision;
-                others.Clear();
-                foreach (string id in residents.EnrolledResidents)
-                    if (id != resident) others.Add(id);
-                others.Sort(System.StringComparer.Ordinal);
-                string previous = otherResident.value;
-                otherResident.choices = others;
-                if (changed || !others.Contains(previous))
+                if (id == resident) continue;
+                int outgoing = residents.AffinityBetween(resident, id);
+                int incoming = residents.AffinityBetween(id, resident);
+                residents.TryReadParents(id, out var first, out var second);
+                (string label, int rank) = id == partner ? (stage == PartnershipStage.Married ? "배우자" : "연인", 0)
+                    : id == parent || id == otherParent ? ("부모", 1)
+                    : resident == first || resident == second ? ("자녀", 1)
+                    : first != null && (parent == first || parent == second || otherParent == first || otherParent == second) ? ("형제자매", 1)
+                    : residents.ReadIntimacy(resident, id).HasAffair ? ("외도 관계", 2)
+                    : outgoing < 0 || incoming < 0 ? ("불화", 3)
+                    : outgoing > 0 && incoming > 0 ? ("친구", 3)
+                    : outgoing > 0 || incoming > 0 ? ("지인", 3) : ("동료", 3);
+                rows.Add((id, GridDisplayNames.Character(world, id), label, rank, outgoing, incoming));
+            }
+            rows.Sort((a, b) =>
+            {
+                int order = a.rank.CompareTo(b.rank);
+                if (order == 0) order = b.outgoing.CompareTo(a.outgoing);
+                if (order == 0) order = b.incoming.CompareTo(a.incoming);
+                if (order == 0) order = string.CompareOrdinal(a.name, b.name);
+                return order != 0 ? order : string.CompareOrdinal(a.id, b.id);
+            });
+            while (roster.childCount > rows.Count) roster.RemoveAt(roster.childCount - 1);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                if (i == roster.childCount) roster.Add(new RelationshipRow(this));
+                var row = rows[i];
+                ((RelationshipRow)roster[i]).Bind(row.id, row.name, row.label, row.outgoing, row.incoming, (i & 1) == 1);
+            }
+            empty.style.display = rows.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private sealed class RelationshipRow : Button, IHudHint
+        {
+            private readonly GridResidentSleepPanel owner;
+            private readonly Label resident = Column("social-person"), relation = Column("social-kind"),
+                outgoing = Column("social-score"), incoming = Column("social-score");
+            private string other;
+            internal RelationshipRow(GridResidentSleepPanel owner)
+            {
+                this.owner = owner;
+                AddToClassList("social-row");
+                AddToClassList("hud-owned");
+                AddToClassList("hud-hint");
+                Add(resident); Add(relation); Add(outgoing); Add(incoming);
+                clicked += () => owner.selectResident(other);
+            }
+
+            private static Label Column(string style)
+            {
+                var cell = new Label { pickingMode = PickingMode.Ignore, enableRichText = false };
+                cell.AddToClassList(style);
+                return cell;
+            }
+
+            internal void Bind(string id, string displayName, string label, int mine, int theirs, bool alternate)
+            {
+                other = id;
+                name = "social-row-" + id;
+                EnableInClassList("alternate", alternate);
+                resident.text = displayName;
+                relation.text = label;
+                SetScore(outgoing, mine);
+                SetScore(incoming, theirs);
+            }
+
+            private static void SetScore(Label cell, int score)
+            {
+                cell.text = score.ToString("+0;-0;0");
+                cell.EnableInClassList("positive", score > 0);
+                cell.EnableInClassList("negative", score < 0);
+            }
+
+            public string ReadHint() => owner.RelationshipHint(other);
+        }
+
+        private string RelationshipHint(string other)
+        {
+            var residents = world.Residents;
+            string mine = GridDisplayNames.Character(world, selected);
+            string theirs = GridDisplayNames.Character(world, other);
+            var text = new StringBuilder(mine).Append(" ↔ ").Append(theirs);
+            void Explain(string observer, string target, string display)
+            {
+                string cause = residents.LastAffinityChange(observer, target) switch
                 {
-                    residents.TryReadPartnership(resident, out var partner, out _);
-                    otherResident.SetValueWithoutNotify(others.Contains(partner) ? partner : null);
-                }
-                otherResident.SetEnabled(others.Count != 0);
+                    AffinityCause.SharedPlay => "함께 놀았음",
+                    AffinityCause.Hospitality => "접대를 받음",
+                    AffinityCause.Comfort => "위로를 받음",
+                    AffinityCause.Rejection => "추파를 거절당함",
+                    AffinityCause.Witness => "배우자가 다른 사람과 함께 있는 모습을 목격함",
+                    _ => null
+                };
+                text.Append("\n").Append(display).Append("의 친밀도  ").Append(residents.AffinityBetween(observer, target).ToString("+0;-0;0"));
+                if (cause != null) text.Append("  ").Append(cause);
             }
-            string other = otherResident.value;
-            relationshipHistory.style.display = string.IsNullOrEmpty(other) ? DisplayStyle.None : DisplayStyle.Flex;
-            if (string.IsNullOrEmpty(other))
+            Explain(selected, other, mine);
+            Explain(other, selected, theirs);
+            var record = residents.ReadIntimacy(selected, other);
+            bool together = residents.TryReadPartnership(selected, out var partner, out _) && partner == other;
+            if (record.SharedNights > 0) text.Append($"\n함께 잔 횟수  {record.SharedNights}회");
+            if (record.HasAffair) text.Append("\n외도 관계");
+            else if (record.SharedNights > 0 && record.NextAffairChance > 0)
+                text.Append($"\n외도 가능성  {record.NextAffairChance:P0}");
+            if ((together || record.HasAffair || record.SharedNights > 0) && displayedHealth?.stage == null)
+                text.Append(world.Bodies.CanConceiveTogether(selected, other) ? "\n현재 임신 가능" : "\n현재 임신 불가");
+            AppendBelief(text, selected, other);
+            foreach (var rumor in residents.GetRumors(selected))
             {
-                displayedRelationship = null;
-                relationshipHistory.text = "";
-                return;
+                if (rumor.LastSpeakerId != other && !rumor.Concerns(other)) continue;
+                text.Append(rumor.IsDirect ? "\n목격  " : "\n소문  ")
+                    .Append(rumor.DescribeForDisplay(id => GridDisplayNames.Character(world, id)));
+                break;
             }
-            var record = residents.ReadIntimacy(resident, other);
-            bool fertile = world.Bodies.CanConceiveTogether(resident, other);
-            var next = (other, (long)record.SharedNights, record.HasAffair, (double)record.NextAffairChance, fertile);
-            if (displayedRelationship == next) return;
-            displayedRelationship = next;
-            string affair = record.HasAffair ? "외도 관계" : "외도 관계 없음";
-            string chance = !record.HasAffair && record.SharedNights > 0 && record.NextAffairChance > 0
-                ? $" · 외도 가능성 {record.NextAffairChance:P0}" : "";
-            string eligibility = fertile ? "현재 임신 가능" : "현재 임신 불가";
-            relationshipHistory.text = $"함께 잔 횟수 {record.SharedNights}회 · {affair}{chance} · {eligibility}";
+            return text.ToString();
         }
 
         private void RefreshReproductiveHealth(string resident)
@@ -239,32 +203,66 @@ namespace DungeonStory.World.Presentation
             bool pregnant = world.Bodies.TryReadPregnancy(resident, out var gestation);
             string stage = pregnant ? gestation.Stage : null;
             int percent = pregnant ? UnityEngine.Mathf.RoundToInt((float)(gestation.Progress * 100)) : 0;
-            var next = (stage, percent);
+            var next = (stage, percent, gestation.OtherParent);
             if (displayedHealth == next) return;
             displayedHealth = next;
             pregnancy.style.display = pregnant ? DisplayStyle.Flex : DisplayStyle.None;
+            pregnancy.tooltip = pregnant ? $"실제 친부  {GridDisplayNames.Character(world, gestation.OtherParent)}" : "";
             if (pregnant) pregnancy.text = $"임신 · {stage} · {percent}%";
         }
 
-        internal string Assign(GridWorld current, string resident, bool release)
+        private void AppendBelief(StringBuilder text, string carrier, string observer)
         {
-            if (current != world || resident == null || resident != selected) return "주민을 다시 선택하세요.";
-            string place = release ? null : choice.value;
-            if (!release && string.IsNullOrEmpty(place)) return "배정할 수면 시설을 선택하세요.";
-            if (!current.Residents.TryAssignSleepingPlace(resident, place, out var reason)) return reason;
-            return string.Empty;
+            if (displayedHealth?.stage == null ||
+                !world.Residents.TryReadPregnancyKnowledge(carrier, observer, out var view)) return;
+            string Name(string id) => GridDisplayNames.Character(world, id);
+            string suspect = string.IsNullOrEmpty(view.ReportedParent) ? null : Name(view.ReportedParent);
+            string belief = view.Belief switch
+            {
+                PregnancyBelief.Unknown => "임신 사실을 모름",
+                PregnancyBelief.PregnancyKnown => "임신은 알지만 친부는 모름",
+                PregnancyBelief.AssumesParent => "자기 아이라고 믿음",
+                PregnancyBelief.ParentageRumor when view.CandidateCount > 1 => $"친부로 {view.CandidateCount}명을 의심함",
+                PregnancyBelief.ParentageRumor when view.IsSelfClaim => "자기 아이일 수도 있다고 봄",
+                PregnancyBelief.ParentageRumor when !string.IsNullOrEmpty(suspect) => $"{suspect}{ObjectParticle(suspect)} 의심함",
+                PregnancyBelief.ParentageRumor => "친부에 관한 소문을 들음",
+                PregnancyBelief.ParentageKnown when view.LastSpeaker == carrier => $"{Name(carrier)}에게 직접 들음",
+                PregnancyBelief.ParentageKnown => view.ReportedParent == observer ? "자신이 친부임을 앎" : "친부가 누구인지 앎",
+                _ => throw new System.ArgumentOutOfRangeException(nameof(view.Belief))
+            };
+            string evidence = $"{Name(observer)}  {belief}";
+            if (view.Belief == PregnancyBelief.ParentageKnown && suspect != null)
+                evidence += $"\n친부로 알고 있는 사람  {suspect}";
+            if (view.Belief == PregnancyBelief.ParentageRumor && view.CandidateCount > 1)
+            {
+                if (suspect != null) evidence += $"\n{suspect} 외 {view.CandidateCount - 1}명";
+                if (view.IsSelfClaim && view.ReportedParent != observer) evidence += " (자신 포함)";
+            }
+            if (view.WitnessedAffair) evidence += "\n두 사람이 함께 자는 모습을 직접 봄";
+            if (view.Belief == PregnancyBelief.ParentageRumor && !string.IsNullOrEmpty(view.FirstWitness))
+                evidence += view.FirstWitness == observer ? "\n함께 잔 시기와 임신 시기가 겹침" :
+                    $"\n처음 이야기한 사람  {Name(view.FirstWitness)}";
+            if (!string.IsNullOrEmpty(view.LastSpeaker) &&
+                !(view.Belief == PregnancyBelief.ParentageKnown && view.LastSpeaker == carrier))
+                evidence += view.LastSpeaker == carrier ? $"\n{Name(carrier)}에게 임신 소식을 들음" :
+                    $"\n{Name(view.LastSpeaker)}에게 전해 들음";
+            if (view.Confided) evidence += $"\n{Name(carrier)}의 고민을 들음";
+            if (view.Asked) evidence += $"\n{Name(carrier)}에게 직접 물어봄";
+            if (view.AffairAdmitted) evidence += $"\n{Name(carrier)}의 외도 고백을 들음";
+            text.Append("\n").Append(evidence);
         }
 
-        private string PlaceLabel(string id) => GridDisplayNames.Place(host, id);
+        private static string ObjectParticle(string name)
+        {
+            char last = name[^1];
+            return last >= '가' && last <= '힣' && (last - '가') % 28 != 0 ? "을" : "를";
+        }
 
         internal void Unbind()
         {
-            keepsakeHeader.RemoveFromHierarchy();
-            keepsakes.RemoveFromHierarchy();
-            keepsakeMessage.RemoveFromHierarchy();
-            choice.formatListItemCallback = null;
-            choice.formatSelectedValueCallback = null;
-            otherResident.formatListItemCallback = otherResident.formatSelectedValueCallback = null;
+            roster.Clear();
+            pregnancy.RemoveFromClassList("hud-hint");
+            pregnancy.tooltip = "";
         }
     }
 }

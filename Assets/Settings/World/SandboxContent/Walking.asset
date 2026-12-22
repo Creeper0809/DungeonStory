@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Walking
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:walking
+  displayName: "\uBCF4\uD589"

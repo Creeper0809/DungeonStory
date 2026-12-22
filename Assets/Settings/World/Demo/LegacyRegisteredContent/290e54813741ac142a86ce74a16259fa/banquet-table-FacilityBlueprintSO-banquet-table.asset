@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: banquet-table-FacilityBlueprintSO-banquet-table
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityBlueprintSO
   id: banquet-table
-  displayName: 
+  displayName: "\uC5F0\uD68C\uC6A9 \uC2DD\uD0C1"
   buildCategory: 
   cells:
   - {x: 0, y: 0}

@@ -72,6 +72,14 @@ namespace DungeonStory.World.Industry
             if (TryGet(id, out var node) && node.Definition.Durability is { FireDamagePerFuel: > 0 } durability)
                 node.ApplyDamage(Math.Min(node.Durability, fuel * durability.FireDamagePerFuel));
         }
+        internal bool TryApplyEnvironmentalDamage(string id, double damage)
+        {
+            if (!double.IsFinite(damage) || damage <= 0 || !TryGet(id, out var node) ||
+                node.Definition.Durability == null || node.Ruined || node.Durability <= 0)
+                return false;
+            node.ApplyDamage(Math.Min(node.Durability, damage));
+            return true;
+        }
         internal void AdvanceSprinklers(double seconds)
         {
             if (sprinklerNodes.Count == 0) return;
@@ -165,7 +173,7 @@ namespace DungeonStory.World.Industry
         private readonly Func<string, bool> residentControlsServiceAccess, productionWorkerExists;
         internal readonly Func<string, Construction.WorkArea, bool, bool> CanOperate;
         private readonly FacilityCatalog catalog;
-        internal int GetItemMassGrams(string item) => catalog.GetItemMassGrams(item);
+        public int GetItemMassGrams(string item) => catalog.GetItemMassGrams(item);
         public Predicate<string> RequiresIdentity => catalog.RequiresIdentity;
         public bool AcceptsCountedItem(string item) => catalog.AcceptsCountedItem(item);
         public IReadOnlyList<string> ItemIds => catalog.ItemIds;
@@ -638,6 +646,24 @@ namespace DungeonStory.World.Industry
         //////////////////////////////
         private Action<string, string, string, int> productionCompleted;
         private Action<string, string, string, int>[] productionObservers = Array.Empty<Action<string, string, string, int>>();
+        private Func<string, string, double> productionRate;
+        private Action<string, string, double> creditProduction;
+        internal void BindProductionPerformance(Func<string, string, double> rate, Action<string, string, double> credit)
+        {
+            if (rate == null || credit == null) throw new ArgumentNullException(rate == null ? nameof(rate) : nameof(credit));
+            if (productionRate != null) throw new InvalidOperationException("Production performance is already bound.");
+            productionRate = rate;
+            creditProduction = credit;
+        }
+        internal double ProductionRate(string worker, string formula)
+        {
+            if (productionRate == null) throw new InvalidOperationException("No production performance provider for " + formula);
+            double rate = productionRate(worker, formula);
+            if (!double.IsFinite(rate) || rate < 0) throw new InvalidOperationException("Invalid production speed for " + formula);
+            return rate;
+        }
+        internal void CreditProduction(string worker, string formula, double units) => creditProduction(worker, formula, units);
+
         internal event Action<string, string, string, int> ProductionCompleted
         {
             add { productionCompleted += value; RefreshProductionObservers(); }

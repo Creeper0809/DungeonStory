@@ -28,6 +28,8 @@ MonoBehaviour:
   lakeLiquid: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
   liquidTypes:
   - {fileID: 11400000, guid: 5e8967129afcb2d4ba9d33a534ea44a8, type: 2}
+  - {fileID: 11400000, guid: c02f4f4832dc36d45811160fb5e0fae6, type: 2}
+  - {fileID: 11400000, guid: 8d112361296775d49af79ba92d950c2e, type: 2}
   resourceRules:
   - key: spring
     label: "\uC218\uC6D0"

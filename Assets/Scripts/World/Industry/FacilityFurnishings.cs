@@ -20,7 +20,19 @@ namespace DungeonStory.World.Industry
     }
     public sealed partial class FacilitySimulation
     {
-        public void ReleasePersonalAttachments(string facilityId, string requester) => Facilities.ReleasePersonalAttachments(facilityId, requester);
+        public void ReleasePersonalAttachments(string facilityId, string requester, string nextBed = null) =>
+            Facilities.ReleasePersonalAttachments(facilityId, requester, nextBed);
+        public void ReadFreePersonalSlots(string bed, string resident, List<FacilityAttachmentSlotDefinition> free)
+        {
+            free.Clear();
+            if (!Facilities.TryGet(bed, out var node) || !node.Operational ||
+                node.Definition.Furnishing == null || node.HasPersonalAttachment(resident)) return;
+            var slots = node.Definition.Furnishing.Slots;
+            for (int i = 0; i < slots.Count; i++)
+                if (slots[i].Ownership == AttachmentOwnershipScope.AssignedResident && node.IsAttachmentFree(slots[i].Id))
+                    free.Add(slots[i]);
+        }
+
         public void ValidatePersonalAttachments()
         {
             foreach (var node in Facilities.Snapshots)
@@ -87,9 +99,20 @@ namespace DungeonStory.World.Industry
             return !string.IsNullOrEmpty(requester) && PersonalAttachmentOwner?.Invoke(requester, facilityId) == true &&
                 TryGet(facilityId, out var node) && node.ClearAttachment(slotId, pendingOnly, requester);
         }
-        internal void ReleasePersonalAttachments(string facilityId, string requester)
+        internal void ReleasePersonalAttachments(string facilityId, string requester, string nextBed)
         {
-            if (TryGet(facilityId, out var node)) node.ReleasePersonalAttachments(requester);
+            if (!TryGet(facilityId, out var previous)) return;
+            var moves = previous.ReleasePersonalAttachments(requester, nextBed != null);
+            if (moves == null || PersonalAttachmentOwner?.Invoke(requester, nextBed) != true ||
+                !TryGet(nextBed, out var next) || !next.Operational || next.Definition.Furnishing == null) return;
+            foreach (var move in moves)
+            {
+                foreach (var slot in next.Definition.Furnishing.Slots)
+                {
+                    if (slot.Ownership != AttachmentOwnershipScope.AssignedResident || !next.IsAttachmentFree(slot.Id)) continue;
+                    if (next.TryRequestAttachment(slot.Id, move.item, out _, requester, move.source)) break;
+                }
+            }
         }
         private void AdvanceFurnishings()
         {
@@ -125,7 +148,7 @@ namespace DungeonStory.World.Industry
         private sealed class Attachment
         {
             internal readonly FacilityAttachmentSlotDefinition Definition;
-            internal string Desired, Applied, Requester;
+            internal string Desired, Applied, Requester, PickupFrom;
             internal StockReservation Claim;
             internal Attachment(FacilityAttachmentSlotDefinition definition) => Definition = definition;
         }
@@ -152,7 +175,34 @@ namespace DungeonStory.World.Industry
                 entry.Claim.State == StockReservationState.Held ? entry.Applied : null, entry.Requester));
             return result.AsReadOnly();
         }
-        internal bool TryRequestAttachment(string slot, string item, out string reason, string requester = null)
+        internal bool HasPersonalAttachment(string resident)
+        {
+            if (attachments != null)
+                foreach (var entry in attachments.Values)
+                    if (entry.Requester == resident) return true;
+            return false;
+        }
+
+        internal bool IsAttachmentFree(string slot) => attachments == null || attachments[slot].Desired == null;
+
+        internal int InstalledUnits(string item)
+        {
+            int held = 0;
+            if (attachments != null)
+                foreach (var entry in attachments.Values)
+                    if (entry.Applied == item && entry.Claim.State == StockReservationState.Held) held++;
+            return held;
+        }
+
+        internal string PreferredPickup(string item)
+        {
+            if (attachments != null)
+                foreach (var entry in attachments.Values)
+                    if (entry.Desired == item && entry.PickupFrom != null) return entry.PickupFrom;
+            return null;
+        }
+
+        internal bool TryRequestAttachment(string slot, string item, out string reason, string requester = null, string pickupFrom = null)
         {
             EnsureAttachments();
             if (slot == null || !attachments.TryGetValue(slot, out var entry) || !AllowsAttachment(entry.Definition, item) ||
@@ -162,7 +212,7 @@ namespace DungeonStory.World.Industry
             if (entry.Requester != null && entry.Requester != requester || personalSlot != (requester != null))
             { reason = "배정된 주민의 개인 소품 슬롯을 선택하세요."; return false; }
             if (entry.Desired == item) { reason = null; return true; }
-            ReleaseAttachment(entry); entry.Desired = item; entry.Requester = requester;
+            ReleaseAttachment(entry); entry.Desired = item; entry.Requester = requester; entry.PickupFrom = pickupFrom == Id ? null : pickupFrom;
             RefreshFurnishingTargets(); owner.FurnishingChanged(this); AdvanceFurnishings();
             reason = null; return true;
         }
@@ -178,6 +228,7 @@ namespace DungeonStory.World.Industry
         {
             if (attachments == null || slot == null || !attachments.TryGetValue(slot, out var entry) || entry.Requester != requester ||
                 pendingOnly && (entry.Desired == null || entry.Desired == entry.Applied) || entry.Desired == null && entry.Applied == null) return false;
+            entry.PickupFrom = null;
             if (pendingOnly) { entry.Desired = entry.Applied; if (entry.Desired == null) entry.Requester = null; }
             else { ReleaseAttachment(entry); entry.Desired = null; entry.Requester = null; }
             RefreshFurnishingTargets(); owner.FurnishingChanged(this); return true;
@@ -193,7 +244,7 @@ namespace DungeonStory.World.Industry
                 if (entry.Desired == null || entry.Applied == entry.Desired) continue;
                 if (Operational && stock.TryReserve("attachment:" + Id + ":" + entry.Definition.Id, entry.Desired, 1, out var claim))
                 {
-                    entry.Claim = claim; entry.Applied = entry.Desired; changed = true;
+                    entry.Claim = claim; entry.Applied = entry.Desired; entry.PickupFrom = null; changed = true;
                     if (entry.Requester != null) owner.PersonalAttachmentInstalled?.Invoke(entry.Requester, Id, entry.Applied);
                 }
 
@@ -202,14 +253,22 @@ namespace DungeonStory.World.Industry
             if (changed) owner.FurnishingChanged(this);
 
         }
-        internal void ReleasePersonalAttachments(string requester)
+        internal List<(string item, string source)> ReleasePersonalAttachments(string requester, bool moving)
         {
-            if (attachments == null || string.IsNullOrEmpty(requester)) return;
+            if (attachments == null || string.IsNullOrEmpty(requester)) return null;
+            List<(string, string)> moves = null;
             bool changed = false;
             foreach (var entry in attachments.Values)
-                if (entry.Requester == requester)
-                { ReleaseAttachment(entry); entry.Desired = null; entry.Requester = null; changed = true; }
+            {
+                if (entry.Requester != requester) continue;
+                if (moving && entry.Desired != null)
+                    (moves ??= new()).Add((entry.Desired, entry.Applied != null ? Id : entry.PickupFrom));
+                ReleaseAttachment(entry);
+                entry.Desired = entry.Requester = entry.PickupFrom = null;
+                changed = true;
+            }
             if (changed) { RefreshFurnishingTargets(); owner.FurnishingChanged(this); }
+            return moves;
         }
         private void RefreshFurnishingTargets()
         {
@@ -226,7 +285,7 @@ namespace DungeonStory.World.Industry
             var result = new List<SavedFacilityAttachment>();
             foreach (var entry in attachments.Values)
                 if (entry.Desired != null || entry.Applied != null) result.Add(new SavedFacilityAttachment { slot = entry.Definition.Id,
-                    desired = entry.Desired, applied = entry.Claim.State == StockReservationState.Held ? entry.Applied : null, requester = entry.Requester });
+                    desired = entry.Desired, applied = entry.Claim.State == StockReservationState.Held ? entry.Applied : null, requester = entry.Requester, pickupFrom = entry.PickupFrom });
             return result.ToArray();
         }
         internal void RestoreAttachments(SavedFacilityAttachment[] saved)
@@ -244,6 +303,12 @@ namespace DungeonStory.World.Industry
                     throw new ArgumentException("Invalid saved attachment on " + Id);
                 bool personalSlot = entry.Definition.Ownership == AttachmentOwnershipScope.AssignedResident;
                 if (personalSlot != !string.IsNullOrEmpty(row.requester)) throw new ArgumentException("Invalid personal attachment requester on " + Id);
+                if (!string.IsNullOrEmpty(row.pickupFrom))
+                {
+                    if (!personalSlot || applied != null || row.pickupFrom == Id)
+                        throw new ArgumentException("Invalid personal attachment pickup on " + Id);
+                    entry.PickupFrom = row.pickupFrom;
+                }
                 entry.Desired = desired; entry.Requester = string.IsNullOrEmpty(row.requester) ? null : row.requester;
                 if (applied != null)
                 {
@@ -266,5 +331,5 @@ namespace DungeonStory.World.Industry
 }
 namespace DungeonStory.World.Persistence
 {
-    [Serializable] public sealed class SavedFacilityAttachment { public string slot, desired, applied, requester; }
+    [Serializable] public sealed class SavedFacilityAttachment { public string slot, desired, applied, requester, pickupFrom; }
 }

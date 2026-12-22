@@ -33,6 +33,180 @@ namespace DungeonStory.World.Editor
             title.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        private static IEnumerable CheckBedAssignment(VisualElement root, Action<string> click)
+        {
+            var world = host.World;
+            var residents = world.Residents;
+            var names = residents.EnrolledResidents.Where(id => residents.ReadAssignedSleepingPlace(id) == null).Take(2).ToArray();
+            Assert.That(names.Length, Is.EqualTo(2));
+            Assert.That(world.TryReadActorCell(names[0], out var origin), Is.True);
+            const string bedId = "qa-inspect-double";
+            var cell = origin;
+            bool found = false;
+            string reason = null;
+            for (int dy = 0; dy <= 5 && !found; dy++)
+            for (int radius = 0; radius <= 18 && !found; radius++)
+            {
+                foreach (int sign in new[] { 1, -1 })
+                {
+                    cell = new DungeonStory.World.Spatial.CellCoord(origin.X + sign * radius, origin.Y + dy);
+                    if (!world.Grid.Contains(cell) || !world.Facilities.TryPlaceForSetup(bedId, "double-bed", cell, 0, out reason)) continue;
+                    found = true;
+                    break;
+                }
+            }
+            Assert.That(found, Is.True, $"Place a double bed near {origin}. {reason}");
+            Assert.That(host.Selection.TrySelect(host.Coordinates.GetCellCenterWorld(cell)), Is.True);
+            click("facility-inspect");
+            foreach (var frame in DemoRunFrames(12)) yield return frame;
+            CheckFacilityOverview(root);
+            var title = root.Q<Label>("selection-summary");
+            var bedFacts = root.Q<Label>("selection-facts");
+            Assert.That(title.text, Is.EqualTo("더블 침대"));
+            Assert.That(bedFacts.text, Does.StartWith("재질  ").And.Contain("\n내구도  ").And.Not.Contain("사용"));
+            Assert.That(root.Q("facility-tab-stock").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(bedFacts.text, Does.Not.Contain("재고"));
+            var users = root.Q<Label>("facility-bed-summary");
+            Assert.That(users.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(users.text, Is.EqualTo("주인 없음"));
+            Assert.That(bedFacts.worldBound.yMin, Is.GreaterThanOrEqualTo(title.worldBound.yMax));
+            var inspector = root.Q<ScrollView>("facility-controls");
+            var emptyFrame = inspector.worldBound;
+            var actions = root.Q("selection-command-bar").worldBound;
+            Assert.That(emptyFrame.height, Is.LessThan(232f));
+            Assert.That(inspector.contentViewport.worldBound.yMax - users.worldBound.yMax, Is.InRange(-1f, 8f));
+            var panel = root.Q("facility-bed-assignments");
+            var bedPage = root.Q("facility-page-bed");
+            Assert.That(bedPage.Contains(panel), Is.True);
+            Assert.That(bedPage.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            click("facility-tab-bed");
+            foreach (var frame in DemoRunFrames(8)) yield return frame;
+            var choice = panel.Q<DropdownField>("facility-sleep-resident");
+            Assert.That(panel.worldBound.height, Is.GreaterThan(1));
+            Assert.That(choice.choices, Does.Contain(names[0]));
+            Assert.That(choice.formatSelectedValueCallback(names[0]), Is.EqualTo(world.CharacterDisplayName(names[0])));
+            var count = panel.Q<Label>("facility-bed-count");
+            Assert.That(count.text, Does.EndWith("0 / 2"));
+            SaveDemoGame("bed-empty.png");
+            choice.value = names[0];
+            click("facility-sleep-assign");
+            foreach (var frame in DemoRunFrames(10)) yield return frame;
+            Assert.That(residents.ReadAssignedSleepingPlace(names[0]), Is.EqualTo(bedId));
+            Assert.That(count.text, Does.EndWith("1 / 2"));
+            Assert.That(choice.choices, Does.Not.Contain(names[0]));
+            Assert.That(root.Q("single-inspector").Q("maintenance-options"), Is.Null);
+            Assert.That(users.text, Is.EqualTo(world.CharacterDisplayName(names[0]) + " 사용 중"));
+            var assignedFrame = inspector.worldBound;
+            Assert.That(assignedFrame.height, Is.EqualTo(emptyFrame.height).Within(.5f));
+            Assert.That(assignedFrame.yMax, Is.EqualTo(emptyFrame.yMax).Within(.5f));
+            Assert.That(assignedFrame.width, Is.EqualTo(emptyFrame.width));
+            Assert.That(root.Q("selection-command-bar").worldBound, Is.EqualTo(actions));
+            Assert.That(inspector.contentViewport.worldBound.yMax - users.worldBound.yMax,
+                Is.InRange(-1f, 8f));
+            SaveDemoGame("bed-assignment.png");
+            click("facility-tab-bed");
+            foreach (var frame in DemoRunFrames(8)) yield return frame;
+            CheckFacilityOverview(root);
+            Assert.That(inspector.worldBound, Is.EqualTo(assignedFrame));
+            SaveDemoGame("bed-overview.png");
+            foreach (var frame in CheckFacilityRepairTab(root, click, bedId)) yield return frame;
+            Assert.That(residents.ReadAssignedSleepingPlace(names[0]), Is.EqualTo(bedId));
+            Assert.That(count.text, Does.EndWith("1 / 2"));
+            click("facility-tab-bed");
+            foreach (var frame in DemoRunFrames(8)) yield return frame;
+            choice.value = names[1];
+            click("facility-sleep-assign");
+            foreach (var frame in DemoRunFrames(10)) yield return frame;
+            Assert.That(count.text, Does.EndWith("2 / 2"));
+            Assert.That(panel.Q("facility-bed-picker").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(panel.worldBound.yMax, Is.LessThanOrEqualTo(root.Q("facility-tabs").worldBound.yMin + 1));
+            var firstClear = panel.Q<Button>("facility-sleep-clear-" + names[0]);
+            Assert.That(root.panel.Pick(firstClear.worldBound.center), Is.SameAs(firstClear));
+            var assignedNames = names.OrderBy(id => id, System.StringComparer.Ordinal).Select(id => world.CharacterDisplayName(id));
+            Assert.That(users.text, Is.EqualTo(string.Join(", ", assignedNames) + " 사용 중"));
+            Assert.That(bedFacts.text, Does.Not.Contain("사용"));
+            SaveDemoGame("bed-full.png");
+            click("facility-tab-bed");
+            foreach (var frame in DemoRunFrames(8)) yield return frame;
+            SaveDemoGame("bed-users.png");
+            click("facility-tab-bed");
+            foreach (var frame in DemoRunFrames(8)) yield return frame;
+            click("facility-sleep-clear-" + names[0]);
+            foreach (var frame in DemoRunFrames(8)) yield return frame;
+            Assert.That(residents.ReadAssignedSleepingPlace(names[0]), Is.Null);
+            Assert.That(residents.ReadAssignedSleepingPlace(names[1]), Is.EqualTo(bedId));
+            Assert.That(count.text, Does.EndWith("1 / 2"));
+            Assert.That(choice.choices, Does.Contain(names[0]));
+            Assert.That(users.text, Is.EqualTo(world.CharacterDisplayName(names[1]) + " 사용 중"));
+            click("facility-sleep-clear-" + names[1]);
+            Assert.That(residents.ReadAssignedSleepingPlace(names[1]), Is.Null);
+            Assert.That(count.text, Does.EndWith("0 / 2"));
+            Assert.That(users.text, Is.EqualTo("주인 없음"));
+            Assert.That(users.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+            foreach (var frame in DemoRunFrames(8)) yield return frame;
+            Assert.That(inspector.worldBound, Is.EqualTo(emptyFrame));
+            Debug.Log($"BED_ASSIGNMENT_PASS double bed 0-1-2-1-0 heights {emptyFrame.height} / {assignedFrame.height}");
+        }
+
+        private static void CheckFacilityOverview(VisualElement root)
+        {
+            var overview = root.Q("single-inspector");
+            Assert.That(root.Q("resident-command-buttons").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            foreach (var control in overview.Query<VisualElement>().ToList())
+            {
+                if (!control.focusable || control is ScrollView) continue;
+                bool visible = true;
+                for (var element = control; element != overview; element = element.parent)
+                    if (element.resolvedStyle.display == DisplayStyle.None) { visible = false; break; }
+                Assert.That(visible, Is.False, $"Interactive control in facility overview: {control}");
+            }
+            Assert.That(root.Q("single-actions").Contains(root.Q("facility-next")), Is.True);
+        }
+
+        private static IEnumerable CheckFacilityRepairTab(VisualElement root, Action<string> click, string id)
+        {
+            var facilities = host.World.Facilities;
+            Assert.That(facilities.TryGetSnapshot(id, out var initial), Is.True);
+            var frame = root.Q("facility-controls").worldBound;
+            var page = root.Q("facility-page-repair");
+            var tab = root.Q<Button>("facility-tab-repair");
+            Assert.That(root.panel.Pick(tab.worldBound.center), Is.SameAs(tab));
+            Assert.That(page.resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            click(tab.name);
+            foreach (var wait in DemoRunFrames(8)) yield return wait;
+            Assert.That(page.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(page.worldBound.yMax, Is.LessThanOrEqualTo(tab.worldBound.yMin + 1));
+            Assert.That(root.Q("facility-controls").worldBound, Is.EqualTo(frame));
+            var automatic = page.Q<Toggle>("maintenance-automatic");
+            var priority = page.Q<DropdownField>("maintenance-priority");
+            var apply = page.Q<Button>("maintenance-apply");
+            Assert.That(root.panel.Pick(apply.worldBound.center), Is.SameAs(apply));
+            Assert.That(automatic.value, Is.EqualTo(initial.AutomaticRepair));
+            Assert.That(priority.index, Is.EqualTo(initial.RepairPriority - 1));
+            Assert.That(automatic.Q(className: "unity-toggle__checkmark").worldBound.width, Is.GreaterThan(10));
+            SaveDemoGame("inspector-repair-initial.png");
+            LocalMapGesture(automatic, automatic.worldBound.center, automatic.worldBound.center);
+            foreach (var wait in DemoRunFrames(3)) yield return wait;
+            Assert.That(automatic.value, Is.EqualTo(!initial.AutomaticRepair));
+            priority.index = initial.RepairPriority == 1 ? 1 : 0;
+            click(apply.name);
+            foreach (var wait in DemoRunFrames(8)) yield return wait;
+            Assert.That(facilities.TryGetSnapshot(id, out var updated), Is.True);
+            Assert.That(updated.AutomaticRepair, Is.EqualTo(!initial.AutomaticRepair));
+            Assert.That(updated.RepairPriority, Is.EqualTo(initial.RepairPriority == 1 ? 2 : 1));
+            SaveDemoGame("inspector-repair-tab.png");
+            automatic.value = initial.AutomaticRepair;
+            priority.index = initial.RepairPriority - 1;
+            click(apply.name);
+            click(tab.name);
+            foreach (var wait in DemoRunFrames(8)) yield return wait;
+            Assert.That(root.Q("facility-expansion").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+            Assert.That(facilities.TryGetSnapshot(id, out var restored), Is.True);
+            Assert.That(restored.AutomaticRepair, Is.EqualTo(initial.AutomaticRepair));
+            Assert.That(restored.RepairPriority, Is.EqualTo(initial.RepairPriority));
+            Debug.Log("REPAIR_TAB_PASS policy applied and restored; frame unchanged");
+        }
+
         private static IEnumerator CapturePlayerText()
         {
             try
@@ -482,24 +656,18 @@ namespace DungeonStory.World.Editor
 
                 Click("inspect-tab-social");
                 for (double until = Time.realtimeSinceStartupAsDouble + .3; Time.realtimeSinceStartupAsDouble < until;) yield return null;
-                var partner = root.Q<DropdownField>("resident-romance-other");
-                foreach (string id in partner.choices)
-                    Assert.That(partner.formatSelectedValueCallback(id), Is.EqualTo(host.World.CharacterDisplayName(id)));
-                var bed = root.Q<DropdownField>("resident-sleep-place");
-                Assert.That(bed.choices.Count, Is.GreaterThan(0));
-                foreach (string id in bed.choices)
+                var rows = root.Q("social-rows");
+                Assert.That(rows.childCount, Is.EqualTo(host.World.Residents.EnrolledResidents.Count - 1));
+                foreach (var row in rows.Children())
                 {
-                    Assert.That(host.World.Facilities.TryGetSnapshot(id, out var facility), Is.True);
-                    Assert.That(catalog.TryReadFacilityLabel(facility.Definition.Id, out string label, out _), Is.True);
-                    Assert.That(bed.formatSelectedValueCallback(id), Does.StartWith(label));
-                    Assert.That(bed.formatSelectedValueCallback(id), Does.Not.Contain(id));
+                    string id = row.name.Substring("social-row-".Length);
+                    Assert.That(row.Q<Label>(className:"social-person").text, Is.EqualTo(host.World.CharacterDisplayName(id)));
                 }
-                Click("facility-sleep-assign");
-                Assert.That(root.Q<Label>("status").text, Is.Empty, "Successful assignment should update the panel without a log message.");
-                for (int i = 0; i < 10; i++) yield return null;
+                Assert.That(root.Q("resident-sleep-place"), Is.Null);
+                Assert.That(root.Q("resident-bedside-keepsakes"), Is.Null);
+                Assert.That(root.Q("inspect-page-social").Q("facility-sleep-assign"), Is.Null);
                 SaveDemoGame("player-text-social.png");
-                Click("facility-sleep-clear");
-                Assert.That(root.Q<Label>("status").text, Is.Empty);
+                foreach (var frame in CheckBedAssignment(root, Click)) yield return frame;
                 var production = host.World.Facilities.Definitions.First(d => catalog.TryReadFacilityLabel(d.Id, out _, out _) && d.ProductionOptions.Count > 0 &&
                     host.World.Facilities.IsRecipeUnlocked(d.Id, d.ProductionOptions[0].Key));
                 var location = new DungeonStory.World.Spatial.CellCoord();

@@ -38,6 +38,7 @@ namespace DungeonStory.World.Residents
 
         private void CompleteNonpartnerRest(ResidentAgent a, ResidentAgent b, CellCoord bedCell)
         {
+            ObserveSharedBed(a, b, bedCell);
             var before = ReadIntimacy(a.Id, b.Id);
             bool begins = before.NextAffairChance > 0 && SimulationRandom.NextUnit(ref affairRandom) < before.NextAffairChance;
             relationships.CompleteUnpartneredRest(a.Id, b.Id, begins);
@@ -54,8 +55,8 @@ namespace DungeonStory.World.Residents
             }
             if (!begins) return;
             Incident(a, b, "불륜 시작", bedCell);
-            Witness(a, b, bedCell);
-            Witness(b, a, bedCell);
+            Witness(a, b, bedCell, affair: true);
+            Witness(b, a, bedCell, affair: true);
         }
 
         private void TryFlirtAfterPlay(ResidentAgent a, ResidentAgent b, CourtshipParticipant first, CourtshipParticipant second,
@@ -67,7 +68,7 @@ namespace DungeonStory.World.Residents
             var initiator = aInitiates ? a : b;
             var target = aInitiates ? b : a;
             bool accepts = aInitiates ? interest.Second : interest.First;
-            if (!accepts) relationships.RecordRomanticSetback(a.Id, b.Id, routine.Romance.RejectionLoss);
+            if (!accepts) relationships.RecordRomanticSetback(initiator.Id, target.Id, routine.Romance.RejectionLoss);
             Incident(initiator, target, accepts ? "추파 수락" : "추파 거절", initiator.Worker.Cell);
             Witness(initiator, target, initiator.Worker.Cell);
             if (accepts) Witness(target, initiator, target.Worker.Cell);
@@ -76,15 +77,12 @@ namespace DungeonStory.World.Residents
         private void Incident(ResidentAgent first, ResidentAgent second, string label, CellCoord cell) =>
             Publish(routine.RomanticIncidentEvent, first.Id, $"{label} · {second.Id}", cell, first, second);
 
-        private void Witness(ResidentAgent participant, ResidentAgent other, CellCoord to)
+        private void Witness(ResidentAgent participant, ResidentAgent other, CellCoord to, bool affair = false)
         {
             if (!TryReadPartnership(participant.Id, out var spouse, out var stage) || stage != PartnershipStage.Married ||
-                spouse == other.Id || !agents.TryGetValue(spouse, out var witness) ||
-                AwakeForWitness?.Invoke(spouse) != true || (witness.UsingFacility && witness.Activity?.Executor is IResidentFacilityUse use && use.SleepingPlaceTag != null)) return;
-            var from = witness.Worker.Cell;
-            if (InSameRoom?.Invoke(from, to) != true ||
-                !CanWitnessPosition(from, to, routine.Romance.WitnessRadius, out _)) return;
-            relationships.RecordRomanticSetback(spouse, participant.Id, routine.Romance.WitnessLoss);
+                spouse == other.Id || !agents.TryGetValue(spouse, out var witness) || !CanWitnessEncounter(witness, to)) return;
+            if (affair) witnessedAffairs.Add((spouse, participant.Id, other.Id));
+            relationships.RecordRomanticSetback(spouse, participant.Id, routine.Romance.WitnessLoss, AffinityCause.Witness);
             Publish(routine.RomanticIncidentEvent, spouse, $"배우자 목격 · {participant.Id} · {other.Id}", to, witness, participant);
         }
     }

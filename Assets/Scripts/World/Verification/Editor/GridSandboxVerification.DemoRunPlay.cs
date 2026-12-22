@@ -404,7 +404,7 @@ namespace DungeonStory.World.Editor
             DemoRunClick(root, "colonist-" + model);
             DemoRunClick(root, "inspect-tab-equipment");
             foreach (var frame in DemoRunFrames(8)) yield return frame;
-            DemoRunClick(root, "equipment-dye-toggle");
+            var dyeUi = OpenDyeWorkbenchForUi(model); while (dyeUi.MoveNext()) yield return dyeUi.Current;
             foreach (var frame in DemoRunFrames(5)) yield return frame;
             var material = root.Q<DropdownField>("dye-material");
             Assert.That(material, Is.Not.Null);
@@ -425,7 +425,7 @@ namespace DungeonStory.World.Editor
                     colors.Leather, colors.Hair, channel == "하의" ? -1 : colors.Trousers, channel == "보조색" ? -1 : colors.Accent)), channel);
                 DemoRunClick(root, "dye-color-" + row);
                 Assert.That(world.Appearance.TryRead(model, out var back) && back.Dyes.Equals(colors), Is.True, channel);
-                log.WriteLine("PASS equipment tab " + channel + " dye, original and restore");
+                log.WriteLine("PASS dye-workbench " + channel + " dye, original and restore");
             }
             foreach (var frame in DemoRunFrames(8)) yield return frame;
             SaveDemoGame("beastfolk-dye-ui.png");
@@ -521,10 +521,9 @@ namespace DungeonStory.World.Editor
                     foreach (var frame in DemoRunFrames(12)) yield return frame;
                     SaveDemoUi("beastfolk-roster.png");
                 }
-                string resident = root.Q<Label>("resident-name").text;
-                var proficiency = root.Q<ScrollView>("resident-details").Query<Label>().ToList()
-                    .Where(value => value.name != null && value.name.StartsWith("skill-", StringComparison.Ordinal))
-                    .ToDictionary(value => value.name.Substring(6), value => double.Parse(value.text.Replace(" XP", "")));
+                string resident = (string)root.Q<Label>("resident-name").userData;
+                string displayedResident = root.Q<Label>("resident-name").text;
+                var proficiency = CheckStartingLevels(root, scope.Scenario);
                 ReleaseDemoCapture(); DemoRunClick(root, "begin-game");
                 foreach (var frame in DemoRunScene("Demo")) yield return frame;
                 host = Object.FindFirstObjectByType<GridWorldBehaviour>(); host.SetSimulationSpeed(0);
@@ -659,7 +658,8 @@ namespace DungeonStory.World.Editor
                 DemoRunClick(root, "demo-core-focus");
                 foreach (var frame in DemoRunFrames(6)) yield return frame;
                 Assert.That(host.GetComponent<GridSandboxTools>().SelectedFacilityId, Is.EqualTo("demo-dungeon-stone"));
-                Assert.That(root.Q<Label>("selection-summary").text, Does.Contain("던전석 Lv.1").And.Contain("체력"));
+                Assert.That(root.Q<Label>("selection-summary").text, Is.EqualTo("던전석"));
+                Assert.That(root.Q<Label>("selection-facts").text, Does.Contain("Lv.1").And.Contain("체력"));
                 Assert.That(root.Q("research-settings").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
                 Assert.That(root.Q("facility-controls").Q("research-settings"), Is.Null);
                 Assert.That(root.Q("facility-upgrade").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
@@ -704,7 +704,7 @@ namespace DungeonStory.World.Editor
                 foreach (var frame in DemoRunFrames(5)) yield return frame;
                 Assert.That(root.Q("first-research-hint"), Is.Null);
                 SaveDemoGame("demo-locked-build.png");
-                DemoRunClick(root, "facility-close");
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                 root.Q<Foldout>("game-menu").value = true; DemoRunClick(root, "save");
                 Assert.That(File.Exists(scope.Files.Current), Is.True, root.Q<Label>("demo-description")?.text ?? "The actual menu writes the separate demo slot.");
                 Assert.That(File.Exists(scope.Files.Original), Is.False);
@@ -731,6 +731,7 @@ namespace DungeonStory.World.Editor
                 host.SetSimulationSpeed(0); Assert.That(host.World, Is.SameAs(unchanged));
                 root.Q<Foldout>("game-menu").value = true; DemoRunClick(root, "demo-restart"); DemoRunClick(root, "demo-restart-confirm");
                 host.SetSimulationSpeed(0); AssertDemoRunInitial(initial);
+                Assert.That(host.World.CharacterDisplayName(resident), Is.EqualTo(displayedResident));
                 foreach (var value in proficiency) { Assert.That(host.World.TryReadProficiency(resident, value.Key, out double xp), Is.True); Assert.That(xp, Is.EqualTo(value.Value)); }
                 foreach (var frame in DemoRunFrames(8)) yield return frame;
                 Assert.That(root.Q("first-research-hint"), Is.Null);
@@ -945,7 +946,7 @@ namespace DungeonStory.World.Editor
                 Assert.That(root.Q("upgrade-warning"), Is.Null);
                 SaveDemoGame("demo-run-primitive.png");
                 DemoRunClick(root, "upgrade-back");
-                DemoRunClick(root, "facility-close");
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                 RestoreTrial("first-cut");
                 Assert.That(host.World.Facilities.TryGetSnapshot("first-cutter", out var cutter), Is.True);
                 host.WorldCamera.orthographicSize = 4.5f;
@@ -981,7 +982,7 @@ namespace DungeonStory.World.Editor
                 SaveDemoGame("demo-first-upgrade-ready.png");
                 DemoRunClick(root, "upgrade-confirm");
                 Assert.That(host.World.Research.Queue.Contains("research:core-iron"), Is.True);
-                DemoRunClick(root, "facility-close");
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                 RestoreTrial("plates-finished");
                 // The trial consumed its exact inputs. A new order should explain both shortages.
                 const string workshop = "plate-proof-smith";
@@ -1006,7 +1007,7 @@ namespace DungeonStory.World.Editor
                 Assert.That(root.Q("production-settings").resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
                 Assert.That(root.Q<Label>("production-readiness").text, Does.Contain("철괴").And.Contain("다듬은 석재").And.Contain("부족"));
                 SaveDemoGame("demo-production-blocked.png");
-                DemoRunClick(root, "facility-close");
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                 RestoreTrial("plates-finished");
                 foreach (var frame in InspectCore()) yield return frame;
                 string project = host.World.DemoCompletionProjectId;

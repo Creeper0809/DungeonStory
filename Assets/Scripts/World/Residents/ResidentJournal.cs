@@ -9,13 +9,17 @@ namespace DungeonStory.World.Residents
     {
         public long EventId { get; }
         public string KindId { get; }
-        public string Description { get; }
+        private readonly ResidentFact fact;
+        public string Description => Format(fact?.Subject);
+        public string DescribeForDisplay(string actor, string name) =>
+            Format(fact?.Subject == actor ? name : fact?.Subject);
+        private string Format(string subject) => fact == null ? null :
+            string.Format(CultureInfo.InvariantCulture, fact.Kind.JournalFormat, subject, fact.Detail, fact.Amount);
         public int Count { get; }
         internal ResidentJournalEntryView(ActivityRecord record)
         {
-            var fact = record.Fact;
+            fact = record.Fact;
             EventId = fact.Id; KindId = fact.Kind.Id; Count = record.Count;
-            Description = string.Format(CultureInfo.InvariantCulture, fact.Kind.JournalFormat, fact.Subject, fact.Detail, fact.Amount);
         }
     }
 
@@ -28,10 +32,18 @@ namespace DungeonStory.World.Residents
         public string OriginResidentId { get; }
         public string LastSpeakerId { get; }
         internal double LearnedAt { get; }
-        internal ResidentRumorView(RumorMemory memory)
+        public bool Concerns(string resident) => resident != null && (carrier == resident || other == resident);
+        private readonly string familyFormat, carrier, other;
+        public string DescribeForDisplay(Func<string, string> displayName) => familyFormat == null ? Description :
+            string.Format(CultureInfo.InvariantCulture, familyFormat, displayName(carrier), other == null ? "" : displayName(other));
+
+        internal ResidentRumorView(RumorMemory memory, bool family)
         {
             EventId = memory.Fact.Id; TopicId = memory.Rule.TopicId;
             Description = memory.Describe(); IsDirect = memory.Hops == 0;
+            familyFormat = family ? memory.Rule.ClaimFormat : null;
+            carrier = memory.Fact.Subject;
+            other = memory.Fact.Person;
             OriginResidentId = memory.Origin; LastSpeakerId = memory.Speaker; LearnedAt = memory.LearnedAt;
         }
     }
@@ -170,6 +182,25 @@ namespace DungeonStory.World.Residents
             important.Add(new ActivityRecord(fact, count));
         }
 
+        internal bool TryFindRumor(long fact, double now, out RumorMemory memory)
+        {
+            foreach (var entry in memories)
+                if (entry.Fact.Id == fact && entry.Alive(now)) { memory = entry; return true; }
+            memory = default;
+            return false;
+        }
+
+        internal void RetireFamilyTopics(string carrier, bool onlyClaims = false)
+        {
+            for (int i = memories.Count - 1; i >= 0; i--)
+                if (memories[i].Fact.Subject == carrier && (memories[i].Rule == rules.ParentageNews ||
+                    !onlyClaims && memories[i].Rule == rules.PregnancyNews))
+                {
+                    memories.RemoveAt(i);
+                    rumorView = null;
+                }
+        }
+
         private int Find(in RumorMemory memory)
         {
             for (int i = 0; i < memories.Count; i++)
@@ -178,7 +209,12 @@ namespace DungeonStory.World.Residents
         }
         internal bool CanLearn(in RumorMemory memory, double now, ref long duplicateSkips)
         {
-            if (Find(memory) >= 0) { duplicateSkips++; return false; }
+            int known = Find(memory);
+            if (known >= 0)
+            {
+                duplicateSkips++;
+                return false;
+            }
             if (memories.Count < rules.MemoryLimit) return true;
             int live = 0;
             foreach (var stored in memories)
@@ -209,6 +245,8 @@ namespace DungeonStory.World.Residents
         {
             foreach (var candidate in memories)
             {
+                // Identifying someone always requires a new private decision, even for old memories.
+                if (candidate.Rule == rules.ParentageNews) continue;
                 if (candidate.Hops >= candidate.Rule.MaxHops || !candidate.Alive(now) ||
                     !listener.CanLearn(candidate, now, ref skips)) continue;
                 if (best.Rule == null || candidate.Rule.SelectionWeight > best.Rule.SelectionWeight ||
@@ -235,7 +273,7 @@ namespace DungeonStory.World.Residents
             foreach (var memory in memories)
             {
                 if (!memory.Alive(now)) continue;
-                result.Add(new ResidentRumorView(memory));
+                result.Add(new ResidentRumorView(memory, memory.Rule == rules.PregnancyNews || memory.Rule == rules.ParentageNews));
                 nextExpiry = Math.Min(nextExpiry, memory.Fact.Time + memory.Rule.LifetimeSeconds);
             }
             result.Sort((a,b) => b.LearnedAt.CompareTo(a.LearnedAt));

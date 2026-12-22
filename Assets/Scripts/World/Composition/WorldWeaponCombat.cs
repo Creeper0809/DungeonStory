@@ -11,6 +11,7 @@ namespace DungeonStory.World.Runtime
     internal readonly struct CombatFormulaIds
     {
         internal readonly string Movement, MeleePower, MeleeHit, RangedHit, ArcanePower;
+        internal string HitFormula(WeaponAttackKind kind) => kind == WeaponAttackKind.Melee ? MeleeHit : RangedHit;
         internal bool IsConfigured => Movement != null;
         internal CombatFormulaIds(string movement, string meleePower, string meleeHit, string rangedHit, string arcanePower)
         {
@@ -22,7 +23,7 @@ namespace DungeonStory.World.Runtime
     }
 
     // Connects character combat to existing owners; no magazine, body or inventory state lives here.
-    internal sealed class WorldWeaponCombat : IWeaponWorld, IWeaponProjectileDefense
+    internal sealed class WorldWeaponCombat : IWeaponWorld, IWeaponProjectileDefense, IAttackPractice
     {
         private readonly ActorPopulation actors;
         private readonly ActorPerformance performance;
@@ -37,6 +38,17 @@ namespace DungeonStory.World.Runtime
         internal WorldWeaponCombat(ActorPopulation actors, ActorPerformance performance, ItemInstances items, EquipmentRuntime equipment,
             Action<string,string> record, Action<string,WeaponEngagement> pull, Func<CombatFormulaIds> formulas, Action<WeaponOutcome> observe=null, Func<string,CombatantStats?> readStructure=null, Func<string,uint,WeaponDamage,bool> damageStructure=null)
         { this.actors = actors; this.performance = performance; this.items = items; this.equipment = equipment; this.record = record; this.pull = pull; this.formulas = formulas ?? throw new ArgumentNullException(nameof(formulas)); this.observe=observe;this.readStructure=readStructure;this.damageStructure=damageStructure; }
+        private string AttackFormula(WeaponAttackKind kind)
+        {
+            return formulas().HitFormula(kind);
+        }
+
+        public double AttackInterval(string actor, WeaponAttackKind kind, double seconds) =>
+            seconds / performance.AptitudeSpeed(actor, AttackFormula(kind));
+
+        public void CreditAttack(string actor, WeaponAttackKind kind, double interval) =>
+            performance.CreditExertion(actor, AttackFormula(kind), interval);
+
         public bool TryReadCombatant(string id, out CombatantStats value)
         {
             value = default;

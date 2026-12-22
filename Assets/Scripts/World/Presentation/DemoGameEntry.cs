@@ -42,6 +42,7 @@ namespace DungeonStory.World.Presentation
             {
                 loadPath = DemoLaunch.SelectedSave ?? files.Original;
                 world = scenario.Grid.CreateWorld(null, out inputs);
+                scenario.ConfigureAptitudes(world);
             }
             else if (!world.HasDemoGoal) scenario.ApplyDemoGoal(world);
             host.DemoModalOpen = true;

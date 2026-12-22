@@ -10,7 +10,11 @@ namespace DungeonStory.World.Content
         [SerializeField] private PerformanceReferenceSO formula;
         [SerializeField, Min(0)] private double factor = 1;
 
-        internal override string Describe() => DescribeRate(formula ? formula.name : "미지정 능력", factor);
+        internal override string Describe()
+        {
+            if (!formula) return DescribeRate("미지정 능력", factor);
+            return DescribeRate(formula is CharacterPerformanceSO performance ? performance.DisplayName : formula.name, factor);
+        }
 
         internal override ResidentTraitEffect Compile(in ResidentTraitCompileContext context)
         {

@@ -90,8 +90,9 @@ namespace DungeonStory.World.Editor
             Submit(root.Q<Button>("inspect-tab-social"));root.Q<Foldout>("resident-sleep").value=true;
             for(int i=0;i<4;i++)yield return null;
             capture(EvidencePath("personal-bedside-ui.png"));
-            Submit(root.Q<Button>("resident-keepsake-remove-keepsake-1"));
-            Assert.That(world.Facilities.ReadAttachments(bed)[0].AppliedItem,Is.Null,"Actual UI removal must release the displayed item.");
+            Assert.That(root.Q("resident-bedside-keepsakes"), Is.Null);
+            Assert.That(world.Residents.TryAssignSleepingPlace(patient, null, out reason), Is.True, reason);
+            Assert.That(world.Facilities.ReadAttachments(bed)[0].AppliedItem, Is.Null, "Unassigning releases the installed item.");
             for(int i=0;i<4;i++)yield return null;
             capture(EvidencePath("personal-removed.png"));
             Assert.That(world.Facilities.TryWithdrawItem(bed,item,1),Is.True,"Removal must release the same unit.");

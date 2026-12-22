@@ -155,6 +155,12 @@ MonoBehaviour:
   - fluid: {fileID: 11400000, guid: dd414c7aca8756644aea6394ab4ecdc6, type: 2}
     shallow: {r: 0.36, g: 0.62, b: 0.78, a: 0.84}
     deep: {r: 0.19, g: 0.4, b: 0.58, a: 0.92}
+  - fluid: {fileID: 11400000, guid: 093d4644c374f224bb1475395a227167, type: 2}
+    shallow: {r: 0.48, g: 0.31, b: 0.12, a: 0.88}
+    deep: {r: 0.18, g: 0.11, b: 0.05, a: 0.96}
+  - fluid: {fileID: 11400000, guid: df4c137a628870248afab6b9518f96ac, type: 2}
+    shallow: {r: 0.42, g: 0.86, b: 0.24, a: 0.86}
+    deep: {r: 0.16, g: 0.52, b: 0.14, a: 0.94}
   surfaceDetails:
     dryMinutes: 180
     waterlineMinutes: 720

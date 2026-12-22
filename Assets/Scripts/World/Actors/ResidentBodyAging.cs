@@ -18,8 +18,14 @@ namespace DungeonStory.World.Residents
         internal void InitializeAge(BodyAgeClock clock)
         {
             ageClock = clock;
-            if (Plan.Aging == null) return;
-            SetAgeAtCurrentTime(Plan.Aging.StartingYears);
+            if (Plan.Aging != null) SetAgeAtCurrentTime(Plan.Aging.StartingYears);
+        }
+
+        internal bool TrySetInitialAge(double years)
+        {
+            if (Plan.Aging == null || !double.IsFinite(years) || years < 0) return false;
+            SetAgeAtCurrentTime(years);
+            return true;
         }
 
         private void SetAgeAtCurrentTime(double years)
@@ -33,9 +39,8 @@ namespace DungeonStory.World.Residents
 
         internal void RestoreAge(bool hasAge, double years)
         {
-            if (!double.IsFinite(years) || years < 0 || (!hasAge && years != 0) || (hasAge && Plan.Aging == null))
+            if (hasAge ? !TrySetInitialAge(years) : years != 0)
                 throw new ArgumentException("Invalid saved biological age on " + Plan.Id);
-            if (hasAge) SetAgeAtCurrentTime(years);
         }
 
         internal double AgeMultiplier(int column) => Plan.Aging == null ? 1 : Plan.Aging.Factor(ageStage, column);

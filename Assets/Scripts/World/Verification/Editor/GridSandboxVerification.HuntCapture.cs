@@ -150,7 +150,9 @@ namespace DungeonStory.World.Editor
                 {
                     if (!candidate.Residents.TryRead(person.Id, out _)) continue;
                     Assert.That(candidate.Residents.TrySetSchedule(person.Id, 0, 24, ResidentScheduleSlot.Work), Is.True);
-                    Assert.That(candidate.Residents.TrySetWorkPriority(person.Id, ResidentWorkKinds.Harvesting, 1), Is.True);
+                    Assert.That(candidate.Residents.TrySetWorkPriority(person.Id, ResidentWorkKinds.Harvesting, 0), Is.True);
+                    Assert.That(candidate.Residents.TrySetWorkPriority(person.Id, ResidentWorkKinds.Hunting, 1), Is.True);
+                    Assert.That(candidate.Residents.TrySetWorkPriority(person.Id, ResidentWorkKinds.Butchery, 0), Is.True);
                     Assert.That(candidate.Residents.TrySetWorkPriority(person.Id, ResidentWorkKinds.Hauling, 2), Is.True);
                 }
                 var tools = host.GetComponent<GridSandboxTools>();
@@ -196,7 +198,13 @@ namespace DungeonStory.World.Editor
                 var checkpoints = new List<(HuntPhase phase, string json)>();
                 HuntPhase lastPhase = HuntPhase.None;
                 WildlifeMood lastMood = WildlifeMood.Calm;
-                string hunter = null;
+                string hunter = null, butcher = null;
+                double hunterPractice = 0, cookingPractice = 0;
+                double Practice(string id, string skill)
+                {
+                    Assert.That(world.TryReadProficiency(id, skill, out double xp), Is.True, skill);
+                    return xp;
+                }
                 Vector2 lastCenter = new(target.Cell.X + .5f, target.Cell.Y + .5f);
                 try
                 {
@@ -208,7 +216,22 @@ namespace DungeonStory.World.Editor
                         var state = node.Wildlife;
                         if (exists)
                         {
-                            hunter = state.Hunter ?? hunter;
+                            if (state.Mood != WildlifeMood.Dead && state.Hunter != null && hunter != state.Hunter)
+                            {
+                                hunter = state.Hunter;
+                                hunterPractice = Practice(hunter, "proficiency:ranged-combat");
+                            }
+                            if (state.Mood == WildlifeMood.Dead && butcher == null)
+                            {
+                                Assert.That(state.Hunter, Is.Null, "The kill must release the hunter before dressing.");
+                                Assert.That(node.OrderedUnits, Is.Positive);
+                                butcher = people.First(id => id != hunter);
+                                cookingPractice = Practice(butcher, "proficiency:food-production");
+                                Assert.That(world.Residents.TrySetWorkPriority(butcher, ResidentWorkKinds.Hunting, 0), Is.True);
+                                Assert.That(world.Residents.TrySetWorkPriority(butcher, ResidentWorkKinds.Butchery, 1), Is.True);
+                            }
+                            if (state.Phase == HuntPhase.Dress)
+                                Assert.That(state.Hunter, Is.EqualTo(butcher), "Only the assigned butcher can dress the carcass.");
                             if (state.Phase != lastPhase || state.Mood != lastMood)
                             {
                                 log.WriteLine($"{prefix} t={world.Facilities.SimulatedSeconds:F2} phase={state.Phase} mood={state.Mood} health={state.Health:F2} cell={node.Cell} hunter={state.Hunter} reason={state.Reason} hit={state.Hit}");
@@ -278,6 +301,12 @@ namespace DungeonStory.World.Editor
                     log.WriteLine($"{prefix} RESULT completed={completed} records={SuccessRecords() - recordsBefore} frames={frames} phases={string.Join(",", phases)} hunter={hunter}");
                     Assert.That(completed, Is.True, prefix + " did not reach a real successful completion");
                     Assert.That(SuccessRecords() - recordsBefore, Is.EqualTo(1), "Exactly one successful hunt record");
+                    Assert.That(Practice(hunter, "proficiency:ranged-combat"), Is.GreaterThan(hunterPractice));
+                    if (!swimming)
+                    {
+                        Assert.That(butcher, Is.Not.EqualTo(hunter));
+                        Assert.That(Practice(butcher, "proficiency:food-production"), Is.GreaterThan(cookingPractice));
+                    }
                     Assert.That(phases, Does.Contain(HuntPhase.Aim));
                     Assert.That(phases, Does.Contain(HuntPhase.Flight));
                     Assert.That(phases, Does.Contain(swimming ? HuntPhase.Reel : HuntPhase.Dress));
@@ -292,6 +321,12 @@ namespace DungeonStory.World.Editor
                             Is.True, $"{checkpoint.phase} {reason}");
                         Assert.That(copy.Construction.Ground.TryReadWildlife(targetId, out var resumed), Is.True);
                         Assert.That(resumed.Wildlife.Phase, Is.EqualTo(checkpoint.phase));
+                        if (checkpoint.phase == HuntPhase.Dress)
+                        {
+                            Assert.That(resumed.Wildlife.Hunter, Is.EqualTo(butcher));
+                            Assert.That(copy.Residents.WorkPriority(butcher, ResidentWorkKinds.Hunting), Is.Zero);
+                            Assert.That(copy.Residents.WorkPriority(hunter, ResidentWorkKinds.Butchery), Is.Zero);
+                        }
                         bool cancel = checkpoint.phase == HuntPhase.Aim || checkpoint.phase == HuntPhase.Flight;
                         int stock = SupplyCount(copy);
                         if (cancel) Assert.That(copy.Construction.Ground.TryCancelHunt(targetId), Is.True);

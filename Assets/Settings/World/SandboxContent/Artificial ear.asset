@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bced730ed28e48b4a27f846623241f88, type: 3}
+  m_Name: Artificial ear
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyImplantSO
+  id: implant:artificial-ear
+  label: "\uC778\uACF5 \uADC0"
+  replacesMissing: 1
+  capacity: {fileID: 11400000, guid: b9fff5e58b8b3604db174813c81a100b, type: 2}
+  outputFactor: 0.85
+  graftPolicy: {fileID: 0}
+  activation: {fileID: 0}

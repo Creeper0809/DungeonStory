@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DungeonStory.World.Facilities::DungeonStory.World.Content.FacilityRecipeSO
   recipeKey: outfitting:underwear
   seconds: 3
+  workSpeed: {fileID: 11400000, guid: 737629a3b1ea91046804f5164c5129dc, type: 2}
+  requiresWaterBank: 0
   inputs:
   - item: {fileID: 11400000, guid: 9619c429c912c2c42966864f5fa3dcd8, type: 2}
     units: 1
@@ -21,4 +23,11 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 5c4abe6c0a08ad149b64bb617eb9a845, type: 2}
     units: 1
   fluid: {fileID: 0}
+  capturedPollutionMass: 0
+  treatedQuality: {fileID: 0}
+  purificationUnitsPerSecond: 0
+  capturedPollutionCapacity: 0
   fluidUnits: 0
+  fluidInputs: []
+  fluidOutputs: []
+  representativeProduct: {fileID: 0}

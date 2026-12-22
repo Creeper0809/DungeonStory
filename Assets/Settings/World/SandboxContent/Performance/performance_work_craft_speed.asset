@@ -34,7 +34,7 @@ MonoBehaviour:
     weight: 0.1
     role: 1
     requiredThreshold: 0.1
-  displayName: "\uC81C\uC791 \xB7 \uC791\uC5C5 \uC18D\uB3C4"
+  displayName: "\uBCF5\uD569 \uC81C\uC791 \uC18D\uB3C4"
   effectTarget: character:work-speed
   executionWorkType: work:craft
   domain: 1

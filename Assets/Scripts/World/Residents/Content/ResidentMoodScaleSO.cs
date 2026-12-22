@@ -17,10 +17,7 @@ namespace DungeonStory.World.Content
         {
             var parts = new List<string>(3);
             if (baseMoodOffset != 0)
-            {
-                string sign = baseMoodOffset > 0 ? "+" : "";
-                parts.Add("기본 기분 " + sign + baseMoodOffset.ToString("G", CultureInfo.InvariantCulture));
-            }
+                parts.Add("기본 기분 " + (baseMoodOffset * 100).ToString("+0.##;-0.##;0", CultureInfo.InvariantCulture) + "점");
             if (distressLossScale != 1)
                 parts.Add(DescribeRate("스트레스 기분 손실", distressLossScale));
             if (breakdownChanceScale != 1)

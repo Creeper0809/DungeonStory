@@ -35,7 +35,7 @@ namespace DungeonStory.World.Residents
         public void BindActivityCustoms(IResidentActivityCustoms value) => Residents.BindActivityCustoms(value);
         public ResidentSystem Residents { get; }
         public void BindSurveyWork(IResidentSurveyWork work) => Residents.SurveyWork = work ?? throw new ArgumentNullException(nameof(work));
-        public void BindSleepingPlaceRelease(Action<string, string> release) =>
+        public void BindSleepingPlaceRelease(Action<string, string, string> release) =>
             Residents.SleepingPlaceReleased = release ?? throw new ArgumentNullException(nameof(release));
 
         public ResidentSimulation(IResidentWork work, IResidentServices services, Grid grid, EnvironmentQuery fields, BindActorExposure bindExposure,
@@ -43,12 +43,15 @@ namespace DungeonStory.World.Residents
             Func<string, double> nutritionEfficiency = null, BindResidentPerformance performance = null, Func<CellCoord, CellCoord, bool> shareBedroom = null, AttemptConception conceive = null,
             Func<string, CharacterSex> readSex = null, Func<string, double?> readAge = null, Func<string, bool> awakeForWitness = null, Func<CellCoord, CellCoord, bool> inSameRoom = null,
             IResidentEquipment equipmentWork = null, Func<int> readDayHour = null, Action<string, string, int> ingestedItem = null, INaturalIntake naturalIntake = null,
-            Func<string, BodyMedicationPolicy, bool> canTakeMedication = null, IResidentSwimming swimming = null, IResidentPrimitiveCare primitiveCare = null, IResidentFoodPickup foodPickup = null, IResidentBreakdownWorld breakdownWorld = null)
+            Func<string, BodyMedicationPolicy, bool> canTakeMedication = null, IResidentSwimming swimming = null, IResidentPrimitiveCare primitiveCare = null, IResidentFoodPickup foodPickup = null, IResidentBreakdownWorld breakdownWorld = null,
+            Func<string, PregnancySnapshot?> readPregnancy = null, Func<string, string, bool> compatibleParent = null)
         {
             Residents = new ResidentSystem(work, services, grid, fields, bindExposure, stationWork, dining, nutritionEfficiency, performance);
             Residents.LocateCharacter = locateCharacter;
             Residents.ShareBedroom = shareBedroom;
             Residents.Conceive = conceive;
+            Residents.ReadPregnancy = readPregnancy;
+            Residents.CompatibleParent = compatibleParent;
             Residents.ReadSex = readSex;
             Residents.ReadAge = readAge;
             Residents.AwakeForWitness = awakeForWitness;
@@ -76,6 +79,7 @@ namespace DungeonStory.World.Residents
         public bool ContinueDecisions(int maximumVisits) => Residents.ContinueDecisions(maximumVisits);
         public void FinishLegacyAutonomyRestore() => Residents.FinishLegacyAutonomyRestore();
         public void OnAutonomyChanged(string id) => Residents.RefreshDevelopment(id);
+        public void OnPregnancyLost(string id, string pregnancyId, string other) => Residents.OnPregnancyLost(id, pregnancyId, other);
         public void InterruptUnavailableFacility(string id) => Residents.InterruptUnavailableFacility(id);
         bool IResidentCare.CanReceiveTreatment(string id) => Residents.CanReceiveTreatment(id);
         long IResidentCare.DependentRevision => Residents.DependentRevision;
@@ -227,6 +231,8 @@ namespace DungeonStory.World.Residents
             Residents.RecordCharacterExperience(id, detail, cell);
         public double WorkRate(string id, string taskId) => Residents.WorkRate(id, taskId);
         public double PerformanceMultiplier(string id, string formulaId) => Residents.PerformanceMultiplier(id, formulaId);
+        public double AptitudeSpeed(string id, Runtime.WorkSkillMix skills) => Residents.AptitudeSpeed(id, skills);
+        public double CreditAptitude(string id, Runtime.WorkSkillMix skills, double units) => Residents.CreditAptitude(id, skills, units);
         public long TraitRevision(string id) => Residents.TraitRevision(id);
         public bool HasLivePerformanceTraits(string id) => Residents.HasLivePerformanceTraits(id);
         public bool TryPrepareRecruitment(string id, CellCoord cell, out Action enroll, out string reason) =>

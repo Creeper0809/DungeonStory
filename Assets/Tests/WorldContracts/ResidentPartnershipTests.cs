@@ -19,8 +19,28 @@ namespace DungeonStory.Tests.WorldContracts
         private static readonly EnvironmentStepInputs Air = new(20, 70);
 
         public static GridWorld CreatePairWorld() => CreatePairWorld(CharacterSex.Female, CharacterSex.Male);
+        internal static GridWorld CreatePairWorld(int height) => CreatePairWorld(CharacterSex.Female, CharacterSex.Male, height);
 
-        private static GridWorld CreatePairWorld(CharacterSex firstSex, CharacterSex secondSex)
+        internal static void SetPairSex(GridWorldSaveData save, CharacterSex first, CharacterSex second)
+        {
+            SetSex(save, First, first);
+            SetSex(save, Second, second);
+        }
+
+        internal static void SetSex(GridWorldSaveData save, string id, CharacterSex sex)
+        {
+            var body = save.construction.workers.Single(w => w.id == id).body;
+            body.sex = sex;
+            var look = body.appearance;
+            if (string.IsNullOrEmpty(look?.species) || sex is not (CharacterSex.Female or CharacterSex.Male)) return;
+            // A valid fixture must use a form belonging to the same species and sex.
+            var species = UnityEditor.AssetDatabase.LoadAssetAtPath<DungeonStory.World.Content.CharacterSpeciesSO>(
+                $"Assets/Settings/World/CharacterAppearance/{look.species} species.asset");
+            Assert.That(species, Is.Not.Null, look.species);
+            look.form = species.Compile().Forms.First(form => form.Sex == sex).Id;
+        }
+
+        private static GridWorld CreatePairWorld(CharacterSex firstSex, CharacterSex secondSex, int height = 1)
         {
             var world = ResidentNeedTests.World(settings =>
             {
@@ -29,11 +49,10 @@ namespace DungeonStory.Tests.WorldContracts
                 ResidentNeedTests.ConfigureNeed(settings, "need:fun", .55f, .008f);
                 settings.FindProperty("workSeconds").floatValue = 1;
                 settings.FindProperty("freeSeconds").floatValue = 180;
-            });
+            }, height: height);
             Enroll(world, Second, 3);
             var save = ResidentNeedTests.Save(world);
-            save.construction.workers.Single(worker => worker.id == First).body.sex = firstSex;
-            save.construction.workers.Single(worker => worker.id == Second).body.sex = secondSex;
+            SetPairSex(save, firstSex, secondSex);
             Assert.That(GridWorldPersistence.TryRestoreForSceneReload(save, world, out var restored, out var reason), Is.True, reason);
             foreach (var id in new[] { First, Second })
             {
@@ -46,6 +65,8 @@ namespace DungeonStory.Tests.WorldContracts
 
         public static void Verify()
         {
+            BothDirectionsMustReachDatingAndMarriageThresholds();
+            DirectionalAffinitySurvivesJsonAndRejectsMalformedLegacyPairs();
             CompletedPlayAdvancesBothResidentsAcrossReloads();
             APartnerCanBefriendAThirdResidentWithoutDatingThem();
             LegacyHouseholdSeparatesMarriageFromSharedMembership();
@@ -147,6 +168,68 @@ namespace DungeonStory.Tests.WorldContracts
         }
 
         [Test]
+        public static void BothDirectionsMustReachDatingAndMarriageThresholds()
+        {
+            var ledger = new RelationshipLedger();
+            var rules = new PartnershipRules(4, 8, 12);
+            ledger.CreditHospitality(Second, First, 2);
+            Assert.That(ledger.CompleteSharedActivity(Second, First, 3, rules, true), Is.EqualTo(RelationshipMilestone.None));
+            Assert.That(ledger.AffinityBetween(First, Second), Is.EqualTo(3));
+            Assert.That(ledger.AffinityBetween(Second, First), Is.EqualTo(5));
+            Assert.That(ledger.TryReadPartnership(Second, out _, out _), Is.False);
+            Assert.That(ledger.CompleteSharedActivity(First, Second, 1, rules, true), Is.EqualTo(RelationshipMilestone.Dating));
+
+            ledger.RecordRomanticSetback(Second, First, 7);
+            Assert.That(ledger.AffinityBetween(First, Second), Is.EqualTo(4));
+            Assert.That(ledger.AffinityBetween(Second, First), Is.EqualTo(-1));
+            var restored = new RelationshipLedger();
+            ledger.VisitBonds((first, second, forward, reverse, stage, nights, affair) =>
+                restored.RestoreBond(first, second, forward, stage, nights, affair, reverseAffinity: reverse));
+            Assert.That(restored.Count, Is.EqualTo(1));
+            Assert.That(restored.CompleteSharedActivity(First, Second, 4, rules, true), Is.EqualTo(RelationshipMilestone.None));
+            Assert.That(restored.AffinityBetween(First, Second), Is.EqualTo(8));
+            Assert.That(restored.AffinityBetween(Second, First), Is.EqualTo(3));
+            Assert.That(restored.CompleteSharedActivity(Second, First, 5, rules, true), Is.EqualTo(RelationshipMilestone.Married));
+            Assert.That(restored.TryReadPartnership(First, out var partner, out var status), Is.True);
+            Assert.That(partner, Is.EqualTo(Second));
+            Assert.That(status, Is.EqualTo(PartnershipStage.Married));
+        }
+
+        [Test]
+        public static void DirectionalAffinitySurvivesJsonAndRejectsMalformedLegacyPairs()
+        {
+            var scene = CreatePairWorld();
+            var saved = ResidentNeedTests.Save(scene);
+            var bond = new SavedResidentAffinity { first = First, second = Second };
+            saved.residents.relationships = new[] { bond };
+            foreach (var (forward, reverse) in new[] { (-3, 0), (0, -2), (7, 1) })
+            {
+                bond.directional = true;
+                bond.affinity = forward;
+                bond.reverseAffinity = reverse;
+                Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, scene, out var world, out var error), Is.True, error);
+                var reloaded = Reload(world);
+                Assert.That(reloaded.Residents.AffinityBetween(First, Second), Is.EqualTo(forward));
+                Assert.That(reloaded.Residents.AffinityBetween(Second, First), Is.EqualTo(reverse));
+                var row = ResidentNeedTests.Save(reloaded).residents.relationships.Single();
+                Assert.That(row.directional, Is.True);
+                Assert.That(row.affinity, Is.EqualTo(forward));
+                Assert.That(row.reverseAffinity, Is.EqualTo(reverse));
+            }
+
+            bond.directional = false;
+            foreach (var (forward, reverse) in new[] { (-1, 0), (3, 1) })
+            {
+                bond.affinity = forward;
+                bond.reverseAffinity = reverse;
+                Assert.That(GridWorldPersistence.TryRestoreForSceneReload(saved, scene, out _, out var error), Is.False);
+                Assert.That(error, Is.Not.Empty);
+                Assert.That(scene.Residents.AffinityBetween(First, Second), Is.Zero);
+                Assert.That(scene.Residents.AffinityBetween(Second, First), Is.Zero);
+            }
+        }
+
+        [Test]
         public static void CompletedPlayAdvancesBothResidentsAcrossReloads()
         {
             var world = CreatePairWorld();
@@ -156,6 +239,7 @@ namespace DungeonStory.Tests.WorldContracts
                 int expected = affinity;
                 Until(world, () => world.Residents.AffinityBetween(First, Second) >= expected, "joint play " + affinity);
                 Assert.That(world.Residents.AffinityBetween(First, Second), Is.EqualTo(affinity));
+                Assert.That(world.Residents.AffinityBetween(Second, First), Is.EqualTo(affinity));
                 var stage = affinity < 4 ? PartnershipStage.None : affinity < 8 ? PartnershipStage.Dating : PartnershipStage.Married;
                 AssertPair(world, stage);
                 bool formed = world.Residents.TryReadHousehold(First, out var home);
@@ -171,6 +255,7 @@ namespace DungeonStory.Tests.WorldContracts
                     Assert.That(world.Residents.TryReadHousehold(Second, out var restoredHome), Is.EqualTo(formed));
                     Assert.That(restoredHome, Is.EqualTo(home));
                     Assert.That(world.Residents.AffinityBetween(First, Second), Is.EqualTo(affinity));
+                    Assert.That(world.Residents.AffinityBetween(Second, First), Is.EqualTo(affinity));
                     Assert.That(PairEvent(world, eventKind), Is.EqualTo(eventId));
                 }
             }
@@ -186,12 +271,14 @@ namespace DungeonStory.Tests.WorldContracts
             var scene = CreatePairWorld();
             Enroll(scene, Neighbour, 2);
             var legacy = ResidentNeedTests.Save(scene);
-            legacy.version = 44;
-            legacy.residents.households = null;
+            // The current world format also contains saves from before directional scores.
+            legacy.residents.households = new[] { new SavedHousehold { id = "household:1", members = new[] { First, Second } } };
             legacy.residents.relationships = new[] { new SavedResidentAffinity {
-                first = First, second = Second, affinity = 12, stage = (PartnershipStage)3 } };
+                first = First, second = Second, affinity = 12, stage = PartnershipStage.Married } };
             Assert.That(GridWorldPersistence.TryRestoreForSceneReload(legacy, scene, out var world, out var reason), Is.True, reason);
             AssertPair(world, PartnershipStage.Married);
+            Assert.That(world.Residents.AffinityBetween(First, Second), Is.EqualTo(12));
+            Assert.That(world.Residents.AffinityBetween(Second, First), Is.EqualTo(12));
             Assert.That(world.Residents.TryReadHousehold(First, out string household), Is.True);
             Assert.That(world.Residents.GetHouseholdMembers(household), Is.EquivalentTo(new[] { First, Second }));
             var extended = ResidentNeedTests.Save(world);

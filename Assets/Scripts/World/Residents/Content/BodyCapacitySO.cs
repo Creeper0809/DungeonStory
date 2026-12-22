@@ -6,6 +6,8 @@ namespace DungeonStory.World.Content
     public sealed class BodyCapacitySO : ScriptableObject
     {
         [SerializeField, WorldContentIdentity] private string id;
+        [SerializeField] private string displayName;
+        internal string DisplayName => string.IsNullOrWhiteSpace(displayName) ? name : displayName;
         public string Id => WorldContentKey.Require(id, name);
     }
 }

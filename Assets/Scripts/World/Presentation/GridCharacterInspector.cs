@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using DungeonStory.World.Construction;
-using DungeonStory.World.Inventory;
 using DungeonStory.World.Residents;
 using DungeonStory.World.Runtime;
 using UnityEngine.UIElements;
@@ -28,11 +27,11 @@ namespace DungeonStory.World.Presentation
         private readonly Foldout traitPanel, residentJournal;
         private readonly DropdownField traitChoice, bodyPart;
         private readonly Label traitList, traitDescription, characterName, bodyStatus, bodySex;
-        private readonly Func<InventorySnapshot, string> describeInventory;
         private readonly GridResidentActionLabel actions;
+        private readonly ScrollView traitReadout;
+        private GridResidentInfo info;
         private readonly VisualElement overview = new() { name = "character-overview" };
-        internal VisualElement Profile { get; } = new() { name = "inspect-page-profile" };
-        private readonly Label action, age, species, affiliation, sex, lifeStage, load, inventory;
+        private readonly Label summary, action;
         private readonly VisualElement bodyInspector;
         private readonly GridMedicalPanel medical;
         private readonly VisualElement healthSummary;
@@ -57,27 +56,20 @@ namespace DungeonStory.World.Presentation
         private bool CharacterSelected => selection.IsCharacter;
         private bool ExternalSelected => selection.IsExternal;
 
-        internal GridCharacterInspector(GridWorldBehaviour host, VisualElement toolbar, Label status, Func<InventorySnapshot, string> describeInventory, GridWorkOrderGroups groups)
+        internal GridCharacterInspector(GridWorldBehaviour host, VisualElement toolbar, Label status, GridWorkOrderGroups groups)
         {
             this.host=host; this.status=status;
-            this.describeInventory = describeInventory;
             actions = new GridResidentActionLabel(host, groups);
             overview.style.display = DisplayStyle.None;
             toolbar.Q("single-inspector").Insert(0, overview);
-            action = Field(overview, "character-action", "현재 행동");
-            age = Field(overview, "character-age", "나이");
-            species = Field(overview, "character-species", "종족");
-            affiliation = Field(overview, "character-affiliation", "소속");
-            Profile.AddToClassList("inspect-page");
-            var identity = new VisualElement { name = "profile-identity" };
-            Profile.Add(identity);
-            sex = Field(identity, "profile-sex", "성별");
-            lifeStage = Field(identity, "profile-stage", "성장 단계");
-            load = Field(Profile, "profile-load", "휴대 무게");
-            inventory = Field(Profile, "profile-inventory", "소지품");
+            summary = new Label { name = "character-identity", enableRichText = false };
+            action = new Label { name = "character-action", enableRichText = false };
+            overview.Add(summary);
+            overview.Add(action);
             traitPanel=toolbar.Q<Foldout>("resident-traits");
             traitChoice=traitPanel.Q<DropdownField>("resident-trait-choice");
             traitList=traitPanel.Q<Label>("resident-trait-list");
+            traitReadout=traitList.GetFirstAncestorOfType<ScrollView>();
             traitDescription=traitPanel.Q<Label>("resident-trait-description");
             characterName=toolbar.Q<Label>("selection-name");
             gainTrait=traitPanel.Q<Button>("facility-trait-gain");loseTrait=traitPanel.Q<Button>("facility-trait-lose");
@@ -98,7 +90,7 @@ namespace DungeonStory.World.Presentation
 #endif
             bodyStatus=toolbar.Q<Label>("body-status");bodySex=toolbar.Q<Label>("body-sex");
             healthSummary = bodyInspector.Q("health-summary");
-            healthView = new GridBodyHealthView(host.Definition.CharacterAppearance, SelectBodyPart, healthSummary);
+            healthView = new GridBodyHealthView(host.Definition.CharacterAppearance, SelectBodyPart, healthSummary, RefreshBodyInspector);
             bodyInspector.Insert(1, healthView);
             implantActivation = new Button(ChangeImplantActivation) { name = "implant-activation" };
             implantReason = new Label { name = "implant-activation-reason" };
@@ -121,23 +113,9 @@ namespace DungeonStory.World.Presentation
             if (all || page == "info" || !CharacterSelected) RefreshTraits();
             if (all || page == "journal" || !CharacterSelected) RefreshJournal();
         }
-        private static Label Field(VisualElement parent, string id, string title)
-        {
-            var row = new VisualElement();
-            row.AddToClassList("character-field");
-            var caption = new Label(title);
-            caption.AddToClassList("character-caption");
-            row.Add(caption);
-            var value = new Label { name = id, enableRichText = false };
-            value.AddToClassList("character-value");
-            row.Add(value);
-            parent.Add(row);
-            return value;
-        }
-
         internal string CurrentAction(in ConstructionWorkerSnapshot worker) => actions.Read(worker);
 
-        internal void RefreshOverview(bool show, bool details)
+        internal void RefreshOverview(bool show)
         {
             overview.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
             if (!show) return;
@@ -145,22 +123,35 @@ namespace DungeonStory.World.Presentation
             bool present = workforce.TryReadWorker(selectedId, out var worker);
             action.text = present ? CurrentAction(worker) : "확인 불가";
             bool aged = world.Bodies.TryReadAge(selectedId, out var current);
-            age.text = aged ? $"{Math.Floor(current.Years):0}세" : "미상";
-            species.text = world.Appearance.TryRead(selectedId, out var look) && !string.IsNullOrEmpty(look.SpeciesLabel)
-                ? look.SpeciesLabel : "미상";
-            affiliation.text = world.Residents.TryReadAllegiance(selectedId, out var side) ? side switch
+            string affiliation = world.Residents.TryReadAllegiance(selectedId, out var side) ? side switch
             {
-                CharacterAllegiance.Ally => "던전",
-                CharacterAllegiance.Hostile => "적대 세력",
+                CharacterAllegiance.Ally => "던전 소속",
+                CharacterAllegiance.Hostile => "적대 세력 소속",
                 CharacterAllegiance.Neutral => "중립",
-                _ => "미상"
-            } : "미상";
-            if (!details) return;
-            sex.text = SexLabel();
-            lifeStage.text = aged ? current.Stage : "미상";
-            load.text = workforce.TryReadCarryLoad(selectedId, out long carried, out long limit)
-                ? $"{carried / 1000d:0.##} / {limit / 1000d:0.##} kg" : "확인 불가";
-            inventory.text = present ? describeInventory(worker.Bag) : "확인 불가";
+                _ => "소속 미상"
+            } : "소속 미상";
+            string sex = SexLabel();
+            summary.text = aged
+                ? $"{affiliation}, {sex}, {Math.Floor(current.Years):0}세"
+                : $"{affiliation}, {sex}, 나이 미상";
+        }
+
+        internal bool RefreshInfo(bool resident)
+        {
+            if (resident && info == null)
+            {
+                var session = host.GetComponent<GridSandboxTools>().DemoSession;
+                if (session)
+                {
+                    info = new GridResidentInfo(session.Scenario);
+                    traitPanel.Insert(0, info);
+                }
+            }
+            if (info == null) return false;
+            traitReadout.style.display = resident ? DisplayStyle.None : DisplayStyle.Flex;
+            info.style.display = resident ? DisplayStyle.Flex : DisplayStyle.None;
+            if (resident) info.Refresh(host, selectedId);
+            return resident;
         }
 
         private void RefreshName()
@@ -217,7 +208,8 @@ namespace DungeonStory.World.Presentation
         internal void Unbind()
         {
             overview.RemoveFromHierarchy();
-            Profile.RemoveFromHierarchy();
+            info?.RemoveFromHierarchy();
+            traitReadout.style.display = StyleKeyword.Null;
             medical.Unbind();
             bodyPart.UnregisterValueChangedCallback(OnBodyPartChanged);
             healthView.Reset();
@@ -277,7 +269,11 @@ namespace DungeonStory.World.Presentation
                 traitList.text = text.ToString();
                 var explanation = new StringBuilder();
                 for (int i = 0; i < owned.Count; i++)
-                { if (i > 0) explanation.Append('\n'); explanation.Append(owned[i].Label).Append(" · ").Append(owned[i].Description); }
+                {
+                    if (string.IsNullOrWhiteSpace(owned[i].Description)) continue;
+                    if (explanation.Length > 0) explanation.Append('\n');
+                    explanation.Append(owned[i].Label).Append(" · ").Append(owned[i].Description);
+                }
                 traitList.tooltip = explanation.ToString();
             }
             RefreshTraitChoice(traitChoice.value);
@@ -320,12 +316,13 @@ namespace DungeonStory.World.Presentation
             shownActivity = activity;
             shownRumors = rumors;
             var events = new List<string>(activity.Count);
+            string displayName = GridDisplayNames.Character(host.World, selectedId);
             foreach (var entry in activity)
-                events.Add(JournalText(entry.Description) + (entry.Count > 1 ? " ×" + entry.Count : ""));
+                events.Add(JournalText(entry.DescribeForDisplay(selectedId, displayName)) + (entry.Count > 1 ? " ×" + entry.Count : ""));
             var reports = new List<string>(rumors.Count);
             foreach (var rumor in rumors)
             {
-                var text = new StringBuilder(JournalText(rumor.Description));
+                var text = new StringBuilder(JournalText(rumor.DescribeForDisplay(id => GridDisplayNames.Character(host.World, id))));
                 if (rumor.IsDirect) text.Append(" (직접 목격)");
                 else
                 {
@@ -387,7 +384,7 @@ namespace DungeonStory.World.Presentation
                 pages.Clear();
                 var copy = new StringBuilder();
                 // Reserve the heading and its page controls within the inspector viewport.
-                const float available = 184f;
+                const float available = 284f;
                 foreach (var entry in entries)
                 {
                     int end = copy.Length;
@@ -445,7 +442,8 @@ namespace DungeonStory.World.Presentation
             }
             bool canControl = selectedSubject == GridInspectionSubject.Worker || selectedSubject == GridInspectionSubject.Prisoner;
             medical.Refresh(host.World, selectedId, canControl);
-            healthView.Refresh(bodies, selectedId, bodyPart.value, medical);
+            string speciesId = world.Appearance.TryRead(selectedId, out var look) ? look.Species : null;
+            healthView.Refresh(bodies, selectedId, speciesId, bodyPart.value, medical);
             if (string.IsNullOrEmpty(bodyPart.value))
             {
                 bodyStatus.text = string.Empty;
@@ -468,6 +466,8 @@ namespace DungeonStory.World.Presentation
             var info = new StringBuilder();
             if (!medical.IsOpen) info.Append(selected.Label).Append(" · ");
             info.Append(selected.Missing ? "소실" : $"건강 {selected.Health:0.##}/{selected.MaxHealth:0.##}");
+            if (!medical.IsOpen && healthView.SelectedCapacity(selected.Id) is string capacity)
+                info.Append('\n').Append(capacity);
             if (selected.AcuteLoss > 0) info.Append($"\n부상 {selected.AcuteLoss:0.##}");
             if (selected.LastingLoss > 0) info.Append($"\n누적 손상 {selected.LastingLoss:0.##} · 영구 손상 {selected.PermanentLoss:0.##}");
             bodyStatus.tooltip = string.Empty;

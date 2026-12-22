@@ -55,6 +55,7 @@ namespace DungeonStory.World.Presentation
         private float nextUpdate;
         private bool dirty = true;
         internal void SwimSplash(Vector2 point,float direction,bool strong) => particles?.Footstep(point,3,direction,strong);
+        internal Action<Vector2, float> BloodSplatterObserved;
         internal Texture Texture => field;
         internal float WetnessAt(CellCoord cell) => grid.Contains(cell) ? wet[cell.Y*grid.Width+cell.X] : 0;
         internal bool IsRainExposed(CellCoord cell)
@@ -162,6 +163,7 @@ namespace DungeonStory.World.Presentation
                 int index=y*grid.Width+x;
                 RecordTraffic(index);
             }
+            if(freshBlood) BloodSplatterObserved?.Invoke(foot, 0.85f);
             if(freshBlood || snow || carriedWetness>.12f)
             {
                 prints[cursor]=new Print { Position=foot,Born=world.Calendar.Minute+1,Snow=snow && !freshBlood,

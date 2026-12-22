@@ -9,7 +9,7 @@ using DungeonStory.World.Residents;
 namespace DungeonStory.World.Runtime
 {
     // Resolves a fortress post to the same physical actor and routine profile used at home.
-    internal sealed class FortressCharacters : IExpeditionGuards, IExpeditionGuardFormation, ICharacterArmament, ICharacterWeaponUse
+    internal sealed class FortressCharacters : IExpeditionGuards, IGuardPerception, IExpeditionGuardFormation, ICharacterArmament, ICharacterWeaponUse
     {
         private readonly ActorPopulation actors;
         private readonly Func<string, CharacterOriginProfile> origin;
@@ -86,6 +86,12 @@ namespace DungeonStory.World.Runtime
             double readiness = actor?.CombatReadiness ?? 0;
             state = new ExpeditionGuardCondition(actor?.IsDowned == true, actor?.Wounded == true, recruited, readiness, satisfaction, actor?.Walking ?? 0, captured);
             return true;
+        }
+
+        public bool TryReadCapacity(string guard, string capacity, out double value)
+        {
+            value = 0;
+            return actors.TryFindRemote(guard, out var actor) && actor.TryReadCapacity(capacity, out value);
         }
 
         public bool TryHit(string id, uint seed, double fraction) => actors.TryHitRemote(id, seed, fraction);

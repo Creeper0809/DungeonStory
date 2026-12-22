@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f1da2a82cae4c31ae6c0cc49935372e, type: 3}
+  m_Name: tail
+  m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodySlotSO
+  id: tail
+  displayName: "\uAF2C\uB9AC"
+  part: {fileID: 11400000, guid: d0c2ae37ce0280a49a7bc9b1bdcca47f, type: 2}
+  parent: {fileID: 11400000, guid: 12e675ecdd71adf4187d9b85979413a6, type: 2}
+  attachments:
+  - {fileID: 11400000, guid: e30f3252b6a949648acba327e416debf, type: 2}
+  minimumAttachmentAge: 0
+  equipmentCell: {x: 0, y: 3}
+  equipmentExample: {fileID: 11400000, guid: 860a6f7c2ed6d4a46b15d8a8e57e0e98, type: 2}

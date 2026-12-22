@@ -110,7 +110,7 @@ namespace DungeonStory.World.Presentation
             SyncExternalCameraChanges();
             var pointer = point.ReadValue<Vector2>();
             bool blocked = selection.BlocksPointer?.Invoke(pointer) == true;
-            bool textFocus = root.panel?.focusController.focusedElement is TextElement;
+            bool textFocus = root.panel?.focusController.focusedElement is TextElement and not Button;
             var direction = textFocus ? Vector2.zero : move.ReadValue<Vector2>();
             Pan(direction * (camera.orthographicSize * 1.5f * Time.unscaledDeltaTime));
             if (drag.WasPressedThisFrame()) dragging = !blocked && camera.pixelRect.Contains(pointer);

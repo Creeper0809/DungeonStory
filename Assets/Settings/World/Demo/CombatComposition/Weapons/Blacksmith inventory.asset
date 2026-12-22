@@ -70,6 +70,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a03384e3e4ad6c645a73f2619e4f7d8f, type: 2}
   - {fileID: 11400000, guid: 9de81201698d1c341a668ce47ed05f91, type: 2}
   - {fileID: 11400000, guid: 2b1e83f2a054a4e4bbb83c4b65617796, type: 2}
+  - {fileID: 11400000, guid: 860a6f7c2ed6d4a46b15d8a8e57e0e98, type: 2}
   replenishmentTargets:
   - item: {fileID: 11400000, guid: d7a8baa6d1175fd49b9a1c95a271ee34, type: 2}
     units: 8

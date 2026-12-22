@@ -14,7 +14,7 @@ namespace DungeonStory.World.Content
         [SerializeField] private ResidentTraitEffectSO[] effects = Array.Empty<ResidentTraitEffectSO>();
         [SerializeField] private EffectGroup[] conditionalEffects = Array.Empty<EffectGroup>();
 
-        internal string Id => WorldContentKey.Require(id, name);
+        public string Id => WorldContentKey.Require(id, name);
         internal string DisplayLabel => string.IsNullOrWhiteSpace(label) ? Id : label;
 
         [Serializable] private sealed class EffectGroup
@@ -30,6 +30,22 @@ namespace DungeonStory.World.Content
             if (!string.IsNullOrWhiteSpace(description)) lines.Add(description);
             double totalPower = 0;
             var compiled = new List<ResidentTraitEffect>(CompileEffects(effects, in context, key, 1d, ref totalPower));
+            List<string> axes = null;
+            foreach (var effect in effects)
+            {
+                if (effect is not ResidentPersonalityBiasTraitSO bias) continue;
+                axes ??= new List<string>();
+                if (!axes.Contains(bias.AxisId)) axes.Add(bias.AxisId);
+            }
+            // Keep the full description for other consumers. The inspector already shows
+            // the resulting personality strength, so the tooltip needs only the extra effects.
+            List<string> extras = null;
+            if (axes != null)
+            {
+                extras = new List<string>(lines);
+                foreach (var effect in effects)
+                    if (effect is not ResidentPersonalityBiasTraitSO) extras.Add(effect.Describe());
+            }
             if (effects.Length > 0) lines.Add(Describe(effects));
             foreach (var group in conditionalEffects ?? Array.Empty<EffectGroup>())
             {
@@ -50,9 +66,12 @@ namespace DungeonStory.World.Content
                 {
                     compiled.Add(new StaticConditionalEffects(group.condition.Compile(in context), groupEffects));
                 }
-                lines.Add(group.condition.Describe() + " · " + Describe(group.effects));
+                string conditional = group.condition.Describe() + " · " + Describe(group.effects);
+                lines.Add(conditional);
+                extras?.Add(conditional);
             }
-            return new ResidentTraitDefinition(key, label, string.Join("\n", lines), compiled.ToArray(), totalPower);
+            return new ResidentTraitDefinition(key, label, string.Join("\n", lines), compiled.ToArray(), totalPower,
+                axes, extras == null ? null : string.Join("\n", extras));
         }
 
         private static string Describe(ResidentTraitEffectSO[] effects) =>

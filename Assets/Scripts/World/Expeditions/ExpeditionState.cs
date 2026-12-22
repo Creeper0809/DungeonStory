@@ -40,6 +40,11 @@ namespace DungeonStory.World.Expeditions
         { Down = down; Wounded = wounded; Recruited = recruited; Readiness = readiness; HungerSatisfaction = hungerSatisfaction; Walking = walking; Captured = captured; }
     }
 
+    public interface IGuardPerception
+    {
+        bool TryReadCapacity(string guard, string capacity, out double value);
+    }
+
     public interface IExpeditionGuards
     {
         void Bind(string actorId, string fortId, string entryId, bool expectExisting, string species = null);

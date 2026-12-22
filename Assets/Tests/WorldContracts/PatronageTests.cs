@@ -244,7 +244,7 @@ namespace DungeonStory.Tests.WorldContracts
                 ResidentNeedTests.HoldNeedsAtFraction(routine);
                 routine.FindProperty("workSeconds").floatValue = 120;
                 routine.FindProperty("freeSeconds").floatValue = 0;
-            }, 2);
+            }, 2, height: 3);
             const string water = "drinking-water";
             var entrance = new CellCoord(0, 0);
             Assert.That(world.Facilities.TryPlaceForSetup("shelf", "shop-shelf", new CellCoord(3, 0), 0, out var reason), Is.True, reason);
@@ -261,6 +261,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(world.TryRecruitCharacter(id), Is.False);
             Pay(1);
             Assert.That(world.Residents.AffinityBetween(id, ResidentNeedTests.Person), Is.EqualTo(1));
+            Assert.That(world.Residents.AffinityBetween(ResidentNeedTests.Person, id), Is.Zero);
             Assert.That(Patron().HasOffer, Is.False);
             Exit(1);
             Assert.That(Patron().IsVisiting, Is.False);
@@ -293,6 +294,7 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(origin, Is.EqualTo(initial.OriginId));
             Assert.That(favorite, Is.EqualTo(initial.FavoriteItemId));
             Assert.That(world.Residents.AffinityBetween(id, ResidentNeedTests.Person), Is.EqualTo(4));
+            Assert.That(world.Residents.AffinityBetween(ResidentNeedTests.Person, id), Is.Zero);
             Assert.That(world.Residents.GetTraits(id).Any(trait => trait.Id == "trait:quartermaster"), Is.True);
             Assert.That(History("journal:recruited"), Is.EqualTo(1));
             Assert.That(History("journal:kin-history"), Is.EqualTo(3), "Two proposals and one deferral.");

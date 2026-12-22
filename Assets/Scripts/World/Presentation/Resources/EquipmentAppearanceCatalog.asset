@@ -107,6 +107,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1d04046ea072995418877a973a9e53b3, type: 2}
   - {fileID: 11400000, guid: 735d111868296a7439fe68877f0dcb64, type: 2}
   - {fileID: 11400000, guid: 4907fb3c19483904fb4fbd8ab381a72d, type: 2}
+  - {fileID: 11400000, guid: 0c61d24e6b9a7fa47bc2416ef35c0da5, type: 2}
+  - {fileID: 11400000, guid: 1b6a19c8c946e714893f6e613e8bd8f0, type: 2}
+  - {fileID: 11400000, guid: f73004b691edb57429b9296f35de82e1, type: 2}
   contactShadowSize: {x: 0.6, y: 0.125}
   contactShadowOpacity: 0.7
   carriedItemPixelOffset: {x: 24, y: 52}

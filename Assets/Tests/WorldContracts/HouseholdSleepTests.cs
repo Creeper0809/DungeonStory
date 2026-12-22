@@ -34,7 +34,7 @@ namespace DungeonStory.Tests.WorldContracts
 
         internal static GridWorld BedtimeFamily(GridWorld stableNeeds)
         {
-            var family = ResidentPartnershipTests.CreatePairWorld();
+            var family = ResidentPartnershipTests.CreatePairWorld(stableNeeds.Grid.Height);
             Until(family, () => family.Residents.TryReadHousehold(A, out _), "household formation through paired play", 3600);
             Assert.That(family.Residents.TryReadHousehold(A, out var household), Is.True);
             Assert.That(family.Residents.TryReadHousehold(B, out var otherHousehold), Is.True);
@@ -56,9 +56,10 @@ namespace DungeonStory.Tests.WorldContracts
         // Pause the same simulation that drives the debug window and film, first asleep and then after waking.
         public static IEnumerable<(GridWorld world, int night, string caption)> ThreeNights()
         {
-            var home = BedtimeFamily(ResidentNeedTests.World(settings => ResidentNeedTests.HoldNeedsAtFraction(settings)));
-            Place(home, BedA, "bed", 5);
-            Place(home, BedB, "bed", 8);
+            var home = BedtimeFamily(ResidentNeedTests.World(settings => ResidentNeedTests.HoldNeedsAtFraction(settings), height: 3));
+            // Each bed spans three cells. Keep the partition and the clinic door outside both footprints.
+            Place(home, BedA, "bed", 4);
+            Place(home, BedB, "bed", 7);
             Place(home, Clinic, "medical-bed", 12);
             Assert.That(home.Residents.TryAssignSleepingPlace(A, BedA, out var reason), Is.True, reason);
             Assert.That(home.Residents.TryAssignSleepingPlace(B, BedB, out reason), Is.True, reason);
@@ -66,6 +67,13 @@ namespace DungeonStory.Tests.WorldContracts
             Assert.That(reason, Is.Not.Empty);
             Assert.That(home.Residents.TryAssignSleepingPlace(B, Clinic, out reason), Is.False);
             Assert.That(home.Residents.ReadAssignedSleepingPlace(B), Is.EqualTo(BedB));
+            var occupants = new List<string>();
+            Assert.That(home.Residents.TryReadSleepingPlace(BedA, occupants, out var capacity), Is.True);
+            Assert.That(capacity, Is.EqualTo(1));
+            Assert.That(occupants, Is.EqualTo(new[] { A }));
+            Assert.That(home.Residents.TryReadSleepingPlace(Clinic, occupants, out var unavailable), Is.False);
+            Assert.That(unavailable, Is.Zero);
+            Assert.That(occupants, Is.Empty);
             var bedtime = ResidentNeedTests.Save(home);
             double? sharedRoomMood = null;
 
@@ -73,7 +81,9 @@ namespace DungeonStory.Tests.WorldContracts
             {
                 var world = Restore(home, bedtime);
                 string name = night == 1 ? "같은 침실" : night == 2 ? "다른 침실" : "배우자 입원";
-                if (night == 2) SetEdge(world, 7, 0, BoundaryAxis.Vertical, BoundaryKind.Wall);
+                if (night == 2)
+                    for (int y = 0; y < world.Grid.Height; y++)
+                        SetEdge(world, 7, y, BoundaryAxis.Vertical, BoundaryKind.Wall);
                 Assert.That(world.Rooms.AreInSameRoom(At(5), At(8)), Is.EqualTo(night != 2));
                 Assert.That(world.Rooms.AreInSameRoom(At(5), At(12)), Is.False);
                 if (night == 3) AdmitSpouse(world);
@@ -170,10 +180,13 @@ namespace DungeonStory.Tests.WorldContracts
         private static void Enclose(GridWorld world)
         {
             for (int x = 0; x < world.Grid.Width; x++)
-                SetEdge(world, x, 1, BoundaryAxis.Horizontal, BoundaryKind.Roof);
-            SetEdge(world, 0, 0, BoundaryAxis.Vertical, BoundaryKind.Wall);
-            SetEdge(world, world.Grid.Width, 0, BoundaryAxis.Vertical, BoundaryKind.Wall);
-            SetEdge(world, 10, 0, BoundaryAxis.Vertical, BoundaryKind.OpenDoor);
+                SetEdge(world, x, world.Grid.Height, BoundaryAxis.Horizontal, BoundaryKind.Roof);
+            for (int y = 0; y < world.Grid.Height; y++)
+            {
+                SetEdge(world, 0, y, BoundaryAxis.Vertical, BoundaryKind.Wall);
+                SetEdge(world, world.Grid.Width, y, BoundaryAxis.Vertical, BoundaryKind.Wall);
+                SetEdge(world, 10, y, BoundaryAxis.Vertical, y == 0 ? BoundaryKind.OpenDoor : BoundaryKind.Wall);
+            }
             Assert.That(world.Rooms.IsExterior(At(5)), Is.False);
         }
 

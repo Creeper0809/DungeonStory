@@ -32,7 +32,7 @@ namespace DungeonStory.Tests.WorldContracts
                 settings.FindProperty("startingTraitGroups").arraySize = 0;
                 ResidentNeedTests.HoldNeedsAtFraction(settings);
                 settings.FindProperty("freeSeconds").floatValue = 180;
-            });
+            }, height: 3);
             var home = HouseholdSleepTests.BedtimeFamily(stable);
             Assert.That(home.Construction.Workforce.TryAdd(C, At(5), 4), Is.True);
             Assert.That(home.Residents.TryEnroll(C), Is.True);
@@ -41,13 +41,13 @@ namespace DungeonStory.Tests.WorldContracts
             home.Residents.ReadSleepingPlaces(places);
             Assert.That(places, Is.EqualTo(new[] { Bed }));
             foreach (var id in new[] { A, B, C }) Assert.That(home.Residents.ReadAssignedSleepingPlace(id), Is.Null);
-            Wall(home, 3);
-            Wall(home, 9);
+            Partition(home, 3);
+            Partition(home, 9);
             var start = ResidentNeedTests.Save(home);
             foreach (var worker in start.construction.workers)
             {
                 worker.cell = new SavedCell(At(worker.id == A ? 4 : worker.id == B ? 6 : 5));
-                worker.body.sex = worker.id == A ? CharacterSex.Female : CharacterSex.Male;
+                ResidentPartnershipTests.SetSex(start, worker.id, worker.id == A ? CharacterSex.Female : CharacterSex.Male);
                 worker.body.hasAge = true;
                 worker.body.ageYears = 30;
             }
@@ -73,7 +73,8 @@ namespace DungeonStory.Tests.WorldContracts
                 var asleep = ResidentNeedTests.Save(night);
                 night = Restore(night, asleep);
                 Assert.That(Sleeping(night, A) && Sleeping(night, C), Is.True, "reload resumes both occupied places");
-                int marriageBefore = night.Residents.AffinityBetween(A, B);
+                int marriageBefore = night.Residents.AffinityBetween(B, A);
+                int participantBefore = night.Residents.AffinityBetween(A, B);
                 FinishSleep(night);
                 CheckMarriage(night);
                 var after = night.Residents.ReadIntimacy(C, A);
@@ -83,7 +84,8 @@ namespace DungeonStory.Tests.WorldContracts
                 Assert.That(Incidents(night, C, "불륜 시작"), Is.EqualTo(number == 2 ? 1 : 0));
                 CheckWitnessPosition(night, false);
                 Assert.That(Incidents(night, B, "배우자 목격"), Is.EqualTo(number == 2 ? 1 : 0));
-                Assert.That(night.Residents.AffinityBetween(A, B), Is.EqualTo(marriageBefore - (number == 2 ? 5 : 0)));
+                Assert.That(night.Residents.AffinityBetween(B, A), Is.EqualTo(marriageBefore - (number == 2 ? 5 : 0)));
+                Assert.That(night.Residents.AffinityBetween(A, B), Is.EqualTo(participantBefore));
                 if (number == 1)
                 {
                     Assert.That(after.NextAffairChance, Is.EqualTo(.10).Within(1e-6));
@@ -105,6 +107,8 @@ namespace DungeonStory.Tests.WorldContracts
                 yield return (night, number, "wake");
                 night = Restore(night, ResidentNeedTests.Save(night));
                 night.Tick(.1, Air);
+                Assert.That(night.Residents.AffinityBetween(B, A), Is.EqualTo(marriageBefore - (number == 2 ? 5 : 0)));
+                Assert.That(night.Residents.AffinityBetween(A, B), Is.EqualTo(participantBefore));
                 Assert.That(night.Residents.ReadIntimacy(A, C).SharedNights, Is.EqualTo(number));
                 Assert.That(night.Residents.ReadIntimacy(A, C).HasAffair, Is.EqualTo(number == 2));
                 if (number == 1)
@@ -125,12 +129,14 @@ namespace DungeonStory.Tests.WorldContracts
                 var world = Restore(home, start);
                 Assert.That(world.Residents.TryGainTrait(initiator, Rake), Is.True);
                 if (rejected) Assert.That(world.Residents.TryGainTrait(target, "trait:same-sex-romance"), Is.True);
-                if (blocked) Wall(world, 6);
+                if (blocked) Partition(world, 6);
                 world = Prepare(world, false, 1);
                 int firstGames = Read(world, A).PlaySessions;
                 int otherGames = Read(world, C).PlaySessions;
-                int marriageAffinity = world.Residents.AffinityBetween(A, B);
-                int friendAffinity = world.Residents.AffinityBetween(A, C);
+                int witnessBefore = world.Residents.AffinityBetween(B, A);
+                int participantBefore = world.Residents.AffinityBetween(A, B);
+                int initiatorBefore = world.Residents.AffinityBetween(initiator, target);
+                int targetBefore = world.Residents.AffinityBetween(target, initiator);
                 Until(world, () => Read(world, A).PartnerId == C && Read(world, C).PartnerId == A, "A and C start their game");
                 yield return (world, scenario, "play");
                 Until(world, () => Read(world, A).PlaySessions == firstGames + 1, "A and C finish their game");
@@ -141,14 +147,22 @@ namespace DungeonStory.Tests.WorldContracts
                 Assert.That(world.Residents.ReadIntimacy(A, C).SharedNights, Is.Zero);
                 string eventText = rejected ? "추파 거절" : "추파 수락";
                 foreach (var actor in new[] { A, C }) Assert.That(Incidents(world, actor, eventText), Is.EqualTo(1), actor);
-                Assert.That(world.Residents.AffinityBetween(A, C), Is.EqualTo(friendAffinity + 1 - (rejected ? 3 : 0)));
-                Assert.That(world.Residents.AffinityBetween(A, B), Is.EqualTo(marriageAffinity - (witnessed ? 5 : 0)));
+                Assert.That(world.Residents.AffinityBetween(initiator, target), Is.EqualTo(initiatorBefore + 1 - (rejected ? 3 : 0)));
+                Assert.That(world.Residents.AffinityBetween(target, initiator), Is.EqualTo(targetBefore + 1));
+                Assert.That(world.Residents.AffinityBetween(B, A), Is.EqualTo(witnessBefore - (witnessed ? 5 : 0)));
+                Assert.That(world.Residents.AffinityBetween(A, B), Is.EqualTo(participantBefore));
                 Assert.That(Incidents(world, B, "배우자 목격"), Is.EqualTo(witnessed ? 1 : 0));
                 Assert.That(Incidents(world, A, "배우자 목격"), Is.EqualTo(witnessed ? 1 : 0));
                 yield return (world, scenario, "result");
                 var loaded = Restore(world, ResidentNeedTests.Save(world));
                 Assert.That(loaded.Residents.AffinityBetween(A, B), Is.EqualTo(world.Residents.AffinityBetween(A, B)));
                 Assert.That(loaded.Residents.AffinityBetween(A, C), Is.EqualTo(world.Residents.AffinityBetween(A, C)));
+                Assert.That(loaded.Residents.AffinityBetween(B, A), Is.EqualTo(world.Residents.AffinityBetween(B, A)));
+                Assert.That(loaded.Residents.AffinityBetween(C, A), Is.EqualTo(world.Residents.AffinityBetween(C, A)));
+                Assert.That(loaded.Residents.LastAffinityChange(initiator, target),
+                    Is.EqualTo(rejected ? AffinityCause.Rejection : AffinityCause.SharedPlay));
+                Assert.That(loaded.Residents.LastAffinityChange(target, initiator), Is.EqualTo(AffinityCause.SharedPlay));
+                if (witnessed) Assert.That(loaded.Residents.LastAffinityChange(B, A), Is.EqualTo(AffinityCause.Witness));
                 Assert.That(Incidents(loaded, B, "배우자 목격"), Is.EqualTo(witnessed ? 1 : 0));
             }
         }
@@ -163,7 +177,7 @@ namespace DungeonStory.Tests.WorldContracts
             {
                 worker.body.hasAge = true;
                 worker.body.ageYears = 30;
-                worker.body.sex = worker.id == A ? CharacterSex.Female : CharacterSex.Male;
+                ResidentPartnershipTests.SetSex(unpartnered, worker.id, worker.id == A ? CharacterSex.Female : CharacterSex.Male);
             }
             CheckNight(Restore(singles, unpartnered), "neither sleeper has an official partner");
 
@@ -275,9 +289,13 @@ namespace DungeonStory.Tests.WorldContracts
             world.Residents.GetRecentActivity(actor).Where(row => row.KindId == "journal:romantic-incident" &&
                 row.Description.Contains(detail)).Sum(row => row.Count);
 
-        private static void Wall(GridWorld world, int x) =>
-            Assert.That(world.TryChangeBoundary(new BoundaryCoord(x, 0, BoundaryAxis.Vertical),
-                new CellBoundary(BoundaryKind.Wall), out _, out var reason), Is.True, reason.ToString());
+        internal static void Partition(GridWorld world, int x, BoundaryKind kind = BoundaryKind.Wall)
+        {
+            // A single wall at floor level blocks sight but leaves the rooms joined overhead.
+            for (int y = 0; y < world.Grid.Height; y++)
+                Assert.That(world.TryChangeBoundary(new BoundaryCoord(x, y, BoundaryAxis.Vertical),
+                    new CellBoundary(kind), out _, out var reason), Is.True, reason.ToString());
+        }
 
         private static CellCoord At(int x) => new(x, 0);
 

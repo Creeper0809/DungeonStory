@@ -18,15 +18,16 @@ namespace DungeonStory.World.Presentation
         internal float Rain { get; private set; }
         internal float Elapsed { get; private set; }
         internal Vector3 Wetness { get; private set; }
-        internal void ObserveWeather(GridWorld world, DungeonStory.World.Spatial.CellCoord cell, DungeonWaterView water, CharacterWetnessSO profile)
+        internal void ObserveWeather(GridWorld world, DungeonStory.World.Spatial.CellCoord cell, DungeonWaterView water, CharacterWetnessSO profile, string actor = null)
         {
             if(!profile) {Wetness=Vector3.zero;return;}
             double now=world.Facilities.SimulatedSeconds;
             float dt=wetObserved?(float)Math.Max(0,now-wetTime):0;
             wetTime=now;wetObserved=true;
             float rain=world.Weather.Kind==WeatherKind.Rain && water!=null && water.IsRainExposed(cell)?world.Weather.PrecipitationIntensity:0;
-            // Keep the existing standing-water wetting response as well as exposed rain.
+            // Keep the existing standing-water wetting response as well as exposed rain and #wet combat status.
             if(world.Liquids!=null && world.Liquids.DepthAt(cell)>.03f) rain=1;
+            if(!string.IsNullOrEmpty(actor) && world.Bodies.ReadCombatStatus(actor, "#wet") > 0) rain = Mathf.Max(rain, 2.5f);
             Rain=rain;Elapsed=dt;
             var value=Wetness;
             for(int i=0;i<3;i+=2) value[i]=Mathf.Clamp01(value[i]+(rain>0?dt*rain/profile.Soaking[i]:-dt/profile.Drying[i]));

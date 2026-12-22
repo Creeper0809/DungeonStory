@@ -237,6 +237,7 @@ namespace DungeonStory.World.Residents
         internal void CopyDefinitionTo(ResidentSystem destination)
         {
             if (routine != null) destination.Configure(routine);
+            destination.aptitudePool = aptitudePool;
         }
 
         //////////////////////////////
@@ -335,7 +336,11 @@ namespace DungeonStory.World.Residents
             return true;
         }
 
-        public bool TryEnroll(string id, int? generationSeed = null) => !advancing && Enroll(id, false, generationSeed);
+        public bool TryEnroll(string id, int? generationSeed = null, string background = null) =>
+            !advancing && (background == null || aptitudePool?.HasBackground(background) == true) &&
+            Enroll(id, false, generationSeed, background: background);
+
+        public StartingResidentRules StartingRules() => new(routine, aptitudePool);
         public IReadOnlyList<ResidentTraitDefinition> TraitCatalog => routine?.Traits ?? Array.Empty<ResidentTraitDefinition>();
         public IReadOnlyList<ResidentTraitDefinition> GetTraits(string id) =>
             id != null && profiles.TryGetValue(id, out var profile) ? profile.Traits.Owned : Array.Empty<ResidentTraitDefinition>();
@@ -379,6 +384,45 @@ namespace DungeonStory.World.Residents
                 ? actor.Worker.Cell
                 : (id != null ? LocateCharacter?.Invoke(id) : null);
             return new ResidentTraitLiveContext(dayHour, cell, fields, ShareBedroom);
+        }
+
+        private ResidentAptitudePool aptitudePool;
+
+        public void ConfigureAptitudes(ResidentAptitudeSettings settings,
+            IReadOnlyDictionary<string, string[]> backgrounds, IReadOnlyDictionary<Content.WorkProficiencySO, string> skills)
+        {
+            if (settings == null || backgrounds == null || skills == null) throw new ArgumentNullException();
+            if (!settings.Configured) return;
+            if (routine == null || profiles.Count != 0 || aptitudePool != null)
+                throw new InvalidOperationException("Configure resident aptitudes once, before enrollment.");
+            aptitudePool = settings.Compile(routine, backgrounds, skills);
+        }
+
+        private void AssignAptitudes(string id, CharacterProfile profile, int? seed, AptitudeOrigin origin)
+        {
+            if (aptitudePool != null && profile.Aptitudes.Count == 0)
+                profile.Aptitudes = aptitudePool.Select(id, seed, origin, profile.StartingBackground,
+                    axis => ReadPersonalityAxis(id, axis));
+        }
+
+        public IReadOnlyList<ResidentAptitude> ReadAptitudes(string id) =>
+            id != null && profiles.TryGetValue(id, out var profile) ? profile.Aptitudes : Array.Empty<ResidentAptitude>();
+
+        internal double AptitudeSpeed(string id, Runtime.WorkSkillMix skills)
+        {
+            if (aptitudePool == null || skills.Primary == null || !profiles.TryGetValue(id, out var profile)) return 1;
+            double weight = profile.AptitudeWeight(skills);
+            return weight > 0 ? 1 + weight * (aptitudePool.Bonuses.SpeedMultiplier - 1) : 1;
+        }
+
+        internal double CreditAptitude(string id, Runtime.WorkSkillMix skills, double units)
+        {
+            if (aptitudePool == null || !agents.TryGetValue(id, out var actor)) return 1;
+            var profile = profiles[id];
+            double weight = profile.AptitudeWeight(skills);
+            if (weight <= 0) return 1;
+            actor.Mood.CreditAptitude(units, aptitudePool.Bonuses, weight);
+            return 1 + weight * (aptitudePool.Bonuses.ExperienceMultiplier - 1);
         }
 
         internal double PerformanceMultiplier(string id, string formulaId)
@@ -436,7 +480,8 @@ namespace DungeonStory.World.Residents
             if (!selected) urgency = 0;
             return selected;
         }
-        private bool Enroll(string id, bool restoring, int? generationSeed = null)
+        private bool Enroll(string id, bool restoring, int? generationSeed = null, AptitudeOrigin origin = AptitudeOrigin.Settlement,
+            string background = null)
         {
             if (routine == null || !Workers.TryObserveForRoutine(id, out var worker) || agents.ContainsKey(id) || expedition.ContainsKey(id) ||
                 !restoring && Services.HoldsSeat(id)) return false;
@@ -453,6 +498,11 @@ namespace DungeonStory.World.Residents
                 return false;
             }
             applyStartingTraits?.Invoke();
+            if (newProfile && !restoring)
+            {
+                profiles[id].StartingBackground = background;
+                AssignAptitudes(id, profiles[id], generationSeed, origin);
+            }
             dormant.Remove(id);
             agents.Add(id, agent); order.Add(agent);
             UpdateCareDependency(agent);
@@ -504,6 +554,8 @@ namespace DungeonStory.World.Residents
         public int NeedCount => routine == null ? 0 : routine.Needs.Length;
         public string GetNeedId(int index) => routine.Needs[index].Id;
 
+        public long RelationshipRevision => relationships.Revision;
+        public AffinityCause LastAffinityChange(string observer, string other) => relationships.LastChange(observer, other);
         public int AffinityBetween(string first, string second) => relationships.AffinityBetween(first, second);
         public bool TryReadPartnership(string resident, out string partner, out PartnershipStage stage) =>
             relationships.TryReadPartnership(resident, out partner, out stage);
@@ -544,6 +596,7 @@ namespace DungeonStory.World.Residents
             if (routine == null) return;
             if (advancing) throw new InvalidOperationException("Resident simulation cannot reenter the same world.");
             if (HasPendingDecisions) ContinueDecisions(int.MaxValue);
+            lastJournalStep = seconds;
             journalTime += seconds;
             bool wasFree = IsFreeTime;
             scheduleHour = ReadDayHour?.Invoke() ?? -1;
@@ -806,9 +859,9 @@ namespace DungeonStory.World.Residents
                             if (rejected == null) decisionsLeft--;
                             continue;
                         }
-                        if (actor.Worker.PackedForWork && actor.WorkPolicy.Priority(ResidentWorkKinds.Harvesting) > 0 &&
+                        if (actor.Worker.PackedForWork &&
                             AllowsScheduled(actor, ResidentWorkExecutor.Instance) && actor.CanAct(ResidentWorkExecutor.Instance) &&
-                            TryAssignFieldWork(actor, FieldWork.Harvesting))
+                            TryAssignPackedFieldWork(actor))
                         {
                             actor.Target = actor.Worker.WorkTarget;
                             actor.Phase = "Working";
@@ -1144,6 +1197,16 @@ namespace DungeonStory.World.Residents
             routine.MaximumStationTravelSeconds > 0 &&
             kind is ResidentWorkKinds.Cultivation or ResidentWorkKinds.Production or ResidentWorkKinds.Cooking or ResidentWorkKinds.Checkout &&
             !actor.Worker.HasCargo && !StationWork.TryGetCommittedWorkKind(actor.Id, out _);
+
+        private bool TryAssignPackedFieldWork(ResidentAgent actor)
+        {
+            for (int priority = 1; priority <= ResidentWorkPolicy.Levels; priority++)
+            {
+                var allowed = actor.WorkPolicy.FieldsAt(priority) & FieldWork.HarvestOrders;
+                if (allowed != FieldWork.None && TryAssignFieldWork(actor, allowed)) return true;
+            }
+            return false;
+        }
 
         private bool TryAssignFieldWork(ResidentAgent actor, FieldWork field)
         {

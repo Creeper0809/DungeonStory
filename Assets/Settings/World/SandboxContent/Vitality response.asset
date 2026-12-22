@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Vitality response
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:vitality-response
+  displayName: "\uD65C\uB825"

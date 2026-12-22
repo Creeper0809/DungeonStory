@@ -14,6 +14,7 @@ namespace DungeonStory.World.Runtime
     public sealed partial class GridWorld
     {
         private HomeTacticalSpace tacticalSpace;
+        internal IAttackPractice AttackPractice { get; }
         internal void ConfigureTactics(TacticalPolicy policy)=>tacticalSpace.Configure(policy);
         private bool PullHomeCombatant(string actor,WeaponEngagement context)=>context.Site==WorldSites.Local &&
             equipment.WeaponUse.TryReadWeapon(context.Attacker, out var weapon) &&
@@ -38,7 +39,7 @@ namespace DungeonStory.World.Runtime
         internal HomeTacticalSpace(GridWorld world,ActorPopulation actors,IResidentWork travel,ICharacterWeaponUse weapons,Action<string,string,bool> complete)
         {this.world=world;this.actors=actors;this.travel=travel;this.weapons=weapons;this.complete=complete;}
         internal void Configure(TacticalPolicy value)
-        {policy=value??throw new ArgumentNullException(nameof(value));if(actions==null)actions=new TacticalActions(this,weapons,value);else actions.Configure(value);}
+        {policy=value??throw new ArgumentNullException(nameof(value));if(actions==null)actions=new TacticalActions(this,weapons,value,world.AttackPractice);else actions.Configure(value);}
         internal void CopyTo(HomeTacticalSpace other){if(policy!=null)other.Configure(policy);}
         private bool Resident(string actor)=>actor!=null && world.Residents.TryRead(actor,out _) && actors.TryFind(actor,out var person) && !person.OnExpedition && !person.IsDowned;
         public bool TryReadPosition(string actor,out CellCoord cell)

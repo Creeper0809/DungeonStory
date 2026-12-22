@@ -115,35 +115,640 @@ MonoBehaviour:
   - "\uC18C\uD558"
   - "\uD574\uC194"
   - "\uC5F0\uC6B0"
+  - "\uAC00\uB78C"
+  - "\uB2E4\uC628"
+  - "\uBBF8\uB974"
+  - "\uC138\uB098"
+  - "\uB8E8\uC548"
+  - "\uC544\uB77C"
+  - "\uC774\uC194"
+  - "\uC6B0\uC9C4"
+  - "\uB098\uB798"
+  - "\uC2DC\uC6B0"
+  - "\uD558\uB78C"
+  - "\uC628\uC720"
+  - "\uB2E4\uC740"
+  - "\uC720\uC548"
+  - "\uB85C\uC6B4"
+  - "\uC0C8\uBD04"
+  - "\uB3C4\uD558"
+  - "\uC740\uC194"
+  - "\uB9AC\uC544"
+  - "\uC194\uBE44"
+  - "\uC544\uC9C4"
+  - "\uBAA8\uC544"
+  - "\uC724\uC2AC"
+  - "\uB2E4\uBE48"
+  - "\uD574\uB098"
+  - "\uBBFC\uC7AC"
+  - "\uD55C\uACB0"
+  - "\uC5EC\uC6B8"
+  - "\uC720\uD558"
+  - "\uC740\uCC2C"
+  - "\uB2E8\uBE44"
+  - "\uC774\uB4E0"
+  - "\uC18C\uC728"
+  - "\uD604\uC6B0"
+  - "\uC9C0\uC548"
+  - "\uB178\uC744"
+  - "\uD558\uC9C4"
+  - "\uC628\uC0C8"
+  - "\uC740\uD638"
+  - "\uC7AC\uC774"
+  - "\uD558\uB298"
+  - "\uCD08\uC544"
+  - "\uB2F4\uC774"
+  - "\uBCF4\uB78C"
+  - "\uC544\uB9B0"
+  - "\uAC74\uC6B0"
+  - "\uC9C0\uC720"
+  - "\uB2E4\uB798"
+  - "\uC0B0\uB4E4"
+  - "\uC11C\uC9C4"
+  - "\uC544\uC724"
+  - "\uC5EC\uB984"
+  - "\uD0DC\uB9B0"
+  - "\uC18C\uB2F4"
+  - "\uC9C0\uD6C4"
+  - "\uC740\uACB0"
+  - "\uD574\uB4E0"
+  - "\uCC44\uC6B4"
+  - "\uD558\uB2AC"
+  - "\uACA8\uC6B8"
   skills:
   - proficiency: {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
     label: "\uC694\uB9AC"
+    effect: "\uC870\uB9AC\xB7\uD30C\uC885\xB7\uC218\uD655 \uC18D\uB3C4\uC640 \uB3C4\uCD95
+      \uC18D\uB3C4(80%)"
     minimum: 0
     maximum: 400
   - proficiency: {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
     label: "\uAC74\uC124"
+    effect: "\uAC74\uC124\xB7\uC218\uB9AC \uAE30\uBCF8 \uC18D\uB3C4\uC640 \uCC44\uC11D\xB7\uAD11\uB9E5
+      \uAD74\uCC29 \uC18D\uB3C4"
     minimum: 0
     maximum: 400
   - proficiency: {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
     label: "\uC81C\uC791"
+    effect: "\uC791\uC5C5\uB300 \uC81C\uC791\uACFC \uC11D\uC7AC \uAC00\uACF5 \uC18D\uB3C4"
     minimum: 0
     maximum: 400
   - proficiency: {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
     label: "\uC758\uD559"
+    effect: "\uC0C1\uCC98 \uCE58\uB8CC\xB7\uC2DC\uC220 \uC18D\uB3C4\uC640 \uC2DC\uC220
+      \uC131\uACF5\uB960\n\uC4F0\uB7EC\uC9C4 \uD3EC\uB85C \uC774\uC1A1 \uC18D\uB3C4\n\uB3C4\uCD95
+      \uC18D\uB3C4(20%)"
     minimum: 0
     maximum: 400
   - proficiency: {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
     label: "\uD559\uBB38"
+    effect: "\uC5F0\uAD6C \uC18D\uB3C4\uC640 \uC2DC\uC220 \uC18D\uB3C4\xB7\uC131\uACF5\uB960\n\uB9C8\uB098\uB97C
+      \uC4F0\uB294 \uBB34\uAE30\uC758 \uD53C\uD574\uB7C9"
     minimum: 0
     maximum: 400
   - proficiency: {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
     label: "\uC0AC\uAD50"
+    effect: "\uACC4\uC0B0\uB300\uC5D0\uC11C \uC190\uB2D8\uC744 \uC751\uB300\uD558\uB294
+      \uC18D\uB3C4"
     minimum: 0
     maximum: 400
   - proficiency: {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
     label: "\uADFC\uC811 \uC804\uD22C"
+    effect: "\uADFC\uC811 \uBB34\uAE30\uC758 \uBA85\uC911\uB960\uACFC \uD53C\uD574\uB7C9"
     minimum: 0
     maximum: 400
+  - proficiency: {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    label: "\uC6D0\uAC70\uB9AC \uC804\uD22C"
+    effect: "\uC6D0\uAC70\uB9AC \uBB34\uAE30 \uBA85\uC911\uB960\uACFC \uD65C\xB7\uC904\uC791\uC0B4
+      \uC0AC\uB0E5 \uC18D\uB3C4"
+    minimum: 0
+    maximum: 400
+  - proficiency: {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    label: "\uC791\uC5C5"
+    effect: "\uCC44\uC9D1\xB7\uBC8C\uBAA9\xB7\uCC44\uC11D\xB7\uAD74\uCC29\xB7\uC6B4\uBC18
+      \uC18D\uB3C4\uC640 \uC6B4\uBC18 \uD55C\uB3C4\n\uAC74\uC124\xB7\uC7AC\uBC30
+      \uC18D\uB3C4\uC5D0\uB3C4 \uC77C\uBD80 \uBC18\uC601"
+    minimum: 0
+    maximum: 400
+  workStats:
+  - formula: {fileID: 11400000, guid: 737629a3b1ea91046804f5164c5129dc, type: 2}
+    basis: 1
+  - formula: {fileID: 11400000, guid: 771230edf264363488629c8cc5414211, type: 2}
+    basis: 2
+  - formula: {fileID: 11400000, guid: 2292138a26dd84b4ba7baeae4f325f91, type: 2}
+    basis: 3
+  - formula: {fileID: 11400000, guid: e914920ebf138c045bd42df6328ad204, type: 2}
+    basis: 4
+  - formula: {fileID: 11400000, guid: ae973c26295199c439897d4c2f2c058e, type: 2}
+    basis: 3
+  - formula: {fileID: 11400000, guid: 4407f3c8c5e508447bb49c9f8c6148e8, type: 2}
+    basis: 4
+  - formula: {fileID: 11400000, guid: b4d0fe66fc71f9044815a86599697d97, type: 2}
+    basis: 2
+  - formula: {fileID: 11400000, guid: 4ff63a3a139088b43b6b5dedf68af836, type: 2}
+    basis: 2
+  skillPreviews:
+  - selector: selector:higher-combat
+    highest: 1
+    choices:
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+  - selector: selector:rune-scholarship
+    highest: 0
+    choices:
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+  - selector: selector:facility-primary
+    highest: 0
+    choices:
+    - {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    - {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    - {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+  - selector: selector:facility-secondary
+    highest: 0
+    choices:
+    - {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    - {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    - {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+  backgrounds:
+  - id: "\uD558\uB9B0"
+    title: "\uD3D0\uAD11\uC758 \uBBF8\uC544"
+    description: "\uC5B4\uB9B4 \uC801 \uD3D0\uAD11\uC5D0\uC11C \uAE38\uC744 \uC783\uC5C8\uB2E4.\n\uADF8\uB0A0\uBD80\uD130
+      \uAC08\uB9BC\uAE38\uB9C8\uB2E4 \uC791\uC740 \uD654\uC0B4\uD45C\uB97C \uC0C8\uACBC\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    - {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    healthRisk: 1.1
+    commonIllnesses:
+    - {fileID: 11400000, guid: 268b1b33069db2f4099f4dd1331e23eb, type: 2}
+    - {fileID: 11400000, guid: 1fdfb27a1ffd5394db895a15c1b7b558, type: 2}
+    - {fileID: 11400000, guid: 0db115780ff48ed43a5384454fe53fb9, type: 2}
+    commonImplants: []
+  - id: "\uB3C4\uC724"
+    title: "\uC218\uB808 \uC218\uB9AC\uACF5"
+    description: "\uC7A5\uD130\uC5D0\uC11C \uC218\uB808\uB97C \uACE0\uCE58\uBA70
+      \uC790\uB790\uB2E4.\n\uBC14\uD034\uAC00 \uAD6C\uB974\uB294 \uC18C\uB9AC\uB9CC
+      \uB4E3\uACE0\uB3C4 \uD760\uC744 \uCC3E\uC544\uB0C8\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    - {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    healthRisk: 1.04
+    commonIllnesses:
+    - {fileID: 11400000, guid: e01641b6bf4f2d94eb98ca54b4b05b6b, type: 2}
+    - {fileID: 11400000, guid: 57bd33abf0b05d34b8b7a0de0825dd49, type: 2}
+    commonImplants:
+    - {fileID: 11400000, guid: af0b9e44da808874cad966fda5acf6b1, type: 2}
+  - id: "\uC11C\uC544"
+    title: "\uC57D\uCD08\uAFBC\uC758 \uC190\uC8FC"
+    description: "\uC232\uC5D0\uC11C \uC57D\uCD08\uB97C \uCE90\uB358 \uD560\uBA38\uB2C8\uB97C
+      \uB530\uB77C\uB2E4\uB154\uB2E4.\n\uCCAB\uB208\uC774 \uC624\uAE30 \uC804\uC5D4
+      \uB298 \uBFCC\uB9AC\uB97C \uB9D0\uB838\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    - {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    healthRisk: 0.9
+    commonIllnesses:
+    - {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+    - {fileID: 11400000, guid: 268b1b33069db2f4099f4dd1331e23eb, type: 2}
+    commonImplants: []
+  - id: story-inn-cook
+    title: "\uC5ED\uCC38 \uC694\uB9AC\uC0AC"
+    description: "\uAC00\uB9C8\uC1A5 \uD558\uB098\uB85C \uAE38\uC190 \uC11C\uB978
+      \uBA85\uC744 \uBA39\uC600\uB2E4.\n\uB2E8\uACE8\uC774 \uBB38\uC744 \uC5F4\uBA74
+      \uBB3B\uC9C0 \uC54A\uACE0 \uAC04\uC744 \uB9DE\uCDC4\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    healthRisk: 0.9
+    commonIllnesses:
+    - {fileID: 11400000, guid: da3311ed541ad68448f7b21430124106, type: 2}
+    - {fileID: 11400000, guid: 57bd33abf0b05d34b8b7a0de0825dd49, type: 2}
+    commonImplants: []
+  - id: story-smokehouse
+    title: "\uD6C8\uC81C\uC7A5 \uC8FC\uC778"
+    description: "\uC7A5\uB9C8\uC5D0 \uB554\uAC10\uC774 \uC816\uC790 \uBD80\uC5CC
+      \uAD74\uB69D\uC744 \uB72F\uC5B4 \uACE0\uCCE4\uB2E4.\n\uADF8\uD574 \uD6C8\uC81C\uD55C
+      \uC1A1\uC5B4\uC5D0\uB294 \uC0AC\uACFC \uD5A5\uC774 \uB0AC\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    healthRisk: 1
+    commonIllnesses:
+    - {fileID: 11400000, guid: 268b1b33069db2f4099f4dd1331e23eb, type: 2}
+    - {fileID: 11400000, guid: d7b70ed06d917954c996cad17ba99305, type: 2}
+    commonImplants: []
+  - id: story-winter-hunter
+    title: "\uACA8\uC6B8 \uC0AC\uB0E5\uAFBC"
+    description: "\uB208\uBC2D\uC5D0 \uCC0D\uD78C \uBC1C\uC790\uAD6D\uC744 \uB530\uB77C
+      \uD65C\uC744 \uB4E4\uACE0 \uB098\uC130\uB2E4.\n\uC7A1\uC740 \uAFE9\uC740 \uBC24\uC0C8
+      \uD479 \uACE0\uC544 \uC774\uC6C3\uACFC \uB098\uB234\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    - {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    healthRisk: 1.08
+    commonIllnesses:
+    - {fileID: 11400000, guid: 0db115780ff48ed43a5384454fe53fb9, type: 2}
+    - {fileID: 11400000, guid: 8715d7b4d35a08447a5e3d09d915f892, type: 2}
+    commonImplants:
+    - {fileID: 11400000, guid: 23d3c5949ca239d4eaa9d321e4fdda4c, type: 2}
+  - id: story-wall-archer
+    title: "\uC131\uBCBD \uAD81\uC218"
+    description: "\uBB34\uB108\uC9C4 \uD749\uBCBD\uC5D0 \uB3CC\uC744 \uC313\uC544
+      \uD654\uC0B4\uAD6C\uBA4D\uC744 \uB0C8\uB2E4.\n\uADF8 \uD2C8\uC73C\uB85C \uC0C8\uBCBD\uAE4C\uC9C0
+      \uC0B0\uAE38\uC744 \uC9C0\uCF30\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    - {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    healthRisk: 1.13
+    commonIllnesses:
+    - {fileID: 11400000, guid: 1fdfb27a1ffd5394db895a15c1b7b558, type: 2}
+    - {fileID: 11400000, guid: 8715d7b4d35a08447a5e3d09d915f892, type: 2}
+    commonImplants:
+    - {fileID: 11400000, guid: 23d3c5949ca239d4eaa9d321e4fdda4c, type: 2}
+  - id: story-aqueduct
+    title: "\uC218\uB85C \uC124\uACC4\uC0AC"
+    description: "\uB9C8\uC744 \uC6B0\uBB3C\uC774 \uB9C8\uB974\uC790 \uC0B0 \uB108\uBA38
+      \uC0D8\uC744 \uCC3E\uC544\uB0C8\uB2E4.\n\uB3CC\uC5D0 \uC0C8\uAE34 \uB208\uAE08\uB300\uB85C
+      \uBB3C\uAE38\uC744 \uB0C8\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    healthRisk: 0.98
+    commonIllnesses:
+    - {fileID: 11400000, guid: e01641b6bf4f2d94eb98ca54b4b05b6b, type: 2}
+    - {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+    commonImplants: []
+  - id: story-bowyer
+    title: "\uD65C \uC7A5\uC778"
+    description: "\uC190\uB2D8\uB9C8\uB2E4 \uD314 \uAE38\uC774\uB97C \uC7AC\uACE0
+      \uB098\uBB34\uB97C \uAE4E\uC558\uB2E4.\n\uCCAB \uD654\uC0B4\uC740 \uC5B8\uC81C\uB098
+      \uC9C1\uC811 \uC3D8\uC544 \uBD24\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    healthRisk: 0.95
+    commonIllnesses:
+    - {fileID: 11400000, guid: d7b70ed06d917954c996cad17ba99305, type: 2}
+    - {fileID: 11400000, guid: 57bd33abf0b05d34b8b7a0de0825dd49, type: 2}
+    commonImplants: []
+  - id: story-arena-smith
+    title: "\uACB0\uD22C\uC7A5 \uB300\uC7A5\uC7A5\uC774"
+    description: "\uAC80\uC744 \uB9E1\uAE34 \uAC80\uD22C\uC0AC\uC640 \uD55C \uD310\uC529
+      \uACA8\uB918\uB2E4.\n\uCE7C\uC790\uB8E8\uAC00 \uC65C \uB2F3\uC558\uB294\uC9C0
+      \uAE08\uC138 \uC54C \uC218 \uC788\uC5C8\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    healthRisk: 1.15
+    commonIllnesses:
+    - {fileID: 11400000, guid: 1fdfb27a1ffd5394db895a15c1b7b558, type: 2}
+    - {fileID: 11400000, guid: 57bd33abf0b05d34b8b7a0de0825dd49, type: 2}
+    commonImplants:
+    - {fileID: 11400000, guid: af0b9e44da808874cad966fda5acf6b1, type: 2}
+  - id: story-field-medic
+    title: "\uC804\uC7A5 \uC758\uBB34\uBCD1"
+    description: "\uCE7C\uB85C \uAE38\uC744 \uB6AB\uACE0 \uBD80\uC0C1\uBCD1 \uACC1\uC5D0
+      \uBB34\uB98E\uC744 \uAFC7\uC5C8\uB2E4.\n\uC801\uAD70\uC758 \uD314\uC5D0\uB3C4
+      \uAC19\uC740 \uB9E4\uB4ED\uC73C\uB85C \uBD95\uB300\uB97C \uB9F8\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    healthRisk: 1.12
+    commonIllnesses:
+    - {fileID: 11400000, guid: da3311ed541ad68448f7b21430124106, type: 2}
+    - {fileID: 11400000, guid: 0db115780ff48ed43a5384454fe53fb9, type: 2}
+    commonImplants:
+    - {fileID: 11400000, guid: 23d3c5949ca239d4eaa9d321e4fdda4c, type: 2}
+  - id: story-scribe
+    title: "\uC758\uC11C \uD544\uC0AC\uC0DD"
+    description: "\uB0A1\uC740 \uC758\uC11C\uB97C \uBCA0\uB07C\uB2E4 \uC798\uBABB
+      \uC801\uD78C \uC57D\uC758 \uC591\uC744 \uCC3E\uC558\uB2E4.\n\uADF8 \uB4A4\uB85C
+      \uCC98\uBC29\uB9C8\uB2E4 \uC800\uC6B8\uC744 \uACC1\uC5D0 \uB480\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    healthRisk: 0.85
+    commonIllnesses:
+    - {fileID: 11400000, guid: d7b70ed06d917954c996cad17ba99305, type: 2}
+    - {fileID: 11400000, guid: da3311ed541ad68448f7b21430124106, type: 2}
+    commonImplants: []
+  - id: story-midwife
+    title: "\uC0B0\uD30C\uC758 \uC81C\uC790"
+    description: "\uC2A4\uC2B9\uC774 \uC544\uAE30\uB97C \uBC1B\uB294 \uB3D9\uC548
+      \uC0B0\uBAA8\uC758 \uC190\uC744 \uC7A1\uC558\uB2E4.\n\uCCAB\uC6B8\uC74C\uC774
+      \uD130\uC9C0\uBA74 \uBB38\uBC16\uC5D0 \uC18C\uC2DD\uC744 \uC804\uD588\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    healthRisk: 0.92
+    commonIllnesses:
+    - {fileID: 11400000, guid: e01641b6bf4f2d94eb98ca54b4b05b6b, type: 2}
+    - {fileID: 11400000, guid: da3311ed541ad68448f7b21430124106, type: 2}
+    commonImplants: []
+  - id: story-interpreter
+    title: "\uC7A5\uD130 \uD1B5\uC5ED\uC0AC"
+    description: "\uC0AC\uD22C\uB9AC\uB9C8\uB2E4 \uB2E4\uB978 \uACE1\uBB3C \uC774\uB984\uC744
+      \uC218\uCCA9\uC5D0 \uADF8\uB838\uB2E4.\n\uC0C1\uC778\uB4E4\uC774 \uD765\uC815\uD558\uB2E4
+      \uB9C9\uD788\uBA74 \uADF8 \uC218\uCCA9\uC744 \uCC3E\uC558\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    healthRisk: 0.85
+    commonIllnesses:
+    - {fileID: 11400000, guid: da3311ed541ad68448f7b21430124106, type: 2}
+    - {fileID: 11400000, guid: 1900ea5d32a264342be383bd91e37c4a, type: 2}
+    commonImplants: []
+  - id: story-stargazer
+    title: "\uBCC4\uAE38 \uC548\uB0B4\uC778"
+    description: "\uBCC4\uC774 \uB728\uBA74 \uB4F1\uC9D0\uC744 \uBA54\uACE0 \uC18C\uAE08\uAE38\uC744
+      \uC55E\uC7A5\uC11C \uAC78\uC5C8\uB2E4.\n\uAD6C\uB984 \uB080 \uBC24\uC5D0\uB294
+      \uAC78\uC74C \uC218\uB85C \uAC70\uB9AC\uB97C \uC7C0\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    healthRisk: 0.98
+    commonIllnesses:
+    - {fileID: 11400000, guid: d7b70ed06d917954c996cad17ba99305, type: 2}
+    - {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+    commonImplants: []
+  - id: story-guard
+    title: "\uC0C1\uB2E8 \uD638\uC704\uAFBC"
+    description: "\uAE38\uC744 \uB9C9\uC740 \uC0B0\uC801\uACFC \uD1B5\uD589\uC138\uB97C
+      \uB450\uACE0 \uC2E4\uB791\uC774\uD588\uB2E4.\n\uD611\uC0C1\uC774 \uAE68\uC9C4
+      \uB0A0\uC5D4 \uBC29\uD328\uB85C \uC218\uB808\uB97C \uC9C0\uCF30\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    healthRisk: 1.15
+    commonIllnesses:
+    - {fileID: 11400000, guid: 0db115780ff48ed43a5384454fe53fb9, type: 2}
+    commonImplants:
+    - {fileID: 11400000, guid: af0b9e44da808874cad966fda5acf6b1, type: 2}
+    - {fileID: 11400000, guid: 23d3c5949ca239d4eaa9d321e4fdda4c, type: 2}
+  - id: story-ranger
+    title: "\uC232\uAE38 \uC815\uCC30\uBCD1"
+    description: "\uB369\uAD74\uC744 \uBCA0\uC5B4 \uB4A4\uB530\uB97C \uB3D9\uB8CC\uC5D0\uAC8C
+      \uAE38\uC744 \uB0C8\uB2E4.\n\uC704\uD5D8\uC744 \uB9CC\uB098\uBA74 \uBA38\uB9AC
+      \uC704\uB85C \uC18C\uB9AC\uC0B4\uC744 \uC408\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    healthRisk: 1.1
+    commonIllnesses:
+    - {fileID: 11400000, guid: 0db115780ff48ed43a5384454fe53fb9, type: 2}
+    - {fileID: 11400000, guid: 8715d7b4d35a08447a5e3d09d915f892, type: 2}
+    - {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+    commonImplants: []
+  - id: story-ferry
+    title: "\uB098\uB8E8\uD130 \uBC43\uC0AC\uACF5"
+    description: "\uBB3C\uC0B4\uC744 \uAC70\uC2AC\uB7EC \uD558\uB8E8\uC5D0\uB3C4
+      \uBA87 \uBC88\uC529 \uC9D0\uC744 \uB0A0\uB790\uB2E4.\n\uAC15\uB3C4\uAC00 \uBC30\uC5D0
+      \uC624\uB974\uBA74 \uC0BF\uB300\uB85C \uBC1C\uC744 \uAC78\uC5C8\uB2E4."
+    preferredWork:
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+    healthRisk: 1.05
+    commonIllnesses:
+    - {fileID: 11400000, guid: e01641b6bf4f2d94eb98ca54b4b05b6b, type: 2}
+    - {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+    - {fileID: 11400000, guid: 1900ea5d32a264342be383bd91e37c4a, type: 2}
+    commonImplants: []
+  personalityAxes:
+  - {fileID: 11400000, guid: 551fef19f01df584a980a19207e11bff, type: 2}
+  - {fileID: 11400000, guid: 6b518d67548990d4ebf9b0776b0fa8ea, type: 2}
+  - {fileID: 11400000, guid: 78c233e00d98e0d48a970ac6e0758ca0, type: 2}
+  - {fileID: 11400000, guid: 35732f88cd8bab04e897cec7c2bc5a99, type: 2}
+  - {fileID: 11400000, guid: 3d888fd4e8b824e4b99498e919ae8415, type: 2}
+  aptitudes:
+    choices:
+    - skill: {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+      scope: "\uC870\uB9AC, \uD30C\uC885, \uC218\uD655"
+      combat: 0
+      axis: {fileID: 11400000, guid: 6b518d67548990d4ebf9b0776b0fa8ea, type: 2}
+      preference: 1
+    - skill: {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+      scope: "\uAC74\uC124, \uC218\uB9AC, \uCC44\uAD74 \uBCF4\uC870"
+      combat: 0
+      axis: {fileID: 11400000, guid: 78c233e00d98e0d48a970ac6e0758ca0, type: 2}
+      preference: 1
+    - skill: {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+      scope: "\uC791\uC5C5\uB300 \uC81C\uC791, \uC11D\uC7AC \uAC00\uACF5"
+      combat: 0
+      axis: {fileID: 11400000, guid: 78c233e00d98e0d48a970ac6e0758ca0, type: 2}
+      preference: 1
+    - skill: {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+      scope: "\uC0C1\uCC98 \uCE58\uB8CC, \uC2DC\uC220"
+      combat: 0
+      axis: {fileID: 11400000, guid: 6b518d67548990d4ebf9b0776b0fa8ea, type: 2}
+      preference: 1
+    - skill: {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+      scope: "\uC5F0\uAD6C, \uC2DC\uC220 \uBCF4\uC870"
+      combat: 0
+      axis: {fileID: 11400000, guid: 3d888fd4e8b824e4b99498e919ae8415, type: 2}
+      preference: -1
+    - skill: {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+      scope: "\uACC4\uC0B0\uB300\uC5D0\uC11C \uC190\uB2D8 \uC751\uB300"
+      combat: 0
+      axis: {fileID: 11400000, guid: 3d888fd4e8b824e4b99498e919ae8415, type: 2}
+      preference: 1
+    - skill: {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+      scope: "\uB9E8\uC190, \uADFC\uC811 \uBB34\uAE30 \uACF5\uACA9"
+      combat: 1
+      axis: {fileID: 11400000, guid: 551fef19f01df584a980a19207e11bff, type: 2}
+      preference: 1
+    - skill: {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+      scope: "\uC6D0\uAC70\uB9AC \uACF5\uACA9, \uD65C\uACFC \uC791\uC0B4 \uC0AC\uB0E5"
+      combat: 1
+      axis: {fileID: 11400000, guid: 551fef19f01df584a980a19207e11bff, type: 2}
+      preference: -1
+    - skill: {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+      scope: "\uCC44\uC9D1, \uBC8C\uBAA9, \uAD74\uCC29, \uC6B4\uBC18, \uB18D\uC0AC
+        \uBCF4\uC870"
+      combat: 0
+      axis: {fileID: 11400000, guid: 35732f88cd8bab04e897cec7c2bc5a99, type: 2}
+      preference: 1
+    minimum: 1
+    maximum: 3
+    fatigueNeed: {fileID: 11400000, guid: 18cd55dbda1e3bb49b4e54e3de5ac5ae, type: 2}
+    speedMultiplier: 1.1
+    experienceMultiplier: 1.25
+    fatigueMultiplier: 0.9
+    maxMood: 5
+    moodPerUnit: 0.25
+    moodDecayPerSecond: 0.01
+    dungeonBorn:
+    - {fileID: 11400000, guid: 0f19641f1ab99d449916933a2acd7fb3, type: 2}
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    - {fileID: 11400000, guid: 822ceee27ae108c4b89e1b2e8d00e84b, type: 2}
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    newcomers:
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    - {fileID: 11400000, guid: 553b7133895d3c242a4b27c4ea30c35f, type: 2}
+    - {fileID: 11400000, guid: 6ee89e65b6610bd46b58cf3194f6a15b, type: 2}
+    - {fileID: 11400000, guid: 35411e02d39d110428da364a72800018, type: 2}
+    formerCaptives:
+    - {fileID: 11400000, guid: 1f47ae147ad8b874d91924107a17360c, type: 2}
+    - {fileID: 11400000, guid: b8bcc0b7ce4abe943b56bcd2061e2b07, type: 2}
+    - {fileID: 11400000, guid: bd3f31180a3694645a66b356e6f227b9, type: 2}
+    - {fileID: 11400000, guid: a39319e2df7ee6545b0fcba77d328ec4, type: 2}
+  ageBudget:
+  - age: 18
+    points: 1600
+    illnessChance: 2
+  - age: 25
+    points: 1800
+    illnessChance: 5
+  - age: 35
+    points: 2000
+    illnessChance: 15
+  - age: 45
+    points: 2200
+    illnessChance: 30
+  - age: 55
+    points: 2400
+    illnessChance: 55
+  - age: 65
+    points: 2600
+    illnessChance: 80
+  - age: 75
+    points: 2600
+    illnessChance: 80
+  traitPrices:
+  - trait: {fileID: 11400000, guid: 250aab62929248f59abf42099028cff4, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: df51ea9423694849b723b9cdad217e88, type: 2}
+    points: -45
+  - trait: {fileID: 11400000, guid: 21f0f0e8d2ea413dbd01cde0809db703, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: a714918bce19bce48a07cdc6c9c15c3c, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: e5df08f135ebfd74b8ec756ff8ba778c, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: 01845849209743f43827b461c8140071, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: 353dc778cced0fd49a56e08ef4d41ae0, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: 03f7936ae2e37c4439e8455472986124, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: c7f614221c88f6e49858921c9cf4471b, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: 5c9908281589d714e8e8dde2b67662ec, type: 2}
+    points: -45
+  - trait: {fileID: 11400000, guid: fc27d50c7aff8104e829a55712fbc97c, type: 2}
+    points: 60
+  - trait: {fileID: 11400000, guid: de3853c41edced74da30413be93cfe70, type: 2}
+    points: 180
+  - trait: {fileID: 11400000, guid: b57ff4a03c2ce514cb11b4f171b3ae57, type: 2}
+    points: 180
+  - trait: {fileID: 11400000, guid: 00b451167a57e354f87dcbc386e37710, type: 2}
+    points: 180
+  - trait: {fileID: 11400000, guid: 32f642edda32f9c42a4ba751bd26369f, type: 2}
+    points: 180
+  - trait: {fileID: 11400000, guid: ddef08f0322df99468e6d9743fb90007, type: 2}
+    points: 180
+  - trait: {fileID: 11400000, guid: f5c5e29c4ccbc524b9894d5e839de47c, type: 2}
+    points: 180
+  startingHealth:
+  - illness: {fileID: 11400000, guid: d7b70ed06d917954c996cad17ba99305, type: 2}
+    implant: {fileID: 0}
+    slots: []
+    exclusiveGroup: vision
+    youngWeight: 1
+    oldWeight: 2
+  - illness: {fileID: 11400000, guid: 938e9f80aa1aa9145bbd40607e89df41, type: 2}
+    implant: {fileID: 0}
+    slots: []
+    exclusiveGroup:
+    youngWeight: 0.65
+    oldWeight: 2.2
+  - illness: {fileID: 11400000, guid: e01641b6bf4f2d94eb98ca54b4b05b6b, type: 2}
+    implant: {fileID: 0}
+    slots: []
+    exclusiveGroup:
+    youngWeight: 1
+    oldWeight: 1.8
+  - illness: {fileID: 11400000, guid: da3311ed541ad68448f7b21430124106, type: 2}
+    implant: {fileID: 0}
+    slots: []
+    exclusiveGroup:
+    youngWeight: 1.3
+    oldWeight: 1.3
+  - illness: {fileID: 11400000, guid: 1fdfb27a1ffd5394db895a15c1b7b558, type: 2}
+    implant: {fileID: 0}
+    slots: []
+    exclusiveGroup:
+    youngWeight: 0.6
+    oldWeight: 1.7
+  - illness: {fileID: 11400000, guid: 268b1b33069db2f4099f4dd1331e23eb, type: 2}
+    implant: {fileID: 0}
+    slots: []
+    exclusiveGroup:
+    youngWeight: 1.5
+    oldWeight: 1
+  - illness: {fileID: 11400000, guid: 1900ea5d32a264342be383bd91e37c4a, type: 2}
+    implant: {fileID: 0}
+    slots: []
+    exclusiveGroup:
+    youngWeight: 0.25
+    oldWeight: 1.65
+  - illness: {fileID: 11400000, guid: 0db115780ff48ed43a5384454fe53fb9, type: 2}
+    implant: {fileID: 0}
+    slots:
+    - {fileID: 11400000, guid: 08c4f505b1cade045a8d696f7aedc1c2, type: 2}
+    - {fileID: 11400000, guid: e9f26e5a87bec634ca63ff07e54e5f9d, type: 2}
+    exclusiveGroup:
+    youngWeight: 1
+    oldWeight: 1.2
+  - illness: {fileID: 11400000, guid: 57bd33abf0b05d34b8b7a0de0825dd49, type: 2}
+    implant: {fileID: 0}
+    slots:
+    - {fileID: 11400000, guid: fe454cba37585b74d9825f6e79889341, type: 2}
+    - {fileID: 11400000, guid: 8db7e7e78895ec142a8aa1d7dabd4675, type: 2}
+    exclusiveGroup:
+    youngWeight: 0.65
+    oldWeight: 0.75
+  - illness: {fileID: 11400000, guid: 8715d7b4d35a08447a5e3d09d915f892, type: 2}
+    implant: {fileID: 0}
+    slots:
+    - {fileID: 11400000, guid: 076950e493eb0f84283a7411031b0b16, type: 2}
+    - {fileID: 11400000, guid: c2de18727fe0c634bb81044d033ee0c7, type: 2}
+    exclusiveGroup: vision
+    youngWeight: 0.35
+    oldWeight: 0.55
+  - illness: {fileID: 0}
+    implant: {fileID: 11400000, guid: af0b9e44da808874cad966fda5acf6b1, type: 2}
+    slots:
+    - {fileID: 11400000, guid: fe454cba37585b74d9825f6e79889341, type: 2}
+    - {fileID: 11400000, guid: 8db7e7e78895ec142a8aa1d7dabd4675, type: 2}
+    exclusiveGroup:
+    youngWeight: 0.35
+    oldWeight: 0.45
+  - illness: {fileID: 0}
+    implant: {fileID: 11400000, guid: 23d3c5949ca239d4eaa9d321e4fdda4c, type: 2}
+    slots:
+    - {fileID: 11400000, guid: 368dc14e2fb4bcb41a4fce8a881b06b5, type: 2}
+    - {fileID: 11400000, guid: d6d8ca42c5d67b54fa9b66c6f861729c, type: 2}
+    exclusiveGroup:
+    youngWeight: 0.35
+    oldWeight: 0.5
+  additionalConditionRate: 0.5
+  backgroundHealthWeight: 2.5
+  aptitudePrice: 60
+  minimumAptitudeLevel: 5
+  premiumAfterXp: 220
+  healthySoftCap: 2200
   rooms: []
   doors: []
   facilities:

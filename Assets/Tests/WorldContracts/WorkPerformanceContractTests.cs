@@ -71,7 +71,9 @@ namespace DungeonStory.Tests.WorldContracts
                 world.Tick(.1, Ambient);
                 double accepted = Work() - before;
                 Assert.That(accepted, Is.EqualTo(.1 * capacity * skill).Within(1e-8));
-                Assert.That(Experience(world, Build) - practice, Is.EqualTo(.08 * accepted).Within(1e-9));
+                Assert.That(world.Bodies.TryReadAge(Worker, out var age), Is.True);
+                double expected = .08 * accepted * BodyAgingRule.LearningMultiplier(age.Years);
+                Assert.That(Experience(world, Build) - practice, Is.EqualTo(expected).Within(1e-9));
             }
 
             CheckTick(1);
@@ -135,15 +137,17 @@ namespace DungeonStory.Tests.WorldContracts
             for (int i = 0; i < 500 && Read(world).Bag.Total > 0; i++) world.Tick(.1, Ambient);
             Assert.That(world.Construction.SupplySnapshots[0].Inventory.Total, Is.Zero);
             Assert.That(world.Construction.SiteSnapshots[0].Delivered.Count("wood"), Is.EqualTo(4));
-            Assert.That(Experience(world, Field), Is.EqualTo(.32).Within(1e-9));
+            Assert.That(world.Bodies.TryReadAge(Worker, out var age), Is.True);
+            double deliveryXp = 4 * .08 * BodyAgingRule.LearningMultiplier(age.Years);
+            Assert.That(Experience(world, Field), Is.EqualTo(deliveryXp).Within(1e-9));
             Assert.That(Experience(world, Build), Is.Zero);
             world = Restore(world);
-            Assert.That(Experience(world, Field), Is.EqualTo(.32).Within(1e-9));
+            Assert.That(Experience(world, Field), Is.EqualTo(deliveryXp).Within(1e-9));
             Assert.That(Read(world).Bag.Total, Is.Zero);
             // A delivered load's secondary fieldwork experience increases the subsequent construction rate.
             world.Tick(.1, Ambient);
             Assert.That(world.Construction.SiteSnapshots[0].WorkDone,
-                Is.EqualTo(.1 * .9375 * (1 + .2 * .32 * .001 / .85)).Within(1e-8));
+                Is.EqualTo(.1 * .9375 * (1 + .2 * deliveryXp * .001 / .85)).Within(1e-8));
         }
     }
 }

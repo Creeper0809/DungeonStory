@@ -274,7 +274,9 @@ namespace DungeonStory.World.Editor
                 if (node.ExcavatesTerrain && host.Definition.Content.HarvestDisplayName(node.DefinitionId)==itemName)
                     Assert.That(summary.text,Is.EqualTo($"굴착 시 {itemName} ×{node.Units}"));
                 Assert.That(summary.text, Does.Not.Contain("미지정").And.Not.Contain("지시 0").And.Not.Contain("1마리"));
-                Assert.That(root.Q("shop-operations").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q("facility-page-sales").Contains(root.Q("shop-operations")), Is.True);
+                Assert.That(root.Q("facility-expansion").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
+                Assert.That(root.Q("facility-close"), Is.Null);
                 if (node.Swims)
                 {
                     Assert.That(summary.text, Does.Contain("체력"));
@@ -345,7 +347,7 @@ namespace DungeonStory.World.Editor
                 Assert.That(root.Q(cancel).resolvedStyle.display,Is.EqualTo(DisplayStyle.None));
                 Assert.That(root.Q(order).resolvedStyle.display,Is.EqualTo(DisplayStyle.Flex));
                 log.WriteLine($"PASS {caption} tile, pointer hit, order and cancellation");
-                DemoRunClick(root,"facility-close");
+                host.GetComponent<GridSandboxTools>().DismissFacilityPanel();
                 foreach(var f in DemoRunFrames(6)) yield return f;
             }
         }

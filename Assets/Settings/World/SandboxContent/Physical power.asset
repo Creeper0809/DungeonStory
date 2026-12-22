@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Physical power
   m_EditorClassIdentifier: DungeonStory.World.Residents::DungeonStory.World.Content.BodyCapacitySO
   id: capacity:physical-power
+  displayName: "\uADFC\uB825"

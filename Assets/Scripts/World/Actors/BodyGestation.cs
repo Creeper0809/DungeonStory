@@ -31,6 +31,7 @@ namespace DungeonStory.World.Residents
         internal string Partner { get; }
         internal double Progress { get; private set; }
         internal double FetalHealth { get; private set; } = 1;
+        internal double DurationSeconds => pregnancy.Seconds;
         internal int Phase => (int)(Progress * 3);
         internal bool AtTerm => Progress >= 1;
         internal bool HasClinicalWork => rules.Length > 0;
@@ -68,6 +69,8 @@ namespace DungeonStory.World.Residents
             // Every rule observes the same pre-step body, before another rule changes illness or bleeding.
             for (int i = 0; i < rules.Length; i++) sampledStresses[i] = rules[i].ReadStress(body);
             Progress = Math.Min(1, Progress + seconds / pregnancy.Seconds);
+            double damage = 1 - body.GestationHealth;
+            FetalHealth = Math.Max(0, FetalHealth - damage * pregnancy.FetalLossPerTerm * (seconds / pregnancy.Seconds));
             for (int i = 0; i < rules.Length; i++)
             {
                 var rule = rules[i];

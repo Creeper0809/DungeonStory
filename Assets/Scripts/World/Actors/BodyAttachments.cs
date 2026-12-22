@@ -67,6 +67,11 @@ namespace DungeonStory.World.Residents
         private ResidentBody AttachmentBody(string actor) => population.TryFindIdentity(actor, out var identity) ? identity.Body : null;
         public long AttachmentRevision(string actor) => AttachmentBody(actor)?.AttachmentRevision ?? -1;
         public long InjuryRevision(string actor) => AttachmentBody(actor)?.InjuryRevision ?? -1;
+        // A reroll keeps the slot's species and uses the first sample of its new origin seed.
+        public CharacterSex PreviewStartingSex(string actor, int seed) =>
+            (AttachmentBody(actor)?.Plan ?? throw new ArgumentException("Missing body for " + actor))
+                .GenerateSex(new Random(seed).NextDouble());
+
         public string ReadBodyPlan(string actor) => AttachmentBody(actor)?.Plan.Id;
         public void CollectCompatibleAttachments(string actor, string kind, double minimumFunction, List<BodyAttachmentPoint> points)
         {
